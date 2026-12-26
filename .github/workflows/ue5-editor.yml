@@ -1,0 +1,58 @@
+name: UE5 editör
+
+# Unreal Engine 5.9 editörünü herkese açık kaynaktan, 12 ücretsiz makineye bölerek derler ve önbelleğe koyar.
+# Yalnızca bu dosya ya da motor hazırlık betikleri değişince çalışır; oyun kodu değişince motor yeniden derlenmez.
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/ue5-editor.yml']
+
+permissions:
+  contents: read
+concurrency:
+  group: ue5-editor
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  UE: /ue
+  KOFTE_GECMISSIZ: '1'
+  SURUM: e1            # motor ayarı değişince artırılır (önbellek anahtarı)
+
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        parca: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, scw, pak]
+    steps:
+      - uses: actions/checkout@v5
+      - name: Önbellekte var mı
+        id: var
+        uses: actions/cache/restore@v4
+        with: { path: /tmp/parca-${{ matrix.parca }}.tar.zst, key: "ue59-${{ env.SURUM }}-parca-${{ matrix.parca }}", lookup-only: true }
+      - name: Unreal'ı hazırla
+        if: steps.var.outputs.cache-hit != 'true'
+        run: Tools/UE/ci/hazirla.sh
+      - name: Derle
+        if: steps.var.outputs.cache-hit != 'true'
+        run: |
+          U=Tools/UE/ci/ubt.sh; P="-Project=$GITHUB_WORKSPACE/CigKofteciSimulator.uproject"
+          case "${{ matrix.parca }}" in
+            scw) time $U ShaderCompileWorker Linux Development -NoDebugInfo -NoLink -MaxParallelActions=4 | tail -40;;
+            pak) time $U UnrealPak Linux Development -NoDebugInfo -NoLink -MaxParallelActions=4 | tail -40;;
+            *) $U CigKofteciSimulatorEditor Linux Development $P -NoDebugInfo -WriteOutdatedActions=/tmp/e.json > /tmp/liste.log || { tail -40 /tmp/liste.log; exit 1; }
+               M=$(python3 Tools/UE/ci/parca_sec.py /tmp/e.json ${{ matrix.parca }} 10); echo "$M" | tr '+' ' '
+               time $U CigKofteciSimulatorEditor Linux Development $P -NoDebugInfo -NoLink -MaxParallelActions=4 "-Module=$M" | tail -60;;
+          esac
+          df -h / | tail -1; free -m | sed -n 2p
+      - name: Paketle
+        if: steps.var.outputs.cache-hit != 'true'
+        run: Tools/UE/ci/paketle.sh /tmp/parca-${{ matrix.parca }}.tar.zst ${{ matrix.parca == '0' && '1' || '0' }}
+      - name: Önbelleğe koy
+        if: steps.var.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with: { path: /tmp/parca-${{ matrix.parca }}.tar.zst, key: "ue59-${{ env.SURUM }}-parca-${{ matrix.parca }}" }

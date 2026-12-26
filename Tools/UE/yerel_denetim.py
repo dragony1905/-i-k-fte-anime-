@@ -87,7 +87,7 @@ def rsp(mods, name):
     editor = name.endswith("Editor")
     inc, api = [], []
     for n, m in sorted(mods.items()):
-        api += [f"-D{n.upper()}_API=", f"-D{n.upper()}_NON_ATTRIBUTED_API="]
+        api += [f"-D{n.upper()}_API=" + ("" if "/Engine/" in m["dir"] else "DLLEXPORT" if n == name else "DLLIMPORT"), f"-D{n.upper()}_NON_ATTRIBUTED_API="]
         dev = "/Source/Developer" in m["dir"] or "/Source/Editor" in m["dir"]
         if dev and not editor and n not in ("TargetPlatform", "TextureBuildUtilities", "DerivedDataCache", "DesktopPlatform", "DeveloperToolSettings", "AssetTools", "AnimationDataController", "MeshBuilder", "ToolMenus", "ToolWidgets", "UnrealEd", "EditorSubsystem"):
             continue

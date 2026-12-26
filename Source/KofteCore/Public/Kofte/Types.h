@@ -1,5 +1,8 @@
 #pragma once
 // KofteCore: Unreal'a bağımlı olmayan oyun çekirdeği. UE5 modülü olarak da, tek başına (testler, WASM) da derlenir.
+#ifdef __UNREAL__
+#include "CoreTypes.h" // DLLEXPORT / DLLIMPORT tanımları (editörde modüller ayrı kitaplıktır)
+#endif
 #ifndef KOFTECORE_API
 #define KOFTECORE_API
 #endif
