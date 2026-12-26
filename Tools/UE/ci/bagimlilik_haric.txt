@@ -30,7 +30,6 @@ VirtualProduction
 Enterprise
 Mutable
 Localization
-Horde
 CEF3
 EOSSDK
 Maya_AnimationRiggingTools
