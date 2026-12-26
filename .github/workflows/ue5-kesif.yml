@@ -1,7 +1,7 @@
 name: UE5 keşif
 
 # Unreal Engine 5.9 kaynak ağacını kurar, kaç derleme eylemi gerektiğini sayar ve yalnızca oyun modüllerini
-# gerçek Unreal derleyicisiyle derler. Motorun tamamını derlemez.
+# gerçek Unreal derleyicisiyle derler. Motorun tamamını derlemez. (deneme 3)
 on:
   workflow_dispatch:
   push:
