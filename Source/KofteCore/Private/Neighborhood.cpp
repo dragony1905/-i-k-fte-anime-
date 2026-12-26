@@ -1,0 +1,507 @@
+#include "Kofte/Neighborhood.h"
+#include <cstring>
+
+namespace Kofte
+{
+namespace
+{
+struct FNodeRow { const char* Id; float X, Y; const char* Kind; };
+struct FEdgeRow { int32_t A, B; bool bCross; };
+struct FSeatRow { const char* Id; float X, Y, Yaw; bool bBar; };
+struct FPointRow { float X, Y; };
+#include "Generated/PlanData.inl"
+
+float WrapDeg(float D) { while (D > 180.0f) D -= 360.0f; while (D < -180.0f) D += 360.0f; return D; }
+// yaw 0 = -Y; (dx,dy) yönüne bakan açı
+float YawOf(float Dx, float Dy) { return std::atan2(Dx, -Dy) * 180.0f / Pi; }
+
+const std::vector<std::string>& NamesF()
+{
+	static const std::vector<std::string> V = {"Aoi", "Yui", "Hina", "Sakura", "Mio", "Rin", "Haruka", "Nanami", "Ayaka", "Miyu", "Chihiro", "Kaede", "Yoko", "Fumiko", "Hanako", "Emi", "Naomi", "Kiyomi", "Sachiko", "Mariko", "Tomoko", "Akemi", "Yuna", "Kotone", "Misaki", "Riko", "Shiori"};
+	return V;
+}
+const std::vector<std::string>& NamesM()
+{
+	static const std::vector<std::string> V = {"Haruto", "Yuto", "Sota", "Ren", "Kaito", "Daiki", "Takumi", "Kenji", "Hiroshi", "Takeshi", "Shota", "Ryo", "Satoru", "Isamu", "Noboru", "Minoru", "Kazuo", "Makoto", "Naoki", "Tatsuya", "Itsuki", "Asahi", "Jun", "Koji", "Masaru", "Shin", "Tetsuo", "Yamato", "Akira", "Riku", "Goro", "Hajime", "Nobu", "Osamu", "Seiji", "Toru", "Wataru"};
+	return V;
+}
+const std::vector<std::string>& NamesTr()
+{
+	static const std::vector<std::string> V = {"Mehmet", "Emre", "Kerem", "Selim", "Okan"};
+	return V;
+}
+const std::vector<std::string>& Surnames()
+{
+	static const std::vector<std::string> V = {"Hoshikawa", "Minase", "Tachibana", "Kurosawa", "Amano", "Shirai", "Fujimori", "Kisaragi", "Oogami", "Natsume", "Hayase", "Mizuno", "Asakura", "Kirishima", "Sonoda", "Tsukino", "Hirano", "Komatsu"};
+	return V;
+}
+float Jitter(FRng& Rng, float Mean, float Sd) { return Clamp(Mean + Sd * Rng.Gauss(), 0.03f, 0.98f); }
+EAmount RollAmount(FRng& Rng, float Love)
+{
+	const float R = Rng.Unit() + (Love - 0.5f) * 0.7f;
+	return R < 0.14f ? EAmount::None : R < 0.32f ? EAmount::Light : R < 0.84f ? EAmount::Normal : EAmount::Extra;
+}
+} // namespace
+
+// ---------------------------------------------------------------- yürüme ağı
+FNavGraph::FNavGraph()
+{
+	for (const FNodeRow& R : NodeRows) Nodes.push_back({R.Id, {R.X, R.Y}, R.Kind});
+	Links.resize(Nodes.size());
+	for (const FEdgeRow& E : EdgeRows)
+	{
+		const float L = (Node(E.A).At - Node(E.B).At).Len();
+		const float Cost = L * (E.bCross ? 1.15f : 1.0f);
+		Links[static_cast<size_t>(E.A)].push_back({E.B, Cost, E.bCross});
+		Links[static_cast<size_t>(E.B)].push_back({E.A, Cost, E.bCross});
+	}
+}
+
+const FNavGraph& FNavGraph::Get() { static const FNavGraph G; return G; }
+
+int32_t FNavGraph::Find(const char* Id) const
+{
+	for (int32_t I = 0; I < Num(); ++I) if (std::strcmp(Node(I).Id, Id) == 0) return I;
+	return -1;
+}
+
+std::vector<int32_t> FNavGraph::OfKind(const char* Kind) const
+{
+	std::vector<int32_t> V;
+	for (int32_t I = 0; I < Num(); ++I) if (std::strcmp(Node(I).Kind, Kind) == 0) V.push_back(I);
+	return V;
+}
+
+std::vector<int32_t> FNavGraph::Path(int32_t From, int32_t To) const
+{
+	if (From < 0 || To < 0 || From >= Num() || To >= Num()) return {};
+	const size_t N = Nodes.size();
+	std::vector<float> G(N, 1e9f);
+	std::vector<int32_t> Prev(N, -1);
+	std::vector<bool> Closed(N, false);
+	G[static_cast<size_t>(From)] = 0.0f;
+	for (;;) // düğüm sayısı küçük: öncelik kuyruğu yerine doğrusal tarama yeterli
+	{
+		int32_t Best = -1;
+		float BestF = 1e9f;
+		for (int32_t I = 0; I < Num(); ++I)
+		{
+			const size_t S = static_cast<size_t>(I);
+			if (Closed[S] || G[S] >= 1e9f) continue;
+			const float F = G[S] + (Node(I).At - Node(To).At).Len();
+			if (F < BestF) { BestF = F; Best = I; }
+		}
+		if (Best < 0) return {};
+		if (Best == To) break;
+		Closed[static_cast<size_t>(Best)] = true;
+		for (const FLink& L : Links[static_cast<size_t>(Best)])
+		{
+			const float C = G[static_cast<size_t>(Best)] + L.Cost;
+			if (C < G[static_cast<size_t>(L.To)]) { G[static_cast<size_t>(L.To)] = C; Prev[static_cast<size_t>(L.To)] = Best; }
+		}
+	}
+	std::vector<int32_t> P;
+	for (int32_t I = To; I >= 0; I = Prev[static_cast<size_t>(I)]) P.push_back(I);
+	std::reverse(P.begin(), P.end());
+	return P;
+}
+
+float FNavGraph::Length(const std::vector<int32_t>& P) const
+{
+	float L = 0.0f;
+	for (size_t I = 1; I < P.size(); ++I) L += (Node(P[I]).At - Node(P[I - 1]).At).Len();
+	return L;
+}
+
+bool FNavGraph::IsCrossing(int32_t A, int32_t B) const
+{
+	for (const FLink& L : Links[static_cast<size_t>(A)]) if (L.To == B) return L.bCross;
+	return false;
+}
+
+// ---------------------------------------------------------------- yürüyen gövde
+bool FWalker::Step(float Dt)
+{
+	float Left = Speed * Dt;
+	while (IsMoving())
+	{
+		const FVec2 T = Path[static_cast<size_t>(At)];
+		const FVec2 D = T - Pos;
+		const float L = D.Len();
+		if (L > 0.02f)
+		{
+			const float Turn = WrapDeg(YawOf(D.X, D.Y) - Yaw);
+			Yaw = WrapDeg(Yaw + Clamp(Turn, -420.0f * Dt, 420.0f * Dt));
+		}
+		if (L <= Left) { Pos = T; Left -= L; ++At; }
+		else { Pos = Pos + D * (Left / L); return false; }
+	}
+	Stop();
+	return true;
+}
+
+void FWalker::Face(FVec2 Target, float Dt)
+{
+	const FVec2 D = Target - Pos;
+	if (D.Len() < 0.01f) return;
+	const float Turn = WrapDeg(YawOf(D.X, D.Y) - Yaw);
+	Yaw = WrapDeg(Yaw + Clamp(Turn, -360.0f * Dt, 360.0f * Dt));
+}
+
+// ---------------------------------------------------------------- sakinler
+void FNeighborhood::Generate(FRng& Rng)
+{
+	Residents.clear();
+	const FNavGraph& G = FNavGraph::Get();
+	const std::vector<int32_t> Homes = G.OfKind("konut");
+	const int32_t Station = G.Find("istasyon");
+	const std::vector<int32_t> LocalWork = {G.Find("kapi_market"), G.Find("kapi_klinik"), G.Find("kapi_elektrik"), G.Find("kapi_cicek"), G.Find("kapi_camasir"), G.Find("kapi_firin")};
+	size_t Nf = 0, Nm = 0, Nt = 0, Ns = 0;
+	for (size_t T = 0; T < NumArchetypes; ++T)
+	{
+		const EArchetype Type = static_cast<EArchetype>(T);
+		const FArchetypeInfo& A = Info(Type);
+		for (int32_t K = 0; K < A.Count; ++K)
+		{
+			FResident R;
+			R.Id = static_cast<int32_t>(Residents.size());
+			R.Type = Type;
+			const std::string& First = Type == EArchetype::TouristTR ? NamesTr()[Nt++ % NamesTr().size()] : A.bFemale ? NamesF()[Nf++ % NamesF().size()] : NamesM()[Nm++ % NamesM().size()];
+			R.Name = Type == EArchetype::TouristTR ? First : First + " " + Surnames()[Ns++ % Surnames().size()];
+			R.P = {Jitter(Rng, A.Patience, 0.12f), Jitter(Rng, A.Pickiness, 0.14f), Jitter(Rng, A.Spice, 0.16f), Jitter(Rng, A.Generosity, 0.14f), Jitter(Rng, A.Chatty, 0.12f), Jitter(Rng, A.PriceSense, 0.12f)};
+			R.Home = Rng.Pick(Homes);
+			const bool bWorker = Type == EArchetype::OfficeMan || Type == EArchetype::OfficeWoman || Type == EArchetype::Athlete;
+			if (bWorker) R.WorkNode = Rng.Chance(0.5f) ? Station : Rng.Pick(LocalWork);
+			else if (Type == EArchetype::StudentGirl || Type == EArchetype::StudentBoy) R.WorkNode = Station;
+			else if (Type == EArchetype::TouristTR) R.WorkNode = Rng.Pick(LocalWork);
+			for (size_t I = 0; I < NumToppings; ++I)
+			{
+				const EIngredient W = ToppingAt(I);
+				R.Taste[I] = W == EIngredient::HotSauce ? (R.P.Spice < 0.28f ? EAmount::None : R.P.Spice < 0.48f ? EAmount::Light : R.P.Spice < 0.72f ? EAmount::Normal : EAmount::Extra) : RollAmount(Rng, 0.5f);
+			}
+			const float F = Rng.Unit();
+			R.Favorite = F < 0.56f ? EProduct::Durum : F < 0.80f ? EProduct::Portion : EProduct::DurumMega;
+			const float D = Rng.Unit();
+			R.FavoriteDrink = D < 0.42f ? EProduct::Ayran : D < 0.60f ? EProduct::Tea : D < 0.76f ? EProduct::Gazoz : D < 0.88f ? EProduct::Water : EProduct::Salgam;
+			R.DrinkLove = Rng.Range(0.30f, 0.90f);
+			R.Lane = Rng.Range(-0.62f, 0.62f);
+			R.Body.Speed = Type == EArchetype::Grandma || Type == EArchetype::Grandpa ? Rng.Range(0.75f, 0.95f) : Rng.Range(1.15f, 1.5f);
+			R.AtNode = R.GoalNode = R.Home;
+			R.Body.Pos = G.Node(R.Home).At;
+			// Gurbetçiler yeni bir çiğ köfteciyi hemen duyar
+			R.Awareness = Type == EArchetype::TouristTR ? Rng.Range(0.55f, 0.9f) : Rng.Range(0.04f, 0.30f);
+			Residents.push_back(std::move(R));
+		}
+	}
+	// Arkadaşlıklar: çoğunlukla aynı kuşaktan
+	for (FResident& R : Residents)
+	{
+		const int32_t Want = 1 + static_cast<int32_t>(R.P.Chatty * 3.0f);
+		for (int32_t Try = 0; Try < 24 && static_cast<int32_t>(R.Friends.size()) < Want; ++Try)
+		{
+			FResident& O = Residents[static_cast<size_t>(Rng.Int(0, static_cast<int32_t>(Residents.size()) - 1))];
+			const bool bSame = O.Type == R.Type || (O.Type == EArchetype::StudentGirl && R.Type == EArchetype::StudentBoy) || (O.Type == EArchetype::StudentBoy && R.Type == EArchetype::StudentGirl);
+			if (O.Id == R.Id || (!bSame && !Rng.Chance(0.25f))) continue;
+			if (std::find(R.Friends.begin(), R.Friends.end(), O.Id) != R.Friends.end()) continue;
+			R.Friends.push_back(O.Id);
+			if (std::find(O.Friends.begin(), O.Friends.end(), R.Id) == O.Friends.end()) O.Friends.push_back(R.Id);
+		}
+	}
+	Cats.clear();
+	const std::vector<int32_t> CatSpots = {G.Find("kedi_12"), G.Find("kedi_21"), G.Find("park_orta")};
+	for (int32_t I = 0; I < 3; ++I)
+	{
+		FCat C;
+		C.Coat = I;
+		C.AtNode = CatSpots[static_cast<size_t>(I)];
+		C.Body.Pos = G.Node(C.AtNode).At + FVec2(1.0f, 0.4f);
+		C.Body.Speed = 0.7f;
+		Cats.push_back(C);
+	}
+}
+
+void FNeighborhood::BuildPlan(FResident& R, const FGameClock& Clock, FRng& Rng)
+{
+	const FNavGraph& G = FNavGraph::Get();
+	const std::vector<int32_t> Benches = G.OfKind("bank"), Toys = G.OfKind("oyun");
+	R.Plan.clear();
+	R.PlanPos = 0;
+	auto Add = [&](float Hour, float JitterMin, int32_t Node, EActivity What, float Stay)
+	{
+		R.Plan.push_back({Hour * 60.0f + JitterMin * Rng.Gauss(), Node, What, Stay});
+	};
+	const int32_t Market = G.Find("kapi_market"), Shrine = G.Find("kapi_tapinak"), Vending = G.Find("otomat"), Laundry = G.Find("kapi_camasir"), Flower = G.Find("kapi_cicek"), Bakery = G.Find("kapi_firin");
+	const bool bWeekend = Clock.IsWeekend();
+	auto Stroll = [&](float Hour) { Add(Hour, 25.0f, Rng.Int(0, G.Num() - 1), EActivity::Stroll, Rng.Range(2.0f, 8.0f)); };
+	switch (R.Type)
+	{
+	case EArchetype::OfficeMan:
+	case EArchetype::OfficeWoman:
+		if (!bWeekend) Add(7.5f, 22.0f, R.WorkNode, EActivity::Work, 60.0f * 10.4f);
+		else { Stroll(10.0f); Add(11.0f, 40.0f, Market, EActivity::Market, 12.0f); Add(15.5f, 45.0f, Rng.Pick(Benches), EActivity::Park, 35.0f); }
+		if (Rng.Chance(0.45f)) Add(18.9f, 30.0f, Market, EActivity::Market, 9.0f);
+		if (Rng.Chance(0.35f)) Add(20.2f, 30.0f, Vending, EActivity::Vending, 2.0f);
+		Add(21.6f, 35.0f, R.Home, EActivity::Home, 0.0f);
+		break;
+	case EArchetype::StudentGirl:
+	case EArchetype::StudentBoy:
+		if (!bWeekend) Add(7.9f, 9.0f, R.WorkNode, EActivity::Work, 60.0f * 7.4f);
+		else { Stroll(11.0f); Add(14.0f, 30.0f, Rng.Pick(Toys), EActivity::Play, 50.0f); }
+		Add(16.4f, 20.0f, Rng.Chance(0.5f) ? Rng.Pick(Benches) : Vending, Rng.Chance(0.6f) ? EActivity::Park : EActivity::Vending, 22.0f);
+		if (Rng.Chance(0.4f)) Add(17.6f, 20.0f, Market, EActivity::Market, 8.0f);
+		Add(19.3f, 25.0f, R.Home, EActivity::Home, 0.0f);
+		break;
+	case EArchetype::Grandma:
+	case EArchetype::Grandpa:
+		Add(6.7f, 14.0f, Shrine, EActivity::Shrine, 6.0f);
+		Add(9.1f, 22.0f, Market, EActivity::Market, 14.0f);
+		Add(10.4f, 20.0f, Rng.Pick(Benches), EActivity::Park, 55.0f);
+		Add(14.2f, 30.0f, Rng.Chance(0.5f) ? Laundry : Flower, Rng.Chance(0.5f) ? EActivity::Laundry : EActivity::Flower, 18.0f);
+		Add(17.2f, 25.0f, R.Home, EActivity::Home, 0.0f);
+		break;
+	case EArchetype::Athlete:
+		Stroll(6.6f); Stroll(6.9f);
+		if (!bWeekend) Add(9.0f, 20.0f, R.WorkNode, EActivity::Work, 60.0f * 8.0f);
+		Stroll(17.8f); Stroll(18.3f);
+		Add(21.0f, 25.0f, R.Home, EActivity::Home, 0.0f);
+		break;
+	case EArchetype::TouristTR:
+		Add(9.3f, 15.0f, R.WorkNode, EActivity::Work, 60.0f * 8.2f);
+		if (Rng.Chance(0.5f)) Add(18.6f, 20.0f, Rng.Pick(Benches), EActivity::Park, 25.0f);
+		Add(22.0f, 25.0f, R.Home, EActivity::Home, 0.0f);
+		break;
+	case EArchetype::Musician:
+		Stroll(12.6f);
+		Add(14.5f, 30.0f, Rng.Pick(Benches), EActivity::Park, 80.0f);
+		Add(16.8f, 25.0f, Vending, EActivity::Vending, 2.0f);
+		Stroll(19.0f);
+		Add(23.2f, 20.0f, R.Home, EActivity::Home, 0.0f);
+		break;
+	default: // Anne
+		Add(8.1f, 8.0f, Bakery, EActivity::Bakery, 8.0f);
+		Add(10.1f, 20.0f, Market, EActivity::Market, 16.0f);
+		Add(15.4f, 18.0f, Rng.Pick(Toys), EActivity::Play, 55.0f);
+		Add(17.6f, 20.0f, R.Home, EActivity::Home, 0.0f);
+		break;
+	}
+	// Dışarıda yemek: haftalık sıklıktan günlük olasılık
+	const FArchetypeInfo& A = Info(R.Type);
+	const float PDay = Clamp01(A.VisitsPerWeek / 7.0f * 1.55f);
+	const bool bCommuter = R.WorkNode == G.Find("istasyon") && !bWeekend;
+	if (!bCommuter && Rng.Chance(PDay)) Add(A.Hour1, 26.0f, 0, EActivity::EatOut, 0.0f);
+	if (Rng.Chance(PDay * (bCommuter ? 0.9f : 0.62f))) Add(A.Hour2, 30.0f, 0, EActivity::EatOut, 0.0f);
+	std::stable_sort(R.Plan.begin(), R.Plan.end(), [](const FPlanItem& L, const FPlanItem& H) { return L.Minute < H.Minute; });
+}
+
+void FNeighborhood::StartDay(const FGameClock& Clock, FRng& Rng)
+{
+	const FNavGraph& G = FNavGraph::Get();
+	for (FResident& R : Residents)
+	{
+		BuildPlan(R, Clock, Rng);
+		R.State = EAgentState::Hidden;
+		R.Doing = EActivity::Home;
+		R.AtNode = R.GoalNode = R.Home;
+		R.Body.Stop();
+		R.Body.Pos = G.Node(R.Home).At;
+		R.Timer = 0.0f;
+		R.Partner = -1;
+		R.bGoingToPlayer = false;
+		R.GroupId = 0;
+	}
+	Train = FTrain();
+	Train.NextMinute = std::ceil(Clock.Minute / 20.0) * 20.0 + 7.0;
+}
+
+void FNeighborhood::SendTo(FResident& R, int32_t Node, EActivity What, float StayMinutes, const FGameClock& Clock)
+{
+	const FNavGraph& G = FNavGraph::Get();
+	const std::vector<int32_t> P = G.Path(R.AtNode, Node);
+	std::vector<FVec2> Pts;
+	for (size_t I = 0; I < P.size(); ++I)
+	{
+		const FVec2 A = G.Node(P[I]).At;
+		// şerit kayması: yolun yönüne dik
+		const FVec2 Dir = I + 1 < P.size() ? G.Node(P[I + 1]).At - A : (I > 0 ? A - G.Node(P[I - 1]).At : FVec2(1.0f, 0.0f));
+		const float L = std::max(0.01f, Dir.Len());
+		Pts.push_back(A + FVec2(-Dir.Y / L, Dir.X / L) * R.Lane);
+	}
+	if (R.State == EAgentState::Hidden) R.Body.Pos = Pts.empty() ? G.Node(R.AtNode).At : Pts.front();
+	R.GoalNode = Node;
+	R.Doing = What;
+	R.Timer = StayMinutes / std::max(0.01f, Clock.MinutesPerSecond);
+	R.State = EAgentState::Walking;
+	R.Partner = -1;
+	R.Body.Go(std::move(Pts));
+}
+
+void FNeighborhood::SendToPlayerShop(FResident& R, int32_t Group, const FGameClock& Clock)
+{
+	SendTo(R, FNavGraph::Get().Find("kapi_dukkan"), EActivity::EatOut, 0.0f, Clock);
+	R.bGoingToPlayer = true;
+	R.GroupId = Group;
+}
+
+void FNeighborhood::LeaveShop(FResident& R, const FGameClock& Clock)
+{
+	const FNavGraph& G = FNavGraph::Get();
+	R.AtNode = G.Find("kapi_dukkan");
+	R.Body.Pos = G.Node(R.AtNode).At;
+	R.bGoingToPlayer = false;
+	R.GroupId = 0;
+	R.State = EAgentState::Standing;
+	R.Timer = 0.0f;
+	// Sıradaki plan henüz başlamadıysa kısa bir yürüyüşle uzaklaşsın
+	if (R.PlanPos >= static_cast<int32_t>(R.Plan.size()) || R.Plan[static_cast<size_t>(R.PlanPos)].Minute > static_cast<float>(Clock.Minute))
+		SendTo(R, R.WorkNode >= 0 && Clock.Hour() < 16.0f && !Clock.IsWeekend() ? R.WorkNode : R.Home, R.WorkNode >= 0 && Clock.Hour() < 16.0f ? EActivity::Work : EActivity::Home, 120.0f, Clock);
+}
+
+void FNeighborhood::Arrive(FResident& R, const FGameClock& Clock)
+{
+	(void)Clock;
+	R.AtNode = R.GoalNode;
+	switch (R.Doing)
+	{
+	case EActivity::Park: R.State = EAgentState::Sitting; break;
+	case EActivity::Play:
+	case EActivity::Shrine:
+	case EActivity::Vending:
+	case EActivity::Stroll: R.State = EAgentState::Standing; break;
+	default: R.State = EAgentState::Hidden; break; // bina içi
+	}
+}
+
+void FNeighborhood::Update(float Dt, const FGameClock& Clock, float FootTraffic, FRng& Rng,
+	std::vector<int32_t>& OutHungry, std::vector<int32_t>& OutAtDoor, bool& bOutTrainArriving)
+{
+	const float Now = static_cast<float>(Clock.Minute);
+	for (FResident& R : Residents)
+	{
+		R.ChatCooldown = std::max(0.0f, R.ChatCooldown - Dt);
+		if (R.State == EAgentState::InShop || R.State == EAgentState::Chatting) continue;
+		if (R.State == EAgentState::Walking)
+		{
+			if (!R.Body.Step(Dt)) continue;
+			if (R.bGoingToPlayer) { R.AtNode = R.GoalNode; R.State = EAgentState::Standing; R.Timer = 2.0f; OutAtDoor.push_back(R.Id); continue; }
+			Arrive(R, Clock);
+			continue;
+		}
+		R.Timer = std::max(0.0f, R.Timer - Dt);
+		if (R.bGoingToPlayer) continue; // kapıda bekliyor; kararı oyun verir
+		if (R.PlanPos >= static_cast<int32_t>(R.Plan.size())) continue;
+		const FPlanItem Item = R.Plan[static_cast<size_t>(R.PlanPos)];
+		if (Item.Minute > Now) continue;
+		if (Item.What == EActivity::EatOut)
+		{
+			// Acıkınca işinden bile çıkar; bir saatten fazla geciktiyse vazgeçer
+			++R.PlanPos;
+			if (Now - Item.Minute < 60.0f) OutHungry.push_back(R.Id);
+			continue;
+		}
+		if (R.Timer > 0.0f && R.Doing != EActivity::Home) continue; // önce işini bitir
+		++R.PlanPos;
+		const bool bOptional = Item.What == EActivity::Park || Item.What == EActivity::Play || Item.What == EActivity::Stroll || Item.What == EActivity::Shrine;
+		if (bOptional && !Rng.Chance(FootTraffic)) continue; // yağmurda parka gidilmez
+		SendTo(R, Item.Node, Item.What, Item.Stay, Clock);
+	}
+	UpdateChats(Dt, Rng);
+	UpdateTrain(Dt, Clock, bOutTrainArriving);
+	const FNavGraph& G = FNavGraph::Get();
+	for (FCat& C : Cats)
+	{
+		if (C.State == ECatState::Walk)
+		{
+			if (C.Body.Step(Dt)) { C.State = Rng.Chance(0.5f) ? ECatState::Sit : ECatState::Groom; C.Timer = Rng.Range(8.0f, 30.0f); }
+			continue;
+		}
+		C.Timer -= Dt;
+		if (C.Timer > 0.0f) continue;
+		if (Rng.Chance(0.35f)) { C.State = ECatState::Sleep; C.Timer = Rng.Range(30.0f, 90.0f); continue; }
+		static const char* const Spots[] = {"kedi_guney", "kedi_12", "kedi_21", "kedi_kuzey", "park_b", "park_orta", "kapi_dukkan", "bank_1"};
+		const int32_t To = G.Find(Spots[Rng.Int(0, 7)]);
+		std::vector<FVec2> Pts;
+		for (int32_t N : G.Path(C.AtNode, To)) Pts.push_back(G.Node(N).At + FVec2(Rng.Range(-0.9f, 0.9f), Rng.Range(-0.3f, 0.3f)));
+		C.AtNode = To;
+		C.State = ECatState::Walk;
+		C.Body.Go(std::move(Pts));
+	}
+}
+
+void FNeighborhood::UpdateChats(float Dt, FRng& Rng)
+{
+	for (FResident& R : Residents)
+	{
+		if (R.State != EAgentState::Chatting) continue;
+		R.Timer -= Dt;
+		FResident& O = Residents[static_cast<size_t>(R.Partner)];
+		R.Body.Face(O.Body.Pos, Dt);
+		if (R.Timer <= 0.0f)
+		{
+			R.State = EAgentState::Walking; // kaldığı yoldan devam
+			R.ChatCooldown = 90.0f;
+			R.Partner = -1;
+		}
+	}
+	ChatTick += Dt;
+	if (ChatTick < 0.5f) return;
+	ChatTick = 0.0f;
+	for (size_t I = 0; I < Residents.size(); ++I)
+	{
+		FResident& A = Residents[I];
+		if (A.State != EAgentState::Walking || A.ChatCooldown > 0.0f || A.bGoingToPlayer) continue;
+		for (size_t J = I + 1; J < Residents.size(); ++J)
+		{
+			FResident& B = Residents[J];
+			if (B.State != EAgentState::Walking || B.ChatCooldown > 0.0f || B.bGoingToPlayer) continue;
+			if ((A.Body.Pos - B.Body.Pos).Len() > 1.7f) continue;
+			const bool bFriends = std::find(A.Friends.begin(), A.Friends.end(), B.Id) != A.Friends.end();
+			if (!Rng.Chance((bFriends ? 0.9f : 0.12f) * (A.P.Chatty + B.P.Chatty) * 0.5f)) { A.ChatCooldown = B.ChatCooldown = 6.0f; break; }
+			const float T = Rng.Range(8.0f, 22.0f);
+			A.State = B.State = EAgentState::Chatting;
+			A.Timer = B.Timer = T;
+			A.Partner = B.Id;
+			B.Partner = A.Id;
+			// Dükkânı seven, arkadaşına anlatır: ağızdan ağıza tanıtım
+			if (A.Affinity > 65.0f && A.Visits > 0) B.Awareness = Clamp01(B.Awareness + 0.10f * A.P.Chatty);
+			if (B.Affinity > 65.0f && B.Visits > 0) A.Awareness = Clamp01(A.Awareness + 0.10f * B.P.Chatty);
+			break;
+		}
+	}
+}
+
+void FNeighborhood::UpdateTrain(float Dt, const FGameClock& Clock, bool& bOutArriving)
+{
+	constexpr float StopX = -27.0f, Far = 90.0f, Cruise = 16.0f;
+	if (!Train.bVisible)
+	{
+		if (Clock.Minute < 5.5 * 60 || Clock.Minute > 24 * 60) return;
+		if (Clock.Minute >= Train.NextMinute)
+		{
+			Train.bVisible = true;
+			Train.X = Far;
+			Train.DwellLeft = 9.0f;
+			Train.bAnnounced = false;
+			bOutArriving = true;
+		}
+		return;
+	}
+	if (Train.DwellLeft > 0.0f)
+	{
+		const float D = Train.X - StopX;
+		if (D > 0.05f) Train.X -= std::min(D, std::min(Cruise, 0.6f + std::sqrt(2.0f * 1.6f * D)) * Dt); // yumuşak fren
+		else Train.DwellLeft -= Dt;
+	}
+	else
+	{
+		Train.X -= std::min(Cruise, 0.6f + std::sqrt(2.0f * 1.6f * (StopX - Train.X + 0.05f))) * Dt;
+		if (Train.X < -Far) { Train.bVisible = false; Train.NextMinute += 20.0; while (Train.NextMinute < Clock.Minute) Train.NextMinute += 20.0; }
+	}
+}
+
+int32_t FNeighborhood::VisibleCount() const
+{
+	int32_t N = 0;
+	for (const FResident& R : Residents) if (R.State != EAgentState::Hidden) ++N;
+	return N;
+}
+} // namespace Kofte

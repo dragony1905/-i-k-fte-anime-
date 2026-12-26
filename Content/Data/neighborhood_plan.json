@@ -1,0 +1,1569 @@
+{
+ "surum": 1,
+ "birim": "metre; +X doğu, +Y kuzey",
+ "bounds": [
+  -46,
+  -17,
+  46,
+  44
+ ],
+ "streets": [
+  {
+   "id": "ana",
+   "name_ja": "星野通り",
+   "name_tr": "Hoshino Caddesi",
+   "axis": "x",
+   "center": 0.0,
+   "asphalt": [
+    -2.75,
+    2.75
+   ],
+   "gutter": 0.3,
+   "sidewalk_n": [
+    3.05,
+    5.2
+   ],
+   "sidewalk_s": [
+    -5.2,
+    -3.05
+   ],
+   "span": [
+    -46,
+    46
+   ]
+  },
+  {
+   "id": "istasyon",
+   "name_ja": "駅前通り",
+   "name_tr": "İstasyon Yolu",
+   "axis": "y",
+   "center": -22.0,
+   "asphalt": [
+    -24.5,
+    -19.5
+   ],
+   "sidewalk_w": [
+    -26.3,
+    -24.5
+   ],
+   "sidewalk_e": [
+    -19.5,
+    -17.7
+   ],
+   "span": [
+    5.2,
+    29.25
+   ]
+  },
+  {
+   "id": "kedi",
+   "name_ja": "猫小路",
+   "name_tr": "Kedi Aralığı",
+   "axis": "y",
+   "center": 9.0,
+   "asphalt": [
+    7.3,
+    10.7
+   ],
+   "span": [
+    5.2,
+    29.25
+   ],
+   "note": "dar sokak, kaldırımsız, kenarda beyaz çizgi"
+  },
+  {
+   "id": "ray",
+   "name_ja": "線路沿い",
+   "name_tr": "Ray Sokağı",
+   "axis": "x",
+   "center": 31.5,
+   "asphalt": [
+    29.25,
+    33.75
+   ],
+   "sidewalk_s": [
+    27.6,
+    29.25
+   ],
+   "span": [
+    -46,
+    46
+   ]
+  }
+ ],
+ "crosswalks": [
+  {
+   "id": "CW1",
+   "street": "ana",
+   "x": [
+    4.4,
+    7.2
+   ]
+  },
+  {
+   "id": "CW2",
+   "street": "ana",
+   "x": [
+    -27.7,
+    -24.9
+   ]
+  },
+  {
+   "id": "CW3",
+   "street": "istasyon",
+   "y": [
+    3.0,
+    5.2
+   ]
+  },
+  {
+   "id": "CW4",
+   "street": "ray",
+   "x": [
+    -35.5,
+    -32.5
+   ]
+  }
+ ],
+ "railway": {
+  "fence_y": 34.6,
+  "station_lot": [
+   -42,
+   33.9,
+   -26,
+   37.4
+  ],
+  "platform": [
+   -46,
+   37.4,
+   -8,
+   39.4
+  ],
+  "platform_h": 1.1,
+  "track_y": 41.2,
+  "gauge": 1.067,
+  "ballast": [
+   39.6,
+   43.0
+  ],
+  "name_ja": "星野台駅",
+  "name_tr": "Hoshinodai İstasyonu"
+ },
+ "lots": [
+  {
+   "id": "L01",
+   "use": "market",
+   "rect": [
+    -38,
+    5.8,
+    -27,
+    14.5
+   ],
+   "facing": "S",
+   "name_ja": "まちマート",
+   "name_tr": "Machi Mart",
+   "floors": 1,
+   "door": [
+    -32.5,
+    5.8
+   ],
+   "note": "24 saat açık mahalle marketi, özgün marka"
+  },
+  {
+   "id": "L02",
+   "use": "bicycle_parking",
+   "rect": [
+    -46,
+    5.6,
+    -38.6,
+    12
+   ],
+   "facing": "S",
+   "name_ja": "駐輪場",
+   "name_tr": "Bisiklet parkı",
+   "floors": 0,
+   "door": null,
+   "note": ""
+  },
+  {
+   "id": "L03",
+   "use": "house_a",
+   "rect": [
+    -36,
+    16.5,
+    -27.5,
+    26.5
+   ],
+   "facing": "E",
+   "name_ja": "",
+   "name_tr": "Ev A",
+   "floors": 2,
+   "door": [
+    -27.5,
+    21.5
+   ],
+   "note": ""
+  },
+  {
+   "id": "L04",
+   "use": "laundry",
+   "rect": [
+    -17.2,
+    5.7,
+    -11.6,
+    13.0
+   ],
+   "facing": "S",
+   "name_ja": "コインランドリー しゃぼん",
+   "name_tr": "Çamaşırhane Şabon",
+   "floors": 2,
+   "door": [
+    -14.4,
+    5.7
+   ],
+   "note": ""
+  },
+  {
+   "id": "L05",
+   "use": "flower",
+   "rect": [
+    -11.2,
+    5.7,
+    -5.2,
+    12.8
+   ],
+   "facing": "S",
+   "name_ja": "花のみなと",
+   "name_tr": "Çiçek Limanı",
+   "floors": 2,
+   "door": [
+    -8.2,
+    5.7
+   ],
+   "note": ""
+  },
+  {
+   "id": "L06",
+   "use": "SHOP",
+   "rect": [
+    -4.5,
+    5.8,
+    4.5,
+    14.3
+   ],
+   "facing": "S",
+   "name_ja": "チーキョフテ",
+   "name_tr": "ÇİĞ KÖFTECİ",
+   "floors": 2,
+   "door": [
+    0,
+    5.8
+   ],
+   "note": "oyuncunun dükkânı; ayrı ekip modeller"
+  },
+  {
+   "id": "L07",
+   "use": "machiya",
+   "rect": [
+    -17,
+    18,
+    -9.5,
+    27
+   ],
+   "facing": "N",
+   "name_ja": "",
+   "name_tr": "Machiya ev",
+   "floors": 2,
+   "door": [
+    -13.25,
+    27
+   ],
+   "note": ""
+  },
+  {
+   "id": "L08",
+   "use": "house_b",
+   "rect": [
+    -8,
+    17.5,
+    -0.5,
+    27
+   ],
+   "facing": "N",
+   "name_ja": "",
+   "name_tr": "Ev B",
+   "floors": 2,
+   "door": [
+    -4.25,
+    27
+   ],
+   "note": ""
+  },
+  {
+   "id": "L09",
+   "use": "coin_parking",
+   "rect": [
+    0.5,
+    16,
+    6.8,
+    27
+   ],
+   "facing": "N",
+   "name_ja": "コインパーキング",
+   "name_tr": "Jetonlu otopark",
+   "floors": 0,
+   "door": [
+    3.65,
+    27
+   ],
+   "note": ""
+  },
+  {
+   "id": "L10",
+   "use": "ramen",
+   "rect": [
+    11.2,
+    5.7,
+    17.2,
+    13.2
+   ],
+   "facing": "S",
+   "name_ja": "らーめん こもれび",
+   "name_tr": "Komorebi Ramen",
+   "floors": 2,
+   "door": [
+    14.2,
+    5.7
+   ],
+   "note": "rakip işletme"
+  },
+  {
+   "id": "L11",
+   "use": "apartment",
+   "rect": [
+    18.2,
+    6.4,
+    33.2,
+    15.4
+   ],
+   "facing": "S",
+   "name_ja": "星野ハイツ",
+   "name_tr": "Hoshino Heights",
+   "floors": 3,
+   "door": [
+    25.7,
+    6.4
+   ],
+   "note": ""
+  },
+  {
+   "id": "L12",
+   "use": "house_c",
+   "rect": [
+    35,
+    6.2,
+    44.5,
+    15
+   ],
+   "facing": "S",
+   "name_ja": "",
+   "name_tr": "Ev C",
+   "floors": 2,
+   "door": [
+    39.75,
+    6.2
+   ],
+   "note": ""
+  },
+  {
+   "id": "PARK",
+   "use": "park",
+   "rect": [
+    12,
+    16.6,
+    44.5,
+    27.2
+   ],
+   "facing": "W",
+   "name_ja": "星野児童公園",
+   "name_tr": "Hoshino Çocuk Parkı",
+   "floors": 0,
+   "door": [
+    12,
+    21
+   ],
+   "note": ""
+  },
+  {
+   "id": "L13",
+   "use": "house_b",
+   "rect": [
+    -45,
+    -15,
+    -36,
+    -5.9
+   ],
+   "facing": "N",
+   "name_ja": "",
+   "name_tr": "Ev D",
+   "floors": 2,
+   "door": [
+    -40.5,
+    -5.9
+   ],
+   "note": ""
+  },
+  {
+   "id": "L14",
+   "use": "izakaya",
+   "rect": [
+    -34.5,
+    -14,
+    -28,
+    -5.7
+   ],
+   "facing": "N",
+   "name_ja": "居酒屋 ほたる火",
+   "name_tr": "İzakaya Hotarubi",
+   "floors": 2,
+   "door": [
+    -31.25,
+    -5.7
+   ],
+   "note": "rakip işletme (akşam)"
+  },
+  {
+   "id": "L15",
+   "use": "clinic",
+   "rect": [
+    -26.5,
+    -15,
+    -17,
+    -5.9
+   ],
+   "facing": "N",
+   "name_ja": "星野医院",
+   "name_tr": "Hoshino Kliniği",
+   "floors": 2,
+   "door": [
+    -21.75,
+    -5.9
+   ],
+   "note": ""
+  },
+  {
+   "id": "L16",
+   "use": "electronics",
+   "rect": [
+    -15.5,
+    -14,
+    -8.5,
+    -5.7
+   ],
+   "facing": "N",
+   "name_ja": "まちの電器 ひかり",
+   "name_tr": "Mahalle Elektrikçisi",
+   "floors": 2,
+   "door": [
+    -12,
+    -5.7
+   ],
+   "note": "eski kepenkli dükkân"
+  },
+  {
+   "id": "L17",
+   "use": "apartment",
+   "rect": [
+    -7,
+    -16.5,
+    9,
+    -6.4
+   ],
+   "facing": "N",
+   "name_ja": "メゾン桜",
+   "name_tr": "Maison Sakura",
+   "floors": 3,
+   "door": [
+    1,
+    -6.4
+   ],
+   "note": "dükkânın tam karşısı"
+  },
+  {
+   "id": "L18",
+   "use": "bakery",
+   "rect": [
+    10.5,
+    -14,
+    17,
+    -5.7
+   ],
+   "facing": "N",
+   "name_ja": "ベーカリー こむぎ",
+   "name_tr": "Fırın Komugi",
+   "floors": 2,
+   "door": [
+    13.75,
+    -5.7
+   ],
+   "note": "rakip işletme (sabah)"
+  },
+  {
+   "id": "L19",
+   "use": "house_a",
+   "rect": [
+    19,
+    -15,
+    28,
+    -6
+   ],
+   "facing": "N",
+   "name_ja": "",
+   "name_tr": "Ev E",
+   "floors": 2,
+   "door": [
+    23.5,
+    -6
+   ],
+   "note": ""
+  },
+  {
+   "id": "L20",
+   "use": "machiya",
+   "rect": [
+    30,
+    -15,
+    39,
+    -6
+   ],
+   "facing": "N",
+   "name_ja": "",
+   "name_tr": "Ev F",
+   "floors": 2,
+   "door": [
+    34.5,
+    -6
+   ],
+   "note": ""
+  },
+  {
+   "id": "L21",
+   "use": "shrine",
+   "rect": [
+    40.5,
+    -12,
+    45.5,
+    -5.9
+   ],
+   "facing": "N",
+   "name_ja": "星野稲荷",
+   "name_tr": "Küçük tapınak",
+   "floors": 0,
+   "door": [
+    43,
+    -5.9
+   ],
+   "note": ""
+  }
+ ],
+ "shop": {
+  "origin": [
+   0,
+   5.8
+  ],
+  "size": [
+   9.0,
+   8.5
+  ],
+  "note": "yerel koordinat: x doğu, y cepheden içeri (kuzey), z iç zemin üstü",
+  "floor_z": 0.12,
+  "ceiling": 2.9,
+  "door": {
+   "at": [
+    0,
+    0
+   ],
+   "width": 1.6,
+   "height": 2.1
+  },
+  "window_left": [
+   -4.2,
+   -1.1
+  ],
+  "window_right": [
+   1.1,
+   4.2
+  ],
+  "counter": {
+   "x": [
+    -3.4,
+    2.3
+   ],
+   "y": [
+    4.0,
+    4.9
+   ],
+   "top_z": 0.92,
+   "vitrine_x": [
+    -3.3,
+    0.7
+   ],
+   "staff_gap_x": [
+    2.4,
+    3.2
+   ]
+  },
+  "wrap_station": {
+   "board": [
+    -1.1,
+    4.62,
+    0.95
+   ],
+   "stand": [
+    -1.1,
+    5.35
+   ],
+   "face_yaw": 180
+  },
+  "register": {
+   "at": [
+    1.6,
+    4.45,
+    0.92
+   ],
+   "staff": [
+    1.6,
+    5.3
+   ]
+  },
+  "pickup": [
+   -0.4,
+   3.45
+  ],
+  "menu_look": [
+   0.2,
+   2.35
+  ],
+  "menu_board": {
+   "at": [
+    -0.6,
+    5.05,
+    2.35
+   ],
+   "width": 3.6
+  },
+  "queue": [
+   [
+    1.6,
+    3.45
+   ],
+   [
+    1.6,
+    2.65
+   ],
+   [
+    1.35,
+    1.85
+   ],
+   [
+    0.7,
+    1.2
+   ]
+  ],
+  "fridge": {
+   "at": [
+    4.08,
+    3.0
+   ],
+   "facing": "W"
+  },
+  "seats": [
+   {
+    "id": "T1A",
+    "at": [
+     -3.95,
+     1.05
+    ],
+    "yaw": 90,
+    "table": [
+     -3.3,
+     1.05
+    ]
+   },
+   {
+    "id": "T1B",
+    "at": [
+     -2.65,
+     1.05
+    ],
+    "yaw": -90,
+    "table": [
+     -3.3,
+     1.05
+    ]
+   },
+   {
+    "id": "T2A",
+    "at": [
+     -3.95,
+     2.75
+    ],
+    "yaw": 90,
+    "table": [
+     -3.3,
+     2.75
+    ]
+   },
+   {
+    "id": "T2B",
+    "at": [
+     -2.65,
+     2.75
+    ],
+    "yaw": -90,
+    "table": [
+     -3.3,
+     2.75
+    ]
+   },
+   {
+    "id": "B1",
+    "at": [
+     2.0,
+     0.78
+    ],
+    "yaw": 0,
+    "bar": true
+   },
+   {
+    "id": "B2",
+    "at": [
+     2.8,
+     0.78
+    ],
+    "yaw": 0,
+    "bar": true
+   },
+   {
+    "id": "B3",
+    "at": [
+     3.6,
+     0.78
+    ],
+    "yaw": 0,
+    "bar": true
+   }
+  ],
+  "storage": {
+   "rect": [
+    1.6,
+    6.0,
+    4.4,
+    8.4
+   ],
+   "door": [
+    1.6,
+    6.6
+   ]
+  },
+  "staff_area": {
+   "rect": [
+    -4.4,
+    6.4,
+    -2.6,
+    8.4
+   ]
+  },
+  "back_counter": {
+   "x": [
+    -2.3,
+    1.3
+   ],
+   "y": [
+    7.75,
+    8.35
+   ]
+  },
+  "yaw_note": "yaw 0 = -Y'ye (sokağa) bakar, saat yönünün tersine artar"
+ },
+ "nav": {
+  "nodes": [
+   {
+    "id": "kn_bati",
+    "at": [
+     -44,
+     4.1
+    ],
+    "kind": "kenar"
+   },
+   {
+    "id": "kapi_market",
+    "at": [
+     -32.5,
+     4.1
+    ],
+    "kind": "market"
+   },
+   {
+    "id": "cw2_k",
+    "at": [
+     -26.3,
+     4.1
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "ist_bati",
+    "at": [
+     -25.4,
+     4.1
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "ist_dogu",
+    "at": [
+     -18.6,
+     4.1
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "kapi_camasir",
+    "at": [
+     -14.4,
+     4.1
+    ],
+    "kind": "camasir"
+   },
+   {
+    "id": "kapi_cicek",
+    "at": [
+     -8.2,
+     4.1
+    ],
+    "kind": "cicekci"
+   },
+   {
+    "id": "kapi_dukkan",
+    "at": [
+     0,
+     4.6
+    ],
+    "kind": "dukkan"
+   },
+   {
+    "id": "cw1_k",
+    "at": [
+     5.8,
+     4.1
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "otomat",
+    "at": [
+     6.4,
+     4.7
+    ],
+    "kind": "otomat"
+   },
+   {
+    "id": "kedi_guney",
+    "at": [
+     9.0,
+     4.4
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "kedi_dogu",
+    "at": [
+     11.4,
+     4.1
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "kapi_ramen",
+    "at": [
+     14.2,
+     4.1
+    ],
+    "kind": "ramen"
+   },
+   {
+    "id": "kapi_heights",
+    "at": [
+     25.7,
+     4.1
+    ],
+    "kind": "konut"
+   },
+   {
+    "id": "kapi_evc",
+    "at": [
+     39.75,
+     4.1
+    ],
+    "kind": "konut"
+   },
+   {
+    "id": "kn_dogu",
+    "at": [
+     44,
+     4.1
+    ],
+    "kind": "kenar"
+   },
+   {
+    "id": "gn_bati",
+    "at": [
+     -44,
+     -4.1
+    ],
+    "kind": "kenar"
+   },
+   {
+    "id": "kapi_evd",
+    "at": [
+     -40.5,
+     -4.1
+    ],
+    "kind": "konut"
+   },
+   {
+    "id": "kapi_izakaya",
+    "at": [
+     -31.25,
+     -4.1
+    ],
+    "kind": "izakaya"
+   },
+   {
+    "id": "cw2_g",
+    "at": [
+     -26.3,
+     -4.1
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "kapi_klinik",
+    "at": [
+     -21.75,
+     -4.1
+    ],
+    "kind": "klinik"
+   },
+   {
+    "id": "kapi_elektrik",
+    "at": [
+     -12,
+     -4.1
+    ],
+    "kind": "dukkan_diger"
+   },
+   {
+    "id": "kapi_maison",
+    "at": [
+     1,
+     -4.1
+    ],
+    "kind": "konut"
+   },
+   {
+    "id": "cw1_g",
+    "at": [
+     5.8,
+     -4.1
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "kapi_firin",
+    "at": [
+     13.75,
+     -4.1
+    ],
+    "kind": "firin"
+   },
+   {
+    "id": "kapi_eve",
+    "at": [
+     23.5,
+     -4.1
+    ],
+    "kind": "konut"
+   },
+   {
+    "id": "kapi_evf",
+    "at": [
+     34.5,
+     -4.1
+    ],
+    "kind": "konut"
+   },
+   {
+    "id": "kapi_tapinak",
+    "at": [
+     43,
+     -4.1
+    ],
+    "kind": "tapinak"
+   },
+   {
+    "id": "gn_dogu",
+    "at": [
+     45,
+     -4.1
+    ],
+    "kind": "kenar"
+   },
+   {
+    "id": "ib_8",
+    "at": [
+     -25.4,
+     9.5
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "kapi_eva",
+    "at": [
+     -25.4,
+     21.5
+    ],
+    "kind": "konut"
+   },
+   {
+    "id": "ray_ib",
+    "at": [
+     -25.4,
+     28.4
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "id_10",
+    "at": [
+     -18.6,
+     10
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "id_20",
+    "at": [
+     -18.6,
+     20
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "ray_id",
+    "at": [
+     -18.6,
+     28.4
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "ray_bati",
+    "at": [
+     -44,
+     28.4
+    ],
+    "kind": "kenar"
+   },
+   {
+    "id": "ray_ist",
+    "at": [
+     -34,
+     28.4
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "kapi_machiya",
+    "at": [
+     -13.25,
+     28.4
+    ],
+    "kind": "konut"
+   },
+   {
+    "id": "kapi_evb",
+    "at": [
+     -4.25,
+     28.4
+    ],
+    "kind": "konut"
+   },
+   {
+    "id": "otopark",
+    "at": [
+     3.65,
+     28.4
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "kedi_kuzey",
+    "at": [
+     9,
+     28.4
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "ray_20",
+    "at": [
+     20,
+     28.4
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "park_k",
+    "at": [
+     30,
+     28.4
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "ray_dogu",
+    "at": [
+     44,
+     28.4
+    ],
+    "kind": "kenar"
+   },
+   {
+    "id": "istasyon",
+    "at": [
+     -34,
+     33.4
+    ],
+    "kind": "istasyon"
+   },
+   {
+    "id": "peron_1",
+    "at": [
+     -34,
+     38.4
+    ],
+    "kind": "peron"
+   },
+   {
+    "id": "peron_2",
+    "at": [
+     -24,
+     38.4
+    ],
+    "kind": "peron"
+   },
+   {
+    "id": "peron_3",
+    "at": [
+     -14,
+     38.4
+    ],
+    "kind": "peron"
+   },
+   {
+    "id": "kedi_12",
+    "at": [
+     9,
+     12
+    ],
+    "kind": "kedi"
+   },
+   {
+    "id": "kedi_21",
+    "at": [
+     9,
+     21
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "park_b",
+    "at": [
+     12.9,
+     21
+    ],
+    "kind": "park"
+   },
+   {
+    "id": "park_orta",
+    "at": [
+     22,
+     22
+    ],
+    "kind": "park"
+   },
+   {
+    "id": "bank_1",
+    "at": [
+     18,
+     25.2
+    ],
+    "kind": "bank"
+   },
+   {
+    "id": "bank_2",
+    "at": [
+     27,
+     25.4
+    ],
+    "kind": "bank"
+   },
+   {
+    "id": "park_kapi_k",
+    "at": [
+     30,
+     27.0
+    ],
+    "kind": "park"
+   },
+   {
+    "id": "kum",
+    "at": [
+     30,
+     19.8
+    ],
+    "kind": "oyun"
+   },
+   {
+    "id": "salincak",
+    "at": [
+     35,
+     20.5
+    ],
+    "kind": "oyun"
+   },
+   {
+    "id": "kaydirak",
+    "at": [
+     39.5,
+     23.2
+    ],
+    "kind": "oyun"
+   }
+  ],
+  "edges": [
+   {
+    "a": "kn_bati",
+    "b": "kapi_market",
+    "cross": false
+   },
+   {
+    "a": "kapi_market",
+    "b": "cw2_k",
+    "cross": false
+   },
+   {
+    "a": "cw2_k",
+    "b": "ist_bati",
+    "cross": false
+   },
+   {
+    "a": "ist_bati",
+    "b": "ist_dogu",
+    "cross": true
+   },
+   {
+    "a": "ist_dogu",
+    "b": "kapi_camasir",
+    "cross": false
+   },
+   {
+    "a": "kapi_camasir",
+    "b": "kapi_cicek",
+    "cross": false
+   },
+   {
+    "a": "kapi_cicek",
+    "b": "kapi_dukkan",
+    "cross": false
+   },
+   {
+    "a": "kapi_dukkan",
+    "b": "cw1_k",
+    "cross": false
+   },
+   {
+    "a": "cw1_k",
+    "b": "otomat",
+    "cross": false
+   },
+   {
+    "a": "cw1_k",
+    "b": "kedi_guney",
+    "cross": false
+   },
+   {
+    "a": "kedi_guney",
+    "b": "kedi_dogu",
+    "cross": false
+   },
+   {
+    "a": "kedi_dogu",
+    "b": "kapi_ramen",
+    "cross": false
+   },
+   {
+    "a": "kapi_ramen",
+    "b": "kapi_heights",
+    "cross": false
+   },
+   {
+    "a": "kapi_heights",
+    "b": "kapi_evc",
+    "cross": false
+   },
+   {
+    "a": "kapi_evc",
+    "b": "kn_dogu",
+    "cross": false
+   },
+   {
+    "a": "gn_bati",
+    "b": "kapi_evd",
+    "cross": false
+   },
+   {
+    "a": "kapi_evd",
+    "b": "kapi_izakaya",
+    "cross": false
+   },
+   {
+    "a": "kapi_izakaya",
+    "b": "cw2_g",
+    "cross": false
+   },
+   {
+    "a": "cw2_g",
+    "b": "kapi_klinik",
+    "cross": false
+   },
+   {
+    "a": "kapi_klinik",
+    "b": "kapi_elektrik",
+    "cross": false
+   },
+   {
+    "a": "kapi_elektrik",
+    "b": "kapi_maison",
+    "cross": false
+   },
+   {
+    "a": "kapi_maison",
+    "b": "cw1_g",
+    "cross": false
+   },
+   {
+    "a": "cw1_g",
+    "b": "kapi_firin",
+    "cross": false
+   },
+   {
+    "a": "kapi_firin",
+    "b": "kapi_eve",
+    "cross": false
+   },
+   {
+    "a": "kapi_eve",
+    "b": "kapi_evf",
+    "cross": false
+   },
+   {
+    "a": "kapi_evf",
+    "b": "kapi_tapinak",
+    "cross": false
+   },
+   {
+    "a": "kapi_tapinak",
+    "b": "gn_dogu",
+    "cross": false
+   },
+   {
+    "a": "cw1_k",
+    "b": "cw1_g",
+    "cross": true
+   },
+   {
+    "a": "cw2_k",
+    "b": "cw2_g",
+    "cross": true
+   },
+   {
+    "a": "ist_bati",
+    "b": "ib_8",
+    "cross": false
+   },
+   {
+    "a": "ib_8",
+    "b": "kapi_eva",
+    "cross": false
+   },
+   {
+    "a": "kapi_eva",
+    "b": "ray_ib",
+    "cross": false
+   },
+   {
+    "a": "ist_dogu",
+    "b": "id_10",
+    "cross": false
+   },
+   {
+    "a": "id_10",
+    "b": "id_20",
+    "cross": false
+   },
+   {
+    "a": "id_20",
+    "b": "ray_id",
+    "cross": false
+   },
+   {
+    "a": "ray_bati",
+    "b": "ray_ist",
+    "cross": false
+   },
+   {
+    "a": "ray_ist",
+    "b": "ray_ib",
+    "cross": false
+   },
+   {
+    "a": "ray_ib",
+    "b": "ray_id",
+    "cross": true
+   },
+   {
+    "a": "ray_id",
+    "b": "kapi_machiya",
+    "cross": false
+   },
+   {
+    "a": "kapi_machiya",
+    "b": "kapi_evb",
+    "cross": false
+   },
+   {
+    "a": "kapi_evb",
+    "b": "otopark",
+    "cross": false
+   },
+   {
+    "a": "otopark",
+    "b": "kedi_kuzey",
+    "cross": false
+   },
+   {
+    "a": "kedi_kuzey",
+    "b": "ray_20",
+    "cross": false
+   },
+   {
+    "a": "ray_20",
+    "b": "park_k",
+    "cross": false
+   },
+   {
+    "a": "park_k",
+    "b": "ray_dogu",
+    "cross": false
+   },
+   {
+    "a": "ray_ist",
+    "b": "istasyon",
+    "cross": true
+   },
+   {
+    "a": "istasyon",
+    "b": "peron_1",
+    "cross": false
+   },
+   {
+    "a": "peron_1",
+    "b": "peron_2",
+    "cross": false
+   },
+   {
+    "a": "peron_2",
+    "b": "peron_3",
+    "cross": false
+   },
+   {
+    "a": "kedi_guney",
+    "b": "kedi_12",
+    "cross": false
+   },
+   {
+    "a": "kedi_12",
+    "b": "kedi_21",
+    "cross": false
+   },
+   {
+    "a": "kedi_21",
+    "b": "kedi_kuzey",
+    "cross": false
+   },
+   {
+    "a": "kedi_21",
+    "b": "park_b",
+    "cross": false
+   },
+   {
+    "a": "park_b",
+    "b": "park_orta",
+    "cross": false
+   },
+   {
+    "a": "park_orta",
+    "b": "bank_1",
+    "cross": false
+   },
+   {
+    "a": "park_orta",
+    "b": "bank_2",
+    "cross": false
+   },
+   {
+    "a": "bank_2",
+    "b": "park_kapi_k",
+    "cross": false
+   },
+   {
+    "a": "park_kapi_k",
+    "b": "park_k",
+    "cross": false
+   },
+   {
+    "a": "park_orta",
+    "b": "kum",
+    "cross": false
+   },
+   {
+    "a": "kum",
+    "b": "salincak",
+    "cross": false
+   },
+   {
+    "a": "salincak",
+    "b": "kaydirak",
+    "cross": false
+   },
+   {
+    "a": "bank_2",
+    "b": "salincak",
+    "cross": false
+   }
+  ]
+ }
+}

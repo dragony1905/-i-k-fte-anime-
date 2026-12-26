@@ -1,0 +1,214 @@
+#pragma once
+#include "Kofte/Economy.h"
+#include "Kofte/Inventory.h"
+#include "Kofte/Neighborhood.h"
+#include "Kofte/SaveArchive.h"
+#include "Kofte/Wrap.h"
+
+namespace Kofte
+{
+constexpr uint32_t SaveVersion = 1;
+
+enum class EVisitState : uint8_t { Entering, Reading, Queuing, Ordering, Waiting, Eating, WantsToPay, Leaving, Done };
+
+// Dükkândaki bir müşterinin ziyareti (giriş -> menü -> sıra -> sipariş -> bekleme -> yemek -> ödeme -> çıkış -> yorum)
+struct FVisit
+{
+	int32_t Id = 0, Resident = 0, Group = 0;
+	EVisitState State = EVisitState::Entering;
+	FWalker Body;             // dükkân yerel koordinatı (m)
+	float Timer = 0.0f;
+	float Patience = 1.0f;    // 1 dolu, 0 biter ve gider
+	float Waited = 0.0f;      // sipariş verdikten sonra geçen saniye
+	FOrder Order;
+	bool bDineIn = true, bAngry = false, bGreeted = false, bGotTea = false;
+	int32_t Seat = -1, Spot = -1;
+	float ItemSum = 0.0f;
+	int32_t ItemCount = 0;
+	FReasons Reasons{};
+	float Satisfaction = 0.0f;
+	FYen Tip = 0;
+	bool NeedsPlayer() const { return State == EVisitState::Ordering || State == EVisitState::WantsToPay || State == EVisitState::Waiting; }
+	template <class Ar> void Serialize(Ar& A)
+	{
+		A & Id & Resident & Group & State & Body & Timer & Patience & Waited & Order & bDineIn & bAngry & bGreeted & bGotTea;
+		A & Seat & Spot & ItemSum & ItemCount & Reasons & Satisfaction & Tip;
+	}
+};
+
+enum class EStaffRole : uint8_t { Cook, Service, Cleaner };
+struct FStaff
+{
+	std::string Name;
+	EStaffRole Role = EStaffRole::Service;
+	float Speed = 0.5f, Care = 0.5f, Charm = 0.5f; // 0..1
+	FYen HourlyWage = 1200;
+	float Morale = 0.8f;
+	float Busy = 0.0f;        // sn
+	int32_t Target = -1;      // ilgilendiği ziyaret
+	template <class Ar> void Serialize(Ar& A) { A & Name & Role & Speed & Care & Charm & HourlyWage & Morale & Busy & Target; }
+};
+
+struct FBranch
+{
+	std::string Name;
+	float Manager = 0.6f, Fame = 0.35f;
+	int32_t DaysOpen = 0;
+	FYen LastProfit = 0;
+	template <class Ar> void Serialize(Ar& A) { A & Name & Manager & Fame & DaysOpen & LastProfit; }
+};
+
+struct FShopState
+{
+	std::array<int32_t, NumUpgrades> Upgrades{};
+	std::array<bool, NumDecor> Decor{};
+	std::array<FYen, NumProducts> Price{};
+	std::array<bool, NumProducts> OnMenu{};
+	std::array<int32_t, NumCampaigns> CampaignDays{};
+	float Cleanliness = 1.0f;
+	int32_t Level = 1;
+	int32_t Xp = 0;
+	int32_t Upgrade(EUpgrade U) const { return Upgrades[Idx(U)]; }
+	bool Has(ECampaign C) const { return CampaignDays[Idx(C)] > 0; }
+	template <class Ar> void Serialize(Ar& A) { A & Upgrades & Decor & Price & OnMenu & CampaignDays & Cleanliness & Level & Xp; }
+};
+
+struct FStats
+{
+	int32_t Served = 0, Angry = 0, Perfect = 0, Drinks = 0, RainServed = 0, Regulars = 0, FiveStars = 0, Batches = 0, FriendsBrought = 0, ProfitDays = 0, Combo = 0, BestCombo = 0, Wraps = 0;
+	FYen Revenue = 0;
+	template <class Ar> void Serialize(Ar& A) { A & Served & Angry & Perfect & Drinks & RainServed & Regulars & FiveStars & Batches & FriendsBrought & ProfitDays & Combo & BestCombo & Wraps & Revenue; }
+};
+
+struct FQuestInfo { const char* Id; const char* TitleTr; const char* DescTr; int32_t Target; FYen Reward; int32_t Xp; int32_t Requires; };
+KOFTECORE_API int32_t NumQuests();
+KOFTECORE_API const FQuestInfo& QuestInfo(int32_t I);
+
+enum class ECommand : uint8_t { Ok, NotNow, NoStock, NoMoney, Locked, Invalid, TrayFull, WrongItem };
+
+// Oyunun tamamı. Görsel katman (UE5) yalnızca komut verir, durum okur ve olay kuyruğunu boşaltır.
+class KOFTECORE_API FGameSim
+{
+public:
+	explicit FGameSim(uint64_t Seed = 1);
+
+	// --- zaman
+	void Tick(float RealSeconds);           // içeride sabit 0.1 sn adım
+	bool OpenShop();                        // 08:00'den sonra
+	void CloseShop();
+	ECommand EndDay();                      // kapandıktan sonra: gün özeti, uyku, yeni gün
+	EDayPhase Phase() const { return PhaseV; }
+
+	// --- müşteri
+	ECommand Greet(int32_t VisitId);
+	ECommand TakeOrder(int32_t VisitId);
+	ECommand Deliver(int32_t VisitId, size_t TrayIndex);
+	ECommand ServeTea(int32_t VisitId);
+	ECommand TakePayment(int32_t VisitId);
+	FVisit* FindVisit(int32_t Id);
+
+	// --- hazırlama tezgâhı (stoktan düşer)
+	ECookResult CookLavash();
+	ECookResult CookKofte(float X, float Y, float Grams);
+	ECookResult CookSprinkle(EIngredient W, float X, float Y, float Grams);
+	ECookResult CookPour(EIngredient W, float X, float Y, float Ml);
+	ECookResult CookPack(EPackaging Type);  // bitince tepsiye koyar
+	ECookResult PlateStart();
+	ECookResult PlatePiece(float Grams, float Grip);
+	ECookResult PlateTopping(EIngredient W, float Amount);
+	ECookResult PlateFinish();
+	void CookDiscard();                     // tezgâhtakini çöpe at
+	ECommand GrabDrink(EProduct Drink);
+	void TrashTray(size_t Index);
+	size_t TrayCapacity() const { return static_cast<size_t>(3 + Shop.Upgrade(EUpgrade::Counter)); }
+	ECommand KneadStart(float MixGrams);
+	ECommand KneadFinish();                 // çiğ köfte stoğa girer
+	void Clean(float Effort);               // 0..1 arası temizlik emeği
+
+	// --- işletme
+	ECommand OrderSupplies(size_t Supplier, const std::vector<FBasketLine>& Lines);
+	ECommand SetPrice(EProduct P, FYen Yen);
+	ECommand SetOnMenu(EProduct P, bool bOn);
+	ECommand StartCampaign(ECampaign C);
+	ECommand BuyUpgrade(EUpgrade U);
+	ECommand BuyDecor(EDecor D);
+	ECommand Hire(size_t CandidateIndex);
+	ECommand Fire(size_t StaffIndex);
+	ECommand OpenBranch();
+	FYen BranchCost() const { return 2400000 + 1500000 * static_cast<FYen>(Branches.size()); }
+	float AmbianceNorm() const;
+	int32_t SeatCount() const;
+	static FVec2 SeatPos(int32_t Seat, float* OutYaw = nullptr);
+	static int32_t XpForLevel(int32_t Level);
+	int32_t QuestProgress(int32_t I) const;
+
+	// --- kayıt
+	std::vector<uint8_t> Save() const;
+	static bool Load(const std::vector<uint8_t>& Data, FGameSim& Out, std::string* Error = nullptr);
+	uint32_t StateHash() const;             // belirlenimlilik testi için
+
+	std::vector<FEvent> TakeEvents() { std::vector<FEvent> E; E.swap(Events); return E; }
+	double TotalMinutes() const { return static_cast<double>(Clock.Day - 1) * 1440.0 + Clock.Minute; }
+
+	// Okunabilir durum (arayüz ve görsel katman)
+	FRng Rng;
+	FGameClock Clock;
+	FWeather Weather;
+	FNeighborhood Town;
+	FInventory Stock;
+	FShopState Shop;
+	FReputation Reputation;
+	FWrapBuild Wrap;
+	FPlateBuild Plate;
+	FKneadBatch Batch;
+	std::vector<FPreparedItem> Tray;
+	std::vector<FVisit> Visits;
+	std::vector<FDelivery> Deliveries;
+	std::vector<FStaff> Staff, Candidates;
+	std::vector<FBranch> Branches;
+	std::vector<FReview> Reviews;           // en yeni sonda, en fazla 60
+	std::array<FRival, 3> Rivals;
+	std::vector<bool> QuestDone;
+	FDayBook Today;
+	std::vector<FDayBook> History;
+	FStats Stats;
+	FYen Cash = 120000;
+	static constexpr FYen RentPerDay = 6500;
+
+private:
+	void Step(float Dt);
+	void StartDay();
+	void UpdateVisit(FVisit& V, float Dt);
+	void UpdateStaff(float Dt);
+	void UpdateDeliveries();
+	void UpdateQuests();
+	void DecideMeal(FResident& R);
+	void EnterShop(FResident& R);
+	bool Decide(FVisit& V);                 // menüye bakınca: siparişi kurar ya da vazgeçer
+	void GoTo(FVisit& V, FVec2 Target, int32_t SeatFrom, int32_t SeatTo);
+	void Finish(FVisit& V, bool bAngry);
+	void Score(FVisit& V);
+	void ApplyDelivery(FVisit& V, FOrderLine& L, const FPreparedItem& Item);
+	void Complete(FVisit& V);
+	void Pay(FVisit& V, float Charm);
+	void AddXp(int32_t Amount);
+	void Book(ELedger L, FYen Yen);
+	void Emit(EEvent T, int32_t A = 0, int32_t B = 0, FYen Yen = 0, std::string Text = {});
+	bool UseStock(EIngredient W, float Amount);
+	FPreparedItem StaffItem(const FOrderLine& L, float Care, bool& bOk);
+	void MakeCandidates();
+	int32_t QueueIndex(const FVisit& V) const;
+	int32_t FreeSeat() const;
+	bool CanOffer(EProduct P) const;
+	template <class Ar> void SerializeAll(Ar& A);
+
+	EDayPhase PhaseV = EDayPhase::Morning;
+	float Accumulator = 0.0f;
+	float OpenedHour = 0.0f, OpenHours = 0.0f;
+	int32_t NextVisitId = 1, NextGroupId = 1;
+	// tezgâhtaki ürünün ağırlıklı tazelik/kalite/maliyet toplamı
+	float CookMass = 0.0f, CookFresh = 0.0f, CookQuality = 0.0f, CookCost = 0.0f;
+	bool bLampState = false;
+	std::vector<FEvent> Events;
+};
+} // namespace Kofte

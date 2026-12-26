@@ -1,0 +1,94 @@
+"""Mahalle planını yazar: Content/Data/neighborhood_plan.json (yollar, parseller, yürüme ağı, dükkân içi).
+Birim metre, +X doğu, +Y kuzey, Z yukarı. Bu dosya tek kaynaktır: Blender, C++ çekirdek ve UE5 aynı planı okur."""
+import json, math, os
+R=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','..'))
+def L(id,use,rect,face,ja,tr,floors=2,door=None,note=""): return dict(id=id,use=use,rect=rect,facing=face,name_ja=ja,name_tr=tr,floors=floors,door=door,note=note)
+plan=dict(
+ surum=1, birim="metre; +X doğu, +Y kuzey",
+ bounds=[-46,-17,46,44],
+ streets=[
+  dict(id="ana",name_ja="星野通り",name_tr="Hoshino Caddesi",axis="x",center=0.0,asphalt=[-2.75,2.75],gutter=0.30,sidewalk_n=[3.05,5.2],sidewalk_s=[-5.2,-3.05],span=[-46,46]),
+  dict(id="istasyon",name_ja="駅前通り",name_tr="İstasyon Yolu",axis="y",center=-22.0,asphalt=[-24.5,-19.5],sidewalk_w=[-26.3,-24.5],sidewalk_e=[-19.5,-17.7],span=[5.2,29.25]),
+  dict(id="kedi",name_ja="猫小路",name_tr="Kedi Aralığı",axis="y",center=9.0,asphalt=[7.3,10.7],span=[5.2,29.25],note="dar sokak, kaldırımsız, kenarda beyaz çizgi"),
+  dict(id="ray",name_ja="線路沿い",name_tr="Ray Sokağı",axis="x",center=31.5,asphalt=[29.25,33.75],sidewalk_s=[27.6,29.25],span=[-46,46])],
+ crosswalks=[dict(id="CW1",street="ana",x=[4.4,7.2]),dict(id="CW2",street="ana",x=[-27.7,-24.9]),dict(id="CW3",street="istasyon",y=[3.0,5.2]),dict(id="CW4",street="ray",x=[-35.5,-32.5])],
+ railway=dict(fence_y=34.6,station_lot=[-42,33.9,-26,37.4],platform=[-46,37.4,-8,39.4],platform_h=1.1,track_y=41.2,gauge=1.067,ballast=[39.6,43.0],name_ja="星野台駅",name_tr="Hoshinodai İstasyonu"),
+ lots=[
+  L("L01","market",[-38,5.8,-27,14.5],"S","まちマート","Machi Mart",1,[-32.5,5.8],"24 saat açık mahalle marketi, özgün marka"),
+  L("L02","bicycle_parking",[-46,5.6,-38.6,12],"S","駐輪場","Bisiklet parkı",0),
+  L("L03","house_a",[-36,16.5,-27.5,26.5],"E","","Ev A",2,[-27.5,21.5]),
+  L("L04","laundry",[-17.2,5.7,-11.6,13.0],"S","コインランドリー しゃぼん","Çamaşırhane Şabon",2,[-14.4,5.7]),
+  L("L05","flower",[-11.2,5.7,-5.2,12.8],"S","花のみなと","Çiçek Limanı",2,[-8.2,5.7]),
+  L("L06","SHOP",[-4.5,5.8,4.5,14.3],"S","チーキョフテ","ÇİĞ KÖFTECİ",2,[0,5.8],"oyuncunun dükkânı; ayrı ekip modeller"),
+  L("L07","machiya",[-17,18,-9.5,27],"N","","Machiya ev",2,[-13.25,27]),
+  L("L08","house_b",[-8,17.5,-0.5,27],"N","","Ev B",2,[-4.25,27]),
+  L("L09","coin_parking",[0.5,16,6.8,27],"N","コインパーキング","Jetonlu otopark",0,[3.65,27]),
+  L("L10","ramen",[11.2,5.7,17.2,13.2],"S","らーめん こもれび","Komorebi Ramen",2,[14.2,5.7],"rakip işletme"),
+  L("L11","apartment",[18.2,6.4,33.2,15.4],"S","星野ハイツ","Hoshino Heights",3,[25.7,6.4]),
+  L("L12","house_c",[35,6.2,44.5,15],"S","","Ev C",2,[39.75,6.2]),
+  L("PARK","park",[12,16.6,44.5,27.2],"W","星野児童公園","Hoshino Çocuk Parkı",0,[12,21]),
+  L("L13","house_b",[-45,-15,-36,-5.9],"N","","Ev D",2,[-40.5,-5.9]),
+  L("L14","izakaya",[-34.5,-14,-28,-5.7],"N","居酒屋 ほたる火","İzakaya Hotarubi",2,[-31.25,-5.7],"rakip işletme (akşam)"),
+  L("L15","clinic",[-26.5,-15,-17,-5.9],"N","星野医院","Hoshino Kliniği",2,[-21.75,-5.9]),
+  L("L16","electronics",[-15.5,-14,-8.5,-5.7],"N","まちの電器 ひかり","Mahalle Elektrikçisi",2,[-12,-5.7],"eski kepenkli dükkân"),
+  L("L17","apartment",[-7,-16.5,9,-6.4],"N","メゾン桜","Maison Sakura",3,[1,-6.4],"dükkânın tam karşısı"),
+  L("L18","bakery",[10.5,-14,17,-5.7],"N","ベーカリー こむぎ","Fırın Komugi",2,[13.75,-5.7],"rakip işletme (sabah)"),
+  L("L19","house_a",[19,-15,28,-6],"N","","Ev E",2,[23.5,-6]),
+  L("L20","machiya",[30,-15,39,-6],"N","","Ev F",2,[34.5,-6]),
+  L("L21","shrine",[40.5,-12,45.5,-5.9],"N","星野稲荷","Küçük tapınak",0,[43,-5.9])],
+ shop=dict(origin=[0,5.8],size=[9.0,8.5],note="yerel koordinat: x doğu, y cepheden içeri (kuzey), z iç zemin üstü",floor_z=0.12,ceiling=2.9,
+  door=dict(at=[0,0],width=1.6,height=2.1),window_left=[-4.2,-1.1],window_right=[1.1,4.2],
+  counter=dict(x=[-3.4,2.3],y=[4.0,4.9],top_z=0.92,vitrine_x=[-3.3,0.7],staff_gap_x=[2.4,3.2]),
+  wrap_station=dict(board=[-1.1,4.62,0.95],stand=[-1.1,5.35],face_yaw=180),
+  register=dict(at=[1.6,4.45,0.92],staff=[1.6,5.3]),
+  pickup=[-0.4,3.45],menu_look=[0.2,2.35],menu_board=dict(at=[-0.6,5.05,2.35],width=3.6),
+  queue=[[1.6,3.45],[1.6,2.65],[1.35,1.85],[0.7,1.2]],
+  fridge=dict(at=[4.08,3.0],facing="W"),
+  seats=[dict(id="T1A",at=[-3.95,1.05],yaw=90,table=[-3.3,1.05]),dict(id="T1B",at=[-2.65,1.05],yaw=-90,table=[-3.3,1.05]),
+         dict(id="T2A",at=[-3.95,2.75],yaw=90,table=[-3.3,2.75]),dict(id="T2B",at=[-2.65,2.75],yaw=-90,table=[-3.3,2.75]),
+         dict(id="B1",at=[2.0,0.78],yaw=0,bar=True),dict(id="B2",at=[2.8,0.78],yaw=0,bar=True),dict(id="B3",at=[3.6,0.78],yaw=0,bar=True)],
+  storage=dict(rect=[1.6,6.0,4.4,8.4],door=[1.6,6.6]),staff_area=dict(rect=[-4.4,6.4,-2.6,8.4]),
+  back_counter=dict(x=[-2.3,1.3],y=[7.75,8.35]),
+  yaw_note="yaw 0 = -Y'ye (sokağa) bakar, saat yönünün tersine artar"),
+)
+# --- yürüme ağı
+N={};E=[]
+def n(i,x,y,k="yol"): N[i]=dict(id=i,at=[x,y],kind=k); return i
+def chain(ids,cross=False):
+    for a,b in zip(ids,ids[1:]): E.append(dict(a=a,b=b,cross=cross))
+kn=[n("kn_bati",-44,4.1,"kenar"),n("kapi_market",-32.5,4.1,"market"),n("cw2_k",-26.3,4.1),n("ist_bati",-25.4,4.1),]
+kn2=[n("ist_dogu",-18.6,4.1),n("kapi_camasir",-14.4,4.1,"camasir"),n("kapi_cicek",-8.2,4.1,"cicekci"),n("kapi_dukkan",0,4.6,"dukkan"),n("cw1_k",5.8,4.1),n("otomat",6.4,4.7,"otomat"),n("kedi_guney",9.0,4.4)]
+kn3=[n("kedi_dogu",11.4,4.1),n("kapi_ramen",14.2,4.1,"ramen"),n("kapi_heights",25.7,4.1,"konut"),n("kapi_evc",39.75,4.1,"konut"),n("kn_dogu",44,4.1,"kenar")]
+chain(kn);chain(["ist_bati","ist_dogu"],True);chain(kn2[:5]);chain(["cw1_k","otomat"]);chain(["cw1_k","kedi_guney"]);chain(["kedi_guney","kedi_dogu"]);chain(kn3)
+gn=[n("gn_bati",-44,-4.1,"kenar"),n("kapi_evd",-40.5,-4.1,"konut"),n("kapi_izakaya",-31.25,-4.1,"izakaya"),n("cw2_g",-26.3,-4.1),n("kapi_klinik",-21.75,-4.1,"klinik"),n("kapi_elektrik",-12,-4.1,"dukkan_diger"),n("kapi_maison",1,-4.1,"konut"),n("cw1_g",5.8,-4.1),n("kapi_firin",13.75,-4.1,"firin"),n("kapi_eve",23.5,-4.1,"konut"),n("kapi_evf",34.5,-4.1,"konut"),n("kapi_tapinak",43,-4.1,"tapinak"),n("gn_dogu",45,-4.1,"kenar")]
+chain(gn);chain(["cw1_k","cw1_g"],True);chain(["cw2_k","cw2_g"],True)
+b=[ "ist_bati",n("ib_8",-25.4,9.5),n("kapi_eva",-25.4,21.5,"konut"),n("ray_ib",-25.4,28.4)];d=["ist_dogu",n("id_10",-18.6,10),n("id_20",-18.6,20),n("ray_id",-18.6,28.4)]
+chain(b);chain(d)
+r=[n("ray_bati",-44,28.4,"kenar"),n("ray_ist",-34,28.4),"ray_ib"];chain(r);chain(["ray_ib","ray_id"],True)
+r2=["ray_id",n("kapi_machiya",-13.25,28.4,"konut"),n("kapi_evb",-4.25,28.4,"konut"),n("otopark",3.65,28.4),n("kedi_kuzey",9,28.4),n("ray_20",20,28.4),n("park_k",30,28.4),n("ray_dogu",44,28.4,"kenar")];chain(r2)
+chain(["ray_ist",n("istasyon",-34,33.4,"istasyon")],True);chain(["istasyon",n("peron_1",-34,38.4,"peron"),n("peron_2",-24,38.4,"peron"),n("peron_3",-14,38.4,"peron")])
+chain(["kedi_guney",n("kedi_12",9,12,"kedi"),n("kedi_21",9,21),"kedi_kuzey"])
+chain(["kedi_21",n("park_b",12.9,21,"park"),n("park_orta",22,22,"park"),n("bank_1",18,25.2,"bank"),]);chain(["park_orta",n("bank_2",27,25.4,"bank"),n("park_kapi_k",30,27.0,"park"),"park_k"]);chain(["park_orta",n("kum",30,19.8,"oyun"),n("salincak",35,20.5,"oyun"),n("kaydirak",39.5,23.2,"oyun")]);chain(["bank_2","salincak"])
+plan["nav"]=dict(nodes=list(N.values()),edges=E)
+os.makedirs(os.path.join(R,"Content/Data"),exist_ok=True)
+json.dump(plan,open(os.path.join(R,"Content/Data/neighborhood_plan.json"),"w",encoding="utf-8"),ensure_ascii=False,indent=1)
+# tutarlılık: ağ bağlı mı, düğüm bir binanın içinde mi
+adj={i:set() for i in N}
+for e in E: adj[e["a"]].add(e["b"]);adj[e["b"]].add(e["a"])
+seen=set();st=["kapi_dukkan"]
+while st:
+    c=st.pop()
+    if c in seen: continue
+    seen.add(c);st+=adj[c]
+assert len(seen)==len(N),set(N)-seen
+for i,v in N.items():
+    x,y=v["at"]
+    for l in plan["lots"]:
+        a=l["rect"]
+        if l["floors"]>0 and a[0]<x<a[2] and a[1]<y<a[3]: raise SystemExit(f"{i} {l['id']} binasının içinde")
+Ls=[l for l in plan["lots"]]
+for i,a in enumerate(Ls):
+    for c in Ls[i+1:]:
+        p,q=a["rect"],c["rect"]
+        if p[0]<q[2] and q[0]<p[2] and p[1]<q[3] and q[1]<p[3]: raise SystemExit(f"çakışan parsel {a['id']} {c['id']}")
+print("plan tamam:",len(plan["lots"]),"parsel,",len(N),"düğüm,",len(E),"kenar, ağ bağlı")

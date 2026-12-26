@@ -1,0 +1,17 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.9",
+	"Category": "Simulation",
+	"Description": "Çiğ Köfteci Simulator: Japonya'da küçük bir Türk çiğ köfteci dükkânı",
+	"DisableEnginePluginsByDefault": true,
+	"Modules": [
+		{ "Name": "KofteCore", "Type": "Runtime", "LoadingPhase": "PreDefault" },
+		{ "Name": "CigKofteciSimulator", "Type": "Runtime", "LoadingPhase": "Default", "AdditionalDependencies": [ "Engine" ] },
+		{ "Name": "CigKofteciSimulatorEditor", "Type": "Editor", "LoadingPhase": "PostEngineInit" }
+	],
+	"Plugins": [
+		{ "Name": "EnhancedInput", "Enabled": true },
+		{ "Name": "ProceduralMeshComponent", "Enabled": true }
+	],
+	"TargetPlatforms": [ "Windows", "Linux", "Android", "IOS", "Wasm" ]
+}

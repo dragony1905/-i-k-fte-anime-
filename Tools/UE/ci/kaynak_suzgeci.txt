@@ -1,0 +1,14 @@
+/*
+!/Samples/
+!/Templates/
+!/Engine/Documentation/
+!/Engine/Platforms/Android/
+!/Engine/Platforms/IOS/
+!/Engine/Platforms/VisionOS/
+!/Engine/Extras/
+/Engine/Extras/ThirdPartyNotUE/
+!/Engine/Plugins/MetaHuman/
+!/Engine/Plugins/VirtualProduction/
+!/Engine/Plugins/Enterprise/
+!/Engine/Plugins/Mutable/
+!/Engine/Plugins/PCGInterops/

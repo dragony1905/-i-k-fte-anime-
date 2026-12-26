@@ -1,0 +1,17 @@
+# Unreal
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+*.sln
+*.slnx
+.vs/
+.idea/
+.vscode/
+# Yerel derleme
+/build*/
+__pycache__/
+*.pyc
+*.o
+# İçe aktarılan .uasset'ler ham varlıklardan her derlemede yeniden üretilir
+/Content/Kofte/
