@@ -47,8 +47,10 @@ baslik "UnrealBuildTool"
 # Parça parça derlemede eylem geçmişi makineler arasında taşınmaz; güncellik yalnızca tarih ve içerikten anlaşılsın.
 python3 "$GITHUB_WORKSPACE/Tools/UE/ci/ubt_yamasi.py" "$UE"
 set +u; source Engine/Build/BatchFiles/Linux/SetupEnvironment.sh -dotnet Engine/Build/BatchFiles/Linux; set -u
-dotnet build Engine/Source/Programs/UnrealBuildTool/UnrealBuildTool.csproj -c Development -v quiet > /tmp/ubt.log 2>&1 \
-  || { grep -E "error|warning" /tmp/ubt.log | sort -u | head -40; tail -20 /tmp/ubt.log; exit 1; }
+# 5.9'da araç derlendikten sonra ayrıca "publish" edilir; motorun kendi betiği ikisini de yapar.
+chmod +x Engine/Build/BatchFiles/*.sh
+Engine/Build/BatchFiles/BuildUBT.sh > /tmp/ubt.log 2>&1 || { grep -E "error|warning" /tmp/ubt.log | sort -u | head -40; tail -20 /tmp/ubt.log; exit 1; }
 tail -4 /tmp/ubt.log
+ls -la Engine/Binaries/DotNET/UnrealBuildTool/UnrealBuildTool.dll
 son
 df -h / | tail -1

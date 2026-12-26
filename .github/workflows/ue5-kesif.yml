@@ -1,7 +1,7 @@
 name: UE5 keşif
 
 # Unreal Engine 5.9 kaynak ağacını kurar, kaç derleme eylemi gerektiğini sayar ve yalnızca oyun modüllerini
-# gerçek Unreal derleyicisiyle derler. Motorun tamamını derlemez. (deneme 4)
+# gerçek Unreal derleyicisiyle derler. Motorun tamamını derlemez. (deneme 5)
 on:
   workflow_dispatch:
   push:
@@ -17,6 +17,9 @@ jobs:
   kesif:
     runs-on: ubuntu-latest
     timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash   # -eo pipefail: "| tail" hatayı gizleyemez
     env:
       UE: /ue
       KOFTE_GECMISSIZ: '1'
