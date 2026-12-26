@@ -227,7 +227,13 @@ void FNeighborhood::BuildPlan(FResident& R, const FGameClock& Clock, FRng& Rng)
 	};
 	const int32_t Market = G.Find("kapi_market"), Shrine = G.Find("kapi_tapinak"), Vending = G.Find("otomat"), Laundry = G.Find("kapi_camasir"), Flower = G.Find("kapi_cicek"), Bakery = G.Find("kapi_firin");
 	const bool bWeekend = Clock.IsWeekend();
-	auto Stroll = [&](float Hour) { Add(Hour, 25.0f, Rng.Int(0, G.Num() - 1), EActivity::Stroll, Rng.Range(2.0f, 8.0f)); };
+	// Parametre değerlendirme sırası derleyiciye göre değişir; aynı çağrıda birden çok rastgele sayı üretilmez.
+	auto Stroll = [&](float Hour)
+	{
+		const int32_t To = Rng.Int(0, G.Num() - 1);
+		const float Stay = Rng.Range(2.0f, 8.0f);
+		Add(Hour, 25.0f, To, EActivity::Stroll, Stay);
+	};
 	switch (R.Type)
 	{
 	case EArchetype::OfficeMan:
@@ -242,7 +248,8 @@ void FNeighborhood::BuildPlan(FResident& R, const FGameClock& Clock, FRng& Rng)
 	case EArchetype::StudentBoy:
 		if (!bWeekend) Add(7.9f, 9.0f, R.WorkNode, EActivity::Work, 60.0f * 7.4f);
 		else { Stroll(11.0f); Add(14.0f, 30.0f, Rng.Pick(Toys), EActivity::Play, 50.0f); }
-		Add(16.4f, 20.0f, Rng.Chance(0.5f) ? Rng.Pick(Benches) : Vending, Rng.Chance(0.6f) ? EActivity::Park : EActivity::Vending, 22.0f);
+		if (Rng.Chance(0.6f)) { const int32_t Bench = Rng.Pick(Benches); Add(16.4f, 20.0f, Bench, EActivity::Park, 22.0f); }
+		else Add(16.4f, 20.0f, Vending, EActivity::Vending, 3.0f);
 		if (Rng.Chance(0.4f)) Add(17.6f, 20.0f, Market, EActivity::Market, 8.0f);
 		Add(19.3f, 25.0f, R.Home, EActivity::Home, 0.0f);
 		break;
@@ -251,7 +258,7 @@ void FNeighborhood::BuildPlan(FResident& R, const FGameClock& Clock, FRng& Rng)
 		Add(6.7f, 14.0f, Shrine, EActivity::Shrine, 6.0f);
 		Add(9.1f, 22.0f, Market, EActivity::Market, 14.0f);
 		Add(10.4f, 20.0f, Rng.Pick(Benches), EActivity::Park, 55.0f);
-		Add(14.2f, 30.0f, Rng.Chance(0.5f) ? Laundry : Flower, Rng.Chance(0.5f) ? EActivity::Laundry : EActivity::Flower, 18.0f);
+		if (Rng.Chance(0.5f)) Add(14.2f, 30.0f, Laundry, EActivity::Laundry, 22.0f); else Add(14.2f, 30.0f, Flower, EActivity::Flower, 12.0f);
 		Add(17.2f, 25.0f, R.Home, EActivity::Home, 0.0f);
 		break;
 	case EArchetype::Athlete:
@@ -415,7 +422,7 @@ void FNeighborhood::Update(float Dt, const FGameClock& Clock, float FootTraffic,
 		static const char* const Spots[] = {"kedi_guney", "kedi_12", "kedi_21", "kedi_kuzey", "park_b", "park_orta", "kapi_dukkan", "bank_1"};
 		const int32_t To = G.Find(Spots[Rng.Int(0, 7)]);
 		std::vector<FVec2> Pts;
-		for (int32_t N : G.Path(C.AtNode, To)) Pts.push_back(G.Node(N).At + FVec2(Rng.Range(-0.9f, 0.9f), Rng.Range(-0.3f, 0.3f)));
+		for (int32_t N : G.Path(C.AtNode, To)) { const float Ox = Rng.Range(-0.9f, 0.9f), Oy = Rng.Range(-0.3f, 0.3f); Pts.push_back(G.Node(N).At + FVec2(Ox, Oy)); }
 		C.AtNode = To;
 		C.State = ECatState::Walk;
 		C.Body.Go(std::move(Pts));

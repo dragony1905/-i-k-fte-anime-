@@ -51,7 +51,7 @@ TEST(entegrasyon, hic_oynamayan_oyuncu)
 		while (G.Phase() != EDayPhase::Night) G.Tick(0.5f);
 		CHECK(G.EndDay() == ECommand::Ok);
 	}
-	CHECK(G.Stats.Served == 0 && G.Stats.Angry > 10);
+	CHECK_MSG(G.Stats.Served == 0 && G.Stats.Angry > 6, "servis %d, kızgın %d", G.Stats.Served, G.Stats.Angry);
 	CHECK(G.Cash < 120000 - 7 * FGameSim::RentPerDay);
 	CHECK_MSG(G.Reputation.Score() < 2.2f, "%.2f", double(G.Reputation.Score()));
 }

@@ -295,7 +295,8 @@ void FGameSim::EnterShop(FResident& R)
 	V.Body.Pos = DoorOut;
 	V.Body.Yaw = 180.0f;
 	V.Body.Speed = R.Body.Speed;
-	V.Body.Go({DoorIn, Hall, FVec2(Plan::MenuLookRow.X, Plan::MenuLookRow.Y) + FVec2(Rng.Range(-0.45f, 0.35f), Rng.Range(-0.3f, 0.15f))});
+	const float Ox = Rng.Range(-0.45f, 0.35f), Oy = Rng.Range(-0.3f, 0.15f); // sıralı üretim: her derleyicide aynı
+	V.Body.Go({DoorIn, Hall, FVec2(Plan::MenuLookRow.X + Ox, Plan::MenuLookRow.Y + Oy)});
 	R.State = EAgentState::InShop;
 	Emit(EEvent::CustomerEntered, V.Id, R.Id, 0, R.Name);
 	Visits.push_back(std::move(V));

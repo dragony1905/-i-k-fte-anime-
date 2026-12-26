@@ -81,3 +81,13 @@ TEST(kayit, rastgele_icerik_cokertmez)
 		CHECK(V.size() <= Junk.size());
 	}
 }
+TEST(kayit, derleyiciden_bagimsiz_kurulum)
+{
+	// Mahalle üretimi yalnızca tam sayı RNG ve basit aritmetik kullanır: her derleyicide aynı kişiler çıkmalı.
+	FGameSim G(12345);
+	std::string All;
+	for (const FResident& R : G.Town.Residents) All += R.Name + char('0' + int(R.Favorite)) + char('0' + int(R.FavoriteDrink)) + char('0' + int(R.Taste[0])) + std::to_string(R.Home) + std::to_string(R.Friends.size());
+	const uint32_t H = Crc32(reinterpret_cast<const uint8_t*>(All.data()), All.size());
+	std::printf("    mahalle özeti %08x\n", H);
+	CHECK_MSG(H == 0x44521ef6u, "%08x", H);
+}
