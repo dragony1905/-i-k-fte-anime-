@@ -33,7 +33,10 @@ jobs:
       - name: Önbellekte var mı
         id: var
         uses: actions/cache/restore@v4
-        with: { path: /tmp/parca-${{ matrix.parca }}.tar.zst, key: "ue59-${{ env.SURUM }}-parca-${{ matrix.parca }}", lookup-only: true }
+        with:
+          path: /tmp/parca-${{ matrix.parca }}.tar.zst
+          key: "ue59-${{ env.SURUM }}-parca-${{ matrix.parca }}"
+          lookup-only: true
       - name: Unreal'ı hazırla
         if: steps.var.outputs.cache-hit != 'true'
         run: Tools/UE/ci/hazirla.sh
@@ -55,4 +58,6 @@ jobs:
       - name: Önbelleğe koy
         if: steps.var.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
-        with: { path: /tmp/parca-${{ matrix.parca }}.tar.zst, key: "ue59-${{ env.SURUM }}-parca-${{ matrix.parca }}" }
+        with:
+          path: /tmp/parca-${{ matrix.parca }}.tar.zst
+          key: "ue59-${{ env.SURUM }}-parca-${{ matrix.parca }}"
