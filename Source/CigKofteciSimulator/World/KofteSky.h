@@ -1,0 +1,39 @@
+#pragma once
+#include "Core/KofteTypes.h"
+#include "GameFramework/Actor.h"
+#include "KofteSky.generated.h"
+
+class UDirectionalLightComponent;
+class UExponentialHeightFogComponent;
+class UInstancedStaticMeshComponent;
+class UMaterialParameterCollection;
+class UPostProcessComponent;
+class USkyLightComponent;
+class UStaticMeshComponent;
+
+// Gündüz-gece ve hava: çekirdekteki saat ve havayı ışığa, gökyüzüne, sise, yağmura ve ıslak zemine çevirir.
+// Tek yönlü ışık gündüz güneş, gece aydır; böylece mobilde de aynı sahne çalışır.
+UCLASS(NotPlaceable)
+class CIGKOFTECISIMULATOR_API AKofteSky : public AActor
+{
+	GENERATED_BODY()
+
+public:
+	AKofteSky();
+	virtual void BeginPlay() override;
+	virtual void Tick(float Dt) override;
+	// Ana menüde ya da çekimlerde saat ve hava elle verilir
+	void Freeze(float Hour, float Cloud, float Rain) { bFrozen = true; FrozenHour = Hour; FrozenCloud = Cloud; FrozenRain = Rain; }
+	void Unfreeze() { bFrozen = false; }
+
+private:
+	UPROPERTY(VisibleAnywhere) TObjectPtr<UDirectionalLightComponent> Sun;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<USkyLightComponent> SkyLight;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<UExponentialHeightFogComponent> Fog;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Dome;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<UInstancedStaticMeshComponent> RainDrops;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<UPostProcessComponent> Post;
+	UPROPERTY(Transient) TObjectPtr<UMaterialParameterCollection> Params;
+	bool bFrozen = true;
+	float FrozenHour = 17.2f, FrozenCloud = 0.35f, FrozenRain = 0.0f, CaptureIn = 0.0f, Flash = 0.0f;
+};

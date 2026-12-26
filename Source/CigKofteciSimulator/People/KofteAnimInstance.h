@@ -1,0 +1,74 @@
+#pragma once
+#include "Animation/AnimInstance.h"
+#include "Animation/AnimInstanceProxy.h"
+#include "KofteAnimInstance.generated.h"
+
+class UAnimSequence;
+
+// Bir karede örneklenecek klip
+struct FKofteSample
+{
+	const UAnimSequence* Seq = nullptr;
+	double Time = 0.0;
+	float Weight = 0.0f;
+	bool bLoop = true;
+};
+
+// Pozu iş parçacığında hesaplar: klipleri karıştırır, başı hedefe çevirir, eli tezgâhtaki noktaya uzatır, saçı savurur.
+USTRUCT()
+struct FKofteAnimProxy : public FAnimInstanceProxy
+{
+	GENERATED_BODY()
+	FKofteAnimProxy() = default;
+	explicit FKofteAnimProxy(UAnimInstance* Instance) : FAnimInstanceProxy(Instance) {}
+
+	TArray<FKofteSample, TInlineAllocator<10>> Samples;
+	FVector2f Look = FVector2f::ZeroVector;           // derece: sağa/sola, yukarı/aşağı
+	FVector HandTarget[2] = {FVector::ZeroVector, FVector::ZeroVector}; // 0 sağ, 1 sol (bileşen uzayı)
+	float HandWeight[2] = {0.0f, 0.0f};
+	FVector2f Sway = FVector2f::ZeroVector;           // saçın geride kalması (derece)
+
+protected:
+	virtual bool Evaluate(FPoseContext& Output) override;
+};
+
+// AnimBlueprint gerektirmeyen animasyon denetleyicisi (oyuncu, müşteri, komşu, çalışan ortak kullanır).
+UCLASS(transient, NotBlueprintable)
+class CIGKOFTECISIMULATOR_API UKofteAnimInstance : public UAnimInstance
+{
+	GENERATED_BODY()
+
+public:
+	virtual void NativeInitializeAnimation() override;
+	virtual void NativeUpdateAnimation(float DeltaSeconds) override;
+
+	void SetMotion(float SpeedMetersPerSecond, bool bInAir, bool bCarrying) { Speed = SpeedMetersPerSecond; bAir = bInAir; bCarry = bCarrying; }
+	// Klibi yürüyüşün üstüne geçirir. bLoop değilse bitince Then'e (varsa) ya da yürüyüşe döner.
+	void Play(FName Clip, bool bLoop, float Blend = 0.2f, float Rate = 1.0f, FName Then = NAME_None);
+	void StopAction(float Blend = 0.25f);
+	FName Action() const { return Actions.Num() ? Actions.Last().Name : FName(); }
+	bool IsActing() const { return Actions.Num() > 0 && Actions.Last().Target > 0.0f; }
+	float ActionTime() const { return Actions.Num() ? static_cast<float>(Actions.Last().Time) : 0.0f; }
+
+	void LookAt(const FVector& World) { LookTarget = World; bLook = true; }
+	void ClearLook() { bLook = false; }
+	void Reach(int32 Hand, const FVector& World, float Weight) { ReachWorld[Hand] = World; ReachWeight[Hand] = Weight; }
+	void SetCrowdPhase(float Seconds) { IdleTime = Seconds; }
+
+protected:
+	virtual FAnimInstanceProxy* CreateAnimInstanceProxy() override { return new FKofteAnimProxy(this); }
+	virtual void DestroyAnimInstanceProxy(FAnimInstanceProxy* InProxy) override { delete InProxy; }
+
+private:
+	struct FAction { FName Name, Then; double Time = 0.0; float Rate = 1.0f, Weight = 0.0f, Target = 1.0f, Blend = 5.0f; bool bLoop = false; };
+	UAnimSequence* Find(FName Clip);
+	void Add(TArray<FKofteSample, TInlineAllocator<10>>& Out, FName Clip, double Time, float Weight, bool bLoop);
+
+	UPROPERTY(Transient) TMap<FName, TObjectPtr<UAnimSequence>> Clips; // toplayıcıya karşı tutulur
+	TArray<FAction, TInlineAllocator<4>> Actions;
+	float Speed = 0.0f, SmoothSpeed = 0.0f, CarryBlend = 0.0f, AirBlend = 0.0f, IdleTime = 0.0f, Phase = 0.0f;
+	bool bAir = false, bCarry = false, bLook = false;
+	FVector LookTarget = FVector::ZeroVector, ReachWorld[2] = {FVector::ZeroVector, FVector::ZeroVector}, LastPos = FVector::ZeroVector, SwayVel = FVector::ZeroVector;
+	FVector2f LookNow = FVector2f::ZeroVector, SwayNow = FVector2f::ZeroVector;
+	float ReachWeight[2] = {0.0f, 0.0f}, ReachNow[2] = {0.0f, 0.0f}, LastYaw = 0.0f;
+};

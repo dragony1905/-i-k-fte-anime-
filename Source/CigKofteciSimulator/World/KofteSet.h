@@ -1,0 +1,37 @@
+#pragma once
+#include "GameFramework/Actor.h"
+#include "World/KofteLayout.h"
+#include "KofteSet.generated.h"
+
+class UPointLightComponent;
+class UProceduralMeshComponent;
+class UPrimitiveComponent;
+
+// Yerleşim dosyasından kurulan sahne parçası (mahalle ve dükkân bundan türer): örneklenmiş modeller, ışıklar, kablolar.
+UCLASS(Abstract)
+class CIGKOFTECISIMULATOR_API AKofteSet : public AActor
+{
+	GENERATED_BODY()
+
+public:
+	AKofteSet();
+	virtual void Tick(float Dt) override;
+	const FKofteLayout& GetLayout() const { return Layout; }
+
+protected:
+	void Build(const FString& LayoutName, Kofte::FVec3 Origin);
+	void RefreshTags();                 // yükseltme/dekor görünürlüğü
+	virtual float LampLevel(const FKofteLamp& Lamp) const; // 0..1
+
+	FKofteLayout Layout;
+
+private:
+	void BuildCables();
+	void UpdateLamps();
+	struct FTagged { FString Tag; TObjectPtr<UPrimitiveComponent> Part; };
+	TArray<FTagged> Tagged;
+	UPROPERTY(Transient) TArray<TObjectPtr<UPrimitiveComponent>> Parts;
+	UPROPERTY(Transient) TArray<TObjectPtr<UPointLightComponent>> Lights; // havuz: yalnızca en yakın ışıklar açık
+	TArray<int32> LightFor;
+	float LampTimer = 0.0f;
+};

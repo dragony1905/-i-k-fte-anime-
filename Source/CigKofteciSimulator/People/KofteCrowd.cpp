@@ -1,0 +1,346 @@
+#include "People/KofteCrowd.h"
+#include "Core/KofteAssets.h"
+#include "Core/KofteGameSubsystem.h"
+#include "People/KoftePerson.h"
+#include "Animation/AnimSequence.h"
+#include "Camera/PlayerCameraManager.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Engine/SkeletalMesh.h"
+#include "Engine/World.h"
+#include "GameFramework/PlayerController.h"
+#include "HAL/IConsoleManager.h"
+#include "Kismet/GameplayStatics.h"
+
+static TAutoConsoleVariable<int32> CVarCrowd(TEXT("kofte.MaxPeople"), 44, TEXT("Aynı anda gösterilen en fazla kişi (cihaz profili ayarlar)"), ECVF_Scalability);
+
+// Plan verisi: dükkânın dünyadaki kökeni (neighborhood_plan.json -> shop.origin) ve zemin yüksekliği
+static const Kofte::FVec2 ShopOrigin(0.0f, 5.8f);
+constexpr double ShopFloor = 0.12;
+constexpr float SeatForward = 0.37f; // otururken kök, oturağın önündedir (animations.json -> contact)
+
+AKofteCrowd::AKofteCrowd()
+{
+	PrimaryActorTick.bCanEverTick = true;
+	RootComponent = CreateDefaultSubobject<USceneComponent>("Root");
+}
+
+void AKofteCrowd::BeginPlay()
+{
+	Super::BeginPlay();
+	Game = UKofteGameSubsystem::Get(this);
+	if (!Game) return;
+	Game->OnBeforeStep.AddUObject(this, &AKofteCrowd::BeforeStep);
+	Game->OnAfterStep.AddUObject(this, &AKofteCrowd::AfterStep);
+	Game->OnReset.AddUObject(this, &AKofteCrowd::Reset);
+	Game->OnEvent.AddUObject(this, &AKofteCrowd::OnEvent);
+	Reset();
+}
+
+void AKofteCrowd::EndPlay(const EEndPlayReason::Type Reason)
+{
+	if (Game)
+	{
+		Game->OnBeforeStep.RemoveAll(this);
+		Game->OnAfterStep.RemoveAll(this);
+		Game->OnReset.RemoveAll(this);
+		Game->OnEvent.RemoveAll(this);
+	}
+	Super::EndPlay(Reason);
+}
+
+void AKofteCrowd::Reset()
+{
+	Tracks.Reset();
+	CatTracks.Reset();
+	for (AKoftePerson* P : Pool) if (P) P->Release();
+	if (Game && Game->HasGame()) { AfterStep(); BeforeStep(); }
+}
+
+void AKofteCrowd::BeforeStep()
+{
+	for (TPair<int32, FTrack>& T : Tracks) { T.Value.Prev = T.Value.Cur; T.Value.PrevYaw = T.Value.CurYaw; }
+	for (FTrack& T : CatTracks) { T.Prev = T.Cur; T.PrevYaw = T.CurYaw; }
+}
+
+void AKofteCrowd::Move(int32 Key, const FVector& Pos, float Yaw, bool bIndoor)
+{
+	FTrack& T = Tracks.FindOrAdd(Key);
+	if (!T.bSeen || FVector::DistSquared2D(T.Cur, Pos) > FMath::Square(150.0)) { T.Prev = Pos; T.PrevYaw = Yaw; } // yeni göründü ya da ışınlandı
+	T.Cur = Pos;
+	T.CurYaw = Yaw;
+	T.bSeen = true;
+	if (bIndoor) T.GroundZ = static_cast<float>(ShopFloor * 100.0);
+	const float V = static_cast<float>(FVector::Dist2D(T.Prev, T.Cur)) / 100.0f / UKofteGameSubsystem::StepSeconds;
+	T.Speed = FMath::Lerp(T.Speed, V, 0.5f);
+}
+
+void AKofteCrowd::AfterStep()
+{
+	using namespace Kofte;
+	const FGameSim& S = Game->Sim();
+	TSet<int32> InShop;
+	for (const FVisit& V : S.Visits)
+	{
+		if (V.State == EVisitState::Done) continue;
+		FVec2 P = V.Body.Pos;
+		const bool bSeated = V.Seat >= 0 && !V.Body.IsMoving() && (V.State == EVisitState::Waiting || V.State == EVisitState::Eating);
+		if (bSeated)
+		{
+			const float R = FMath::DegreesToRadians(V.Body.Yaw);
+			P = P + FVec2(FMath::Sin(R), -FMath::Cos(R)) * SeatForward;
+		}
+		Move(V.Resident, KofteUE::ToUE(ShopOrigin + P), KofteUE::ActorYaw(V.Body.Yaw), true);
+		InShop.Add(V.Resident);
+	}
+	for (const FResident& R : S.Town.Residents)
+	{
+		if (InShop.Contains(R.Id)) continue;
+		if (R.State == EAgentState::Hidden || R.State == EAgentState::InShop) Tracks.Remove(R.Id);
+		else Move(R.Id, KofteUE::ToUE(R.Body.Pos), KofteUE::ActorYaw(R.Body.Yaw), false);
+	}
+	// Çalışanlar: aşçı arka tezgâhta, servis kasada, temizlikçi salonda dolaşır
+	const double Minutes = S.TotalMinutes();
+	for (int32 I = 0; I < static_cast<int32>(S.Staff.size()); ++I)
+	{
+		const FStaff& W = S.Staff[static_cast<size_t>(I)];
+		FVec2 P;
+		float Yaw = 180.0f; // arka tarafa bakar
+		if (S.Phase() == EDayPhase::Night || S.Phase() == EDayPhase::Morning) { Tracks.Remove(StaffKey + I); continue; }
+		if (W.Role == EStaffRole::Cook) P = FVec2(-0.9f + 0.9f * static_cast<float>(I % 3), 7.35f);
+		else if (W.Role == EStaffRole::Service) { P = FVec2(0.75f, 5.3f); Yaw = 0.0f; }
+		else
+		{
+			static const FVec2 Stops[5] = {{-1.9f, 1.4f}, {-1.9f, 3.0f}, {0.6f, 2.9f}, {2.7f, 1.6f}, {0.2f, 1.0f}};
+			const double Leg = Minutes / 9.0;
+			const int32 A = static_cast<int32>(Leg) % 5, B = (A + 1) % 5;
+			const float F = FMath::SmoothStep(0.72f, 1.0f, static_cast<float>(FMath::Frac(Leg)));
+			P = Stops[A] + (Stops[B] - Stops[A]) * F;
+			const FVec2 D = Stops[B] - Stops[A];
+			Yaw = FMath::RadiansToDegrees(FMath::Atan2(D.X, -D.Y));
+		}
+		Move(StaffKey + I, KofteUE::ToUE(ShopOrigin + P), KofteUE::ActorYaw(Yaw), true);
+	}
+	CatTracks.SetNum(static_cast<int32>(S.Town.Cats.size()));
+	for (int32 I = 0; I < CatTracks.Num(); ++I)
+	{
+		const FCat& C = S.Town.Cats[static_cast<size_t>(I)];
+		FTrack& T = CatTracks[I];
+		const FVector Pos = KofteUE::ToUE(C.Body.Pos);
+		const float Yaw = KofteUE::ActorYaw(C.Body.Yaw);
+		if (!T.bSeen) { T.Prev = Pos; T.PrevYaw = Yaw; T.bSeen = true; }
+		T.Cur = Pos;
+		T.CurYaw = Yaw;
+		T.Speed = C.Body.IsMoving() ? C.Body.Speed : 0.0f;
+	}
+}
+
+float AKofteCrowd::Ground(FTrack& T, const FVector& Pos, float Dt) const
+{
+	if ((T.GroundIn -= Dt) <= 0.0f)
+	{
+		T.GroundIn = FMath::FRandRange(0.12f, 0.2f);
+		FHitResult Hit;
+		FCollisionObjectQueryParams Objects(ECC_WorldStatic);
+		if (GetWorld()->LineTraceSingleByObjectType(Hit, Pos + FVector(0, 0, 90), Pos - FVector(0, 0, 60), Objects)) T.GroundZ = static_cast<float>(Hit.ImpactPoint.Z);
+	}
+	return T.GroundZ;
+}
+
+FKofteActing AKofteCrowd::Describe(const Kofte::FResident& R, const Kofte::FVisit* V, const FTrack& T) const
+{
+	using namespace Kofte;
+	FKofteActing A;
+	const APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	const FVector Player = PC && PC->GetPawn() ? PC->GetPawn()->GetActorLocation() + FVector(0, 0, 60) : FVector::ZeroVector;
+	if (V)
+	{
+		A.Face = V->bAngry || V->Patience < 0.18f ? EKofteFace::Angry : V->Patience < 0.4f ? EKofteFace::Sad : EKofteFace::Default;
+		const bool bSeat = V->Seat >= 0 && !V->Body.IsMoving();
+		switch (V->State)
+		{
+		case EVisitState::Reading: A.Act = EKofteAct::LookMenu; break;
+		case EVisitState::Queuing: A.Act = V->Patience < 0.35f ? EKofteAct::Impatient : (R.Id % 3 == 0 ? EKofteAct::Phone : EKofteAct::Listen); break;
+		case EVisitState::Ordering: A.Act = EKofteAct::Talk; A.bLook = true; if (!V->bAngry) A.Face = EKofteFace::Smile; break;
+		case EVisitState::Waiting: A.Act = bSeat ? EKofteAct::Sit : V->Patience < 0.35f ? EKofteAct::Impatient : (R.Id % 2 ? EKofteAct::Phone : EKofteAct::Listen); break;
+		case EVisitState::Eating: A.Act = bSeat ? EKofteAct::Eat : EKofteAct::Stand; A.Face = V->ItemCount && V->ItemSum / V->ItemCount > 0.72f ? EKofteFace::HappyClosed : EKofteFace::Neutral; break;
+		case EVisitState::WantsToPay: A.Act = EKofteAct::Listen; A.bLook = true; A.Face = EKofteFace::Smile; break;
+		case EVisitState::Leaving: A.Face = V->bAngry ? EKofteFace::Angry : V->Satisfaction > 70.0f ? EKofteFace::Smile : EKofteFace::Neutral; break;
+		default: break;
+		}
+	}
+	else
+	{
+		const bool bRain = Game->Sim().Weather.IsRaining();
+		A.bUmbrella = bRain;
+		if (R.State == EAgentState::Chatting)
+		{
+			A.Act = (static_cast<int32>(GetWorld()->GetTimeSeconds() / 4.0) + R.Id) % 2 ? EKofteAct::Talk : EKofteAct::Listen;
+			A.Face = EKofteFace::Smile;
+			if (const FTrack* P = Tracks.Find(R.Partner)) { A.bLook = true; A.LookAt = P->Cur + FVector(0, 0, 145); }
+			return A;
+		}
+		if (R.State == EAgentState::Sitting && !bRain) A.Act = EKofteAct::Sit;
+		else if (R.State == EAgentState::Standing) A.Act = R.Doing == EActivity::Vending || R.Id % 3 == 0 ? EKofteAct::Phone : EKofteAct::Listen;
+	}
+	// Yakındaki oyuncuya göz ucuyla bakar; müdavimler gülümser
+	const double Near = FVector::Dist2D(Player, T.Cur);
+	if (A.bLook || (Near < 260.0 && A.Act != EKofteAct::Eat && A.Act != EKofteAct::LookMenu && A.Act != EKofteAct::Phone))
+	{
+		A.bLook = true;
+		A.LookAt = Player;
+		if (R.bRegular && A.Face == EKofteFace::Default) A.Face = EKofteFace::Smile;
+	}
+	return A;
+}
+
+AKoftePerson* AKofteCrowd::Find(int32 Key) const
+{
+	for (AKoftePerson* P : Pool) if (P && P->Key == Key) return P;
+	return nullptr;
+}
+
+AKoftePerson* AKofteCrowd::FindVisitor(int32 VisitId) const
+{
+	Kofte::FVisit* V = Game && Game->HasGame() ? Game->Sim().FindVisit(VisitId) : nullptr;
+	return V ? Find(V->Resident) : nullptr;
+}
+
+AKoftePerson* AKofteCrowd::Acquire(int32 Key, FName Mesh)
+{
+	if (AKoftePerson* P = Find(Key)) return P;
+	for (AKoftePerson* P : Pool)
+	{
+		if (P && P->Key < 0) { P->Become(Key, Mesh); return P; }
+	}
+	AKoftePerson* P = GetWorld()->SpawnActor<AKoftePerson>();
+	if (!P) return nullptr;
+	Pool.Add(P);
+	P->Become(Key, Mesh);
+	return P;
+}
+
+void AKofteCrowd::Tick(float Dt)
+{
+	Super::Tick(Dt);
+	if (!Game || !Game->HasGame()) return;
+	const Kofte::FGameSim& S = Game->Sim();
+	Budget = FMath::Max(8, CVarCrowd.GetValueOnGameThread());
+	const APlayerCameraManager* Cam = UGameplayStatics::GetPlayerCameraManager(this, 0);
+	const FVector Eye = Cam ? Cam->GetCameraLocation() : FVector::ZeroVector;
+
+	struct FCandidate { int32 Key; double Score; };
+	TArray<FCandidate, TInlineAllocator<96>> List;
+	TMap<int32, const Kofte::FVisit*> Visiting;
+	for (const Kofte::FVisit& V : S.Visits) if (V.State != Kofte::EVisitState::Done) Visiting.Add(V.Resident, &V);
+	for (const TPair<int32, FTrack>& T : Tracks)
+	{
+		double Score = FVector::Dist(T.Value.Cur, Eye);
+		if (Visiting.Contains(T.Key) || T.Key >= StaffKey) Score *= 0.05; // dükkândakiler her zaman görünür
+		else if (Find(T.Key)) Score *= 0.85;                              // sınırda gidip gelmeyi önler
+		if (Score < 9000.0) List.Add({T.Key, Score});
+	}
+	List.Sort([](const FCandidate& A, const FCandidate& B) { return A.Score < B.Score; });
+	if (List.Num() > Budget) List.SetNum(Budget);
+	TSet<int32> Keep;
+	for (const FCandidate& C : List) Keep.Add(C.Key);
+	for (AKoftePerson* P : Pool) if (P && P->Key >= 0 && !Keep.Contains(P->Key)) P->Release();
+
+	const float Alpha = Game->Alpha();
+	for (const FCandidate& C : List)
+	{
+		FTrack& T = Tracks[C.Key];
+		FKofteActing A;
+		FName Mesh;
+		if (C.Key >= StaffKey)
+		{
+			const Kofte::FStaff& W = S.Staff[static_cast<size_t>(C.Key - StaffKey)];
+			static const FName StaffMesh[4] = {FName("SK_Cust_Musician"), FName("SK_Cust_OfficeWoman"), FName("SK_Cust_TouristTR"), FName("SK_Cust_StudentGirl")};
+			Mesh = StaffMesh[static_cast<uint32>(C.Key) % 4];
+			A.Act = W.Role == Kofte::EStaffRole::Cook ? EKofteAct::Cook : W.Role == Kofte::EStaffRole::Service && W.Busy > 0.0f ? EKofteAct::Register : EKofteAct::Listen;
+			A.Face = W.Morale > 0.6f ? EKofteFace::Smile : W.Morale < 0.3f ? EKofteFace::Sad : EKofteFace::Default;
+		}
+		else
+		{
+			const Kofte::FResident& R = S.Town.Residents[static_cast<size_t>(C.Key)];
+			const Kofte::FVisit* const* V = Visiting.Find(C.Key);
+			Mesh = FName(UTF8_TO_TCHAR(Kofte::Info(R.Type).Mesh));
+			A = Describe(R, V ? *V : nullptr, T);
+			if (!V) T.GroundZ = Ground(T, T.Cur, Dt);
+		}
+		AKoftePerson* P = Acquire(C.Key, Mesh);
+		if (!P) continue;
+		A.Pos = FMath::Lerp(T.Prev, T.Cur, static_cast<double>(Alpha));
+		const double OldZ = P->GetActorLocation().Z - 80.0;
+		A.Pos.Z = FMath::Abs(OldZ - T.GroundZ) > 60.0 ? T.GroundZ : FMath::FInterpTo(OldZ, static_cast<double>(T.GroundZ), static_cast<double>(Dt), 14.0);
+		A.Yaw = T.PrevYaw + FMath::FindDeltaAngleDegrees(T.PrevYaw, T.CurYaw) * Alpha;
+		A.Speed = T.Speed;
+		P->Act(A, Dt);
+	}
+	TickCats(Dt);
+}
+
+void AKofteCrowd::TickCats(float Dt)
+{
+	UKofteAssets* Assets = UKofteAssets::Get(this);
+	if (!Assets) return;
+	while (Cats.Num() < CatTracks.Num())
+	{
+		static const FName Coat[3] = {FName("SK_CatA"), FName("SK_CatB"), FName("SK_CatC")};
+		const int32 I = Cats.Num();
+		USkeletalMeshComponent* C = NewObject<USkeletalMeshComponent>(this);
+		C->SetupAttachment(RootComponent);
+		C->RegisterComponent();
+		C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		C->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::OnlyTickPoseWhenRendered;
+		USkeletalMesh* Mesh = Assets->Character(Coat[Game->Sim().Town.Cats[static_cast<size_t>(I)].Coat % 3]);
+		C->SetSkeletalMeshAsset(Mesh ? Mesh : Assets->Character("SK_Cat"));
+		Cats.Add(C);
+		CatAct.Add(255);
+		CatHappy.Add(0.0f);
+	}
+	for (int32 I = 0; I < Cats.Num() && I < CatTracks.Num(); ++I)
+	{
+		FTrack& T = CatTracks[I];
+		FVector Pos = FMath::Lerp(T.Prev, T.Cur, static_cast<double>(Game->Alpha()));
+		Pos.Z = Ground(T, T.Cur, Dt);
+		const float Yaw = T.PrevYaw + FMath::FindDeltaAngleDegrees(T.PrevYaw, T.CurYaw) * Game->Alpha();
+		Cats[I]->SetWorldLocationAndRotation(Pos, FRotator(0, Yaw - 90.0f, 0));
+		CatHappy[I] = FMath::Max(0.0f, CatHappy[I] - Dt);
+		const Kofte::ECatState State = Game->Sim().Town.Cats[static_cast<size_t>(I)].State;
+		const uint8 Act = CatHappy[I] > 0.0f ? 9 : static_cast<uint8>(State);
+		if (Act == CatAct[I]) continue;
+		CatAct[I] = Act;
+		const FName Clip = Act == 9 ? "CatHappy" : State == Kofte::ECatState::Walk ? "CatWalk" : State == Kofte::ECatState::Sleep ? "CatSleep" : State == Kofte::ECatState::Groom ? "CatGroom" : "CatSit";
+		if (UAnimSequence* Seq = Assets->Clip(Clip)) Cats[I]->PlayAnimation(Seq, true);
+		else if (UAnimSequence* Idle = Assets->Clip("CatSit")) Cats[I]->PlayAnimation(Idle, true);
+	}
+}
+
+int32 AKofteCrowd::NearestCat(const FVector& From, float MaxCm, FVector& OutPos) const
+{
+	int32 Best = INDEX_NONE;
+	double Near = MaxCm;
+	for (int32 I = 0; I < CatTracks.Num(); ++I)
+	{
+		const double D = FVector::Dist2D(CatTracks[I].Cur, From);
+		if (D < Near) { Near = D; Best = I; OutPos = CatTracks[I].Cur + FVector(0, 0, CatTracks[I].GroundZ + 25.0); }
+	}
+	return Best;
+}
+
+void AKofteCrowd::PetCat(int32 Index) { if (CatHappy.IsValidIndex(Index)) CatHappy[Index] = 3.5f; }
+
+void AKofteCrowd::OnEvent(const Kofte::FEvent& E)
+{
+	using Kofte::EEvent;
+	switch (E.Type)
+	{
+	case EEvent::CustomerEntered: if (AKoftePerson* P = FindVisitor(E.A)) P->Emote(EKofteFace::Smile, 2.5f); break;
+	case EEvent::OrderTaken: if (AKoftePerson* P = FindVisitor(E.A)) { P->Speak(1.6f); P->Emote(EKofteFace::Smile, 2.0f); } break;
+	case EEvent::OrderCompleted: if (AKoftePerson* P = FindVisitor(E.A)) { P->OneShot("Bow"); P->Emote(EKofteFace::Smile, 3.0f); } break;
+	case EEvent::ItemRejected: if (AKoftePerson* P = FindVisitor(E.A)) P->Emote(EKofteFace::Surprised, 2.5f); break;
+	case EEvent::Paid: if (AKoftePerson* P = FindVisitor(E.A)) P->OneShot(E.B >= 4 ? "Happy" : "Bow"); break;
+	case EEvent::CustomerLeftAngry: if (AKoftePerson* P = FindVisitor(E.A)) { P->OneShot("Angry"); P->Emote(EKofteFace::Angry, 5.0f); } break;
+	default: break;
+	}
+}

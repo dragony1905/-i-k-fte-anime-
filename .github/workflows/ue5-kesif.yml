@@ -1,7 +1,7 @@
 name: UE5 keşif
 
 # Unreal Engine 5.9 kaynak ağacını kurar, kaç derleme eylemi gerektiğini sayar ve yalnızca oyun modüllerini
-# gerçek Unreal derleyicisiyle derler. Motorun tamamını derlemez. (deneme 5)
+# gerçek Unreal derleyicisiyle derler. Motorun tamamını derlemez. (deneme 6)
 on:
   workflow_dispatch:
   push:
@@ -29,16 +29,13 @@ jobs:
         run: Tools/UE/ci/hazirla.sh
       - name: Eylemleri say (UHT dahil)
         run: |
-          cd /ue; source Engine/Build/BatchFiles/Linux/SetupEnvironment.sh -dotnet Engine/Build/BatchFiles/Linux
-          UBT="dotnet Engine/Binaries/DotNET/UnrealBuildTool/UnrealBuildTool.dll"
-          P="-Project=$GITHUB_WORKSPACE/CigKofteciSimulator.uproject"
-          time $UBT CigKofteciSimulatorEditor Linux Development $P -NoDebugInfo -WriteOutdatedActions=/tmp/editor.json 2>&1 | tail -30
-          time $UBT ShaderCompileWorker Linux Development -NoDebugInfo -WriteOutdatedActions=/tmp/scw.json 2>&1 | tail -8
-          python3 "$GITHUB_WORKSPACE/Tools/UE/ci/eylem_say.py" /tmp/editor.json /tmp/scw.json
+          U=$GITHUB_WORKSPACE/Tools/UE/ci/ubt.sh; P="-Project=$GITHUB_WORKSPACE/CigKofteciSimulator.uproject"
+          time $U CigKofteciSimulatorEditor Linux Development $P -NoDebugInfo -WriteOutdatedActions=/tmp/editor.json | tail -40
+          time $U ShaderCompileWorker Linux Development -NoDebugInfo -WriteOutdatedActions=/tmp/scw.json | tail -8
+          python3 Tools/UE/ci/eylem_say.py /tmp/editor.json /tmp/scw.json
           df -h / | tail -1
       - name: Oyun modüllerini gerçek Unreal ile derle
         run: |
-          cd /ue; source Engine/Build/BatchFiles/Linux/SetupEnvironment.sh -dotnet Engine/Build/BatchFiles/Linux
-          time dotnet Engine/Binaries/DotNET/UnrealBuildTool/UnrealBuildTool.dll CigKofteciSimulatorEditor Linux Development \
+          time Tools/UE/ci/ubt.sh CigKofteciSimulatorEditor Linux Development \
             -Project=$GITHUB_WORKSPACE/CigKofteciSimulator.uproject -NoDebugInfo -NoLink \
-            -Module=KofteCore+CigKofteciSimulator+CigKofteciSimulatorEditor 2>&1 | tail -60
+            -Module=KofteCore+CigKofteciSimulator+CigKofteciSimulatorEditor | tail -80

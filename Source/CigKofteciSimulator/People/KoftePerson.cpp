@@ -1,0 +1,154 @@
+#include "People/KoftePerson.h"
+#include "Core/KofteAssets.h"
+#include "People/KofteAnimInstance.h"
+#include "Components/CapsuleComponent.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/SkeletalMesh.h"
+#include "Engine/StaticMesh.h"
+
+AKoftePerson::AKoftePerson()
+{
+	PrimaryActorTick.bCanEverTick = false; // kalabalık yöneticisi günceller
+	Capsule = CreateDefaultSubobject<UCapsuleComponent>("Capsule");
+	Capsule->InitCapsuleSize(19.0f, 80.0f);
+	Capsule->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+	Capsule->SetCollisionObjectType(ECC_Pawn);
+	Capsule->SetCollisionResponseToAllChannels(ECR_Ignore);
+	Capsule->SetCollisionResponseToChannel(ECC_Pawn, ECR_Block);
+	Capsule->SetCanEverAffectNavigation(false);
+	RootComponent = Capsule;
+
+	Body = CreateDefaultSubobject<USkeletalMeshComponent>("Body");
+	Body->SetupAttachment(Capsule);
+	Body->SetRelativeLocationAndRotation(FVector(0, 0, -80), FRotator(0, -90, 0)); // model önü +Y, aktör önü +X
+	Body->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Body->SetAnimInstanceClass(UKofteAnimInstance::StaticClass());
+	Body->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::OnlyTickPoseWhenRendered;
+	Body->bEnableUpdateRateOptimizations = true; // uzaktakiler daha seyrek hesaplanır
+	Body->SetGenerateOverlapEvents(false);
+
+	Hand = CreateDefaultSubobject<UStaticMeshComponent>("Hand");
+	Hand->SetupAttachment(Body, "RightHand");
+	Hand->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Hand->SetVisibility(false);
+	Umbrella = CreateDefaultSubobject<UStaticMeshComponent>("Umbrella");
+	Umbrella->SetupAttachment(Capsule);
+	Umbrella->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Umbrella->SetVisibility(false);
+}
+
+void AKoftePerson::Become(int32 InKey, FName CharacterMesh)
+{
+	Key = InKey;
+	Current = EKofteAct::Stand;
+	OneShotLeft = 0.0f;
+	UKofteAssets* Assets = UKofteAssets::Get(this);
+	USkeletalMesh* Mesh = Assets ? Assets->Character(CharacterMesh) : nullptr;
+	if (!Mesh && Assets) Mesh = Assets->Character("SK_Player"); // müşteri modeli yoksa oyun yine çalışır
+	if (Body->GetSkeletalMeshAsset() != Mesh)
+	{
+		Body->SetSkeletalMeshAsset(Mesh);
+		FString Short = CharacterMesh.ToString();
+		Short.RemoveFromStart(TEXT("SK_"));
+		Face_.Init(Body, Mesh && Mesh->GetFName() == "SK_Player" ? TEXT("Player") : Short);
+		if (Mesh) HeightCm = FMath::Clamp(static_cast<float>(Mesh->GetImportedBounds().GetBox().GetSize().Z), 90.0f, 200.0f);
+	}
+	Anim = Cast<UKofteAnimInstance>(Body->GetAnimInstance());
+	if (Anim)
+	{
+		Anim->StopAction(0.0f);
+		Anim->SetCrowdPhase(static_cast<float>(InKey % 17) * 0.61f); // herkes aynı anda nefes almasın
+	}
+	if (Assets) Umbrella->SetStaticMesh(Assets->Mesh(FName(*FString::Printf(TEXT("SM_UmbrellaOpen%c"), TCHAR('A' + InKey % 3)))));
+	Hold(NAME_None);
+	Face_.Set(EKofteFace::Default);
+	SetActorHiddenInGame(false);
+	SetActorEnableCollision(true);
+}
+
+void AKoftePerson::Release()
+{
+	Key = -1;
+	SetActorHiddenInGame(true);
+	SetActorEnableCollision(false);
+}
+
+void AKoftePerson::Hold(FName MeshName)
+{
+	if (HeldName == MeshName) return;
+	HeldName = MeshName;
+	UKofteAssets* Assets = UKofteAssets::Get(this);
+	UStaticMesh* Mesh = MeshName.IsNone() || !Assets ? nullptr : Assets->Mesh(MeshName);
+	Hand->SetStaticMesh(Mesh);
+	Hand->SetVisibility(Mesh != nullptr);
+	// animations.json -> sockets.grip_r
+	Hand->SetRelativeLocationAndRotation(FVector(2.81, -6.21, -2.92), FRotationMatrix::MakeFromZ(FVector(-0.6, 0.0, -0.8)).Rotator());
+}
+
+void AKoftePerson::OneShot(FName Clip, float Blend)
+{
+	if (!Anim) return;
+	const bool bSeated = Current == EKofteAct::Sit || Current == EKofteAct::Eat;
+	if (bSeated) return; // otururken ayakta oynanan klipler kullanılmaz
+	Anim->Play(Clip, false, Blend);
+	OneShotLeft = 1.8f;
+}
+
+void AKoftePerson::Enter(EKofteAct Next)
+{
+	const bool bWasSeated = Current == EKofteAct::Sit || Current == EKofteAct::Eat;
+	const bool bSeat = Next == EKofteAct::Sit || Next == EKofteAct::Eat;
+	Current = Next;
+	if (!Anim) return;
+	if (bWasSeated && !bSeat) { Anim->Play("StandUp", false, 0.15f); return; }
+	switch (Next)
+	{
+	case EKofteAct::LookMenu: Anim->Play("LookMenu", true, 0.35f); break;
+	case EKofteAct::Talk: Anim->Play(Key % 2 ? "Talk1" : "Talk2", true, 0.3f); break;
+	case EKofteAct::Listen: Anim->Play("IdleLook", true, 0.4f); break;
+	case EKofteAct::Sit: bWasSeated ? Anim->Play("SitIdle", true, 0.3f) : Anim->Play("SitDown", false, 0.2f, 1.0f, "SitIdle"); break;
+	case EKofteAct::Eat: bWasSeated ? Anim->Play("SitEat", true, 0.3f) : Anim->Play("SitDown", false, 0.2f, 1.0f, "SitEat"); break;
+	case EKofteAct::Phone: Anim->Play("PhoneIdle", true, 0.4f); break;
+	case EKofteAct::Impatient: Anim->Play("WaitImpatient", true, 0.3f); break;
+	case EKofteAct::Cook: Anim->Play("WrapSpread", true, 0.3f); break;
+	case EKofteAct::Register: Anim->Play("CashRegister", true, 0.3f); break;
+	default: Anim->StopAction(0.3f); break;
+	}
+}
+
+void AKoftePerson::Act(const FKofteActing& S, float Dt)
+{
+	const FVector Now = GetActorLocation(), Goal = S.Pos + FVector(0, 0, 80);
+	const bool bJump = FVector::DistSquared2D(Now, Goal) > FMath::Square(250.0);
+	const float YawNow = static_cast<float>(GetActorRotation().Yaw);
+	const float Turn = bJump ? S.Yaw : YawNow + FMath::FindDeltaAngleDegrees(YawNow, S.Yaw) * (1.0f - FMath::Exp(-9.0f * Dt));
+	SetActorLocationAndRotation(Goal, FRotator(0, Turn, 0));
+
+	OneShotLeft -= Dt;
+	const bool bWalking = S.Speed > 0.12f;
+	const EKofteAct Want = bWalking && S.Act != EKofteAct::Carry ? EKofteAct::Stand : S.Act;
+	if (Want != Current && (OneShotLeft <= 0.0f || bWalking)) Enter(Want);
+	if (Anim)
+	{
+		Anim->SetMotion(S.Speed, false, S.Act == EKofteAct::Carry);
+		S.bLook ? Anim->LookAt(S.LookAt) : Anim->ClearLook();
+	}
+	const FVector Local = GetActorTransform().InverseTransformPosition(S.LookAt);
+	Face_.Gaze(S.bLook ? FVector2f(FMath::Clamp(static_cast<float>(-Local.Y / FMath::Max(80.0, Local.X)), -1.0f, 1.0f), 0.0f) : FVector2f::ZeroVector);
+	if (S.Act == EKofteAct::Talk) Face_.Talk(0.2f);
+	Face_.Set(S.Face);
+	Face_.Tick(Dt);
+
+	if (S.Act == EKofteAct::Eat) Hold("SM_DurumPaper");
+	else if (S.Act == EKofteAct::Phone && !bWalking) Hold("SM_PhoneHand");
+	else Hold(NAME_None);
+	if (Umbrella->IsVisible() != S.bUmbrella) Umbrella->SetVisibility(S.bUmbrella);
+	if (S.bUmbrella) Umbrella->SetRelativeLocation(FVector(14, 16, HeightCm * 0.62f - 80.0f)); // eli hizasında sap
+}
+
+FVector AKoftePerson::HeadLocation() const
+{
+	const bool bSeated = Current == EKofteAct::Sit || Current == EKofteAct::Eat;
+	return GetActorLocation() + FVector(0, 0, HeightCm - 80.0f + 14.0f - (bSeated ? 38.0f : 0.0f));
+}
