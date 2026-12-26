@@ -21,21 +21,21 @@ jobs:
       UE: /ue
       KOFTE_GECMISSIZ: '1'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Unreal'ı hazırla
         run: Tools/UE/ci/hazirla.sh
       - name: Eylemleri say (UHT dahil)
         run: |
-          cd /ue && source Engine/Build/BatchFiles/Linux/SetupEnvironment.sh -dotnet Engine/Build/BatchFiles/Linux || true
+          cd /ue; source Engine/Build/BatchFiles/Linux/SetupEnvironment.sh -dotnet Engine/Build/BatchFiles/Linux
           UBT="dotnet Engine/Binaries/DotNET/UnrealBuildTool/UnrealBuildTool.dll"
           P="-Project=$GITHUB_WORKSPACE/CigKofteciSimulator.uproject"
           time $UBT CigKofteciSimulatorEditor Linux Development $P -NoDebugInfo -WriteOutdatedActions=/tmp/editor.json 2>&1 | tail -30
           time $UBT ShaderCompileWorker Linux Development -NoDebugInfo -WriteOutdatedActions=/tmp/scw.json 2>&1 | tail -8
-          python3 Tools 2>/dev/null; python3 "$GITHUB_WORKSPACE/Tools/UE/ci/eylem_say.py" /tmp/editor.json /tmp/scw.json
+          python3 "$GITHUB_WORKSPACE/Tools/UE/ci/eylem_say.py" /tmp/editor.json /tmp/scw.json
           df -h / | tail -1
       - name: Oyun modüllerini gerçek Unreal ile derle
         run: |
-          cd /ue && source Engine/Build/BatchFiles/Linux/SetupEnvironment.sh -dotnet Engine/Build/BatchFiles/Linux || true
+          cd /ue; source Engine/Build/BatchFiles/Linux/SetupEnvironment.sh -dotnet Engine/Build/BatchFiles/Linux
           time dotnet Engine/Binaries/DotNET/UnrealBuildTool/UnrealBuildTool.dll CigKofteciSimulatorEditor Linux Development \
             -Project=$GITHUB_WORKSPACE/CigKofteciSimulator.uproject -NoDebugInfo -NoLink \
             -Module=KofteCore+CigKofteciSimulator+CigKofteciSimulatorEditor 2>&1 | tail -60

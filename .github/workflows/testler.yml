@@ -1,0 +1,58 @@
+name: Testler
+
+# Oyun çekirdeğinin gerçek testleri: iki derleyici, bellek/tanımsız davranış denetimi ve denge raporu.
+on:
+  push:
+    paths: ['Source/KofteCore/**', 'Tests/**', 'Tools/Kontrol/**', 'Content/Data/**', '.github/workflows/testler.yml']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: testler-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cekirdek:
+    name: Çekirdek (${{ matrix.ad }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { ad: clang, cxx: clang++, sanitize: 'OFF' }
+          - { ad: gcc, cxx: g++, sanitize: 'OFF' }
+          - { ad: sanitizer, cxx: clang++, sanitize: 'ON' }
+    steps:
+      - uses: actions/checkout@v5
+      - name: Derle
+        run: |
+          sudo apt-get install -y ninja-build >/dev/null
+          cmake -S Tests -B build -G Ninja -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DKOFTE_SANITIZE=${{ matrix.sanitize }}
+          ninja -C build
+      - name: Testleri çalıştır
+        run: set -o pipefail; ./build/kofte_tests | tee test_sonucu.txt
+      - name: Denge raporu
+        if: matrix.ad == 'clang'
+        run: ./build/kofte_denge 30 | tee denge_raporu.txt
+      - name: Özet
+        if: always()
+        run: |
+          { echo '### Çekirdek testleri (${{ matrix.ad }})'; echo '```'; tail -4 test_sonucu.txt; grep KALDI test_sonucu.txt || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: matrix.ad == 'clang' && always()
+        with:
+          name: test-raporu
+          path: |
+            test_sonucu.txt
+            denge_raporu.txt
+  veri:
+    name: Veri tutarlılığı
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Mahalle planı ve C++ tablosu aynı mı
+        run: python3 Tools/Kontrol/plan_to_cpp.py --denetle

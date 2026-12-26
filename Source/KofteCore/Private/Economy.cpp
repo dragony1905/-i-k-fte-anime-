@@ -51,13 +51,13 @@ float AcceptChance(FYen Price, FYen Fair, float PriceSense, float ReputationNorm
 	const float Perceived = static_cast<float>(Fair) * (0.84f + 0.32f * ReputationNorm + 0.10f * AmbianceNorm);
 	const float Ratio = static_cast<float>(Price) / std::max(1.0f, Perceived);
 	const float K = Lerp(5.0f, 13.0f, PriceSense);
-	return 1.0f / (1.0f + std::exp(K * (Ratio - 1.24f)));
+	return 1.0f / (1.0f + std::exp(K * (Ratio - 1.16f)));
 }
 
 float ValueFeeling(FYen Price, FYen Fair, float ReputationNorm)
 {
 	const float Ratio = static_cast<float>(Price) / (static_cast<float>(Fair) * (0.90f + 0.20f * ReputationNorm));
-	return Clamp01(1.0f - (Ratio - 0.70f) / 0.80f); // %70'i: 1, tam fiyat: ~0.63, 1.5 katı: 0
+	return Clamp01(1.0f - (Ratio - 0.75f) / 0.90f); // %75'i: 1, tam fiyat: ~0.72, 1.65 katı: 0
 }
 
 FYen Electricity(const std::array<int32_t, NumUpgrades>& Upgrades, float OpenHours, float TemperatureC)

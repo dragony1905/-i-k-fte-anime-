@@ -1,7 +1,14 @@
 // Bu dosya Tools/Kontrol/plan_to_cpp.py ile üretilir; elle değiştirme.
-// clang-format off
+#pragma once
 
-constexpr FNodeRow NodeRows[] = {
+namespace Kofte::Plan
+{
+struct FNodeRow { const char* Id; float X, Y; const char* Kind; };
+struct FEdgeRow { int A, B; bool bCross; };
+struct FSeatRow { const char* Id; float X, Y, Yaw; bool bBar; };
+struct FPointRow { float X, Y; };
+
+inline constexpr FNodeRow NodeRows[] = {
 	{"kn_bati", -44.000f, 4.100f, "kenar"},
 	{"kapi_market", -32.500f, 4.100f, "market"},
 	{"cw2_k", -26.300f, 4.100f, "yol"},
@@ -62,7 +69,7 @@ constexpr FNodeRow NodeRows[] = {
 	{"kaydirak", 39.500f, 23.200f, "oyun"},
 };
 
-constexpr FEdgeRow EdgeRows[] = {
+inline constexpr FEdgeRow EdgeRows[] = {
 	{0, 1, false},
 	{1, 2, false},
 	{2, 3, false},
@@ -127,8 +134,8 @@ constexpr FEdgeRow EdgeRows[] = {
 	{53, 56, false},
 };
 
-constexpr float ShopOriginX = 0.000f, ShopOriginY = 5.800f;
-constexpr FSeatRow SeatRows[] = {
+inline constexpr float ShopOriginX = 0.000f, ShopOriginY = 5.800f;
+inline constexpr FSeatRow SeatRows[] = {
 	{"T1A", -3.950f, 1.050f, 90.000f, false},
 	{"T1B", -2.650f, 1.050f, -90.000f, false},
 	{"T2A", -3.950f, 2.750f, 90.000f, false},
@@ -137,8 +144,9 @@ constexpr FSeatRow SeatRows[] = {
 	{"B2", 2.800f, 0.780f, 0.000f, true},
 	{"B3", 3.600f, 0.780f, 0.000f, true},
 };
-constexpr FPointRow QueueRows[] = {{1.600f, 3.450f}, {1.600f, 2.650f}, {1.350f, 1.850f}, {0.700f, 1.200f}};
-constexpr FPointRow PickupRow = {-0.400f, 3.450f};
-constexpr FPointRow MenuLookRow = {0.200f, 2.350f};
-constexpr FPointRow RegisterStaffRow = {1.600f, 5.300f};
-constexpr FPointRow WrapStandRow = {-1.100f, 5.350f};
+inline constexpr FPointRow QueueRows[] = {{1.600f, 3.450f}, {1.600f, 2.650f}, {1.350f, 1.850f}, {0.700f, 1.200f}};
+inline constexpr FPointRow PickupRow = {-0.400f, 3.450f};
+inline constexpr FPointRow MenuLookRow = {0.200f, 2.350f};
+inline constexpr FPointRow RegisterStaffRow = {1.600f, 5.300f};
+inline constexpr FPointRow WrapStandRow = {-1.100f, 5.350f};
+} // namespace Kofte::Plan

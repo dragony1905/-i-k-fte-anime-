@@ -1,16 +1,11 @@
 #include "Kofte/Neighborhood.h"
+#include "Generated/PlanData.h"
 #include <cstring>
 
 namespace Kofte
 {
 namespace
 {
-struct FNodeRow { const char* Id; float X, Y; const char* Kind; };
-struct FEdgeRow { int32_t A, B; bool bCross; };
-struct FSeatRow { const char* Id; float X, Y, Yaw; bool bBar; };
-struct FPointRow { float X, Y; };
-#include "Generated/PlanData.inl"
-
 float WrapDeg(float D) { while (D > 180.0f) D -= 360.0f; while (D < -180.0f) D += 360.0f; return D; }
 // yaw 0 = -Y; (dx,dy) yönüne bakan açı
 float YawOf(float Dx, float Dy) { return std::atan2(Dx, -Dy) * 180.0f / Pi; }
@@ -46,9 +41,9 @@ EAmount RollAmount(FRng& Rng, float Love)
 // ---------------------------------------------------------------- yürüme ağı
 FNavGraph::FNavGraph()
 {
-	for (const FNodeRow& R : NodeRows) Nodes.push_back({R.Id, {R.X, R.Y}, R.Kind});
+	for (const Plan::FNodeRow& R : Plan::NodeRows) Nodes.push_back({R.Id, {R.X, R.Y}, R.Kind});
 	Links.resize(Nodes.size());
-	for (const FEdgeRow& E : EdgeRows)
+	for (const Plan::FEdgeRow& E : Plan::EdgeRows)
 	{
 		const float L = (Node(E.A).At - Node(E.B).At).Len();
 		const float Cost = L * (E.bCross ? 1.15f : 1.0f);
@@ -189,7 +184,7 @@ void FNeighborhood::Generate(FRng& Rng)
 			R.AtNode = R.GoalNode = R.Home;
 			R.Body.Pos = G.Node(R.Home).At;
 			// Gurbetçiler yeni bir çiğ köfteciyi hemen duyar
-			R.Awareness = Type == EArchetype::TouristTR ? Rng.Range(0.55f, 0.9f) : Rng.Range(0.04f, 0.30f);
+			R.Awareness = Type == EArchetype::TouristTR ? Rng.Range(0.60f, 0.9f) : Rng.Range(0.10f, 0.40f);
 			Residents.push_back(std::move(R));
 		}
 	}
@@ -286,7 +281,7 @@ void FNeighborhood::BuildPlan(FResident& R, const FGameClock& Clock, FRng& Rng)
 	}
 	// Dışarıda yemek: haftalık sıklıktan günlük olasılık
 	const FArchetypeInfo& A = Info(R.Type);
-	const float PDay = Clamp01(A.VisitsPerWeek / 7.0f * 1.55f);
+	const float PDay = Clamp01(A.VisitsPerWeek / 7.0f * 1.7f);
 	const bool bCommuter = R.WorkNode == G.Find("istasyon") && !bWeekend;
 	if (!bCommuter && Rng.Chance(PDay)) Add(A.Hour1, 26.0f, 0, EActivity::EatOut, 0.0f);
 	if (Rng.Chance(PDay * (bCommuter ? 0.9f : 0.62f))) Add(A.Hour2, 30.0f, 0, EActivity::EatOut, 0.0f);

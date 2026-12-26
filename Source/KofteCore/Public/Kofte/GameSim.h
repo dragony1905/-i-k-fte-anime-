@@ -135,7 +135,7 @@ public:
 	ECommand Hire(size_t CandidateIndex);
 	ECommand Fire(size_t StaffIndex);
 	ECommand OpenBranch();
-	FYen BranchCost() const { return 2400000 + 1500000 * static_cast<FYen>(Branches.size()); }
+	FYen BranchCost() const { return 650000 + 450000 * static_cast<FYen>(Branches.size()); }
 	float AmbianceNorm() const;
 	int32_t SeatCount() const;
 	static FVec2 SeatPos(int32_t Seat, float* OutYaw = nullptr);

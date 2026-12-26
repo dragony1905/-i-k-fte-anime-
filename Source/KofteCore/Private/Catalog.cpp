@@ -42,26 +42,26 @@ constexpr FSupplierInfo Suppliers[NumSuppliers] = {
 };
 
 constexpr FUpgradeInfo Upgrades[NumUpgrades] = {
-	{"fridge", "Soğutmalı dolap", "Malzemeler daha geç bayatlar", 2, {68000, 190000, 0}, {2, 5, 0}, 2.6f},
-	{"counter", "Hazırlık tezgâhı", "Tepsi kapasitesi artar, kaplar daha büyük olur", 2, {54000, 160000, 0}, {2, 6, 0}, 0.0f},
-	{"sign", "Tabela", "Sokaktan geçenler dükkânı daha çok fark eder", 2, {48000, 175000, 0}, {2, 5, 0}, 1.4f},
-	{"aircon", "Klima", "Sıcakta ve soğukta müşteriler daha sabırlı olur", 1, {98000, 0, 0}, {3, 0, 0}, 7.5f},
-	{"seats", "Oturma alanı", "Yeni oturma yerleri açılır", 2, {60000, 145000, 0}, {3, 6, 0}, 0.0f},
-	{"register", "Dokunmatik kasa", "Müşteri kasada beklemeden öder", 1, {85000, 0, 0}, {4, 0, 0}, 0.4f},
-	{"kneader", "Yoğurma makinesi", "Çiğ köfte yoğurmak kısalır, kıvam hep tutar", 1, {130000, 0, 0}, {5, 0, 0}, 1.2f},
-	{"dishwasher", "Bulaşık makinesi", "Dükkân daha yavaş kirlenir", 1, {92000, 0, 0}, {4, 0, 0}, 2.8f},
-	{"speaker", "Ses sistemi", "Hafif müzik: ambiyans artar", 1, {32000, 0, 0}, {2, 0, 0}, 0.3f},
+	{"fridge", "Soğutmalı dolap", "Malzemeler daha geç bayatlar", 2, {32000, 84000, 0}, {2, 5, 0}, 2.6f},
+	{"counter", "Hazırlık tezgâhı", "Tepsi kapasitesi artar, kaplar daha büyük olur", 2, {26000, 72000, 0}, {2, 6, 0}, 0.0f},
+	{"sign", "Tabela", "Sokaktan geçenler dükkânı daha çok fark eder", 2, {24000, 78000, 0}, {2, 5, 0}, 1.4f},
+	{"aircon", "Klima", "Sıcakta ve soğukta müşteriler daha sabırlı olur", 1, {46000, 0, 0}, {3, 0, 0}, 7.5f},
+	{"seats", "Oturma alanı", "Yeni oturma yerleri açılır", 2, {30000, 68000, 0}, {3, 6, 0}, 0.0f},
+	{"register", "Dokunmatik kasa", "Müşteri kasada beklemeden öder", 1, {42000, 0, 0}, {4, 0, 0}, 0.4f},
+	{"kneader", "Yoğurma makinesi", "Çiğ köfte yoğurmak kısalır, kıvam hep tutar", 1, {64000, 0, 0}, {5, 0, 0}, 1.2f},
+	{"dishwasher", "Bulaşık makinesi", "Dükkân daha yavaş kirlenir", 1, {44000, 0, 0}, {4, 0, 0}, 2.8f},
+	{"speaker", "Ses sistemi", "Hafif müzik: ambiyans artar", 1, {16000, 0, 0}, {2, 0, 0}, 0.3f},
 };
 
 constexpr FDecorInfo Decors[NumDecor] = {
-	{"kilim", "Anadolu kilimi", 24000, 9.0f, 0.0f, 4.0f},
-	{"mosaic", "Mozaik lamba", 32000, 10.0f, 1.0f, 6.0f},
-	{"luckycat", "Şans kedisi", 9000, 0.0f, 8.0f, 2.0f},
-	{"baglama", "Duvar bağlaması", 28000, 11.0f, 0.0f, 3.0f},
-	{"iznik", "İznik tabakları", 21000, 9.0f, 1.0f, 2.0f},
-	{"plants", "Saksı bitkileri", 8000, 1.0f, 3.0f, 6.0f},
-	{"copper", "Bakır takımı", 18000, 8.0f, 0.0f, 3.0f},
-	{"lanterns", "Kâğıt fenerler", 14000, 0.0f, 9.0f, 5.0f},
+	{"kilim", "Anadolu kilimi", 15000, 9.0f, 0.0f, 4.0f},
+	{"mosaic", "Mozaik lamba", 19000, 10.0f, 1.0f, 6.0f},
+	{"luckycat", "Şans kedisi", 6000, 0.0f, 8.0f, 2.0f},
+	{"baglama", "Duvar bağlaması", 17000, 11.0f, 0.0f, 3.0f},
+	{"iznik", "İznik tabakları", 13000, 9.0f, 1.0f, 2.0f},
+	{"plants", "Saksı bitkileri", 5000, 1.0f, 3.0f, 6.0f},
+	{"copper", "Bakır takımı", 11000, 8.0f, 0.0f, 3.0f},
+	{"lanterns", "Kâğıt fenerler", 9000, 0.0f, 9.0f, 5.0f},
 };
 
 constexpr FCampaignInfo Campaigns[NumCampaigns] = {

@@ -30,7 +30,7 @@ son
 baslik "İkili bağımlılıklar"
 mapfile -t HARIC < <(grep -v '^#' "$GITHUB_WORKSPACE/Tools/UE/ci/bagimlilik_haric.txt" | sed '/^$/d;s/^/--exclude=/')
 chmod +x Engine/Build/BatchFiles/Linux/*.sh Engine/Binaries/DotNET/GitDependencies/linux-x64/GitDependencies
-Engine/Build/BatchFiles/Linux/GitDependencies.sh --force --no-cache --threads=24 "${HARIC[@]}" | tail -3
+Engine/Build/BatchFiles/Linux/GitDependencies.sh --force --no-cache --threads=24 "${HARIC[@]}" 2>&1 | tr "\r" "\n" | tail -2
 du -sh --exclude=.git . | tail -1
 son
 
@@ -46,7 +46,7 @@ find "$GITHUB_WORKSPACE" -path '*/.git' -prune -o -type f -print0 | xargs -0 tou
 baslik "UnrealBuildTool"
 # Parça parça derlemede eylem geçmişi makineler arasında taşınmaz; güncellik yalnızca tarih ve içerikten anlaşılsın.
 python3 "$GITHUB_WORKSPACE/Tools/UE/ci/ubt_yamasi.py" "$UE"
-source Engine/Build/BatchFiles/Linux/SetupEnvironment.sh -dotnet Engine/Build/BatchFiles/Linux || true
+set +u; source Engine/Build/BatchFiles/Linux/SetupEnvironment.sh -dotnet Engine/Build/BatchFiles/Linux; set -u
 dotnet build Engine/Source/Programs/UnrealBuildTool/UnrealBuildTool.csproj -c Development -v quiet 2>&1 | tail -4
 son
 df -h / | tail -1

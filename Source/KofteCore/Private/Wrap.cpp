@@ -179,7 +179,7 @@ ECookResult FWrapBuild::Roll(float Progress, float Lateral, float Pressure, floa
 	TightSum += P * Move;
 	Skew += std::fabs(Lateral);
 	// Lavaş fazla dolu, bayat ya da çok bastırılıyorsa yırtılır.
-	const float Load = FillRatio() * (0.55f + 0.75f * P) * Lerp(1.45f, 1.0f, LavashFresh) * (1.0f + 0.20f * SmoothStep(1.2f, 3.0f, Speed));
+	const float Load = FillRatio() * (0.55f + 0.75f * P) * Lerp(1.7f, 1.0f, LavashFresh) * (1.0f + 0.20f * SmoothStep(1.2f, 3.0f, Speed));
 	Damage += std::max(0.0f, Load - 1.22f) * Move * 2.6f;
 	if (Damage >= 1.0f) { StageV = EWrapStage::Torn; return ECookResult::Torn; }
 	if (RollT >= 0.999f) { RollT = 1.0f; StageV = EWrapStage::Rolled; }

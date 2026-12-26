@@ -19,7 +19,7 @@ struct KOFTECORE_API FGameClock
 {
 	int32_t Day = 1;          // 1. gün = 1 Nisan (kiraz çiçeği zamanı)
 	double Minute = 6 * 60;   // gün içi dakika
-	float MinutesPerSecond = 1.0f; // 1 gerçek saniye = 1 oyun dakikası
+	float MinutesPerSecond = 1.5f; // 1 gerçek saniye = 1.5 oyun dakikası: 12 saatlik mesai 8 dakika sürer
 
 	void Advance(float RealSeconds) { Minute += static_cast<double>(RealSeconds) * MinutesPerSecond; }
 	int32_t DayOfYear() const;   // 1..365

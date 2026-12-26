@@ -130,7 +130,7 @@ public:
 	std::vector<FResident> Residents;
 	std::vector<FCat> Cats;
 	FTrain Train;
-	template <class Ar> void Serialize(Ar& A) { A & Residents & Cats & Train; }
+	template <class Ar> void Serialize(Ar& A) { A & Residents & Cats & Train & ChatTick; }
 
 private:
 	void BuildPlan(FResident& R, const FGameClock& Clock, FRng& Rng);
