@@ -172,7 +172,7 @@ float ring = sin((d - t * 0.48) * 58.0) * smoothstep(0.09, 0.0, abs(d - t * 0.48
 n.xy = lerp(n.xy, o / d * ring * 0.55 * Rain, puddle);
 Normal = normalize(n);
 c = min(c, 1.0);
-Glow = c * fill_ * lerp(1.0, ORM.r, 0.6) * (1.0 - 0.75 * Metal);
+Glow = c * fill_ * lerp(1.0, ORM.r, 0.6) * (1.0 - 0.30 * Metal);
 Ao *= sky_;
 return c;)"), CMOT_Float3,
 			{{"BC", Bc}, {"VC", Vc}, {"Base", Base}, {"UseVc", UseVc}, {"N", N}, {"ORM", Orm}, {"RoughK", Rough}, {"MetalK", G.Scalar(TEXT("Metal"), 1.0f)}, {"NormalK", G.Scalar(TEXT("NormalStrength"), 1.0f)},
@@ -220,9 +220,9 @@ float3 cell = floor(WP / float3(270.0, 270.0, 285.0));
 float h = frac(sin(dot(cell, float3(12.9898, 78.233, 37.719))) * 43758.5453);
 float on = lerp(1.0, step(0.38, h) * (0.55 + 0.45 * frac(h * 7.0)), Windows);
 float level = lerp(Lit, 1.0, Night) * on;
-Glow = c * Emissive * level;
+Glow = c * Emissive * 0.62 * level * Expo;
 return c * lerp(1.0, 0.25, Windows);)"), CMOT_Float3,
-			{{"BC", Bc}, {"VC", Vc}, {"Base", Base}, {"UseVc", UseVc}, {"WP", Wp}, {"Windows", G.Scalar(TEXT("Windows"), 0.0f)}, {"Night", G.World(TEXT("Night"))}, {"Lit", G.Scalar(TEXT("Lit"), 0.3f)}, {"Emissive", G.Scalar(TEXT("Emissive"), 3.0f)}},
+			{{"BC", Bc}, {"VC", Vc}, {"Base", Base}, {"UseVc", UseVc}, {"WP", Wp}, {"Windows", G.Scalar(TEXT("Windows"), 0.0f)}, {"Night", G.World(TEXT("Night"))}, {"Expo", G.World(TEXT("Expo"))}, {"Lit", G.Scalar(TEXT("Lit"), 0.3f)}, {"Emissive", G.Scalar(TEXT("Emissive"), 3.0f)}},
 			{{"Glow", CMOT_Float3}});
 		G.To(E, TEXT("return"), MP_BaseColor);
 		G.To(E, TEXT("Glow"), MP_EmissiveColor);
@@ -257,9 +257,10 @@ UMaterial* FKofteMaterials::Skin(const TCHAR* Name, bool bFace)
 	UMaterialExpression* Wp = G.Node<UMaterialExpressionWorldPosition>();
 	const FString Soft = FString(RoomCode) + TEXT(R"(
 c *= Tone.rgb;
+float amb_ = dot(Horizon.rgb, 0.3333);
 float3 v = normalize(Cam - WP);
 float rim = pow(1.0 - saturate(dot(v, WN)), 3.2);
-Glow = c * (Horizon.rgb * 0.14 * sky_ + fill_ * 0.9 + 0.012) + (Horizon.rgb * 0.10 * sky_ + fill_ * 0.18 + SunC.rgb * 0.10 * saturate(dot(WN, SunD.xyz) + 0.35) * sky_) * rim;
+Glow = c * (float3(1.0, 0.90, 0.80) * amb_ * 0.20 * sky_ + fill_ * 0.9 + 0.012) + (Horizon.rgb * 0.10 * sky_ + fill_ * 0.18 + SunC.rgb * 0.10 * saturate(dot(WN, SunD.xyz) + 0.35) * sky_) * rim;
 Ao = sky_;
 return c;)");
 	UMaterialExpression* Pn = G.Node<UMaterialExpressionPixelNormalWS>();
@@ -279,8 +280,16 @@ float3 c = Uv.y > 0.741 ? Mouth.rgb : lerp(Eyes.rgb, Iris.rgb * shade, Iris.a * 
 	else
 	{
 		auto* Bc = G.Tex(TEXT("BC"), White, Uv);
-		In.Append({{"BC", Bc}, {"Base", G.Vector(TEXT("Base"), FLinearColor::White)}});
-		E = G.Hlsl(TEXT("Karakter"), TEXT("float3 c = BC.rgb * Base.rgb;") + Soft, CMOT_Float3, In, {{"Glow", CMOT_Float3}, {"Ao", CMOT_Float1}});
+		In.Append({{"BC", Bc}, {"Base", G.Vector(TEXT("Base"), FLinearColor::White)}, {"Hue", G.Scalar(TEXT("Hue"), 0.0f)}});
+		E = G.Hlsl(TEXT("Karakter"), TEXT(R"(
+float3 c = BC.rgb * Base.rgb;
+// Ten rengi dışındaki kumaşların tonu kayar (Hue: radyan); böylece aynı model sokakta ikiz gibi durmaz
+float ten_ = saturate((c.r - c.g) * 14.0) * saturate((c.g - c.b) * 14.0) * step(0.30, c.r) * step(c.r - c.b, 0.62);
+float cs_ = cos(Hue), sn_ = sin(Hue);
+float3 k_ = float3(0.57735, 0.57735, 0.57735);
+float3 h_ = c * cs_ + cross(k_, c) * sn_ + k_ * dot(k_, c) * (1.0 - cs_);
+c = lerp(saturate(h_), c, ten_);
+)") + Soft, CMOT_Float3, In, {{"Glow", CMOT_Float3}, {"Ao", CMOT_Float1}});
 		G.To(G.Tex(TEXT("N"), FlatNormal, Uv), TEXT("RGB"), MP_Normal);
 		auto* Orm = G.Tex(TEXT("ORM"), WhiteOrm, Uv);
 		auto* R = G.Hlsl(TEXT("Pürüz"), TEXT("Metal = O.b * MetalK; return O.g * RoughK;"), CMOT_Float1, {{"O", Orm}, {"RoughK", G.Scalar(TEXT("Rough"), 1.0f)}, {"MetalK", G.Scalar(TEXT("Metal"), 1.0f)}}, {{"Metal", CMOT_Float1}});
@@ -420,7 +429,7 @@ bool FKofteMaterials::BuildAll(const FString& RawDir)
 	Params = NewObject<UMaterialParameterCollection>(KofteImport::NewPackage(TEXT("Materials"), TEXT("MPC_Kofte")), TEXT("MPC_Kofte"), RF_Public | RF_Standalone);
 	auto S = [this](const TCHAR* N, float V) { FCollectionScalarParameter P; P.ParameterName = N; P.DefaultValue = V; Params->ScalarParameters.Add(P); };
 	auto V = [this](const TCHAR* N, const FLinearColor& C) { FCollectionVectorParameter P; P.ParameterName = N; P.DefaultValue = C; Params->VectorParameters.Add(P); };
-	S(TEXT("Night"), 0); S(TEXT("Wetness"), 0); S(TEXT("Puddle"), 0); S(TEXT("Rain"), 0); S(TEXT("Wind"), 0.25f); S(TEXT("Cloud"), 0.35f);
+	S(TEXT("Night"), 0); S(TEXT("Wetness"), 0); S(TEXT("Puddle"), 0); S(TEXT("Rain"), 0); S(TEXT("Wind"), 0.25f); S(TEXT("Cloud"), 0.35f); S(TEXT("Expo"), 1.0f);
 	V(TEXT("Zenith"), FLinearColor(0.075f, 0.235f, 0.62f)); V(TEXT("Horizon"), FLinearColor(0.47f, 0.70f, 0.93f)); V(TEXT("SunDir"), FLinearColor(0.4f, 0.5f, 0.77f, 0)); V(TEXT("SunColor"), FLinearColor(1, 0.95f, 0.85f));
 	V(TEXT("Room"), FLinearColor(0.5f, 0.42f, 0.34f, 1.0f));
 	V(TEXT("CloudLit"), FLinearColor::White); V(TEXT("CloudShade"), FLinearColor(0.5f, 0.6f, 0.78f));

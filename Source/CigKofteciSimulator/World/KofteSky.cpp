@@ -164,11 +164,12 @@ void AKofteSky::Tick(float Dt)
 	const bool bLumen = GetWorld()->GetFeatureLevel() >= ERHIFeatureLevel::SM5 && Gi && Gi->GetInt() != 0;
 	const bool bLamps = Shop && Shop->LightsOn();
 	FLinearColor Room = FMath::Lerp(FLinearColor(0.020f, 0.026f, 0.050f), FLinearColor(0.30f, 0.29f, 0.27f), S.Daylight * (1.0f - 0.45f * Grey));
-	if (bLamps) Room += FLinearColor(0.40f, 0.285f, 0.175f);
+	if (bLamps) Room += FLinearColor(0.46f, 0.335f, 0.21f) * FMath::Lerp(1.15f, 0.9f, S.Daylight);
 	Room *= FMath::Pow(2.0f, -Ev); // pozlama gece açılır, içerisi hep aynı parlaklıkta görünsün
 	Room.A = bLumen ? 0.0f : 1.0f;
 
 	SkyLight->SetIntensity(FMath::Lerp(1.15f, 1.0f, S.Daylight));
+	SkyLight->SetLightColor(FLinearColor(1.0f, 0.90f, 0.78f)); // gölgeler masmavi olmasın
 	if (!SkyLight->IsRealTimeCaptureEnabled() && (CaptureIn -= Dt) <= 0.0f)
 	{
 		CaptureIn = 12.0f;
@@ -193,6 +194,7 @@ void AKofteSky::Tick(float Dt)
 		M->SetScalarParameterValue("Rain", Rain);
 		M->SetScalarParameterValue("Wind", Wind);
 		M->SetScalarParameterValue("Cloud", Cloud);
+		M->SetScalarParameterValue("Expo", FMath::Pow(2.0f, -FMath::Max(Ev, 0.0f)));
 		M->SetVectorParameterValue("Room", Room);
 		M->SetVectorParameterValue("Zenith", Zenith);
 		M->SetVectorParameterValue("Horizon", Horizon);

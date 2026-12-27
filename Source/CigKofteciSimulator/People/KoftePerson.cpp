@@ -6,6 +6,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "Dom/JsonObject.h"
 #include "Engine/SkeletalMesh.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "Engine/StaticMesh.h"
 
 // Bütün kişiler aynı iskeleti paylaşır; boy farkı Data/characters.json içindeki ölçekle verilir
@@ -64,6 +65,7 @@ void AKoftePerson::Become(int32 InKey, FName CharacterMesh)
 	if (!Mesh && Assets) Mesh = Assets->Character("SK_Player"); // müşteri modeli yoksa oyun yine çalışır
 	if (Body->GetSkeletalMeshAsset() != Mesh)
 	{
+		Body->EmptyOverrideMaterials(); // önceki kişinin yüzü ve kumaşı kalmasın
 		Body->SetSkeletalMeshAsset(Mesh);
 		FString Short = CharacterMesh.ToString();
 		Short.RemoveFromStart(TEXT("SK_"));
@@ -71,6 +73,12 @@ void AKoftePerson::Become(int32 InKey, FName CharacterMesh)
 		const float Scale = CharacterScale(CharacterMesh);
 		Body->SetRelativeScale3D(FVector(Scale));
 		if (Mesh) HeightCm = FMath::Clamp(static_cast<float>(Mesh->GetImportedBounds().GetBox().GetSize().Z), 90.0f, 200.0f) * Scale;
+	}
+	// Kumaş tonu kişiye göre: aynı model farklı renk giyer
+	for (int32 I = 0; Mesh && I < Mesh->GetMaterials().Num(); ++I)
+	{
+		if (!Mesh->GetMaterials()[I].ImportedMaterialSlotName.ToString().EndsWith(TEXT("_Body"))) continue;
+		if (UMaterialInstanceDynamic* Cloth = Body->CreateDynamicMaterialInstance(I)) Cloth->SetScalarParameterValue("Hue", InKey % 4 == 0 ? 0.0f : 0.38f * FMath::Sin(static_cast<float>(InKey) * 2.4f));
 	}
 	Anim = Cast<UKofteAnimInstance>(Body->GetAnimInstance());
 	if (Anim)

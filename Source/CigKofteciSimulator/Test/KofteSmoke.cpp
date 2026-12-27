@@ -47,6 +47,7 @@ const FShot Shots[] = {
 	{TEXT("dukkan_icerisi"), 13.0f, 0.3f, 0.0f, {-3.9f, 6.5f, 1.9f}, {1.2f, 11.2f, 1.1f}, 78.0f},
 	{TEXT("cadde_aksam"), 18.05f, 0.35f, 0.0f, {-9.0f, -2.6f, 1.8f}, {6.0f, 4.6f, 2.4f}, 62.0f},
 	{TEXT("dukkan_aksam"), 18.45f, 0.3f, 0.0f, {-3.4f, -3.2f, 1.7f}, {0.2f, 6.2f, 1.9f}, 60.0f},
+	{TEXT("cadde_gece"), 21.3f, 0.2f, 0.0f, {-11.0f, -2.2f, 1.7f}, {6.0f, 3.6f, 2.1f}, 64.0f},
 	{TEXT("yagmur"), 16.5f, 0.95f, 0.8f, {-12.0f, 0.2f, 1.7f}, {4.0f, 4.0f, 1.8f}, 60.0f},
 	{TEXT("kedi_araligi"), 11.0f, 0.3f, 0.0f, {9.0f, 8.0f, 1.6f}, {9.0f, 30.0f, 2.2f}, 60.0f},
 	{TEXT("kus_bakisi"), 14.0f, 0.3f, 0.0f, {-34.0f, -30.0f, 26.0f}, {0.0f, 10.0f, 0.0f}, 55.0f}};
@@ -321,6 +322,27 @@ void AKofteSmoke::Tick(float Dt)
 			Check(TEXT("kalabalik"), Crowd->People().Num() > 3, FString::Printf(TEXT("%d aktor, %d etkin"), Crowd->People().Num(), Alive));
 			Next(10);
 		}
+		else if (K == 12) // yakın plan: yüz, saç, kumaş
+		{
+			Sky->Freeze(10.2f, 0.3f, 0.0f);
+			const APawn* Me = PC->GetPawn();
+			const FVector Head = Me->GetActorLocation() + FVector(0, 0, 58), Front = Me->GetActorForwardVector();
+			Director->Shot(Head + Front * 105.0 + FVector(Front.Y, -Front.X, 0) * 38.0 + FVector(0, 0, 6), Head, 42.0f);
+			PC->SetViewTarget(Director);
+			Next(30);
+		}
+		else if (K == 13) { Shoot(TEXT("oyuncu_yakin")); Next(4); }
+		else if (K == 14) // telefonda görünecek dokunmatik düzen
+		{
+			Director->Release();
+			Sky->Unfreeze();
+			PC->SetViewTarget(PC->GetPawn());
+			PC->bTouch = true;
+			Next(24);
+		}
+		else if (K == 15) { Shoot(TEXT("dokunmatik")); Next(4); }
+		else if (K == 16) { PC->OpenKitchen(EKofteBoard::Wrap); PC->Kitchen()->LayLavash(); Next(24); }
+		else if (K == 17) { Shoot(TEXT("dokunmatik_tezgah")); Next(4); }
 		else Finish();
 	}
 }

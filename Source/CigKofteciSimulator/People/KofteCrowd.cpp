@@ -7,6 +7,7 @@
 #include "Components/SkeletalMeshComponent.h"
 #include "Engine/SkeletalMesh.h"
 #include "Engine/World.h"
+#include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
 #include "Engine/Texture2D.h"
@@ -242,12 +243,51 @@ void AKofteCrowd::Tick(float Dt)
 		if (Score < 9000.0) List.Add({T.Key, Score});
 	}
 	List.Sort([](const FCandidate& A, const FCandidate& B) { return A.Score < B.Score; });
+	// Aynı modelden iki kişi yan yana belirmesin: yeni görünecek olan, yakında ikizi varsa bekler
+	auto Model = [&S](int32 Key) { return Key >= StaffKey ? -1 : static_cast<int32>(S.Town.Residents[static_cast<size_t>(Key)].Type); };
+	TArray<TPair<int32, FVector>, TInlineAllocator<64>> Chosen;
+	List.RemoveAll([&](const FCandidate& C)
+	{
+		const int32 M = Model(C.Key);
+		const FVector P = Tracks[C.Key].Cur;
+		if (M >= 0 && !Visiting.Contains(C.Key) && !Find(C.Key))
+		{
+			int32 Twins = 0;
+			for (const TPair<int32, FVector>& O : Chosen) if (O.Key == M) { if (FVector::Dist2D(O.Value, P) < 1400.0) return true; ++Twins; }
+			if (Twins >= 3) return true;
+		}
+		Chosen.Emplace(M, P);
+		return false;
+	});
 	if (List.Num() > Budget) List.SetNum(Budget);
 	TSet<int32> Keep;
 	for (const FCandidate& C : List) Keep.Add(C.Key);
 	for (AKoftePerson* P : Pool) if (P && P->Key >= 0 && !Keep.Contains(P->Key)) P->Release();
 
 	const float Alpha = Game->Alpha();
+	// Yürüyenler birbirinin ve oyuncunun içinden geçmez: yalnızca görüntü, hafifçe yana kayar
+	const APawn* Me = UGameplayStatics::GetPlayerPawn(this, 0);
+	for (const FCandidate& C : List)
+	{
+		FTrack& T = Tracks[C.Key];
+		FVector2D Want = FVector2D::ZeroVector;
+		if (T.Speed > 0.15f)
+		{
+			const FVector2D P(FMath::Lerp(T.Prev, T.Cur, static_cast<double>(Alpha)));
+			auto Avoid = [&Want, &P, &T](const FVector2D& Other, double Room, double Share)
+			{
+				FVector2D D = P - Other;
+				double L = D.Size();
+				if (L > Room) return;
+				if (L < 4.0) { D = FVector2D(-FMath::Sin(FMath::DegreesToRadians(T.CurYaw)), FMath::Cos(FMath::DegreesToRadians(T.CurYaw))); L = 1.0; } // tam üst üste: sağına
+				Want += D / L * (Room - FMath::Min(L, Room)) * Share;
+			};
+			for (const FCandidate& O : List) if (O.Key != C.Key) { const FTrack& U = Tracks[O.Key]; Avoid(FVector2D(FMath::Lerp(U.Prev, U.Cur, static_cast<double>(Alpha))), 62.0, U.Speed > 0.15f ? 0.55 : 1.0); }
+			if (Me) Avoid(FVector2D(Me->GetActorLocation()), 66.0, 1.0);
+			Want = Want.GetClampedToMaxSize(60.0);
+		}
+		T.Push = FMath::Vector2DInterpTo(T.Push, Want, Dt, 5.0f);
+	}
 	for (const FCandidate& C : List)
 	{
 		FTrack& T = Tracks[C.Key];
@@ -272,6 +312,7 @@ void AKofteCrowd::Tick(float Dt)
 		AKoftePerson* P = Acquire(C.Key, Mesh);
 		if (!P) continue;
 		A.Pos = FMath::Lerp(T.Prev, T.Cur, static_cast<double>(Alpha));
+		A.Pos += FVector(T.Push, 0.0);
 		const double OldZ = P->GetActorLocation().Z - 80.0;
 		A.Pos.Z = FMath::Abs(OldZ - T.GroundZ) > 60.0 ? T.GroundZ : FMath::FInterpTo(OldZ, static_cast<double>(T.GroundZ), static_cast<double>(Dt), 14.0);
 		A.Yaw = T.PrevYaw + FMath::FindDeltaAngleDegrees(T.PrevYaw, T.CurYaw) * Alpha;

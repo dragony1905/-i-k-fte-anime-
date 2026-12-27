@@ -29,7 +29,7 @@ public:
 	static constexpr int32 StaffKey = 1000;
 
 private:
-	struct FTrack { FVector Prev = FVector::ZeroVector, Cur = FVector::ZeroVector; float PrevYaw = 0.0f, CurYaw = 0.0f, Speed = 0.0f, GroundZ = 0.0f, GroundIn = 0.0f; bool bSeen = false; };
+	struct FTrack { FVector Prev = FVector::ZeroVector, Cur = FVector::ZeroVector; float PrevYaw = 0.0f, CurYaw = 0.0f, Speed = 0.0f, GroundZ = 0.0f, GroundIn = 0.0f; bool bSeen = false; FVector2D Push = FVector2D::ZeroVector; };
 	void BeforeStep();
 	void AfterStep();
 	void Reset();

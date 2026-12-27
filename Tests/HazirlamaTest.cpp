@@ -189,3 +189,28 @@ TEST(hazirlama, ag_gecerli)
 		}
 	}
 }
+
+TEST(hazirlama, kofte_tabakasi_kenari_yumusak)
+{
+	FRng R(5);
+	FWrapBuild W;
+	GoodFill(W, R);
+	const FLavashSurface S(0.0f, 0.0f, W.FillVolume(), 0.0f);
+	FMeshBuffers F;
+	BuildFillMesh(W, S, F);
+	CHECK(F.Indices.size() > 300 && F.Indices.size() % 3 == 0);
+	CHECK(F.Positions.size() == F.Normals.size() && F.Positions.size() == F.UVs.size());
+	int Down = 0, Corner = 0;
+	for (size_t I = 0; I + 2 < F.Indices.size(); I += 3)
+	{
+		CHECK(F.Indices[I] < F.Positions.size() && F.Indices[I + 1] < F.Positions.size() && F.Indices[I + 2] < F.Positions.size());
+		const FVec3 A = F.Positions[F.Indices[I]], U = F.Positions[F.Indices[I + 1]] - A, V = F.Positions[F.Indices[I + 2]] - A;
+		if (U.X * V.Y - U.Y * V.X < -1e-6f) ++Down; // düz lavaşta her üçgen yukarı bakmalı
+	}
+	for (const FVec3& N : F.Normals) CHECK(std::fabs(N.X * N.X + N.Y * N.Y + N.Z * N.Z - 1.0f) < 0.01f);
+	// kenar noktaları hücre köşelerine (tam ya da yarım cm) yapışmaz: basamak görünmez
+	int Rim = 0;
+	for (const FVec3& P : F.Positions) if (P.Z < 0.0501f) { ++Rim; const float Fx = std::fabs(P.X * 2.0f - std::round(P.X * 2.0f)), Fy = std::fabs(P.Y * 2.0f - std::round(P.Y * 2.0f)); Corner += Fx < 0.005f && Fy < 0.005f; }
+	CHECK(Down == 0);
+	CHECK(Rim > 40 && Corner * 5 < Rim);
+}
