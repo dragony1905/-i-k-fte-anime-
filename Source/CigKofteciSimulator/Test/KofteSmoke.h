@@ -16,6 +16,7 @@ class CIGKOFTECISIMULATOR_API AKofteSmoke : public AActor
 
 public:
 	AKofteSmoke();
+	virtual void BeginPlay() override;
 	virtual void Tick(float Dt) override;
 
 private:
@@ -27,7 +28,7 @@ private:
 	int32 CountPhotos() const;
 	bool Serve(); // bekleyen müşterinin ürününü gerçek tezgâh sınıfıyla hazırlar
 	int32 Step = 0, Passed = 0, Failed = 0, Served = 0, Wait = 0;
-	bool ShotServe = false;
+	bool ShotServe = false, bShort = false;
 	double Began = 0.0, StepBegan = 0.0;
 	FString Report;
 	TArray<FString> Shots;

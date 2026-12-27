@@ -23,7 +23,9 @@
 #include "HAL/FileManager.h"
 #include "HAL/PlatformMisc.h"
 #include "Kismet/GameplayStatics.h"
+#include "Misc/CommandLine.h"
 #include "Misc/FileHelper.h"
+#include "Misc/Parse.h"
 #include "Misc/Paths.h"
 #include "RHIStats.h"
 #include "TextureResource.h"
@@ -54,6 +56,8 @@ const FShot Shots[] = {
 } // namespace
 
 AKofteSmoke::AKofteSmoke() { PrimaryActorTick.bCanEverTick = true; }
+
+void AKofteSmoke::BeginPlay() { Super::BeginPlay(); bShort = FParse::Param(FCommandLine::Get(), TEXT("KofteKisa")); }
 
 int32 AKofteSmoke::CountPhotos() const
 {
@@ -248,6 +252,7 @@ void AKofteSmoke::Tick(float Dt)
 	{
 		const int32 K = (Step - 3) / 2;
 		const FShot& X = ::Shots[K];
+		if (bShort && K % 5 != 0) { ++Step; return; } // -KofteKisa: yalnızca gündüz ve gece caddesi (ağır çizici denemeleri için)
 		if ((Step - 3) % 2 == 0)
 		{
 			Sky->Freeze(X.Hour, X.Cloud, X.Rain);
@@ -261,6 +266,7 @@ void AKofteSmoke::Tick(float Dt)
 	{
 		const int32 K = Step - 3 - static_cast<int32>(UE_ARRAY_COUNT(::Shots)) * 2;
 		FGameSim& S = G->Sim();
+		if (bShort) { Finish(); return; }
 		if (K == 0) { Director->Release(); Sky->Unfreeze(); PC->SetViewTarget(PC->GetPawn()); G->Speed = 1.0f; Shoot(TEXT("oyuncu_arkadan")); Next(4); }
 		else if (K == 1) // sabah hazırlığı: malzeme siparişi ve açılış
 		{

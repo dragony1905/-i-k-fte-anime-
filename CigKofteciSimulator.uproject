@@ -11,7 +11,8 @@
 	],
 	"Plugins": [
 		{ "Name": "EnhancedInput", "Enabled": true },
-		{ "Name": "ProceduralMeshComponent", "Enabled": true }
+		{ "Name": "ProceduralMeshComponent", "Enabled": true },
+		{ "Name": "AndroidPermission", "Enabled": true, "PlatformAllowList": [ "Android" ] }
 	],
 	"TargetPlatforms": [ "Windows", "Linux", "Android", "IOS", "Wasm" ]
 }
