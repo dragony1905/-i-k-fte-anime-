@@ -10,4 +10,8 @@ if [ ! -f Content/Kofte/Maps/Mahalle.umap ]; then YALNIZ=""; fi
 if [ "$OZET" != "$(cat /tmp/aktarim_ozet 2>/dev/null)" ]; then
   export YALNIZ; Tools/UE/ci/oyun_aktar.sh && echo "$OZET" > /tmp/aktarim_ozet; echo "aktarım rc=$?"
 fi
-Tools/UE/ci/oyun_dene.sh mobil 1 3600 -FeatureLevelES31; echo "deneme rc=$?"
+# MOBIL=1 telefon çizicisi (tam gün), MASAUSTU=1 bilgisayar çizicisi (SM6, Lumen; işlemciyle çok yavaş, yalnızca iki görüntü)
+MOBIL=0; MASAUSTU=1
+[ "$MOBIL" = 1 ] && { Tools/UE/ci/oyun_dene.sh mobil 1 3600 -FeatureLevelES31; echo "deneme rc=$?"; }
+[ "$MASAUSTU" = 1 ] && { EN=640 BOY=360 Tools/UE/ci/oyun_dene.sh masaustu 2 3600 -KofteKisa; echo "masaüstü rc=$?"; }
+true
