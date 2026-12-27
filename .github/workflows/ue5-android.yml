@@ -1,6 +1,6 @@
 name: UE5 Android
 
-# Oyunun Android sürümünü (arm64, Shipping) 8 ücretsiz makineye bölerek derler, içeriği pişirir ve APK yapar. (deneme 3)
+# Oyunun Android sürümünü (arm64, Shipping) 8 ücretsiz makineye bölerek derler, içeriği pişirir ve APK yapar. (deneme 4)
 on:
   workflow_dispatch:
   push:
