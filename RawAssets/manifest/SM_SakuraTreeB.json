@@ -6,9 +6,9 @@
  "glb": "RawAssets/Meshes/Environment/SM_SakuraTreeB.glb",
  "triangles": 4196,
  "dimensions_m": [
-  5.358,
-  5.004,
-  5.875
+  5.214,
+  4.863,
+  6.143
  ],
  "materials": [
   "M_Bark",

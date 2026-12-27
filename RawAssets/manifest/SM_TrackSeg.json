@@ -18,5 +18,5 @@
  "collisions": 0,
  "license": "Özgün (bu proje için kodla üretildi)",
  "source": "",
- "note": ""
+ "note": "en yüksek nokta = ray üstü (z 0.24); 6 m, X boyunca döşenir"
 }

@@ -22,7 +22,7 @@ public:
 	UStaticMesh* Mesh(FName Name);
 	USkeletalMesh* Character(FName Name);
 	UAnimSequence* Clip(FName Name);       // "Walk" -> A_Walk
-	USoundWave* Sound(FName Name);         // "S_DoorBell"
+	USoundWave* Sound(FName Name);         // "S_DoorChime"
 	UMaterialInterface* Material(FName Name);
 	UTexture2D* Texture(FName Name, bool bQuiet = false);
 	const TSet<FString>& Missing() const { return MissingNames; }

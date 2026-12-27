@@ -8,7 +8,7 @@ import math
 
 import numpy as np
 
-from props_street import (CH, CO, DARK, EM, FB, GALV, MB, MP, PL, RB, SG, STAR, STEEL, TAU, WW, Vector, bmesh, circle, fender, fillet, k, lerp, mixc, rrect, run, sp)
+from props_street import (NOTES, CH, CO, DARK, EM, FB, GALV, MB, MP, PL, RB, SG, STAR, STEEL, TAU, WW, Vector, bmesh, circle, fender, fillet, k, lerp, mixc, rrect, run, sp)
 
 REG = {}
 GD = "M_GlassDark"
@@ -283,7 +283,7 @@ def scooter(m):
 
 # ================================================================== TREN
 SEC = [(1.300, .900), (1.380, 1.000), (1.395, 1.120), (1.400, 1.420), (1.400, 1.600), (1.400, 1.740), (1.375, 2.600), (1.360, 2.780), (1.325, 2.950), (1.215, 3.160), (.980, 3.330), (.560, 3.440), (0, 3.480)]
-FRONT = lambda z: 8.94 if z <= 1.6 else 8.94 - (z - 1.6) * .28 if z <= 2.95 else 8.562 - (z - 2.95) * .95
+FRONT = lambda z: 8.94 if z <= 1.6 else 8.94 - (z - 1.6) * .28 if z <= 2.95 else 8.562 - (z - 2.95) * .40
 
 
 def bogie(m, x0):
@@ -305,7 +305,7 @@ def bogie(m, x0):
 @veh("SM_TrainCar")
 def train(m):
     gx, rfc = -8.92, "#9AA3A6"
-    WIN = [(-8.45, -7.10), (-4.85, -3.05), (-2.90, -1.10), (1.10, 2.90), (3.05, 4.85), (7.78, 8.24)]; DOOR = [(-6.60, -5.30), (-.65, .65), (5.30, 6.60)]; CREW = (7.02, 7.62); REAR = (gx, 8.28)
+    WIN = [(-8.45, -7.10), (-4.85, -3.05), (-2.90, -1.10), (1.10, 2.90), (3.05, 4.85), (7.72, 8.10)]; DOOR = [(-6.60, -5.30), (-.65, .65), (5.30, 6.60)]; CREW = (7.02, 7.62); REAR = (gx, 8.14)
     X = sorted({REAR[0], REAR[1], *CREW, 7.14, 7.50, *(v for w in WIN + DOOR for v in w)}); n = len(SEC); R = 2 * n - 1; xe = [FRONT(z) - .17 for _, z in SEC]
     ringp = lambda f: [Vector((f(r), -SEC[r][0], SEC[r][1])) for r in range(n)] + [Vector((f(r), SEC[r][0], SEC[r][1])) for r in range(n - 2, -1, -1)]
     G = [ringp(lambda r, x=x: x) for x in X] + [ringp(lambda r: xe[r])]; ix = lambda x: min(range(len(X)), key=lambda q: abs(X[q] - x)); skip, blocks = set(), []
@@ -348,8 +348,8 @@ def train(m):
         m.tube([(6.90, s * 1.425, 1.35), (6.90, s * 1.425, 2.15)], .012, CH, STEEL, 5); m.box((.09, .020, .030), (7.12, s * 1.404, 1.60), CH, STEEL, bevel=.004)
         for x in (-8.60, 7.32):
             m.box((.34, .10, .030), (x, s * 1.36, .62), MB, "#7C8386", bevel=.004); m.box((.030, .05, .32), (x - .14, s * 1.36, .77), MB, "#7C8386", bevel=0); m.box((.030, .05, .32), (x + .14, s * 1.36, .77), MB, "#7C8386", bevel=0)
-        m.tube([(gx + .05, s * 1.30, 2.972), (8.25, s * 1.30, 2.972)], .022, MP, "#7F888B", 5)
-        for x in (gx + .10, 8.05):
+        m.tube([(gx + .05, s * 1.30, 2.972), (8.12, s * 1.30, 2.972)], .022, MP, "#7F888B", 5)
+        for x in (gx + .10, 7.67):
             m.tube([(x, s * 1.318, 2.96), (x, s * 1.414, 2.70), (x, s * 1.418, 1.05)], .018, MP, CREAM, 5, cap=False)
     # ön donanım
     fx = 8.94; T = -math.degrees(math.atan(.28))
@@ -523,6 +523,10 @@ def station_bench(m):
         m.disc(.016, (x0, -.02, .4075), (0, 0, 1), 8, PL, "#3C4347")
     m.dirt(.15, .84); m.collide((1.80, .46, .43), (0, 0, .215)); m.collide((1.80, .10, .40), (0, .20, .62))
 
+
+NOTES.update(SM_TrainCar="köken ray üstünde; makinist kabini +X, körük -X; gövde ve klima 3.76 m, açık pantograf 4.62 m; özgün hat: Hoshino Dentetsu (星野電鉄)",
+             SM_TrackSeg="en yüksek nokta = ray üstü (z 0.24); 6 m, X boyunca döşenir", SM_KeiVan="burnu -Y", SM_KeiCar="burnu -Y", SM_Scooter="burnu -Y",
+             SM_CatenaryPole="konsol +Y yönüne 2.15 m uzanır (yerleşimde yaw 180); temas teli z 4.65; X boyunca ±11.4 m tel parçası modelin içinde")
 
 if __name__ == "__main__":
     run(REG)

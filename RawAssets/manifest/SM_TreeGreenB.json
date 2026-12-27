@@ -4,11 +4,11 @@
  "type": "static",
  "fbx": "RawAssets/Meshes/Environment/SM_TreeGreenB.fbx",
  "glb": "RawAssets/Meshes/Environment/SM_TreeGreenB.glb",
- "triangles": 2600,
+ "triangles": 2580,
  "dimensions_m": [
-  3.166,
-  2.992,
-  3.989
+  3.107,
+  2.913,
+  4.032
  ],
  "materials": [
   "M_Bark",

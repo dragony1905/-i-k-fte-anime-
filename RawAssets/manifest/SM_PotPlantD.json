@@ -6,9 +6,9 @@
  "glb": "RawAssets/Meshes/Environment/SM_PotPlantD.glb",
  "triangles": 1202,
  "dimensions_m": [
-  0.554,
-  0.557,
-  1.226
+  0.555,
+  0.563,
+  1.246
  ],
  "materials": [
   "M_Plaster",

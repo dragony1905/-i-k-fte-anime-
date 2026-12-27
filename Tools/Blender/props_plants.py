@@ -31,7 +31,8 @@ def crown(m, puffs, C, RC, mat, light, shade, n0=40, size=.98):
             z = 1 - 2 * (i + .5) / n; a = s0 + i * 2.39996; e = math.sqrt(1 - z * z); d = Vector((e * math.cos(a), e * math.sin(a), z))
             if d.dot(out) < -.45 and rn.random() < .75:
                 continue
-            p = c + d * R * rn.uniform(.62, .98); v = (d * .60 + out * .28 + UP * .22 + Vector((rn.uniform(-.55, .55), rn.uniform(-.55, .55), rn.uniform(-.45, .55)))).normalized()
+            p = c + d * R * rn.uniform(.62, .98); h = Vector((d.x, d.y, 0)); b = rn.uniform(0, TAU); h = h if h.length > .4 else h + Vector((math.cos(b), math.sin(b), 0))  # kartlar yandan bakana dönük: siluet kiremit gibi değil, çiçekli
+            v = (h.normalized() * .85 + Vector((out.x, out.y, 0)) * .30 + UP * (d.z * .28 + .06) + Vector((rn.uniform(-.42, .42), rn.uniform(-.42, .42), rn.uniform(-.25, .30)))).normalized()
             t = .16 + .42 * (p.z - zlo) / (zhi - zlo) + .30 * (d.z * .5 + .5) + .22 * d.dot(out) * ol; t = max(0, min(1, t)); g = rn.uniform(.95, 1.04)
             m.card(p, v, size * R * rn.uniform(.86, 1.18), spin=rn.uniform(0, 360), mat=mat, tint=tuple(min(1, (S[j] * (1 - t) + L[j] * t) * g) for j in range(3)), bend=.06)
             for j in range(4):
@@ -63,7 +64,7 @@ def tree(m, trunk, C, RC, R, n, nl, mat, light, shade, bark, zmin=-.55, n0=40, s
     crown(m, puffs, C, RC, mat, light, shade, n0, size); m.collide((r0 * 1.7, r0 * 1.7, 2.2), (0, 0, 1.1))
 
 
-SAK = ("#FFFFFF", "#D9A6BE")
+SAK = ("#FFFFFF", "#F0CBDA")
 
 
 @plant("SM_SakuraTreeA")
@@ -79,12 +80,12 @@ def sakura_b(m):
 
 @plant("SM_TreeGreenA")
 def green_a(m):  # zelkova: vazo biçimli, dik dallı
-    tree(m, [(0, 0, -.03, .24), (0, 0, .14, .175), (.02, .01, .7, .150), (-.02, 0, 1.45, .138), (.0, .02, 1.95, .125)], (0, 0, 3.95), (1.75, 1.75, 1.62), .52, 44, 7, "M_LeavesGreen", "#FFFFF2", "#9DBA8C", "#BDB4AA", zmin=-.62, n0=36, rl=.70)
+    tree(m, [(0, 0, -.03, .24), (0, 0, .14, .175), (.02, .01, .7, .150), (-.02, 0, 1.45, .138), (.0, .02, 1.95, .125)], (0, 0, 3.95), (1.75, 1.75, 1.62), .52, 44, 7, "M_LeavesGreen", "#FFFFF2", "#C6DBB8", "#BDB4AA", zmin=-.62, n0=36, rl=.70)
 
 
 @plant("SM_TreeGreenB")
 def green_b(m):  # küçük, yuvarlak taçlı; açık filizli
-    tree(m, [(0, 0, -.03, .17), (0, 0, .10, .125), (-.03, .01, .55, .105), (.02, -.02, 1.05, .095), (.05, 0, 1.45, .085)], (.03, 0, 2.62), (1.18, 1.15, .95), .38, 34, 6, "M_LeavesGreen", "#FFFFDC", "#AABF78", "#C6B7A2", n0=42)
+    tree(m, [(0, 0, -.03, .17), (0, 0, .10, .125), (-.03, .01, .55, .105), (.02, -.02, 1.05, .095), (.05, 0, 1.45, .085)], (.03, 0, 2.62), (1.18, 1.15, .95), .38, 34, 6, "M_LeavesGreen", "#FFFFDC", "#D2E0A8", "#C6B7A2", n0=42)
 
 
 @plant("SM_ShrubA")

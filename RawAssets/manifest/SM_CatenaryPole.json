@@ -22,5 +22,5 @@
  "collisions": 1,
  "license": "Özgün (bu proje için kodla üretildi)",
  "source": "",
- "note": ""
+ "note": "konsol +Y yönüne 2.15 m uzanır (yerleşimde yaw 180); temas teli z 4.65; X boyunca ±11.4 m tel parçası modelin içinde"
 }

@@ -6,9 +6,9 @@
  "glb": "RawAssets/Meshes/Environment/SM_ShrubA.glb",
  "triangles": 722,
  "dimensions_m": [
-  1.088,
-  0.988,
-  0.743
+  1.085,
+  0.993,
+  0.784
  ],
  "materials": [
   "M_Hedge",
