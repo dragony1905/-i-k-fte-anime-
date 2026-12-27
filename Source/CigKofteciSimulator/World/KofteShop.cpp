@@ -1,4 +1,5 @@
 #include "World/KofteShop.h"
+#include "World/KofteSky.h"
 #include "Audio/KofteAudio.h"
 #include "Core/KofteAssets.h"
 #include "Core/KofteGameSubsystem.h"
@@ -56,6 +57,7 @@ bool AKofteShop::LightsOn() const
 	if (!Game || !Game->HasGame()) return true; // ana menü: dükkân ışıl ışıl
 	const APawn* Me = UGameplayStatics::GetPlayerPawn(this, 0);
 	if (Me && IsInside(Me->GetActorLocation())) return true; // içerideysen ışık yanar
+	if (!Game->IsRunning() && Me && AKofteSky::SunAltitude() < 2.0f) return true; // gün sonu çekimi: dükkân son kez ışıldar
 	const Kofte::EDayPhase P = Game->Sim().Phase();
 	return P == Kofte::EDayPhase::Open || P == Kofte::EDayPhase::Closing || (P == Kofte::EDayPhase::Night && Game->Sim().Clock.Hour() < 23.9f);
 }

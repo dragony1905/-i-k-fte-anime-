@@ -3,7 +3,7 @@ name: Testler
 # Oyun çekirdeğinin gerçek testleri: iki derleyici, bellek/tanımsız davranış denetimi ve denge raporu.
 on:
   push:
-    paths: ['Source/KofteCore/**', 'Tests/**', 'Tools/Kontrol/**', 'Content/Data/**', '.github/workflows/testler.yml']
+    paths: ['Source/KofteCore/**', 'Tests/**', 'Tools/Kontrol/**', 'Content/Data/**', 'RawAssets/**', '.github/workflows/testler.yml']
   pull_request:
   workflow_dispatch:
 
@@ -56,3 +56,5 @@ jobs:
       - uses: actions/checkout@v5
       - name: Mahalle planı ve C++ tablosu aynı mı
         run: python3 Tools/Kontrol/plan_to_cpp.py --denetle
+      - name: Varlık bütünlüğü (modeller, dokular, sesler, yerleşim, lisans kayıtları)
+        run: python3 Tools/Kontrol/varlik_denetle.py

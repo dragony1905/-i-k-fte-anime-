@@ -443,9 +443,13 @@ void Map()
 {
 	UPackage* P = KofteImport::NewPackage(TEXT("Maps"), TEXT("Mahalle"));
 	P->ThisContainsMap();
-	UWorldFactory* F = NewObject<UWorldFactory>();
-	F->WorldType = EWorldType::Inactive;
-	UWorld* W = Cast<UWorld>(F->FactoryCreateNew(UWorld::StaticClass(), P, "Mahalle", RF_Public | RF_Standalone, nullptr, GWarn));
+	UWorld* W = FindObject<UWorld>(P, TEXT("Mahalle")); // yeniden aktarımda var olan harita güncellenir
+	if (!W)
+	{
+		UWorldFactory* F = NewObject<UWorldFactory>();
+		F->WorldType = EWorldType::Inactive;
+		W = Cast<UWorld>(F->FactoryCreateNew(UWorld::StaticClass(), P, "Mahalle", RF_Public | RF_Standalone, nullptr, GWarn));
+	}
 	if (!W) { Fail(TEXT("Harita oluşturulamadı")); return; }
 	AWorldSettings* S = W->GetWorldSettings();
 	UClass* Mode = Blueprints();
