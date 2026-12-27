@@ -4,7 +4,14 @@
 
 **Japonya'nın küçük bir mahallesinde, bir Türk çiğ köfteci dükkânı.**
 
-![Akşam caddesi](Docs/Gorseller/mahalle_cadde_aksam.jpg)
+<img src="Docs/Gorseller/ue_ana_menu.jpg" alt="Çiğ Köfteci Simulator ana menüsü" width="100%">
+
+<sub>Ana menü, Unreal Engine içinden.</sub>
+
+<br>
+
+[![Android APK indir](https://img.shields.io/badge/Android_APK-indir-c8202b?style=for-the-badge&logo=android&logoColor=white)](https://github.com/dragony1905/-i-k-fte-anime-/releases/download/gelisim/CigKofteci-android-arm64.apk)
+[![Tüm sürümler](https://img.shields.io/badge/Sürümler-gör-1f1f24?style=for-the-badge&logo=github&logoColor=white)](https://github.com/dragony1905/-i-k-fte-anime-/releases/tag/gelisim)
 
 [![Testler](https://github.com/dragony1905/-i-k-fte-anime-/actions/workflows/testler.yml/badge.svg)](https://github.com/dragony1905/-i-k-fte-anime-/actions/workflows/testler.yml)
 ![Unreal Engine 5.9](https://img.shields.io/badge/Unreal_Engine-5.9-1f1f24)
@@ -16,7 +23,39 @@ Hoshinodai adında hayalî bir mahallede dükkân açıyorsun. Lavaşı seriyor,
 serpiyor, limonu sıkıp dürümü sarıyorsun. Ne kadar koyduğun ve nasıl sardığın gerçekten hesaplanıyor; müşterinin yüzü
 de, kasan da buna göre değişiyor.
 
-> Görseller oyundaki 3B modellerle Blender'da çizildi. Unreal içinden alınan görüntüler `Docs/TEST_RAPORU.md` içinde.
+> [!NOTE]
+> **İndirme:** APK otomatik derlenen bir geliştirme sürümü (Android, arm64, yaklaşık 220 MB). Henüz gerçek bir
+> telefonda denenmedi; kare hızı ve ısınma bilinmiyor. Ayrıntılar [test raporunda](Docs/TEST_RAPORU.md).
+
+## Oyundan görüntüler
+
+Bu görüntüler oyunun kendisinden, Unreal Engine içinde çekildi.
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_cadde_gunduz.jpg" alt="Sabah, dükkânın önündeki cadde" width="100%"><br><sub>Sabah, dükkânın önündeki cadde</sub></td>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_cadde_gece.jpg" alt="Akşam ışıkları yanınca" width="100%"><br><sub>Akşam ışıkları yanınca</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_dukkan_aksam.jpg" alt="Çiğ Köfteci dükkânı, akşamüstü" width="100%"><br><sub>Çiğ Köfteci dükkânı, akşamüstü</sub></td>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_oyuncu_yakin.jpg" alt="Ana karakter, üçüncü şahıs kamera" width="100%"><br><sub>Ana karakter, üçüncü şahıs kamera</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_servis.jpg" alt="Tezgâhın arkası: müşteriler sırada" width="100%"><br><sub>Tezgâhın arkası: müşteriler sırada</sub></td>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_tezgah.jpg" alt="Dürüm hazırlama: köfteyi parmağınla yay" width="100%"><br><sub>Dürüm hazırlama: köfteyi parmağınla yay</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_telefon.jpg" alt="Oyun içi telefon: menü ve fiyatlar" width="100%"><br><sub>Oyun içi telefon: menü ve fiyatlar</sub></td>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_yagmur.jpg" alt="Yağmurlu bir sabah, komşuyla sohbet" width="100%"><br><sub>Yağmurlu bir sabah, komşuyla sohbet</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_kedi_araligi.jpg" alt="Kedi aralığı" width="100%"><br><sub>Kedi aralığı</sub></td>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_dokunmatik.jpg" alt="Dokunmatik kontroller" width="100%"><br><sub>Dokunmatik kontroller</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="100%" colspan="2"><img src="Docs/Gorseller/ue_sinematik.jpg" alt="Açılış sineması: Hoshinodai'ye kuşbakışı" width="100%"><br><sub>Açılış sineması: Hoshinodai'ye kuşbakışı</sub></td>
+  </tr>
+</table>
 
 ## Neler var
 
@@ -32,11 +71,77 @@ de, kasan da buna göre değişiyor.
   Birinci ya da üçüncü şahıs kamera.
 - **Arayüz:** 6 tema (Akşam, Açık cam, Siyah, Beyaz, Sakura, Matcha); dokunmatik, klavye, fare ve oyun kolu.
 
-| | |
-|---|---|
-| ![Dükkân](Docs/Gorseller/dukkan_aksam.jpg) | ![Tezgâh](Docs/Gorseller/tezgah_yakin.jpg) |
-| ![Yemekler](Docs/Gorseller/yemekler.jpg) | ![Karakterler](Docs/Gorseller/karakterler.jpg) |
-| ![Hoshinodai istasyonu](Docs/Gorseller/mahalle_istasyon.jpg) | ![Güney cadde](Docs/Gorseller/mahalle_guney.jpg) |
+## Karakterler
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ana_karakter.jpg" alt="Ana karakter" width="100%"><br><sub>Ana karakter</sub></td>
+    <td align="center" width="50%"><img src="Docs/Gorseller/karakterler.jpg" alt="Mahallenin insanları ve kedisi" width="100%"><br><sub>Mahallenin insanları ve kedisi</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ifadeler.jpg" alt="Yüz ifadeleri" width="100%"><br><sub>Yüz ifadeleri</sub></td>
+    <td align="center" width="50%"><img src="Docs/Gorseller/animasyonlar.jpg" alt="Animasyonlar" width="100%"><br><sub>Animasyonlar</sub></td>
+  </tr>
+</table>
+
+## Dükkân ve yemekler
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="Docs/Gorseller/dukkan_disari.jpg" alt="Dükkânın önü, gündüz" width="100%"><br><sub>Dükkânın önü, gündüz</sub></td>
+    <td align="center" width="50%"><img src="Docs/Gorseller/dukkan_aksam.jpg" alt="Dükkânın önü, akşam" width="100%"><br><sub>Dükkânın önü, akşam</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="Docs/Gorseller/dukkan_icerisi.jpg" alt="Dükkânın içi" width="100%"><br><sub>Dükkânın içi</sub></td>
+    <td align="center" width="50%"><img src="Docs/Gorseller/tezgah_yakin.jpg" alt="Malzeme tezgâhı" width="100%"><br><sub>Malzeme tezgâhı</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="100%" colspan="2"><img src="Docs/Gorseller/yemekler.jpg" alt="Dürüm, porsiyon ve içecekler" width="100%"><br><sub>Dürüm, porsiyon ve içecekler</sub></td>
+  </tr>
+</table>
+
+## Hoshinodai mahallesi
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="Docs/Gorseller/mahalle_cadde_gunduz.jpg" alt="Ana cadde, gündüz" width="100%"><br><sub>Ana cadde, gündüz</sub></td>
+    <td align="center" width="50%"><img src="Docs/Gorseller/mahalle_cadde_aksam.jpg" alt="Ana cadde, akşam" width="100%"><br><sub>Ana cadde, akşam</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="Docs/Gorseller/mahalle_istasyon.jpg" alt="Hoshinodai istasyonu" width="100%"><br><sub>Hoshinodai istasyonu</sub></td>
+    <td align="center" width="50%"><img src="Docs/Gorseller/mahalle_guney.jpg" alt="Güney cadde" width="100%"><br><sub>Güney cadde</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="Docs/Gorseller/mahalle_dukkandan.jpg" alt="Dükkândan karşıya bakış" width="100%"><br><sub>Dükkândan karşıya bakış</sub></td>
+    <td align="center" width="50%"><img src="Docs/Gorseller/mahalle_klinik.jpg" alt="Klinik köşesi" width="100%"><br><sub>Klinik köşesi</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="Docs/Gorseller/mahalle_kedi_araligi.jpg" alt="Kedi aralığı" width="100%"><br><sub>Kedi aralığı</sub></td>
+    <td align="center" width="50%"><img src="Docs/Gorseller/mahalle_park.jpg" alt="Park" width="100%"><br><sub>Park</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="100%" colspan="2"><img src="Docs/Gorseller/mahalle_kusbakisi.jpg" alt="Mahalleye kuşbakışı" width="100%"><br><sub>Mahalleye kuşbakışı</sub></td>
+  </tr>
+</table>
+
+<details>
+<summary><b>Eşyalar</b></summary>
+
+<br>
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="Docs/Gorseller/esyalar_araclar.jpg" alt="Araçlar ve tren" width="100%"><br><sub>Araçlar ve tren</sub></td>
+    <td align="center" width="50%"><img src="Docs/Gorseller/esyalar_park.jpg" alt="Park ve tapınak eşyaları" width="100%"><br><sub>Park ve tapınak eşyaları</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="100%" colspan="2"><img src="Docs/Gorseller/esyalar_sokak.jpg" alt="Sokak eşyaları" width="100%"><br><sub>Sokak eşyaları</sub></td>
+  </tr>
+</table>
+
+</details>
+
+> Karakter, dükkân, mahalle ve eşya görselleri oyundaki 3B modellerle Blender'da çizildi.
 
 ## Kontroller
 
