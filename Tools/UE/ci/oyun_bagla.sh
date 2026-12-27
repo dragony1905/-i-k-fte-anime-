@@ -15,14 +15,15 @@ else
 fi
 
 say() { find "$UE/Engine" -path '*/Binaries/Linux/*' -name '*.so' -newermt '2021-01-01' | wc -l; }
+eksik() { [ -s /tmp/ubt_eksik.txt ] || return 0; echo "yeniden derlenecek motor eylemi: $(wc -l < /tmp/ubt_eksik.txt)"; sed 's#/ue/Engine/Intermediate/Build/##g' /tmp/ubt_eksik.txt | head -${1:-12} | cut -c1-300; rm -f /tmp/ubt_eksik.txt; }
 for h in ShaderCompileWorker UnrealPak; do
   baslik "$h"; time "$BURASI/ubt.sh" "$h" Linux Development -NoDebugInfo > "/tmp/$h.log" 2>&1 || { grep -E "error|Error" "/tmp/$h.log" | head -30; tail -40 "/tmp/$h.log"; exit 1; }
-  grep -E "actions|Compile \[|Link" "/tmp/$h.log" | tail -4; tail -3 "/tmp/$h.log"; son
+  echo "derlenen: $(grep -cE '\] Compile ' "/tmp/$h.log") | bağlanan: $(grep -cE '\] Link ' "/tmp/$h.log")"; eksik; tail -3 "/tmp/$h.log"; son
 done
 baslik "Editör ve oyun modülleri"
 "$BURASI/ubt.sh" CigKofteciSimulatorEditor Linux Development "-Project=$PROJE" -NoDebugInfo > /tmp/editor.log 2>&1 && rc=0 || rc=$?
 grep -E "Building [0-9]+ action|Using .* executor|Total (time|execution)|error:|undefined|fatal" /tmp/editor.log | sort -u | head -60
-echo "derlenen: $(grep -cE '\] Compile ' /tmp/editor.log) | bağlanan: $(grep -cE '\] Link ' /tmp/editor.log)"; tail -5 /tmp/editor.log
+echo "derlenen: $(grep -cE '\] Compile ' /tmp/editor.log) | bağlanan: $(grep -cE '\] Link ' /tmp/editor.log)"; tail -5 /tmp/editor.log; eksik 40
 son
 echo "motor .so sayısı: $(say)"
 [ "$rc" = 0 ] || { grep -nE "error" /tmp/editor.log | head -60; exit "$rc"; }

@@ -19,7 +19,7 @@ Bütün modeller, dokular ve sesler bu kurallara uyar; UE5 içe aktarma betiği 
 | Karakter | `SK_Ad` | `RawAssets/Characters/` |
 | Animasyon | `A_Ad` (FBX, ortak iskelet) | `RawAssets/Animations/` |
 | Doku | `T_Ad_BC / _N / _ORM` | `RawAssets/Textures/` |
-| Ses | `S_Ad` (WAV 16 bit) | `RawAssets/Audio/` |
+| Ses | `S_Ad` (WAV 16 bit; döngü ve müzikler FLAC) | `RawAssets/Audio/` |
 
 Dosya adında Türkçe karakter ve boşluk yok. Her varlığın `RawAssets/manifest/<ad>.json` kaydı vardır
 (üçgen, ölçü, malzeme, lisans, kaynak). `Model.save()` bunu kendisi yazar.
