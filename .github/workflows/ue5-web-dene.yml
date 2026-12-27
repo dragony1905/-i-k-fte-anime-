@@ -1,0 +1,25 @@
+# "gelisim" yayınındaki tarayıcı paketini gerçek Chrome'da açar (yazılımsal WebGPU). Sonuç: kanit-webdene dalı
+name: Web denemesi
+on:
+  workflow_dispatch:
+  push: { branches: [main], paths: [".github/workflows/ue5-web-dene.yml", "Tools/UE/ci/web_dene.py"] }
+permissions: { contents: write } # kanit-webdene dalı
+concurrency: { group: web-dene, cancel-in-progress: true }
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v5
+      - name: Paket
+        run: |
+          mkdir -p /tmp/web /tmp/web_kanit; gh release download gelisim -p 'CigKofteci-web.zip' -D /tmp; unzip -q /tmp/CigKofteci-web.zip -d /tmp/web; ls /tmp/web
+          pip install -q playwright --break-system-packages; google-chrome --version
+      - name: Aç ve oynat
+        run: |
+          K=$(dirname "$(find /tmp/web -name index.html | head -1)")
+          set -o pipefail; timeout 2700 python3 Tools/UE/ci/web_dene.py "$K" /tmp/web_kanit 1500 2>&1 | tee /tmp/web_kanit/cikti.txt
+      - name: Sonucu dala koy
+        if: always()
+        run: Tools/UE/ci/kanit_yolla.sh kanit-webdene /tmp/web_kanit "web denemesi $(date -u +%F_%H%M)"
