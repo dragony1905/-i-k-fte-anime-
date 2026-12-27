@@ -21,7 +21,7 @@ struct FKofteSurface
 struct FKofteMaterials
 {
 	bool Load(const FString& RawDir);                     // materials.json: Surfaces tablosu
-	void BuildAll(const FString& RawDir, bool bArrays);   // MPC, doku dizileri, ana malzemeler, M_* örnekleri, gökyüzü, yağmur
+	void BuildAll(const FString& RawDir, bool bArrays, bool bVolumes); // MPC, doku dizileri, ışık hacmi, ana malzemeler, M_* örnekleri, gökyüzü, yağmur
 	UMaterialInterface* Character(const FString& Slot);   // "M_Player_Body", "M_Cust_OfficeMan_Face", "M_Cat_Fur"
 	UMaterialInterface* Find(const FString& Name) const;
 	TArray<UObject*> Made;                                // kaydedilecekler

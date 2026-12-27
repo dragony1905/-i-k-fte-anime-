@@ -1,7 +1,8 @@
 """Mahallenin ışık hacmi: telefonda Lumen yerine kullanılan, önceden hesaplanmış iki küçük 3B doku.
 
-  T_VolSky   : gökyüzünün ne kadarının göründüğü (küresel harmonik L1). RGB = yön + 0,5, A = açıklık. Saçak altı, ara sokak, dükkân içi kararır.
-  T_VolLamp  : gece yanan sokak lambası, tabela, fener ve vitrinlerin ışığı (duvarların gölgesiyle).
+  V_Sky      : gökyüzünün ne kadarının göründüğü (küresel harmonik L1). RGB = yön + 0,5, A = açıklık. Saçak altı, ara sokak, dükkân içi kararır.
+  V_Lamp     : RGB gece yanan sokak lambası, tabela, fener ve vitrinlerin ışığı (duvarların gölgesiyle); A gündüz de yanan
+               dükkân içi lambaları (karekök kodlu).
 Dilimler (z) alt alta tek PNG'dedir; KofteImport bunları UVolumeTexture yapar. Sınırlar World/KofteSky ve KofteMaterials.cpp ile aynı.
 Kullanım: python3 Tools/Isik/isik_hacmi.py            (gerekli: numpy, numba, opencv, embreex)
 """
@@ -117,7 +118,7 @@ def main():
     v0 /= S; v1 /= S
     sky = np.stack([2 * v1[:, 0], 2 * v1[:, 1], v1[:, 2] - 0.5 * v0, v0], 1).astype(np.float64); print(f"gökyüzü: ortalama açıklık {v0[ok].mean():.2f}  {time.time() - t0:.0f} sn")
     # --- lambalar: oyundaki PointLight ile aynı güç ve azalma (World/KofteSet.cpp), yumuşak gölge
-    lamp = np.zeros((M, 3)); rng = np.random.default_rng(3); J = rng.normal(size=(8, 3)); J = J / np.linalg.norm(J, axis=1)[:, None] * 0.14
+    lamp = np.zeros((M, 4)); rng = np.random.default_rng(3); J = rng.normal(size=(8, 3)); J = J / np.linalg.norm(J, axis=1)[:, None] * 0.14
     for at, l in lights:
         R = float(l["radius_m"]); q = at - P; d2 = (q * q).sum(1); sel = np.nonzero(d2 < R * R)[0]
         if not len(sel): continue
@@ -127,7 +128,8 @@ def main():
         d2 = d2[sel]; win = np.clip(1 - (d2 / (R * R)) ** 2, 0, 1) ** 2; up = np.clip(q[sel][:, 2] / np.sqrt(d2 + 1e-6), 0, 1)
         E = l.get("power", 1) * R * R * 0.55 / (d2 + 0.35) * win * vis / len(J) * (0.34 + 0.66 * up)
         c = np.array([int(l["color"][k:k + 2], 16) / 255 for k in (1, 3, 5)]); c = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
-        lamp[sel] += E[:, None] * c
+        lamp[sel, :3] += E[:, None] * c
+        if l["type"] == "interior": lamp[sel, 3] += E
     print(f"lambalar: en çok {lamp.max():.1f} lüks  {time.time() - t0:.0f} sn")
     shp = (*N, -1); o3 = ok.reshape(*N)
     sky, _ = dilate(sky.reshape(shp), o3, 12); lamp, _ = dilate(lamp.reshape(shp), o3, 12)
@@ -136,13 +138,14 @@ def main():
         for c in range(v.shape[-1]):
             for z in range(N[2]): v[:, :, z, c] = cv2.GaussianBlur(v[:, :, z, c], (3, 3), 0.55)
     enc = np.concatenate([np.clip(sky[..., :3] + 0.5, 0, 1), np.clip(sky[..., 3:], 0, 1)], -1); q = np.clip(lamp / EMAX, 0, 1); q = np.where(q <= 0.0031308, q * 12.92, 1.055 * q ** (1 / 2.4) - 0.055)
+    q[..., 3] = np.sqrt(np.clip(lamp[..., 3] / EMAX, 0, 1))
     enc8 = lambda v: np.concatenate([(v[:, ::-1, z] * 255 + 0.5).astype(np.uint8).transpose(1, 0, 2) for z in range(N[2])], 0)   # satır 0 = kuzey (Unreal'da -Y)
     a8, l8 = enc8(enc), enc8(q); out = os.path.join(ROOT, "RawAssets/Textures")
-    cv2.imwrite(os.path.join(out, "V_Sky.png"), cv2.cvtColor(a8, cv2.COLOR_RGBA2BGRA)); cv2.imwrite(os.path.join(out, "V_Lamp.png"), cv2.cvtColor(l8, cv2.COLOR_RGB2BGR))
+    cv2.imwrite(os.path.join(out, "V_Sky.png"), cv2.cvtColor(a8, cv2.COLOR_RGBA2BGRA)); cv2.imwrite(os.path.join(out, "V_Lamp.png"), cv2.cvtColor(l8, cv2.COLOR_RGBA2BGRA))
     print("yazıldı", a8.shape, l8.shape, [os.path.getsize(os.path.join(out, n)) // 1024 for n in ("V_Sky.png", "V_Lamp.png")], f"KB  {time.time() - t0:.0f} sn")
     if "--onizle" in sys.argv:                       # insan gözüyle denetim: 0. ve 3. dilim
         tile = lambda im, z: im[z * N[1]:(z + 1) * N[1]]
-        g = lambda z: cv2.cvtColor(tile(a8, z)[..., 3], cv2.COLOR_GRAY2BGR); m = lambda z: cv2.cvtColor(tile(l8, z), cv2.COLOR_RGB2BGR)
+        g = lambda z: cv2.cvtColor(tile(a8, z)[..., 3], cv2.COLOR_GRAY2BGR); m = lambda z: cv2.cvtColor(tile(l8, z)[..., :3], cv2.COLOR_RGB2BGR)
         im = np.vstack([np.hstack([g(0), m(0)]), np.hstack([g(3), m(3)]), np.hstack([g(9), m(9)])]); cv2.imwrite("/tmp/isik.png", cv2.resize(im, None, fx=3, fy=3, interpolation=cv2.INTER_CUBIC))
 
 

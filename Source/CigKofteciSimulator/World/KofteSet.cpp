@@ -124,6 +124,7 @@ void AKofteSet::RefreshTags()
 float AKofteSet::LampLevel(const FKofteLamp& Lamp) const
 {
 	const float Dark = FMath::Clamp((4.0f - AKofteSky::SunAltitude()) / 6.0f, 0.0f, 1.0f);
+	if (Lamp.Type == TEXT("interior")) return FMath::Lerp(0.6f, 1.0f, Dark); // komşu dükkânların içi gündüz de aydınlık
 	return Lamp.Type == TEXT("window") ? Dark * 0.8f : Dark;
 }
 

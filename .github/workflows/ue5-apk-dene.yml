@@ -1,0 +1,31 @@
+# Son üretilen APK'yı Android öykünücüsünde kurar, açar ve oyunun kendi testini çalıştırır (Tools/UE/ci/apk_dene.sh)
+name: APK denemesi
+on:
+  workflow_dispatch:
+    inputs:
+      kosu: { description: "APK'yı üreten 'UE5 Android' koşusunun numarası (boş: sonuncu)", required: false }
+  workflow_run: { workflows: ["UE5 Android"], types: [completed] }
+  push: { branches: [main], paths: [".github/workflows/ue5-apk-dene.yml"] }
+permissions: { contents: read, actions: read }
+concurrency: { group: apk-dene, cancel-in-progress: true }
+jobs:
+  dene:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - name: KVM izni
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm; df -h / | tail -1
+      - name: APK
+        env: { GH_TOKEN: "${{ github.token }}", KOSU: "${{ inputs.kosu || github.event.workflow_run.id }}" }
+        run: |
+          [ -n "$KOSU" ] || KOSU=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ue5-android.yml/runs?status=success&per_page=1" -q '.workflow_runs[0].id')
+          echo "koşu $KOSU"; gh run download "$KOSU" -n apk -D /tmp/apk; find /tmp/apk -name '*.apk' | xargs ls -la
+      - name: Kur, aç, oynat
+        run: Tools/UE/ci/apk_dene.sh "$(find /tmp/apk -name '*.apk' | head -1)" /tmp/apk_kanit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: apk-kanit, path: /tmp/apk_kanit, if-no-files-found: warn }

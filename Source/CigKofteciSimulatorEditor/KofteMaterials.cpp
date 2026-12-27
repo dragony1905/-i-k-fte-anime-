@@ -111,18 +111,19 @@ const TCHAR* WhiteOrm = TEXT("T_White_ORM");
 const TCHAR* FlatNormal = TEXT("T_White_N");
 
 // Gölgelendiricinin ortak ışık bölümü. Çıktı: raw_ (dükkânın içi 0..1), sky_ gökyüzü payı, fill_ eklenecek ışık.
-//  - Işık hacmi (Tools/Isik/isik_hacmi.py): V_Sky gökyüzü açıklığı (yön + açıklık), V_Lamp gece lambaları.
+//  - Işık hacmi (Tools/Isik/isik_hacmi.py): V_Sky gökyüzü açıklığı (yön + açıklık), V_Lamp gece lambaları (A: gündüz de yanan dükkân içleri).
 //    Vol ve LampOn, World/KofteSky.cpp'den gelir; Lumen açıkken sıfırdır.
 //  - Dükkânın iç hacmi (x ±4,4 m, y -5,8..-14,2 m, 3,3 m altı): gökyüzü kısılır, tavan lambalarının dolgu ışığı (Room) eklenir.
 const TCHAR* RoomCode = TEXT(R"(
-float raw_ = saturate(-max(max(abs(WP.x) - 440.0, abs(WP.y + 1000.0) - 420.0), WP.z - 330.0) / 22.0);
+float3 rp_ = WP + RN * 26.0; // yüzeyin baktığı tarafa göre: iç duvar içeride, dış duvar dışarıda sayılır
+float raw_ = saturate(-max(max(abs(rp_.x) - 440.0, abs(rp_.y + 1000.0) - 420.0), rp_.z - 330.0) / 22.0);
 float in_ = raw_ * Room.a;
 float deep_ = saturate((-580.0 - WP.y) / 520.0);
 float2 side_ = min(WP.xy - float2(-4600.0, -4400.0), float2(4600.0, 1700.0) - WP.xy);
 float edge_ = saturate(min(min(side_.x, side_.y), 790.0 - WP.z) / 140.0);
 float open_ = saturate(VSky.a + dot(VSky.rgb - 0.5, RN * float3(1.0, -1.0, 1.0)));
 float sky_ = lerp(lerp(1.0, open_, edge_ * Vol), lerp(0.62, 0.20, deep_), in_);
-float3 fill_ = Room.rgb * in_ * (0.80 + 0.20 * RN.z) + VLamp.rgb * (1.20 * LampOn * edge_ * (1.0 - raw_) * (0.72 + 0.28 * RN.z));
+float3 fill_ = Room.rgb * in_ * (0.80 + 0.20 * RN.z) + (VLamp.rgb * LampOn + VLamp.a * VLamp.a * float3(1.0, 0.92, 0.80) * ((1.0 - LampOn) * Vol)) * (1.20 * edge_ * (1.0 - raw_) * (0.72 + 0.28 * RN.z));
 )");
 
 TArray<FIn> RoomInputs(FGraph& G, UVolumeTexture* Sky, UVolumeTexture* Lamp, UMaterialExpression* Wp, UMaterialExpression* Normal)
@@ -137,7 +138,7 @@ TArray<FIn> RoomInputs(FGraph& G, UVolumeTexture* Sky, UVolumeTexture* Lamp, UMa
 		E->Coordinates.Connect(0, Uvw);
 		return E;
 	};
-	return {{"WP", Wp}, {"RN", Normal}, {"Room", G.World(TEXT("Room"))}, {"VSky", Volume(TEXT("VolSky"), Sky), 5}, {"VLamp", Volume(TEXT("VolLamp"), Lamp)}, {"Vol", G.World(TEXT("Vol"))}, {"LampOn", G.World(TEXT("LampOn"))}};
+	return {{"WP", Wp}, {"RN", Normal}, {"Room", G.World(TEXT("Room"))}, {"VSky", Volume(TEXT("VolSky"), Sky), 5}, {"VLamp", Volume(TEXT("VolLamp"), Lamp), 5}, {"Vol", G.World(TEXT("Vol"))}, {"LampOn", G.World(TEXT("LampOn"))}};
 }
 
 UMaterial* NewMaterial(const TCHAR* Name, TArray<UObject*>& Made)
@@ -577,7 +578,7 @@ bool FKofteMaterials::Load(const FString& RawDir)
 	return true;
 }
 
-void FKofteMaterials::BuildAll(const FString& RawDir, bool bArrays)
+void FKofteMaterials::BuildAll(const FString& RawDir, bool bArrays, bool bVolumes)
 {
 	// Oyunun her kare yazdığı ortak değerler (World/KofteSky.cpp)
 	Params = NewObject<UMaterialParameterCollection>(KofteImport::NewPackage(TEXT("Materials"), TEXT("MPC_Kofte")), TEXT("MPC_Kofte"), RF_Public | RF_Standalone);
@@ -593,8 +594,8 @@ void FKofteMaterials::BuildAll(const FString& RawDir, bool bArrays)
 	auto Old = [](const TCHAR* N) { return LoadObject<UTexture2DArray>(nullptr, *FString::Printf(TEXT("/Game/Kofte/Textures/%s.%s"), N, N), nullptr, LOAD_NoWarn | LOAD_Quiet); };
 	if (!bArrays) { ArrayBc = Old(TEXT("TA_Yuzey_BC")); ArrayN = Old(TEXT("TA_Yuzey_N")); ArrayOrm = Old(TEXT("TA_Yuzey_ORM")); }
 	if (!ArrayBc || !ArrayN || !ArrayOrm) BuildArrays(RawDir);
-	VolSky = Volume(RawDir, TEXT("V_Sky"), false, bArrays);
-	VolLamp = Volume(RawDir, TEXT("V_Lamp"), true, bArrays);
+	VolSky = Volume(RawDir, TEXT("V_Sky"), false, bVolumes);
+	VolLamp = Volume(RawDir, TEXT("V_Lamp"), true, bVolumes);
 
 	Masters.Add(TEXT("M_Master_Opaque"), Surface(TEXT("M_Master_Opaque"), 0));
 	Masters.Add(TEXT("M_Master_Merged"), Surface(TEXT("M_Master_Merged"), 4));

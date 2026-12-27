@@ -4,7 +4,7 @@ set -uo pipefail
 export GITHUB_OUTPUT=/tmp/cikti.env
 Tools/UE/ci/oyun_bagla.sh || exit 1
 # YALNIZ: bu gönderimde yenilenecek varlıklar; içerik hiç yoksa tam aktarım yapılır
-YALNIZ="malzeme,dizi,model"
+YALNIZ="malzeme,hacim"
 OZET=$(git ls-tree -r HEAD RawAssets Content/Data Source/CigKofteciSimulatorEditor | sha1sum)
 if [ ! -f Content/Kofte/Maps/Mahalle.umap ]; then YALNIZ=""; fi
 if [ "$OZET" != "$(cat /tmp/aktarim_ozet 2>/dev/null)" ]; then

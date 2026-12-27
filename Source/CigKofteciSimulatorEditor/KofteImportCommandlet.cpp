@@ -50,7 +50,7 @@ UTexture2D* KofteImport::Texture(const FString& Name) { return LoadObject<UTextu
 namespace
 {
 int32 Errors = 0, Saved = 0;
-// -Yalniz=malzeme,dizi,model,T_Ad,SM_Ad,karakter,ses,harita: yalnızca sayılanlar yenilenir (geliştirirken dakikalar kazandırır)
+// -Yalniz=malzeme,dizi,hacim,model,T_Ad,SM_Ad,karakter,ses,harita: yalnızca sayılanlar yenilenir (geliştirirken dakikalar kazandırır)
 TSet<FString> Only;
 bool Want(const TCHAR* Group, const FString& Name = FString()) { return Only.Num() == 0 || Only.Contains(Group) || (!Name.IsEmpty() && Only.Contains(Name)); }
 
@@ -437,7 +437,7 @@ int32 UKofteImportCommandlet::Main(const FString& Params)
 	FAssetCompilingManager::Get().FinishAllCompilation();
 	FKofteMaterials Mats;
 	if (!Mats.Load(Raw)) Fail(TEXT("materials.json okunamadı"));
-	else if (Want(TEXT("malzeme"))) Mats.BuildAll(Raw, Want(TEXT("dizi")));
+	else if (Want(TEXT("malzeme"))) Mats.BuildAll(Raw, Want(TEXT("dizi")), Want(TEXT("hacim")));
 	Meshes(Raw, Mats);
 	if (Want(TEXT("karakter"))) Characters(Raw, Mats);
 	else if (Want(TEXT("malzeme"))) for (const TCHAR* Dir : {TEXT("Characters")}) CharacterMaterials(Raw / Dir, Mats);
