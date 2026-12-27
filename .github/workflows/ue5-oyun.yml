@@ -5,15 +5,7 @@ name: UE5 oyun
 on:
   workflow_dispatch:
   push:
-    paths:
-      - '.github/workflows/ue5-oyun.yml'
-      - 'Tools/UE/ci/oyun_*.sh'
-      - 'Source/CigKofteciSimulator/**'
-      - 'Source/CigKofteciSimulatorEditor/**'
-      - 'Source/KofteCore/**'
-      - 'RawAssets/**'
-      - 'Content/Data/**'
-      - 'Config/**'
+    paths: ['.github/workflows/ue5-oyun.yml']
 
 permissions:
   contents: read

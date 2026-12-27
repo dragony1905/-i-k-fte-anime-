@@ -1,0 +1,163 @@
+name: UE5 canlı
+
+# Geliştirme döngüsü: motor hazır bir makine main dalını izler, her gönderimde derler, içe aktarır, oyunu çalıştırır
+# ve sonucu "kanit" dalına yazar. Boş kalırsa 25 dakikada kendini kapatır.
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/ue5-canli.yml']
+
+permissions:
+  contents: write   # yalnızca sonuçları "kanit" dalına koymak için
+concurrency:
+  group: ue5-canli
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  UE: /ue
+  KOFTE_GECMISSIZ: '1'
+  SURUM: e1
+
+jobs:
+  canli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v5
+      - name: Bağlanmış motor (önbellek)
+        id: birlesik
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/birlesik.tar.zst
+          key: "ue59-${{ env.SURUM }}-birlesik-${{ github.run_id }}"
+          restore-keys: "ue59-${{ env.SURUM }}-birlesik-"
+      - name: Parça 0
+        if: steps.birlesik.outputs.cache-matched-key == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/parca-0.tar.zst
+          key: "ue59-${{ env.SURUM }}-parca-0"
+          fail-on-cache-miss: true
+      - name: Parça 1
+        if: steps.birlesik.outputs.cache-matched-key == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/parca-1.tar.zst
+          key: "ue59-${{ env.SURUM }}-parca-1"
+          fail-on-cache-miss: true
+      - name: Parça 2
+        if: steps.birlesik.outputs.cache-matched-key == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/parca-2.tar.zst
+          key: "ue59-${{ env.SURUM }}-parca-2"
+          fail-on-cache-miss: true
+      - name: Parça 3
+        if: steps.birlesik.outputs.cache-matched-key == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/parca-3.tar.zst
+          key: "ue59-${{ env.SURUM }}-parca-3"
+          fail-on-cache-miss: true
+      - name: Parça 4
+        if: steps.birlesik.outputs.cache-matched-key == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/parca-4.tar.zst
+          key: "ue59-${{ env.SURUM }}-parca-4"
+          fail-on-cache-miss: true
+      - name: Parça 5
+        if: steps.birlesik.outputs.cache-matched-key == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/parca-5.tar.zst
+          key: "ue59-${{ env.SURUM }}-parca-5"
+          fail-on-cache-miss: true
+      - name: Parça 6
+        if: steps.birlesik.outputs.cache-matched-key == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/parca-6.tar.zst
+          key: "ue59-${{ env.SURUM }}-parca-6"
+          fail-on-cache-miss: true
+      - name: Parça 7
+        if: steps.birlesik.outputs.cache-matched-key == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/parca-7.tar.zst
+          key: "ue59-${{ env.SURUM }}-parca-7"
+          fail-on-cache-miss: true
+      - name: Parça 8
+        if: steps.birlesik.outputs.cache-matched-key == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/parca-8.tar.zst
+          key: "ue59-${{ env.SURUM }}-parca-8"
+          fail-on-cache-miss: true
+      - name: Parça 9
+        if: steps.birlesik.outputs.cache-matched-key == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/parca-9.tar.zst
+          key: "ue59-${{ env.SURUM }}-parca-9"
+          fail-on-cache-miss: true
+      - name: Parça scw
+        if: steps.birlesik.outputs.cache-matched-key == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/parca-scw.tar.zst
+          key: "ue59-${{ env.SURUM }}-parca-scw"
+          fail-on-cache-miss: true
+      - name: Parça pak
+        if: steps.birlesik.outputs.cache-matched-key == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/parca-pak.tar.zst
+          key: "ue59-${{ env.SURUM }}-parca-pak"
+          fail-on-cache-miss: true
+      - name: Unreal'ı hazırla
+        run: Tools/UE/ci/hazirla.sh
+      - name: Türetilmiş veri (gölgelendirici) önbelleği
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/ddc.tar.zst
+          key: "ddc-${{ env.SURUM }}-${{ github.run_id }}"
+          restore-keys: "ddc-${{ env.SURUM }}-"
+      - name: Yazılımsal Vulkan
+        run: |
+          Tools/UE/ci/ddc.sh ac
+          sudo apt-get update -qq && sudo apt-get install -y -qq mesa-vulkan-drivers vulkan-tools libvulkan1 >/dev/null
+          vulkaninfo --summary 2>/dev/null | grep -E "deviceName|driverInfo|apiVersion" || true
+      - name: Hazır içerik (önbellek)
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/icerik.tar.zst
+          key: "icerik-yok"
+          restore-keys: icerik-
+      - name: Canlı döngü
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f /tmp/icerik.tar.zst ]; then zstd -dc /tmp/icerik.tar.zst | tar -x -C Content; fi
+          Tools/UE/ci/canli.sh
+      - name: Bağlanmış motor yeni mi
+        id: yeni
+        if: always()
+        run: if [ -f /tmp/birlesik.tar.zst ]; then echo "var=1" >> "$GITHUB_OUTPUT"; ls -la /tmp/birlesik.tar.zst; fi
+      - name: Bağlanmış motoru önbelleğe koy
+        if: always() && steps.yeni.outputs.var == '1'
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/birlesik.tar.zst
+          key: "ue59-${{ env.SURUM }}-birlesik-${{ github.run_id }}"
+      - name: Gölgelendirici önbelleğini paketle
+        if: always()
+        run: Tools/UE/ci/ddc.sh paketle
+      - name: Gölgelendirici önbelleğini sakla
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/ddc.tar.zst
+          key: "ddc-${{ env.SURUM }}-${{ github.run_id }}"
