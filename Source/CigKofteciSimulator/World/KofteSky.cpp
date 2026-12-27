@@ -172,10 +172,16 @@ void AKofteSky::Tick(float Dt)
 
 	SkyLight->SetIntensity(FMath::Lerp(1.15f, 1.0f, S.Daylight) * (bLumen ? 1.0f : 1.3f)); // hacim gölgeleri koyulaştırır, açık yerler aynı kalsın
 	SkyLight->SetLightColor(FLinearColor(1.0f, 0.90f, 0.78f)); // gölgeler masmavi olmasın
+	// Telefonda her çekim ekran kartını bir an bekletir: yalnızca gökyüzünün rengi gözle görülür değişince yenile.
+	// Açılıştaki ilk çekimlerde gölgelendiriciler daha hazır olmayabilir; onlar koşulsuz tekrarlanır.
+	CaptureAge += Dt;
 	if (!SkyLight->IsRealTimeCaptureEnabled() && (CaptureIn -= Dt) <= 0.0f)
 	{
-		CaptureIn = 12.0f;
-		SkyLight->RecaptureSky();
+		const FLinearColor Now = Zenith * 2.0f + Horizon + CloudLit * 0.5f;
+		const float Gap = FMath::Max3(FMath::Abs(Now.R - Captured.R), FMath::Abs(Now.G - Captured.G), FMath::Abs(Now.B - Captured.B));
+		const bool bChanged = Gap > 0.05f * FMath::Max3(Now.R, Now.G, Now.B) || Captures < 4 || CaptureAge > 90.0f;
+		CaptureIn = bChanged ? 3.0f : 0.5f;
+		if (bChanged) { Captured = Now; CaptureAge = 0.0f; ++Captures; SkyLight->RecaptureSky(); }
 	}
 	Fog->SetFogDensity(FMath::Lerp(0.006f, 0.022f, FMath::Max(Rain, Cloud * 0.35f)));
 	Fog->SetFogHeightFalloff(0.08f);
