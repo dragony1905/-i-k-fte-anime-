@@ -201,6 +201,7 @@ void MergeOpaque(UStaticMesh* Mesh, const FKofteMaterials& Mats)
 	for (int32 Lod = 0; Lod < Mesh->GetNumSourceModels(); ++Lod)
 	{
 		FMeshDescription* D = Mesh->GetMeshDescription(Lod);
+		if (!D) { Fail(FString::Printf(TEXT("%s: %d. sade model boş"), *Mesh->GetName(), Lod)); continue; }
 		FStaticMeshAttributes A(*D);
 		TPolygonGroupAttributesRef<FName> Slots = A.GetPolygonGroupMaterialSlotNames();
 		TVertexInstanceAttributesRef<FVector2f> Uv = A.GetVertexInstanceUVs();
@@ -268,6 +269,9 @@ void Meshes(const FString& Raw, FKofteMaterials& Mats)
 		D->VertexColorImportOption = EVertexColorImportOption::Replace;
 		UStaticMesh* M = Import<UStaticMesh>(F, TEXT("Meshes"), Name, File, F->ImportUI);
 		if (!M) continue;
+		// Yeniden aktarımda eski varlığın LOD ayarı taşınır: temiz başlanır
+		M->SetLODGroup(NAME_None, false);
+		M->SetNumSourceModels(1);
 		Before += M->GetStaticMaterials().Num();
 		const int32 Tris = M->GetMeshDescription(0)->Triangles().Num();
 		if (Tris > 600 && !Name.StartsWith(TEXT("SM_Ground")) && !Name.StartsWith(TEXT("SM_Shop"))) AddLods(M, Tris); // yer ve dükkân hep yakındır

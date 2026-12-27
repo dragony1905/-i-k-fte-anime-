@@ -5,6 +5,7 @@
 #include "Player/KofteCharacter.h"
 #include "Player/KofteController.h"
 #include "Test/KofteSmoke.h"
+#include "Misc/Paths.h"
 #include "World/KofteShop.h"
 #include "World/KofteSky.h"
 #include "World/KofteStreet.h"
@@ -33,7 +34,8 @@ void AKofteGameMode::StartPlay()
 	W->SpawnActor<AKofteStreet>();
 	W->SpawnActor<AKofteShop>();
 	W->SpawnActor<AKofteCrowd>();
-	if (FParse::Param(FCommandLine::Get(), TEXT("KofteSmoke"))) W->SpawnActor<AKofteSmoke>();
+	// Kendi kendini oynayan test: bilgisayarda -KofteSmoke, telefonda (komut satırı yok) Saved/KofteSmoke.txt dosyası
+	if (FParse::Param(FCommandLine::Get(), TEXT("KofteSmoke")) || FPaths::FileExists(FPaths::ProjectSavedDir() / TEXT("KofteSmoke.txt"))) W->SpawnActor<AKofteSmoke>();
 
 	// İlk açılışta cihaza göre kalite seçilir
 	UKofteUserSettings* Settings = UKofteUserSettings::Get();
