@@ -6,15 +6,16 @@ set -uo pipefail
 APK=$1; CIK=$2; IMAJ=${3:-"system-images;android-33;google_apis;x86_64"}; P=com.dragony1905.cigkofteci; mkdir -p "$CIK"
 SDK=${ANDROID_HOME:-/usr/local/lib/android/sdk}; T=$(ls -d "$SDK"/cmdline-tools/*/bin | tail -1)
 adb() { timeout "${SINIR:-60}" "$SDK/platform-tools/adb" "$@"; }                # hiçbir adb çağrısı sonsuza kadar beklemesin
+export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"  # avdmanager ile öykünücü aynı yere baksın
 not() { echo "[$(date +%T)] $*"; }
 ilet() { [ -n "${GH_TOKEN:-}" ] && timeout 120 Tools/UE/ci/kanit_yolla.sh kanit-apk "$CIK" "sürüyor: $1" > /dev/null 2>&1; } # ara sonuç dalda görünsün
 not "öykünücü kuruluyor"
-yes | timeout 900 "$T/sdkmanager" "platform-tools" "emulator" "$IMAJ" 2>&1 | grep -vE "^\[|^$" | tail -4
+yes | timeout 900 "$T/sdkmanager" "platform-tools" "emulator" "$IMAJ" 2>&1 | tr '\r' '\n' | grep -vE "^\[|^ *$|Loading|Unzipping|Fetch" | tail -4
 # Öykünücünün istediği sistem kitaplıkları her makinede yok (ör. libpulse)
 sudo apt-get update -q > /dev/null 2>&1; for k in libpulse0 libnss3 libxkbfile1 libxcb-cursor0 libxcomposite1 libxdamage1 libxi6 libxtst6 libgl1 libasound2t64 libdbus-1-3; do sudo apt-get install -y -q $k > /dev/null 2>&1 || echo "kurulamadı: $k"; done
 for f in "$SDK"/emulator/emulator "$SDK"/emulator/qemu/linux-x86_64/qemu-system-x86_64 "$SDK"/emulator/qemu/linux-x86_64/qemu-system-x86_64-headless; do LD_LIBRARY_PATH="$SDK/emulator/lib64:$SDK/emulator/lib64/qt/lib" ldd "$f" 2>/dev/null | grep "not found" | sed "s|^|$(basename "$f"): |"; done
 echo no | timeout 120 "$T/avdmanager" create avd -n kofte -k "$IMAJ" -d pixel_6 --force 2>&1 | tail -2
-A="${ANDROID_AVD_HOME:-$HOME/.android/avd}/kofte.avd"; [ -d "$A" ] || A=$(find "$HOME" -maxdepth 5 -name kofte.avd | head -1); not "sanal aygıt: $A"
+A="$ANDROID_AVD_HOME/kofte.avd"; ls "$ANDROID_AVD_HOME"
 printf 'hw.lcd.width=720\nhw.lcd.height=1280\nhw.lcd.density=280\nhw.ramSize=6144\nhw.cpu.ncore=4\ndisk.dataPartition.size=8G\nhw.keyboard=yes\n' >> "$A/config.ini"
 mkdir -p ~/.android; printf 'Vulkan = on\nGLDirectMem = on\nGLESDynamicVersion = on\n' > ~/.android/advancedFeatures.ini
 ls -la /dev/kvm; "$SDK/emulator/emulator" -version | head -1; "$SDK/emulator/emulator" -accel-check 2>&1 | head -4

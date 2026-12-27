@@ -25,7 +25,7 @@ CigKofteciSimulatorEditor  (yalnızca editör)     → malzemeler ve ham varlık
 | Klasör | Görev |
 |---|---|
 | `Core/` | `UKofteGameSubsystem` benzetimi sabit adımla yürütür ve ara değerle çizer; ayarlar, varlık yükleme, oyun modu |
-| `World/` | `AKofteStreet` ve `AKofteShop` sahneyi `Content/Data/*.json` yerleşimlerinden kurar (örneklenmiş modeller, ışık havuzu, kablolar); `AKofteSky` güneş/ay, bulut, yağmur, ıslaklık |
+| `World/` | `AKofteStreet` ve `AKofteShop` sahneyi `Content/Data/*.json` yerleşimlerinden kurar (örneklenmiş modeller, ışıklar, kablolar); `AKofteSky` güneş/ay, bulut, yağmur, ıslaklık; `AKofteDirector` sinematik diziler ve fotoğraf modu kamerası |
 | `People/` | Tek iskelet, 38 klip; `UKofteAnimInstance` yürüyüş karışımı, bakış, iki el IK, saç salınımı; `FKofteFaceRig` göz kırpma, bakış, ifade, konuşma; `AKofteCrowd` müşteri, komşu, çalışan ve kediler |
 | `Cooking/` | `AKofteKitchen`: parmağın tahtadaki yerini çekirdeğe iletir, lavaşı ve harcı canlı ağ olarak çizer |
 | `Player/` | 3./1. şahıs kamera, yürü, koş, zıpla, etkileşim; Enhanced Input kodda kurulur (klavye, oyun kolu, dokunma) |
@@ -36,22 +36,32 @@ CigKofteciSimulatorEditor  (yalnızca editör)     → malzemeler ve ham varlık
 Sahne haritaya elle dizilmez: `Mahalle` haritası boştur, her şey yerleşim dosyalarından kurulur. Böylece aynı veri
 Blender önizlemesinde, testlerde ve oyunda birebir aynıdır.
 
-**Blueprint:** Projede Blueprint dosyası yoktur; davranışların tamamı C++'tadır. Sınıflar Blueprint'ten türetilebilir.
+**Blueprint:** Kurallar ve davranış C++'ta, ayar Blueprint'tedir. İçe aktarma komutu yedi gerçek Blueprint sınıfı üretir ve
+harita bunları kullanır: `BP_OyunModu`, `BP_Oyuncu`, `BP_Kumanda`, `BP_Gokyuzu`, `BP_Mahalle`, `BP_Dukkan`, `BP_Kalabalik`
+(`Content/Kofte/Blueprints`). Yürüme hızı, güneş ve lamba gücü, pozlama gibi değerler derlemeden buradan değişir;
+`OnShopOpened`, `OnSale`, `OnLevelUp` gibi olaylar Blueprint'te bağlanabilir. Şu an olay grafikleri boş.
 
 ## Varlık hattı
 
 `Tools/Blender`, `Tools/Textures`, `Tools/Audio` → `RawAssets/` (FBX, GLB, JPG/PNG, WAV/FLAC) →
 `UnrealEditor-Cmd CigKofteciSimulator.uproject -run=KofteImport` → `Content/Kofte/*.uasset`.
 
-İçe aktarma komutu malzemeleri de kurar (`KofteMaterials.cpp`): 6 ana malzeme, gökyüzü, yağmur ve
+İçe aktarma komutu malzemeleri de kurar (`KofteMaterials.cpp`): ana malzemeler, gökyüzü, yağmur ve
 `RawAssets/materials.json` içindeki 61 örnek. `Content/Kofte/` üretilen klasördür, git'e girmez.
+
+- **Sade modeller (LOD):** her model için %50, %22 ve %8 üçgenli üç sürüm, malzemeler birleşmeden önce üretilir.
+- **Birleşik yüzey:** opak malzemeler tek malzemede toplanır (`M_Birlesik`). Dokular üç doku dizisinde
+  (`TA_Yuzey_BC/N/ORM`), renk ve yüzey ayarları köşe verisinde durur. Toplam yüzey sayısı 1.169'dan 515'e indi.
+- **Hazır ışık hacmi:** telefonda ve tarayıcıda gece lambaları için gerçek ışık çizilmez. `Tools/Isik/isik_hacmi.py`
+  gökyüzü açıklığını (`V_Sky`) ve lamba ışığını gölgesiyle (`V_Lamp`) 256×176×16 hücrelik iki 3B dokuya önceden hesaplar.
 
 ## Kalite düzeyleri
 
 | | Mobil / Web | PC |
 |---|---|---|
 | Çizici | mobil ileri gölgeleme | ertelenmiş, Lumen, sanal gölge |
-| Geometri | motorun ürettiği LOD'lar | Nanite |
+| Geometri | sade modeller (LOD) | Nanite |
+| Gece ışığı | önceden hesaplanmış 3B ışık hacmi | gerçek lambalar, Lumen |
 | Işık sayısı, kalabalık | `kofte.MaxLights`, `kofte.MaxPeople` düşürülür | tam |
 
 Değerler `Config/DefaultScalability.ini` ve `Config/DefaultDeviceProfiles.ini` içinde.
@@ -63,7 +73,11 @@ Değerler `Config/DefaultScalability.ini` ve `Config/DefaultDeviceProfiles.ini` 
 | `testler.yml` | Çekirdek testleri: clang, gcc, bellek/tanımsız davranış denetimi; veri ve varlık denetimi |
 | `ue5-editor.yml` | Unreal 5.9 editörünü herkese açık kaynaktan 12 makineye bölerek derler, ara dosyaları önbelleğe koyar |
 | `ue5-oyun.yml` | Motoru bağlar, oyunu derler, varlıkları içe aktarır, oyunu yazılımsal Vulkan ile oynatır |
-| `ue5-android.yml` | Oyunun Android sürümünü 8 makineye bölerek derler |
+| `ue5-canli.yml` | Aynı işi hazır bekleyen tek makinede, her gönderimde yeniden yapar; sonuç `kanit` dalında |
+| `ue5-android.yml` | Oyunun Android sürümünü 8 makineye bölerek derler, APK'yı "gelisim" sürümüne koyar |
+| `ue5-web.yml` | Tarayıcı sürümünü (WebAssembly + WebGPU) 8 makineye bölerek derler, ZIP'i aynı sürüme koyar |
+| `ue5-apk-dene.yml` | APK'yı Android öykünücüsüne kurar, açar, oyunun kendi testini oynatır; sonuç `kanit-apk` dalında |
+| `ue5-web-dene.yml` | Tarayıcı paketini gerçek Chrome'da açar ve oynatır; sonuç `kanit-webdene` dalında |
 
 Unreal'ın kaynak kodu ve derlenmiş motor dosyaları depoya ya da herkese açık çıktılara **konmaz** (UE EULA).
 Yapılan küçük yamalar CI makinesinde yerinde uygulanır (`Tools/UE/ci/ubt_yamasi.py`).
