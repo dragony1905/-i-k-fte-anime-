@@ -296,6 +296,7 @@ UKofteImportCommandlet::UKofteImportCommandlet()
 	IsEditor = true;
 	IsServer = false;
 	LogToConsole = true;
+	UseCommandletResultAsExitCode = true;
 }
 
 int32 UKofteImportCommandlet::Main(const FString& Params)

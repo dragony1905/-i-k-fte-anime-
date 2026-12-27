@@ -22,7 +22,13 @@ while [ "$(date +%s)" -lt "$BITIS" ]; do
     git reset -q --hard "$YENI"; SON=$YENI; echo "=== $(date +%T) $(git log -1 --format='%h %s')"
     rm -rf Saved/Kanit; mkdir -p Saved/Kanit; ( echo "calisiyor $YENI"; date -u ) > Saved/Kanit/DURUM.txt; gonder "çalışıyor ${YENI:0:7}"
     if grep -q '^BITIR$' Tools/UE/ci/canli_komut.sh; then echo "bitirme isteği"; break; fi
-    timeout 5400 bash Tools/UE/ci/canli_komut.sh > Saved/Kanit/cikti.txt 2>&1; rc=$?
+    timeout 9000 bash Tools/UE/ci/canli_komut.sh > Saved/Kanit/cikti.txt 2>&1 & IS=$!
+    for _ in $(seq 1 150); do # ara sonuçlar da görülsün
+      for _ in 1 2 3 4 5 6; do sleep 10; kill -0 $IS 2>/dev/null || break 2; done
+      for f in /tmp/aktarim.txt /tmp/oyun_*.txt /tmp/uat.log; do [ -f "$f" ] && tail -c 60000 "$f" > "Saved/Kanit/ara_$(basename "$f")"; done
+      gonder "sürüyor ${YENI:0:7}"
+    done
+    wait $IS; rc=$?
     ( echo "bitti $YENI rc=$rc"; date -u ) > Saved/Kanit/DURUM.txt; tail -5 Saved/Kanit/cikti.txt; gonder "bitti ${YENI:0:7} rc=$rc"; BOS=$(date +%s)
   elif [ $(( $(date +%s) - BOS )) -gt 1500 ]; then echo "25 dakikadır yeni gönderim yok"; break
   else sleep 12; fi

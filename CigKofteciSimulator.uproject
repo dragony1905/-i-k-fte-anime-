@@ -5,7 +5,7 @@
 	"Description": "Çiğ Köfteci Simulator: Japonya'da küçük bir Türk çiğ köfteci dükkânı",
 	"DisableEnginePluginsByDefault": true,
 	"Modules": [
-		{ "Name": "KofteCore", "Type": "Runtime", "LoadingPhase": "PreDefault" },
+		{ "Name": "KofteCore", "Type": "Runtime", "LoadingPhase": "PostConfigInit" },
 		{ "Name": "CigKofteciSimulator", "Type": "Runtime", "LoadingPhase": "Default", "AdditionalDependencies": [ "Engine" ] },
 		{ "Name": "CigKofteciSimulatorEditor", "Type": "Editor", "LoadingPhase": "Default" }
 	],

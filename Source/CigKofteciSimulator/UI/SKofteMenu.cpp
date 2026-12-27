@@ -151,7 +151,17 @@ TSharedRef<SWidget> SKofteMenu::Settings()
 	Row(INVTEXT("Dikey bakışı ters çevir"), SNew(SKofteSwitch).bOn_Lambda([S]() { return S()->bInvertY; }).OnToggle([S]() { S()->bInvertY = !S()->bInvertY; S()->Store(); }));
 	Row(INVTEXT("Birinci şahıs kamera"), SNew(SKofteSwitch).bOn_Lambda([S]() { return S()->bFirstPerson; }).OnToggle([this]() { PC->ToggleCamera(); }));
 	Row(INVTEXT("Tuş ipuçları"), SNew(SKofteSwitch).bOn_Lambda([S]() { return S()->bShowHints; }).OnToggle([S]() { S()->bShowHints = !S()->bShowHints; S()->Store(); }));
-	Box->AddSlot().AutoHeight().HAlign(HAlign_Right).Padding(0, 16, 0, 0)[Entry("tamam", INVTEXT("Tamam"), [this]() { bSettings = false; }, true)];
+	Box->AddSlot().AutoHeight().Padding(0, 16, 0, 0)
+	[
+		SNew(SHorizontalBox)
+		+ SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center).Padding(0, 0, 24, 0)
+		[
+			// Epic EULA'nın istediği marka bildirimi + açık lisanslı parçalar
+			SNew(STextBlock).AutoWrapText(true).Font(Ui::Font(10, 0)).ColorAndOpacity_Lambda([]() { return Ui::Ink(EKofteInk::Dim); })
+			.Text(INVTEXT("Unreal® is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere. Unreal® Engine, Copyright 1998 – 2026, Epic Games, Inc. All rights reserved.  Yazı tipi: M PLUS Rounded 1c (OFL). Simgeler: Lucide (ISC)."))
+		]
+		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Entry("tamam", INVTEXT("Tamam"), [this]() { bSettings = false; }, true)]
+	];
 	return SNew(SBox).WidthOverride(860)[Ui::Panel(Box, FMargin(34, 28), 34)];
 }
 

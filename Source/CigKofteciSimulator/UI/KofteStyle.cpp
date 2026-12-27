@@ -78,7 +78,7 @@ FSlateFontInfo KofteUI::Font(float Size, int32 Weight)
 		static const TCHAR* Files[3] = {TEXT("Kofte-Orta.ttf"), TEXT("Kofte-Kalin.ttf"), TEXT("Kofte-Baslik.ttf")};
 		const FString Path = FPaths::ProjectContentDir() / TEXT("UI/Fonts") / Files[W];
 		if (!FPaths::FileExists(Path)) return FCoreStyle::GetDefaultFontStyle(W ? "Bold" : "Regular", Size);
-		Fonts[W] = MakeShared<FStandaloneCompositeFont>(NAME_None, Path, EFontHinting::Default, EFontLoadingPolicy::Inline);
+		Fonts[W] = MakeShared<FStandaloneCompositeFont>(NAME_None, Path, EFontHinting::Default, EFontLoadingPolicy::LazyLoad);
 	}
 	return FSlateFontInfo(Fonts[W], Size);
 }
