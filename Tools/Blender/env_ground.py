@@ -288,6 +288,7 @@ def _(m):
     for l in PLAN["lots"]:
         if l["id"] not in LOT: continue
         x0, y0, x1, y1 = l["rect"]; mt, ti = LOT[l["id"]]
+        if l["id"] == "L06": y1 = 5.86                    # oyuncunun dükkânının kendi döşemesi var (aynı kotta çakışmasın)
         if y0 > 0 and y0 < 8: y0 = 5.2                    # ön şerit kaldırıma kadar aynı kaplama
         elif y1 < 0: y1 = -5.2
         elif l["facing"] == "N": y1 = 27.6

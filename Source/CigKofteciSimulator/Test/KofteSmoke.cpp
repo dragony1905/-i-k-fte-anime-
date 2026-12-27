@@ -11,12 +11,22 @@
 #include "World/KofteShop.h"
 #include "World/KofteSky.h"
 #include "World/KofteStreet.h"
+#include "Camera/PlayerCameraManager.h"
+#include "Components/InstancedStaticMeshComponent.h"
+#include "Components/SceneCaptureComponent2D.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Engine/SkeletalMesh.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/TextureRenderTarget2D.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "HAL/FileManager.h"
 #include "HAL/PlatformMisc.h"
+#include "Kismet/GameplayStatics.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
+#include "RHIStats.h"
+#include "TextureResource.h"
 #include "UnrealClient.h"
 #if WITH_EDITOR
 #include "AssetCompilingManager.h"
@@ -35,8 +45,8 @@ const FShot Shots[] = {
 	{TEXT("cadde_gunduz"), 10.5f, 0.3f, 0.0f, {-13.0f, -3.4f, 1.8f}, {3.0f, 5.0f, 2.2f}, 62.0f},
 	{TEXT("dukkan_disari"), 15.0f, 0.25f, 0.0f, {-2.6f, -4.0f, 1.7f}, {0.0f, 6.0f, 1.9f}, 58.0f},
 	{TEXT("dukkan_icerisi"), 13.0f, 0.3f, 0.0f, {-3.9f, 6.5f, 1.9f}, {1.2f, 11.2f, 1.1f}, 78.0f},
-	{TEXT("cadde_aksam"), 18.6f, 0.35f, 0.0f, {-9.0f, -2.6f, 1.8f}, {6.0f, 4.6f, 2.4f}, 62.0f},
-	{TEXT("dukkan_aksam"), 19.4f, 0.3f, 0.0f, {-3.4f, -3.2f, 1.7f}, {0.2f, 6.2f, 1.9f}, 60.0f},
+	{TEXT("cadde_aksam"), 18.05f, 0.35f, 0.0f, {-9.0f, -2.6f, 1.8f}, {6.0f, 4.6f, 2.4f}, 62.0f},
+	{TEXT("dukkan_aksam"), 18.45f, 0.3f, 0.0f, {-3.4f, -3.2f, 1.7f}, {0.2f, 6.2f, 1.9f}, 60.0f},
 	{TEXT("yagmur"), 16.5f, 0.95f, 0.8f, {-12.0f, 0.2f, 1.7f}, {4.0f, 4.0f, 1.8f}, 60.0f},
 	{TEXT("kedi_araligi"), 11.0f, 0.3f, 0.0f, {9.0f, 8.0f, 1.6f}, {9.0f, 30.0f, 2.2f}, 60.0f},
 	{TEXT("kus_bakisi"), 14.0f, 0.3f, 0.0f, {-34.0f, -30.0f, 26.0f}, {0.0f, 10.0f, 0.0f}, 55.0f}};
@@ -60,11 +70,83 @@ void AKofteSmoke::Settle()
 #endif
 }
 
+// Aynı kameradan ham (HDR) görüntü alır. Tek bir geçersiz piksel bile parlama süzgeciyle bütün ekrana yayılabilir.
+void AKofteSmoke::Probe(const TCHAR* Name)
+{
+	const APlayerCameraManager* Cam = UGameplayStatics::GetPlayerCameraManager(this, 0);
+	if (!Cam) return;
+	constexpr int32 W = 960, H = 540;
+	if (!Eye)
+	{
+		EyeTarget = NewObject<UTextureRenderTarget2D>(this);
+		EyeTarget->InitCustomFormat(W, H, PF_FloatRGBA, true);
+		Eye = NewObject<USceneCaptureComponent2D>(this);
+		Eye->bCaptureEveryFrame = false;
+		Eye->bCaptureOnMovement = false;
+		Eye->CaptureSource = SCS_SceneColorHDRNoAlpha;
+		Eye->TextureTarget = EyeTarget;
+		Eye->RegisterComponent();
+	}
+	const FVector From = Cam->GetCameraLocation();
+	const FRotator Rot = Cam->GetCameraRotation();
+	Eye->SetWorldLocationAndRotation(From, Rot);
+	Eye->FOVAngle = Cam->GetFOVAngle();
+	Eye->CaptureScene();
+	TArray<FFloat16Color> Px;
+	FTextureRenderTargetResource* Res = EyeTarget->GameThread_GetRenderTargetResource();
+	if (!Res || !Res->ReadFloat16Pixels(Px) || Px.Num() < W * H) { UE_LOG(LogKofte, Display, TEXT("OLCUM %s okunamadi (%d)"), Name, Px.Num()); return; }
+	int32 Bad = 0, Huge = 0;
+	FIntPoint First(-1, -1);
+	double Sum = 0;
+	float Top = 0;
+	for (int32 I = 0; I < W * H; ++I)
+	{
+		const float C[3] = {Px[I].R.GetFloat(), Px[I].G.GetFloat(), Px[I].B.GetFloat()};
+		const bool bBad = !FMath::IsFinite(C[0]) || !FMath::IsFinite(C[1]) || !FMath::IsFinite(C[2]) || C[0] < -0.01f || C[1] < -0.01f || C[2] < -0.01f;
+		if (bBad || FMath::Max3(C[0], C[1], C[2]) > 1000.0f)
+		{
+			(bBad ? Bad : Huge)++;
+			if (First.X < 0) { First = FIntPoint(I % W, I / W); UE_LOG(LogKofte, Display, TEXT("OLCUM %s ilk kotu piksel (%d,%d) = %g %g %g"), Name, First.X, First.Y, C[0], C[1], C[2]); }
+			continue;
+		}
+		const float L = 0.2126f * C[0] + 0.7152f * C[1] + 0.0722f * C[2];
+		Sum += L;
+		Top = FMath::Max(Top, L);
+	}
+	BadPixels += Bad + Huge;
+	UE_LOG(LogKofte, Display, TEXT("OLCUM %s gecersiz %d, asiri %d, ortalama parlaklik %.3f, en yuksek %.1f"), Name, Bad, Huge, Sum / (W * H), Top);
+	if (First.X < 0) return;
+	// O pikselin baktığı doğrultudaki nesneler (kaba kutu testi)
+	const double Tan = FMath::Tan(FMath::DegreesToRadians(Cam->GetFOVAngle() * 0.5));
+	const FVector Dir = Rot.RotateVector(FVector(1.0, ((First.X + 0.5) / W * 2.0 - 1.0) * Tan, (1.0 - (First.Y + 0.5) / H * 2.0) * Tan * H / W).GetSafeNormal());
+	TArray<TPair<double, FString>> Hits;
+	auto Test = [&](const FBox& B, const FString& Label)
+	{
+		if (FMath::LineBoxIntersection(B.ExpandBy(1.0), From, From + Dir * 20000.0, Dir * 20000.0)) Hits.Emplace(FMath::Sqrt(B.ComputeSquaredDistanceToPoint(From)), Label);
+	};
+	for (TObjectIterator<UPrimitiveComponent> It; It; ++It)
+	{
+		if (It->GetWorld() != GetWorld() || !It->IsVisible()) continue;
+		if (const UInstancedStaticMeshComponent* Ism = Cast<UInstancedStaticMeshComponent>(*It))
+		{
+			if (!Ism->GetStaticMesh()) continue;
+			const FBox Local = Ism->GetStaticMesh()->GetBoundingBox();
+			for (int32 K = 0; K < Ism->GetInstanceCount(); ++K) { FTransform T; Ism->GetInstanceTransform(K, T, true); Test(Local.TransformBy(T), Ism->GetStaticMesh()->GetName()); }
+		}
+		else if (const UStaticMeshComponent* Sm = Cast<UStaticMeshComponent>(*It)) { if (Sm->GetStaticMesh()) Test(Sm->Bounds.GetBox(), Sm->GetStaticMesh()->GetName()); }
+		else if (const USkeletalMeshComponent* Sk = Cast<USkeletalMeshComponent>(*It)) { if (Sk->GetSkeletalMeshAsset()) Test(Sk->Bounds.GetBox(), Sk->GetSkeletalMeshAsset()->GetName()); }
+		else Test(It->Bounds.GetBox(), It->GetClass()->GetName());
+	}
+	Hits.Sort([](const TPair<double, FString>& A, const TPair<double, FString>& B) { return A.Key < B.Key; });
+	for (int32 I = 0; I < FMath::Min(8, Hits.Num()); ++I) UE_LOG(LogKofte, Display, TEXT("OLCUM %s aday %.0f cm %s"), Name, Hits[I].Key, *Hits[I].Value);
+}
+
 void AKofteSmoke::Shoot(const TCHAR* Name)
 {
 	const FString Path = FPaths::ProjectSavedDir() / TEXT("KofteSmoke") / FString(Name) + TEXT(".png");
 	Settle();
-	UE_LOG(LogKofte, Display, TEXT("CEKIM %s (%.0f sn)"), Name, GetWorld()->GetRealTimeSeconds() - Began);
+	UE_LOG(LogKofte, Display, TEXT("CEKIM %s (%.0f sn) cizim cagrisi %d, ucgen %d"), Name, GetWorld()->GetRealTimeSeconds() - Began, GNumDrawCallsRHI[0], GNumPrimitivesDrawnRHI[0]);
+	Probe(Name);
 	Shots.Add(Path);
 	FScreenshotRequest::RequestScreenshot(Path, true, false);
 }
@@ -247,6 +329,7 @@ void AKofteSmoke::Finish()
 {
 	int32 Written = 0;
 	for (const FString& P : Shots) Written += IFileManager::Get().FileSize(*P) > 10000 ? 1 : 0;
+	Check(TEXT("gecersiz_piksel"), BadPixels == 0, FString::FromInt(BadPixels));
 	Check(TEXT("ekran_goruntuleri"), Written == Shots.Num(), FString::Printf(TEXT("%d/%d"), Written, Shots.Num()));
 	const FString Json = FString::Printf(TEXT("{\"gecen\":%d,\"kalan\":%d,\"sure_sn\":%.0f,\"denetimler\":[\n%s\n]}\n"), Passed, Failed, GetWorld()->GetRealTimeSeconds() - Began, *Report);
 	FFileHelper::SaveStringToFile(Json, *(FPaths::ProjectSavedDir() / TEXT("KofteSmoke/sonuc.json")), FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);

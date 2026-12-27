@@ -1,4 +1,5 @@
 #include "World/KofteSky.h"
+#include "World/KofteShop.h"
 #include "Core/KofteAssets.h"
 #include "Core/KofteGameSubsystem.h"
 #include "Camera/PlayerCameraManager.h"
@@ -10,6 +11,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
 #include "HAL/IConsoleManager.h"
 #include "Kismet/GameplayStatics.h"
 #include "Materials/MaterialInterface.h"
@@ -18,6 +20,8 @@
 
 static TAutoConsoleVariable<int32> CVarRain(TEXT("kofte.RainDrops"), 2400, TEXT("Yağmur çizgisi sayısı"), ECVF_Scalability);
 static TAutoConsoleVariable<int32> CVarSkyCapture(TEXT("kofte.RealTimeSky"), 1, TEXT("Gökyüzü ışığı sürekli yenilensin mi (0: aralıklı çekim)"), ECVF_Scalability);
+
+float AKofteSky::AltitudeNow = 45.0f;
 
 AKofteSky::AKofteSky()
 {
@@ -121,6 +125,7 @@ void AKofteSky::Tick(float Dt)
 		S = C.Sun();
 	}
 
+	AltitudeNow = S.AltitudeDeg;
 	// --- ışık: güneş ufka inince aynı ışık aya dönüşür
 	const float Grey = FMath::Clamp(Cloud * 0.75f + Rain * 0.5f, 0.0f, 1.0f);
 	const bool bMoon = S.AltitudeDeg < -4.0f;
@@ -133,17 +138,35 @@ void AKofteSky::Tick(float Dt)
 	Sun->SetLightColor(bMoon ? FLinearColor(0.42f, 0.56f, 1.0f) : SunTint);
 	Sun->SetIntensity(bMoon ? 0.16f * MoonUp * (1.0f - 0.7f * Grey) : 3.6f * SunUp * (1.0f - 0.82f * Grey));
 
-	// --- gökyüzü renkleri
-	const FLinearColor DayZenith(0.075f, 0.235f, 0.62f), DayHorizon(0.47f, 0.70f, 0.93f), DuskZenith(0.13f, 0.16f, 0.42f), DuskHorizon(1.0f, 0.46f, 0.23f);
-	const FLinearColor NightZenith(0.006f, 0.010f, 0.034f), NightHorizon(0.030f, 0.038f, 0.090f);
-	FLinearColor Zenith = FMath::Lerp(NightZenith, FMath::Lerp(DayZenith, DuskZenith, S.Golden), S.Daylight);
-	FLinearColor Horizon = FMath::Lerp(NightHorizon, FMath::Lerp(DayHorizon, DuskHorizon, S.Golden * 0.85f), S.Daylight);
+	// --- gökyüzü renkleri: güneş yüksekliğine göre beş anahtar (gece, mor alacakaranlık, gün batımı, altın saat, gündüz)
+	struct FKey { float Alt; FLinearColor Zenith, Horizon, Lit, Shade; float Ev; };
+	static const FKey Keys[5] = {
+		{-12.0f, {0.006f, 0.010f, 0.034f}, {0.030f, 0.038f, 0.090f}, {0.045f, 0.052f, 0.085f}, {0.014f, 0.017f, 0.034f}, 1.55f},
+		{-6.0f, {0.040f, 0.045f, 0.145f}, {0.36f, 0.17f, 0.27f}, {0.30f, 0.15f, 0.23f}, {0.075f, 0.055f, 0.13f}, 1.05f},
+		{-0.5f, {0.115f, 0.140f, 0.40f}, {0.95f, 0.42f, 0.27f}, {1.00f, 0.55f, 0.42f}, {0.38f, 0.24f, 0.40f}, 0.35f},
+		{7.0f, {0.105f, 0.220f, 0.56f}, {0.88f, 0.66f, 0.50f}, {1.00f, 0.84f, 0.68f}, {0.50f, 0.45f, 0.60f}, 0.05f},
+		{20.0f, {0.075f, 0.235f, 0.62f}, {0.47f, 0.70f, 0.93f}, {1.00f, 1.00f, 1.00f}, {0.50f, 0.60f, 0.78f}, -0.12f}};
+	int32 K = 0;
+	while (K < 3 && S.AltitudeDeg > Keys[K + 1].Alt) ++K;
+	const float U = FMath::SmoothStep(Keys[K].Alt, Keys[K + 1].Alt, S.AltitudeDeg);
 	const FLinearColor Overcast = FMath::Lerp(FLinearColor(0.012f, 0.015f, 0.026f), FLinearColor(0.40f, 0.45f, 0.52f), S.Daylight);
-	Zenith = FMath::Lerp(Zenith, Overcast * 0.75f, Grey * 0.9f);
-	Horizon = FMath::Lerp(Horizon, Overcast, Grey * 0.85f);
+	FLinearColor Zenith = FMath::Lerp(FMath::Lerp(Keys[K].Zenith, Keys[K + 1].Zenith, U), Overcast * 0.75f, Grey * 0.9f);
+	FLinearColor Horizon = FMath::Lerp(FMath::Lerp(Keys[K].Horizon, Keys[K + 1].Horizon, U), Overcast, Grey * 0.85f);
 	Zenith.A = Horizon.A = 1.0f;
-	const FLinearColor CloudLit = FMath::Lerp(FLinearColor(0.045f, 0.052f, 0.085f), FMath::Lerp(FLinearColor(1.0f, 1.0f, 1.0f), FLinearColor(1.0f, 0.70f, 0.52f), S.Golden), S.Daylight) * (1.0f - 0.45f * Grey);
-	const FLinearColor CloudShade = FMath::Lerp(FLinearColor(0.014f, 0.017f, 0.034f), FMath::Lerp(FLinearColor(0.50f, 0.60f, 0.78f), FLinearColor(0.44f, 0.30f, 0.46f), S.Golden), S.Daylight) * (1.0f - 0.35f * Grey);
+	const FLinearColor CloudLit = FMath::Lerp(FMath::Lerp(Keys[K].Lit, Keys[K + 1].Lit, U), Overcast * 1.5f, Grey * 0.7f);
+	const FLinearColor CloudShade = FMath::Lerp(FMath::Lerp(Keys[K].Shade, Keys[K + 1].Shade, U), Overcast * 0.8f, Grey * 0.7f);
+	const float Ev = FMath::Lerp(Keys[K].Ev, Keys[K + 1].Ev, U);
+
+	// --- dükkânın içi: tavan gökyüzünü keser, lambalar sıcak dolgu ışığı verir (Lumen açıkken bunu Lumen hesaplar)
+	const AKofteShop* Shop = nullptr;
+	for (TActorIterator<AKofteShop> It(GetWorld()); It; ++It) Shop = *It;
+	static const IConsoleVariable* Gi = IConsoleManager::Get().FindConsoleVariable(TEXT("r.Lumen.DiffuseIndirect.Allow"));
+	const bool bLumen = GetWorld()->GetFeatureLevel() >= ERHIFeatureLevel::SM5 && Gi && Gi->GetInt() != 0;
+	const bool bLamps = Shop && Shop->LightsOn();
+	FLinearColor Room = FMath::Lerp(FLinearColor(0.020f, 0.026f, 0.050f), FLinearColor(0.30f, 0.29f, 0.27f), S.Daylight * (1.0f - 0.45f * Grey));
+	if (bLamps) Room += FLinearColor(0.40f, 0.285f, 0.175f);
+	Room *= FMath::Pow(2.0f, -Ev); // pozlama gece açılır, içerisi hep aynı parlaklıkta görünsün
+	Room.A = bLumen ? 0.0f : 1.0f;
 
 	SkyLight->SetIntensity(FMath::Lerp(1.15f, 1.0f, S.Daylight));
 	if (!SkyLight->IsRealTimeCaptureEnabled() && (CaptureIn -= Dt) <= 0.0f)
@@ -158,7 +181,7 @@ void AKofteSky::Tick(float Dt)
 	Fog->SetDirectionalInscatteringColor(SunTint * (0.35f * SunUp * (1.0f - Grey)));
 
 	// gece göz karanlığa alışır
-	Post->Settings.AutoExposureBias = FMath::Lerp(1.55f, 0.0f, S.Daylight);
+	Post->Settings.AutoExposureBias = Ev;
 
 	// --- malzemelerin okuduğu ortak değerler
 	const float Night = FMath::Clamp((5.0f - S.AltitudeDeg) / 8.0f, 0.0f, 1.0f);
@@ -170,6 +193,7 @@ void AKofteSky::Tick(float Dt)
 		M->SetScalarParameterValue("Rain", Rain);
 		M->SetScalarParameterValue("Wind", Wind);
 		M->SetScalarParameterValue("Cloud", Cloud);
+		M->SetVectorParameterValue("Room", Room);
 		M->SetVectorParameterValue("Zenith", Zenith);
 		M->SetVectorParameterValue("Horizon", Horizon);
 		M->SetVectorParameterValue("CloudLit", CloudLit);

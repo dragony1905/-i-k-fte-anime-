@@ -45,6 +45,9 @@ UTexture2D* KofteImport::Texture(const FString& Name) { return LoadObject<UTextu
 namespace
 {
 int32 Errors = 0, Saved = 0;
+// -Yalniz=malzeme,T_Ad,SM_Ad,karakter,ses,harita: yalnızca sayılanlar yenilenir (geliştirirken dakikalar kazandırır)
+TSet<FString> Only;
+bool Want(const TCHAR* Group, const FString& Name = FString()) { return Only.Num() == 0 || Only.Contains(Group) || (!Name.IsEmpty() && Only.Contains(Name)); }
 
 void Fail(const FString& Text) { ++Errors; UE_LOG(LogKofteImport, Error, TEXT("%s"), *Text); }
 
@@ -103,7 +106,7 @@ void Textures(const FString& Raw)
 	for (const FString& File : List)
 	{
 		const FString Name = FPaths::GetBaseFilename(File);
-		if (!Name.StartsWith(TEXT("T_"))) continue;
+		if (!Name.StartsWith(TEXT("T_")) || !Want(TEXT("doku"), Name)) continue;
 		UTextureFactory* F = NewObject<UTextureFactory>();
 		F->SuppressImportOverwriteDialog();
 		UTexture2D* T = Import<UTexture2D>(F, TEXT("Textures"), Name, File);
@@ -156,6 +159,7 @@ void Meshes(const FString& Raw, FKofteMaterials& Mats)
 	for (const FString& File : List)
 	{
 		const FString Name = FPaths::GetBaseFilename(File);
+		if (!Want(TEXT("model"), Name)) continue;
 		UFbxFactory* F = Fbx(FBXIT_StaticMesh, nullptr);
 		UFbxStaticMeshImportData* D = F->ImportUI->StaticMeshImportData;
 		D->bCombineMeshes = true;
@@ -250,6 +254,18 @@ void Characters(const FString& Raw, FKofteMaterials& Mats)
 	UE_LOG(LogKofteImport, Display, TEXT("Karakterler: %d kişi + oyuncu + kedi, %d animasyon"), People.Num(), Clips.Num());
 }
 
+// Karakterler yeniden aktarılmadan yalnızca malzemeleri yenilenir (yuva adları var olan modellerden okunur)
+void CharacterMaterials(const FString& Dir, FKofteMaterials& Mats)
+{
+	for (const FString& File : Files(Dir, TEXT("SK_*.fbx")))
+	{
+		const FString Name = FPaths::GetBaseFilename(File);
+		const USkeletalMesh* M = LoadObject<USkeletalMesh>(nullptr, *FString::Printf(TEXT("/Game/Kofte/Characters/%s.%s"), *Name, *Name), nullptr, LOAD_NoWarn | LOAD_Quiet);
+		if (!M) { Fail(FString::Printf(TEXT("%s yok: önce tam aktarım gerekir"), *Name)); continue; }
+		for (const FSkeletalMaterial& S : M->GetMaterials()) Mats.Character(S.ImportedMaterialSlotName.ToString());
+	}
+}
+
 // ------------------------------------------------------------------ sesler
 void Sounds(const FString& Raw)
 {
@@ -304,17 +320,22 @@ int32 UKofteImportCommandlet::Main(const FString& Params)
 	const double Start = FPlatformTime::Seconds();
 	FString Raw = FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("RawAssets"));
 	FParse::Value(*Params, TEXT("Kaynak="), Raw);
+	FString List;
+	TArray<FString> Parts;
+	if (FParse::Value(*Params, TEXT("Yalniz="), List, false)) List.ParseIntoArray(Parts, TEXT(","));
+	Only.Append(Parts);
 	// Yeni içe aktarıcı (Interchange) komut satırında eşzamansız çalışır; burada klasik, eşzamanlı yol kullanılır
 	if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("Interchange.FeatureFlags.Import.FBX"))) V->Set(0);
 
 	Textures(Raw);
 	FAssetCompilingManager::Get().FinishAllCompilation();
 	FKofteMaterials Mats;
-	if (!Mats.BuildAll(Raw)) Fail(TEXT("materials.json okunamadı"));
+	if (Want(TEXT("malzeme")) && !Mats.BuildAll(Raw)) Fail(TEXT("materials.json okunamadı"));
 	Meshes(Raw, Mats);
-	Characters(Raw, Mats);
-	Sounds(Raw);
-	Map();
+	if (Want(TEXT("karakter"))) Characters(Raw, Mats);
+	else if (Want(TEXT("malzeme"))) for (const TCHAR* Dir : {TEXT("Characters")}) CharacterMaterials(Raw / Dir, Mats);
+	if (Want(TEXT("ses"))) Sounds(Raw);
+	if (Want(TEXT("harita"))) Map();
 	FAssetCompilingManager::Get().FinishAllCompilation();
 	for (UObject* O : Mats.Made) Save(O);
 	UE_LOG(LogKofteImport, Display, TEXT("KOFTE AKTARIM: %d varlık kaydedildi, %d hata, %.0f sn"), Saved, Errors, FPlatformTime::Seconds() - Start);

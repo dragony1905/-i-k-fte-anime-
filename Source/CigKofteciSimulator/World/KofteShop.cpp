@@ -7,7 +7,9 @@
 #include "Components/StaticMeshComponent.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
+#include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
+#include "Kismet/GameplayStatics.h"
 
 const Kofte::FVec3 AKofteShop::Origin(0.0f, 5.8f, 0.0f);
 
@@ -51,7 +53,9 @@ bool AKofteShop::IsInside(const FVector& World) const
 
 bool AKofteShop::LightsOn() const
 {
-	if (!Game || !Game->HasGame()) return false;
+	if (!Game || !Game->HasGame()) return true; // ana menü: dükkân ışıl ışıl
+	const APawn* Me = UGameplayStatics::GetPlayerPawn(this, 0);
+	if (Me && IsInside(Me->GetActorLocation())) return true; // içerideysen ışık yanar
 	const Kofte::EDayPhase P = Game->Sim().Phase();
 	return P == Kofte::EDayPhase::Open || P == Kofte::EDayPhase::Closing || (P == Kofte::EDayPhase::Night && Game->Sim().Clock.Hour() < 23.9f);
 }

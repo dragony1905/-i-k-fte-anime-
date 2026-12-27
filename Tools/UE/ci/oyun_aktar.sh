@@ -4,7 +4,7 @@ set -uo pipefail
 UE=${UE:-/ue}; PROJE="$GITHUB_WORKSPACE/CigKofteciSimulator.uproject"; G="${GITHUB_WORKSPACE}/Saved/Kanit"; mkdir -p "$G"
 ED="$UE/Engine/Binaries/Linux/UnrealEditor-Cmd"; [ -x "$ED" ] || ED="$UE/Engine/Binaries/Linux/UnrealEditor"
 date +%T
-timeout 5400 "$ED" "$PROJE" -run=KofteImport -unattended -nullrhi -nosplash -nopause -stdout -FullStdOutLogOutput -DDC=KofteCI -NoProgressTimeout=1500 -abslog="$G/aktarim.log" > /tmp/aktarim.txt 2>&1; rc=$?
+timeout 5400 "$ED" "$PROJE" -run=KofteImport ${YALNIZ:+"-Yalniz=$YALNIZ"} -unattended -nullrhi -nosplash -nopause -stdout -FullStdOutLogOutput -DDC=KofteCI -NoProgressTimeout=1500 -abslog="$G/aktarim.log" > /tmp/aktarim.txt 2>&1; rc=$?
 date +%T
 echo "çıkış kodu: $rc"
 grep -E "LogKofteImport|KOFTE AKTARIM" /tmp/aktarim.txt | sed -E 's/^\[[^]]*\]\[[^]]*\]//' | grep -vE "Error" | tail -12

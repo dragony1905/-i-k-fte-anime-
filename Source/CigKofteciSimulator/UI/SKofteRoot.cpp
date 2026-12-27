@@ -98,6 +98,7 @@ void SKofteRoot::Tick(const FGeometry& G, const double Time, const float Dt)
 				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Ui::Text(T.Text, 15, 1, EKofteInk::Text, 620)], FMargin(18, 11), 22)
 		];
 	}
+	Toasts->SlatePrepass(G.Scale * Scale);
 }
 
 // ------------------------------------------------------------------ dokunma katmanı

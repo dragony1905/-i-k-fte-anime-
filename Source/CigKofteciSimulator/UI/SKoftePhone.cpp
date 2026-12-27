@@ -275,7 +275,7 @@ TSharedRef<SWidget> SKoftePhone::Prices()
 		auto Chance = [this, P, I]() { const FGameSim* S = Sim(); return S ? Market::AcceptChance(S->Shop.Price[I], Info(P).FairPrice, 0.5f, S->Reputation.Norm(), S->AmbianceNorm()) : 0.0f; };
 		const TSharedRef<SHorizontalBox> Row = SNew(SHorizontalBox)
 			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 12, 0)[Ui::Picture(SKofteHud::DrinkIcon(P), 28, EKofteInk::Accent)]
-			+ SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)[TwoLines(Tr(N.NameTr), FText::Format(INVTEXT("{0} · mahallede makul fiyat {1}"), Tr(N.NameJa), KofteUE::YenText(N.FairPrice)))];
+			+ SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)[TwoLines(Tr(N.NameTr), FText::Format(INVTEXT("{0} · makul fiyat {1}"), Tr(N.NameJa), KofteUE::YenText(N.FairPrice)))];
 		if (bOpen)
 		{
 			Row->AddSlot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 20, 0)

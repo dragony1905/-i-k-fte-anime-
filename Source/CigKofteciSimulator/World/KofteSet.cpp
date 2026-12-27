@@ -3,6 +3,7 @@
 #include "Core/KofteGameSubsystem.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Components/HierarchicalInstancedStaticMeshComponent.h"
+#include "World/KofteSky.h"
 #include "Components/PointLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
@@ -71,7 +72,7 @@ void AKofteSet::BuildCables()
 {
 	if (!Layout.Cables.Num()) return;
 	constexpr int32 Segments = 8, Sides = 3;
-	constexpr double Radius = 1.1;
+	constexpr double Radius = 1.6;
 	TArray<FVector> V, N;
 	TArray<int32> T;
 	TArray<FVector2D> UV;
@@ -122,10 +123,7 @@ void AKofteSet::RefreshTags()
 
 float AKofteSet::LampLevel(const FKofteLamp& Lamp) const
 {
-	const UKofteGameSubsystem* Game = UKofteGameSubsystem::Get(this);
-	if (!Game || !Game->HasGame()) return 0.0f;
-	const Kofte::FSunState Sun = Game->Sim().Clock.Sun();
-	const float Dark = FMath::Clamp((4.0f - Sun.AltitudeDeg) / 6.0f, 0.0f, 1.0f);
+	const float Dark = FMath::Clamp((4.0f - AKofteSky::SunAltitude()) / 6.0f, 0.0f, 1.0f);
 	return Lamp.Type == TEXT("window") ? Dark * 0.8f : Dark;
 }
 

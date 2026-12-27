@@ -336,8 +336,9 @@ void SKofteHud::Tick(const FGeometry& G, const double Time, const float Dt)
 		for (const FPreparedItem& I : S->Tray) T = T * 131 + static_cast<uint32>(I.Kind) * 9 + static_cast<uint32>(I.Drink) * 3 + static_cast<uint32>(I.Packaging) + FMath::RoundToInt(I.Craft() * 100.0f);
 		T += static_cast<uint32>(S->TrayCapacity()) * 7919;
 	}
-	if (H != TicketHash) { TicketHash = H; RebuildTickets(); }
-	if (T != TrayHash) { TrayHash = T; RebuildTray(); }
+	const float PixelScale = G.GetAccumulatedLayoutTransform().GetScale(); // yeni parçalar aynı karede ölçülsün
+	if (H != TicketHash) { TicketHash = H; RebuildTickets(); Tickets->SlatePrepass(PixelScale); }
+	if (T != TrayHash) { TrayHash = T; RebuildTray(); Tray->SlatePrepass(PixelScale); }
 }
 
 int32 SKofteBubbles::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateRect&, FSlateWindowElementList& Out, int32 Layer, const FWidgetStyle&, bool) const
