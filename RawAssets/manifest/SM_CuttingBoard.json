@@ -1,0 +1,22 @@
+{
+ "name": "SM_CuttingBoard",
+ "category": "Kitchen",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Kitchen/SM_CuttingBoard.fbx",
+ "glb": "RawAssets/Meshes/Kitchen/SM_CuttingBoard.glb",
+ "triangles": 498,
+ "dimensions_m": [
+  0.602,
+  0.42,
+  0.03
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_Rubber",
+  "M_WoodDark"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "kesme/sarma tahtası 0.60x0.42, üst yüz z=0.03; su oluğu kenarda"
+}

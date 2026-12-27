@@ -1,0 +1,20 @@
+{
+ "name": "SM_BlockWall",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_BlockWall.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_BlockWall.glb",
+ "triangles": 1016,
+ "dimensions_m": [
+  2.0,
+  0.15,
+  1.398
+ ],
+ "materials": [
+  "M_Concrete"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

@@ -1,0 +1,70 @@
+{
+ "aciklama": "RawAssets/manifest/SK_*.json dosyalarından üretilir (Tools/Kontrol/karakter_listesi.py).",
+ "characters": {
+  "SK_Cat": {
+   "scale": 1.0,
+   "height_m": 0.359,
+   "note": "Üç kürk dokusu"
+  },
+  "SK_Cust_Athlete": {
+   "scale": 1.06,
+   "height_m": 1.625,
+   "note": "Sporcu"
+  },
+  "SK_Cust_Grandma": {
+   "scale": 0.9,
+   "height_m": 1.633,
+   "note": "Emekli nine"
+  },
+  "SK_Cust_Grandpa": {
+   "scale": 0.96,
+   "height_m": 1.621,
+   "note": "Emekli dede"
+  },
+  "SK_Cust_Mother": {
+   "scale": 0.97,
+   "height_m": 1.606,
+   "note": "Anne"
+  },
+  "SK_Cust_Musician": {
+   "scale": 1.03,
+   "height_m": 1.647,
+   "note": "Müzisyen"
+  },
+  "SK_Cust_OfficeMan": {
+   "scale": 1.05,
+   "height_m": 1.606,
+   "note": "Ofis çalışanı"
+  },
+  "SK_Cust_OfficeWoman": {
+   "scale": 0.99,
+   "height_m": 1.606,
+   "note": "Ofis çalışanı"
+  },
+  "SK_Cust_Rider": {
+   "scale": 1.03,
+   "height_m": 1.651,
+   "note": "Kurye"
+  },
+  "SK_Cust_StudentBoy": {
+   "scale": 1.02,
+   "height_m": 1.613,
+   "note": "Lise öğrencisi"
+  },
+  "SK_Cust_StudentGirl": {
+   "scale": 0.95,
+   "height_m": 1.606,
+   "note": "Lise öğrencisi"
+  },
+  "SK_Cust_TouristTR": {
+   "scale": 1.05,
+   "height_m": 1.652,
+   "note": "Gurbetçi Türk"
+  },
+  "SK_Player": {
+   "scale": 1.0,
+   "height_m": 1.677,
+   "note": "Tasarım proje sahibinindir; yalnız root kemiği eklendi, yüzeysiz 664 köşe silindi, N/ORM ve ifade dokuları türetildi."
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "name": "SM_TrainCar",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_TrainCar.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_TrainCar.glb",
+ "triangles": 13077,
+ "dimensions_m": [
+  18.02,
+  2.873,
+  4.619
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Plastic",
+  "M_Glass",
+  "M_GlassDark",
+  "M_Rubber",
+  "M_MetalBrushed",
+  "M_SignsProps",
+  "M_SignsPropsGlow",
+  "M_Chrome",
+  "M_Emissive",
+  "M_Fabric"
+ ],
+ "collisions": 2,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

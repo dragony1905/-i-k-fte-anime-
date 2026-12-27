@@ -1,0 +1,22 @@
+{
+ "name": "SM_Guardrail",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_Guardrail.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_Guardrail.glb",
+ "triangles": 1128,
+ "dimensions_m": [
+  2.15,
+  0.171,
+  0.868
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_MetalBrushed",
+  "M_Plastic"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

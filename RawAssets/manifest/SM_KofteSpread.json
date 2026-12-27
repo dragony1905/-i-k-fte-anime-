@@ -1,0 +1,20 @@
+{
+ "name": "SM_KofteSpread",
+ "category": "Food",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Food/SM_KofteSpread.fbx",
+ "glb": "RawAssets/Meshes/Food/SM_KofteSpread.glb",
+ "triangles": 568,
+ "dimensions_m": [
+  0.201,
+  0.075,
+  0.008
+ ],
+ "materials": [
+  "M_CigKofte"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "lavaşa yayılmış katman 0.20x0.07; boyu X ekseninde"
+}

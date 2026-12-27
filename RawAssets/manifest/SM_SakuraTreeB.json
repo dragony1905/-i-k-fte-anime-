@@ -1,0 +1,21 @@
+{
+ "name": "SM_SakuraTreeB",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_SakuraTreeB.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_SakuraTreeB.glb",
+ "triangles": 4196,
+ "dimensions_m": [
+  5.358,
+  5.004,
+  5.875
+ ],
+ "materials": [
+  "M_Bark",
+  "M_LeavesSakura"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

@@ -1,0 +1,139 @@
+{
+ "name": "SM_GroundPark",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_GroundPark.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_GroundPark.glb",
+ "triangles": 318,
+ "dimensions_m": [
+  35.3,
+  11.7,
+  1.62
+ ],
+ "materials": [
+  "M_Concrete",
+  "M_Soil",
+  "M_Grass",
+  "M_StonePaving",
+  "M_WoodDark",
+  "M_WoodWarm",
+  "M_SignsStreet"
+ ],
+ "collisions": 8,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "Tools/Blender/env_ground.py",
+ "note": "mahalle zemini",
+ "sockets": [],
+ "lamps": [],
+ "collision_boxes": [
+  {
+   "at": [
+    -16.28,
+    -3.5,
+    0.135
+   ],
+   "size": [
+    0.14,
+    3.3,
+    0.27
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    -16.28,
+    2.9,
+    0.135
+   ],
+   "size": [
+    0.14,
+    5.1,
+    0.27
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    -7.83,
+    5.38,
+    0.135
+   ],
+   "size": [
+    16.76,
+    0.14,
+    0.27
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    9.45,
+    5.38,
+    0.135
+   ],
+   "size": [
+    13.4,
+    0.14,
+    0.27
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    16.08,
+    0.08,
+    0.135
+   ],
+   "size": [
+    0.14,
+    10.46,
+    0.27
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    -0.1,
+    -5.08,
+    0.135
+   ],
+   "size": [
+    32.22,
+    0.14,
+    0.27
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    0.0,
+    0.0,
+    -0.08
+   ],
+   "size": [
+    35.3,
+    11.7,
+    0.4
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    -15.9,
+    -3.4,
+    0.8
+   ],
+   "size": [
+    0.2,
+    2.0,
+    1.6
+   ],
+   "yaw": 0.0
+  }
+ ],
+ "world_at": [
+  28.35,
+  21.75,
+  0
+ ]
+}

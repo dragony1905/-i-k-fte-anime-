@@ -1,0 +1,26 @@
+{
+ "name": "SM_BikeCity",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_BikeCity.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_BikeCity.glb",
+ "triangles": 4112,
+ "dimensions_m": [
+  0.62,
+  1.758,
+  1.04
+ ],
+ "materials": [
+  "M_Rubber",
+  "M_Chrome",
+  "M_MetalPainted",
+  "M_Plastic",
+  "M_Emissive",
+  "M_MetalBrushed",
+  "M_SignsProps"
+ ],
+ "collisions": 2,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

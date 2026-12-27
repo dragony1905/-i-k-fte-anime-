@@ -1,0 +1,24 @@
+{
+ "name": "SM_ElecMeter",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_ElecMeter.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_ElecMeter.glb",
+ "triangles": 842,
+ "dimensions_m": [
+  0.225,
+  0.156,
+  0.64
+ ],
+ "materials": [
+  "M_Plastic",
+  "M_MetalPainted",
+  "M_SignsProps",
+  "M_Glass",
+  "M_MetalBrushed"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

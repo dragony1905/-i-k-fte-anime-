@@ -1,0 +1,24 @@
+{
+ "name": "SM_ShopLantern",
+ "category": "Shop",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Shop/SM_ShopLantern.fbx",
+ "glb": "RawAssets/Meshes/Shop/SM_ShopLantern.glb",
+ "triangles": 2134,
+ "dimensions_m": [
+  0.376,
+  0.376,
+  0.675
+ ],
+ "materials": [
+  "M_Rubber",
+  "M_Gold",
+  "M_Ceramic",
+  "M_SignsShopGlow",
+  "M_Fabric"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "kırmızı kâğıt fener '辛い'; köken askı noktası, boy 0.72 m"
+}

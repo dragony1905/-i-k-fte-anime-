@@ -1,0 +1,64 @@
+{
+ "name": "SK_Cust_Mother",
+ "category": "Characters",
+ "type": "skeletal",
+ "fbx": "RawAssets/Characters/SK_Cust_Mother.fbx",
+ "glb": "RawAssets/Characters/SK_Cust_Mother.glb",
+ "triangles": 10298,
+ "vertices": 6677,
+ "bones": 57,
+ "dimensions_m": [
+  0.885,
+  0.383,
+  1.606
+ ],
+ "actor_scale": 0.97,
+ "materials": [
+  "M_Cust_Mother_Body",
+  "M_Cust_Mother_Face",
+  "M_Cust_Mother_Hair"
+ ],
+ "textures": [
+  "RawAssets/Characters/Textures/T_Cust_Mother_Body_BC.jpg",
+  "RawAssets/Characters/Textures/T_Cust_Mother_Body_N.jpg",
+  "RawAssets/Characters/Textures/T_Cust_Mother_Body_ORM.jpg",
+  "RawAssets/Characters/Textures/T_Cust_Mother_Face_Angry_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_Mother_Face_Angry_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_Mother_Face_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_Mother_Face_Blink_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_Mother_Face_HappyClosed_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_Mother_Face_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_Mother_Face_Sad_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_Mother_Face_Sad_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_Mother_Face_Smile_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_Mother_Face_Smile_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_Mother_Face_Surprised_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_Mother_Face_Surprised_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_Mother_Face_Talk1_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_Mother_Face_Talk1_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_Mother_Face_Talk2_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_Mother_Face_Talk2_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_Mother_Hair_BC.jpg",
+  "RawAssets/Characters/Textures/T_Cust_Mother_Iris_BC.png"
+ ],
+ "face": {
+  "slot": "M_Cust_Mother_Face",
+  "default": "Neutral",
+  "expressions": [
+   "Neutral",
+   "Smile",
+   "Surprised",
+   "Sad",
+   "Angry",
+   "Talk1",
+   "Talk2",
+   "HappyClosed",
+   "Blink"
+  ],
+  "note": "SK_Player ile aynı yüz sistemi (bkz. SK_Player.json)"
+ },
+ "skeleton": "SK_Player",
+ "license": "Proje sahibinin modelinden türetildi + özgün eklemeler",
+ "source": "Tools/Blender/char_customers.py, char_kit.py",
+ "note": "Anne: örgü hırka, uzun yeşil etek, yandan örgü. İskelet SK_Player ile birebir aynı; boy farkı actor_scale ile verilir."
+}

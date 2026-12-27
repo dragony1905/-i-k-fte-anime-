@@ -1,0 +1,23 @@
+{
+ "name": "SM_SpringRider",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_SpringRider.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_SpringRider.glb",
+ "triangles": 2194,
+ "dimensions_m": [
+  0.524,
+  0.848,
+  0.873
+ ],
+ "materials": [
+  "M_Plastic",
+  "M_Rubber",
+  "M_MetalPainted",
+  "M_Concrete"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

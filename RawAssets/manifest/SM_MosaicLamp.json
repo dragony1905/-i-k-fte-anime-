@@ -1,0 +1,22 @@
+{
+ "name": "SM_MosaicLamp",
+ "category": "Decor",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Decor/SM_MosaicLamp.fbx",
+ "glb": "RawAssets/Meshes/Decor/SM_MosaicLamp.glb",
+ "triangles": 2904,
+ "dimensions_m": [
+  0.27,
+  0.27,
+  0.804
+ ],
+ "materials": [
+  "M_Gold",
+  "M_SignsShopGlow",
+  "M_Fabric"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "mozaik camlı Türk lambası; tavandan 0.80 m sarkar"
+}

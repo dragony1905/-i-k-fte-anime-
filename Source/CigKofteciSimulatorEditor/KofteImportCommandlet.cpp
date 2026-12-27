@@ -1,0 +1,321 @@
+#include "KofteImportCommandlet.h"
+#include "KofteMaterials.h"
+#include "Core/KofteGameMode.h"
+#include "Animation/AnimSequence.h"
+#include "Animation/Skeleton.h"
+#include "AssetCompilingManager.h"
+#include "AssetImportTask.h"
+#include "AssetRegistry/AssetRegistryModule.h"
+#include "Dom/JsonObject.h"
+#include "Engine/SkeletalMesh.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/Texture2D.h"
+#include "Engine/World.h"
+#include "Factories/FbxAnimSequenceImportData.h"
+#include "Factories/FbxFactory.h"
+#include "Factories/FbxImportUI.h"
+#include "Factories/FbxSkeletalMeshImportData.h"
+#include "Factories/FbxStaticMeshImportData.h"
+#include "Factories/SoundFactory.h"
+#include "Factories/TextureFactory.h"
+#include "Factories/WorldFactory.h"
+#include "GameFramework/WorldSettings.h"
+#include "HAL/FileManager.h"
+#include "HAL/IConsoleManager.h"
+#include "Materials/MaterialInterface.h"
+#include "Misc/FileHelper.h"
+#include "Misc/PackageName.h"
+#include "Misc/Paths.h"
+#include "Serialization/JsonReader.h"
+#include "Serialization/JsonSerializer.h"
+#include "Sound/SoundWave.h"
+#include "UObject/SavePackage.h"
+
+DEFINE_LOG_CATEGORY_STATIC(LogKofteImport, Display, All);
+
+UPackage* KofteImport::NewPackage(const TCHAR* Folder, const FString& Name)
+{
+	UPackage* P = CreatePackage(*FString::Printf(TEXT("/Game/Kofte/%s/%s"), Folder, *Name));
+	P->FullyLoad();
+	return P;
+}
+
+UTexture2D* KofteImport::Texture(const FString& Name) { return LoadObject<UTexture2D>(nullptr, *FString::Printf(TEXT("/Game/Kofte/Textures/%s.%s"), *Name, *Name), nullptr, LOAD_NoWarn | LOAD_Quiet); }
+
+namespace
+{
+int32 Errors = 0, Saved = 0;
+
+void Fail(const FString& Text) { ++Errors; UE_LOG(LogKofteImport, Error, TEXT("%s"), *Text); }
+
+void Save(UObject* Asset, bool bMap = false)
+{
+	if (!Asset) return;
+	UPackage* P = Asset->GetOutermost();
+	P->MarkPackageDirty();
+	FAssetRegistryModule::AssetCreated(Asset);
+	const FString File = FPackageName::LongPackageNameToFilename(P->GetName(), bMap ? FPackageName::GetMapPackageExtension() : FPackageName::GetAssetPackageExtension());
+	FSavePackageArgs Args;
+	Args.TopLevelFlags = RF_Public | RF_Standalone;
+	Args.SaveFlags = SAVE_NoError;
+	if (UPackage::SavePackage(P, Asset, *File, Args)) ++Saved;
+	else Fail(FString::Printf(TEXT("Kaydedilemedi: %s"), *File));
+}
+
+template <class T> T* Import(UFactory* Factory, const TCHAR* Folder, const FString& Name, const FString& File, UObject* Options = nullptr)
+{
+	UAssetImportTask* Task = NewObject<UAssetImportTask>();
+	Task->bAutomated = true;
+	Task->bReplaceExisting = true;
+	Task->bSave = false;
+	Task->Filename = File;
+	Task->Options = Options;
+	Factory->SetAssetImportTask(Task);
+	bool bCanceled = false;
+	UObject* O = Factory->ImportObject(T::StaticClass(), KofteImport::NewPackage(Folder, Name), *Name, RF_Public | RF_Standalone, File, TEXT(""), bCanceled);
+	Factory->SetAssetImportTask(nullptr);
+	T* Result = Cast<T>(O);
+	if (!Result) Fail(FString::Printf(TEXT("İçe aktarılamadı: %s"), *File));
+	return Result;
+}
+
+TArray<FString> Files(const FString& Dir, const TCHAR* Pattern)
+{
+	TArray<FString> Out;
+	IFileManager::Get().FindFilesRecursive(Out, *Dir, Pattern, true, false);
+	Out.Sort();
+	return Out;
+}
+
+TSharedPtr<FJsonObject> Json(const FString& File)
+{
+	FString Text;
+	TSharedPtr<FJsonObject> O;
+	if (FFileHelper::LoadFileToString(Text, *File)) FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), O);
+	return O;
+}
+
+// ------------------------------------------------------------------ dokular
+void Textures(const FString& Raw)
+{
+	TArray<FString> List;
+	for (const TCHAR* Dir : {TEXT("Textures"), TEXT("Characters/Textures")}) for (const TCHAR* Ext : {TEXT("*.jpg"), TEXT("*.png")}) List.Append(Files(Raw / Dir, Ext));
+	for (const FString& File : List)
+	{
+		const FString Name = FPaths::GetBaseFilename(File);
+		if (!Name.StartsWith(TEXT("T_"))) continue;
+		UTextureFactory* F = NewObject<UTextureFactory>();
+		F->SuppressImportOverwriteDialog();
+		UTexture2D* T = Import<UTexture2D>(F, TEXT("Textures"), Name, File);
+		if (!T) continue;
+		T->PreEditChange(nullptr);
+		if (Name.EndsWith(TEXT("_N"))) { T->SRGB = false; T->CompressionSettings = TC_Normalmap; T->LODGroup = TEXTUREGROUP_WorldNormalMap; T->bFlipGreenChannel = true; } // dokular OpenGL yönünde (Y+)
+		else if (Name.EndsWith(TEXT("_ORM"))) { T->SRGB = false; T->CompressionSettings = TC_Masks; T->LODGroup = TEXTUREGROUP_WorldSpecular; }
+		else if (Name == TEXT("T_CloudPanorama")) { T->SRGB = false; T->CompressionSettings = TC_Default; T->LODGroup = TEXTUREGROUP_Skybox; T->AddressY = TA_Clamp; }
+		else { T->SRGB = true; T->CompressionSettings = TC_Default; T->LODGroup = File.Contains(TEXT("Characters")) ? TEXTUREGROUP_Character : TEXTUREGROUP_World; }
+		if (Name.Contains(TEXT("_Face_")) || Name.Contains(TEXT("_Iris_"))) T->AddressX = T->AddressY = TA_Clamp;
+		T->PostEditChange();
+		Save(T);
+	}
+	UE_LOG(LogKofteImport, Display, TEXT("Dokular: %d dosya"), List.Num());
+}
+
+// ------------------------------------------------------------------ FBX
+UFbxFactory* Fbx(EFBXImportType Type, USkeleton* Skeleton)
+{
+	UFbxFactory* F = NewObject<UFbxFactory>();
+	F->SetDetectImportTypeOnImport(false);
+	UFbxImportUI* U = F->ImportUI;
+	U->MeshTypeToImport = Type;
+	U->OriginalImportType = Type;
+	U->bAutomatedImportShouldDetectType = false;
+	U->bImportMaterials = false;
+	U->bImportTextures = false;
+	U->bCreatePhysicsAsset = false;
+	U->bImportAsSkeletal = Type != FBXIT_StaticMesh;
+	U->bImportMesh = Type != FBXIT_Animation;
+	U->bImportAnimations = Type == FBXIT_Animation;
+	U->Skeleton = Skeleton;
+	return F;
+}
+
+void AssignMaterials(UStaticMesh* Mesh, FKofteMaterials& Mats)
+{
+	for (int32 I = 0; I < Mesh->GetStaticMaterials().Num(); ++I)
+	{
+		const FString Slot = Mesh->GetStaticMaterials()[I].ImportedMaterialSlotName.ToString();
+		if (UMaterialInterface* M = Mats.Find(Slot)) Mesh->SetMaterial(I, M);
+		else Fail(FString::Printf(TEXT("%s: malzeme yok (%s)"), *Mesh->GetName(), *Slot));
+	}
+}
+
+void Meshes(const FString& Raw, FKofteMaterials& Mats)
+{
+	const TArray<FString> List = Files(Raw / TEXT("Meshes"), TEXT("SM_*.fbx"));
+	int64 Triangles = 0;
+	for (const FString& File : List)
+	{
+		const FString Name = FPaths::GetBaseFilename(File);
+		UFbxFactory* F = Fbx(FBXIT_StaticMesh, nullptr);
+		UFbxStaticMeshImportData* D = F->ImportUI->StaticMeshImportData;
+		D->bCombineMeshes = true;
+		D->bAutoGenerateCollision = false;
+		D->bOneConvexHullPerUCX = true;
+		D->bGenerateLightmapUVs = false;
+		D->bBuildNanite = false;
+		D->bRemoveDegenerates = true;
+		D->NormalImportMethod = FBXNIM_ImportNormals;
+		D->VertexColorImportOption = EVertexColorImportOption::Replace;
+		UStaticMesh* M = Import<UStaticMesh>(F, TEXT("Meshes"), Name, File, F->ImportUI);
+		if (!M) continue;
+		AssignMaterials(M, Mats);
+		const int32 Tris = M->GetNumTriangles(0);
+		Triangles += Tris;
+		bool bOpaque = true;
+		for (const FStaticMaterial& S : M->GetStaticMaterials()) bOpaque &= S.MaterialInterface && S.MaterialInterface->GetBlendMode() == BLEND_Opaque;
+		// PC'de Nanite; Nanite olmayan cihazlarda motorun ürettiği LOD'lar
+		FMeshNaniteSettings N = M->GetNaniteSettings();
+		N.bEnabled = bOpaque && Tris > 400;
+		M->SetNaniteSettings(N);
+		if (Tris > 600) M->SetLODGroup(M->GetBounds().SphereRadius > 250.0 ? "LargeProp" : "SmallProp", false);
+		M->bAllowCPUAccess = false;
+		M->PostEditChange();
+		Save(M);
+	}
+	UE_LOG(LogKofteImport, Display, TEXT("Modeller: %d dosya, %lld üçgen"), List.Num(), Triangles);
+}
+
+USkeletalMesh* Skeletal(const FString& File, USkeleton* Skeleton, FKofteMaterials& Mats)
+{
+	UFbxFactory* F = Fbx(FBXIT_SkeletalMesh, Skeleton);
+	UFbxSkeletalMeshImportData* D = F->ImportUI->SkeletalMeshImportData;
+	D->ImportContentType = FBXICT_All;
+	D->bImportMorphTargets = false;
+	D->bUpdateSkeletonReferencePose = false;
+	D->bUseT0AsRefPose = false;
+	D->NormalImportMethod = FBXNIM_ImportNormals;
+	USkeletalMesh* M = Import<USkeletalMesh>(F, TEXT("Characters"), FPaths::GetBaseFilename(File), File, F->ImportUI);
+	if (!M) return nullptr;
+	TArray<FSkeletalMaterial> Slots = M->GetMaterials();
+	for (FSkeletalMaterial& S : Slots) S.MaterialInterface = Mats.Character(S.ImportedMaterialSlotName.ToString());
+	M->SetMaterials(Slots);
+	M->PostEditChange();
+	return M;
+}
+
+void Characters(const FString& Raw, FKofteMaterials& Mats)
+{
+	USkeletalMesh* Player = Skeletal(Raw / TEXT("Characters/SK_Player.fbx"), nullptr, Mats);
+	USkeletalMesh* Cat = Skeletal(Raw / TEXT("Characters/SK_Cat.fbx"), nullptr, Mats);
+	if (!Player || !Cat) return;
+	USkeleton* Bones = Player->GetSkeleton();
+	// Boyu farklı kişilerde kemik uzunluğu kendi iskeletinden gelir; kök ve kalça animasyondan
+	for (int32 I = 0; I < Bones->GetReferenceSkeleton().GetNum(); ++I)
+	{
+		const FName Bone = Bones->GetReferenceSkeleton().GetBoneName(I);
+		Bones->SetBoneTranslationRetargetingMode(I, Bone == "root" ? EBoneTranslationRetargetingMode::Animation : Bone == "Hips" ? EBoneTranslationRetargetingMode::AnimationScaled : EBoneTranslationRetargetingMode::Skeleton);
+	}
+	const TArray<FString> People = Files(Raw / TEXT("Characters"), TEXT("SK_Cust_*.fbx"));
+	for (const FString& File : People) if (USkeletalMesh* M = Skeletal(File, Bones, Mats)) Save(M);
+	Save(Bones);
+	Save(Player);
+	Save(Cat->GetSkeleton());
+	Save(Cat);
+
+	TMap<FString, bool> Loops;
+	if (const TSharedPtr<FJsonObject> Root = Json(FPaths::ProjectContentDir() / TEXT("Data/animations.json")))
+	{
+		for (const TSharedPtr<FJsonValue>& V : Root->GetArrayField(TEXT("clips"))) Loops.Add(V->AsObject()->GetStringField(TEXT("name")), V->AsObject()->GetBoolField(TEXT("loop")));
+	}
+	const TArray<FString> Clips = Files(Raw / TEXT("Animations"), TEXT("A_*.fbx"));
+	for (const FString& File : Clips)
+	{
+		const FString Name = FPaths::GetBaseFilename(File);
+		UFbxFactory* F = Fbx(FBXIT_Animation, Name.StartsWith(TEXT("A_Cat_")) ? Cat->GetSkeleton() : Bones);
+		UFbxAnimSequenceImportData* D = F->ImportUI->AnimSequenceImportData;
+		D->AnimationLength = FBXALIT_ExportedTime;
+		D->bUseDefaultSampleRate = false;
+		D->CustomSampleRate = 30;
+		D->bSnapToClosestFrameBoundary = true;
+		D->bImportCustomAttribute = false;
+		UAnimSequence* A = Import<UAnimSequence>(F, TEXT("Animations"), Name, File, F->ImportUI);
+		if (!A) continue;
+		const bool* bLoop = Loops.Find(Name.RightChop(2));
+		if (!bLoop) Fail(FString::Printf(TEXT("%s animations.json içinde yok"), *Name));
+		A->bLoop = bLoop && *bLoop;
+		A->bEnableRootMotion = false;
+		A->PostEditChange();
+		Save(A);
+	}
+	UE_LOG(LogKofteImport, Display, TEXT("Karakterler: %d kişi + oyuncu + kedi, %d animasyon"), People.Num(), Clips.Num());
+}
+
+// ------------------------------------------------------------------ sesler
+void Sounds(const FString& Raw)
+{
+	const TSharedPtr<FJsonObject> Root = Json(FPaths::ProjectContentDir() / TEXT("Data/audio.json"));
+	if (!Root) { Fail(TEXT("Data/audio.json okunamadı")); return; }
+	int32 Count = 0;
+	for (const TSharedPtr<FJsonValue>& V : Root->GetArrayField(TEXT("sounds")))
+	{
+		const TSharedPtr<FJsonObject> O = V->AsObject();
+		const FString Name = O->GetStringField(TEXT("name")), File = Raw / TEXT("Audio") / FPaths::GetCleanFilename(O->GetStringField(TEXT("file")));
+		USoundFactory* F = NewObject<USoundFactory>();
+		F->SuppressImportDialogs();
+		USoundWave* W = Import<USoundWave>(F, TEXT("Audio"), Name, File);
+		if (!W) continue;
+		W->bLooping = O->GetBoolField(TEXT("loop"));
+		W->PostEditChange();
+		Save(W);
+		++Count;
+	}
+	UE_LOG(LogKofteImport, Display, TEXT("Sesler: %d"), Count);
+}
+
+// Boş dünya: her şeyi AKofteGameMode kurar
+void Map()
+{
+	UPackage* P = KofteImport::NewPackage(TEXT("Maps"), TEXT("Mahalle"));
+	P->ThisContainsMap();
+	UWorldFactory* F = NewObject<UWorldFactory>();
+	F->WorldType = EWorldType::Inactive;
+	UWorld* W = Cast<UWorld>(F->FactoryCreateNew(UWorld::StaticClass(), P, "Mahalle", RF_Public | RF_Standalone, nullptr, GWarn));
+	if (!W) { Fail(TEXT("Harita oluşturulamadı")); return; }
+	AWorldSettings* S = W->GetWorldSettings();
+	S->DefaultGameMode = AKofteGameMode::StaticClass();
+	S->bForceNoPrecomputedLighting = true;
+	S->bEnableWorldBoundsChecks = false;
+	Save(W, true);
+	UE_LOG(LogKofteImport, Display, TEXT("Harita: /Game/Kofte/Maps/Mahalle"));
+}
+} // namespace
+
+UKofteImportCommandlet::UKofteImportCommandlet()
+{
+	IsClient = false;
+	IsEditor = true;
+	IsServer = false;
+	LogToConsole = true;
+}
+
+int32 UKofteImportCommandlet::Main(const FString& Params)
+{
+	const double Start = FPlatformTime::Seconds();
+	FString Raw = FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("RawAssets"));
+	FParse::Value(*Params, TEXT("Kaynak="), Raw);
+	// Yeni içe aktarıcı (Interchange) komut satırında eşzamansız çalışır; burada klasik, eşzamanlı yol kullanılır
+	if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("Interchange.FeatureFlags.Import.FBX"))) V->Set(0);
+
+	Textures(Raw);
+	FAssetCompilingManager::Get().FinishAllCompilation();
+	FKofteMaterials Mats;
+	if (!Mats.BuildAll(Raw)) Fail(TEXT("materials.json okunamadı"));
+	Meshes(Raw, Mats);
+	Characters(Raw, Mats);
+	Sounds(Raw);
+	Map();
+	FAssetCompilingManager::Get().FinishAllCompilation();
+	for (UObject* O : Mats.Made) Save(O);
+	UE_LOG(LogKofteImport, Display, TEXT("KOFTE AKTARIM: %d varlık kaydedildi, %d hata, %.0f sn"), Saved, Errors, FPlatformTime::Seconds() - Start);
+	return Errors ? 1 : 0;
+}

@@ -1,0 +1,26 @@
+{
+ "name": "SM_FlowerBucketC",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_FlowerBucketC.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_FlowerBucketC.glb",
+ "triangles": 954,
+ "dimensions_m": [
+  0.379,
+  0.384,
+  0.508
+ ],
+ "materials": [
+  "M_Plastic",
+  "M_Soil",
+  "M_Chrome",
+  "M_LeafSolid",
+  "M_Fabric",
+  "M_WoodWarm",
+  "M_SignsProps"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

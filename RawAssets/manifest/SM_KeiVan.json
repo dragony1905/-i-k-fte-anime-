@@ -1,0 +1,26 @@
+{
+ "name": "SM_KeiVan",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_KeiVan.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_KeiVan.glb",
+ "triangles": 5732,
+ "dimensions_m": [
+  1.711,
+  3.435,
+  1.89
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Rubber",
+  "M_GlassDark",
+  "M_Plastic",
+  "M_MetalBrushed",
+  "M_Chrome",
+  "M_SignsProps"
+ ],
+ "collisions": 2,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

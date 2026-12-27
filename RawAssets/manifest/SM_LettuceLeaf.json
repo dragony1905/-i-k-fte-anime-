@@ -1,0 +1,20 @@
+{
+ "name": "SM_LettuceLeaf",
+ "category": "Food",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Food/SM_LettuceLeaf.fbx",
+ "glb": "RawAssets/Meshes/Food/SM_LettuceLeaf.glb",
+ "triangles": 448,
+ "dimensions_m": [
+  0.154,
+  0.197,
+  0.059
+ ],
+ "materials": [
+  "M_Lettuce"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "bütün kıvırcık marul yaprağı"
+}

@@ -99,6 +99,7 @@ def rsp(mods, name):
     tp = E + "/Source/ThirdParty"
     inc += [d for d in (tp + "/AtomicQueue", tp + "/GuidelinesSupportLibrary/GSL-1144/include", tp + "/Eigen") if os.path.isdir(d)]
     if editor:
+        inc.append(mods["CigKofteciSimulator"]["dir"])
         inc += [E + "/Source/Editor", E + "/Source/Developer"]
     f = f"{OUT}/{name}.rsp"
     flags = ["-std=c++20", "-fsyntax-only", "-fno-rtti", "-fno-exceptions", "-fms-extensions", "-fsigned-char", "-fno-delete-null-pointer-checks", "-Wall", "-Wno-everything" if False else "-Wshadow",
@@ -121,7 +122,7 @@ def compile_all(flt=""):
     for n in ("KofteCore", "CigKofteciSimulator", "CigKofteciSimulatorEditor"):
         r = rsp(mods, n)
         for d, _, fs in os.walk(mods[n]["dir"]):
-            jobs += [(n, r, os.path.join(d, f)) for f in sorted(fs) if f.endswith(".cpp") and flt in os.path.join(d, f)]
+            jobs += [(n, r, os.path.join(d, f)) for f in sorted(fs) if f.endswith(".cpp") and any(x in os.path.join(d, f) for x in flt.split("|"))]
 
     # Motorun ortak ön derlenmiş başlığı (UBT de oyun modüllerinde bunu kullanır)
     pch = {}

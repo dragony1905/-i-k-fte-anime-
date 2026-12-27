@@ -1,0 +1,22 @@
+{
+ "name": "SM_TrayParsley",
+ "category": "Kitchen",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Kitchen/SM_TrayParsley.fbx",
+ "glb": "RawAssets/Meshes/Kitchen/SM_TrayParsley.glb",
+ "triangles": 1108,
+ "dimensions_m": [
+  0.347,
+  0.207,
+  0.163
+ ],
+ "materials": [
+  "M_MetalBrushed",
+  "M_LeafSolid",
+  "M_Parsley"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "GN 1/3 tepsi, taze maydanoz dolu"
+}

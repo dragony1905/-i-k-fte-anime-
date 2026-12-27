@@ -1,0 +1,24 @@
+{
+ "name": "SM_ShopNoren",
+ "category": "Shop",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Shop/SM_ShopNoren.fbx",
+ "glb": "RawAssets/Meshes/Shop/SM_ShopNoren.glb",
+ "triangles": 1332,
+ "dimensions_m": [
+  2.078,
+  0.119,
+  0.624
+ ],
+ "materials": [
+  "M_WoodCounter",
+  "M_Gold",
+  "M_WoodDark",
+  "M_SignsShopCloth",
+  "M_Fabric"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "dört parçalı kırmızı noren 1.86x0.58; köken çubuğun duvar tarafı"
+}

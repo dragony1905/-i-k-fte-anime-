@@ -1,0 +1,21 @@
+{
+ "name": "SM_WasteBin",
+ "category": "Kitchen",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Kitchen/SM_WasteBin.fbx",
+ "glb": "RawAssets/Meshes/Kitchen/SM_WasteBin.glb",
+ "triangles": 664,
+ "dimensions_m": [
+  0.299,
+  0.368,
+  0.614
+ ],
+ "materials": [
+  "M_Plastic",
+  "M_MetalBrushed"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "pedallı çelik çöp kovası 0.62 m"
+}

@@ -1,0 +1,31 @@
+{
+ "name": "SM_StorageShelf",
+ "category": "Shop",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Shop/SM_StorageShelf.fbx",
+ "glb": "RawAssets/Meshes/Shop/SM_StorageShelf.glb",
+ "triangles": 5164,
+ "dimensions_m": [
+  1.198,
+  0.448,
+  1.891
+ ],
+ "materials": [
+  "M_Chrome",
+  "M_Plastic",
+  "M_WoodWarm",
+  "M_Fabric",
+  "M_SignsShopCloth",
+  "M_Paper",
+  "M_SignsShop",
+  "M_MetalPainted",
+  "M_Ceramic",
+  "M_Glass",
+  "M_Food",
+  "M_Copper"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "depo rafı 1.20x0.45x1.85: bulgur çuvalı, salça/zeytinyağı tenekesi, koli, kavanoz"
+}

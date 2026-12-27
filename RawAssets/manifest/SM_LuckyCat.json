@@ -1,0 +1,26 @@
+{
+ "name": "SM_LuckyCat",
+ "category": "Decor",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Decor/SM_LuckyCat.fbx",
+ "glb": "RawAssets/Meshes/Decor/SM_LuckyCat.glb",
+ "triangles": 3952,
+ "dimensions_m": [
+  0.187,
+  0.18,
+  0.271
+ ],
+ "materials": [
+  "M_Fabric",
+  "M_Gold",
+  "M_Ceramic",
+  "M_SignsShopCloth",
+  "M_Lavash",
+  "M_CigKofte",
+  "M_LeafSolid"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "özgün şans kedisi: bir patisi havada, ötekinde dürüm; 0.27 m"
+}

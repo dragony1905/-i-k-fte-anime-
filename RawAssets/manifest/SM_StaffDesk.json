@@ -1,0 +1,26 @@
+{
+ "name": "SM_StaffDesk",
+ "category": "Shop",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Shop/SM_StaffDesk.fbx",
+ "glb": "RawAssets/Meshes/Shop/SM_StaffDesk.glb",
+ "triangles": 484,
+ "dimensions_m": [
+  0.85,
+  0.44,
+  0.876
+ ],
+ "materials": [
+  "M_WoodCounter",
+  "M_WoodDark",
+  "M_WoodWarm",
+  "M_Gold",
+  "M_Paper",
+  "M_Ceramic",
+  "M_Plastic"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "küçük çalışma masası 0.85x0.44x0.74, evrak ve kalemlik"
+}

@@ -1,0 +1,23 @@
+{
+ "name": "SM_PhoneHand",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_PhoneHand.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_PhoneHand.glb",
+ "triangles": 484,
+ "dimensions_m": [
+  0.073,
+  0.012,
+  0.151
+ ],
+ "materials": [
+  "M_Plastic",
+  "M_Chrome",
+  "M_Emissive",
+  "M_GlassDark"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "köken telefonun ortası, ekran -Y"
+}

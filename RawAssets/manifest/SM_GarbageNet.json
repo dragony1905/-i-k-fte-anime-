@@ -1,0 +1,25 @@
+{
+ "name": "SM_GarbageNet",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_GarbageNet.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_GarbageNet.glb",
+ "triangles": 2528,
+ "dimensions_m": [
+  1.661,
+  1.014,
+  1.061
+ ],
+ "materials": [
+  "M_Plastic",
+  "M_Paper",
+  "M_Fabric",
+  "M_Concrete",
+  "M_MetalPainted",
+  "M_SignsProps"
+ ],
+ "collisions": 2,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

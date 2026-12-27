@@ -1,0 +1,25 @@
+{
+ "name": "SM_OfferBox",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_OfferBox.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_OfferBox.glb",
+ "triangles": 1421,
+ "dimensions_m": [
+  0.82,
+  0.47,
+  0.572
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_MetalBrushed",
+  "M_Plastic",
+  "M_WoodDark",
+  "M_SignsProps",
+  "M_Chrome"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

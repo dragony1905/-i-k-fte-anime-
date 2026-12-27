@@ -1,0 +1,22 @@
+{
+ "name": "SM_CopperSet",
+ "category": "Decor",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Decor/SM_CopperSet.fbx",
+ "glb": "RawAssets/Meshes/Decor/SM_CopperSet.glb",
+ "triangles": 4208,
+ "dimensions_m": [
+  0.636,
+  0.219,
+  0.284
+ ],
+ "materials": [
+  "M_Copper",
+  "M_Gold",
+  "M_FoodWet"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "bakır takım: ibrik, üç cezve, küçük tepsi; raf üstü 0.60 m"
+}

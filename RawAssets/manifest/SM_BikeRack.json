@@ -1,0 +1,21 @@
+{
+ "name": "SM_BikeRack",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_BikeRack.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_BikeRack.glb",
+ "triangles": 1226,
+ "dimensions_m": [
+  2.0,
+  0.543,
+  0.431
+ ],
+ "materials": [
+  "M_MetalBrushed",
+  "M_Plastic"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

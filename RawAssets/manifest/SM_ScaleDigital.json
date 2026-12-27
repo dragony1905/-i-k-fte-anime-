@@ -1,0 +1,23 @@
+{
+ "name": "SM_ScaleDigital",
+ "category": "Kitchen",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Kitchen/SM_ScaleDigital.fbx",
+ "glb": "RawAssets/Meshes/Kitchen/SM_ScaleDigital.glb",
+ "triangles": 716,
+ "dimensions_m": [
+  0.22,
+  0.27,
+  0.054
+ ],
+ "materials": [
+  "M_Plastic",
+  "M_MetalBrushed",
+  "M_SignsShop",
+  "M_Rubber"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "dijital mutfak tartısı"
+}

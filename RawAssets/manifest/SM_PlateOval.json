@@ -1,0 +1,20 @@
+{
+ "name": "SM_PlateOval",
+ "category": "Kitchen",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Kitchen/SM_PlateOval.fbx",
+ "glb": "RawAssets/Meshes/Kitchen/SM_PlateOval.glb",
+ "triangles": 724,
+ "dimensions_m": [
+  0.3,
+  0.205,
+  0.024
+ ],
+ "materials": [
+  "M_Ceramic"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "oval servis tabağı 0.30x0.205"
+}

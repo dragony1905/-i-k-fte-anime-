@@ -1,0 +1,23 @@
+{
+ "name": "SM_ShopSignNeon",
+ "category": "Shop",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Shop/SM_ShopSignNeon.fbx",
+ "glb": "RawAssets/Meshes/Shop/SM_ShopSignNeon.glb",
+ "triangles": 2584,
+ "dimensions_m": [
+  1.637,
+  0.063,
+  0.854
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Emissive",
+  "M_Plastic",
+  "M_Rubber"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "neon tabela yükseltmesi 1.62x0.74: parlayan biber + iki dilde yazı; köken arka yüz merkezi"
+}

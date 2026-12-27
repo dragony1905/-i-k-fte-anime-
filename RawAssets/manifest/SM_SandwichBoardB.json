@@ -1,0 +1,21 @@
+{
+ "name": "SM_SandwichBoardB",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_SandwichBoardB.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_SandwichBoardB.glb",
+ "triangles": 684,
+ "dimensions_m": [
+  0.58,
+  0.45,
+  0.975
+ ],
+ "materials": [
+  "M_Plastic",
+  "M_SignsProps"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

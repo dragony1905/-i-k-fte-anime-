@@ -1,0 +1,23 @@
+{
+ "name": "SM_HoodVent",
+ "category": "Shop",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Shop/SM_HoodVent.fbx",
+ "glb": "RawAssets/Meshes/Shop/SM_HoodVent.glb",
+ "triangles": 418,
+ "dimensions_m": [
+  1.012,
+  0.572,
+  1.15
+ ],
+ "materials": [
+  "M_MetalBrushed",
+  "M_Emissive",
+  "M_Copper",
+  "M_Plastic"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "davlumbaz; köken tavanda, ocağın ortası. Alt kenar 1.15 m aşağıda"
+}

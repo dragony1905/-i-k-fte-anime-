@@ -1,0 +1,22 @@
+{
+ "name": "SM_CrateBeer",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_CrateBeer.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_CrateBeer.glb",
+ "triangles": 1778,
+ "dimensions_m": [
+  0.468,
+  0.353,
+  0.314
+ ],
+ "materials": [
+  "M_Plastic",
+  "M_SignsProps",
+  "M_Chrome"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

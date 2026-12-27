@@ -1,0 +1,23 @@
+{
+ "name": "SM_WallClock",
+ "category": "Decor",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Decor/SM_WallClock.fbx",
+ "glb": "RawAssets/Meshes/Decor/SM_WallClock.glb",
+ "triangles": 666,
+ "dimensions_m": [
+  0.337,
+  0.037,
+  0.337
+ ],
+ "materials": [
+  "M_SignsShop",
+  "M_WoodCounter",
+  "M_Gold",
+  "M_Plastic"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "duvar saati 0.34 m"
+}

@@ -1,0 +1,26 @@
+{
+ "name": "SM_CrateVeg",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_CrateVeg.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_CrateVeg.glb",
+ "triangles": 2252,
+ "dimensions_m": [
+  0.58,
+  0.4,
+  0.381
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_Fabric",
+  "M_Lettuce",
+  "M_Food",
+  "M_LemonSkin",
+  "M_Plastic",
+  "M_SignsProps"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

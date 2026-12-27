@@ -1,0 +1,22 @@
+{
+ "name": "SM_CashTray",
+ "category": "Kitchen",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Kitchen/SM_CashTray.fbx",
+ "glb": "RawAssets/Meshes/Kitchen/SM_CashTray.glb",
+ "triangles": 1424,
+ "dimensions_m": [
+  0.2,
+  0.145,
+  0.019
+ ],
+ "materials": [
+  "M_Plastic",
+  "M_Fabric",
+  "M_Chrome"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "para tepsisi (altlık), birkaç madeni para"
+}

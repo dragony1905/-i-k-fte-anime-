@@ -1,0 +1,23 @@
+{
+ "name": "SM_FoxStatue",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_FoxStatue.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_FoxStatue.glb",
+ "triangles": 2450,
+ "dimensions_m": [
+  0.4,
+  0.604,
+  0.984
+ ],
+ "materials": [
+  "M_Concrete",
+  "M_Plastic",
+  "M_Fabric",
+  "M_Chrome"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

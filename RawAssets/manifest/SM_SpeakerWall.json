@@ -1,0 +1,24 @@
+{
+ "name": "SM_SpeakerWall",
+ "category": "Shop",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Shop/SM_SpeakerWall.fbx",
+ "glb": "RawAssets/Meshes/Shop/SM_SpeakerWall.glb",
+ "triangles": 492,
+ "dimensions_m": [
+  0.17,
+  0.2,
+  0.29
+ ],
+ "materials": [
+  "M_WoodCounter",
+  "M_Fabric",
+  "M_Gold",
+  "M_Plastic",
+  "M_MetalPainted"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "ahşap kasalı duvar hoparlörü; köken arka yüz merkezi"
+}

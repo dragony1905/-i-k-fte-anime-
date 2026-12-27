@@ -1,0 +1,22 @@
+{
+ "name": "SM_HedgeSeg",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_HedgeSeg.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_HedgeSeg.glb",
+ "triangles": 284,
+ "dimensions_m": [
+  1.748,
+  0.613,
+  1.095
+ ],
+ "materials": [
+  "M_Hedge",
+  "M_Bark",
+  "M_LeavesGreen"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

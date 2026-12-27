@@ -1,0 +1,21 @@
+{
+ "name": "SM_PaperStack",
+ "category": "Kitchen",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Kitchen/SM_PaperStack.fbx",
+ "glb": "RawAssets/Meshes/Kitchen/SM_PaperStack.glb",
+ "triangles": 200,
+ "dimensions_m": [
+  0.313,
+  0.312,
+  0.057
+ ],
+ "materials": [
+  "M_Paper",
+  "M_SignsShopCloth"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "dürüm kâğıdı destesi 0.30x0.30"
+}

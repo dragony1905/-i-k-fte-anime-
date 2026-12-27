@@ -1,0 +1,24 @@
+{
+ "name": "SM_BackdropHills",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_BackdropHills.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_BackdropHills.glb",
+ "triangles": 1456,
+ "dimensions_m": [
+  522.0,
+  522.0,
+  60.713
+ ],
+ "materials": [
+  "M_Plaster",
+  "M_MetalPainted"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "Tools/Blender/env_buildings.py",
+ "note": "mahalle binası",
+ "sockets": [],
+ "lamps": [],
+ "collision_boxes": []
+}

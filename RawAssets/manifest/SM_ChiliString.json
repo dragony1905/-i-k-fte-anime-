@@ -1,0 +1,23 @@
+{
+ "name": "SM_ChiliString",
+ "category": "Decor",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Decor/SM_ChiliString.fbx",
+ "glb": "RawAssets/Meshes/Decor/SM_ChiliString.glb",
+ "triangles": 2540,
+ "dimensions_m": [
+  0.098,
+  0.079,
+  0.723
+ ],
+ "materials": [
+  "M_Fabric",
+  "M_Gold",
+  "M_FoodWet",
+  "M_LeafSolid"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "ipe dizili kuru biber 0.7 m"
+}

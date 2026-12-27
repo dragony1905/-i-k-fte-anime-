@@ -1,0 +1,21 @@
+{
+ "name": "SM_TrayLettuce",
+ "category": "Kitchen",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Kitchen/SM_TrayLettuce.fbx",
+ "glb": "RawAssets/Meshes/Kitchen/SM_TrayLettuce.glb",
+ "triangles": 1604,
+ "dimensions_m": [
+  0.305,
+  0.203,
+  0.147
+ ],
+ "materials": [
+  "M_MetalBrushed",
+  "M_Lettuce"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "GN 1/3 tepsi, doğranmış marul dolu"
+}

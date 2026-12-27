@@ -1,0 +1,24 @@
+{
+ "name": "SM_StopSign",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_StopSign.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_StopSign.glb",
+ "triangles": 563,
+ "dimensions_m": [
+  0.734,
+  0.148,
+  2.62
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Concrete",
+  "M_MetalBrushed",
+  "M_SignsProps",
+  "M_Plastic"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

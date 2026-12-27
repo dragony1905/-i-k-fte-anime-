@@ -1,0 +1,27 @@
+{
+ "name": "SM_PotPlantC",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_PotPlantC.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_PotPlantC.glb",
+ "triangles": 1123,
+ "dimensions_m": [
+  0.483,
+  0.203,
+  0.244
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_Plaster",
+  "M_Soil",
+  "M_Plastic",
+  "M_Fabric",
+  "M_Paper",
+  "M_LeafSolid",
+  "M_Concrete"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

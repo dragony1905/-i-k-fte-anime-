@@ -1,0 +1,27 @@
+{
+ "name": "SM_Vitrine",
+ "category": "Shop",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Shop/SM_Vitrine.fbx",
+ "glb": "RawAssets/Meshes/Shop/SM_Vitrine.glb",
+ "triangles": 1628,
+ "dimensions_m": [
+  4.0,
+  0.372,
+  0.501
+ ],
+ "materials": [
+  "M_MetalBrushed",
+  "M_WoodCounter",
+  "M_Fabric",
+  "M_Glass",
+  "M_Chrome",
+  "M_Emissive",
+  "M_SignsShop",
+  "M_Paper"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "kavisli cam vitrin; 10 tepsi oluğu (0.20 aralık) + iki yanda sergi tablası. Köken tezgâh üstünde, oluk merkezinde"
+}

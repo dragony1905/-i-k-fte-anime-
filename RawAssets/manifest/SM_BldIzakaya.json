@@ -1,0 +1,306 @@
+{
+ "name": "SM_BldIzakaya",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_BldIzakaya.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_BldIzakaya.glb",
+ "triangles": 8636,
+ "dimensions_m": [
+  6.97,
+  9.554,
+  8.139
+ ],
+ "materials": [
+  "M_WoodDark",
+  "M_StonePaving",
+  "M_Plaster",
+  "M_SignsStreetGlow",
+  "M_Plastic",
+  "M_Emissive",
+  "M_PaperGlow",
+  "M_SignsStreet",
+  "M_WoodWarm",
+  "M_RoofTile",
+  "M_Concrete",
+  "M_MetalPainted",
+  "M_Rubber",
+  "M_Chrome",
+  "M_GlassDark"
+ ],
+ "collisions": 4,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "Tools/Blender/env_buildings.py",
+ "note": "mahalle binası",
+ "sockets": [
+  {
+   "mesh": "SM_ACUnit",
+   "at": [
+    3.19,
+    1.55,
+    0.06
+   ],
+   "yaw": 90,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_ACUnit",
+   "at": [
+    3.19,
+    -0.35,
+    3.0
+   ],
+   "yaw": 90,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_ElecMeter",
+   "at": [
+    -2.95,
+    -1.75,
+    1.65
+   ],
+   "yaw": 270,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_GasMeter",
+   "at": [
+    -2.95,
+    -2.3,
+    0.55
+   ],
+   "yaw": 270,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_ACUnit",
+   "at": [
+    -3.19,
+    -2.95,
+    0.06
+   ],
+   "yaw": 270,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_CrateBeer",
+   "at": [
+    0.75,
+    4.21,
+    0.0
+   ],
+   "yaw": 180,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_CrateBeer",
+   "at": [
+    0.2,
+    4.21,
+    0.0
+   ],
+   "yaw": 180,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_CrateBeer",
+   "at": [
+    0.75,
+    4.21,
+    0.3
+   ],
+   "yaw": 180,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_PotPlantD",
+   "at": [
+    -2.73,
+    -4.37,
+    0.0
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_PotPlantB",
+   "at": [
+    2.73,
+    -4.37,
+    0.0
+   ],
+   "yaw": 40,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_CrateBeer",
+   "at": [
+    3.27,
+    -3.23,
+    0.0
+   ],
+   "yaw": 90,
+   "scale": 1.0
+  }
+ ],
+ "lamps": [
+  {
+   "type": "interior",
+   "at": [
+    0.0,
+    -3.15,
+    2.1
+   ],
+   "color": "#FFC877",
+   "radius_m": 4.0,
+   "power": 0.9
+  },
+  {
+   "type": "window",
+   "at": [
+    1.9,
+    -4.05,
+    2.0
+   ],
+   "color": "#FFC877",
+   "radius_m": 2.5,
+   "power": 0.4
+  },
+  {
+   "type": "lantern",
+   "at": [
+    -2.53,
+    -4.55,
+    2.42
+   ],
+   "color": "#FFC37A",
+   "radius_m": 4.5,
+   "power": 0.6
+  },
+  {
+   "type": "lantern",
+   "at": [
+    -0.506,
+    -4.55,
+    2.42
+   ],
+   "color": "#FFC37A",
+   "radius_m": 4.5,
+   "power": 0.6
+  },
+  {
+   "type": "lantern",
+   "at": [
+    0.506,
+    -4.55,
+    2.42
+   ],
+   "color": "#FFC37A",
+   "radius_m": 4.5,
+   "power": 0.6
+  },
+  {
+   "type": "lantern",
+   "at": [
+    2.53,
+    -4.55,
+    2.42
+   ],
+   "color": "#FFC37A",
+   "radius_m": 4.5,
+   "power": 0.6
+  },
+  {
+   "type": "lantern",
+   "at": [
+    -1.22,
+    -4.15,
+    1.62
+   ],
+   "color": "#FFC37A",
+   "radius_m": 4.5,
+   "power": 0.6
+  },
+  {
+   "type": "sign",
+   "at": [
+    0.0,
+    -4.95,
+    3.95
+   ],
+   "color": "#FFC877",
+   "radius_m": 5.5,
+   "power": 0.8
+  },
+  {
+   "type": "sign",
+   "at": [
+    2.65,
+    -4.85,
+    4.4
+   ],
+   "color": "#FFC877",
+   "radius_m": 4.0,
+   "power": 0.6
+  }
+ ],
+ "drop": [
+  -3.22,
+  -3.05,
+  5.28
+ ],
+ "collision_boxes": [
+  {
+   "at": [
+    0,
+    0.6,
+    2.825
+   ],
+   "size": [
+    5.9,
+    6.5,
+    5.65
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    -1.915,
+    -3.25,
+    2.825
+   ],
+   "size": [
+    2.07,
+    1.2,
+    5.65
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    1.915,
+    -3.25,
+    2.825
+   ],
+   "size": [
+    2.07,
+    1.2,
+    5.65
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    0,
+    -3.25,
+    3.875
+   ],
+   "size": [
+    1.76,
+    1.2,
+    3.55
+   ],
+   "yaw": 0.0
+  }
+ ]
+}

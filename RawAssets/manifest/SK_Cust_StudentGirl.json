@@ -1,0 +1,64 @@
+{
+ "name": "SK_Cust_StudentGirl",
+ "category": "Characters",
+ "type": "skeletal",
+ "fbx": "RawAssets/Characters/SK_Cust_StudentGirl.fbx",
+ "glb": "RawAssets/Characters/SK_Cust_StudentGirl.glb",
+ "triangles": 9870,
+ "vertices": 6278,
+ "bones": 57,
+ "dimensions_m": [
+  0.885,
+  0.37,
+  1.606
+ ],
+ "actor_scale": 0.95,
+ "materials": [
+  "M_Cust_StudentGirl_Body",
+  "M_Cust_StudentGirl_Face",
+  "M_Cust_StudentGirl_Hair"
+ ],
+ "textures": [
+  "RawAssets/Characters/Textures/T_Cust_StudentGirl_Body_BC.jpg",
+  "RawAssets/Characters/Textures/T_Cust_StudentGirl_Body_N.jpg",
+  "RawAssets/Characters/Textures/T_Cust_StudentGirl_Body_ORM.jpg",
+  "RawAssets/Characters/Textures/T_Cust_StudentGirl_Face_Angry_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_StudentGirl_Face_Angry_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_StudentGirl_Face_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_StudentGirl_Face_Blink_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_StudentGirl_Face_HappyClosed_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_StudentGirl_Face_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_StudentGirl_Face_Sad_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_StudentGirl_Face_Sad_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_StudentGirl_Face_Smile_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_StudentGirl_Face_Smile_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_StudentGirl_Face_Surprised_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_StudentGirl_Face_Surprised_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_StudentGirl_Face_Talk1_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_StudentGirl_Face_Talk1_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_StudentGirl_Face_Talk2_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_StudentGirl_Face_Talk2_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_StudentGirl_Hair_BC.jpg",
+  "RawAssets/Characters/Textures/T_Cust_StudentGirl_Iris_BC.png"
+ ],
+ "face": {
+  "slot": "M_Cust_StudentGirl_Face",
+  "default": "Neutral",
+  "expressions": [
+   "Neutral",
+   "Smile",
+   "Surprised",
+   "Sad",
+   "Angry",
+   "Talk1",
+   "Talk2",
+   "HappyClosed",
+   "Blink"
+  ],
+  "note": "SK_Player ile aynı yüz sistemi (bkz. SK_Player.json)"
+ },
+ "skeleton": "SK_Player",
+ "license": "Proje sahibinin modelinden türetildi + özgün eklemeler",
+ "source": "Tools/Blender/char_customers.py, char_kit.py",
+ "note": "Lise öğrencisi: denizci yakalı üniforma, uzun siyah saç. İskelet SK_Player ile birebir aynı; boy farkı actor_scale ile verilir."
+}

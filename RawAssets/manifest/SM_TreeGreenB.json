@@ -1,0 +1,21 @@
+{
+ "name": "SM_TreeGreenB",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_TreeGreenB.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_TreeGreenB.glb",
+ "triangles": 2600,
+ "dimensions_m": [
+  3.166,
+  2.992,
+  3.989
+ ],
+ "materials": [
+  "M_Bark",
+  "M_LeavesGreen"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

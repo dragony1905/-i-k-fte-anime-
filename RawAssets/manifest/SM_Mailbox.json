@@ -1,0 +1,25 @@
+{
+ "name": "SM_Mailbox",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_Mailbox.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_Mailbox.glb",
+ "triangles": 787,
+ "dimensions_m": [
+  0.56,
+  0.525,
+  1.345
+ ],
+ "materials": [
+  "M_Concrete",
+  "M_MetalPainted",
+  "M_Plastic",
+  "M_MetalBrushed",
+  "M_SignsProps",
+  "M_Chrome"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

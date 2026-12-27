@@ -1,0 +1,22 @@
+{
+ "name": "SM_NazarBead",
+ "category": "Decor",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Decor/SM_NazarBead.fbx",
+ "glb": "RawAssets/Meshes/Decor/SM_NazarBead.glb",
+ "triangles": 2018,
+ "dimensions_m": [
+  0.152,
+  0.026,
+  0.45
+ ],
+ "materials": [
+  "M_Ceramic",
+  "M_Fabric",
+  "M_Gold"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "duvar nazarlığı 0.15 m, örgü ip ve püskül"
+}

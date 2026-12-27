@@ -1,0 +1,22 @@
+{
+ "name": "SM_Bollard",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_Bollard.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_Bollard.glb",
+ "triangles": 546,
+ "dimensions_m": [
+  0.187,
+  0.189,
+  0.872
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Plastic",
+  "M_MetalBrushed"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

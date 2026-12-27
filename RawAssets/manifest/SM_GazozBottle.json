@@ -1,0 +1,22 @@
+{
+ "name": "SM_GazozBottle",
+ "category": "Food",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Food/SM_GazozBottle.fbx",
+ "glb": "RawAssets/Meshes/Food/SM_GazozBottle.glb",
+ "triangles": 788,
+ "dimensions_m": [
+  0.058,
+  0.058,
+  0.195
+ ],
+ "materials": [
+  "M_GlassTint",
+  "M_SignsShop",
+  "M_MetalPainted"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "cam gazoz şişesi, taç kapak, 250 ml"
+}

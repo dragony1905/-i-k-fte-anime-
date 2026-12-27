@@ -1,0 +1,24 @@
+{
+ "name": "SM_RoadSignCrosswalk",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_RoadSignCrosswalk.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_RoadSignCrosswalk.glb",
+ "triangles": 563,
+ "dimensions_m": [
+  0.64,
+  0.148,
+  2.7
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Concrete",
+  "M_MetalBrushed",
+  "M_SignsProps",
+  "M_Plastic"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

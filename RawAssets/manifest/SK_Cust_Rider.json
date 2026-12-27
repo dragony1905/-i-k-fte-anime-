@@ -1,0 +1,64 @@
+{
+ "name": "SK_Cust_Rider",
+ "category": "Characters",
+ "type": "skeletal",
+ "fbx": "RawAssets/Characters/SK_Cust_Rider.fbx",
+ "glb": "RawAssets/Characters/SK_Cust_Rider.glb",
+ "triangles": 8581,
+ "vertices": 5635,
+ "bones": 57,
+ "dimensions_m": [
+  0.885,
+  0.492,
+  1.651
+ ],
+ "actor_scale": 1.03,
+ "materials": [
+  "M_Cust_Rider_Body",
+  "M_Cust_Rider_Face",
+  "M_Cust_Rider_Hair"
+ ],
+ "textures": [
+  "RawAssets/Characters/Textures/T_Cust_Rider_Body_BC.jpg",
+  "RawAssets/Characters/Textures/T_Cust_Rider_Body_N.jpg",
+  "RawAssets/Characters/Textures/T_Cust_Rider_Body_ORM.jpg",
+  "RawAssets/Characters/Textures/T_Cust_Rider_Face_Angry_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_Rider_Face_Angry_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_Rider_Face_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_Rider_Face_Blink_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_Rider_Face_HappyClosed_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_Rider_Face_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_Rider_Face_Sad_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_Rider_Face_Sad_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_Rider_Face_Smile_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_Rider_Face_Smile_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_Rider_Face_Surprised_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_Rider_Face_Surprised_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_Rider_Face_Talk1_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_Rider_Face_Talk1_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_Rider_Face_Talk2_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_Rider_Face_Talk2_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_Rider_Hair_BC.jpg",
+  "RawAssets/Characters/Textures/T_Cust_Rider_Iris_BC.png"
+ ],
+ "face": {
+  "slot": "M_Cust_Rider_Face",
+  "default": "Neutral",
+  "expressions": [
+   "Neutral",
+   "Smile",
+   "Surprised",
+   "Sad",
+   "Angry",
+   "Talk1",
+   "Talk2",
+   "HappyClosed",
+   "Blink"
+  ],
+  "note": "SK_Player ile aynı yüz sistemi (bkz. SK_Player.json)"
+ },
+ "skeleton": "SK_Player",
+ "license": "Proje sahibinin modelinden türetildi + özgün eklemeler",
+ "source": "Tools/Blender/char_customers.py, char_kit.py",
+ "note": "Kurye: turuncu mont, kask, sırtta ısı kutusu. İskelet SK_Player ile birebir aynı; boy farkı actor_scale ile verilir."
+}

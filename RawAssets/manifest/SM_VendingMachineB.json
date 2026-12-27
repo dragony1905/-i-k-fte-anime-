@@ -1,0 +1,28 @@
+{
+ "name": "SM_VendingMachineB",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_VendingMachineB.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_VendingMachineB.glb",
+ "triangles": 2638,
+ "dimensions_m": [
+  1.153,
+  0.837,
+  1.83
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Plastic",
+  "M_MetalBrushed",
+  "M_SignsPropsGlow",
+  "M_Emissive",
+  "M_SignsProps",
+  "M_Chrome",
+  "M_Glass",
+  "M_Rubber"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

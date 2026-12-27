@@ -1,0 +1,22 @@
+{
+ "name": "SM_StationBench",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_StationBench.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_StationBench.glb",
+ "triangles": 1036,
+ "dimensions_m": [
+  1.774,
+  0.488,
+  0.802
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_MetalBrushed",
+  "M_Plastic"
+ ],
+ "collisions": 2,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

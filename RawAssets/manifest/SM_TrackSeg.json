@@ -1,0 +1,22 @@
+{
+ "name": "SM_TrackSeg",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_TrackSeg.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_TrackSeg.glb",
+ "triangles": 1592,
+ "dimensions_m": [
+  6.0,
+  3.2,
+  0.24
+ ],
+ "materials": [
+  "M_Gravel",
+  "M_MetalBrushed",
+  "M_Concrete"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

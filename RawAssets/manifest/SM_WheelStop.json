@@ -1,0 +1,22 @@
+{
+ "name": "SM_WheelStop",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_WheelStop.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_WheelStop.glb",
+ "triangles": 216,
+ "dimensions_m": [
+  0.6,
+  0.156,
+  0.119
+ ],
+ "materials": [
+  "M_Concrete",
+  "M_Plastic",
+  "M_MetalBrushed"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "tek takoz; araç başına iki tane konur"
+}

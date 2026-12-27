@@ -1,0 +1,24 @@
+{
+ "name": "SM_Sandbox",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_Sandbox.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_Sandbox.glb",
+ "triangles": 1351,
+ "dimensions_m": [
+  2.6,
+  2.6,
+  0.5
+ ],
+ "materials": [
+  "M_Concrete",
+  "M_Plaster",
+  "M_WoodWarm",
+  "M_Fabric",
+  "M_Plastic"
+ ],
+ "collisions": 4,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

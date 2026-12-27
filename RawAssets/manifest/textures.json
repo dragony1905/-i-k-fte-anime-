@@ -1,0 +1,731 @@
+[
+ {
+  "name": "T_Plaster",
+  "files": [
+   "RawAssets/Textures/T_Plaster_BC.jpg",
+   "RawAssets/Textures/T_Plaster_N.jpg",
+   "RawAssets/Textures/T_Plaster_ORM.jpg"
+  ],
+  "resolution": [
+   1024,
+   1024
+  ],
+  "tile_m": 2.0,
+  "materials": [
+   "M_Plaster"
+  ],
+  "tileable": true,
+  "alpha": false,
+  "kb": 272,
+  "note": "",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_WoodDark",
+  "files": [
+   "RawAssets/Textures/T_WoodDark_BC.jpg",
+   "RawAssets/Textures/T_WoodDark_N.jpg",
+   "RawAssets/Textures/T_WoodDark_ORM.jpg"
+  ],
+  "resolution": [
+   1024,
+   1024
+  ],
+  "tile_m": 1.2,
+  "materials": [
+   "M_WoodDark"
+  ],
+  "tileable": true,
+  "alpha": false,
+  "kb": 533,
+  "note": "8 tahta; damar ve derzler V boyunca",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_WoodWarm",
+  "files": [
+   "RawAssets/Textures/T_WoodWarm_BC.jpg",
+   "RawAssets/Textures/T_WoodWarm_N.jpg",
+   "RawAssets/Textures/T_WoodWarm_ORM.jpg"
+  ],
+  "resolution": [
+   1024,
+   1024
+  ],
+  "tile_m": 1.2,
+  "materials": [
+   "M_WoodWarm"
+  ],
+  "tileable": true,
+  "alpha": false,
+  "kb": 435,
+  "note": "9 tahta; damar ve derzler V boyunca",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_WoodCounter",
+  "files": [
+   "RawAssets/Textures/T_WoodCounter_BC.jpg",
+   "RawAssets/Textures/T_WoodCounter_N.jpg",
+   "RawAssets/Textures/T_WoodCounter_ORM.jpg"
+  ],
+  "resolution": [
+   1024,
+   1024
+  ],
+  "tile_m": 0.9,
+  "materials": [
+   "M_WoodCounter"
+  ],
+  "tileable": true,
+  "alpha": false,
+  "kb": 401,
+  "note": "6 lamel, derzler kıl payı; damar V boyunca",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_Asphalt",
+  "files": [
+   "RawAssets/Textures/T_Asphalt_BC.jpg",
+   "RawAssets/Textures/T_Asphalt_N.jpg",
+   "RawAssets/Textures/T_Asphalt_ORM.jpg"
+  ],
+  "resolution": [
+   1024,
+   1024
+  ],
+  "tile_m": 3.0,
+  "materials": [
+   "M_Asphalt"
+  ],
+  "tileable": true,
+  "alpha": false,
+  "kb": 968,
+  "note": "",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_Sidewalk",
+  "files": [
+   "RawAssets/Textures/T_Sidewalk_BC.jpg",
+   "RawAssets/Textures/T_Sidewalk_N.jpg",
+   "RawAssets/Textures/T_Sidewalk_ORM.jpg"
+  ],
+  "resolution": [
+   1024,
+   1024
+  ],
+  "tile_m": 1.2,
+  "materials": [
+   "M_Sidewalk"
+  ],
+  "tileable": true,
+  "alpha": false,
+  "kb": 789,
+  "note": "10x20 cm balıksırtı kilit parke",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_RoofTile",
+  "files": [
+   "RawAssets/Textures/T_RoofTile_BC.jpg",
+   "RawAssets/Textures/T_RoofTile_N.jpg",
+   "RawAssets/Textures/T_RoofTile_ORM.jpg"
+  ],
+  "resolution": [
+   1024,
+   1024
+  ],
+  "tile_m": 1.2,
+  "materials": [
+   "M_RoofTile"
+  ],
+  "tileable": true,
+  "alpha": false,
+  "kb": 393,
+  "note": "4 sütun x 5 sıra kawara; görüntünün üstü mahya, altı saçak yönü",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_Siding",
+  "files": [
+   "RawAssets/Textures/T_Siding_BC.jpg",
+   "RawAssets/Textures/T_Siding_N.jpg",
+   "RawAssets/Textures/T_Siding_ORM.jpg"
+  ],
+  "resolution": [
+   1024,
+   1024
+  ],
+  "tile_m": 1.8,
+  "materials": [
+   "M_Siding"
+  ],
+  "tileable": true,
+  "alpha": false,
+  "kb": 289,
+  "note": "45 cm panel, panelde 3 bant",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_FacadeTile",
+  "files": [
+   "RawAssets/Textures/T_FacadeTile_BC.jpg",
+   "RawAssets/Textures/T_FacadeTile_N.jpg",
+   "RawAssets/Textures/T_FacadeTile_ORM.jpg"
+  ],
+  "resolution": [
+   1024,
+   1024
+  ],
+  "tile_m": 0.6,
+  "materials": [
+   "M_FacadeTile"
+  ],
+  "tileable": true,
+  "alpha": false,
+  "kb": 569,
+  "note": "45x95 mm karo, düz derz (100x50 mm modül)",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_Concrete",
+  "files": [
+   "RawAssets/Textures/T_Concrete_BC.jpg",
+   "RawAssets/Textures/T_Concrete_N.jpg",
+   "RawAssets/Textures/T_Concrete_ORM.jpg"
+  ],
+  "resolution": [
+   1024,
+   1024
+  ],
+  "tile_m": 2.0,
+  "materials": [
+   "M_Concrete"
+  ],
+  "tileable": true,
+  "alpha": false,
+  "kb": 247,
+  "note": "",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_MetalPainted",
+  "files": [
+   "RawAssets/Textures/T_MetalPainted_BC.jpg",
+   "RawAssets/Textures/T_MetalPainted_N.jpg",
+   "RawAssets/Textures/T_MetalPainted_ORM.jpg"
+  ],
+  "resolution": [
+   1024,
+   1024
+  ],
+  "tile_m": 1.0,
+  "materials": [
+   "M_MetalPainted"
+  ],
+  "tileable": true,
+  "alpha": false,
+  "kb": 149,
+  "note": "",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_MetalBrushed",
+  "files": [
+   "RawAssets/Textures/T_MetalBrushed_BC.jpg",
+   "RawAssets/Textures/T_MetalBrushed_N.jpg",
+   "RawAssets/Textures/T_MetalBrushed_ORM.jpg"
+  ],
+  "resolution": [
+   1024,
+   1024
+  ],
+  "tile_m": 0.6,
+  "materials": [
+   "M_MetalBrushed",
+   "M_Copper"
+  ],
+  "tileable": true,
+  "alpha": false,
+  "kb": 173,
+  "note": "fırça izleri V boyunca, metalik = 1",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_MetalCorrugated",
+  "files": [
+   "RawAssets/Textures/T_MetalCorrugated_BC.jpg",
+   "RawAssets/Textures/T_MetalCorrugated_N.jpg",
+   "RawAssets/Textures/T_MetalCorrugated_ORM.jpg"
+  ],
+  "resolution": [
+   1024,
+   1024
+  ],
+  "tile_m": 1.0,
+  "materials": [
+   "M_MetalCorrugated"
+  ],
+  "tileable": true,
+  "alpha": false,
+  "kb": 332,
+  "note": "12 yatay kepenk lameli; oluklar U boyunca. Dikey oluklu sac için UV'yi 90 derece döndür",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_StonePaving",
+  "files": [
+   "RawAssets/Textures/T_StonePaving_BC.jpg",
+   "RawAssets/Textures/T_StonePaving_N.jpg",
+   "RawAssets/Textures/T_StonePaving_ORM.jpg"
+  ],
+  "resolution": [
+   1024,
+   1024
+  ],
+  "tile_m": 2.0,
+  "materials": [
+   "M_StonePaving"
+  ],
+  "tileable": true,
+  "alpha": false,
+  "kb": 659,
+  "note": "20 cm ızgarada rastgele dikdörtgen plakalar",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_Grass",
+  "files": [
+   "RawAssets/Textures/T_Grass_BC.jpg",
+   "RawAssets/Textures/T_Grass_N.jpg",
+   "RawAssets/Textures/T_Grass_ORM.jpg"
+  ],
+  "resolution": [
+   1024,
+   1024
+  ],
+  "tile_m": 2.0,
+  "materials": [
+   "M_Grass"
+  ],
+  "tileable": true,
+  "alpha": false,
+  "kb": 2463,
+  "note": "",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_Gravel",
+  "files": [
+   "RawAssets/Textures/T_Gravel_BC.jpg",
+   "RawAssets/Textures/T_Gravel_N.jpg",
+   "RawAssets/Textures/T_Gravel_ORM.jpg"
+  ],
+  "resolution": [
+   1024,
+   1024
+  ],
+  "tile_m": 1.5,
+  "materials": [
+   "M_Gravel"
+  ],
+  "tileable": true,
+  "alpha": false,
+  "kb": 1428,
+  "note": "",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_Soil",
+  "files": [
+   "RawAssets/Textures/T_Soil_BC.jpg",
+   "RawAssets/Textures/T_Soil_N.jpg",
+   "RawAssets/Textures/T_Soil_ORM.jpg"
+  ],
+  "resolution": [
+   1024,
+   1024
+  ],
+  "tile_m": 1.5,
+  "materials": [
+   "M_Soil"
+  ],
+  "tileable": true,
+  "alpha": false,
+  "kb": 1499,
+  "note": "",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_RoadPaint",
+  "files": [
+   "RawAssets/Textures/T_RoadPaint_BC.jpg",
+   "RawAssets/Textures/T_RoadPaint_N.jpg",
+   "RawAssets/Textures/T_RoadPaint_ORM.jpg"
+  ],
+  "resolution": [
+   1024,
+   1024
+  ],
+  "tile_m": 1.0,
+  "materials": [
+   "M_RoadPaint"
+  ],
+  "tileable": true,
+  "alpha": false,
+  "kb": 640,
+  "note": "",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_TileFloor",
+  "files": [
+   "RawAssets/Textures/T_TileFloor_BC.jpg",
+   "RawAssets/Textures/T_TileFloor_N.jpg",
+   "RawAssets/Textures/T_TileFloor_ORM.jpg"
+  ],
+  "resolution": [
+   1024,
+   1024
+  ],
+  "tile_m": 1.2,
+  "materials": [
+   "M_TileFloor"
+  ],
+  "tileable": true,
+  "alpha": false,
+  "kb": 562,
+  "note": "24 cm Selçuklu yıldız-haç karosu",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_TileWhite",
+  "files": [
+   "RawAssets/Textures/T_TileWhite_BC.jpg",
+   "RawAssets/Textures/T_TileWhite_N.jpg",
+   "RawAssets/Textures/T_TileWhite_ORM.jpg"
+  ],
+  "resolution": [
+   1024,
+   1024
+  ],
+  "tile_m": 0.6,
+  "materials": [
+   "M_TileWhite"
+  ],
+  "tileable": true,
+  "alpha": false,
+  "kb": 278,
+  "note": "10x10 cm karo",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_TileIznik",
+  "files": [
+   "RawAssets/Textures/T_TileIznik_BC.jpg",
+   "RawAssets/Textures/T_TileIznik_N.jpg",
+   "RawAssets/Textures/T_TileIznik_ORM.jpg"
+  ],
+  "resolution": [
+   1024,
+   1024
+  ],
+  "tile_m": 0.8,
+  "materials": [
+   "M_TileIznik"
+  ],
+  "tileable": true,
+  "alpha": false,
+  "kb": 811,
+  "note": "20 cm karo, 4x4 karoluk desen birimi (p4m simetri)",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_Fabric",
+  "files": [
+   "RawAssets/Textures/T_Fabric_BC.jpg",
+   "RawAssets/Textures/T_Fabric_N.jpg",
+   "RawAssets/Textures/T_Fabric_ORM.jpg"
+  ],
+  "resolution": [
+   512,
+   512
+  ],
+  "tile_m": 0.25,
+  "materials": [
+   "M_Fabric"
+  ],
+  "tileable": true,
+  "alpha": false,
+  "kb": 217,
+  "note": "",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_Kilim",
+  "files": [
+   "RawAssets/Textures/T_Kilim_BC.jpg",
+   "RawAssets/Textures/T_Kilim_N.jpg",
+   "RawAssets/Textures/T_Kilim_ORM.jpg"
+  ],
+  "resolution": [
+   1024,
+   1024
+  ],
+  "tile_m": 1.0,
+  "materials": [
+   "M_Kilim"
+  ],
+  "tileable": true,
+  "alpha": false,
+  "kb": 1202,
+  "note": "128x128 ilmek; yatay kuşaklar",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_Paper",
+  "files": [
+   "RawAssets/Textures/T_Paper_BC.jpg",
+   "RawAssets/Textures/T_Paper_N.jpg",
+   "RawAssets/Textures/T_Paper_ORM.jpg"
+  ],
+  "resolution": [
+   512,
+   512
+  ],
+  "tile_m": 0.5,
+  "materials": [
+   "M_Paper",
+   "M_PaperGlow"
+  ],
+  "tileable": true,
+  "alpha": false,
+  "kb": 79,
+  "note": "",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_Bark",
+  "files": [
+   "RawAssets/Textures/T_Bark_BC.jpg",
+   "RawAssets/Textures/T_Bark_N.jpg",
+   "RawAssets/Textures/T_Bark_ORM.jpg"
+  ],
+  "resolution": [
+   1024,
+   1024
+  ],
+  "tile_m": 0.8,
+  "materials": [
+   "M_Bark"
+  ],
+  "tileable": true,
+  "alpha": false,
+  "kb": 1020,
+  "note": "yarıklar V boyunca",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_LeavesGreen",
+  "files": [
+   "RawAssets/Textures/T_LeavesGreen_BC.png",
+   "RawAssets/Textures/T_LeavesGreen_N.jpg",
+   "RawAssets/Textures/T_LeavesGreen_ORM.jpg"
+  ],
+  "resolution": [
+   512,
+   512
+  ],
+  "tile_m": 1.0,
+  "materials": [
+   "M_LeavesGreen",
+   "M_Hedge"
+  ],
+  "tileable": true,
+  "alpha": true,
+  "kb": 732,
+  "note": "0-1 kart; saydam alanın rengi de döşenebilir yaprak dokusudur (M_Hedge opak kullanır)",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_LeavesSakura",
+  "files": [
+   "RawAssets/Textures/T_LeavesSakura_BC.png",
+   "RawAssets/Textures/T_LeavesSakura_N.jpg",
+   "RawAssets/Textures/T_LeavesSakura_ORM.jpg"
+  ],
+  "resolution": [
+   512,
+   512
+  ],
+  "tile_m": 1.0,
+  "materials": [
+   "M_LeavesSakura"
+  ],
+  "tileable": false,
+  "alpha": true,
+  "kb": 691,
+  "note": "0-1 kart",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_Parsley",
+  "files": [
+   "RawAssets/Textures/T_Parsley_BC.png",
+   "RawAssets/Textures/T_Parsley_N.jpg",
+   "RawAssets/Textures/T_Parsley_ORM.jpg"
+  ],
+  "resolution": [
+   512,
+   512
+  ],
+  "tile_m": 1.0,
+  "materials": [
+   "M_Parsley"
+  ],
+  "tileable": false,
+  "alpha": true,
+  "kb": 648,
+  "note": "0-1 kart; sap altta",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_Lettuce",
+  "files": [
+   "RawAssets/Textures/T_Lettuce_BC.jpg",
+   "RawAssets/Textures/T_Lettuce_N.jpg",
+   "RawAssets/Textures/T_Lettuce_ORM.jpg"
+  ],
+  "resolution": [
+   512,
+   512
+  ],
+  "tile_m": 0.16,
+  "materials": [
+   "M_Lettuce"
+  ],
+  "tileable": true,
+  "alpha": false,
+  "kb": 211,
+  "note": "",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_CigKofte",
+  "files": [
+   "RawAssets/Textures/T_CigKofte_BC.jpg",
+   "RawAssets/Textures/T_CigKofte_N.jpg",
+   "RawAssets/Textures/T_CigKofte_ORM.jpg"
+  ],
+  "resolution": [
+   512,
+   512
+  ],
+  "tile_m": 0.12,
+  "materials": [
+   "M_CigKofte"
+  ],
+  "tileable": true,
+  "alpha": false,
+  "kb": 415,
+  "note": "",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_Lavash",
+  "files": [
+   "RawAssets/Textures/T_Lavash_BC.jpg",
+   "RawAssets/Textures/T_Lavash_N.jpg",
+   "RawAssets/Textures/T_Lavash_ORM.jpg"
+  ],
+  "resolution": [
+   512,
+   512
+  ],
+  "tile_m": 0.34,
+  "materials": [
+   "M_Lavash"
+  ],
+  "tileable": false,
+  "alpha": false,
+  "kb": 133,
+  "note": "0-1 UV: kareyi dolduran tek disk (yarıçap ~0,49)",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_LemonSkin",
+  "files": [
+   "RawAssets/Textures/T_LemonSkin_BC.jpg",
+   "RawAssets/Textures/T_LemonSkin_N.jpg",
+   "RawAssets/Textures/T_LemonSkin_ORM.jpg"
+  ],
+  "resolution": [
+   512,
+   512
+  ],
+  "tile_m": 0.06,
+  "materials": [
+   "M_LemonSkin"
+  ],
+  "tileable": true,
+  "alpha": false,
+  "kb": 216,
+  "note": "",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_Pickle",
+  "files": [
+   "RawAssets/Textures/T_Pickle_BC.jpg",
+   "RawAssets/Textures/T_Pickle_N.jpg",
+   "RawAssets/Textures/T_Pickle_ORM.jpg"
+  ],
+  "resolution": [
+   512,
+   512
+  ],
+  "tile_m": 0.05,
+  "materials": [
+   "M_Pickle"
+  ],
+  "tileable": true,
+  "alpha": false,
+  "kb": 156,
+  "note": "çizgiler V boyunca",
+  "source": "Tools/Textures/doku_uret.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
+ }
+]

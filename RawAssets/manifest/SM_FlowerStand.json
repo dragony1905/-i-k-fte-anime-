@@ -1,0 +1,25 @@
+{
+ "name": "SM_FlowerStand",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_FlowerStand.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_FlowerStand.glb",
+ "triangles": 4797,
+ "dimensions_m": [
+  1.46,
+  0.701,
+  1.039
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_Plastic",
+  "M_Soil",
+  "M_LeafSolid",
+  "M_Fabric",
+  "M_SignsProps"
+ ],
+ "collisions": 3,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

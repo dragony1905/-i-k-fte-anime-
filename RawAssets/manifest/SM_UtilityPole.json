@@ -1,0 +1,26 @@
+{
+ "name": "SM_UtilityPole",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_UtilityPole.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_UtilityPole.glb",
+ "triangles": 3088,
+ "dimensions_m": [
+  1.86,
+  0.658,
+  9.0
+ ],
+ "materials": [
+  "M_Concrete",
+  "M_SignsProps",
+  "M_Rubber",
+  "M_MetalBrushed",
+  "M_MetalPainted",
+  "M_Plastic",
+  "M_Chrome"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "kablo noktaları: z 8.3 x ±0.75, z 7.2 x 0, z 6.85 x 0"
+}

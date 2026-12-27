@@ -1,0 +1,18 @@
+{
+ "name": "A_Cat_Sleep",
+ "category": "Animations",
+ "type": "animation",
+ "fbx": "RawAssets/Animations/A_Cat_Sleep.fbx",
+ "clip": "Cat_Sleep",
+ "frames": 120,
+ "fps": 30,
+ "loop": true,
+ "root_speed_m_s": 0.0,
+ "bones": 20,
+ "triangles": 0,
+ "materials": [],
+ "skeleton": "SK_Cat",
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "Tools/Blender/char_cat.py",
+ "note": "kıvrılıp uyur, nefes"
+}

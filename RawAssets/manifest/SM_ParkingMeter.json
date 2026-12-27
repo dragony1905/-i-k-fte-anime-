@@ -1,0 +1,27 @@
+{
+ "name": "SM_ParkingMeter",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_ParkingMeter.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_ParkingMeter.glb",
+ "triangles": 709,
+ "dimensions_m": [
+  0.545,
+  0.455,
+  1.662
+ ],
+ "materials": [
+  "M_Concrete",
+  "M_Plastic",
+  "M_MetalPainted",
+  "M_SignsProps",
+  "M_Paper",
+  "M_Chrome",
+  "M_Emissive",
+  "M_SignsPropsGlow"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

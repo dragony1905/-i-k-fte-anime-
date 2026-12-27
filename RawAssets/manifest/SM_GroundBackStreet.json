@@ -1,0 +1,205 @@
+{
+ "name": "SM_GroundBackStreet",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_GroundBackStreet.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_GroundBackStreet.glb",
+ "triangles": 2202,
+ "dimensions_m": [
+  92.0,
+  8.73,
+  2.654
+ ],
+ "materials": [
+  "M_Asphalt",
+  "M_Concrete",
+  "M_MetalPainted",
+  "M_Sidewalk",
+  "M_RoadPaint",
+  "M_Grass",
+  "M_StonePaving",
+  "M_SignsStreet"
+ ],
+ "collisions": 13,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "Tools/Blender/env_ground.py",
+ "note": "mahalle zemini",
+ "sockets": [],
+ "lamps": [],
+ "collision_boxes": [
+  {
+   "at": [
+    0.0,
+    0.265,
+    -0.18
+   ],
+   "size": [
+    92,
+    4.5,
+    0.4
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    0.0,
+    2.945,
+    -0.13
+   ],
+   "size": [
+    92,
+    0.85,
+    0.4
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    -41.25,
+    -2.815,
+    -0.08
+   ],
+   "size": [
+    9.5,
+    1.65,
+    0.4
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    -29.05,
+    -2.815,
+    -0.08
+   ],
+   "size": [
+    4.9,
+    1.65,
+    0.4
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    -6.1,
+    -2.815,
+    -0.08
+   ],
+   "size": [
+    22.6,
+    1.65,
+    0.4
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    29.4,
+    -2.815,
+    -0.08
+   ],
+   "size": [
+    33.2,
+    1.65,
+    0.4
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    -34.0,
+    -2.815,
+    -0.08
+   ],
+   "size": [
+    5.0,
+    1.65,
+    0.3
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    -25.55,
+    -2.815,
+    -0.08
+   ],
+   "size": [
+    2.1,
+    1.65,
+    0.3
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    -18.45,
+    -2.815,
+    -0.08
+   ],
+   "size": [
+    2.1,
+    1.65,
+    0.3
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    6.25,
+    -2.815,
+    -0.08
+   ],
+   "size": [
+    2.1,
+    1.65,
+    0.3
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    11.75,
+    -2.815,
+    -0.08
+   ],
+   "size": [
+    2.1,
+    1.65,
+    0.3
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    -22.0,
+    -2.815,
+    -0.19
+   ],
+   "size": [
+    5,
+    1.65,
+    0.4
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    9.0,
+    -2.815,
+    -0.195
+   ],
+   "size": [
+    3.4,
+    1.65,
+    0.4
+   ],
+   "yaw": 0.0
+  }
+ ],
+ "world_at": [
+  0.0,
+  31.235,
+  0
+ ]
+}

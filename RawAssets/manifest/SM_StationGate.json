@@ -1,0 +1,23 @@
+{
+ "name": "SM_StationGate",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_StationGate.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_StationGate.glb",
+ "triangles": 2202,
+ "dimensions_m": [
+  1.9,
+  1.514,
+  1.03
+ ],
+ "materials": [
+  "M_Plastic",
+  "M_MetalPainted",
+  "M_SignsPropsGlow",
+  "M_Chrome"
+ ],
+ "collisions": 3,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

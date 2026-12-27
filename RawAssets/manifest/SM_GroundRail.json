@@ -1,0 +1,60 @@
+{
+ "name": "SM_GroundRail",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_GroundRail.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_GroundRail.glb",
+ "triangles": 782,
+ "dimensions_m": [
+  150.0,
+  12.4,
+  4.99
+ ],
+ "materials": [
+  "M_Grass",
+  "M_Gravel",
+  "M_Concrete",
+  "M_MetalPainted",
+  "M_Plastic",
+  "M_Emissive"
+ ],
+ "collisions": 2,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "Tools/Blender/env_ground.py",
+ "note": "mahalle zemini",
+ "sockets": [],
+ "lamps": [],
+ "collision_boxes": [
+  {
+   "at": [
+    0.0,
+    0.0,
+    -0.2
+   ],
+   "size": [
+    150,
+    12.4,
+    0.4
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    0.0,
+    5.3,
+    1
+   ],
+   "size": [
+    150,
+    0.25,
+    2
+   ],
+   "yaw": 0.0
+  }
+ ],
+ "world_at": [
+  0.0,
+  40.8,
+  0
+ ]
+}

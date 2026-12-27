@@ -1,0 +1,31 @@
+{
+ "name": "SM_BackCounter",
+ "category": "Shop",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Shop/SM_BackCounter.fbx",
+ "glb": "RawAssets/Meshes/Shop/SM_BackCounter.glb",
+ "triangles": 4746,
+ "dimensions_m": [
+  3.6,
+  0.665,
+  1.406
+ ],
+ "materials": [
+  "M_WoodDark",
+  "M_WoodWarm",
+  "M_Gold",
+  "M_MetalBrushed",
+  "M_Chrome",
+  "M_MetalPainted",
+  "M_GlassDark",
+  "M_Plastic",
+  "M_TileWhite",
+  "M_Ceramic",
+  "M_WoodCounter",
+  "M_Copper"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "arka tezgâh: evye+armatür, ocak, fayans sıçratma paneli, askı rayı"
+}

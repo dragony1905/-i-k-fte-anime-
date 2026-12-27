@@ -1,0 +1,25 @@
+{
+ "name": "SM_KeiCar",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_KeiCar.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_KeiCar.glb",
+ "triangles": 5550,
+ "dimensions_m": [
+  1.747,
+  3.427,
+  1.661
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Rubber",
+  "M_GlassDark",
+  "M_Plastic",
+  "M_Chrome",
+  "M_SignsProps"
+ ],
+ "collisions": 2,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

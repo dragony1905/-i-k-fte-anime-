@@ -1,0 +1,20 @@
+{
+ "name": "SM_ShopGlassRight",
+ "category": "Shop",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Shop/SM_ShopGlassRight.fbx",
+ "glb": "RawAssets/Meshes/Shop/SM_ShopGlassRight.glb",
+ "triangles": 36,
+ "dimensions_m": [
+  3.076,
+  0.008,
+  1.42
+ ],
+ "materials": [
+  "M_Glass"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "sağ pencere camı 3.10x1.42; köken alt orta"
+}

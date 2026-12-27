@@ -1,0 +1,21 @@
+{
+ "name": "SM_Broom",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_Broom.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_Broom.glb",
+ "triangles": 632,
+ "dimensions_m": [
+  0.212,
+  0.106,
+  1.31
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_Plastic"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

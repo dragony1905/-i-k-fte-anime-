@@ -1,0 +1,72 @@
+{
+ "name": "SM_GroundStationRoad",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_GroundStationRoad.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_GroundStationRoad.glb",
+ "triangles": 842,
+ "dimensions_m": [
+  8.6,
+  22.4,
+  0.12
+ ],
+ "materials": [
+  "M_Asphalt",
+  "M_Concrete",
+  "M_MetalPainted",
+  "M_Sidewalk",
+  "M_RoadPaint"
+ ],
+ "collisions": 3,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "Tools/Blender/env_ground.py",
+ "note": "mahalle zemini",
+ "sockets": [],
+ "lamps": [],
+ "collision_boxes": [
+  {
+   "at": [
+    0.0,
+    0.0,
+    -0.18
+   ],
+   "size": [
+    5,
+    22.4,
+    0.4
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    -3.4,
+    0.0,
+    -0.08
+   ],
+   "size": [
+    1.8,
+    22.4,
+    0.4
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    3.4,
+    0.0,
+    -0.08
+   ],
+   "size": [
+    1.8,
+    22.4,
+    0.4
+   ],
+   "yaw": 0.0
+  }
+ ],
+ "world_at": [
+  -22.0,
+  16.4,
+  0
+ ]
+}

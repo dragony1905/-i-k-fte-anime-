@@ -1,0 +1,20 @@
+{
+ "name": "SM_TrafficCone",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_TrafficCone.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_TrafficCone.glb",
+ "triangles": 664,
+ "dimensions_m": [
+  0.375,
+  0.375,
+  0.7
+ ],
+ "materials": [
+  "M_Plastic"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

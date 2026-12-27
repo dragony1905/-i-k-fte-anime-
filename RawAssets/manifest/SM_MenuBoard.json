@@ -1,0 +1,27 @@
+{
+ "name": "SM_MenuBoard",
+ "category": "Shop",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Shop/SM_MenuBoard.fbx",
+ "glb": "RawAssets/Meshes/Shop/SM_MenuBoard.glb",
+ "triangles": 1796,
+ "dimensions_m": [
+  3.662,
+  0.318,
+  0.957
+ ],
+ "materials": [
+  "M_SignsShop",
+  "M_WoodDark",
+  "M_WoodWarm",
+  "M_Gold",
+  "M_MetalPainted",
+  "M_Copper",
+  "M_Ceramic",
+  "M_Emissive"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "asma menü panosu 3.60 m; köken tavanda, pano merkezi 0.55 m aşağıda"
+}

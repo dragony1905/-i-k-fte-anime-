@@ -1,0 +1,26 @@
+{
+ "name": "SM_SpiceJars",
+ "category": "Kitchen",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Kitchen/SM_SpiceJars.fbx",
+ "glb": "RawAssets/Meshes/Kitchen/SM_SpiceJars.glb",
+ "triangles": 1980,
+ "dimensions_m": [
+  0.422,
+  0.092,
+  0.126
+ ],
+ "materials": [
+  "M_Ceramic",
+  "M_Food",
+  "M_Glass",
+  "M_WoodCounter",
+  "M_SignsShop",
+  "M_Rubber",
+  "M_Gold"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "ahşap rafta dört baharat kavanozu: isot, pul biber, kimyon, nane"
+}

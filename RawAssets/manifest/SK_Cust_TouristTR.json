@@ -1,0 +1,64 @@
+{
+ "name": "SK_Cust_TouristTR",
+ "category": "Characters",
+ "type": "skeletal",
+ "fbx": "RawAssets/Characters/SK_Cust_TouristTR.fbx",
+ "glb": "RawAssets/Characters/SK_Cust_TouristTR.glb",
+ "triangles": 10610,
+ "vertices": 6852,
+ "bones": 57,
+ "dimensions_m": [
+  0.885,
+  0.317,
+  1.652
+ ],
+ "actor_scale": 1.05,
+ "materials": [
+  "M_Cust_TouristTR_Body",
+  "M_Cust_TouristTR_Face",
+  "M_Cust_TouristTR_Hair"
+ ],
+ "textures": [
+  "RawAssets/Characters/Textures/T_Cust_TouristTR_Body_BC.jpg",
+  "RawAssets/Characters/Textures/T_Cust_TouristTR_Body_N.jpg",
+  "RawAssets/Characters/Textures/T_Cust_TouristTR_Body_ORM.jpg",
+  "RawAssets/Characters/Textures/T_Cust_TouristTR_Face_Angry_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_TouristTR_Face_Angry_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_TouristTR_Face_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_TouristTR_Face_Blink_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_TouristTR_Face_HappyClosed_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_TouristTR_Face_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_TouristTR_Face_Sad_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_TouristTR_Face_Sad_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_TouristTR_Face_Smile_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_TouristTR_Face_Smile_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_TouristTR_Face_Surprised_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_TouristTR_Face_Surprised_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_TouristTR_Face_Talk1_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_TouristTR_Face_Talk1_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_TouristTR_Face_Talk2_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_TouristTR_Face_Talk2_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_TouristTR_Hair_BC.jpg",
+  "RawAssets/Characters/Textures/T_Cust_TouristTR_Iris_BC.png"
+ ],
+ "face": {
+  "slot": "M_Cust_TouristTR_Face",
+  "default": "Neutral",
+  "expressions": [
+   "Neutral",
+   "Smile",
+   "Surprised",
+   "Sad",
+   "Angry",
+   "Talk1",
+   "Talk2",
+   "HappyClosed",
+   "Blink"
+  ],
+  "note": "SK_Player ile aynı yüz sistemi (bkz. SK_Player.json)"
+ },
+ "skeleton": "SK_Player",
+ "license": "Proje sahibinin modelinden türetildi + özgün eklemeler",
+ "source": "Tools/Blender/char_customers.py, char_kit.py",
+ "note": "Gurbetçi Türk: ekose gömlek, kot, pala bıyık, kıvırcık saç. İskelet SK_Player ile birebir aynı; boy farkı actor_scale ile verilir."
+}

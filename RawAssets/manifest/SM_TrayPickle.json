@@ -1,0 +1,23 @@
+{
+ "name": "SM_TrayPickle",
+ "category": "Kitchen",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Kitchen/SM_TrayPickle.fbx",
+ "glb": "RawAssets/Meshes/Kitchen/SM_TrayPickle.glb",
+ "triangles": 3082,
+ "dimensions_m": [
+  0.307,
+  0.198,
+  0.136
+ ],
+ "materials": [
+  "M_MetalBrushed",
+  "M_Pickle",
+  "M_FoodWet",
+  "M_LeafSolid"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "GN 1/3 tepsi, turşu dolu"
+}

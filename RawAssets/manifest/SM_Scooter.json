@@ -1,0 +1,26 @@
+{
+ "name": "SM_Scooter",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_Scooter.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_Scooter.glb",
+ "triangles": 3295,
+ "dimensions_m": [
+  0.616,
+  1.695,
+  1.157
+ ],
+ "materials": [
+  "M_Rubber",
+  "M_MetalBrushed",
+  "M_MetalPainted",
+  "M_Chrome",
+  "M_Plastic",
+  "M_Emissive",
+  "M_SignsProps"
+ ],
+ "collisions": 3,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

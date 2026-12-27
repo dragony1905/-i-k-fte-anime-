@@ -23,7 +23,7 @@ public:
 	virtual void BeginPlay() override;
 	virtual void Tick(float Dt) override;
 	// Ana menüde ya da çekimlerde saat ve hava elle verilir
-	void Freeze(float Hour, float Cloud, float Rain) { bFrozen = true; FrozenHour = Hour; FrozenCloud = Cloud; FrozenRain = Rain; }
+	void Freeze(float Hour, float Cloud, float Rain) { bFrozen = true; FrozenHour = Hour; FrozenCloud = Cloud; FrozenRain = Rain; CaptureIn = 0.0f; }
 	void Unfreeze() { bFrozen = false; }
 
 private:

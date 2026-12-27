@@ -1,0 +1,25 @@
+{
+ "name": "SM_BikeSport",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_BikeSport.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_BikeSport.glb",
+ "triangles": 2704,
+ "dimensions_m": [
+  0.586,
+  1.733,
+  0.976
+ ],
+ "materials": [
+  "M_Rubber",
+  "M_Chrome",
+  "M_MetalPainted",
+  "M_Plastic",
+  "M_Emissive",
+  "M_SignsProps"
+ ],
+ "collisions": 2,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

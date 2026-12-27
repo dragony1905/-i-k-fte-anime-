@@ -1,0 +1,22 @@
+{
+ "name": "SM_FenceWood",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_FenceWood.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_FenceWood.glb",
+ "triangles": 916,
+ "dimensions_m": [
+  2.13,
+  0.13,
+  1.458
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_MetalPainted",
+  "M_Concrete"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

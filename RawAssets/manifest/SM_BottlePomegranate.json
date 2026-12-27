@@ -1,0 +1,22 @@
+{
+ "name": "SM_BottlePomegranate",
+ "category": "Kitchen",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Kitchen/SM_BottlePomegranate.fbx",
+ "glb": "RawAssets/Meshes/Kitchen/SM_BottlePomegranate.glb",
+ "triangles": 632,
+ "dimensions_m": [
+  0.055,
+  0.055,
+  0.203
+ ],
+ "materials": [
+  "M_Ceramic",
+  "M_SignsShop",
+  "M_Plastic"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "nar ekşisi sıkma şişesi; ağız z=0.203"
+}

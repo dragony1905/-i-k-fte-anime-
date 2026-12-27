@@ -1239,6 +1239,26 @@
    "wet": 0.3,
    "ue_parent": "M_Master_Glass",
    "note": "renkli/dolu cam ve şişe; ton köşe renginden"
+  },
+  "M_LemonJuice": {
+   "tex": null,
+   "tile_m": 1.0,
+   "grain": false,
+   "base": [
+    1.0,
+    0.86,
+    0.38
+   ],
+   "rough": 0.2,
+   "metal": 0.0,
+   "normal": 1.0,
+   "emissive": 0.0,
+   "alpha": "OPAQUE",
+   "two_sided": false,
+   "vcol": false,
+   "wet": 0.0,
+   "ue_parent": "M_Master_Opaque",
+   "note": "limon suyu damlası"
   }
  }
 }

@@ -1,0 +1,30 @@
+{
+ "name": "SM_ShrineSmall",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_ShrineSmall.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_ShrineSmall.glb",
+ "triangles": 5098,
+ "dimensions_m": [
+  1.78,
+  1.603,
+  2.686
+ ],
+ "materials": [
+  "M_Concrete",
+  "M_WoodWarm",
+  "M_MetalPainted",
+  "M_MetalBrushed",
+  "M_PaperGlow",
+  "M_Plaster",
+  "M_Fabric",
+  "M_Paper",
+  "M_WoodDark",
+  "M_SignsProps",
+  "M_Plastic"
+ ],
+ "collisions": 4,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

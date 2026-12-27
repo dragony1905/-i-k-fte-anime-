@@ -1,0 +1,23 @@
+{
+ "name": "SM_StaffLocker",
+ "category": "Shop",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Shop/SM_StaffLocker.fbx",
+ "glb": "RawAssets/Meshes/Shop/SM_StaffLocker.glb",
+ "triangles": 724,
+ "dimensions_m": [
+  0.9,
+  0.469,
+  2.0
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Chrome",
+  "M_Plastic",
+  "M_Paper"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "üç kapılı personel dolabı 0.90x0.45x1.80"
+}

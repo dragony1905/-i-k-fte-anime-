@@ -1,0 +1,22 @@
+{
+ "name": "SM_FrameSet",
+ "category": "Decor",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Decor/SM_FrameSet.fbx",
+ "glb": "RawAssets/Meshes/Decor/SM_FrameSet.glb",
+ "triangles": 450,
+ "dimensions_m": [
+  0.913,
+  0.022,
+  0.641
+ ],
+ "materials": [
+  "M_SignsShop",
+  "M_WoodDark",
+  "M_Gold"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "üç çerçeveli özgün baskı: şehir silueti, kedi, çay"
+}

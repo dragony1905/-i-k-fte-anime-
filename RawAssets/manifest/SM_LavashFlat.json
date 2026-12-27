@@ -1,0 +1,20 @@
+{
+ "name": "SM_LavashFlat",
+ "category": "Food",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Food/SM_LavashFlat.fbx",
+ "glb": "RawAssets/Meshes/Food/SM_LavashFlat.glb",
+ "triangles": 648,
+ "dimensions_m": [
+  0.32,
+  0.32,
+  0.01
+ ],
+ "materials": [
+  "M_Lavash"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "yuvarlak lavaş r=0.16, 3 mm, hafif dalgalı; UV 0-1 disk"
+}

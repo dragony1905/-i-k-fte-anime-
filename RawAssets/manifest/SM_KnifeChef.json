@@ -1,0 +1,22 @@
+{
+ "name": "SM_KnifeChef",
+ "category": "Kitchen",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Kitchen/SM_KnifeChef.fbx",
+ "glb": "RawAssets/Meshes/Kitchen/SM_KnifeChef.glb",
+ "triangles": 415,
+ "dimensions_m": [
+  0.334,
+  0.047,
+  0.019
+ ],
+ "materials": [
+  "M_Chrome",
+  "M_MetalBrushed",
+  "M_WoodDark"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "şef bıçağı, yatık; ağız -Y'de, sap -X'te"
+}

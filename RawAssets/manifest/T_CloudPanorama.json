@@ -1,0 +1,11 @@
+{
+ "name": "T_CloudPanorama",
+ "type": "texture",
+ "size": [
+  4096,
+  1024
+ ],
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "Tools/Textures/bulut.c",
+ "note": "R bulut önceliği, G ışık alan yüz, B kenar sızması; malzeme: M_Sky"
+}

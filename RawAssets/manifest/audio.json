@@ -1,0 +1,872 @@
+[
+ {
+  "name": "S_StepConcrete1",
+  "file": "RawAssets/Audio/S_StepConcrete1.wav",
+  "seconds": 0.235,
+  "channels": 1,
+  "loop": false,
+  "category": "step",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_StepConcrete2",
+  "file": "RawAssets/Audio/S_StepConcrete2.wav",
+  "seconds": 0.235,
+  "channels": 1,
+  "loop": false,
+  "category": "step",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_StepConcrete3",
+  "file": "RawAssets/Audio/S_StepConcrete3.wav",
+  "seconds": 0.237,
+  "channels": 1,
+  "loop": false,
+  "category": "step",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_StepConcrete4",
+  "file": "RawAssets/Audio/S_StepConcrete4.wav",
+  "seconds": 0.26,
+  "channels": 1,
+  "loop": false,
+  "category": "step",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_StepWood1",
+  "file": "RawAssets/Audio/S_StepWood1.wav",
+  "seconds": 0.296,
+  "channels": 1,
+  "loop": false,
+  "category": "step",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_StepWood2",
+  "file": "RawAssets/Audio/S_StepWood2.wav",
+  "seconds": 0.275,
+  "channels": 1,
+  "loop": false,
+  "category": "step",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_StepWood3",
+  "file": "RawAssets/Audio/S_StepWood3.wav",
+  "seconds": 0.299,
+  "channels": 1,
+  "loop": false,
+  "category": "step",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_StepWood4",
+  "file": "RawAssets/Audio/S_StepWood4.wav",
+  "seconds": 0.292,
+  "channels": 1,
+  "loop": false,
+  "category": "step",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_StepWet1",
+  "file": "RawAssets/Audio/S_StepWet1.wav",
+  "seconds": 0.339,
+  "channels": 1,
+  "loop": false,
+  "category": "step",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_StepWet2",
+  "file": "RawAssets/Audio/S_StepWet2.wav",
+  "seconds": 0.315,
+  "channels": 1,
+  "loop": false,
+  "category": "step",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_StepWet3",
+  "file": "RawAssets/Audio/S_StepWet3.wav",
+  "seconds": 0.304,
+  "channels": 1,
+  "loop": false,
+  "category": "step",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_StepWet4",
+  "file": "RawAssets/Audio/S_StepWet4.wav",
+  "seconds": 0.295,
+  "channels": 1,
+  "loop": false,
+  "category": "step",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_DoorSlideOpen",
+  "file": "RawAssets/Audio/S_DoorSlideOpen.wav",
+  "seconds": 1.083,
+  "channels": 1,
+  "loop": false,
+  "category": "shop",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_DoorSlideClose",
+  "file": "RawAssets/Audio/S_DoorSlideClose.wav",
+  "seconds": 0.926,
+  "channels": 1,
+  "loop": false,
+  "category": "shop",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_DoorChime",
+  "file": "RawAssets/Audio/S_DoorChime.wav",
+  "seconds": 2.183,
+  "channels": 1,
+  "loop": false,
+  "category": "shop",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_LavashPlace",
+  "file": "RawAssets/Audio/S_LavashPlace.wav",
+  "seconds": 0.279,
+  "channels": 1,
+  "loop": false,
+  "category": "kitchen",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_KofteSquish1",
+  "file": "RawAssets/Audio/S_KofteSquish1.wav",
+  "seconds": 0.445,
+  "channels": 1,
+  "loop": false,
+  "category": "kitchen",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_KofteSquish2",
+  "file": "RawAssets/Audio/S_KofteSquish2.wav",
+  "seconds": 0.392,
+  "channels": 1,
+  "loop": false,
+  "category": "kitchen",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_KofteSquish3",
+  "file": "RawAssets/Audio/S_KofteSquish3.wav",
+  "seconds": 0.522,
+  "channels": 1,
+  "loop": false,
+  "category": "kitchen",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_KofteSpread",
+  "file": "RawAssets/Audio/S_KofteSpread.wav",
+  "seconds": 0.642,
+  "channels": 1,
+  "loop": false,
+  "category": "kitchen",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_LettuceDrop",
+  "file": "RawAssets/Audio/S_LettuceDrop.wav",
+  "seconds": 0.278,
+  "channels": 1,
+  "loop": false,
+  "category": "kitchen",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_ParsleySprinkle",
+  "file": "RawAssets/Audio/S_ParsleySprinkle.wav",
+  "seconds": 0.56,
+  "channels": 1,
+  "loop": false,
+  "category": "kitchen",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_LemonSqueeze",
+  "file": "RawAssets/Audio/S_LemonSqueeze.wav",
+  "seconds": 1.083,
+  "channels": 1,
+  "loop": false,
+  "category": "kitchen",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_SaucePour",
+  "file": "RawAssets/Audio/S_SaucePour.wav",
+  "seconds": 1.5,
+  "channels": 1,
+  "loop": true,
+  "category": "kitchen",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_PickleDrop",
+  "file": "RawAssets/Audio/S_PickleDrop.wav",
+  "seconds": 0.271,
+  "channels": 1,
+  "loop": false,
+  "category": "kitchen",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_WrapRoll",
+  "file": "RawAssets/Audio/S_WrapRoll.wav",
+  "seconds": 0.966,
+  "channels": 1,
+  "loop": false,
+  "category": "kitchen",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_PaperWrap",
+  "file": "RawAssets/Audio/S_PaperWrap.wav",
+  "seconds": 1.167,
+  "channels": 1,
+  "loop": false,
+  "category": "kitchen",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_PlateSet",
+  "file": "RawAssets/Audio/S_PlateSet.wav",
+  "seconds": 0.268,
+  "channels": 1,
+  "loop": false,
+  "category": "kitchen",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_KnifeChop1",
+  "file": "RawAssets/Audio/S_KnifeChop1.wav",
+  "seconds": 0.169,
+  "channels": 1,
+  "loop": false,
+  "category": "kitchen",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_KnifeChop2",
+  "file": "RawAssets/Audio/S_KnifeChop2.wav",
+  "seconds": 0.163,
+  "channels": 1,
+  "loop": false,
+  "category": "kitchen",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_KnifeChop3",
+  "file": "RawAssets/Audio/S_KnifeChop3.wav",
+  "seconds": 0.169,
+  "channels": 1,
+  "loop": false,
+  "category": "kitchen",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_FridgeOpen",
+  "file": "RawAssets/Audio/S_FridgeOpen.wav",
+  "seconds": 1.049,
+  "channels": 1,
+  "loop": false,
+  "category": "kitchen",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_FridgeClose",
+  "file": "RawAssets/Audio/S_FridgeClose.wav",
+  "seconds": 0.509,
+  "channels": 1,
+  "loop": false,
+  "category": "kitchen",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_BottleClink",
+  "file": "RawAssets/Audio/S_BottleClink.wav",
+  "seconds": 0.467,
+  "channels": 1,
+  "loop": false,
+  "category": "kitchen",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_PourDrink",
+  "file": "RawAssets/Audio/S_PourDrink.wav",
+  "seconds": 2.128,
+  "channels": 1,
+  "loop": false,
+  "category": "kitchen",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_TeaStir",
+  "file": "RawAssets/Audio/S_TeaStir.wav",
+  "seconds": 2.17,
+  "channels": 1,
+  "loop": false,
+  "category": "kitchen",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_SinkWater",
+  "file": "RawAssets/Audio/S_SinkWater.wav",
+  "seconds": 2.5,
+  "channels": 1,
+  "loop": true,
+  "category": "kitchen",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_RegisterDing",
+  "file": "RawAssets/Audio/S_RegisterDing.wav",
+  "seconds": 1.142,
+  "channels": 1,
+  "loop": false,
+  "category": "shop",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_CashDrawer",
+  "file": "RawAssets/Audio/S_CashDrawer.wav",
+  "seconds": 0.605,
+  "channels": 1,
+  "loop": false,
+  "category": "shop",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_Coins",
+  "file": "RawAssets/Audio/S_Coins.wav",
+  "seconds": 0.695,
+  "channels": 1,
+  "loop": false,
+  "category": "shop",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_Bell",
+  "file": "RawAssets/Audio/S_Bell.wav",
+  "seconds": 2.023,
+  "channels": 1,
+  "loop": false,
+  "category": "shop",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_PhoneRing",
+  "file": "RawAssets/Audio/S_PhoneRing.wav",
+  "seconds": 2.4,
+  "channels": 1,
+  "loop": true,
+  "category": "shop",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_VendingBuy",
+  "file": "RawAssets/Audio/S_VendingBuy.wav",
+  "seconds": 1.477,
+  "channels": 1,
+  "loop": false,
+  "category": "street",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_CatMeow1",
+  "file": "RawAssets/Audio/S_CatMeow1.wav",
+  "seconds": 0.695,
+  "channels": 1,
+  "loop": false,
+  "category": "street",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_CatMeow2",
+  "file": "RawAssets/Audio/S_CatMeow2.wav",
+  "seconds": 0.636,
+  "channels": 1,
+  "loop": false,
+  "category": "street",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_CatMeow3",
+  "file": "RawAssets/Audio/S_CatMeow3.wav",
+  "seconds": 0.887,
+  "channels": 1,
+  "loop": false,
+  "category": "street",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_CatPurr",
+  "file": "RawAssets/Audio/S_CatPurr.wav",
+  "seconds": 3.2,
+  "channels": 1,
+  "loop": true,
+  "category": "street",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_BicycleBell",
+  "file": "RawAssets/Audio/S_BicycleBell.wav",
+  "seconds": 1.422,
+  "channels": 1,
+  "loop": false,
+  "category": "street",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_CrossingBell",
+  "file": "RawAssets/Audio/S_CrossingBell.wav",
+  "seconds": 1.84,
+  "channels": 1,
+  "loop": true,
+  "category": "street",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_UIClick",
+  "file": "RawAssets/Audio/S_UIClick.wav",
+  "seconds": 0.042,
+  "channels": 1,
+  "loop": false,
+  "category": "ui",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_UIOpen",
+  "file": "RawAssets/Audio/S_UIOpen.wav",
+  "seconds": 0.536,
+  "channels": 1,
+  "loop": false,
+  "category": "ui",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_UIClose",
+  "file": "RawAssets/Audio/S_UIClose.wav",
+  "seconds": 0.438,
+  "channels": 1,
+  "loop": false,
+  "category": "ui",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_UIError",
+  "file": "RawAssets/Audio/S_UIError.wav",
+  "seconds": 0.35,
+  "channels": 1,
+  "loop": false,
+  "category": "ui",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_UISuccess",
+  "file": "RawAssets/Audio/S_UISuccess.wav",
+  "seconds": 1.111,
+  "channels": 1,
+  "loop": false,
+  "category": "ui",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_Eat1",
+  "file": "RawAssets/Audio/S_Eat1.wav",
+  "seconds": 0.855,
+  "channels": 1,
+  "loop": false,
+  "category": "character",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_Eat2",
+  "file": "RawAssets/Audio/S_Eat2.wav",
+  "seconds": 0.818,
+  "channels": 1,
+  "loop": false,
+  "category": "character",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_Cheer",
+  "file": "RawAssets/Audio/S_Cheer.wav",
+  "seconds": 1.86,
+  "channels": 1,
+  "loop": false,
+  "category": "character",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_VoiceHappyF",
+  "file": "RawAssets/Audio/S_VoiceHappyF.wav",
+  "seconds": 0.868,
+  "channels": 1,
+  "loop": false,
+  "category": "character",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_VoiceHappyM",
+  "file": "RawAssets/Audio/S_VoiceHappyM.wav",
+  "seconds": 0.855,
+  "channels": 1,
+  "loop": false,
+  "category": "character",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_VoiceNeutralF",
+  "file": "RawAssets/Audio/S_VoiceNeutralF.wav",
+  "seconds": 0.729,
+  "channels": 1,
+  "loop": false,
+  "category": "character",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_VoiceNeutralM",
+  "file": "RawAssets/Audio/S_VoiceNeutralM.wav",
+  "seconds": 0.703,
+  "channels": 1,
+  "loop": false,
+  "category": "character",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_VoiceAngryF",
+  "file": "RawAssets/Audio/S_VoiceAngryF.wav",
+  "seconds": 0.705,
+  "channels": 1,
+  "loop": false,
+  "category": "character",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_VoiceAngryM",
+  "file": "RawAssets/Audio/S_VoiceAngryM.wav",
+  "seconds": 0.726,
+  "channels": 1,
+  "loop": false,
+  "category": "character",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_TrainPass",
+  "file": "RawAssets/Audio/S_TrainPass.flac",
+  "seconds": 12.359,
+  "channels": 1,
+  "loop": false,
+  "category": "street",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_StationChime",
+  "file": "RawAssets/Audio/S_StationChime.flac",
+  "seconds": 5.242,
+  "channels": 1,
+  "loop": false,
+  "category": "street",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_Thunder1",
+  "file": "RawAssets/Audio/S_Thunder1.flac",
+  "seconds": 5.266,
+  "channels": 2,
+  "loop": false,
+  "category": "weather",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_Thunder2",
+  "file": "RawAssets/Audio/S_Thunder2.flac",
+  "seconds": 5.117,
+  "channels": 2,
+  "loop": false,
+  "category": "weather",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_LevelUp",
+  "file": "RawAssets/Audio/S_LevelUp.flac",
+  "seconds": 2.728,
+  "channels": 2,
+  "loop": false,
+  "category": "ui",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_DayStart",
+  "file": "RawAssets/Audio/S_DayStart.flac",
+  "seconds": 4.424,
+  "channels": 2,
+  "loop": false,
+  "category": "ui",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_DayEnd",
+  "file": "RawAssets/Audio/S_DayEnd.flac",
+  "seconds": 5.297,
+  "channels": 2,
+  "loop": false,
+  "category": "ui",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_AmbStreetDay",
+  "file": "RawAssets/Audio/S_AmbStreetDay.flac",
+  "seconds": 16.0,
+  "channels": 2,
+  "loop": true,
+  "category": "ambience",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_AmbStreetNight",
+  "file": "RawAssets/Audio/S_AmbStreetNight.flac",
+  "seconds": 16.0,
+  "channels": 2,
+  "loop": true,
+  "category": "ambience",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_RainLight",
+  "file": "RawAssets/Audio/S_RainLight.flac",
+  "seconds": 10.0,
+  "channels": 2,
+  "loop": true,
+  "category": "weather",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_RainHeavy",
+  "file": "RawAssets/Audio/S_RainHeavy.flac",
+  "seconds": 9.0,
+  "channels": 2,
+  "loop": true,
+  "category": "weather",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_Wind",
+  "file": "RawAssets/Audio/S_Wind.flac",
+  "seconds": 12.0,
+  "channels": 2,
+  "loop": true,
+  "category": "weather",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_Birds",
+  "file": "RawAssets/Audio/S_Birds.flac",
+  "seconds": 17.0,
+  "channels": 2,
+  "loop": true,
+  "category": "ambience",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_Cicadas",
+  "file": "RawAssets/Audio/S_Cicadas.flac",
+  "seconds": 11.0,
+  "channels": 2,
+  "loop": true,
+  "category": "ambience",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_ShopRoomTone",
+  "file": "RawAssets/Audio/S_ShopRoomTone.flac",
+  "seconds": 8.0,
+  "channels": 2,
+  "loop": true,
+  "category": "ambience",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_FridgeHum",
+  "file": "RawAssets/Audio/S_FridgeHum.flac",
+  "seconds": 6.0,
+  "channels": 1,
+  "loop": true,
+  "category": "ambience",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_CustomersMurmur",
+  "file": "RawAssets/Audio/S_CustomersMurmur.flac",
+  "seconds": 16.0,
+  "channels": 2,
+  "loop": true,
+  "category": "ambience",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_KitchenBusy",
+  "file": "RawAssets/Audio/S_KitchenBusy.flac",
+  "seconds": 15.0,
+  "channels": 2,
+  "loop": true,
+  "category": "ambience",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_MusicMenu",
+  "file": "RawAssets/Audio/S_MusicMenu.flac",
+  "seconds": 65.455,
+  "channels": 2,
+  "loop": true,
+  "category": "music",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_MusicDay",
+  "file": "RawAssets/Audio/S_MusicDay.flac",
+  "seconds": 71.111,
+  "channels": 2,
+  "loop": true,
+  "category": "music",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_MusicEvening",
+  "file": "RawAssets/Audio/S_MusicEvening.flac",
+  "seconds": 51.892,
+  "channels": 2,
+  "loop": true,
+  "category": "music",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_MusicRain",
+  "file": "RawAssets/Audio/S_MusicRain.flac",
+  "seconds": 43.636,
+  "channels": 2,
+  "loop": true,
+  "category": "music",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_MusicBusy",
+  "file": "RawAssets/Audio/S_MusicBusy.flac",
+  "seconds": 43.636,
+  "channels": 2,
+  "loop": true,
+  "category": "music",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_MusicDayEnd",
+  "file": "RawAssets/Audio/S_MusicDayEnd.flac",
+  "seconds": 24.0,
+  "channels": 2,
+  "loop": true,
+  "category": "music",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ }
+]

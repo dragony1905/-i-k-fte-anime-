@@ -1,0 +1,22 @@
+{
+ "name": "SM_BookShelfSmall",
+ "category": "Decor",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Decor/SM_BookShelfSmall.fbx",
+ "glb": "RawAssets/Meshes/Decor/SM_BookShelfSmall.glb",
+ "triangles": 2488,
+ "dimensions_m": [
+  0.95,
+  0.32,
+  1.047
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_WoodCounter",
+  "M_Paper"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "alçak kitaplık: manga, dergi, küçük eşyalar 0.92x0.30x1.02"
+}

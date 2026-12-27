@@ -1,0 +1,23 @@
+{
+ "name": "SM_KilimWall",
+ "category": "Decor",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Decor/SM_KilimWall.fbx",
+ "glb": "RawAssets/Meshes/Decor/SM_KilimWall.glb",
+ "triangles": 1170,
+ "dimensions_m": [
+  1.08,
+  0.04,
+  1.503
+ ],
+ "materials": [
+  "M_Kilim",
+  "M_Fabric",
+  "M_WoodDark",
+  "M_Gold"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "ahşap çubukta asılı kilim 0.90x1.45"
+}

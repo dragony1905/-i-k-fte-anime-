@@ -1,0 +1,21 @@
+{
+ "name": "SM_PickleSlices",
+ "category": "Food",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Food/SM_PickleSlices.fbx",
+ "glb": "RawAssets/Meshes/Food/SM_PickleSlices.glb",
+ "triangles": 1008,
+ "dimensions_m": [
+  0.093,
+  0.042,
+  0.021
+ ],
+ "materials": [
+  "M_Pickle",
+  "M_FoodWet"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "turşu dilimleri, sıralı"
+}

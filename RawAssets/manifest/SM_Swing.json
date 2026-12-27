@@ -1,0 +1,25 @@
+{
+ "name": "SM_Swing",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_Swing.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_Swing.glb",
+ "triangles": 2410,
+ "dimensions_m": [
+  3.265,
+  1.647,
+  2.287
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Concrete",
+  "M_MetalBrushed",
+  "M_Chrome",
+  "M_Rubber",
+  "M_Plastic"
+ ],
+ "collisions": 4,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

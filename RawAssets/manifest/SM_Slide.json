@@ -1,0 +1,24 @@
+{
+ "name": "SM_Slide",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_Slide.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_Slide.glb",
+ "triangles": 1812,
+ "dimensions_m": [
+  0.78,
+  3.411,
+  2.287
+ ],
+ "materials": [
+  "M_Plastic",
+  "M_MetalBrushed",
+  "M_MetalPainted",
+  "M_Concrete",
+  "M_Rubber"
+ ],
+ "collisions": 4,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

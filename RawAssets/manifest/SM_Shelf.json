@@ -1,0 +1,21 @@
+{
+ "name": "SM_Shelf",
+ "category": "Shop",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Shop/SM_Shelf.fbx",
+ "glb": "RawAssets/Meshes/Shop/SM_Shelf.glb",
+ "triangles": 574,
+ "dimensions_m": [
+  1.2,
+  0.238,
+  0.234
+ ],
+ "materials": [
+  "M_WoodCounter",
+  "M_Gold"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "duvar rafı 1.20x0.24; köken arka yüz, raf üstü z=0"
+}

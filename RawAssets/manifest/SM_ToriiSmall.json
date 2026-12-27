@@ -1,0 +1,24 @@
+{
+ "name": "SM_ToriiSmall",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_ToriiSmall.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_ToriiSmall.glb",
+ "triangles": 1526,
+ "dimensions_m": [
+  2.635,
+  0.4,
+  2.571
+ ],
+ "materials": [
+  "M_Concrete",
+  "M_MetalPainted",
+  "M_SignsProps",
+  "M_Fabric",
+  "M_Paper"
+ ],
+ "collisions": 2,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

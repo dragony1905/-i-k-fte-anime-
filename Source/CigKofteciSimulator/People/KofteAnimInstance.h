@@ -54,6 +54,7 @@ public:
 	void ClearLook() { bLook = false; }
 	void Reach(int32 Hand, const FVector& World, float Weight) { ReachWorld[Hand] = World; ReachWeight[Hand] = Weight; }
 	void SetCrowdPhase(float Seconds) { IdleTime = Seconds; }
+	int32 Steps() const { return StepCount; } // yere basan ayak sayısı (ses için)
 
 protected:
 	virtual FAnimInstanceProxy* CreateAnimInstanceProxy() override { return new FKofteAnimProxy(this); }
@@ -67,6 +68,7 @@ private:
 	UPROPERTY(Transient) TMap<FName, TObjectPtr<UAnimSequence>> Clips; // toplayıcıya karşı tutulur
 	TArray<FAction, TInlineAllocator<4>> Actions;
 	float Speed = 0.0f, SmoothSpeed = 0.0f, CarryBlend = 0.0f, AirBlend = 0.0f, IdleTime = 0.0f, Phase = 0.0f;
+	int32 StepCount = 0;
 	bool bAir = false, bCarry = false, bLook = false;
 	FVector LookTarget = FVector::ZeroVector, ReachWorld[2] = {FVector::ZeroVector, FVector::ZeroVector}, LastPos = FVector::ZeroVector, SwayVel = FVector::ZeroVector;
 	FVector2f LookNow = FVector2f::ZeroVector, SwayNow = FVector2f::ZeroVector;

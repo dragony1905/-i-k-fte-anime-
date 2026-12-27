@@ -1,0 +1,21 @@
+{
+ "name": "SM_IznikPlateSet",
+ "category": "Decor",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Decor/SM_IznikPlateSet.fbx",
+ "glb": "RawAssets/Meshes/Decor/SM_IznikPlateSet.glb",
+ "triangles": 1932,
+ "dimensions_m": [
+  0.606,
+  0.032,
+  0.516
+ ],
+ "materials": [
+  "M_SignsShop",
+  "M_Ceramic"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "üç İznik desenli duvar tabağı"
+}

@@ -9,7 +9,9 @@
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
+#include "Engine/Texture2D.h"
 #include "Kismet/GameplayStatics.h"
+#include "Materials/MaterialInstanceDynamic.h"
 
 static TAutoConsoleVariable<int32> CVarCrowd(TEXT("kofte.MaxPeople"), 44, TEXT("Aynı anda gösterilen en fazla kişi (cihaz profili ayarlar)"), ECVF_Scalability);
 
@@ -285,15 +287,13 @@ void AKofteCrowd::TickCats(float Dt)
 	if (!Assets) return;
 	while (Cats.Num() < CatTracks.Num())
 	{
-		static const FName Coat[3] = {FName("SK_CatA"), FName("SK_CatB"), FName("SK_CatC")};
 		const int32 I = Cats.Num();
 		USkeletalMeshComponent* C = NewObject<USkeletalMeshComponent>(this);
 		C->SetupAttachment(RootComponent);
 		C->RegisterComponent();
 		C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 		C->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::OnlyTickPoseWhenRendered;
-		USkeletalMesh* Mesh = Assets->Character(Coat[Game->Sim().Town.Cats[static_cast<size_t>(I)].Coat % 3]);
-		C->SetSkeletalMeshAsset(Mesh ? Mesh : Assets->Character("SK_Cat"));
+		C->SetSkeletalMeshAsset(Assets->Character("SK_Cat"));
 		Cats.Add(C);
 		CatAct.Add(255);
 		CatHappy.Add(0.0f);
@@ -310,9 +310,16 @@ void AKofteCrowd::TickCats(float Dt)
 		const uint8 Act = CatHappy[I] > 0.0f ? 9 : static_cast<uint8>(State);
 		if (Act == CatAct[I]) continue;
 		CatAct[I] = Act;
-		const FName Clip = Act == 9 ? "CatHappy" : State == Kofte::ECatState::Walk ? "CatWalk" : State == Kofte::ECatState::Sleep ? "CatSleep" : State == Kofte::ECatState::Groom ? "CatGroom" : "CatSit";
+		// kürk: üç kedi, uyurken gözleri kapalı doku
+		static const TCHAR* Coat[3] = {TEXT("Orange"), TEXT("Tuxedo"), TEXT("Calico")};
+		if (UMaterialInstanceDynamic* Fur = Cats[I]->CreateDynamicMaterialInstance(0))
+		{
+			const FString Name = FString::Printf(TEXT("T_Cat_%s%s_BC"), Coat[Game->Sim().Town.Cats[static_cast<size_t>(I)].Coat % 3], State == Kofte::ECatState::Sleep || Act == 9 ? TEXT("_Sleep") : TEXT(""));
+			if (UTexture2D* Coating = Assets->Texture(FName(*Name))) Fur->SetTextureParameterValue("BC", Coating);
+		}
+		const FName Clip = Act == 9 ? "Cat_Sit" : State == Kofte::ECatState::Walk ? "Cat_Walk" : State == Kofte::ECatState::Sleep ? "Cat_Sleep" : State == Kofte::ECatState::Groom ? "Cat_Groom" : "Cat_Sit";
 		if (UAnimSequence* Seq = Assets->Clip(Clip)) Cats[I]->PlayAnimation(Seq, true);
-		else if (UAnimSequence* Idle = Assets->Clip("CatSit")) Cats[I]->PlayAnimation(Idle, true);
+		else if (UAnimSequence* Idle = Assets->Clip("Cat_Idle")) Cats[I]->PlayAnimation(Idle, true);
 	}
 }
 
@@ -339,7 +346,7 @@ void AKofteCrowd::OnEvent(const Kofte::FEvent& E)
 	case EEvent::OrderTaken: if (AKoftePerson* P = FindVisitor(E.A)) { P->Speak(1.6f); P->Emote(EKofteFace::Smile, 2.0f); } break;
 	case EEvent::OrderCompleted: if (AKoftePerson* P = FindVisitor(E.A)) { P->OneShot("Bow"); P->Emote(EKofteFace::Smile, 3.0f); } break;
 	case EEvent::ItemRejected: if (AKoftePerson* P = FindVisitor(E.A)) P->Emote(EKofteFace::Surprised, 2.5f); break;
-	case EEvent::Paid: if (AKoftePerson* P = FindVisitor(E.A)) P->OneShot(E.B >= 4 ? "Happy" : "Bow"); break;
+	case EEvent::Paid: if (AKoftePerson* P = FindVisitor(E.A)) P->OneShot(E.B >= 70 ? "Happy" : "Bow"); break;
 	case EEvent::CustomerLeftAngry: if (AKoftePerson* P = FindVisitor(E.A)) { P->OneShot("Angry"); P->Emote(EKofteFace::Angry, 5.0f); } break;
 	default: break;
 	}

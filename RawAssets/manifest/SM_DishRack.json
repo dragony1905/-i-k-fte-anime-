@@ -1,0 +1,23 @@
+{
+ "name": "SM_DishRack",
+ "category": "Kitchen",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Kitchen/SM_DishRack.fbx",
+ "glb": "RawAssets/Meshes/Kitchen/SM_DishRack.glb",
+ "triangles": 2400,
+ "dimensions_m": [
+  0.472,
+  0.332,
+  0.208
+ ],
+ "materials": [
+  "M_MetalBrushed",
+  "M_Chrome",
+  "M_Ceramic",
+  "M_Glass"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "damlalıklı bulaşık teli, tabak ve bardaklar"
+}

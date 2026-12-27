@@ -1,0 +1,23 @@
+{
+ "name": "SM_Dishwasher",
+ "category": "Shop",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Shop/SM_Dishwasher.fbx",
+ "glb": "RawAssets/Meshes/Shop/SM_Dishwasher.glb",
+ "triangles": 304,
+ "dimensions_m": [
+  0.545,
+  0.074,
+  0.735
+ ],
+ "materials": [
+  "M_MetalBrushed",
+  "M_GlassDark",
+  "M_Emissive",
+  "M_Chrome"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "ankastre bulaşık makinesi ön yüzü; arka tezgâhın kapağı üstüne oturur (0.55x0.74)"
+}

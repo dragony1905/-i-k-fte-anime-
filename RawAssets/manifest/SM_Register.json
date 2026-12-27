@@ -1,0 +1,25 @@
+{
+ "name": "SM_Register",
+ "category": "Shop",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Shop/SM_Register.fbx",
+ "glb": "RawAssets/Meshes/Shop/SM_Register.glb",
+ "triangles": 936,
+ "dimensions_m": [
+  0.4,
+  0.45,
+  0.345
+ ],
+ "materials": [
+  "M_WoodCounter",
+  "M_MetalPainted",
+  "M_Chrome",
+  "M_Plastic",
+  "M_SignsShopGlow",
+  "M_Paper"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "tablet kasa: çekmece, yazıcı, kart okuyucu. +Y personel, -Y müşteri ekranı"
+}

@@ -1,0 +1,22 @@
+{
+ "name": "SM_Spatula",
+ "category": "Kitchen",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Kitchen/SM_Spatula.fbx",
+ "glb": "RawAssets/Meshes/Kitchen/SM_Spatula.glb",
+ "triangles": 176,
+ "dimensions_m": [
+  0.278,
+  0.046,
+  0.02
+ ],
+ "materials": [
+  "M_Chrome",
+  "M_MetalBrushed",
+  "M_WoodCounter"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "çiğ köfte yayma spatulası"
+}

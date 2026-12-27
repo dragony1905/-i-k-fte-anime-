@@ -1,0 +1,24 @@
+{
+ "name": "SM_ACUnit",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_ACUnit.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_ACUnit.glb",
+ "triangles": 1604,
+ "dimensions_m": [
+  0.92,
+  0.336,
+  0.602
+ ],
+ "materials": [
+  "M_MetalBrushed",
+  "M_MetalPainted",
+  "M_Plastic",
+  "M_SignsProps",
+  "M_Copper"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

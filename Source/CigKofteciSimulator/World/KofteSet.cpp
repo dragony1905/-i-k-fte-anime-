@@ -28,7 +28,11 @@ void AKofteSet::Build(const FString& LayoutName, Kofte::FVec3 Origin)
 
 	// Aynı model + aynı etiket tek çizim çağrısında toplanır
 	TMap<TPair<FName, FString>, TArray<FTransform>> Groups;
-	for (const FKofteItem& I : Layout.Items) Groups.FindOrAdd({I.Mesh, I.Tag}).Add(I.Transform);
+	for (const FKofteItem& I : Layout.Items)
+	{
+		if (I.Tag == TEXT("tren")) continue; // tren hareketlidir, KofteStreet sürer
+		Groups.FindOrAdd({I.Mesh, I.Tag.Contains(TEXT(":")) ? I.Tag : FString()}).Add(I.Transform); // ":" içermeyen etiketler yalnızca bilgi
+	}
 	for (const TPair<TPair<FName, FString>, TArray<FTransform>>& G : Groups)
 	{
 		UStaticMesh* Mesh = Assets->Mesh(G.Key.Key);

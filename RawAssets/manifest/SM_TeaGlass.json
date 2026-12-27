@@ -1,0 +1,24 @@
+{
+ "name": "SM_TeaGlass",
+ "category": "Kitchen",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Kitchen/SM_TeaGlass.fbx",
+ "glb": "RawAssets/Meshes/Kitchen/SM_TeaGlass.glb",
+ "triangles": 1712,
+ "dimensions_m": [
+  0.134,
+  0.111,
+  0.091
+ ],
+ "materials": [
+  "M_Ceramic",
+  "M_Gold",
+  "M_Glass",
+  "M_Chrome",
+  "M_Food"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "ince belli bardakta çay, tabak, kaşık, iki kesme şeker"
+}

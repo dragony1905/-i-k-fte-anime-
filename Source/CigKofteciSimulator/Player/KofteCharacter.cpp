@@ -1,0 +1,277 @@
+#include "Player/KofteCharacter.h"
+#include "Audio/KofteAudio.h"
+#include "Core/KofteAssets.h"
+#include "Core/KofteGameSubsystem.h"
+#include "Core/KofteUserSettings.h"
+#include "People/KofteAnimInstance.h"
+#include "World/KofteShop.h"
+#include "Camera/CameraComponent.h"
+#include "Components/CapsuleComponent.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/SkeletalMesh.h"
+#include "Engine/World.h"
+#include "EngineUtils.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/SpringArmComponent.h"
+
+constexpr float HalfHeight = 82.0f, EyeHeight = 143.0f;
+
+AKofteCharacter::AKofteCharacter()
+{
+	PrimaryActorTick.bCanEverTick = true;
+	GetCapsuleComponent()->InitCapsuleSize(24.0f, HalfHeight);
+	bUseControllerRotationYaw = false;
+
+	GetMesh()->SetRelativeLocationAndRotation(FVector(0, 0, -HalfHeight), FRotator(0, -90, 0));
+	GetMesh()->SetAnimInstanceClass(UKofteAnimInstance::StaticClass());
+	GetMesh()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+
+	UCharacterMovementComponent* Move = GetCharacterMovement();
+	Move->MaxWalkSpeed = 170.0f;
+	Move->MaxAcceleration = 1300.0f;
+	Move->BrakingDecelerationWalking = 1100.0f;
+	Move->GroundFriction = 7.0f;
+	Move->JumpZVelocity = 365.0f;
+	Move->GravityScale = 1.15f;
+	Move->AirControl = 0.35f;
+	Move->MaxStepHeight = 32.0f;
+	Move->bOrientRotationToMovement = true;
+	Move->RotationRate = FRotator(0, 620, 0);
+	Move->NavAgentProps.bCanCrouch = false;
+
+	Arm = CreateDefaultSubobject<USpringArmComponent>("Arm");
+	Arm->SetupAttachment(GetCapsuleComponent());
+	Arm->bUsePawnControlRotation = true;
+	Arm->TargetArmLength = 270.0f;
+	Arm->TargetOffset = FVector(0, 0, 52);
+	Arm->SocketOffset = FVector(0, 34, 8);
+	Arm->ProbeSize = 9.0f;
+	Arm->bEnableCameraLag = true;
+	Arm->CameraLagSpeed = 14.0f;
+	Camera = CreateDefaultSubobject<UCameraComponent>("Camera");
+	Camera->SetupAttachment(Arm, USpringArmComponent::SocketName);
+	Camera->SetFieldOfView(68.0f);
+
+	Tray = CreateDefaultSubobject<UStaticMeshComponent>("Tray");
+	Tray->SetupAttachment(GetMesh(), "Chest");
+	// animations.json -> sockets.tray (kemik uzayı; Unreal'da Y ters)
+	Tray->SetRelativeLocationAndRotation(FVector(0.0, 5.12, 33.91), FRotationMatrix::MakeFromZX(FVector(0.0, -0.9998, 0.0182), FVector(1, 0, 0)).Rotator());
+	Tray->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Tray->SetVisibility(false);
+	HandProp = CreateDefaultSubobject<UStaticMeshComponent>("HandProp");
+	HandProp->SetupAttachment(GetMesh(), "RightHand");
+	HandProp->SetRelativeLocation(FVector(1.49, -7.88, -3.6)); // sockets.phone_r
+	HandProp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	HandProp->SetVisibility(false);
+}
+
+UKofteAnimInstance* AKofteCharacter::Anim() const { return Cast<UKofteAnimInstance>(GetMesh()->GetAnimInstance()); }
+
+void AKofteCharacter::BeginPlay()
+{
+	Super::BeginPlay();
+	if (UKofteAssets* Assets = UKofteAssets::Get(this))
+	{
+		GetMesh()->SetSkeletalMeshAsset(Assets->Character("SK_Player"));
+		Tray->SetStaticMesh(Assets->Mesh("SM_ServingTray"));
+	}
+	FaceRig.Init(GetMesh(), TEXT("Player"));
+	SetFirstPerson(UKofteUserSettings::Get()->bFirstPerson);
+}
+
+void AKofteCharacter::MoveInput(FVector2D Axis)
+{
+	if (Axis.IsNearlyZero(0.05)) return;
+	if (StanceNow == EKofteStance::Seated) { if (StandLock <= 0.0f) Stand(); return; }
+	if (StanceNow != EKofteStance::Free || StandLock > 0.0f || !Controller) return;
+	const FRotator Yaw(0, Controller->GetControlRotation().Yaw, 0);
+	AddMovementInput(Yaw.RotateVector(FVector::ForwardVector), Axis.Y);
+	AddMovementInput(Yaw.RotateVector(FVector::RightVector), Axis.X);
+}
+
+void AKofteCharacter::LookInput(FVector2D Degrees)
+{
+	if (!Controller || StanceNow == EKofteStance::Working) return;
+	FRotator R = Controller->GetControlRotation();
+	R.Yaw += Degrees.X;
+	R.Pitch = FMath::Clamp(FRotator::NormalizeAxis(R.Pitch + Degrees.Y), bFirst ? -78.0 : -62.0, bFirst ? 75.0 : 42.0);
+	Controller->SetControlRotation(R);
+}
+
+void AKofteCharacter::TryJump()
+{
+	if (StanceNow == EKofteStance::Seated) { Stand(); return; }
+	if (StanceNow == EKofteStance::Free && StandLock <= 0.0f && !Tray->IsVisible()) Jump();
+}
+
+void AKofteCharacter::Landed(const FHitResult& Hit)
+{
+	Super::Landed(Hit);
+	if (UKofteAnimInstance* A = Anim()) A->Play("JumpLand", false, 0.06f, 1.25f);
+}
+
+void AKofteCharacter::SetFirstPerson(bool bInFirst)
+{
+	bFirst = bInFirst;
+	Arm->SocketOffset = bFirst ? FVector(8, 0, 0) : FVector(0, 34, 8);
+	Arm->TargetOffset = FVector(0, 0, bFirst ? EyeHeight - HalfHeight : 52.0f);
+	Arm->bDoCollisionTest = !bFirst;
+	Arm->bEnableCameraLag = !bFirst;
+	if (bFirst) Arm->TargetArmLength = 0.0f;
+	Camera->SetFieldOfView(bFirst ? 82.0f : 68.0f);
+	GetCharacterMovement()->bOrientRotationToMovement = !bFirst;
+	bUseControllerRotationYaw = bFirst;
+}
+
+void AKofteCharacter::Sit(const FVector& Seat, float SeatPlanYaw)
+{
+	const FRotator Facing(0, KofteUE::ActorYaw(SeatPlanYaw), 0);
+	GetCharacterMovement()->StopMovementImmediately();
+	GetCharacterMovement()->DisableMovement();
+	GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	SetActorLocationAndRotation(Seat + Facing.Vector() * 37.0 + FVector(0, 0, HalfHeight), Facing);
+	StanceNow = EKofteStance::Seated;
+	StandLock = 1.2f;
+	if (UKofteAnimInstance* A = Anim()) A->Play("SitDown", false, 0.2f, 1.0f, "SitIdle");
+}
+
+void AKofteCharacter::Stand()
+{
+	if (StanceNow == EKofteStance::Free) return;
+	const bool bSeated = StanceNow == EKofteStance::Seated;
+	StanceNow = EKofteStance::Free;
+	StandLock = bSeated ? 1.1f : 0.15f;
+	GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+	GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+	if (UKofteAnimInstance* A = Anim())
+	{
+		bSeated ? A->Play("StandUp", false, 0.12f) : A->StopAction(0.25f);
+		A->Reach(0, FVector::ZeroVector, 0.0f);
+		A->Reach(1, FVector::ZeroVector, 0.0f);
+	}
+}
+
+void AKofteCharacter::Work(const FVector& Root, float WorkPlanYaw)
+{
+	GetCharacterMovement()->StopMovementImmediately();
+	GetCharacterMovement()->DisableMovement();
+	SetActorLocationAndRotation(FVector(Root.X, Root.Y, Root.Z + HalfHeight), FRotator(0, KofteUE::ActorYaw(WorkPlanYaw), 0));
+	StanceNow = EKofteStance::Working;
+	if (UKofteAnimInstance* A = Anim()) A->Play("WrapIdle", true, 0.2f);
+}
+
+void AKofteCharacter::UsePhone(bool bOn)
+{
+	UKofteAnimInstance* A = Anim();
+	if (bOn && StanceNow == EKofteStance::Free)
+	{
+		StanceNow = EKofteStance::Phone;
+		GetCharacterMovement()->StopMovementImmediately();
+		if (A) A->Play("PhoneIdle", true, 0.3f);
+		if (UKofteAssets* Assets = UKofteAssets::Get(this)) HandProp->SetStaticMesh(Assets->Mesh("SM_PhoneHand"));
+		HandProp->SetVisibility(true);
+	}
+	else if (!bOn && StanceNow == EKofteStance::Phone)
+	{
+		StanceNow = EKofteStance::Free;
+		if (A) A->StopAction(0.25f);
+		HandProp->SetVisibility(false);
+	}
+}
+
+void AKofteCharacter::Gesture(FName Clip)
+{
+	if (StanceNow != EKofteStance::Free) return;
+	if (UKofteAnimInstance* A = Anim()) A->Play(Clip, false, 0.15f);
+}
+
+// Tepside ne varsa elinde görünür
+void AKofteCharacter::UpdateTray()
+{
+	using namespace Kofte;
+	const UKofteGameSubsystem* Game = UKofteGameSubsystem::Get(this);
+	UKofteAssets* Assets = UKofteAssets::Get(this);
+	const bool bHas = Game && Game->HasGame() && !Game->Sim().Tray.empty();
+	const bool bShow = bHas && (StanceNow == EKofteStance::Free) && !GetCharacterMovement()->IsFalling() && !(Anim() && Anim()->IsActing());
+	Tray->SetVisibility(bShow, true);
+	if (!bShow || !Assets) return;
+	uint32 Hash = 17;
+	for (const FPreparedItem& I : Game->Sim().Tray) Hash = Hash * 31 + static_cast<uint32>(I.Kind) * 7 + static_cast<uint32>(I.Drink) + static_cast<uint32>(I.Packaging) * 97;
+	if (Hash == TrayHash) return;
+	TrayHash = Hash;
+	const std::vector<FPreparedItem>& Items = Game->Sim().Tray;
+	while (TrayItems.Num() < static_cast<int32>(Items.size()))
+	{
+		UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this);
+		C->SetupAttachment(Tray);
+		C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		C->RegisterComponent();
+		TrayItems.Add(C);
+	}
+	for (int32 I = 0; I < TrayItems.Num(); ++I)
+	{
+		if (I >= static_cast<int32>(Items.size())) { TrayItems[I]->SetStaticMesh(nullptr); continue; }
+		const FPreparedItem& P = Items[static_cast<size_t>(I)];
+		static const FName Cup[5] = {FName("SM_AyranCup"), FName("SM_SalgamBottle"), FName("SM_GazozBottle"), FName("SM_WaterBottle"), FName("SM_TeaGlass")};
+		const FName Mesh = P.Packaging == EPackaging::Takeaway ? FName("SM_TakeawayBag") : P.Kind == EItemKind::Wrap ? FName("SM_DurumPaper") : P.Kind == EItemKind::Plate ? FName("SM_PlatePortion") : Cup[Idx(P.Drink) - Idx(EProduct::Ayran)];
+		TrayItems[I]->SetStaticMesh(Assets->Mesh(Mesh));
+		const float Scale = P.Kind == EItemKind::Plate || P.Packaging == EPackaging::Takeaway ? 0.7f : 0.92f;
+		TrayItems[I]->SetRelativeTransform(FTransform(FRotator(0, P.Kind == EItemKind::Wrap ? 90 : 0, 0), FVector(-12.0 + 12.0 * (I % 3), I < 3 ? -6.0 : 7.0, 1.6), FVector(Scale)));
+	}
+}
+
+void AKofteCharacter::Tick(float Dt)
+{
+	Super::Tick(Dt);
+	StandLock = FMath::Max(0.0f, StandLock - Dt);
+	bool bShopNow = false;
+	for (TActorIterator<AKofteShop> It(GetWorld()); It; ++It) bShopNow = It->IsInside(GetActorLocation());
+	bInsideShop = bShopNow;
+	UKofteAudio* Audio = UKofteAudio::Get(this);
+	if (Audio) Audio->bInside = bInsideShop;
+
+	if ((TrayTimer -= Dt) <= 0.0f) { TrayTimer = 0.1f; UpdateTray(); }
+	const bool bCarry = Tray->IsVisible();
+	const float Speed2D = static_cast<float>(GetVelocity().Size2D()) / 100.0f;
+	GetCharacterMovement()->MaxWalkSpeed = bCarry ? (bRun ? 235.0f : 165.0f) : bRun ? 420.0f : 175.0f;
+
+	// kamera: içeride yaklaşır, koşarken hafif açılır
+	if (!bFirst)
+	{
+		const float Goal = (bInsideShop ? FMath::Min(ArmWanted, 205.0f) : ArmWanted) + (Speed2D > 2.6f ? 25.0f : 0.0f);
+		Arm->TargetArmLength = FMath::FInterpTo(Arm->TargetArmLength, Goal, Dt, 4.0f);
+	}
+	const bool bHide = bFirst || StanceNow == EKofteStance::Working; // birinci şahısta ve tezgâhta kendi kafası görünmez
+	if (bHide != bHeadHidden)
+	{
+		bHeadHidden = bHide;
+		bHide ? GetMesh()->HideBoneByName("Head", PBO_None) : GetMesh()->UnHideBoneByName("Head");
+	}
+
+	UKofteAnimInstance* A = Anim();
+	if (A)
+	{
+		A->SetMotion(Speed2D, GetCharacterMovement()->IsFalling(), bCarry);
+		LookLeft = FMath::Max(0.0f, LookLeft - Dt);
+		if (LookLeft > 0.0f) A->LookAt(LookPoint);
+		else if (!bFirst && StanceNow == EKofteStance::Free && Controller) A->LookAt(GetActorLocation() + FVector(0, 0, 60) + Controller->GetControlRotation().Vector() * 400.0); // kameranın baktığı yere bakar
+		else A->ClearLook();
+
+		// uzun süre durursa çevresine bakınır
+		IdleFor = Speed2D > 0.1f || StanceNow != EKofteStance::Free || bCarry ? 0.0f : IdleFor + Dt;
+		if (IdleFor > 9.0f) { IdleFor = -6.0f; A->Play("IdleLook", false, 0.35f); }
+		if (Speed2D > 0.4f && A->IsActing() && StanceNow == EKofteStance::Free && StandLock <= 0.0f && A->ActionTime() > 0.35f) A->StopAction(0.2f);
+
+		if (A->Steps() != LastSteps)
+		{
+			LastSteps = A->Steps();
+			const UKofteGameSubsystem* Game = UKofteGameSubsystem::Get(this);
+			const bool bWet = Game && Game->HasGame() && Game->Sim().Weather.Wetness > 0.35f;
+			if (Audio) Audio->PlayAnyAt(bInsideShop ? TEXT("S_StepWood") : bWet ? TEXT("S_StepWet") : TEXT("S_StepConcrete"), 4, GetActorLocation() - FVector(0, 0, HalfHeight), Speed2D > 2.6f ? 1.0f : 0.7f);
+		}
+	}
+	const FVector Local = GetActorTransform().InverseTransformPosition(LookPoint);
+	FaceRig.Gaze(LookLeft > 0.0f ? FVector2f(FMath::Clamp(static_cast<float>(-Local.Y / FMath::Max(80.0, Local.X)), -1.0f, 1.0f), 0.0f) : FVector2f::ZeroVector);
+	FaceRig.Tick(Dt);
+}

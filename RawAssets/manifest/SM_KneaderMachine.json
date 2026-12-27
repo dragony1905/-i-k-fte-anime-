@@ -1,0 +1,24 @@
+{
+ "name": "SM_KneaderMachine",
+ "category": "Shop",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Shop/SM_KneaderMachine.fbx",
+ "glb": "RawAssets/Meshes/Shop/SM_KneaderMachine.glb",
+ "triangles": 1238,
+ "dimensions_m": [
+  0.54,
+  0.666,
+  1.029
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_MetalBrushed",
+  "M_CigKofte",
+  "M_Chrome",
+  "M_Plastic"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "çiğ köfte yoğurma makinesi: devirmeli paslanmaz kazan, kollu gövde"
+}

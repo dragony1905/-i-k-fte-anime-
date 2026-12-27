@@ -1,0 +1,22 @@
+{
+ "name": "SM_BoxCardboard",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_BoxCardboard.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_BoxCardboard.glb",
+ "triangles": 468,
+ "dimensions_m": [
+  0.522,
+  0.403,
+  0.695
+ ],
+ "materials": [
+  "M_Paper",
+  "M_Plastic",
+  "M_SignsProps"
+ ],
+ "collisions": 2,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

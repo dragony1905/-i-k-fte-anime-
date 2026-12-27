@@ -4,8 +4,24 @@
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Dom/JsonObject.h"
 #include "Engine/SkeletalMesh.h"
 #include "Engine/StaticMesh.h"
+
+// Bütün kişiler aynı iskeleti paylaşır; boy farkı Data/characters.json içindeki ölçekle verilir
+static float CharacterScale(FName Mesh)
+{
+	static TMap<FName, float> Scales;
+	if (Scales.IsEmpty())
+	{
+		Scales.Add(NAME_None, 1.0f);
+		const TSharedPtr<FJsonObject> Root = UKofteAssets::LoadJson(TEXT("characters"));
+		const TSharedPtr<FJsonObject>* List = nullptr;
+		if (Root && Root->TryGetObjectField(TEXT("characters"), List)) for (const auto& C : (*List)->Values) Scales.Add(FName(*FString(C.Key)), static_cast<float>(C.Value->AsObject()->GetNumberField(TEXT("scale"))));
+	}
+	const float* S = Scales.Find(Mesh);
+	return S ? *S : 1.0f;
+}
 
 AKoftePerson::AKoftePerson()
 {
@@ -52,7 +68,9 @@ void AKoftePerson::Become(int32 InKey, FName CharacterMesh)
 		FString Short = CharacterMesh.ToString();
 		Short.RemoveFromStart(TEXT("SK_"));
 		Face_.Init(Body, Mesh && Mesh->GetFName() == "SK_Player" ? TEXT("Player") : Short);
-		if (Mesh) HeightCm = FMath::Clamp(static_cast<float>(Mesh->GetImportedBounds().GetBox().GetSize().Z), 90.0f, 200.0f);
+		const float Scale = CharacterScale(CharacterMesh);
+		Body->SetRelativeScale3D(FVector(Scale));
+		if (Mesh) HeightCm = FMath::Clamp(static_cast<float>(Mesh->GetImportedBounds().GetBox().GetSize().Z), 90.0f, 200.0f) * Scale;
 	}
 	Anim = Cast<UKofteAnimInstance>(Body->GetAnimInstance());
 	if (Anim)

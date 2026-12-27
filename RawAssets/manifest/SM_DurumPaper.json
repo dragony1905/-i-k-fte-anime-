@@ -1,0 +1,25 @@
+{
+ "name": "SM_DurumPaper",
+ "category": "Food",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Food/SM_DurumPaper.fbx",
+ "glb": "RawAssets/Meshes/Food/SM_DurumPaper.glb",
+ "triangles": 1194,
+ "dimensions_m": [
+  0.241,
+  0.062,
+  0.054
+ ],
+ "materials": [
+  "M_Lavash",
+  "M_CigKofte",
+  "M_Lettuce",
+  "M_Parsley",
+  "M_SignsShopCloth",
+  "M_Paper"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "kırmızı-altın desenli kâğıda sarılı dürüm; +X ucu açık, boyu 0.22 m"
+}

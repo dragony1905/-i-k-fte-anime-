@@ -1,0 +1,20 @@
+{
+ "name": "SM_KofteMound",
+ "category": "Food",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Food/SM_KofteMound.fbx",
+ "glb": "RawAssets/Meshes/Food/SM_KofteMound.glb",
+ "triangles": 1500,
+ "dimensions_m": [
+  0.301,
+  0.304,
+  0.1
+ ],
+ "materials": [
+  "M_CigKofte"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "tepsiye konan büyük çiğ köfte yığını; üstünde sarmal parmak izleri"
+}

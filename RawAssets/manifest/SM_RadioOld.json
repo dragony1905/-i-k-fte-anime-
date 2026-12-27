@@ -1,0 +1,26 @@
+{
+ "name": "SM_RadioOld",
+ "category": "Decor",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Decor/SM_RadioOld.fbx",
+ "glb": "RawAssets/Meshes/Decor/SM_RadioOld.glb",
+ "triangles": 1116,
+ "dimensions_m": [
+  0.356,
+  0.166,
+  0.446
+ ],
+ "materials": [
+  "M_WoodCounter",
+  "M_Gold",
+  "M_Fabric",
+  "M_SignsShop",
+  "M_Plastic",
+  "M_WoodDark",
+  "M_Chrome"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "eski usul ahşap radyo"
+}

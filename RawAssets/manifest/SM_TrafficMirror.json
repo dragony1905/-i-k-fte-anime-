@@ -1,0 +1,25 @@
+{
+ "name": "SM_TrafficMirror",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_TrafficMirror.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_TrafficMirror.glb",
+ "triangles": 1132,
+ "dimensions_m": [
+  0.628,
+  0.487,
+  2.592
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Concrete",
+  "M_Plastic",
+  "M_Chrome",
+  "M_MetalBrushed",
+  "M_SignsProps"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

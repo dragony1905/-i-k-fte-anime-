@@ -1,0 +1,24 @@
+{
+ "name": "SM_StreetLamp",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_StreetLamp.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_StreetLamp.glb",
+ "triangles": 1282,
+ "dimensions_m": [
+  0.669,
+  1.524,
+  5.396
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_MetalBrushed",
+  "M_SignsProps",
+  "M_Emissive",
+  "M_Plastic"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

@@ -1,0 +1,23 @@
+{
+ "name": "SM_ManholeCover",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_ManholeCover.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_ManholeCover.glb",
+ "triangles": 440,
+ "dimensions_m": [
+  0.744,
+  0.74,
+  0.009
+ ],
+ "materials": [
+  "M_Concrete",
+  "M_MetalBrushed",
+  "M_SignsProps",
+  "M_Plastic"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

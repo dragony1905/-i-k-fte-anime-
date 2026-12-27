@@ -1,0 +1,21 @@
+{
+ "name": "SM_FenceWire",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_FenceWire.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_FenceWire.glb",
+ "triangles": 674,
+ "dimensions_m": [
+  2.15,
+  0.15,
+  1.5
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Concrete"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

@@ -1,0 +1,22 @@
+{
+ "name": "SM_StoneLantern",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_StoneLantern.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_StoneLantern.glb",
+ "triangles": 1066,
+ "dimensions_m": [
+  0.464,
+  0.536,
+  1.505
+ ],
+ "materials": [
+  "M_Concrete",
+  "M_Plastic",
+  "M_PaperGlow"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

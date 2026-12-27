@@ -1,0 +1,30 @@
+{
+ "name": "SM_Counter",
+ "category": "Shop",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Shop/SM_Counter.fbx",
+ "glb": "RawAssets/Meshes/Shop/SM_Counter.glb",
+ "triangles": 3428,
+ "dimensions_m": [
+  5.75,
+  0.929,
+  0.92
+ ],
+ "materials": [
+  "M_WoodDark",
+  "M_TileIznik",
+  "M_Gold",
+  "M_WoodWarm",
+  "M_WoodCounter",
+  "M_MetalBrushed",
+  "M_MetalPainted",
+  "M_Paper",
+  "M_SignsShop",
+  "M_Ceramic",
+  "M_Plastic"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "tezgâh: çinili ön yüz, ahşap kasa tarafı, çelik çalışma yüzeyi; vitrin oluğu açık. -Y müşteri tarafı"
+}

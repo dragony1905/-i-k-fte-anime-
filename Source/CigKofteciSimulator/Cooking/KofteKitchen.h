@@ -1,0 +1,90 @@
+#pragma once
+#include "Core/KofteTypes.h"
+#include "GameFramework/Actor.h"
+#include "Kofte/LavashMesh.h"
+#include "KofteKitchen.generated.h"
+
+class AKofteCharacter;
+class AKofteShop;
+class UCameraComponent;
+class UInstancedStaticMeshComponent;
+class UKofteGameSubsystem;
+class UProceduralMeshComponent;
+class UStaticMeshComponent;
+
+UENUM()
+enum class EKofteBoard : uint8 { None, Wrap, Plate, Knead };
+UENUM()
+enum class EKofteTool : uint8 { Kofte, Spread, Lettuce, Parsley, Pickle, Lemon, Pomegranate, HotSauce, Fold, Roll, Piece, Water, Isot, Knead };
+
+// Hazırlama tezgâhı. Oyuncunun parmağı/faresi tahtanın üstündeki noktaya çevrilir ve çekirdekteki fiziksel modele
+// (Kofte::FWrapBuild, FPlateBuild, FKneadBatch) aktarılır; lavaş, çiğ köfte ve garnitür o modelin geometrisiyle çizilir.
+UCLASS(NotPlaceable)
+class CIGKOFTECISIMULATOR_API AKofteKitchen : public AActor
+{
+	GENERATED_BODY()
+
+public:
+	AKofteKitchen();
+	virtual void BeginPlay() override;
+	virtual void Tick(float Dt) override;
+
+	void Open(EKofteBoard InBoard, AKofteCharacter* Who, const AKofteShop* Shop);
+	void Close();
+	EKofteBoard Board() const { return BoardNow; }
+	EKofteTool Tool() const { return ToolNow; }
+	void SetTool(EKofteTool T);
+
+	void PointerDown(const FVector2D& Screen);
+	void PointerMove(const FVector2D& Screen);
+	void PointerUp();
+	bool IsPressed() const { return bDown; }
+
+	void LayLavash();
+	void Pack(Kofte::EPackaging Type);
+	void StartPlate();
+	void AddPlateTopping(Kofte::EIngredient What);
+	void FinishPlate();
+	void FinishKnead();
+	void Discard();
+
+	float Grip() const { return bDown && ToolNow == EKofteTool::Piece ? GripNow : 0.0f; } // porsiyon parçasını sıkma gücü
+	float PullPressure() const { return RollPressure; }                                   // sararken çekme gücü
+	FText Hint() const;                                                                   // sıradaki adım
+	FSimpleMulticastDelegate OnFinished;                                                  // ürün tepsiye kondu
+
+	virtual void CalcCamera(float DeltaTime, struct FMinimalViewInfo& OutResult) override;
+
+private:
+	struct FBit { Kofte::EIngredient What; FVector2f At; float Height, Yaw, Scale; };
+	bool ToBoard(const FVector2D& Screen, FVector2D& OutCm, FVector& OutWorld) const; // OutCm: X sağ, Y ileri
+	void Apply(float Dt);
+	void Drop(Kofte::EIngredient What, const FVector2D& At, float Rate, float Dt, bool bLiquid);
+	void Rebuild();
+	void PlaceBits();
+	void Report(Kofte::ECookResult R);
+	void Upload(UProceduralMeshComponent* Mesh, const Kofte::FMeshBuffers& B, bool& bCreated) const;
+	UInstancedStaticMeshComponent* Pile(Kofte::EIngredient What);
+
+	UPROPERTY(VisibleAnywhere) TObjectPtr<UCameraComponent> Camera;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<UProceduralMeshComponent> Lavash;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<UProceduralMeshComponent> Fill;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> ToolMesh;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Plate;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Dough;
+	UPROPERTY(Transient) TArray<TObjectPtr<UInstancedStaticMeshComponent>> Piles;
+	UPROPERTY(Transient) TObjectPtr<UKofteGameSubsystem> Game;
+	UPROPERTY(Transient) TObjectPtr<AKofteCharacter> Chef;
+
+	EKofteBoard BoardNow = EKofteBoard::None;
+	EKofteTool ToolNow = EKofteTool::Kofte;
+	TArray<FBit> Bits;
+	Kofte::FMeshBuffers Buffers;
+	bool bDown = false, bDirty = true, bLavashMade = false;
+	FVector2D Screen_ = FVector2D::ZeroVector, Cm = FVector2D::ZeroVector, LastCm = FVector2D::ZeroVector, StartCm = FVector2D::ZeroVector;
+	FVector World = FVector::ZeroVector;
+	float DropTimer = 0.0f, SoundTimer = 0.0f, GripNow = 0.0f, RollPressure = 0.0f, RollLead = 0.0f, FoldStart = 0.0f, LavashIn = 0.0f, DoughSpin = 0.0f, DoughSquash = 0.0f, BitDebt = 0.0f;
+	double LastTouched = 0.0;
+	FText Message;
+	float MessageLeft = 0.0f;
+};

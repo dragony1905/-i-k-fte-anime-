@@ -1,0 +1,190 @@
+{
+ "name": "SM_BldHouseB1",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_BldHouseB1.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_BldHouseB1.glb",
+ "triangles": 6069,
+ "dimensions_m": [
+  7.89,
+  9.588,
+  8.2
+ ],
+ "materials": [
+  "M_Concrete",
+  "M_Plaster",
+  "M_MetalPainted",
+  "M_Glass",
+  "M_Chrome",
+  "M_Emissive",
+  "M_SignsStreetGlow",
+  "M_WoodDark",
+  "M_RoofTile",
+  "M_StonePaving",
+  "M_Plastic",
+  "M_Fabric",
+  "M_GlassDark",
+  "M_Rubber",
+  "M_FacadeTile",
+  "M_Gravel",
+  "M_SignsStreet"
+ ],
+ "collisions": 4,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "Tools/Blender/env_buildings.py",
+ "note": "mahalle binası",
+ "sockets": [
+  {
+   "mesh": "SM_ACUnit",
+   "at": [
+    3.69,
+    3.45,
+    0.06
+   ],
+   "yaw": 90,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_ElecMeter",
+   "at": [
+    3.45,
+    2.0,
+    1.65
+   ],
+   "yaw": 90,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_ACUnit",
+   "at": [
+    -3.69,
+    1.75,
+    0.06
+   ],
+   "yaw": 270,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_ShrubA",
+   "at": [
+    -2.9,
+    -3.83,
+    0.02
+   ],
+   "yaw": 0,
+   "scale": 0.8
+  },
+  {
+   "mesh": "SM_ShrubB",
+   "at": [
+    -2.1,
+    -3.87,
+    0.02
+   ],
+   "yaw": 90,
+   "scale": 0.75
+  },
+  {
+   "mesh": "SM_PotPlantA",
+   "at": [
+    3.0,
+    -3.1,
+    0.02
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_PotPlantC",
+   "at": [
+    2.6,
+    -3.05,
+    0.02
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_BikeCity",
+   "at": [
+    2.4,
+    -3.9,
+    0.02
+   ],
+   "yaw": 88,
+   "scale": 1.0
+  }
+ ],
+ "lamps": [
+  {
+   "type": "window",
+   "at": [
+    0.91,
+    -4.55,
+    1.7
+   ],
+   "color": "#FFE0A8",
+   "radius_m": 3.5,
+   "power": 0.4
+  }
+ ],
+ "drop": [
+  -3.72,
+  -1.9,
+  4.98
+ ],
+ "collision_boxes": [
+  {
+   "at": [
+    0,
+    0.875,
+    2.65
+   ],
+   "size": [
+    6.9,
+    7.15,
+    5.3
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    -2.105,
+    -4.39,
+    0.62
+   ],
+   "size": [
+    2.69,
+    0.14,
+    1.24
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    2.105,
+    -4.39,
+    0.62
+   ],
+   "size": [
+    2.69,
+    0.14,
+    1.24
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    -2.38,
+    -3.18,
+    3.6
+   ],
+   "size": [
+    2.14,
+    0.96,
+    1.6
+   ],
+   "yaw": 0.0
+  }
+ ]
+}

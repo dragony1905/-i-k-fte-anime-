@@ -1,0 +1,21 @@
+{
+ "name": "SM_ServingTray",
+ "category": "Kitchen",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Kitchen/SM_ServingTray.fbx",
+ "glb": "RawAssets/Meshes/Kitchen/SM_ServingTray.glb",
+ "triangles": 356,
+ "dimensions_m": [
+  0.4,
+  0.28,
+  0.026
+ ],
+ "materials": [
+  "M_Ceramic",
+  "M_Gold"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "lake servis tepsisi 0.40x0.28"
+}

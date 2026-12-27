@@ -1,0 +1,24 @@
+{
+ "name": "SM_BonsaiSmall",
+ "category": "Decor",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Decor/SM_BonsaiSmall.fbx",
+ "glb": "RawAssets/Meshes/Decor/SM_BonsaiSmall.glb",
+ "triangles": 1884,
+ "dimensions_m": [
+  0.317,
+  0.199,
+  0.34
+ ],
+ "materials": [
+  "M_Ceramic",
+  "M_Soil",
+  "M_LeafSolid",
+  "M_Bark",
+  "M_LeavesGreen"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "küçük bonsai, sırlı saksıda 0.36 m"
+}

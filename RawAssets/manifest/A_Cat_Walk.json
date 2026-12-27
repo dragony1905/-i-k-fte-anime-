@@ -1,0 +1,18 @@
+{
+ "name": "A_Cat_Walk",
+ "category": "Animations",
+ "type": "animation",
+ "fbx": "RawAssets/Animations/A_Cat_Walk.fbx",
+ "clip": "Cat_Walk",
+ "frames": 24,
+ "fps": 30,
+ "loop": true,
+ "root_speed_m_s": 0.36,
+ "bones": 20,
+ "triangles": 0,
+ "materials": [],
+ "skeleton": "SK_Cat",
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "Tools/Blender/char_cat.py",
+ "note": "dört vuruşlu yürüyüş, yerinde"
+}

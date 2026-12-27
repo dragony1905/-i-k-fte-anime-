@@ -1,0 +1,21 @@
+{
+ "name": "SM_ParsleySprig",
+ "category": "Food",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Food/SM_ParsleySprig.fbx",
+ "glb": "RawAssets/Meshes/Food/SM_ParsleySprig.glb",
+ "triangles": 42,
+ "dimensions_m": [
+  0.153,
+  0.149,
+  0.058
+ ],
+ "materials": [
+  "M_LeafSolid",
+  "M_Parsley"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "maydanoz dalı; sap -Y'de"
+}

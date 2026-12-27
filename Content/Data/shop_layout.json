@@ -1,0 +1,2298 @@
+{
+ "surum": 1,
+ "birim": "metre; dükkân yereli, z kaldırım kotundan, yaw 0 = -Y",
+ "origin_world": [
+  0,
+  5.8,
+  0
+ ],
+ "floor_z": 0.12,
+ "tag_note": "etiketsiz eşya hep görünür; upgrade:<kimlik><n> yükseltme kademesi >= n iken, decor:<kimlik> süs satın alınınca görünür (kimlikler Catalog.cpp ile aynı)",
+ "instances": [
+  {
+   "mesh": "SM_ShopBuilding",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_ShopGlassLeft",
+   "at": [
+    -2.65,
+    0.045,
+    0.78
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_ShopGlassRight",
+   "at": [
+    2.65,
+    0.045,
+    0.78
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_ShopSignMain",
+   "at": [
+    0,
+    0,
+    4.06
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_ShopNoren",
+   "at": [
+    0,
+    -0.075,
+    2.36
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_ShopLantern",
+   "at": [
+    1.42,
+    -0.52,
+    2.93
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_ShopLantern",
+   "at": [
+    -1.42,
+    -0.52,
+    2.93
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_ShopLantern",
+   "at": [
+    -3.95,
+    -0.52,
+    2.93
+   ],
+   "yaw": 0,
+   "scale": 0.82,
+   "tag": "decor:lanterns"
+  },
+  {
+   "mesh": "SM_ShopLantern",
+   "at": [
+    -3.05,
+    -0.52,
+    2.93
+   ],
+   "yaw": 0,
+   "scale": 0.82,
+   "tag": "decor:lanterns"
+  },
+  {
+   "mesh": "SM_ShopLantern",
+   "at": [
+    3.05,
+    -0.52,
+    2.93
+   ],
+   "yaw": 0,
+   "scale": 0.82,
+   "tag": "decor:lanterns"
+  },
+  {
+   "mesh": "SM_ShopLantern",
+   "at": [
+    3.95,
+    -0.52,
+    2.93
+   ],
+   "yaw": 0,
+   "scale": 0.82,
+   "tag": "decor:lanterns"
+  },
+  {
+   "mesh": "SM_ShopSignSide",
+   "at": [
+    4.56,
+    0.75,
+    4.35
+   ],
+   "yaw": 90,
+   "scale": 1.0,
+   "tag": "upgrade:sign1"
+  },
+  {
+   "mesh": "SM_ShopSignNeon",
+   "at": [
+    -2.65,
+    0.3,
+    1.85
+   ],
+   "yaw": 0,
+   "scale": 0.92,
+   "tag": "upgrade:sign2"
+  },
+  {
+   "mesh": "SM_BenchOutdoor",
+   "at": [
+    -2.75,
+    -0.34,
+    0
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_ShopSandwichBoard",
+   "at": [
+    1.95,
+    -0.44,
+    0
+   ],
+   "yaw": -14,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_BonsaiSmall",
+   "at": [
+    -3.2,
+    -0.34,
+    0.43
+   ],
+   "yaw": 20,
+   "scale": 0.8,
+   "tag": "decor:plants"
+  },
+  {
+   "mesh": "SM_Counter",
+   "at": [
+    -0.55,
+    4.45,
+    0.12
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_Vitrine",
+   "at": [
+    -1.3,
+    4.205,
+    1.04
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_TrayParsley",
+   "at": [
+    -2.0,
+    4.205,
+    0.948
+   ],
+   "yaw": -90,
+   "scale": 1.0,
+   "tag": "upgrade:counter1",
+   "slot": 0
+  },
+  {
+   "mesh": "SM_TrayLemon",
+   "at": [
+    -1.8,
+    4.205,
+    0.948
+   ],
+   "yaw": 90,
+   "scale": 1.0,
+   "slot": 1
+  },
+  {
+   "mesh": "SM_TrayParsley",
+   "at": [
+    -1.6,
+    4.205,
+    0.948
+   ],
+   "yaw": -90,
+   "scale": 1.0,
+   "slot": 2
+  },
+  {
+   "mesh": "SM_TrayLettuce",
+   "at": [
+    -1.4,
+    4.205,
+    0.948
+   ],
+   "yaw": 90,
+   "scale": 1.0,
+   "slot": 3
+  },
+  {
+   "mesh": "SM_TrayKofte",
+   "at": [
+    -1.2,
+    4.205,
+    0.948
+   ],
+   "yaw": -90,
+   "scale": 1.0,
+   "slot": 4
+  },
+  {
+   "mesh": "SM_TrayKofte",
+   "at": [
+    -1.0,
+    4.205,
+    0.948
+   ],
+   "yaw": 90,
+   "scale": 1.0,
+   "slot": 5
+  },
+  {
+   "mesh": "SM_TrayPickle",
+   "at": [
+    -0.8,
+    4.205,
+    0.948
+   ],
+   "yaw": -90,
+   "scale": 1.0,
+   "slot": 6
+  },
+  {
+   "mesh": "SM_TrayLettuce",
+   "at": [
+    -0.6,
+    4.205,
+    0.948
+   ],
+   "yaw": 90,
+   "scale": 1.0,
+   "slot": 7
+  },
+  {
+   "mesh": "SM_TrayKofte",
+   "at": [
+    -0.4,
+    4.205,
+    0.948
+   ],
+   "yaw": -90,
+   "scale": 1.0,
+   "tag": "upgrade:counter1",
+   "slot": 8
+  },
+  {
+   "mesh": "SM_TrayPickle",
+   "at": [
+    -0.2,
+    4.205,
+    0.948
+   ],
+   "yaw": 90,
+   "scale": 1.0,
+   "tag": "upgrade:counter2",
+   "slot": 9
+  },
+  {
+   "mesh": "SM_PlatePortion",
+   "at": [
+    -3.04,
+    4.205,
+    1.0568
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_PlatePortion",
+   "at": [
+    -2.7,
+    4.205,
+    1.0568
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_PlatePortion",
+   "at": [
+    -2.36,
+    4.205,
+    1.0568
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_AyranCup",
+   "at": [
+    0.0,
+    4.125,
+    1.0568
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_AyranCup",
+   "at": [
+    0.0,
+    4.285,
+    1.0568
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_AyranCup",
+   "at": [
+    0.095,
+    4.125,
+    1.0568
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_AyranCup",
+   "at": [
+    0.095,
+    4.285,
+    1.0568
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_AyranCup",
+   "at": [
+    0.19,
+    4.125,
+    1.0568
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_AyranCup",
+   "at": [
+    0.19,
+    4.285,
+    1.0568
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_AyranCup",
+   "at": [
+    0.285,
+    4.125,
+    1.0568
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_AyranCup",
+   "at": [
+    0.285,
+    4.285,
+    1.0568
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_DurumPaper",
+   "at": [
+    0.54,
+    4.13,
+    1.0568
+   ],
+   "yaw": 8,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_DurumPaper",
+   "at": [
+    0.54,
+    4.215,
+    1.0568
+   ],
+   "yaw": -5,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_DurumPaper",
+   "at": [
+    0.54,
+    4.3,
+    1.0568
+   ],
+   "yaw": 4,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_CuttingBoard",
+   "at": [
+    -1.1,
+    4.62,
+    1.04
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_LavashStack",
+   "at": [
+    -1.73,
+    4.63,
+    1.04
+   ],
+   "yaw": 20,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_Tongs",
+   "at": [
+    -1.475,
+    4.64,
+    1.04
+   ],
+   "yaw": 90,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_Spatula",
+   "at": [
+    -0.762,
+    4.62,
+    1.04
+   ],
+   "yaw": 90,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_KnifeChef",
+   "at": [
+    -0.7,
+    4.66,
+    1.04
+   ],
+   "yaw": 90,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_BottlePomegranate",
+   "at": [
+    -0.61,
+    4.45,
+    1.04
+   ],
+   "yaw": 180,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_BottleHot",
+   "at": [
+    -0.535,
+    4.45,
+    1.04
+   ],
+   "yaw": 180,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_PaperStack",
+   "at": [
+    -0.4,
+    4.7,
+    1.04
+   ],
+   "yaw": 4,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_ScaleDigital",
+   "at": [
+    0.02,
+    4.64,
+    1.04
+   ],
+   "yaw": 180,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_ServingTray",
+   "at": [
+    0.4,
+    4.66,
+    1.04
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_GloveBox",
+   "at": [
+    -2.13,
+    4.74,
+    1.04
+   ],
+   "yaw": 180,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_PlateStack",
+   "at": [
+    -2.5,
+    4.68,
+    1.04
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_SpiceJars",
+   "at": [
+    -2.98,
+    4.8,
+    1.04
+   ],
+   "yaw": 180,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_Register",
+   "at": [
+    1.6,
+    4.45,
+    1.04
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_Register",
+   "at": [
+    2.03,
+    4.4,
+    1.04
+   ],
+   "yaw": 180,
+   "scale": 1.0,
+   "tag": "upgrade:register1"
+  },
+  {
+   "mesh": "SM_CashTray",
+   "at": [
+    1.25,
+    4.29,
+    1.04
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_TakeawayBag",
+   "at": [
+    0.92,
+    4.62,
+    1.04
+   ],
+   "yaw": 180,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_PhoneRetro",
+   "at": [
+    1.22,
+    4.7,
+    1.04
+   ],
+   "yaw": 180,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_LuckyCat",
+   "at": [
+    0.97,
+    4.2,
+    1.04
+   ],
+   "yaw": 0,
+   "scale": 1.0,
+   "tag": "decor:luckycat"
+  },
+  {
+   "mesh": "SM_MenuBoard",
+   "at": [
+    -0.6,
+    5.05,
+    3.02
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_BackCounter",
+   "at": [
+    -0.5,
+    8.05,
+    0.12
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_HoodVent",
+   "at": [
+    -0.14,
+    8.09,
+    3.02
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_TeaPotDouble",
+   "at": [
+    -0.31,
+    8.05,
+    1.058
+   ],
+   "yaw": 200,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_KneadingTray",
+   "at": [
+    -0.88,
+    8.03,
+    1.0
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_TeaGlass",
+   "at": [
+    0.33,
+    7.91,
+    1.0
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_TeaGlass",
+   "at": [
+    0.51,
+    7.91,
+    1.0
+   ],
+   "yaw": 3,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_TeaGlass",
+   "at": [
+    0.33,
+    8.08,
+    1.0
+   ],
+   "yaw": 6,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_TeaGlass",
+   "at": [
+    0.51,
+    8.08,
+    1.0
+   ],
+   "yaw": 9,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_DishRack",
+   "at": [
+    1.02,
+    8.04,
+    1.0
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_Shelf",
+   "at": [
+    -1.72,
+    8.4,
+    2.14
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_SpiceJars",
+   "at": [
+    -2.02,
+    8.27,
+    2.14
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_PlateStack",
+   "at": [
+    -1.5,
+    8.27,
+    2.14
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_Shelf",
+   "at": [
+    0.98,
+    8.4,
+    2.14
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_CopperSet",
+   "at": [
+    0.98,
+    8.28,
+    2.14
+   ],
+   "yaw": 0,
+   "scale": 1.0,
+   "tag": "decor:copper"
+  },
+  {
+   "mesh": "SM_Dishwasher",
+   "at": [
+    0.48,
+    7.75,
+    0.212
+   ],
+   "yaw": 0,
+   "scale": 1.0,
+   "tag": "upgrade:dishwasher1"
+  },
+  {
+   "mesh": "SM_FridgeUpright",
+   "at": [
+    -4.0,
+    5.985,
+    0.12
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_KneaderMachine",
+   "at": [
+    -3.15,
+    5.98,
+    0.12
+   ],
+   "yaw": 0,
+   "scale": 1.0,
+   "tag": "upgrade:kneader1"
+  },
+  {
+   "mesh": "SM_WasteBin",
+   "at": [
+    2.22,
+    5.74,
+    0.12
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_ChiliString",
+   "at": [
+    -3.44,
+    6.4,
+    2.14
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_NazarBead",
+   "at": [
+    -2.92,
+    6.4,
+    2.14
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_Shelf",
+   "at": [
+    2.38,
+    6.0,
+    1.84
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_RadioOld",
+   "at": [
+    2.08,
+    5.885,
+    1.84
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_BonsaiSmall",
+   "at": [
+    2.68,
+    5.885,
+    1.84
+   ],
+   "yaw": -20,
+   "scale": 0.85,
+   "tag": "decor:plants"
+  },
+  {
+   "mesh": "SM_WallClock",
+   "at": [
+    3.22,
+    6.0,
+    2.42
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_FrameSet",
+   "at": [
+    3.76,
+    6.0,
+    1.94
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_DrinkFridge",
+   "at": [
+    4.08,
+    3.0,
+    0.12
+   ],
+   "yaw": -90,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_DrinkFridge",
+   "at": [
+    4.08,
+    3.74,
+    0.12
+   ],
+   "yaw": -90,
+   "scale": 1.0,
+   "tag": "upgrade:fridge2"
+  },
+  {
+   "mesh": "SM_Table2",
+   "at": [
+    -3.3,
+    1.05,
+    0.12
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_Chair",
+   "at": [
+    -3.95,
+    1.05,
+    0.12
+   ],
+   "yaw": 90,
+   "scale": 1.0,
+   "seat": "T1A"
+  },
+  {
+   "mesh": "SM_Chair",
+   "at": [
+    -2.65,
+    1.05,
+    0.12
+   ],
+   "yaw": -90,
+   "scale": 1.0,
+   "seat": "T1B"
+  },
+  {
+   "mesh": "SM_Table2",
+   "at": [
+    -3.3,
+    2.75,
+    0.12
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_Chair",
+   "at": [
+    -3.95,
+    2.75,
+    0.12
+   ],
+   "yaw": 90,
+   "scale": 1.0,
+   "seat": "T2A"
+  },
+  {
+   "mesh": "SM_Chair",
+   "at": [
+    -2.65,
+    2.75,
+    0.12
+   ],
+   "yaw": -90,
+   "scale": 1.0,
+   "seat": "T2B"
+  },
+  {
+   "mesh": "SM_Stool",
+   "at": [
+    2.0,
+    0.78,
+    0.12
+   ],
+   "yaw": 0,
+   "scale": 1.0,
+   "tag": "upgrade:seats1",
+   "seat": "B1"
+  },
+  {
+   "mesh": "SM_Stool",
+   "at": [
+    2.8,
+    0.78,
+    0.12
+   ],
+   "yaw": 0,
+   "scale": 1.0,
+   "tag": "upgrade:seats1",
+   "seat": "B2"
+  },
+  {
+   "mesh": "SM_Stool",
+   "at": [
+    3.6,
+    0.78,
+    0.12
+   ],
+   "yaw": 0,
+   "scale": 1.0,
+   "tag": "upgrade:seats2",
+   "seat": "B3"
+  },
+  {
+   "mesh": "SM_WindowBar",
+   "at": [
+    3.0,
+    0.35,
+    0.12
+   ],
+   "yaw": 0,
+   "scale": 1.0,
+   "tag": "upgrade:seats1"
+  },
+  {
+   "mesh": "SM_BonsaiSmall",
+   "at": [
+    4.1,
+    0.33,
+    0.88
+   ],
+   "yaw": -90,
+   "scale": 0.85,
+   "tag": "decor:plants"
+  },
+  {
+   "mesh": "SM_BookShelfSmall",
+   "at": [
+    -3.875,
+    4.3,
+    0.12
+   ],
+   "yaw": 0,
+   "scale": 0.94
+  },
+  {
+   "mesh": "SM_PlantHanging",
+   "at": [
+    -4.03,
+    3.62,
+    3.02
+   ],
+   "yaw": 0,
+   "scale": 1.0,
+   "tag": "decor:plants"
+  },
+  {
+   "mesh": "SM_PlantHanging",
+   "at": [
+    4.04,
+    2.42,
+    3.02
+   ],
+   "yaw": 60,
+   "scale": 1.0,
+   "tag": "decor:plants"
+  },
+  {
+   "mesh": "SM_KilimWall",
+   "at": [
+    -4.4,
+    1.9,
+    1.96
+   ],
+   "yaw": 90,
+   "scale": 1.0,
+   "tag": "decor:kilim"
+  },
+  {
+   "mesh": "SM_IznikPlateSet",
+   "at": [
+    -4.4,
+    0.68,
+    1.9
+   ],
+   "yaw": 90,
+   "scale": 1.0,
+   "tag": "decor:iznik"
+  },
+  {
+   "mesh": "SM_BaglamaWall",
+   "at": [
+    -4.4,
+    3.4,
+    1.92
+   ],
+   "yaw": 90,
+   "scale": 1.0,
+   "tag": "decor:baglama"
+  },
+  {
+   "mesh": "SM_PendantLamp",
+   "at": [
+    -3.3,
+    1.05,
+    3.02
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_PendantLamp",
+   "at": [
+    -3.3,
+    2.75,
+    3.02
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_PendantLamp",
+   "at": [
+    2.4,
+    0.66,
+    3.02
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_PendantLamp",
+   "at": [
+    3.6,
+    0.66,
+    3.02
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_PendantLamp",
+   "at": [
+    2.1,
+    4.2,
+    3.02
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_MosaicLamp",
+   "at": [
+    -1.72,
+    1.35,
+    3.02
+   ],
+   "yaw": 0,
+   "scale": 1.0,
+   "tag": "decor:mosaic"
+  },
+  {
+   "mesh": "SM_MosaicLamp",
+   "at": [
+    -1.72,
+    3.05,
+    3.02
+   ],
+   "yaw": 0,
+   "scale": 1.0,
+   "tag": "decor:mosaic"
+  },
+  {
+   "mesh": "SM_MosaicLamp",
+   "at": [
+    0.85,
+    0.8,
+    3.02
+   ],
+   "yaw": 0,
+   "scale": 1.0,
+   "tag": "decor:mosaic"
+  },
+  {
+   "mesh": "SM_AirConIndoor",
+   "at": [
+    4.4,
+    1.5,
+    2.54
+   ],
+   "yaw": -90,
+   "scale": 1.0,
+   "tag": "upgrade:aircon1"
+  },
+  {
+   "mesh": "SM_SpeakerWall",
+   "at": [
+    4.2,
+    6.0,
+    2.54
+   ],
+   "yaw": 0,
+   "scale": 1.0,
+   "tag": "upgrade:speaker1"
+  },
+  {
+   "mesh": "SM_SpeakerWall",
+   "at": [
+    -4.4,
+    0.32,
+    2.6
+   ],
+   "yaw": 90,
+   "scale": 1.0,
+   "tag": "upgrade:speaker1"
+  },
+  {
+   "mesh": "SM_StorageShelf",
+   "at": [
+    2.62,
+    8.145,
+    0.12
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_StorageShelf",
+   "at": [
+    4.145,
+    7.42,
+    0.12
+   ],
+   "yaw": -90,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_FridgeUpright",
+   "at": [
+    3.34,
+    6.47,
+    0.12
+   ],
+   "yaw": 180,
+   "scale": 1.0,
+   "tag": "upgrade:fridge1"
+  },
+  {
+   "mesh": "SM_StaffLocker",
+   "at": [
+    -3.52,
+    8.145,
+    0.12
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_StaffBench",
+   "at": [
+    -4.2,
+    7.36,
+    0.12
+   ],
+   "yaw": 90,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_StaffDesk",
+   "at": [
+    -3.55,
+    6.745,
+    0.12
+   ],
+   "yaw": 180,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_Laptop",
+   "at": [
+    -3.55,
+    6.755,
+    0.86
+   ],
+   "yaw": 180,
+   "scale": 1.0
+  }
+ ],
+ "doors": [
+  {
+   "id": "giris_sol",
+   "mesh": "SM_ShopDoorL",
+   "at": [
+    -0.402,
+    0.125,
+    0.12
+   ],
+   "yaw": 0,
+   "slide": [
+    -0.78,
+    0,
+    0
+   ],
+   "trigger": [
+    0,
+    0,
+    0.12
+   ],
+   "trigger_radius_m": 1.5
+  },
+  {
+   "id": "giris_sag",
+   "mesh": "SM_ShopDoorR",
+   "at": [
+    0.402,
+    0.125,
+    0.12
+   ],
+   "yaw": 0,
+   "slide": [
+    0.78,
+    0,
+    0
+   ],
+   "trigger": [
+    0,
+    0,
+    0.12
+   ],
+   "trigger_radius_m": 1.5
+  }
+ ],
+ "openings": [
+  {
+   "id": "giris",
+   "at": [
+    0,
+    0,
+    0.12
+   ],
+   "width": 1.6,
+   "height": 2.1,
+   "axis": "y"
+  },
+  {
+   "id": "depo",
+   "at": [
+    1.6,
+    6.6,
+    0.12
+   ],
+   "width": 0.8,
+   "height": 2.05,
+   "axis": "x"
+  },
+  {
+   "id": "personel",
+   "at": [
+    -2.6,
+    7.02,
+    0.12
+   ],
+   "width": 0.8,
+   "height": 2.05,
+   "axis": "x"
+  },
+  {
+   "id": "personel_gecidi",
+   "at": [
+    2.8,
+    4.45,
+    0.12
+   ],
+   "width": 0.8,
+   "height": 2.9,
+   "axis": "y"
+  }
+ ],
+ "seats": [
+  {
+   "id": "T1A",
+   "index": 0,
+   "kind": "chair",
+   "at": [
+    -3.95,
+    1.05,
+    0.12
+   ],
+   "yaw": 90,
+   "seat_h": 0.45,
+   "table": [
+    -3.3,
+    1.05
+   ],
+   "table_h": 0.742,
+   "plate_at": [
+    -3.47,
+    1.05,
+    0.862
+   ],
+   "approach": [
+    -3.95,
+    1.55
+   ]
+  },
+  {
+   "id": "T1B",
+   "index": 1,
+   "kind": "chair",
+   "at": [
+    -2.65,
+    1.05,
+    0.12
+   ],
+   "yaw": -90,
+   "seat_h": 0.45,
+   "table": [
+    -3.3,
+    1.05
+   ],
+   "table_h": 0.742,
+   "plate_at": [
+    -3.13,
+    1.05,
+    0.862
+   ],
+   "approach": [
+    -2.65,
+    1.55
+   ]
+  },
+  {
+   "id": "T2A",
+   "index": 2,
+   "kind": "chair",
+   "at": [
+    -3.95,
+    2.75,
+    0.12
+   ],
+   "yaw": 90,
+   "seat_h": 0.45,
+   "table": [
+    -3.3,
+    2.75
+   ],
+   "table_h": 0.742,
+   "plate_at": [
+    -3.47,
+    2.75,
+    0.862
+   ],
+   "approach": [
+    -3.95,
+    2.25
+   ]
+  },
+  {
+   "id": "T2B",
+   "index": 3,
+   "kind": "chair",
+   "at": [
+    -2.65,
+    2.75,
+    0.12
+   ],
+   "yaw": -90,
+   "seat_h": 0.45,
+   "table": [
+    -3.3,
+    2.75
+   ],
+   "table_h": 0.742,
+   "plate_at": [
+    -3.13,
+    2.75,
+    0.862
+   ],
+   "approach": [
+    -2.65,
+    2.25
+   ]
+  },
+  {
+   "id": "B1",
+   "index": 4,
+   "kind": "stool",
+   "at": [
+    2.0,
+    0.78,
+    0.12
+   ],
+   "yaw": 0,
+   "seat_h": 0.46,
+   "table": [
+    2.0,
+    0.35
+   ],
+   "table_h": 0.76,
+   "plate_at": [
+    2.0,
+    0.38,
+    0.88
+   ],
+   "approach": [
+    2.0,
+    1.27
+   ],
+   "tag": "upgrade:seats1"
+  },
+  {
+   "id": "B2",
+   "index": 5,
+   "kind": "stool",
+   "at": [
+    2.8,
+    0.78,
+    0.12
+   ],
+   "yaw": 0,
+   "seat_h": 0.46,
+   "table": [
+    2.8,
+    0.35
+   ],
+   "table_h": 0.76,
+   "plate_at": [
+    2.8,
+    0.38,
+    0.88
+   ],
+   "approach": [
+    2.8,
+    1.27
+   ],
+   "tag": "upgrade:seats1"
+  },
+  {
+   "id": "B3",
+   "index": 6,
+   "kind": "stool",
+   "at": [
+    3.6,
+    0.78,
+    0.12
+   ],
+   "yaw": 0,
+   "seat_h": 0.46,
+   "table": [
+    3.6,
+    0.35
+   ],
+   "table_h": 0.76,
+   "plate_at": [
+    3.6,
+    0.38,
+    0.88
+   ],
+   "approach": [
+    3.6,
+    1.27
+   ],
+   "tag": "upgrade:seats2"
+  }
+ ],
+ "queue": [
+  [
+   1.6,
+   3.45,
+   0.12
+  ],
+  [
+   1.6,
+   2.65,
+   0.12
+  ],
+  [
+   1.35,
+   1.85,
+   0.12
+  ],
+  [
+   0.7,
+   1.2,
+   0.12
+  ]
+ ],
+ "points": [
+  {
+   "id": "order",
+   "kind": "counter",
+   "stand": [
+    1.6,
+    3.45,
+    0.12
+   ],
+   "yaw": 180,
+   "target": [
+    1.6,
+    4.1,
+    1.29
+   ],
+   "radius_m": 0.55,
+   "note": "müşteri siparişi; sıra noktaları queue listesinde"
+  },
+  {
+   "id": "pickup",
+   "kind": "counter",
+   "stand": [
+    -0.4,
+    3.45,
+    0.12
+   ],
+   "yaw": 180,
+   "target": [
+    -0.4,
+    4.15,
+    1.42
+   ],
+   "radius_m": 0.55,
+   "note": "teslim, vitrin üstünden"
+  },
+  {
+   "id": "menu",
+   "kind": "menu",
+   "stand": [
+    0.2,
+    2.35,
+    0.12
+   ],
+   "yaw": 180,
+   "target": [
+    -0.6,
+    5.05,
+    2.47
+   ],
+   "radius_m": 0.55,
+   "note": "müşteri menüye bakar"
+  },
+  {
+   "id": "register",
+   "kind": "register",
+   "stand": [
+    1.6,
+    5.3,
+    0.12
+   ],
+   "yaw": 0,
+   "target": [
+    1.6,
+    4.45,
+    1.29
+   ],
+   "radius_m": 0.55,
+   "note": "personel kasada"
+  },
+  {
+   "id": "wrap",
+   "kind": "wrap",
+   "stand": [
+    -1.1,
+    5.35,
+    0.12
+   ],
+   "yaw": 0,
+   "target": [
+    -1.1,
+    4.62,
+    1.07
+   ],
+   "radius_m": 0.55,
+   "note": "sarma yeri; tahta üstü merkez"
+  },
+  {
+   "id": "knead",
+   "kind": "knead",
+   "stand": [
+    -0.88,
+    7.32,
+    0.12
+   ],
+   "yaw": 180,
+   "target": [
+    -0.88,
+    8.03,
+    1.06
+   ],
+   "radius_m": 0.55,
+   "note": "bakır tepside yoğurma"
+  },
+  {
+   "id": "knead_machine",
+   "kind": "knead",
+   "stand": [
+    -3.15,
+    5.28,
+    0.12
+   ],
+   "yaw": 180,
+   "target": [
+    -3.15,
+    5.86,
+    0.74
+   ],
+   "radius_m": 0.55,
+   "note": "yoğurma makinesi",
+   "tag": "upgrade:kneader1"
+  },
+  {
+   "id": "stove",
+   "kind": "stove",
+   "stand": [
+    -0.1,
+    7.32,
+    0.12
+   ],
+   "yaw": 180,
+   "target": [
+    -0.14,
+    8.05,
+    1.05
+   ],
+   "radius_m": 0.55,
+   "note": "ocak"
+  },
+  {
+   "id": "tea",
+   "kind": "tea",
+   "stand": [
+    0.26,
+    7.32,
+    0.12
+   ],
+   "yaw": 180,
+   "target": [
+    -0.31,
+    8.05,
+    1.2
+   ],
+   "radius_m": 0.55,
+   "note": "çaydanlık ve bardaklar"
+  },
+  {
+   "id": "sink",
+   "kind": "sink",
+   "stand": [
+    -1.75,
+    7.32,
+    0.12
+   ],
+   "yaw": 180,
+   "target": [
+    -1.75,
+    8.03,
+    1.0
+   ],
+   "radius_m": 0.55,
+   "note": "evye, bulaşık"
+  },
+  {
+   "id": "fridge_drink",
+   "kind": "fridge",
+   "stand": [
+    3.3,
+    3.0,
+    0.12
+   ],
+   "yaw": 90,
+   "target": [
+    3.77,
+    3.0,
+    1.17
+   ],
+   "radius_m": 0.55,
+   "note": "içecek dolabı"
+  },
+  {
+   "id": "fridge_food",
+   "kind": "fridge",
+   "stand": [
+    -4.0,
+    5.22,
+    0.12
+   ],
+   "yaw": 180,
+   "target": [
+    -4.0,
+    5.64,
+    1.22
+   ],
+   "radius_m": 0.55,
+   "note": "malzeme dolabı"
+  },
+  {
+   "id": "storage",
+   "kind": "storage",
+   "stand": [
+    2.62,
+    7.28,
+    0.12
+   ],
+   "yaw": 180,
+   "target": [
+    2.62,
+    8.1,
+    1.02
+   ],
+   "radius_m": 0.55,
+   "note": "depo rafı: stok, teslimat"
+  },
+  {
+   "id": "phone",
+   "kind": "phone",
+   "stand": [
+    1.22,
+    5.3,
+    0.12
+   ],
+   "yaw": 0,
+   "target": [
+    1.22,
+    4.7,
+    1.14
+   ],
+   "radius_m": 0.55,
+   "note": "tedarikçiyi arama"
+  },
+  {
+   "id": "computer",
+   "kind": "computer",
+   "stand": [
+    -3.55,
+    7.33,
+    0.12
+   ],
+   "yaw": 0,
+   "target": [
+    -3.55,
+    6.7,
+    1.0
+   ],
+   "radius_m": 0.55,
+   "note": "işletme ekranı"
+  },
+  {
+   "id": "locker",
+   "kind": "locker",
+   "stand": [
+    -3.3,
+    7.52,
+    0.12
+   ],
+   "yaw": 180,
+   "target": [
+    -3.4,
+    7.92,
+    1.32
+   ],
+   "radius_m": 0.55,
+   "note": "personel dolabı"
+  },
+  {
+   "id": "waste",
+   "kind": "waste",
+   "stand": [
+    2.22,
+    5.22,
+    0.12
+   ],
+   "yaw": 180,
+   "target": [
+    2.22,
+    5.74,
+    0.72
+   ],
+   "radius_m": 0.55,
+   "note": "çöp"
+  },
+  {
+   "id": "door",
+   "kind": "door",
+   "stand": [
+    0,
+    0.75,
+    0.12
+   ],
+   "yaw": 0,
+   "target": [
+    0,
+    0.125,
+    1.22
+   ],
+   "radius_m": 1.0,
+   "note": "giriş; AÇIK/KAPALI"
+  }
+ ],
+ "lights": [
+  {
+   "type": "lantern",
+   "at": [
+    -3.95,
+    -0.52,
+    2.62
+   ],
+   "color": "#FF8A5A",
+   "radius_m": 2.6,
+   "power": 0.45,
+   "tag": "decor:lanterns"
+  },
+  {
+   "type": "lantern",
+   "at": [
+    -3.05,
+    -0.52,
+    2.62
+   ],
+   "color": "#FF8A5A",
+   "radius_m": 2.6,
+   "power": 0.45,
+   "tag": "decor:lanterns"
+  },
+  {
+   "type": "lantern",
+   "at": [
+    3.05,
+    -0.52,
+    2.62
+   ],
+   "color": "#FF8A5A",
+   "radius_m": 2.6,
+   "power": 0.45,
+   "tag": "decor:lanterns"
+  },
+  {
+   "type": "lantern",
+   "at": [
+    3.95,
+    -0.52,
+    2.62
+   ],
+   "color": "#FF8A5A",
+   "radius_m": 2.6,
+   "power": 0.45,
+   "tag": "decor:lanterns"
+  },
+  {
+   "type": "interior",
+   "at": [
+    -3.3,
+    1.05,
+    2.22
+   ],
+   "color": "#FFD9A0",
+   "radius_m": 4.5,
+   "power": 1.0
+  },
+  {
+   "type": "interior",
+   "at": [
+    -3.3,
+    2.75,
+    2.22
+   ],
+   "color": "#FFD9A0",
+   "radius_m": 4.5,
+   "power": 1.0
+  },
+  {
+   "type": "interior",
+   "at": [
+    2.4,
+    0.66,
+    2.22
+   ],
+   "color": "#FFD9A0",
+   "radius_m": 4.5,
+   "power": 1.0
+  },
+  {
+   "type": "interior",
+   "at": [
+    3.6,
+    0.66,
+    2.22
+   ],
+   "color": "#FFD9A0",
+   "radius_m": 4.5,
+   "power": 1.0
+  },
+  {
+   "type": "interior",
+   "at": [
+    2.1,
+    4.2,
+    2.22
+   ],
+   "color": "#FFD9A0",
+   "radius_m": 4.5,
+   "power": 1.0
+  },
+  {
+   "type": "interior",
+   "at": [
+    -1.72,
+    1.35,
+    2.49
+   ],
+   "color": "#FFB46A",
+   "radius_m": 3.0,
+   "power": 0.7,
+   "tag": "decor:mosaic"
+  },
+  {
+   "type": "interior",
+   "at": [
+    -1.72,
+    3.05,
+    2.49
+   ],
+   "color": "#FFB46A",
+   "radius_m": 3.0,
+   "power": 0.7,
+   "tag": "decor:mosaic"
+  },
+  {
+   "type": "interior",
+   "at": [
+    0.85,
+    0.8,
+    2.49
+   ],
+   "color": "#FFB46A",
+   "radius_m": 3.0,
+   "power": 0.7,
+   "tag": "decor:mosaic"
+  },
+  {
+   "type": "interior",
+   "at": [
+    -0.6,
+    4.7,
+    2.72
+   ],
+   "color": "#FFE2B4",
+   "radius_m": 4.0,
+   "power": 0.8
+  },
+  {
+   "type": "interior",
+   "at": [
+    -1.1,
+    4.92,
+    2.0
+   ],
+   "color": "#FFEBD0",
+   "radius_m": 2.2,
+   "power": 0.6
+  },
+  {
+   "type": "interior",
+   "at": [
+    -1.3,
+    4.2,
+    1.36
+   ],
+   "color": "#FFE3B8",
+   "radius_m": 1.6,
+   "power": 0.45
+  },
+  {
+   "type": "interior",
+   "at": [
+    -0.14,
+    7.95,
+    1.84
+   ],
+   "color": "#FFE8C4",
+   "radius_m": 2.6,
+   "power": 0.7
+  },
+  {
+   "type": "interior",
+   "at": [
+    -0.6,
+    6.35,
+    2.92
+   ],
+   "color": "#FFE9CC",
+   "radius_m": 5.0,
+   "power": 0.9
+  },
+  {
+   "type": "interior",
+   "at": [
+    2.9,
+    5.45,
+    2.92
+   ],
+   "color": "#FFE2B8",
+   "radius_m": 3.4,
+   "power": 0.6
+  },
+  {
+   "type": "interior",
+   "at": [
+    3.0,
+    7.2,
+    2.9
+   ],
+   "color": "#FFF1D6",
+   "radius_m": 4.0,
+   "power": 0.7
+  },
+  {
+   "type": "interior",
+   "at": [
+    -3.5,
+    7.4,
+    2.9
+   ],
+   "color": "#FFF1D6",
+   "radius_m": 3.6,
+   "power": 0.7
+  },
+  {
+   "type": "interior",
+   "at": [
+    3.62,
+    3.0,
+    1.35
+   ],
+   "color": "#D8F2FF",
+   "radius_m": 1.8,
+   "power": 0.35
+  },
+  {
+   "type": "sign",
+   "at": [
+    -1.4,
+    -0.62,
+    4.5
+   ],
+   "color": "#FFDDA8",
+   "radius_m": 2.6,
+   "power": 0.5
+  },
+  {
+   "type": "sign",
+   "at": [
+    -0.46,
+    -0.62,
+    4.5
+   ],
+   "color": "#FFDDA8",
+   "radius_m": 2.6,
+   "power": 0.5
+  },
+  {
+   "type": "sign",
+   "at": [
+    0.48,
+    -0.62,
+    4.5
+   ],
+   "color": "#FFDDA8",
+   "radius_m": 2.6,
+   "power": 0.5
+  },
+  {
+   "type": "sign",
+   "at": [
+    1.42,
+    -0.62,
+    4.5
+   ],
+   "color": "#FFDDA8",
+   "radius_m": 2.6,
+   "power": 0.5
+  },
+  {
+   "type": "lantern",
+   "at": [
+    -1.42,
+    -0.52,
+    2.6
+   ],
+   "color": "#FF8A5A",
+   "radius_m": 3.0,
+   "power": 0.6
+  },
+  {
+   "type": "lantern",
+   "at": [
+    1.42,
+    -0.52,
+    2.6
+   ],
+   "color": "#FF8A5A",
+   "radius_m": 3.0,
+   "power": 0.6
+  },
+  {
+   "type": "sign",
+   "at": [
+    4.9,
+    0.75,
+    4.35
+   ],
+   "color": "#FFE6D0",
+   "radius_m": 3.2,
+   "power": 0.6,
+   "tag": "upgrade:sign1"
+  },
+  {
+   "type": "sign",
+   "at": [
+    -2.65,
+    0.1,
+    1.98
+   ],
+   "color": "#FF6A5A",
+   "radius_m": 3.4,
+   "power": 0.8,
+   "tag": "upgrade:sign2"
+  },
+  {
+   "type": "window",
+   "at": [
+    -3.2,
+    -0.42,
+    4.7
+   ],
+   "color": "#FFE0B0",
+   "radius_m": 2.4,
+   "power": 0.4
+  },
+  {
+   "type": "window",
+   "at": [
+    3.2,
+    -0.4,
+    4.75
+   ],
+   "color": "#FFE0B0",
+   "radius_m": 2.4,
+   "power": 0.4
+  },
+  {
+   "type": "window",
+   "at": [
+    0,
+    -0.35,
+    2.66
+   ],
+   "color": "#FFE2B4",
+   "radius_m": 3.0,
+   "power": 0.5
+  },
+  {
+   "type": "street",
+   "at": [
+    4.7,
+    2.9,
+    2.38
+   ],
+   "color": "#FFE0AC",
+   "radius_m": 3.2,
+   "power": 0.6
+  },
+  {
+   "type": "street",
+   "at": [
+    4.62,
+    6.95,
+    2.28
+   ],
+   "color": "#FFE0AC",
+   "radius_m": 2.8,
+   "power": 0.5
+  }
+ ],
+ "cables": []
+}

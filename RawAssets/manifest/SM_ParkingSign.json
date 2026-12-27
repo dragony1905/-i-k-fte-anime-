@@ -1,0 +1,25 @@
+{
+ "name": "SM_ParkingSign",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_ParkingSign.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_ParkingSign.glb",
+ "triangles": 508,
+ "dimensions_m": [
+  0.68,
+  0.34,
+  2.645
+ ],
+ "materials": [
+  "M_Concrete",
+  "M_MetalPainted",
+  "M_MetalBrushed",
+  "M_Plastic",
+  "M_SignsPropsGlow",
+  "M_SignsProps"
+ ],
+ "collisions": 2,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

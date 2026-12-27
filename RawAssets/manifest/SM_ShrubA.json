@@ -1,0 +1,23 @@
+{
+ "name": "SM_ShrubA",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_ShrubA.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_ShrubA.glb",
+ "triangles": 722,
+ "dimensions_m": [
+  1.088,
+  0.988,
+  0.743
+ ],
+ "materials": [
+  "M_Hedge",
+  "M_LeavesGreen",
+  "M_LeavesSakura",
+  "M_Bark"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

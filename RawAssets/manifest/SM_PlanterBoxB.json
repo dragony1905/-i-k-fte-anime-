@@ -1,0 +1,27 @@
+{
+ "name": "SM_PlanterBoxB",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_PlanterBoxB.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_PlanterBoxB.glb",
+ "triangles": 1682,
+ "dimensions_m": [
+  1.0,
+  0.42,
+  0.57
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_MetalPainted",
+  "M_Soil",
+  "M_Bark",
+  "M_Hedge",
+  "M_LeavesGreen",
+  "M_Fabric",
+  "M_LeafSolid"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

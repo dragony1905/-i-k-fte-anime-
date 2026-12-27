@@ -1,0 +1,789 @@
+{
+ "surum": 1,
+ "aciklama": "gain = oyunda önerilen çalma düzeyi (0-1); duration saniye. Kısa sesler tepe -3 dBFS, ortam -26 LUFS, müzik -18 LUFS dosyalanmıştır.",
+ "sounds": [
+  {
+   "name": "S_StepConcrete1",
+   "file": "RawAssets/Audio/S_StepConcrete1.wav",
+   "loop": false,
+   "category": "step",
+   "gain": 0.37,
+   "duration": 0.235,
+   "channels": 1
+  },
+  {
+   "name": "S_StepConcrete2",
+   "file": "RawAssets/Audio/S_StepConcrete2.wav",
+   "loop": false,
+   "category": "step",
+   "gain": 0.34,
+   "duration": 0.235,
+   "channels": 1
+  },
+  {
+   "name": "S_StepConcrete3",
+   "file": "RawAssets/Audio/S_StepConcrete3.wav",
+   "loop": false,
+   "category": "step",
+   "gain": 0.32,
+   "duration": 0.237,
+   "channels": 1
+  },
+  {
+   "name": "S_StepConcrete4",
+   "file": "RawAssets/Audio/S_StepConcrete4.wav",
+   "loop": false,
+   "category": "step",
+   "gain": 0.34,
+   "duration": 0.26,
+   "channels": 1
+  },
+  {
+   "name": "S_StepWood1",
+   "file": "RawAssets/Audio/S_StepWood1.wav",
+   "loop": false,
+   "category": "step",
+   "gain": 0.31,
+   "duration": 0.296,
+   "channels": 1
+  },
+  {
+   "name": "S_StepWood2",
+   "file": "RawAssets/Audio/S_StepWood2.wav",
+   "loop": false,
+   "category": "step",
+   "gain": 0.33,
+   "duration": 0.275,
+   "channels": 1
+  },
+  {
+   "name": "S_StepWood3",
+   "file": "RawAssets/Audio/S_StepWood3.wav",
+   "loop": false,
+   "category": "step",
+   "gain": 0.3,
+   "duration": 0.299,
+   "channels": 1
+  },
+  {
+   "name": "S_StepWood4",
+   "file": "RawAssets/Audio/S_StepWood4.wav",
+   "loop": false,
+   "category": "step",
+   "gain": 0.3,
+   "duration": 0.292,
+   "channels": 1
+  },
+  {
+   "name": "S_StepWet1",
+   "file": "RawAssets/Audio/S_StepWet1.wav",
+   "loop": false,
+   "category": "step",
+   "gain": 0.26,
+   "duration": 0.339,
+   "channels": 1
+  },
+  {
+   "name": "S_StepWet2",
+   "file": "RawAssets/Audio/S_StepWet2.wav",
+   "loop": false,
+   "category": "step",
+   "gain": 0.26,
+   "duration": 0.315,
+   "channels": 1
+  },
+  {
+   "name": "S_StepWet3",
+   "file": "RawAssets/Audio/S_StepWet3.wav",
+   "loop": false,
+   "category": "step",
+   "gain": 0.25,
+   "duration": 0.304,
+   "channels": 1
+  },
+  {
+   "name": "S_StepWet4",
+   "file": "RawAssets/Audio/S_StepWet4.wav",
+   "loop": false,
+   "category": "step",
+   "gain": 0.26,
+   "duration": 0.295,
+   "channels": 1
+  },
+  {
+   "name": "S_DoorSlideOpen",
+   "file": "RawAssets/Audio/S_DoorSlideOpen.wav",
+   "loop": false,
+   "category": "shop",
+   "gain": 0.55,
+   "duration": 1.083,
+   "channels": 1
+  },
+  {
+   "name": "S_DoorSlideClose",
+   "file": "RawAssets/Audio/S_DoorSlideClose.wav",
+   "loop": false,
+   "category": "shop",
+   "gain": 0.82,
+   "duration": 0.926,
+   "channels": 1
+  },
+  {
+   "name": "S_DoorChime",
+   "file": "RawAssets/Audio/S_DoorChime.wav",
+   "loop": false,
+   "category": "shop",
+   "gain": 0.3,
+   "duration": 2.183,
+   "channels": 1
+  },
+  {
+   "name": "S_LavashPlace",
+   "file": "RawAssets/Audio/S_LavashPlace.wav",
+   "loop": false,
+   "category": "kitchen",
+   "gain": 1.0,
+   "duration": 0.279,
+   "channels": 1
+  },
+  {
+   "name": "S_KofteSquish1",
+   "file": "RawAssets/Audio/S_KofteSquish1.wav",
+   "loop": false,
+   "category": "kitchen",
+   "gain": 0.41,
+   "duration": 0.445,
+   "channels": 1
+  },
+  {
+   "name": "S_KofteSquish2",
+   "file": "RawAssets/Audio/S_KofteSquish2.wav",
+   "loop": false,
+   "category": "kitchen",
+   "gain": 0.48,
+   "duration": 0.392,
+   "channels": 1
+  },
+  {
+   "name": "S_KofteSquish3",
+   "file": "RawAssets/Audio/S_KofteSquish3.wav",
+   "loop": false,
+   "category": "kitchen",
+   "gain": 0.38,
+   "duration": 0.522,
+   "channels": 1
+  },
+  {
+   "name": "S_KofteSpread",
+   "file": "RawAssets/Audio/S_KofteSpread.wav",
+   "loop": false,
+   "category": "kitchen",
+   "gain": 0.34,
+   "duration": 0.642,
+   "channels": 1
+  },
+  {
+   "name": "S_LettuceDrop",
+   "file": "RawAssets/Audio/S_LettuceDrop.wav",
+   "loop": false,
+   "category": "kitchen",
+   "gain": 0.99,
+   "duration": 0.278,
+   "channels": 1
+  },
+  {
+   "name": "S_ParsleySprinkle",
+   "file": "RawAssets/Audio/S_ParsleySprinkle.wav",
+   "loop": false,
+   "category": "kitchen",
+   "gain": 1.0,
+   "duration": 0.56,
+   "channels": 1
+  },
+  {
+   "name": "S_LemonSqueeze",
+   "file": "RawAssets/Audio/S_LemonSqueeze.wav",
+   "loop": false,
+   "category": "kitchen",
+   "gain": 0.3,
+   "duration": 1.083,
+   "channels": 1
+  },
+  {
+   "name": "S_SaucePour",
+   "file": "RawAssets/Audio/S_SaucePour.wav",
+   "loop": true,
+   "category": "kitchen",
+   "gain": 0.37,
+   "duration": 1.5,
+   "channels": 1
+  },
+  {
+   "name": "S_PickleDrop",
+   "file": "RawAssets/Audio/S_PickleDrop.wav",
+   "loop": false,
+   "category": "kitchen",
+   "gain": 0.81,
+   "duration": 0.271,
+   "channels": 1
+  },
+  {
+   "name": "S_WrapRoll",
+   "file": "RawAssets/Audio/S_WrapRoll.wav",
+   "loop": false,
+   "category": "kitchen",
+   "gain": 0.29,
+   "duration": 0.966,
+   "channels": 1
+  },
+  {
+   "name": "S_PaperWrap",
+   "file": "RawAssets/Audio/S_PaperWrap.wav",
+   "loop": false,
+   "category": "kitchen",
+   "gain": 0.65,
+   "duration": 1.167,
+   "channels": 1
+  },
+  {
+   "name": "S_PlateSet",
+   "file": "RawAssets/Audio/S_PlateSet.wav",
+   "loop": false,
+   "category": "kitchen",
+   "gain": 0.97,
+   "duration": 0.268,
+   "channels": 1
+  },
+  {
+   "name": "S_KnifeChop1",
+   "file": "RawAssets/Audio/S_KnifeChop1.wav",
+   "loop": false,
+   "category": "kitchen",
+   "gain": 1.0,
+   "duration": 0.169,
+   "channels": 1
+  },
+  {
+   "name": "S_KnifeChop2",
+   "file": "RawAssets/Audio/S_KnifeChop2.wav",
+   "loop": false,
+   "category": "kitchen",
+   "gain": 1.0,
+   "duration": 0.163,
+   "channels": 1
+  },
+  {
+   "name": "S_KnifeChop3",
+   "file": "RawAssets/Audio/S_KnifeChop3.wav",
+   "loop": false,
+   "category": "kitchen",
+   "gain": 1.0,
+   "duration": 0.169,
+   "channels": 1
+  },
+  {
+   "name": "S_FridgeOpen",
+   "file": "RawAssets/Audio/S_FridgeOpen.wav",
+   "loop": false,
+   "category": "kitchen",
+   "gain": 0.59,
+   "duration": 1.049,
+   "channels": 1
+  },
+  {
+   "name": "S_FridgeClose",
+   "file": "RawAssets/Audio/S_FridgeClose.wav",
+   "loop": false,
+   "category": "kitchen",
+   "gain": 0.72,
+   "duration": 0.509,
+   "channels": 1
+  },
+  {
+   "name": "S_BottleClink",
+   "file": "RawAssets/Audio/S_BottleClink.wav",
+   "loop": false,
+   "category": "kitchen",
+   "gain": 0.48,
+   "duration": 0.467,
+   "channels": 1
+  },
+  {
+   "name": "S_PourDrink",
+   "file": "RawAssets/Audio/S_PourDrink.wav",
+   "loop": false,
+   "category": "kitchen",
+   "gain": 0.34,
+   "duration": 2.128,
+   "channels": 1
+  },
+  {
+   "name": "S_TeaStir",
+   "file": "RawAssets/Audio/S_TeaStir.wav",
+   "loop": false,
+   "category": "kitchen",
+   "gain": 0.36,
+   "duration": 2.17,
+   "channels": 1
+  },
+  {
+   "name": "S_SinkWater",
+   "file": "RawAssets/Audio/S_SinkWater.wav",
+   "loop": true,
+   "category": "kitchen",
+   "gain": 0.27,
+   "duration": 2.5,
+   "channels": 1
+  },
+  {
+   "name": "S_RegisterDing",
+   "file": "RawAssets/Audio/S_RegisterDing.wav",
+   "loop": false,
+   "category": "shop",
+   "gain": 0.25,
+   "duration": 1.142,
+   "channels": 1
+  },
+  {
+   "name": "S_CashDrawer",
+   "file": "RawAssets/Audio/S_CashDrawer.wav",
+   "loop": false,
+   "category": "shop",
+   "gain": 0.74,
+   "duration": 0.605,
+   "channels": 1
+  },
+  {
+   "name": "S_Coins",
+   "file": "RawAssets/Audio/S_Coins.wav",
+   "loop": false,
+   "category": "shop",
+   "gain": 0.35,
+   "duration": 0.695,
+   "channels": 1
+  },
+  {
+   "name": "S_Bell",
+   "file": "RawAssets/Audio/S_Bell.wav",
+   "loop": false,
+   "category": "shop",
+   "gain": 0.28,
+   "duration": 2.023,
+   "channels": 1
+  },
+  {
+   "name": "S_PhoneRing",
+   "file": "RawAssets/Audio/S_PhoneRing.wav",
+   "loop": true,
+   "category": "shop",
+   "gain": 0.19,
+   "duration": 2.4,
+   "channels": 1
+  },
+  {
+   "name": "S_VendingBuy",
+   "file": "RawAssets/Audio/S_VendingBuy.wav",
+   "loop": false,
+   "category": "street",
+   "gain": 0.52,
+   "duration": 1.477,
+   "channels": 1
+  },
+  {
+   "name": "S_CatMeow1",
+   "file": "RawAssets/Audio/S_CatMeow1.wav",
+   "loop": false,
+   "category": "street",
+   "gain": 0.27,
+   "duration": 0.695,
+   "channels": 1
+  },
+  {
+   "name": "S_CatMeow2",
+   "file": "RawAssets/Audio/S_CatMeow2.wav",
+   "loop": false,
+   "category": "street",
+   "gain": 0.25,
+   "duration": 0.636,
+   "channels": 1
+  },
+  {
+   "name": "S_CatMeow3",
+   "file": "RawAssets/Audio/S_CatMeow3.wav",
+   "loop": false,
+   "category": "street",
+   "gain": 0.28,
+   "duration": 0.887,
+   "channels": 1
+  },
+  {
+   "name": "S_CatPurr",
+   "file": "RawAssets/Audio/S_CatPurr.wav",
+   "loop": true,
+   "category": "street",
+   "gain": 0.41,
+   "duration": 3.2,
+   "channels": 1
+  },
+  {
+   "name": "S_BicycleBell",
+   "file": "RawAssets/Audio/S_BicycleBell.wav",
+   "loop": false,
+   "category": "street",
+   "gain": 0.3,
+   "duration": 1.422,
+   "channels": 1
+  },
+  {
+   "name": "S_CrossingBell",
+   "file": "RawAssets/Audio/S_CrossingBell.wav",
+   "loop": true,
+   "category": "street",
+   "gain": 0.71,
+   "duration": 1.84,
+   "channels": 1
+  },
+  {
+   "name": "S_UIClick",
+   "file": "RawAssets/Audio/S_UIClick.wav",
+   "loop": false,
+   "category": "ui",
+   "gain": 1.0,
+   "duration": 0.042,
+   "channels": 1
+  },
+  {
+   "name": "S_UIOpen",
+   "file": "RawAssets/Audio/S_UIOpen.wav",
+   "loop": false,
+   "category": "ui",
+   "gain": 0.43,
+   "duration": 0.536,
+   "channels": 1
+  },
+  {
+   "name": "S_UIClose",
+   "file": "RawAssets/Audio/S_UIClose.wav",
+   "loop": false,
+   "category": "ui",
+   "gain": 0.39,
+   "duration": 0.438,
+   "channels": 1
+  },
+  {
+   "name": "S_UIError",
+   "file": "RawAssets/Audio/S_UIError.wav",
+   "loop": false,
+   "category": "ui",
+   "gain": 0.4,
+   "duration": 0.35,
+   "channels": 1
+  },
+  {
+   "name": "S_UISuccess",
+   "file": "RawAssets/Audio/S_UISuccess.wav",
+   "loop": false,
+   "category": "ui",
+   "gain": 0.26,
+   "duration": 1.111,
+   "channels": 1
+  },
+  {
+   "name": "S_Eat1",
+   "file": "RawAssets/Audio/S_Eat1.wav",
+   "loop": false,
+   "category": "character",
+   "gain": 0.88,
+   "duration": 0.855,
+   "channels": 1
+  },
+  {
+   "name": "S_Eat2",
+   "file": "RawAssets/Audio/S_Eat2.wav",
+   "loop": false,
+   "category": "character",
+   "gain": 0.82,
+   "duration": 0.818,
+   "channels": 1
+  },
+  {
+   "name": "S_Cheer",
+   "file": "RawAssets/Audio/S_Cheer.wav",
+   "loop": false,
+   "category": "character",
+   "gain": 0.34,
+   "duration": 1.86,
+   "channels": 1
+  },
+  {
+   "name": "S_VoiceHappyF",
+   "file": "RawAssets/Audio/S_VoiceHappyF.wav",
+   "loop": false,
+   "category": "character",
+   "gain": 0.51,
+   "duration": 0.868,
+   "channels": 1
+  },
+  {
+   "name": "S_VoiceHappyM",
+   "file": "RawAssets/Audio/S_VoiceHappyM.wav",
+   "loop": false,
+   "category": "character",
+   "gain": 0.46,
+   "duration": 0.855,
+   "channels": 1
+  },
+  {
+   "name": "S_VoiceNeutralF",
+   "file": "RawAssets/Audio/S_VoiceNeutralF.wav",
+   "loop": false,
+   "category": "character",
+   "gain": 0.37,
+   "duration": 0.729,
+   "channels": 1
+  },
+  {
+   "name": "S_VoiceNeutralM",
+   "file": "RawAssets/Audio/S_VoiceNeutralM.wav",
+   "loop": false,
+   "category": "character",
+   "gain": 0.5,
+   "duration": 0.703,
+   "channels": 1
+  },
+  {
+   "name": "S_VoiceAngryF",
+   "file": "RawAssets/Audio/S_VoiceAngryF.wav",
+   "loop": false,
+   "category": "character",
+   "gain": 0.58,
+   "duration": 0.705,
+   "channels": 1
+  },
+  {
+   "name": "S_VoiceAngryM",
+   "file": "RawAssets/Audio/S_VoiceAngryM.wav",
+   "loop": false,
+   "category": "character",
+   "gain": 0.66,
+   "duration": 0.726,
+   "channels": 1
+  },
+  {
+   "name": "S_TrainPass",
+   "file": "RawAssets/Audio/S_TrainPass.flac",
+   "loop": false,
+   "category": "street",
+   "gain": 0.52,
+   "duration": 12.359,
+   "channels": 1
+  },
+  {
+   "name": "S_StationChime",
+   "file": "RawAssets/Audio/S_StationChime.flac",
+   "loop": false,
+   "category": "street",
+   "gain": 0.35,
+   "duration": 5.242,
+   "channels": 1
+  },
+  {
+   "name": "S_Thunder1",
+   "file": "RawAssets/Audio/S_Thunder1.flac",
+   "loop": false,
+   "category": "weather",
+   "gain": 0.36,
+   "duration": 5.266,
+   "channels": 2
+  },
+  {
+   "name": "S_Thunder2",
+   "file": "RawAssets/Audio/S_Thunder2.flac",
+   "loop": false,
+   "category": "weather",
+   "gain": 0.31,
+   "duration": 5.117,
+   "channels": 2
+  },
+  {
+   "name": "S_LevelUp",
+   "file": "RawAssets/Audio/S_LevelUp.flac",
+   "loop": false,
+   "category": "ui",
+   "gain": 0.19,
+   "duration": 2.728,
+   "channels": 2
+  },
+  {
+   "name": "S_DayStart",
+   "file": "RawAssets/Audio/S_DayStart.flac",
+   "loop": false,
+   "category": "ui",
+   "gain": 0.24,
+   "duration": 4.424,
+   "channels": 2
+  },
+  {
+   "name": "S_DayEnd",
+   "file": "RawAssets/Audio/S_DayEnd.flac",
+   "loop": false,
+   "category": "ui",
+   "gain": 0.21,
+   "duration": 5.297,
+   "channels": 2
+  },
+  {
+   "name": "S_AmbStreetDay",
+   "file": "RawAssets/Audio/S_AmbStreetDay.flac",
+   "loop": true,
+   "category": "ambience",
+   "gain": 0.55,
+   "duration": 16.0,
+   "channels": 2
+  },
+  {
+   "name": "S_AmbStreetNight",
+   "file": "RawAssets/Audio/S_AmbStreetNight.flac",
+   "loop": true,
+   "category": "ambience",
+   "gain": 0.45,
+   "duration": 16.0,
+   "channels": 2
+  },
+  {
+   "name": "S_RainLight",
+   "file": "RawAssets/Audio/S_RainLight.flac",
+   "loop": true,
+   "category": "weather",
+   "gain": 0.5,
+   "duration": 10.0,
+   "channels": 2
+  },
+  {
+   "name": "S_RainHeavy",
+   "file": "RawAssets/Audio/S_RainHeavy.flac",
+   "loop": true,
+   "category": "weather",
+   "gain": 0.85,
+   "duration": 9.0,
+   "channels": 2
+  },
+  {
+   "name": "S_Wind",
+   "file": "RawAssets/Audio/S_Wind.flac",
+   "loop": true,
+   "category": "weather",
+   "gain": 0.5,
+   "duration": 12.0,
+   "channels": 2
+  },
+  {
+   "name": "S_Birds",
+   "file": "RawAssets/Audio/S_Birds.flac",
+   "loop": true,
+   "category": "ambience",
+   "gain": 0.5,
+   "duration": 17.0,
+   "channels": 2
+  },
+  {
+   "name": "S_Cicadas",
+   "file": "RawAssets/Audio/S_Cicadas.flac",
+   "loop": true,
+   "category": "ambience",
+   "gain": 0.45,
+   "duration": 11.0,
+   "channels": 2
+  },
+  {
+   "name": "S_ShopRoomTone",
+   "file": "RawAssets/Audio/S_ShopRoomTone.flac",
+   "loop": true,
+   "category": "ambience",
+   "gain": 0.35,
+   "duration": 8.0,
+   "channels": 2
+  },
+  {
+   "name": "S_FridgeHum",
+   "file": "RawAssets/Audio/S_FridgeHum.flac",
+   "loop": true,
+   "category": "ambience",
+   "gain": 0.3,
+   "duration": 6.0,
+   "channels": 1
+  },
+  {
+   "name": "S_CustomersMurmur",
+   "file": "RawAssets/Audio/S_CustomersMurmur.flac",
+   "loop": true,
+   "category": "ambience",
+   "gain": 0.55,
+   "duration": 16.0,
+   "channels": 2
+  },
+  {
+   "name": "S_KitchenBusy",
+   "file": "RawAssets/Audio/S_KitchenBusy.flac",
+   "loop": true,
+   "category": "ambience",
+   "gain": 0.5,
+   "duration": 15.0,
+   "channels": 2
+  },
+  {
+   "name": "S_MusicMenu",
+   "file": "RawAssets/Audio/S_MusicMenu.flac",
+   "loop": true,
+   "category": "music",
+   "gain": 0.35,
+   "duration": 65.455,
+   "channels": 2
+  },
+  {
+   "name": "S_MusicDay",
+   "file": "RawAssets/Audio/S_MusicDay.flac",
+   "loop": true,
+   "category": "music",
+   "gain": 0.35,
+   "duration": 71.111,
+   "channels": 2
+  },
+  {
+   "name": "S_MusicEvening",
+   "file": "RawAssets/Audio/S_MusicEvening.flac",
+   "loop": true,
+   "category": "music",
+   "gain": 0.35,
+   "duration": 51.892,
+   "channels": 2
+  },
+  {
+   "name": "S_MusicRain",
+   "file": "RawAssets/Audio/S_MusicRain.flac",
+   "loop": true,
+   "category": "music",
+   "gain": 0.35,
+   "duration": 43.636,
+   "channels": 2
+  },
+  {
+   "name": "S_MusicBusy",
+   "file": "RawAssets/Audio/S_MusicBusy.flac",
+   "loop": true,
+   "category": "music",
+   "gain": 0.35,
+   "duration": 43.636,
+   "channels": 2
+  },
+  {
+   "name": "S_MusicDayEnd",
+   "file": "RawAssets/Audio/S_MusicDayEnd.flac",
+   "loop": true,
+   "category": "music",
+   "gain": 0.35,
+   "duration": 24.0,
+   "channels": 2
+  }
+ ]
+}

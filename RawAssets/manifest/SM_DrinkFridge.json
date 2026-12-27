@@ -1,0 +1,28 @@
+{
+ "name": "SM_DrinkFridge",
+ "category": "Shop",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Shop/SM_DrinkFridge.fbx",
+ "glb": "RawAssets/Meshes/Shop/SM_DrinkFridge.glb",
+ "triangles": 4074,
+ "dimensions_m": [
+  0.7,
+  0.66,
+  1.9
+ ],
+ "materials": [
+  "M_Plastic",
+  "M_MetalPainted",
+  "M_SignsShopGlow",
+  "M_Emissive",
+  "M_MetalBrushed",
+  "M_Ceramic",
+  "M_SignsShop",
+  "M_Chrome",
+  "M_Glass"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "cam kapılı içecek dolabı 0.70x0.62x1.90; ışıklı, dolu raflar"
+}

@@ -1,0 +1,361 @@
+{
+ "name": "SM_BldFlower",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_BldFlower.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_BldFlower.glb",
+ "triangles": 5072,
+ "dimensions_m": [
+  6.251,
+  7.894,
+  7.384
+ ],
+ "materials": [
+  "M_Siding",
+  "M_MetalPainted",
+  "M_Glass",
+  "M_Copper",
+  "M_SignsStreet",
+  "M_WoodWarm",
+  "M_StonePaving",
+  "M_Plaster",
+  "M_Plastic",
+  "M_LeavesGreen",
+  "M_Emissive",
+  "M_Fabric",
+  "M_SignsStreetGlow",
+  "M_Concrete",
+  "M_WindowGlow",
+  "M_Chrome"
+ ],
+ "collisions": 4,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "Tools/Blender/env_buildings.py",
+ "note": "mahalle binası",
+ "sockets": [
+  {
+   "mesh": "SM_FlowerBucketA",
+   "at": [
+    -2.34,
+    -2.56,
+    0.42
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_FlowerBucketC",
+   "at": [
+    -2.28,
+    -2.85,
+    0.22
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_FlowerBucketB",
+   "at": [
+    -1.88,
+    -2.56,
+    0.42
+   ],
+   "yaw": 30,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_FlowerBucketA",
+   "at": [
+    -1.82,
+    -2.85,
+    0.22
+   ],
+   "yaw": 50,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_FlowerBucketC",
+   "at": [
+    -1.42,
+    -2.56,
+    0.42
+   ],
+   "yaw": 60,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_FlowerBucketB",
+   "at": [
+    -1.36,
+    -2.85,
+    0.22
+   ],
+   "yaw": 100,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_FlowerBucketA",
+   "at": [
+    -0.96,
+    -2.56,
+    0.42
+   ],
+   "yaw": 90,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_FlowerBucketC",
+   "at": [
+    -0.9,
+    -2.85,
+    0.22
+   ],
+   "yaw": 150,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_FlowerBucketA",
+   "at": [
+    0.96,
+    -2.56,
+    0.42
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_FlowerBucketC",
+   "at": [
+    1.02,
+    -2.85,
+    0.22
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_FlowerBucketB",
+   "at": [
+    1.42,
+    -2.56,
+    0.42
+   ],
+   "yaw": 30,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_FlowerBucketA",
+   "at": [
+    1.48,
+    -2.85,
+    0.22
+   ],
+   "yaw": 50,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_FlowerBucketC",
+   "at": [
+    1.88,
+    -2.56,
+    0.42
+   ],
+   "yaw": 60,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_FlowerBucketB",
+   "at": [
+    1.94,
+    -2.85,
+    0.22
+   ],
+   "yaw": 100,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_FlowerBucketA",
+   "at": [
+    2.34,
+    -2.56,
+    0.42
+   ],
+   "yaw": 90,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_FlowerBucketC",
+   "at": [
+    2.4,
+    -2.85,
+    0.22
+   ],
+   "yaw": 150,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_FlowerStand",
+   "at": [
+    -1.95,
+    -3.55,
+    0.0
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_PotPlantA",
+   "at": [
+    2.25,
+    -3.47,
+    0.0
+   ],
+   "yaw": 20,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_PotPlantD",
+   "at": [
+    1.7,
+    -3.5,
+    0.0
+   ],
+   "yaw": 70,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_ACUnit",
+   "at": [
+    2.94,
+    0.65,
+    0.06
+   ],
+   "yaw": 90,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_ACUnit",
+   "at": [
+    -2.94,
+    1.65,
+    0.06
+   ],
+   "yaw": 270,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_ElecMeter",
+   "at": [
+    2.7,
+    2.45,
+    1.6
+   ],
+   "yaw": 90,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_GasMeter",
+   "at": [
+    2.7,
+    3.0,
+    0.5
+   ],
+   "yaw": 90,
+   "scale": 1.0
+  }
+ ],
+ "lamps": [
+  {
+   "type": "interior",
+   "at": [
+    0.0,
+    -1.6,
+    2.35
+   ],
+   "color": "#FFF0D0",
+   "radius_m": 5.0,
+   "power": 1.0
+  },
+  {
+   "type": "window",
+   "at": [
+    0.0,
+    -2.95,
+    2.4
+   ],
+   "color": "#FFE6BC",
+   "radius_m": 5.0,
+   "power": 0.8
+  },
+  {
+   "type": "sign",
+   "at": [
+    0.0,
+    -4.15,
+    3.7
+   ],
+   "color": "#FFE6BC",
+   "radius_m": 5.0,
+   "power": 0.7
+  }
+ ],
+ "drop": [
+  2.97,
+  2.65,
+  5.28
+ ],
+ "collision_boxes": [
+  {
+   "at": [
+    0,
+    0.425,
+    2.775
+   ],
+   "size": [
+    5.4,
+    5.65,
+    5.55
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    0,
+    -2.825,
+    4.125
+   ],
+   "size": [
+    5.4,
+    0.85,
+    2.85
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    -1.68,
+    -2.72,
+    0.22
+   ],
+   "size": [
+    1.95,
+    0.62,
+    0.45
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    1.68,
+    -2.72,
+    0.22
+   ],
+   "size": [
+    1.95,
+    0.62,
+    0.45
+   ],
+   "yaw": 0.0
+  }
+ ]
+}

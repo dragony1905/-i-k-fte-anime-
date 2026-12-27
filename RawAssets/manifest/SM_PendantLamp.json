@@ -1,0 +1,25 @@
+{
+ "name": "SM_PendantLamp",
+ "category": "Decor",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Decor/SM_PendantLamp.fbx",
+ "glb": "RawAssets/Meshes/Decor/SM_PendantLamp.glb",
+ "triangles": 1370,
+ "dimensions_m": [
+  0.392,
+  0.392,
+  0.78
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Rubber",
+  "M_Gold",
+  "M_Copper",
+  "M_Ceramic",
+  "M_Emissive"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "bakır sarkıt lamba; tavandan 0.78 m"
+}

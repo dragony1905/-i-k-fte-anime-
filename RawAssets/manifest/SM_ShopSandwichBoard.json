@@ -1,0 +1,23 @@
+{
+ "name": "SM_ShopSandwichBoard",
+ "category": "Shop",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Shop/SM_ShopSandwichBoard.fbx",
+ "glb": "RawAssets/Meshes/Shop/SM_ShopSandwichBoard.glb",
+ "triangles": 324,
+ "dimensions_m": [
+  0.58,
+  0.459,
+  0.918
+ ],
+ "materials": [
+  "M_SignsShop",
+  "M_WoodCounter",
+  "M_WoodDark",
+  "M_Gold"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "ayaklı pano (A pano), iki yüzü günün dürümü"
+}

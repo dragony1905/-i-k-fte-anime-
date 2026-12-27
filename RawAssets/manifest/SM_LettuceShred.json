@@ -1,0 +1,20 @@
+{
+ "name": "SM_LettuceShred",
+ "category": "Food",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Food/SM_LettuceShred.fbx",
+ "glb": "RawAssets/Meshes/Food/SM_LettuceShred.glb",
+ "triangles": 300,
+ "dimensions_m": [
+  0.148,
+  0.104,
+  0.042
+ ],
+ "materials": [
+  "M_Lettuce"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "bir tutam doğranmış marul"
+}

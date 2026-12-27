@@ -155,7 +155,9 @@ void UKofteAnimInstance::NativeUpdateAnimation(float Dt)
 	const float Move = FMath::Clamp(SmoothSpeed / (WalkSpeed * 0.55f), 0.0f, 1.0f);
 	const float Run = FMath::Clamp((SmoothSpeed - 1.75f) / (RunSpeed * 0.85f - 1.75f), 0.0f, 1.0f) * (1.0f - 0.8f * CarryBlend);
 	const float CyclesWalk = SmoothSpeed / WalkSpeed / WalkLength, CyclesRun = SmoothSpeed / RunSpeed / RunLength;
-	Phase = FMath::Frac(Phase + FMath::Lerp(CyclesWalk, CyclesRun, Run) * Dt);
+	const float NextPhase = Phase + FMath::Lerp(CyclesWalk, CyclesRun, Run) * Dt;
+	if (SmoothSpeed > 0.3f && !bAir) StepCount += FMath::FloorToInt(NextPhase * 2.0f - 0.08f) - FMath::FloorToInt(Phase * 2.0f - 0.08f);
+	Phase = FMath::Frac(NextPhase);
 	IdleTime += Dt;
 
 	float Base = 1.0f; // üstteki eylemlerden kalan ağırlık

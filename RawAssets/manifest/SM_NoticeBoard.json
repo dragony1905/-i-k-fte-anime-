@@ -1,0 +1,27 @@
+{
+ "name": "SM_NoticeBoard",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_NoticeBoard.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_NoticeBoard.glb",
+ "triangles": 1392,
+ "dimensions_m": [
+  2.08,
+  0.639,
+  2.137
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_Concrete",
+  "M_WoodDark",
+  "M_Fabric",
+  "M_SignsProps",
+  "M_Plastic",
+  "M_MetalPainted",
+  "M_Paper"
+ ],
+ "collisions": 2,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

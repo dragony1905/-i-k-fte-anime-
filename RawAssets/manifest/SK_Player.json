@@ -1,0 +1,64 @@
+{
+ "name": "SK_Player",
+ "category": "Characters",
+ "type": "skeletal",
+ "fbx": "RawAssets/Characters/SK_Player.fbx",
+ "glb": "RawAssets/Characters/SK_Player.glb",
+ "triangles": 30532,
+ "vertices": 15727,
+ "bones": 57,
+ "dimensions_m": [
+  0.884,
+  0.504,
+  1.677
+ ],
+ "materials": [
+  "M_Player_Body",
+  "M_Player_Face"
+ ],
+ "textures": [
+  "RawAssets/Characters/Textures/T_Player_Body_BC.png",
+  "RawAssets/Characters/Textures/T_Player_Body_N.jpg",
+  "RawAssets/Characters/Textures/T_Player_Body_ORM.jpg",
+  "RawAssets/Characters/Textures/T_Player_Face_Angry_BC.png",
+  "RawAssets/Characters/Textures/T_Player_Face_Angry_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Player_Face_BC.png",
+  "RawAssets/Characters/Textures/T_Player_Face_Blink_BC.png",
+  "RawAssets/Characters/Textures/T_Player_Face_HappyClosed_BC.png",
+  "RawAssets/Characters/Textures/T_Player_Face_N.jpg",
+  "RawAssets/Characters/Textures/T_Player_Face_Neutral_BC.png",
+  "RawAssets/Characters/Textures/T_Player_Face_Neutral_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Player_Face_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Player_Face_ORM.jpg",
+  "RawAssets/Characters/Textures/T_Player_Face_Sad_BC.png",
+  "RawAssets/Characters/Textures/T_Player_Face_Sad_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Player_Face_Smile_BC.png",
+  "RawAssets/Characters/Textures/T_Player_Face_Smile_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Player_Face_Surprised_BC.png",
+  "RawAssets/Characters/Textures/T_Player_Face_Surprised_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Player_Face_Talk1_BC.png",
+  "RawAssets/Characters/Textures/T_Player_Face_Talk1_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Player_Face_Talk2_BC.png",
+  "RawAssets/Characters/Textures/T_Player_Face_Talk2_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Player_Iris_BC.png"
+ ],
+ "face": {
+  "slot": "M_Player_Face",
+  "expressions": [
+   "Default",
+   "Neutral",
+   "Smile",
+   "Surprised",
+   "Sad",
+   "Angry",
+   "Talk1",
+   "Talk2",
+   "HappyClosed",
+   "Blink"
+  ],
+  "note": "NoIris dokusunun alfası göz açıklığıdır. renk = lerp(NoIris.rgb, Iris(uv - bakis).rgb * golge, Iris.a * NoIris.a); golge: V > 0.5083 ise #6A3636 ile 0.276 karışım (kapak gölgesi). Bakış sınırı: u +-0.018, v +-0.012. Göz ve ağız farklı ifadelerden alınabilir: V < 0.259 ağız, üstü göz/kaş."
+ },
+ "license": "Proje sahibinin kendi modeli",
+ "source": "Tools/Blender/char_player.py + RawAssets/Characters/Source/CigkofteKizi.fbx",
+ "note": "Tasarım proje sahibinindir; yalnız root kemiği eklendi, yüzeysiz 664 köşe silindi, N/ORM ve ifade dokuları türetildi."
+}

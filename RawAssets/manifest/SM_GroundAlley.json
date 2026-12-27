@@ -1,0 +1,45 @@
+{
+ "name": "SM_GroundAlley",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_GroundAlley.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_GroundAlley.glb",
+ "triangles": 664,
+ "dimensions_m": [
+  3.4,
+  22.4,
+  0.029
+ ],
+ "materials": [
+  "M_Asphalt",
+  "M_Concrete",
+  "M_MetalPainted",
+  "M_RoadPaint"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "Tools/Blender/env_ground.py",
+ "note": "mahalle zemini",
+ "sockets": [],
+ "lamps": [],
+ "collision_boxes": [
+  {
+   "at": [
+    0.0,
+    0.0,
+    -0.192
+   ],
+   "size": [
+    3.4,
+    22.4,
+    0.4
+   ],
+   "yaw": 0.0
+  }
+ ],
+ "world_at": [
+  9.0,
+  16.4,
+  0
+ ]
+}

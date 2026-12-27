@@ -1,0 +1,64 @@
+{
+ "name": "SK_Cust_OfficeWoman",
+ "category": "Characters",
+ "type": "skeletal",
+ "fbx": "RawAssets/Characters/SK_Cust_OfficeWoman.fbx",
+ "glb": "RawAssets/Characters/SK_Cust_OfficeWoman.glb",
+ "triangles": 9754,
+ "vertices": 6326,
+ "bones": 57,
+ "dimensions_m": [
+  0.885,
+  0.271,
+  1.606
+ ],
+ "actor_scale": 0.99,
+ "materials": [
+  "M_Cust_OfficeWoman_Body",
+  "M_Cust_OfficeWoman_Face",
+  "M_Cust_OfficeWoman_Hair"
+ ],
+ "textures": [
+  "RawAssets/Characters/Textures/T_Cust_OfficeWoman_Body_BC.jpg",
+  "RawAssets/Characters/Textures/T_Cust_OfficeWoman_Body_N.jpg",
+  "RawAssets/Characters/Textures/T_Cust_OfficeWoman_Body_ORM.jpg",
+  "RawAssets/Characters/Textures/T_Cust_OfficeWoman_Face_Angry_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_OfficeWoman_Face_Angry_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_OfficeWoman_Face_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_OfficeWoman_Face_Blink_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_OfficeWoman_Face_HappyClosed_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_OfficeWoman_Face_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_OfficeWoman_Face_Sad_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_OfficeWoman_Face_Sad_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_OfficeWoman_Face_Smile_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_OfficeWoman_Face_Smile_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_OfficeWoman_Face_Surprised_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_OfficeWoman_Face_Surprised_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_OfficeWoman_Face_Talk1_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_OfficeWoman_Face_Talk1_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_OfficeWoman_Face_Talk2_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_OfficeWoman_Face_Talk2_NoIris_BC.png",
+  "RawAssets/Characters/Textures/T_Cust_OfficeWoman_Hair_BC.jpg",
+  "RawAssets/Characters/Textures/T_Cust_OfficeWoman_Iris_BC.png"
+ ],
+ "face": {
+  "slot": "M_Cust_OfficeWoman_Face",
+  "default": "Neutral",
+  "expressions": [
+   "Neutral",
+   "Smile",
+   "Surprised",
+   "Sad",
+   "Angry",
+   "Talk1",
+   "Talk2",
+   "HappyClosed",
+   "Blink"
+  ],
+  "note": "SK_Player ile aynı yüz sistemi (bkz. SK_Player.json)"
+ },
+ "skeleton": "SK_Player",
+ "license": "Proje sahibinin modelinden türetildi + özgün eklemeler",
+ "source": "Tools/Blender/char_customers.py, char_kit.py",
+ "note": "Ofis çalışanı: bej ceket, kalem etek, küt saç, yaka kartı. İskelet SK_Player ile birebir aynı; boy farkı actor_scale ile verilir."
+}

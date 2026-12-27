@@ -1,0 +1,31 @@
+{
+ "name": "SM_BackdropB",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_BackdropB.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_BackdropB.glb",
+ "triangles": 1280,
+ "dimensions_m": [
+  24.8,
+  9.25,
+  16.9
+ ],
+ "materials": [
+  "M_FacadeTile",
+  "M_MetalPainted",
+  "M_GlassDark",
+  "M_SignsStreetGlow",
+  "M_Concrete",
+  "M_Plaster",
+  "M_RoofTile",
+  "M_Siding",
+  "M_Plastic"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "Tools/Blender/env_buildings.py",
+ "note": "mahalle binası",
+ "sockets": [],
+ "lamps": [],
+ "collision_boxes": []
+}

@@ -1,0 +1,29 @@
+{
+ "name": "SK_Cat",
+ "category": "Characters",
+ "type": "skeletal",
+ "fbx": "RawAssets/Characters/SK_Cat.fbx",
+ "glb": "RawAssets/Characters/SK_Cat.glb",
+ "triangles": 2910,
+ "vertices": 1464,
+ "bones": 20,
+ "dimensions_m": [
+  0.152,
+  0.52,
+  0.359
+ ],
+ "materials": [
+  "M_Cat_Fur"
+ ],
+ "textures": [
+  "RawAssets/Characters/Textures/T_Cat_Orange_BC.jpg",
+  "RawAssets/Characters/Textures/T_Cat_Tuxedo_BC.jpg",
+  "RawAssets/Characters/Textures/T_Cat_Calico_BC.jpg",
+  "RawAssets/Characters/Textures/T_Cat_Orange_Sleep_BC.jpg",
+  "RawAssets/Characters/Textures/T_Cat_Tuxedo_Sleep_BC.jpg",
+  "RawAssets/Characters/Textures/T_Cat_Calico_Sleep_BC.jpg"
+ ],
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "Tools/Blender/char_cat.py",
+ "note": "Üç kürk dokusu: Orange (tekir), Tuxedo (siyah-beyaz), Calico (alaca); _Sleep sürümleri kapalı gözlü (Cat_Sleep klibiyle). Klipler: Cat_Idle, Cat_Walk, Cat_Sit, Cat_Sleep, Cat_Groom"
+}

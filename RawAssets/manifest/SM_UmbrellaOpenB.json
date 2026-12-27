@@ -1,0 +1,22 @@
+{
+ "name": "SM_UmbrellaOpenB",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_UmbrellaOpenB.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_UmbrellaOpenB.glb",
+ "triangles": 560,
+ "dimensions_m": [
+  1.068,
+  1.068,
+  1.03
+ ],
+ "materials": [
+  "M_Fabric",
+  "M_Chrome",
+  "M_Plastic"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

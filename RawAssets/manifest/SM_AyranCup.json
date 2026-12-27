@@ -1,0 +1,22 @@
+{
+ "name": "SM_AyranCup",
+ "category": "Food",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Food/SM_AyranCup.fbx",
+ "glb": "RawAssets/Meshes/Food/SM_AyranCup.glb",
+ "triangles": 622,
+ "dimensions_m": [
+  0.077,
+  0.086,
+  0.093
+ ],
+ "materials": [
+  "M_Plastic",
+  "M_SignsShop",
+  "M_Chrome"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "folyo kapaklı ayran bardağı, 220 ml"
+}

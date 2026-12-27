@@ -1,0 +1,23 @@
+{
+ "name": "SM_ShopSignSide",
+ "category": "Shop",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Shop/SM_ShopSignSide.fbx",
+ "glb": "RawAssets/Meshes/Shop/SM_ShopSignSide.glb",
+ "triangles": 480,
+ "dimensions_m": [
+  0.2,
+  0.595,
+  1.822
+ ],
+ "materials": [
+  "M_SignsShopGlow",
+  "M_MetalPainted",
+  "M_Copper",
+  "M_Chrome"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "ışıklı dikey tabela (iki yüz) 0.46x1.77; duvardan -Y yönüne çıkar, köken duvar yüzü merkezi"
+}

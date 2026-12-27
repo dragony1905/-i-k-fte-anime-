@@ -1,0 +1,22 @@
+{
+ "name": "SM_Stool",
+ "category": "Shop",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Shop/SM_Stool.fbx",
+ "glb": "RawAssets/Meshes/Shop/SM_Stool.glb",
+ "triangles": 784,
+ "dimensions_m": [
+  0.325,
+  0.325,
+  0.468
+ ],
+ "materials": [
+  "M_WoodCounter",
+  "M_Fabric",
+  "M_WoodDark"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "yuvarlak bar taburesi; oturma 0.46 (pencere barı 0.76)"
+}

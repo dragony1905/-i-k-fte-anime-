@@ -1,0 +1,23 @@
+{
+ "name": "SM_WindowBar",
+ "category": "Shop",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Shop/SM_WindowBar.fbx",
+ "glb": "RawAssets/Meshes/Shop/SM_WindowBar.glb",
+ "triangles": 384,
+ "dimensions_m": [
+  2.68,
+  0.36,
+  0.76
+ ],
+ "materials": [
+  "M_WoodCounter",
+  "M_WoodDark",
+  "M_Copper",
+  "M_Gold"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "pencere önü oturma barı 2.68x0.36, üst 0.76; -Y pencere tarafı"
+}

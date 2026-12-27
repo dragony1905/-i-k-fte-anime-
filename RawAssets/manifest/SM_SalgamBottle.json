@@ -1,0 +1,22 @@
+{
+ "name": "SM_SalgamBottle",
+ "category": "Food",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Food/SM_SalgamBottle.fbx",
+ "glb": "RawAssets/Meshes/Food/SM_SalgamBottle.glb",
+ "triangles": 578,
+ "dimensions_m": [
+  0.061,
+  0.061,
+  0.177
+ ],
+ "materials": [
+  "M_Ceramic",
+  "M_SignsShop",
+  "M_Plastic"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "şalgam şişesi, 300 ml"
+}

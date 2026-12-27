@@ -1,0 +1,24 @@
+{
+ "name": "SM_TeaPotDouble",
+ "category": "Kitchen",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Kitchen/SM_TeaPotDouble.fbx",
+ "glb": "RawAssets/Meshes/Kitchen/SM_TeaPotDouble.glb",
+ "triangles": 2496,
+ "dimensions_m": [
+  0.302,
+  0.201,
+  0.24
+ ],
+ "materials": [
+  "M_Ceramic",
+  "M_Chrome",
+  "M_Rubber",
+  "M_Plastic",
+  "M_Gold"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "çaydanlık: emaye altlık + demlik"
+}

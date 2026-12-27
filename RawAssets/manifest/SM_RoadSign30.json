@@ -1,0 +1,23 @@
+{
+ "name": "SM_RoadSign30",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_RoadSign30.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_RoadSign30.glb",
+ "triangles": 684,
+ "dimensions_m": [
+  0.6,
+  0.148,
+  2.66
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Concrete",
+  "M_MetalBrushed",
+  "M_SignsProps"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

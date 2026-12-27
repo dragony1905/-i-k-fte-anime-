@@ -1,0 +1,18 @@
+{
+ "name": "A_Interact",
+ "category": "Animations",
+ "type": "animation",
+ "fbx": "RawAssets/Animations/A_Interact.fbx",
+ "clip": "Interact",
+ "frames": 40,
+ "fps": 30,
+ "loop": false,
+ "root_speed_m_s": 0.0,
+ "bones": 57,
+ "triangles": 0,
+ "materials": [],
+ "skeleton": "SK_Player",
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "Tools/Blender/char_export_anims.py (char_anim.py, char_clips.py)",
+ "note": "sağ elle öne uzanıp dokunma"
+}

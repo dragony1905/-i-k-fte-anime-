@@ -1,0 +1,23 @@
+{
+ "name": "SM_ShopDoorR",
+ "category": "Shop",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Shop/SM_ShopDoorR.fbx",
+ "glb": "RawAssets/Meshes/Shop/SM_ShopDoorR.glb",
+ "triangles": 556,
+ "dimensions_m": [
+  0.81,
+  0.045,
+  2.092
+ ],
+ "materials": [
+  "M_WoodDark",
+  "M_WoodWarm",
+  "M_Glass",
+  "M_Gold"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "sağ sürme kapı 0.81x2.09; açılırken +X yönüne 0.78 m kayar"
+}

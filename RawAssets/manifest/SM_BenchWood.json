@@ -1,0 +1,23 @@
+{
+ "name": "SM_BenchWood",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_BenchWood.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_BenchWood.glb",
+ "triangles": 546,
+ "dimensions_m": [
+  1.6,
+  0.364,
+  0.444
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_WoodDark",
+  "M_Paper",
+  "M_SignsProps"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

@@ -1,0 +1,26 @@
+{
+ "name": "SM_CatenaryPole",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_CatenaryPole.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_CatenaryPole.glb",
+ "triangles": 1043,
+ "dimensions_m": [
+  22.8,
+  2.75,
+  7.0
+ ],
+ "materials": [
+  "M_Concrete",
+  "M_SignsProps",
+  "M_MetalPainted",
+  "M_MetalBrushed",
+  "M_Plastic",
+  "M_Rubber",
+  "M_Copper"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

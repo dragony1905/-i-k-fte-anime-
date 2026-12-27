@@ -1,0 +1,241 @@
+#include "Test/KofteSmoke.h"
+#include "Core/KofteAssets.h"
+#include "Core/KofteGameSubsystem.h"
+#include "Core/KofteUserSettings.h"
+#include "Cooking/KofteKitchen.h"
+#include "People/KofteCrowd.h"
+#include "People/KoftePerson.h"
+#include "Player/KofteCharacter.h"
+#include "Player/KofteController.h"
+#include "World/KofteDirector.h"
+#include "World/KofteShop.h"
+#include "World/KofteSky.h"
+#include "World/KofteStreet.h"
+#include "Engine/World.h"
+#include "EngineUtils.h"
+#include "HAL/FileManager.h"
+#include "HAL/PlatformMisc.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
+#include "UnrealClient.h"
+
+using namespace Kofte;
+
+namespace
+{
+template <class T> T* First(UWorld* W) { for (TActorIterator<T> It(W); It; ++It) return *It; return nullptr; }
+
+// Çekim listesi: saat, hava, kamera (plan koordinatı, metre)
+struct FShot { const TCHAR* Name; float Hour, Cloud, Rain; FVec3 From, At; float Fov; };
+const FShot Shots[] = {
+	{TEXT("cadde_gunduz"), 10.5f, 0.3f, 0.0f, {-13.0f, -3.4f, 1.8f}, {3.0f, 5.0f, 2.2f}, 62.0f},
+	{TEXT("dukkan_disari"), 15.0f, 0.25f, 0.0f, {-2.6f, -4.0f, 1.7f}, {0.0f, 6.0f, 1.9f}, 58.0f},
+	{TEXT("dukkan_icerisi"), 13.0f, 0.3f, 0.0f, {-3.9f, 6.5f, 1.9f}, {1.2f, 11.2f, 1.1f}, 78.0f},
+	{TEXT("cadde_aksam"), 18.6f, 0.35f, 0.0f, {-9.0f, -2.6f, 1.8f}, {6.0f, 4.6f, 2.4f}, 62.0f},
+	{TEXT("dukkan_aksam"), 19.4f, 0.3f, 0.0f, {-3.4f, -3.2f, 1.7f}, {0.2f, 6.2f, 1.9f}, 60.0f},
+	{TEXT("yagmur"), 16.5f, 0.95f, 0.8f, {-12.0f, 0.2f, 1.7f}, {4.0f, 4.0f, 1.8f}, 60.0f},
+	{TEXT("kedi_araligi"), 11.0f, 0.3f, 0.0f, {9.0f, 8.0f, 1.6f}, {9.0f, 30.0f, 2.2f}, 60.0f},
+	{TEXT("kus_bakisi"), 14.0f, 0.3f, 0.0f, {-34.0f, -30.0f, 26.0f}, {0.0f, 10.0f, 0.0f}, 55.0f}};
+} // namespace
+
+AKofteSmoke::AKofteSmoke() { PrimaryActorTick.bCanEverTick = true; }
+
+void AKofteSmoke::Check(const TCHAR* Name, bool bOk, const FString& Detail)
+{
+	(bOk ? Passed : Failed)++;
+	UE_LOG(LogKofte, Display, TEXT("DENETIM %s %s %s"), bOk ? TEXT("GECTI") : TEXT("KALDI"), Name, *Detail);
+	Report += FString::Printf(TEXT("%s{\"ad\":\"%s\",\"gecti\":%s,\"ayrinti\":\"%s\"}"), Report.IsEmpty() ? TEXT("") : TEXT(",\n"), Name, bOk ? TEXT("true") : TEXT("false"), *Detail.Replace(TEXT("\""), TEXT("'")));
+}
+
+void AKofteSmoke::Shoot(const TCHAR* Name)
+{
+	const FString Path = FPaths::ProjectSavedDir() / TEXT("KofteSmoke") / FString(Name) + TEXT(".png");
+	Shots.Add(Path);
+	FScreenshotRequest::RequestScreenshot(Path, true, false);
+}
+
+// Bir müşterinin sıradaki satırını hazırlar: her ürün gerçek tezgâh sınıfı üzerinden yapılır
+bool AKofteSmoke::Serve()
+{
+	AKofteController* PC = Cast<AKofteController>(GetWorld()->GetFirstPlayerController());
+	UKofteGameSubsystem* G = UKofteGameSubsystem::Get(this);
+	FGameSim& S = G->Sim();
+	for (const FVisit& V : S.Visits)
+	{
+		const int32 Id = V.Id;
+		if (V.State == EVisitState::Ordering) { S.TakeOrder(Id); return true; }
+		if (V.State == EVisitState::WantsToPay) { if (S.TakePayment(Id) == ECommand::Ok) ++Served; return true; }
+		if (V.State != EVisitState::Waiting) continue;
+		for (const FOrderLine& L : V.Order.Lines)
+		{
+			if (L.bDelivered) continue;
+			const FProductInfo& P = Info(L.Product);
+			if (P.Kind == EItemKind::Drink) { if (S.GrabDrink(L.Product) != ECommand::Ok) return false; }
+			else if (P.Kind == EItemKind::Plate)
+			{
+				PC->OpenKitchen(EKofteBoard::Plate);
+				PC->Kitchen()->StartPlate();
+				for (int32 I = 0; I < 4; ++I) S.PlatePiece(P.KofteGrams / 4.0f, 0.6f);
+				for (size_t T = 0; T < NumToppings; ++T) if (L.Toppings[T] != EAmount::None) S.PlateTopping(ToppingAt(T), ToppingTarget(T, L.Toppings[T], P.ToppingScale));
+				PC->Kitchen()->FinishPlate();
+				PC->SetMode(EKofteMode::Play);
+			}
+			else
+			{
+				PC->OpenKitchen(EKofteBoard::Wrap);
+				PC->Kitchen()->LayLavash();
+				const int32 Lumps = FMath::RoundToInt(P.KofteGrams / 14.0f);
+				for (int32 I = 0; I < Lumps; ++I) S.CookKofte(-9.5f + 19.0f * static_cast<float>(I) / static_cast<float>(Lumps - 1), -1.0f + 1.5f * static_cast<float>(I % 2), 14.0f);
+				for (int32 K = 0; K < 6; ++K) for (float X = -10.0f; X < 10.0f; X += 1.0f) S.Wrap.Spread(X, -2.0f + 0.8f * static_cast<float>(K), X + 1.0f, -2.0f + 0.8f * static_cast<float>(K), 0.6f);
+				for (size_t T = 0; T < NumToppings; ++T)
+				{
+					const EIngredient W = ToppingAt(T);
+					const float Grams = ToppingTarget(T, L.Toppings[T], P.ToppingScale) / 20.0f;
+					if (Grams > 0.0f) for (int32 I = 0; I < 20; ++I) { const float X = -9.5f + static_cast<float>(I); (W == EIngredient::Lemon || W == EIngredient::Pomegranate || W == EIngredient::HotSauce) ? S.CookPour(W, X, 0.5f, Grams) : S.CookSprinkle(W, X, 0.5f, Grams); }
+				}
+				S.Wrap.FoldSides(1.0f);
+				for (int32 I = 0; I < 40; ++I) S.Wrap.Roll(0.026f, 0.0f, 0.62f, 0.05f);
+				PC->Kitchen()->Pack(L.Packaging == EPackaging::Takeaway ? EPackaging::Takeaway : EPackaging::Paper);
+				PC->SetMode(EKofteMode::Play);
+			}
+			for (size_t I = 0; I < S.Tray.size(); ++I) if (S.Deliver(Id, I) == ECommand::Ok) return true;
+			S.TrashTray(0);
+			return false;
+		}
+	}
+	return false;
+}
+
+void AKofteSmoke::Tick(float Dt)
+{
+	Super::Tick(Dt);
+	AKofteController* PC = Cast<AKofteController>(GetWorld()->GetFirstPlayerController());
+	UKofteGameSubsystem* G = UKofteGameSubsystem::Get(this);
+	if (!PC || !G) return;
+	const double Now = GetWorld()->GetRealTimeSeconds();
+	if (Began == 0.0) { Began = StepBegan = Now; IFileManager::Get().MakeDirectory(*(FPaths::ProjectSavedDir() / TEXT("KofteSmoke")), true); }
+	if (Wait > 0) { --Wait; return; }
+	auto Next = [&](int32 Frames) { ++Step; StepBegan = Now; Wait = Frames; };
+	AKofteSky* Sky = First<AKofteSky>(GetWorld());
+	AKofteDirector* Director = First<AKofteDirector>(GetWorld());
+	if (Now - Began > 4200.0) { Check(TEXT("sure"), false, TEXT("test 70 dakikayi asti")); Finish(); return; }
+
+	if (Step == 0) // dünya kuruldu mu
+	{
+		const AKofteStreet* Street = First<AKofteStreet>(GetWorld());
+		const AKofteShop* Shop = First<AKofteShop>(GetWorld());
+		const UKofteAssets* Assets = UKofteAssets::Get(this);
+		Check(TEXT("mahalle"), Street && Street->GetLayout().Items.Num() > 300, Street ? FString::FromInt(Street->GetLayout().Items.Num()) + TEXT(" esya") : TEXT("yok"));
+		Check(TEXT("dukkan"), Shop && Shop->GetLayout().Items.Num() > 60, Shop ? FString::FromInt(Shop->GetLayout().Items.Num()) + TEXT(" esya") : TEXT("yok"));
+		Check(TEXT("eksik_varlik"), Assets && Assets->Missing().Num() == 0, Assets ? FString::Join(Assets->Missing(), TEXT(", ")).Left(900) : TEXT("?"));
+		Check(TEXT("oyuncu"), PC->Hero() != nullptr);
+		PC->SetMode(EKofteMode::Menu);
+		Next(40);
+	}
+	else if (Step == 1) { Shoot(TEXT("ana_menu")); Next(4); }
+	else if (Step == 2)
+	{
+		PC->StartNew();
+		Check(TEXT("yeni_oyun"), G->HasGame() && G->IsRunning());
+		Next(60);
+	}
+	else if (Step < 3 + static_cast<int32>(UE_ARRAY_COUNT(::Shots)) * 2) // sabit açılardan çekimler
+	{
+		const int32 K = (Step - 3) / 2;
+		const FShot& X = ::Shots[K];
+		if ((Step - 3) % 2 == 0)
+		{
+			Sky->Freeze(X.Hour, X.Cloud, X.Rain);
+			Director->Shot(KofteUE::ToUE(X.From), KofteUE::ToUE(X.At), X.Fov);
+			PC->SetViewTarget(Director);
+			Next(24);
+		}
+		else { Shoot(X.Name); Next(4); }
+	}
+	else
+	{
+		const int32 K = Step - 3 - static_cast<int32>(UE_ARRAY_COUNT(::Shots)) * 2;
+		FGameSim& S = G->Sim();
+		if (K == 0) { Director->Release(); Sky->Unfreeze(); PC->SetViewTarget(PC->GetPawn()); G->Speed = 1.0f; Shoot(TEXT("oyuncu_arkadan")); Next(4); }
+		else if (K == 1) // sabah hazırlığı: malzeme siparişi ve açılış
+		{
+			while (S.Clock.Hour() < 8.0f) S.Tick(0.1f);
+			Check(TEXT("dukkan_acildi"), S.OpenShop());
+			Next(2);
+		}
+		else if (K == 2) // bir iş gününü gerçek sınıflarla oyna
+		{
+			for (int32 I = 0; I < 40; ++I) { S.Tick(0.1f); Serve(); }
+			G->Flush();
+			if (Served == 3 && !ShotServe) { ShotServe = true; Shoot(TEXT("servis")); Wait = 3; }
+			if (S.Phase() == EDayPhase::Night)
+			{
+				Check(TEXT("musteri_servisi"), Served >= 6, FString::FromInt(Served) + TEXT(" musteri"));
+				Check(TEXT("satis"), S.Today.Get(ELedger::Sales) > 0, KofteUE::Yen(S.Today.Get(ELedger::Sales)).Replace(TEXT("\u00A5"), TEXT("yen")));
+				Next(2);
+			}
+			else if (Now - StepBegan > 1500.0) { Check(TEXT("gun_tamamlandi"), false, TEXT("sure asimi")); Next(2); }
+		}
+		else if (K == 3)
+		{
+			PC->OpenKitchen(EKofteBoard::Wrap);
+			PC->Kitchen()->LayLavash();
+			for (int32 I = 0; I < 7; ++I) S.CookKofte(-9.0f + 3.0f * static_cast<float>(I), 0.0f, 15.0f);
+			for (float Y = -2.0f; Y <= 2.0f; Y += 0.8f) for (float X = -10.0f; X < 10.0f; X += 1.0f) S.Wrap.Spread(X, Y, X + 1.0f, Y, 0.6f);
+			PC->Kitchen()->SetTool(EKofteTool::Lettuce);
+			Next(40);
+		}
+		else if (K == 4) // dokunma yolu: ekrandaki nokta -> tahta -> çekirdek
+		{
+			int32 W = 0, H = 0;
+			PC->GetViewportSize(W, H);
+			const float Before = S.Wrap.GramsOf(EIngredient::Lettuce);
+			PC->Kitchen()->PointerDown(FVector2D(W * 0.5, H * 0.5));
+			for (int32 I = 0; I < 12; ++I) PC->Kitchen()->Tick(0.05f);
+			PC->Kitchen()->PointerUp();
+			Check(TEXT("tezgah_dokunma"), W > 0 && S.Wrap.GramsOf(EIngredient::Lettuce) > Before + 3.0f, FString::Printf(TEXT("%dx%d ekran, %.1f g marul"), W, H, S.Wrap.GramsOf(EIngredient::Lettuce) - Before));
+			Next(6);
+		}
+		else if (K == 5) { Shoot(TEXT("tezgah")); Next(4); }
+		else if (K == 6) { PC->Kitchen()->Discard(); PC->OpenPhone(1); Next(30); }
+		else if (K == 7) { Shoot(TEXT("telefon")); Next(4); }
+		else if (K == 8)
+		{
+			PC->SetMode(EKofteMode::Play);
+			const uint64 A = S.StateHash();
+			const bool bSaved = G->SaveGame(), bLoaded = G->LoadGame();
+			Check(TEXT("kayit_yukleme"), bSaved && bLoaded && G->Sim().StateHash() == A);
+			Next(4);
+		}
+		else if (K == 9)
+		{
+			PC->EndDay();
+			Check(TEXT("gun_ozeti"), PC->Mode() == EKofteMode::Summary && !G->Sim().History.empty());
+			Next(30);
+		}
+		else if (K == 10) { Shoot(TEXT("gun_ozeti")); Next(4); }
+		else if (K == 11)
+		{
+			PC->NextMorning();
+			Check(TEXT("yeni_sabah"), PC->Mode() == EKofteMode::Play && G->Sim().Clock.Day == 2);
+			const AKofteCrowd* Crowd = First<AKofteCrowd>(GetWorld());
+			int32 Alive = 0;
+			for (const AKoftePerson* P : Crowd->People()) Alive += P && P->Key >= 0 ? 1 : 0;
+			Check(TEXT("kalabalik"), Crowd->People().Num() > 3, FString::Printf(TEXT("%d aktor, %d etkin"), Crowd->People().Num(), Alive));
+			Next(10);
+		}
+		else Finish();
+	}
+}
+
+void AKofteSmoke::Finish()
+{
+	int32 Written = 0;
+	for (const FString& P : Shots) Written += IFileManager::Get().FileSize(*P) > 10000 ? 1 : 0;
+	Check(TEXT("ekran_goruntuleri"), Written == Shots.Num(), FString::Printf(TEXT("%d/%d"), Written, Shots.Num()));
+	const FString Json = FString::Printf(TEXT("{\"gecen\":%d,\"kalan\":%d,\"sure_sn\":%.0f,\"denetimler\":[\n%s\n]}\n"), Passed, Failed, GetWorld()->GetRealTimeSeconds() - Began, *Report);
+	FFileHelper::SaveStringToFile(Json, *(FPaths::ProjectSavedDir() / TEXT("KofteSmoke/sonuc.json")), FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
+	UE_LOG(LogKofte, Display, TEXT("KOFTE DUMAN TESTI: %d gecti, %d kaldi"), Passed, Failed);
+	SetActorTickEnabled(false);
+	FPlatformMisc::RequestExitWithStatus(false, Failed ? 1 : 0);
+}

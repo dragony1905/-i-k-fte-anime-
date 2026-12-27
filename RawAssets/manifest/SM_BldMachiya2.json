@@ -1,0 +1,140 @@
+{
+ "name": "SM_BldMachiya2",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_BldMachiya2.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_BldMachiya2.glb",
+ "triangles": 7778,
+ "dimensions_m": [
+  9.47,
+  10.205,
+  7.519
+ ],
+ "materials": [
+  "M_WoodDark",
+  "M_StonePaving",
+  "M_PaperGlow",
+  "M_SignsStreetGlow",
+  "M_WoodWarm",
+  "M_SignsStreet",
+  "M_Plastic",
+  "M_Rubber",
+  "M_Paper",
+  "M_Plaster",
+  "M_Concrete",
+  "M_RoofTile",
+  "M_MetalPainted",
+  "M_Chrome",
+  "M_Emissive",
+  "M_GlassDark"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "Tools/Blender/env_buildings.py",
+ "note": "mahalle binası",
+ "sockets": [
+  {
+   "mesh": "SM_ACUnit",
+   "at": [
+    4.44,
+    -0.4,
+    0.06
+   ],
+   "yaw": 90,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_ElecMeter",
+   "at": [
+    4.2,
+    2.4,
+    1.65
+   ],
+   "yaw": 90,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_GasMeter",
+   "at": [
+    4.2,
+    2.95,
+    0.55
+   ],
+   "yaw": 90,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_ACUnit",
+   "at": [
+    -4.44,
+    -2.7,
+    0.06
+   ],
+   "yaw": 270,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_PotPlantB",
+   "at": [
+    -1.25,
+    -4.54,
+    0.0
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_PotPlantD",
+   "at": [
+    1.13,
+    -4.5,
+    0.0
+   ],
+   "yaw": 40,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_PotPlantA",
+   "at": [
+    3.85,
+    -4.5,
+    0.0
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  }
+ ],
+ "lamps": [
+  {
+   "type": "lantern",
+   "at": [
+    1.02,
+    -4.62,
+    2.02
+   ],
+   "color": "#FFC37A",
+   "radius_m": 4.5,
+   "power": 0.6
+  }
+ ],
+ "drop": [
+  4.47,
+  -3.0,
+  4.75
+ ],
+ "collision_boxes": [
+  {
+   "at": [
+    0,
+    0,
+    2.56
+   ],
+   "size": [
+    8.4,
+    8.4,
+    5.12
+   ],
+   "yaw": 0.0
+  }
+ ]
+}

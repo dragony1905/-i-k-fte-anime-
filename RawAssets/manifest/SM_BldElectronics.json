@@ -1,0 +1,184 @@
+{
+ "name": "SM_BldElectronics",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_BldElectronics.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_BldElectronics.glb",
+ "triangles": 4475,
+ "dimensions_m": [
+  7.32,
+  8.894,
+  8.2
+ ],
+ "materials": [
+  "M_Plaster",
+  "M_MetalPainted",
+  "M_Glass",
+  "M_Chrome",
+  "M_TileFloor",
+  "M_WoodDark",
+  "M_WoodWarm",
+  "M_Plastic",
+  "M_SignsStreetGlow",
+  "M_Paper",
+  "M_Emissive",
+  "M_SignsStreet",
+  "M_Fabric",
+  "M_Rubber",
+  "M_MetalCorrugated",
+  "M_Concrete",
+  "M_GlassDark"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "Tools/Blender/env_buildings.py",
+ "note": "mahalle binası",
+ "sockets": [
+  {
+   "mesh": "SM_ACUnit",
+   "at": [
+    3.44,
+    -0.55,
+    0.06
+   ],
+   "yaw": 90,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_ACUnit",
+   "at": [
+    3.44,
+    -0.25,
+    3.0
+   ],
+   "yaw": 90,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_ElecMeter",
+   "at": [
+    3.2,
+    2.25,
+    1.65
+   ],
+   "yaw": 90,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_GasMeter",
+   "at": [
+    3.2,
+    2.8,
+    0.55
+   ],
+   "yaw": 90,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_ACUnit",
+   "at": [
+    -3.44,
+    -2.05,
+    0.06
+   ],
+   "yaw": 270,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_BoxCardboard",
+   "at": [
+    -2.45,
+    -4.21,
+    0.0
+   ],
+   "yaw": 10,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_PotPlantA",
+   "at": [
+    0.58,
+    -4.15,
+    0.0
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_Scooter",
+   "at": [
+    -1.45,
+    -4.4,
+    0.0
+   ],
+   "yaw": 86,
+   "scale": 1.0
+  }
+ ],
+ "lamps": [
+  {
+   "type": "interior",
+   "at": [
+    1.3,
+    -3.15,
+    2.29
+   ],
+   "color": "#FFF6DC",
+   "radius_m": 5.0,
+   "power": 0.9
+  },
+  {
+   "type": "window",
+   "at": [
+    0.0,
+    -4.75,
+    2.25
+   ],
+   "color": "#FFDC9A",
+   "radius_m": 5.0,
+   "power": 0.7
+  },
+  {
+   "type": "window",
+   "at": [
+    1.8,
+    -4.15,
+    1.5
+   ],
+   "color": "#D9ECFF",
+   "radius_m": 3.0,
+   "power": 0.5
+  },
+  {
+   "type": "sign",
+   "at": [
+    0.0,
+    -5.05,
+    3.7
+   ],
+   "color": "#FFF0C4",
+   "radius_m": 5.5,
+   "power": 0.7
+  }
+ ],
+ "drop": [
+  -3.47,
+  -2.95,
+  5.08
+ ],
+ "collision_boxes": [
+  {
+   "at": [
+    0,
+    0,
+    2.725
+   ],
+   "size": [
+    6.4,
+    7.7,
+    5.45
+   ],
+   "yaw": 0.0
+  }
+ ]
+}

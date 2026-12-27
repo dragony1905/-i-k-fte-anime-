@@ -1,0 +1,22 @@
+{
+ "name": "SM_BenchOutdoor",
+ "category": "Shop",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Shop/SM_BenchOutdoor.fbx",
+ "glb": "RawAssets/Meshes/Shop/SM_BenchOutdoor.glb",
+ "triangles": 472,
+ "dimensions_m": [
+  1.35,
+  0.433,
+  0.43
+ ],
+ "materials": [
+  "M_WoodDark",
+  "M_Fabric",
+  "M_Kilim"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "dış bank 1.35x0.40x0.42, kırmızı örtü ve kilim yolluk"
+}

@@ -1,0 +1,22 @@
+{
+ "name": "SM_TrayKofte",
+ "category": "Kitchen",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Kitchen/SM_TrayKofte.fbx",
+ "glb": "RawAssets/Meshes/Kitchen/SM_TrayKofte.glb",
+ "triangles": 3052,
+ "dimensions_m": [
+  0.3,
+  0.193,
+  0.138
+ ],
+ "materials": [
+  "M_MetalBrushed",
+  "M_CigKofte",
+  "M_Lettuce"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "GN 1/3 tepsi, sıkılmış çiğ köfte dolu"
+}

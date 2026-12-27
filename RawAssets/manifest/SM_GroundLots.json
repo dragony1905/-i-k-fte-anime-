@@ -1,0 +1,91 @@
+{
+ "name": "SM_GroundLots",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_GroundLots.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_GroundLots.glb",
+ "triangles": 1020,
+ "dimensions_m": [
+  92.0,
+  44.6,
+  3.22
+ ],
+ "materials": [
+  "M_Concrete",
+  "M_Asphalt",
+  "M_StonePaving",
+  "M_Gravel",
+  "M_Soil",
+  "M_Grass",
+  "M_Sidewalk",
+  "M_RoadPaint",
+  "M_MetalPainted",
+  "M_MetalCorrugated",
+  "M_SignsStreet"
+ ],
+ "collisions": 4,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "Tools/Blender/env_ground.py",
+ "note": "mahalle zemini",
+ "sockets": [],
+ "lamps": [],
+ "collision_boxes": [
+  {
+   "at": [
+    -36.15,
+    11.1,
+    -0.08
+   ],
+   "size": [
+    19.7,
+    22.4,
+    0.4
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    -5.26,
+    11.1,
+    -0.08
+   ],
+   "size": [
+    24.88,
+    22.4,
+    0.4
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    28.41,
+    5.25,
+    -0.08
+   ],
+   "size": [
+    35.18,
+    10.7,
+    0.4
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    0.0,
+    -16.4,
+    -0.08
+   ],
+   "size": [
+    92.0,
+    11.8,
+    0.4
+   ],
+   "yaw": 0.0
+  }
+ ],
+ "world_at": [
+  0.0,
+  5.3,
+  0
+ ]
+}

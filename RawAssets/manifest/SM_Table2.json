@@ -1,0 +1,23 @@
+{
+ "name": "SM_Table2",
+ "category": "Shop",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Shop/SM_Table2.fbx",
+ "glb": "RawAssets/Meshes/Shop/SM_Table2.glb",
+ "triangles": 494,
+ "dimensions_m": [
+  0.7,
+  0.7,
+  0.743
+ ],
+ "materials": [
+  "M_WoodCounter",
+  "M_TileIznik",
+  "M_Gold",
+  "M_WoodDark"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "iki kişilik masa 0.70x0.70x0.74; ortada çini kakma"
+}
