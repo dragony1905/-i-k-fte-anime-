@@ -12,6 +12,7 @@ public:
 	SLATE_BEGIN_ARGS(SKofteMenu) {}
 	SLATE_END_ARGS()
 	void Construct(const FArguments& A, AKofteController* InPC);
+	virtual int32 OnPaint(const FPaintArgs& Args, const FGeometry& G, const FSlateRect& Clip, FSlateWindowElementList& Out, int32 Layer, const FWidgetStyle& Style, bool bEnabled) const override;
 
 private:
 	TSharedRef<SWidget> Title();

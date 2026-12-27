@@ -8,6 +8,6 @@ public class CigKofteciSimulatorEditor : ModuleRules
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 		PublicIncludePaths.Add(ModuleDirectory);
 		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "CigKofteciSimulator" });
-		PrivateDependencyModuleNames.AddRange(new string[] { "UnrealEd", "AssetTools", "AssetRegistry", "Json", "PhysicsCore", "MaterialEditor", "AudioEditor", "RenderCore", "ImageCore", "MeshDescription", "StaticMeshDescription", "Slate", "SlateCore", "InputCore" });
+		PrivateDependencyModuleNames.AddRange(new string[] { "UnrealEd", "AssetTools", "AssetRegistry", "Json", "PhysicsCore", "MaterialEditor", "AudioEditor", "RenderCore", "ImageCore", "MeshDescription", "StaticMeshDescription", "MeshUtilitiesCommon", "MeshReductionInterface", "Slate", "SlateCore", "InputCore" });
 	}
 }

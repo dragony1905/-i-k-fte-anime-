@@ -91,7 +91,7 @@ void AKofteSky::BeginPlay()
 	P.bOverride_VignetteIntensity = true;
 	P.VignetteIntensity = 0.22f;
 	P.bOverride_ColorSaturation = true;
-	P.ColorSaturation = FVector4(1.08, 1.08, 1.08, 1.0);
+	P.ColorSaturation = FVector4(1.12, 1.12, 1.12, 1.0);
 	P.bOverride_ColorContrast = true;
 	P.ColorContrast = FVector4(1.03, 1.03, 1.03, 1.0);
 	P.bOverride_AmbientOcclusionIntensity = true;
@@ -144,8 +144,8 @@ void AKofteSky::Tick(float Dt)
 		{-12.0f, {0.006f, 0.010f, 0.034f}, {0.030f, 0.038f, 0.090f}, {0.045f, 0.052f, 0.085f}, {0.014f, 0.017f, 0.034f}, 1.55f},
 		{-6.0f, {0.040f, 0.045f, 0.145f}, {0.36f, 0.17f, 0.27f}, {0.30f, 0.15f, 0.23f}, {0.075f, 0.055f, 0.13f}, 1.05f},
 		{-0.5f, {0.115f, 0.140f, 0.40f}, {0.95f, 0.42f, 0.27f}, {1.00f, 0.55f, 0.42f}, {0.38f, 0.24f, 0.40f}, 0.35f},
-		{7.0f, {0.105f, 0.220f, 0.56f}, {0.88f, 0.66f, 0.50f}, {1.00f, 0.84f, 0.68f}, {0.50f, 0.45f, 0.60f}, 0.05f},
-		{20.0f, {0.075f, 0.235f, 0.62f}, {0.47f, 0.70f, 0.93f}, {1.00f, 1.00f, 1.00f}, {0.50f, 0.60f, 0.78f}, -0.12f}};
+		{7.0f, {0.105f, 0.220f, 0.56f}, {0.88f, 0.66f, 0.50f}, {1.00f, 0.84f, 0.68f}, {0.50f, 0.45f, 0.60f}, 0.16f},
+		{20.0f, {0.075f, 0.235f, 0.62f}, {0.47f, 0.70f, 0.93f}, {1.00f, 1.00f, 1.00f}, {0.50f, 0.60f, 0.78f}, 0.10f}};
 	int32 K = 0;
 	while (K < 3 && S.AltitudeDeg > Keys[K + 1].Alt) ++K;
 	const float U = FMath::SmoothStep(Keys[K].Alt, Keys[K + 1].Alt, S.AltitudeDeg);

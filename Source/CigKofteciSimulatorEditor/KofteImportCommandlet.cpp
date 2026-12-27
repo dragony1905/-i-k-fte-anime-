@@ -22,14 +22,18 @@
 #include "GameFramework/WorldSettings.h"
 #include "HAL/FileManager.h"
 #include "HAL/IConsoleManager.h"
+#include "IMeshReductionInterfaces.h"
+#include "IMeshReductionManagerModule.h"
 #include "Materials/MaterialInterface.h"
 #include "Misc/FileHelper.h"
 #include "Misc/PackageName.h"
 #include "Misc/Paths.h"
+#include "OverlappingCorners.h"
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
 #include "Sound/SoundWave.h"
 #include "StaticMeshAttributes.h"
+#include "StaticMeshOperations.h"
 #include "UObject/SavePackage.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogKofteImport, Display, All);
@@ -153,60 +157,94 @@ void AssignMaterials(UStaticMesh* Mesh, FKofteMaterials& Mats)
 	}
 }
 
+// Uzaktan görünen sade modeller. Bölümler birleşmeden önce üretilir: sadeleştirici malzeme sınırlarını ancak o zaman korur.
+void AddLods(UStaticMesh* Mesh, int32 Triangles)
+{
+	static const float Keep[3] = {0.5f, 0.22f, 0.08f}, Screen[3] = {0.45f, 0.20f, 0.075f};
+	IMeshReduction* Reduction = FModuleManager::Get().LoadModuleChecked<IMeshReductionManagerModule>("MeshReductionInterface").GetStaticMeshReductionInterface();
+	if (!Reduction) { Fail(TEXT("Model sadeleştirici yok")); return; }
+	const FMeshDescription Base = *Mesh->GetMeshDescription(0); // kopya: kaynak model dizisi büyüyünce işaretçi değişir
+	FOverlappingCorners Corners;
+	FStaticMeshOperations::FindOverlappingCorners(Corners, Base, UE_THRESH_POINTS_ARE_SAME);
+	Mesh->SetAutoComputeLODScreenSize(false);
+	Mesh->GetSourceModel(0).ScreenSize.Default = 1.0f;
+	for (int32 I = 0; I < 3 && Triangles * Keep[I] >= 150.0f; ++I)
+	{
+		FMeshDescription Out;
+		FStaticMeshAttributes(Out).Register();
+		FMeshReductionSettings S;
+		S.PercentTriangles = Keep[I];
+		float Deviation = 0.0f;
+		Reduction->ReduceMeshDescription(Out, Deviation, Base, Corners, S);
+		if (Out.Triangles().Num() == 0) break;
+		FStaticMeshSourceModel& Model = Mesh->AddSourceModel();
+		Model.BuildSettings = Mesh->GetSourceModel(0).BuildSettings;
+		Model.ScreenSize.Default = Screen[I];
+		Mesh->CreateMeshDescription(I + 1, MoveTemp(Out));
+		Mesh->CommitMeshDescription(I + 1);
+	}
+}
+
 // Opak yüzeyleri tek bölümde toplar: çizim çağrısı sayısı düşer (telefonda en pahalı kalem).
 // Malzeme rengi köşe rengine; doku dilimi, pürüz, metal, normal gücü ve ıslaklık 1-3. UV kanallarına yazılır.
 void MergeOpaque(UStaticMesh* Mesh, const FKofteMaterials& Mats)
 {
-	FMeshDescription* D = Mesh->GetMeshDescription(0);
-	if (!D) return;
-	FStaticMeshAttributes A(*D);
-	TPolygonGroupAttributesRef<FName> Slots = A.GetPolygonGroupMaterialSlotNames();
-	TArray<FPolygonGroupID> Groups;
 	int32 Count[2] = {0, 0};
-	for (const FPolygonGroupID G : D->PolygonGroups().GetElementIDs())
 	{
-		Groups.Add(G);
-		if (const FKofteSurface* S = Mats.Surfaces.Find(Slots[G].ToString())) ++Count[S->bTwoSided];
+		const FMeshDescription* D = Mesh->GetMeshDescription(0);
+		FStaticMeshConstAttributes A(*D);
+		for (const FPolygonGroupID G : D->PolygonGroups().GetElementIDs()) if (const FKofteSurface* S = Mats.Surfaces.Find(A.GetPolygonGroupMaterialSlotNames()[G].ToString())) ++Count[S->bTwoSided];
 	}
-	if (Count[0] < 2 && Count[1] < 2) return;
-	TVertexInstanceAttributesRef<FVector2f> Uv = A.GetVertexInstanceUVs();
-	TVertexInstanceAttributesRef<FVector4f> Colour = A.GetVertexInstanceColors();
-	Uv.SetNumChannels(4);
-	FPolygonGroupID Target[2] = {FPolygonGroupID(INDEX_NONE), FPolygonGroupID(INDEX_NONE)};
-	TBitArray<> Done(false, D->VertexInstances().GetArraySize());
-	for (const FPolygonGroupID G : Groups)
-	{
-		const FKofteSurface* S = Mats.Surfaces.Find(Slots[G].ToString());
-		if (!S || Count[S->bTwoSided] < 2) continue;
-		const FVector3f Tint(FMath::Pow(S->Base.R, 1.0f / 2.2f), FMath::Pow(S->Base.G, 1.0f / 2.2f), FMath::Pow(S->Base.B, 1.0f / 2.2f));
-		for (const FTriangleID T : D->GetPolygonGroupTriangles(G)) for (const FVertexInstanceID V : D->GetTriangleVertexInstances(T))
-		{
-			if (Done[V.GetValue()]) continue;
-			Done[V.GetValue()] = true;
-			Uv.Set(V, 1, FVector2f(static_cast<float>(S->Slice), S->Rough));
-			Uv.Set(V, 2, FVector2f(S->Metal, S->Normal));
-			Uv.Set(V, 3, FVector2f(S->Wet, 0.0f));
-			// Köşe rengi model tanımında doğrusal durur, çizim verisinde sRGB bayttır; malzeme baytı 2.2 üssüyle açar
-			const FColor Old = S->bVertexColor ? FLinearColor(Colour[V]).ToFColorSRGB() : FColor::White;
-			const FColor New(static_cast<uint8>(FMath::RoundToInt32(Old.R * Tint.X)), static_cast<uint8>(FMath::RoundToInt32(Old.G * Tint.Y)), static_cast<uint8>(FMath::RoundToInt32(Old.B * Tint.Z)), 255);
-			Colour[V] = FVector4f(FLinearColor(New));
-		}
-		FPolygonGroupID& To = Target[S->bTwoSided];
-		if (To == INDEX_NONE) To = G;
-		else D->TransferPolygonGroup(G, To);
-	}
-	for (int32 K = 0; K < 2; ++K) if (Target[K] != INDEX_NONE) Slots[Target[K]] = FName(KofteImport::Merged(K == 1));
 	TArray<FStaticMaterial> Materials;
 	Mesh->GetSectionInfoMap().Clear();
 	Mesh->GetOriginalSectionInfoMap().Clear();
-	for (const FPolygonGroupID G : D->PolygonGroups().GetElementIDs())
+	for (int32 Lod = 0; Lod < Mesh->GetNumSourceModels(); ++Lod)
 	{
-		Mesh->GetSectionInfoMap().Set(0, Materials.Num(), FMeshSectionInfo(Materials.Num()));
-		Materials.Emplace(Mats.Find(Slots[G].ToString()), Slots[G], Slots[G]);
+		FMeshDescription* D = Mesh->GetMeshDescription(Lod);
+		FStaticMeshAttributes A(*D);
+		TPolygonGroupAttributesRef<FName> Slots = A.GetPolygonGroupMaterialSlotNames();
+		TVertexInstanceAttributesRef<FVector2f> Uv = A.GetVertexInstanceUVs();
+		TVertexInstanceAttributesRef<FVector4f> Colour = A.GetVertexInstanceColors();
+		if (Count[0] > 1 || Count[1] > 1) Uv.SetNumChannels(4);
+		TArray<FPolygonGroupID> Groups;
+		for (const FPolygonGroupID G : D->PolygonGroups().GetElementIDs()) Groups.Add(G);
+		FPolygonGroupID Target[2] = {FPolygonGroupID(INDEX_NONE), FPolygonGroupID(INDEX_NONE)};
+		TBitArray<> Done(false, D->VertexInstances().GetArraySize());
+		for (const FPolygonGroupID G : Groups)
+		{
+			if (D->GetNumPolygonGroupTriangles(G) == 0) { D->DeletePolygonGroup(G); continue; }
+			const FKofteSurface* S = Mats.Surfaces.Find(Slots[G].ToString());
+			if (!S || Count[S->bTwoSided] < 2) continue;
+			const FVector3f Tint(FMath::Pow(S->Base.R, 1.0f / 2.2f), FMath::Pow(S->Base.G, 1.0f / 2.2f), FMath::Pow(S->Base.B, 1.0f / 2.2f));
+			for (const FTriangleID T : D->GetPolygonGroupTriangles(G)) for (const FVertexInstanceID V : D->GetTriangleVertexInstances(T))
+			{
+				if (Done[V.GetValue()]) continue;
+				Done[V.GetValue()] = true;
+				Uv.Set(V, 1, FVector2f(static_cast<float>(S->Slice), S->Rough));
+				Uv.Set(V, 2, FVector2f(S->Metal, S->Normal));
+				Uv.Set(V, 3, FVector2f(S->Wet, 0.0f));
+				// Köşe rengi model tanımında doğrusal durur, çizim verisinde sRGB bayttır; malzeme baytı 2.2 üssüyle açar
+				const FColor Old = S->bVertexColor ? FLinearColor(Colour[V]).ToFColorSRGB() : FColor::White;
+				const FColor New(static_cast<uint8>(FMath::RoundToInt32(Old.R * Tint.X)), static_cast<uint8>(FMath::RoundToInt32(Old.G * Tint.Y)), static_cast<uint8>(FMath::RoundToInt32(Old.B * Tint.Z)), 255);
+				Colour[V] = FVector4f(FLinearColor(New));
+			}
+			FPolygonGroupID& To = Target[S->bTwoSided];
+			if (To == INDEX_NONE) To = G;
+			else D->TransferPolygonGroup(G, To);
+		}
+		for (int32 K = 0; K < 2; ++K) if (Target[K] != INDEX_NONE) Slots[Target[K]] = FName(KofteImport::Merged(K == 1));
+		// bölüm -> malzeme eşlemesi: sade modellerde bazı bölümler hiç kalmayabilir
+		int32 Section = 0;
+		for (const FPolygonGroupID G : D->PolygonGroups().GetElementIDs())
+		{
+			int32 Slot = Materials.IndexOfByPredicate([&](const FStaticMaterial& M) { return M.ImportedMaterialSlotName == Slots[G]; });
+			if (Slot == INDEX_NONE) Slot = Materials.Emplace(Mats.Find(Slots[G].ToString()), Slots[G], Slots[G]);
+			Mesh->GetSectionInfoMap().Set(Lod, Section++, FMeshSectionInfo(Slot));
+		}
+		Mesh->CommitMeshDescription(Lod);
 	}
 	Mesh->GetOriginalSectionInfoMap().CopyFrom(Mesh->GetSectionInfoMap());
 	Mesh->SetStaticMaterials(Materials);
-	Mesh->CommitMeshDescription(0);
 }
 
 void Meshes(const FString& Raw, FKofteMaterials& Mats)
@@ -231,18 +269,21 @@ void Meshes(const FString& Raw, FKofteMaterials& Mats)
 		UStaticMesh* M = Import<UStaticMesh>(F, TEXT("Meshes"), Name, File, F->ImportUI);
 		if (!M) continue;
 		Before += M->GetStaticMaterials().Num();
+		const int32 Tris = M->GetMeshDescription(0)->Triangles().Num();
+		if (Tris > 600 && !Name.StartsWith(TEXT("SM_Ground")) && !Name.StartsWith(TEXT("SM_Shop"))) AddLods(M, Tris); // yer ve dükkân hep yakındır
 		MergeOpaque(M, Mats);
 		AssignMaterials(M, Mats);
 		After += M->GetStaticMaterials().Num();
-		const int32 Tris = M->GetNumTriangles(0);
 		Triangles += Tris;
 		bool bOpaque = true;
 		for (const FStaticMaterial& S : M->GetStaticMaterials()) bOpaque &= S.MaterialInterface && S.MaterialInterface->GetBlendMode() == BLEND_Opaque;
-		// PC'de Nanite; Nanite olmayan cihazlarda motorun ürettiği LOD'lar
+		// PC'de Nanite; Nanite olmayan cihazlar modelin aslını ve yukarıdaki sade modelleri kullanır
 		FMeshNaniteSettings N = M->GetNaniteSettings();
 		N.bEnabled = bOpaque && Tris > 400;
+		N.FallbackTarget = ENaniteFallbackTarget::PercentTriangles;
+		N.FallbackPercentTriangles = 1.0f;
+		N.FallbackRelativeError = 0.0f;
 		M->SetNaniteSettings(N);
-		if (Tris > 600) M->SetLODGroup(M->GetBounds().SphereRadius > 250.0 ? "LargeProp" : "SmallProp", false);
 		M->bAllowCPUAccess = false;
 		M->PostEditChange();
 		Save(M);

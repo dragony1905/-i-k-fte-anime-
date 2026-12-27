@@ -122,7 +122,7 @@ float2 side_ = min(WP.xy - float2(-4600.0, -4400.0), float2(4600.0, 1700.0) - WP
 float edge_ = saturate(min(min(side_.x, side_.y), 790.0 - WP.z) / 140.0);
 float open_ = saturate(VSky.a + dot(VSky.rgb - 0.5, RN * float3(1.0, -1.0, 1.0)));
 float sky_ = lerp(lerp(1.0, open_, edge_ * Vol), lerp(0.62, 0.20, deep_), in_);
-float3 fill_ = Room.rgb * in_ * (0.80 + 0.20 * RN.z) + VLamp.rgb * (1.91 * LampOn * edge_ * (1.0 - raw_) * (0.72 + 0.28 * RN.z));
+float3 fill_ = Room.rgb * in_ * (0.80 + 0.20 * RN.z) + VLamp.rgb * (1.20 * LampOn * edge_ * (1.0 - raw_) * (0.72 + 0.28 * RN.z));
 )");
 
 TArray<FIn> RoomInputs(FGraph& G, UVolumeTexture* Sky, UVolumeTexture* Lamp, UMaterialExpression* Wp, UMaterialExpression* Normal)
