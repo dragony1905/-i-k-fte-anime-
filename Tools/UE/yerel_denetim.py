@@ -83,11 +83,16 @@ UE_IS_ENGINE_MODULE=0 UE_VALIDATE_FORMAT_STRINGS=1 UE_VALIDATE_INTERNAL_API=0 UE
 UE_ENABLE_ICU=1 WITH_CHAOS_VISUAL_DEBUGGER=1 WITH_AUTOMATION_WORKER=1 WITH_MGPU=1 PLATFORM_MAX_NUM_TLS_SLOTS=1024 PLATFORM_MAX_NUM_THREADS_WITH_TLS_SLOTS=512 WITH_VMTUNE=0 WITH_SUPERLUMINAL_PROFILER=0 WITH_TRANSACTIONAL_MEMORY=0 USE_NETWORK_PROFILER=1 WITH_UMG_EDITOR=1 WITH_STATETREE_DEBUGGER=0""".split()
 
 
-def rsp(mods, name):
+# Paketlenen oyun (Shipping, düzenleyicisiz): yalnızca düzenleyicide var olan üyelerin kullanımı burada yakalanır
+GAME = dict(IS_MONOLITHIC=1, UE_EDITOR=0, WITH_EDITOR=0, WITH_EDITORONLY_DATA=0, WITH_UNREAL_DEVELOPER_TOOLS=0, WITH_UNREAL_TARGET_DEVELOPER_TOOLS=0, WITH_TESTS=0, WITH_DEV_AUTOMATION_TESTS=0, WITH_PERF_AUTOMATION_TESTS=0,
+            WITH_HOT_RELOAD=0, WITH_IOSTORE_IN_EDITOR=0, UE_BUILD_DEVELOPMENT=0, UE_BUILD_SHIPPING=1, UE_TRACE_ENABLED=0, UBT_COMPILED_TARGET="Game", UE_TARGET_NAME="CigKofteciSimulator", WITH_CHAOS_VISUAL_DEBUGGER=0, WITH_AUTOMATION_WORKER=0, WITH_UMG_EDITOR=0)
+
+
+def rsp(mods, name, game=False):
     editor = name.endswith("Editor")
     inc, api = [], []
     for n, m in sorted(mods.items()):
-        api += [f"-D{n.upper()}_API=" + ("" if "/Engine/" in m["dir"] else "DLLEXPORT" if n == name else "DLLIMPORT"), f"-D{n.upper()}_NON_ATTRIBUTED_API="]
+        api += [f"-D{n.upper()}_API=" + ("" if game or "/Engine/" in m["dir"] else "DLLEXPORT" if n == name else "DLLIMPORT"), f"-D{n.upper()}_NON_ATTRIBUTED_API="]
         dev = "/Source/Developer" in m["dir"] or "/Source/Editor" in m["dir"]
         if dev and not editor and n not in ("TargetPlatform", "TextureBuildUtilities", "DerivedDataCache", "DesktopPlatform", "DeveloperToolSettings", "AssetTools", "AnimationDataController", "MeshBuilder", "ToolMenus", "ToolWidgets", "UnrealEd", "EditorSubsystem"):
             continue
@@ -101,13 +106,16 @@ def rsp(mods, name):
     if editor:
         inc.append(mods["CigKofteciSimulator"]["dir"])
         inc += [E + "/Source/Editor", E + "/Source/Developer"]
-    f = f"{OUT}/{name}.rsp"
+    f = f"{OUT}/{name}{'.oyun' if game else ''}.rsp"
+    defs = DEFS if not game else [d for d in DEFS if d.split("=")[0] not in GAME] + [f"{k}={v}" for k, v in GAME.items()]
     flags = ["-std=c++20", "-fsyntax-only", "-fno-rtti", "-fno-exceptions", "-fms-extensions", "-fsigned-char", "-fno-delete-null-pointer-checks", "-Wall", "-Wno-everything" if False else "-Wshadow",
              "-Wno-unused-local-typedef", "-Wno-switch", "-Wno-unknown-pragmas", "-Wno-unknown-warning-option", "-Wno-invalid-offsetof", "-Wno-gnu-string-literal-operator-template", "-Wno-inconsistent-missing-override",
              "-Wno-undefined-bool-conversion", "-Wno-tautological-compare", "-Wno-deprecated-declarations", "-Wno-unused-function", "-Wno-unused-variable", "-ferror-limit=60", "-fno-caret-diagnostics" if False else "-fdiagnostics-color=never",
              "-DIMPLEMENT_ENCRYPTION_KEY_REGISTRATION()=", "-DIMPLEMENT_SIGNING_KEY_REGISTRATION()=", f'-DUE_MODULE_NAME=\\"{name}\\"', '-DUE_PLUGIN_NAME=\\"\\"']
     # motor başlıklarındaki uyarılar bizi ilgilendirmez: -isystem
-    text = "\n".join(flags + ["-D" + d for d in DEFS] + api + [f"-isystem {i}" if i.startswith(UE) or i.startswith(OUT) else f"-I{i}" for i in inc])
+    text = "\n".join(flags + ["-D" + d for d in defs] + api + [f"-isystem {i}" if i.startswith(UE) or i.startswith(OUT) else f"-I{i}" for i in inc])
+    if game:
+        open(f, "w").write(text); return f
     old = open(f).read() if os.path.exists(f) else ""
     if old != text or not os.path.exists(f"{OUT}/{name}.stamp"):
         open(f, "w").write(text)
@@ -162,6 +170,9 @@ if __name__ == "__main__":
             r = rsp(mods, n); pch = ["-include-pch", f"{OUT}/{n}.pch"] if os.path.exists(f"{OUT}/{n}.pch") else []
             p = subprocess.run(["clang++", "@" + r] + pch + [t], capture_output=True, text=True)
             print("GEÇTİ" if p.returncode == 0 else "KALDI", n, f"{len(fs)} dosya tek birimde"); print(p.stderr[:9000]); rc |= p.returncode
+        r = rsp(mods, "CigKofteciSimulator", game=True)
+        p = subprocess.run(["clang++", "@" + r, "-include", f"{E}/Source/Runtime/Engine/Public/EngineSharedPCH.h", f"{OUT}/CigKofteciSimulator.tek.cpp"], capture_output=True, text=True)
+        print("GEÇTİ" if p.returncode == 0 else "KALDI", "CigKofteciSimulator (paketlenen oyun, Shipping)"); print("\n".join(l for l in p.stderr.split("\n") if "error" in l)[:6000]); rc |= p.returncode
         sys.exit(1 if rc else 0)
     if a == "derle":
         rc = run_uht()

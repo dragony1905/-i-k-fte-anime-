@@ -77,7 +77,7 @@ void AKoftePerson::Become(int32 InKey, FName CharacterMesh)
 	// Kumaş tonu kişiye göre: aynı model farklı renk giyer
 	for (int32 I = 0; Mesh && I < Mesh->GetMaterials().Num(); ++I)
 	{
-		if (!Mesh->GetMaterials()[I].ImportedMaterialSlotName.ToString().EndsWith(TEXT("_Body"))) continue;
+		if (!Mesh->GetMaterials()[I].MaterialSlotName.ToString().EndsWith(TEXT("_Body"))) continue;
 		if (UMaterialInstanceDynamic* Cloth = Body->CreateDynamicMaterialInstance(I)) Cloth->SetScalarParameterValue("Hue", InKey % 4 == 0 ? 0.0f : 0.38f * FMath::Sin(static_cast<float>(InKey) * 2.4f));
 	}
 	Anim = Cast<UKofteAnimInstance>(Body->GetAnimInstance());
