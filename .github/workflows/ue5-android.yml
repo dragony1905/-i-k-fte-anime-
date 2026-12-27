@@ -1,13 +1,14 @@
 name: UE5 Android
 
-# Oyunun Android sürümünü (arm64, Shipping) 8 ücretsiz makineye bölerek derler, içeriği pişirir ve APK yapar. (deneme 4)
+# Oyunun Android sürümünü (arm64, Shipping) 8 ücretsiz makineye bölerek derler, içeriği pişirir ve APK yapar. (deneme 5)
 on:
   workflow_dispatch:
   push:
     paths: ['.github/workflows/ue5-android.yml']
 
 permissions:
-  contents: read
+  contents: write # "gelisim" yayını ve kanit-android dalı
+  actions: write  # APK denemesini başlatmak için
 concurrency:
   group: ue5-android
   cancel-in-progress: true
@@ -121,15 +122,6 @@ jobs:
         run: Tools/UE/ci/hazirla.sh
       - name: Android araçları
         run: Tools/UE/ci/hedef_ortam.sh Android
-      - name: Editör ve oyun modülleri
-        id: bagla
-        run: Tools/UE/ci/oyun_bagla.sh
-      - name: Hazır içerik (önbellek)
-        id: icerik
-        uses: actions/cache/restore@v4
-        with:
-          path: /tmp/icerik.tar.zst
-          key: "icerik-${{ hashFiles('RawAssets/**', 'Content/Data/**', 'Source/CigKofteciSimulatorEditor/**') }}"
       - name: Gölgelendirici önbelleği
         uses: actions/cache/restore@v4
         with:
@@ -138,21 +130,24 @@ jobs:
           restore-keys: |
             ddc-android-
             ddc-e1-
-      - name: İçeriği hazırla
-        run: |
-          Tools/UE/ci/ddc.sh ac
-          if [ -f /tmp/icerik.tar.zst ]; then zstd -dc /tmp/icerik.tar.zst | tar -x -C Content; du -sh Content/Kofte; else Tools/UE/ci/oyun_aktar.sh; fi
       - name: İmza anahtarı (hata ayıklama)
         uses: actions/cache/restore@v4
         with:
           path: ~/.android/debug.keystore
           key: kofte-debug-keystore
-      - name: Bağla, pişir, APK yap
+      # İçe aktarır, bağlar, pişirir, APK'yı "gelisim" yayınına koyar; Tools/UE/ci/android_komut.sh değişirse yeniden yapar. Günlük: kanit-android dalı
+      - name: Canlı paketleme
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KOMUT: Tools/UE/ci/android_komut.sh
+          IZLE: Tools/UE/ci/android_komut.sh
+          DAL: kanit-android
+          CANLI_SURE: 17000
         run: |
-          mkdir -p ~/.android
-          [ -f ~/.android/debug.keystore ] || "$JAVA_HOME/bin/keytool" -genkeypair -keystore ~/.android/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10950 -dname "CN=Android Debug,O=Android,C=US"
-          Tools/UE/ci/hedef_paket.sh Android Shipping /tmp/cikti -cookflavor=ASTC
+          Tools/UE/ci/ddc.sh ac
+          Tools/UE/ci/canli.sh
       - name: İmza anahtarını sakla
+        if: always()
         uses: actions/cache/save@v4
         continue-on-error: true
         with:
@@ -167,16 +162,3 @@ jobs:
         with:
           path: /tmp/ddc.tar.zst
           key: "ddc-android-${{ github.run_id }}"
-      - name: APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: apk
-          path: /tmp/cikti/**/*.apk
-          if-no-files-found: error
-      - name: Günlükler
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: android-gunluk
-          path: Saved/Kanit
-          if-no-files-found: warn
