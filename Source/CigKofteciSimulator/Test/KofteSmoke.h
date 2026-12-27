@@ -18,6 +18,7 @@ public:
 
 private:
 	void Check(const TCHAR* Name, bool bOk, const FString& Detail = FString());
+	void Settle();
 	void Shoot(const TCHAR* Name);
 	void Finish();
 	bool Serve(); // bekleyen müşterinin ürününü gerçek tezgâh sınıfıyla hazırlar

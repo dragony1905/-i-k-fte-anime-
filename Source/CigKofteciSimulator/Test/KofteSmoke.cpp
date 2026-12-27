@@ -18,6 +18,10 @@
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "UnrealClient.h"
+#if WITH_EDITOR
+#include "AssetCompilingManager.h"
+#include "ShaderCompiler.h"
+#endif
 
 using namespace Kofte;
 
@@ -47,9 +51,20 @@ void AKofteSmoke::Check(const TCHAR* Name, bool bOk, const FString& Detail)
 	Report += FString::Printf(TEXT("%s{\"ad\":\"%s\",\"gecti\":%s,\"ayrinti\":\"%s\"}"), Report.IsEmpty() ? TEXT("") : TEXT(",\n"), Name, bOk ? TEXT("true") : TEXT("false"), *Detail.Replace(TEXT("\""), TEXT("'")));
 }
 
+// Düzenleyici ikilisiyle çalışırken malzemeler arka planda derlenir; görüntü almadan önce hepsi bitsin
+void AKofteSmoke::Settle()
+{
+#if WITH_EDITOR
+	FAssetCompilingManager::Get().FinishAllCompilation();
+	if (GShaderCompilingManager) GShaderCompilingManager->FinishAllCompilation();
+#endif
+}
+
 void AKofteSmoke::Shoot(const TCHAR* Name)
 {
 	const FString Path = FPaths::ProjectSavedDir() / TEXT("KofteSmoke") / FString(Name) + TEXT(".png");
+	Settle();
+	UE_LOG(LogKofte, Display, TEXT("CEKIM %s (%.0f sn)"), Name, GetWorld()->GetRealTimeSeconds() - Began);
 	Shots.Add(Path);
 	FScreenshotRequest::RequestScreenshot(Path, true, false);
 }
@@ -114,7 +129,7 @@ void AKofteSmoke::Tick(float Dt)
 	if (!PC || !G) return;
 	const double Now = GetWorld()->GetRealTimeSeconds();
 	if (Began == 0.0) { Began = StepBegan = Now; IFileManager::Get().MakeDirectory(*(FPaths::ProjectSavedDir() / TEXT("KofteSmoke")), true); }
-	if (Wait > 0) { --Wait; return; }
+	if (Wait > 0) { if (--Wait == 3) Settle(); return; }
 	auto Next = [&](int32 Frames) { ++Step; StepBegan = Now; Wait = Frames; };
 	AKofteSky* Sky = First<AKofteSky>(GetWorld());
 	AKofteDirector* Director = First<AKofteDirector>(GetWorld());

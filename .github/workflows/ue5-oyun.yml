@@ -1,0 +1,177 @@
+name: UE5 oyun
+
+# Önbellekteki derlenmiş motoru bağlar, ham varlıkları içe aktarır, oyunu gerçek Unreal 5.9 içinde baştan sona oynatır.
+# Kanıt: ekran görüntüleri ve denetim sonuçları "kanit" çıktısında. Motor dosyaları çıktı olarak YAYIMLANMAZ (UE EULA).
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ue5-oyun.yml'
+      - 'Tools/UE/ci/oyun_*.sh'
+      - 'Source/CigKofteciSimulator/**'
+      - 'Source/CigKofteciSimulatorEditor/**'
+      - 'Source/KofteCore/**'
+      - 'RawAssets/**'
+      - 'Content/Data/**'
+      - 'Config/**'
+
+permissions:
+  contents: read
+concurrency:
+  group: ue5-oyun
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  UE: /ue
+  KOFTE_GECMISSIZ: '1'
+  SURUM: e1
+
+jobs:
+  oyun:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v5
+      - name: Bağlanmış motor (önbellek)
+        id: birlesik
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/birlesik.tar.zst
+          key: "ue59-${{ env.SURUM }}-birlesik-${{ github.run_id }}"
+          restore-keys: "ue59-${{ env.SURUM }}-birlesik-"
+      - name: Parça 0
+        if: steps.birlesik.outputs.cache-matched-key == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/parca-0.tar.zst
+          key: "ue59-${{ env.SURUM }}-parca-0"
+          fail-on-cache-miss: true
+      - name: Parça 1
+        if: steps.birlesik.outputs.cache-matched-key == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/parca-1.tar.zst
+          key: "ue59-${{ env.SURUM }}-parca-1"
+          fail-on-cache-miss: true
+      - name: Parça 2
+        if: steps.birlesik.outputs.cache-matched-key == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/parca-2.tar.zst
+          key: "ue59-${{ env.SURUM }}-parca-2"
+          fail-on-cache-miss: true
+      - name: Parça 3
+        if: steps.birlesik.outputs.cache-matched-key == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/parca-3.tar.zst
+          key: "ue59-${{ env.SURUM }}-parca-3"
+          fail-on-cache-miss: true
+      - name: Parça 4
+        if: steps.birlesik.outputs.cache-matched-key == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/parca-4.tar.zst
+          key: "ue59-${{ env.SURUM }}-parca-4"
+          fail-on-cache-miss: true
+      - name: Parça 5
+        if: steps.birlesik.outputs.cache-matched-key == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/parca-5.tar.zst
+          key: "ue59-${{ env.SURUM }}-parca-5"
+          fail-on-cache-miss: true
+      - name: Parça 6
+        if: steps.birlesik.outputs.cache-matched-key == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/parca-6.tar.zst
+          key: "ue59-${{ env.SURUM }}-parca-6"
+          fail-on-cache-miss: true
+      - name: Parça 7
+        if: steps.birlesik.outputs.cache-matched-key == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/parca-7.tar.zst
+          key: "ue59-${{ env.SURUM }}-parca-7"
+          fail-on-cache-miss: true
+      - name: Parça 8
+        if: steps.birlesik.outputs.cache-matched-key == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/parca-8.tar.zst
+          key: "ue59-${{ env.SURUM }}-parca-8"
+          fail-on-cache-miss: true
+      - name: Parça 9
+        if: steps.birlesik.outputs.cache-matched-key == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/parca-9.tar.zst
+          key: "ue59-${{ env.SURUM }}-parca-9"
+          fail-on-cache-miss: true
+      - name: Parça scw
+        if: steps.birlesik.outputs.cache-matched-key == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/parca-scw.tar.zst
+          key: "ue59-${{ env.SURUM }}-parca-scw"
+          fail-on-cache-miss: true
+      - name: Parça pak
+        if: steps.birlesik.outputs.cache-matched-key == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/parca-pak.tar.zst
+          key: "ue59-${{ env.SURUM }}-parca-pak"
+          fail-on-cache-miss: true
+      - name: Unreal'ı hazırla
+        run: Tools/UE/ci/hazirla.sh
+      - name: Bağla ve oyunu derle
+        id: bagla
+        run: Tools/UE/ci/oyun_bagla.sh
+      - name: Bağlanmış motoru önbelleğe koy
+        if: steps.bagla.outputs.yeni == '1'
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/birlesik.tar.zst
+          key: "ue59-${{ env.SURUM }}-birlesik-${{ github.run_id }}"
+      - name: Türetilmiş veri (gölgelendirici) önbelleği
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/ddc.tar.zst
+          key: "ddc-${{ env.SURUM }}-${{ github.run_id }}"
+          restore-keys: "ddc-${{ env.SURUM }}-"
+      - name: Yazılımsal Vulkan
+        run: |
+          rm -f /tmp/birlesik.tar.zst
+          sudo mkdir -p /ddc && sudo chown "$(id -u)" /ddc
+          if [ -f /tmp/ddc.tar.zst ]; then zstd -dc /tmp/ddc.tar.zst | tar -x -C /ddc; rm -f /tmp/ddc.tar.zst; du -sh /ddc; fi
+          printf '\n[DerivedDataCacheGraphs]\nKofteCI=(KofteYerel)\n[DerivedDataCacheStores]\nKofteYerel=(Type=FileSystem, UnusedFileAge=34, Path=/ddc, DeprecationWarning=false)\n' >> /ue/Engine/Config/BaseEngine.ini
+          sudo apt-get update -qq && sudo apt-get install -y -qq mesa-vulkan-drivers vulkan-tools libvulkan1 >/dev/null
+          vulkaninfo --summary 2>/dev/null | grep -E "deviceName|driverInfo|apiVersion" || true
+      - name: Varlıkları içe aktar
+        run: Tools/UE/ci/oyun_aktar.sh
+      - name: Oyunu oyna (mobil çizici, orta kalite)
+        id: mobil
+        run: Tools/UE/ci/oyun_dene.sh mobil 1 5400 -FeatureLevelES31
+      - name: Oyunu oyna (masaüstü çizici, yüksek kalite)
+        if: always() && steps.mobil.outcome != 'skipped'
+        continue-on-error: true
+        run: Tools/UE/ci/oyun_dene.sh masaustu 2 6600
+      - name: Gölgelendirici önbelleğini paketle
+        if: always()
+        run: if [ -d /ddc ]; then tar -c -C /ddc . | zstd -T0 -3 -q -o /tmp/ddc.tar.zst; ls -la /tmp/ddc.tar.zst; fi
+      - name: Gölgelendirici önbelleğini sakla
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/ddc.tar.zst
+          key: "ddc-${{ env.SURUM }}-${{ github.run_id }}"
+      - name: Kanıtlar
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kanit
+          path: Saved/Kanit
+          if-no-files-found: warn
