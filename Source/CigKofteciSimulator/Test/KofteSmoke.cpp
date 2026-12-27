@@ -27,7 +27,7 @@ using namespace Kofte;
 
 namespace
 {
-template <class T> T* First(UWorld* W) { for (TActorIterator<T> It(W); It; ++It) return *It; return nullptr; }
+template <class T> T* FindOne(UWorld* W) { for (TActorIterator<T> It(W); It; ++It) return *It; return nullptr; }
 
 // Çekim listesi: saat, hava, kamera (plan koordinatı, metre)
 struct FShot { const TCHAR* Name; float Hour, Cloud, Rain; FVec3 From, At; float Fov; };
@@ -131,14 +131,14 @@ void AKofteSmoke::Tick(float Dt)
 	if (Began == 0.0) { Began = StepBegan = Now; IFileManager::Get().MakeDirectory(*(FPaths::ProjectSavedDir() / TEXT("KofteSmoke")), true); }
 	if (Wait > 0) { if (--Wait == 3) Settle(); return; }
 	auto Next = [&](int32 Frames) { ++Step; StepBegan = Now; Wait = Frames; };
-	AKofteSky* Sky = First<AKofteSky>(GetWorld());
-	AKofteDirector* Director = First<AKofteDirector>(GetWorld());
+	AKofteSky* Sky = FindOne<AKofteSky>(GetWorld());
+	AKofteDirector* Director = FindOne<AKofteDirector>(GetWorld());
 	if (Now - Began > 4200.0) { Check(TEXT("sure"), false, TEXT("test 70 dakikayi asti")); Finish(); return; }
 
 	if (Step == 0) // dünya kuruldu mu
 	{
-		const AKofteStreet* Street = First<AKofteStreet>(GetWorld());
-		const AKofteShop* Shop = First<AKofteShop>(GetWorld());
+		const AKofteStreet* Street = FindOne<AKofteStreet>(GetWorld());
+		const AKofteShop* Shop = FindOne<AKofteShop>(GetWorld());
 		const UKofteAssets* Assets = UKofteAssets::Get(this);
 		Check(TEXT("mahalle"), Street && Street->GetLayout().Items.Num() > 300, Street ? FString::FromInt(Street->GetLayout().Items.Num()) + TEXT(" esya") : TEXT("yok"));
 		Check(TEXT("dukkan"), Shop && Shop->GetLayout().Items.Num() > 60, Shop ? FString::FromInt(Shop->GetLayout().Items.Num()) + TEXT(" esya") : TEXT("yok"));
@@ -233,7 +233,7 @@ void AKofteSmoke::Tick(float Dt)
 		{
 			PC->NextMorning();
 			Check(TEXT("yeni_sabah"), PC->Mode() == EKofteMode::Play && G->Sim().Clock.Day == 2);
-			const AKofteCrowd* Crowd = First<AKofteCrowd>(GetWorld());
+			const AKofteCrowd* Crowd = FindOne<AKofteCrowd>(GetWorld());
 			int32 Alive = 0;
 			for (const AKoftePerson* P : Crowd->People()) Alive += P && P->Key >= 0 ? 1 : 0;
 			Check(TEXT("kalabalik"), Crowd->People().Num() > 3, FString::Printf(TEXT("%d aktor, %d etkin"), Crowd->People().Num(), Alive));

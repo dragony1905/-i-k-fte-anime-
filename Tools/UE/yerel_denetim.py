@@ -154,6 +154,15 @@ if __name__ == "__main__":
     a = sys.argv[1] if len(sys.argv) > 1 else "uht"
     if a == "uht":
         sys.exit(run_uht())
+    if a == "tek":  # Unreal'ın "unity" derlemesi gibi: modülün bütün .cpp dosyaları tek birimde (ad çakışması yakalar)
+        rc = run_uht(); mods = modules()
+        for n in ("CigKofteciSimulator", "CigKofteciSimulatorEditor"):
+            fs = sorted(os.path.join(d, f) for d, _, x in os.walk(mods[n]["dir"]) for f in x if f.endswith(".cpp"))
+            t = f"{OUT}/{n}.tek.cpp"; open(t, "w").write("".join(f'#include "{f}"\n' for f in fs))
+            r = rsp(mods, n); pch = ["-include-pch", f"{OUT}/{n}.pch"] if os.path.exists(f"{OUT}/{n}.pch") else []
+            p = subprocess.run(["clang++", "@" + r] + pch + [t], capture_output=True, text=True)
+            print("GEÇTİ" if p.returncode == 0 else "KALDI", n, f"{len(fs)} dosya tek birimde"); print(p.stderr[:9000]); rc |= p.returncode
+        sys.exit(1 if rc else 0)
     if a == "derle":
         rc = run_uht()
         sys.exit(rc or (1 if compile_all(sys.argv[2] if len(sys.argv) > 2 else "") else 0))

@@ -13,6 +13,16 @@ find "${KOK[@]}" -path "*/Intermediate/Build/$PL/*" -type f -name '*.o' -print0 
 cat /tmp/gch-"$PL"-*.txt | sort -u | { grep -v '\.Project\.' || true; } | while read -r g; do [ -e "$g" ] || { mkdir -p "$(dirname "$g")"; echo bos > "$g"; touch -d '2020-01-03T00:00:00Z' "$g"; }; done
 find "${KOK[@]}" -path "*/Intermediate/Build/$PL/*" -name '*.o' | wc -l; echo "::endgroup::"
 
+echo "::group::Parçalarda kalmamış motor modülleri"; rm -f /tmp/ubt_eksik.txt
+"$B/ubt.sh" CigKofteciSimulator "$PL" "$CF" "-Project=$PR" -NoDebugInfo -WriteOutdatedActions=/tmp/kalan.json > /tmp/kalan.log 2>&1 || { tail -30 /tmp/kalan.log; exit 1; }
+EKSIK=$(python3 "$B/eksik_tamamla.py"); [ -s /tmp/ubt_eksik.txt ] && head -20 /tmp/ubt_eksik.txt | cut -c1-260
+if [ -n "$EKSIK" ]; then
+  echo "tamamlanacak: $EKSIK"
+  find "/${KOK[0]}" "/${KOK[1]}" -path "*/Intermediate/Build/$PL/*" -name '*.gch' -size -2 > /tmp/bos_gch.txt; xargs -r -a /tmp/bos_gch.txt rm -f
+  "$B/ubt.sh" CigKofteciSimulator "$PL" "$CF" "-Project=$PR" -NoDebugInfo -NoLink "-Module=$EKSIK" > /tmp/tamam.log 2>&1 || { grep -E "error" /tmp/tamam.log | head -20; tail -20 /tmp/tamam.log; exit 1; }
+  while read -r g; do [ -e "$g" ] || { echo bos > "$g"; touch -d '2020-01-03T00:00:00Z' "$g"; }; done < /tmp/bos_gch.txt
+fi
+rm -f /tmp/ubt_eksik.txt; echo "::endgroup::"
 echo "::group::$PL $CF bağlama"; date +%T
 time "$B/ubt.sh" CigKofteciSimulator "$PL" "$CF" "-Project=$PR" -NoDebugInfo > /tmp/hedef.log 2>&1 && rc=0 || rc=$?
 grep -E "Building [0-9]+ action|Total (time|execution)|error:|undefined|fatal" /tmp/hedef.log | sort -u | head -50

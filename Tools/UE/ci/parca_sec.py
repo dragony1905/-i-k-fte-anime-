@@ -27,9 +27,10 @@ for a in d.get("Actions", d if isinstance(d, list) else []):
         m = re.search(r"/(?:Development|Shipping)/(\w+)/(\w+)/", str(y))
         if m and m[2] in gercek: alt[m[1]].add(m[2])
         elif m and m[2] in kisa: alt[m[1]] |= kisa[m[2]]
+kucuk = {g.lower(): g for g in gercek}
 son, yok = [], []
 for ad in kutu[i][1]:
-    a = {ad} if ad in gercek else kisa.get(ad) or alt.get(ad)
+    a = {ad} if ad in gercek else kisa.get(ad) or alt.get(ad) or ({kucuk[ad.lower()]} if ad.lower() in kucuk else None)
     son += sorted(a) if a else []
     if not a: yok.append(ad)
 if yok: print("::warning::modül adı bulunamadı:", yok, file=sys.stderr)

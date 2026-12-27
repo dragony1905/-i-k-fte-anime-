@@ -20,6 +20,19 @@ for h in ShaderCompileWorker UnrealPak; do
   baslik "$h"; time "$BURASI/ubt.sh" "$h" Linux Development -NoDebugInfo > "/tmp/$h.log" 2>&1 || { grep -E "error|Error" "/tmp/$h.log" | head -30; tail -40 "/tmp/$h.log"; exit 1; }
   echo "derlenen: $(grep -cE '\] Compile ' "/tmp/$h.log") | bağlanan: $(grep -cE '\] Link ' "/tmp/$h.log")"; eksik; tail -3 "/tmp/$h.log"; son
 done
+baslik "Parçalarda kalmamış motor modülleri"
+rm -f /tmp/ubt_eksik.txt
+"$BURASI/ubt.sh" CigKofteciSimulatorEditor Linux Development "-Project=$PROJE" -NoDebugInfo -WriteOutdatedActions=/tmp/kalan.json > /tmp/kalan.log 2>&1 || { tail -30 /tmp/kalan.log; exit 1; }
+EKSIK=$(python3 "$BURASI/eksik_tamamla.py"); eksik 20
+if [ -n "$EKSIK" ]; then
+  echo "tamamlanacak: $EKSIK"
+  # Yer tutucu ön derlenmiş başlıklar gerçeğiyle değişsin (yalnızca gerekenler derlenir), sonra kalanlar geri konsun
+  find "$UE/Engine" -path '*/Intermediate/Build/*' -name '*.gch' -size -2 > /tmp/bos_gch.txt; xargs -a /tmp/bos_gch.txt rm -f
+  time "$BURASI/ubt.sh" CigKofteciSimulatorEditor Linux Development "-Project=$PROJE" -NoDebugInfo -NoLink "-Module=$EKSIK" > /tmp/tamam.log 2>&1 || { grep -E "error" /tmp/tamam.log | head -20; tail -20 /tmp/tamam.log; exit 1; }
+  grep -E "\] Compile " /tmp/tamam.log | tail -12
+  while read -r g; do [ -e "$g" ] || { echo bos-on-derleme > "$g"; touch -d '2020-01-03T00:00:00Z' "$g"; }; done < /tmp/bos_gch.txt; rm -f /tmp/ubt_eksik.txt
+fi
+son
 baslik "Editör ve oyun modülleri"
 "$BURASI/ubt.sh" CigKofteciSimulatorEditor Linux Development "-Project=$PROJE" -NoDebugInfo > /tmp/editor.log 2>&1 && rc=0 || rc=$?
 grep -E "Building [0-9]+ action|Using .* executor|Total (time|execution)|error:|undefined|fatal" /tmp/editor.log | sort -u | head -60

@@ -144,14 +144,25 @@ jobs:
           restore-keys: "ddc-${{ env.SURUM }}-"
       - name: Yazılımsal Vulkan
         run: |
-          rm -f /tmp/birlesik.tar.zst
-          sudo mkdir -p /ddc && sudo chown "$(id -u)" /ddc
-          if [ -f /tmp/ddc.tar.zst ]; then zstd -dc /tmp/ddc.tar.zst | tar -x -C /ddc; rm -f /tmp/ddc.tar.zst; du -sh /ddc; fi
-          printf '\n[DerivedDataCacheGraphs]\nKofteCI=(KofteYerel)\n[DerivedDataCacheStores]\nKofteYerel=(Type=FileSystem, UnusedFileAge=34, Path=/ddc, DeprecationWarning=false)\n' >> /ue/Engine/Config/BaseEngine.ini
+          Tools/UE/ci/ddc.sh ac
           sudo apt-get update -qq && sudo apt-get install -y -qq mesa-vulkan-drivers vulkan-tools libvulkan1 >/dev/null
           vulkaninfo --summary 2>/dev/null | grep -E "deviceName|driverInfo|apiVersion" || true
+      - name: Hazır içerik (önbellek)
+        id: icerik
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/icerik.tar.zst
+          key: "icerik-${{ hashFiles('RawAssets/**', 'Content/Data/**', 'Source/CigKofteciSimulatorEditor/**') }}"
       - name: Varlıkları içe aktar
-        run: Tools/UE/ci/oyun_aktar.sh
+        run: |
+          if [ -f /tmp/icerik.tar.zst ]; then zstd -dc /tmp/icerik.tar.zst | tar -x -C Content; du -sh Content/Kofte
+          else Tools/UE/ci/oyun_aktar.sh; tar -c -C Content Kofte | zstd -T0 -6 -q -o /tmp/icerik.tar.zst; ls -la /tmp/icerik.tar.zst; fi
+      - name: İçeriği önbelleğe koy
+        if: steps.icerik.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/icerik.tar.zst
+          key: "icerik-${{ hashFiles('RawAssets/**', 'Content/Data/**', 'Source/CigKofteciSimulatorEditor/**') }}"
       - name: Oyunu oyna (mobil çizici, orta kalite)
         id: mobil
         run: Tools/UE/ci/oyun_dene.sh mobil 1 5400 -FeatureLevelES31
@@ -161,7 +172,7 @@ jobs:
         run: Tools/UE/ci/oyun_dene.sh masaustu 2 6600
       - name: Gölgelendirici önbelleğini paketle
         if: always()
-        run: if [ -d /ddc ]; then tar -c -C /ddc . | zstd -T0 -3 -q -o /tmp/ddc.tar.zst; ls -la /tmp/ddc.tar.zst; fi
+        run: Tools/UE/ci/ddc.sh paketle
       - name: Gölgelendirici önbelleğini sakla
         if: always()
         uses: actions/cache/save@v4
