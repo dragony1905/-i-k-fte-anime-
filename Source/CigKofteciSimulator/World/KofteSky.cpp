@@ -100,6 +100,8 @@ void AKofteSky::BeginPlay()
 	P.MotionBlurAmount = 0.15f;
 }
 
+int32 AKofteSky::SettleFrames() const { return SkyLight->IsRealTimeCaptureEnabled() ? 60 : 24; }
+
 void AKofteSky::Tick(float Dt)
 {
 	Super::Tick(Dt);

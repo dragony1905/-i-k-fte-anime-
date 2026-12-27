@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tarayıcı sürümünün paketleme işi (.github/workflows/ue5-web.yml). Bu dosya değişince yeniden çalışır. istek: 2
+# Tarayıcı sürümünün paketleme işi (.github/workflows/ue5-web.yml). Bu dosya değişince yeniden çalışır. istek: 3
 set -uo pipefail
 export GITHUB_OUTPUT=/tmp/cikti.env
 Tools/UE/ci/oyun_bagla.sh || exit 1
@@ -11,5 +11,9 @@ rm -rf /tmp/cikti; Tools/UE/ci/hedef_paket.sh Wasm Shipping /tmp/cikti; rc=$?; e
 S=$(dirname "$(find /tmp/cikti -name index.html | head -1)"); [ -f "$S/index.html" ] || exit 1
 du -sh "$S"; ls -la "$S"; find "$S" -type f -size +5M | xargs ls -la | awk '{print $5, $9}'
 python3 /ue/Engine/Platforms/Wasm/Build/Tools/deploy/check_stage.py "$S" 2>&1 | tail -15
-(cd "$S" && zip -q -r -0 /tmp/CigKofteci-web.zip . -x '*.br'); ls -la /tmp/CigKofteci-web.zip
+Z=/tmp/webzip/CigKofteci; rm -rf /tmp/webzip /tmp/CigKofteci-web.zip; mkdir -p "$Z"; cp -r "$S" "$Z/Wasm"; find "$Z" -name '*.br' -delete
+cp Tools/Web/sunucu.py Tools/Web/sunucu.ps1 "$Z/"
+printf '@echo off\r\npowershell -NoProfile -ExecutionPolicy Bypass -File "%%~dp0sunucu.ps1"\r\nif errorlevel 1 pause\r\n' > "$Z/BASLAT.bat"
+printf 'Cig Kofteci Simulator, tarayici surumu\r\n\r\nWindows: BASLAT.bat dosyasina cift tikla.\r\nMac / Linux: python3 sunucu.py\r\nTarayici: guncel Chrome ya da Edge (WebGPU).\r\n' > "$Z/OKU.txt"
+(cd /tmp/webzip && zip -q -r -1 /tmp/CigKofteci-web.zip CigKofteci); ls -la /tmp/CigKofteci-web.zip
 gh release upload gelisim /tmp/CigKofteci-web.zip --clobber && echo "web paketi yayında"

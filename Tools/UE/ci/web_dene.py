@@ -1,31 +1,71 @@
-"""Tarayıcı paketini gerçek Chrome'da (ekran kartsız, yazılımsal WebGPU) açar, menüden yeni oyuna girer, görüntü ve konsol kaydı alır.
-Kullanım: web_dene.py <paket klasörü> <çıktı klasörü> [süre sn]"""
-import os, subprocess, sys, time
+"""Tarayıcı paketini gerçek Chrome'da, ekran kartı olmadan açar; menüden yeni oyuna girer ya da oyunun kendi testini oynatır.
+Görüntüleri, konsol kaydını ve oyunun tarayıcı deposuna (OPFS) yazdığı test sonucunu çıktı klasörüne koyar.
+Kullanım: web_dene.py <paket klasörü> <çıktı klasörü> [süre sn] [--cizici lavapipe|swiftshader] [--akis menu|test|kisa]"""
+import argparse, base64, json, os, re, subprocess, sys, time
 from playwright.sync_api import sync_playwright
-K, C, SURE = sys.argv[1], sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 1500
-os.makedirs(C, exist_ok=True); B = os.path.dirname(os.path.abspath(__file__))
-S = subprocess.Popen([sys.executable, os.path.join(B, "../../Web/sunucu.py"), K, "8123", "--acma"]); time.sleep(1)
-BAYRAK = ["--enable-unsafe-webgpu", "--ignore-gpu-blocklist", "--enable-features=Vulkan,WebGPUDeveloperFeatures", "--use-angle=swiftshader", "--use-webgpu-adapter=swiftshader", "--disable-dawn-features=disallow_unsafe_apis", "--autoplay-policy=no-user-gesture-required", "--no-sandbox"]
+
+a = argparse.ArgumentParser(); a.add_argument("paket"); a.add_argument("cikti"); a.add_argument("sure", type=int, nargs="?", default=1500)
+a.add_argument("--cizici", default="lavapipe"); a.add_argument("--akis", default="menu"); a.add_argument("--ara", type=int, default=15); a.add_argument("--kapi", type=int, default=8123); a.add_argument("--ek", default="", help="oyuna verilecek ek seçenekler, boşlukla")
+A = a.parse_args(); C = A.cikti; os.makedirs(C, exist_ok=True); B = os.path.dirname(os.path.abspath(__file__))
+S = subprocess.Popen([sys.executable, os.path.join(B, "../../Web/sunucu.py"), A.paket, str(A.kapi), "--acma"], stdout=subprocess.DEVNULL); time.sleep(1)
+BAYRAK = ["--enable-unsafe-webgpu", "--ignore-gpu-blocklist", "--autoplay-policy=no-user-gesture-required", "--no-sandbox", "--disable-gpu-watchdog", "--disable-gpu-process-crash-limit",
+          "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--enable-logging", "--v=0", "--log-file=" + os.path.abspath(os.path.join(C, "chrome.log"))]
+BAYRAK += {"lavapipe": ["--enable-features=Vulkan,SharedArrayBuffer", "--use-angle=vulkan", "--use-vulkan=native", "--disable-vulkan-surface"],
+           "swiftshader": ["--enable-features=SharedArrayBuffer", "--use-angle=swiftshader", "--use-webgpu-adapter=swiftshader"]}[A.cizici]
 G = open(os.path.join(C, "konsol.txt"), "w", encoding="utf-8"); bas = time.time()
-def yaz(*a): print(f"[{time.time() - bas:6.0f}]", *a, file=G, flush=True); print(f"[{time.time() - bas:6.0f}]", *[str(x)[:300] for x in a], flush=True)
+ATLA = re.compile(r"^(WORKER \d+|SW STORED|LOADTIME)"); hata = []
+
+
+def yaz(*p):
+    s = " ".join(str(x) for x in p); print(f"[{time.time() - bas:6.0f}] {s}", file=G, flush=True)
+    if not ATLA.match(s.split("konsol log ", 1)[-1]): print(f"[{time.time() - bas:6.0f}] {s[:300]}", flush=True)
+
+
+# Oyunun Saved klasörü OPFS'te durur; test bitince buradan okunur
+OPFS = """async () => { const cik = []; const gez = async (d, yol) => { for await (const [ad, h] of d.entries()) { const y = yol + '/' + ad;
+  if (h.kind === 'directory') await gez(h, y); else { const f = await h.getFile(); const al = /koftesmoke|fotograflar|\\.log$/i.test(y) && f.size < 8e6;
+    cik.push({yol: y, boy: f.size, veri: al ? await new Promise((r) => { const o = new FileReader(); o.onload = () => r(String(o.result).split(',')[1] || ''); o.readAsDataURL(f); }) : null}); } } };
+  await gez(await navigator.storage.getDirectory(), ''); return cik; }"""
+
+
+def opfs_al(s):
+    try: L = s.evaluate(OPFS)
+    except Exception as e: yaz("OPFS okunamadı", str(e)[:200]); return False
+    for f in L:
+        if f["veri"] is None: continue
+        y = os.path.join(C, "saved", f["yol"].lstrip("/").replace("..", "_")); os.makedirs(os.path.dirname(y), exist_ok=True); open(y, "wb").write(base64.b64decode(f["veri"]))
+    yaz("OPFS", len(L), "dosya;", ", ".join(f"{os.path.basename(f['yol'])} {f['boy']}" for f in L)[:600]); return any(f["yol"].lower().endswith("koftesmoke/sonuc.json") for f in L)
+
+
 with sync_playwright() as p:
-    t = p.chromium.launch(channel="chrome", headless=True, args=BAYRAK); s = t.new_page(viewport=dict(width=960, height=540)); hata = []
+    t = p.chromium.launch(channel="chrome" if os.path.exists("/opt/google/chrome") else None, executable_path=None if os.path.exists("/opt/google/chrome") else "/usr/bin/google-chrome", headless=True, args=BAYRAK)
+    s = t.new_page(viewport=dict(width=960, height=540))
+    # Shipping sayfası bağlantıdan yalnızca güvenli seçenek alır; test seçenekleri sayfa betiği yoluyla verilir
+    secenek = ([] if A.akis == "menu" else ["-KofteSmoke"]) + (["-KofteKisa"] if A.akis == "kisa" else []) + A.ek.split()
+    if secenek: s.add_init_script(f"window.ueExtraArgs = {json.dumps(secenek)};")
     s.on("console", lambda m: yaz("konsol", m.type, m.text)); s.on("pageerror", lambda e: (hata.append(str(e)), yaz("SAYFA HATASI", e))); s.on("crash", lambda: (hata.append("çöktü"), yaz("SEKME ÇÖKTÜ")))
-    s.goto("http://localhost:8123/", wait_until="domcontentloaded", timeout=120000)
-    yaz("gpu", s.evaluate("""async () => { if (!navigator.gpu) return 'navigator.gpu yok'; const a = await navigator.gpu.requestAdapter(); if (!a) return 'bağdaştırıcı yok'; const i = a.info || {}; return JSON.stringify({vendor: i.vendor, arch: i.architecture, desc: i.description, bc: a.features.has('texture-compression-bc'), astc: a.features.has('texture-compression-astc'), izole: crossOriginIsolated, cpu: navigator.hardwareConcurrency, bellek: navigator.deviceMemory}) }"""))
-    n = 0; tikla = 0
-    while time.time() - bas < SURE and "çöktü" not in hata:
-        try: s.wait_for_timeout(15000)
+    s.goto(f"http://localhost:{A.kapi}/", wait_until="domcontentloaded", timeout=120000)
+    yaz("gpu", s.evaluate("""async () => { if (!navigator.gpu) return 'navigator.gpu yok'; const a = await navigator.gpu.requestAdapter(); if (!a) return 'bağdaştırıcı yok'; const i = a.info || {}; return JSON.stringify({vendor: i.vendor, arch: i.architecture, desc: i.description, bc: a.features.has('texture-compression-bc'), astc: a.features.has('texture-compression-astc'), ornek: a.limits.maxSampledTexturesPerShaderStage, izole: crossOriginIsolated, cpu: navigator.hardwareConcurrency, bellek: navigator.deviceMemory}) }"""))
+    n = 0; adim = 0; durdu = False; sonuc = False; acildi = 0.0
+    while time.time() - bas < A.sure and "çöktü" not in hata and not durdu:
+        try: s.wait_for_timeout(A.ara * 1000)
         except Exception as e: yaz("bekleme", e); break
         n += 1
-        try: s.screenshot(path=os.path.join(C, f"web_{n:03d}.png"), timeout=60000)
+        try: s.screenshot(path=os.path.join(C, f"web_{n:03d}.png"), timeout=90000)
         except Exception as e: yaz("görüntü alınamadı", str(e)[:120])
-        try: yazi = s.evaluate("document.body.innerText").strip().replace("\\n", " | ")[:200]
-        except Exception as e: yazi = str(e)[:80]
-        yaz("durum", n, yazi)
-        if tikla < 3 and n % 2 == 0: s.mouse.click(480, 270); tikla += 1; yaz("tıklandı")     # "başlat" ve ses izni
-        if n in (30, 45, 60): s.mouse.click(114, 334); yaz("menü: yeni oyun")                    # ana menüdeki ilk düğme
-        if n in (36, 50): s.keyboard.press("Space"); yaz("sinematiği geç")
-        if n > 62: s.keyboard.down("w"); s.wait_for_timeout(1500); s.keyboard.up("w")
-    yaz("bitti", len(hata), "sayfa hatası"); t.close()
-S.terminate()
+        try: d = s.evaluate("({kapak: !document.getElementById('cover').hidden, hata: getComputedStyle(document.getElementById('error')).display !== 'none', yazi: document.body.innerText.slice(0, 160)})")
+        except Exception as e: d = dict(kapak=True, hata=False, yazi=str(e)[:80])
+        yaz("durum", n, d["yazi"].replace("\n", " | ")); durdu = d["hata"]
+        if d["kapak"]:
+            if n % 2 == 0: s.mouse.click(480, 270); yaz("tıklandı")                                # "başlat" ve ses izni
+        else:
+            acildi = acildi or time.time()
+            if A.akis == "menu":
+                gecen = time.time() - acildi
+                if adim == 0 and gecen > 60: s.mouse.click(114, 334); adim = 1; yaz("menü: yeni oyun")   # ana menüdeki ilk düğme
+                elif adim == 1 and gecen > 150: s.keyboard.press("Space"); adim = 2; yaz("sinematiği geç")
+                elif adim == 2 and gecen > 200: s.keyboard.down("w"); s.wait_for_timeout(2500); s.keyboard.up("w")
+        if A.akis != "menu" and n % 4 == 0 and opfs_al(s): sonuc = True; break
+    if A.akis != "menu" and not sonuc: sonuc = opfs_al(s)
+    yaz("bitti", len(hata), "sayfa hatası;", "test sonucu var" if sonuc else "test sonucu yok" if A.akis != "menu" else ""); t.close()
+S.terminate(); sys.exit(1 if durdu or (A.akis != "menu" and not sonuc) else 0)

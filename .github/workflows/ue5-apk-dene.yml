@@ -8,7 +8,7 @@ concurrency: { group: apk-dene, cancel-in-progress: true }
 jobs:
   dene:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 110
     env: { GH_TOKEN: "${{ github.token }}" }
     steps:
       - uses: actions/checkout@v5

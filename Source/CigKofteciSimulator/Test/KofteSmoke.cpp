@@ -258,7 +258,7 @@ void AKofteSmoke::Tick(float Dt)
 			Sky->Freeze(X.Hour, X.Cloud, X.Rain);
 			Director->Shot(KofteUE::ToUE(X.From), KofteUE::ToUE(X.At), X.Fov);
 			PC->SetViewTarget(Director);
-			Next(24);
+			Next(Sky->SettleFrames());
 		}
 		else { Shoot(X.Name); Next(4); }
 	}

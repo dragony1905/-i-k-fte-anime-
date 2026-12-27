@@ -25,6 +25,8 @@ public:
 	// Ana menüde ya da çekimlerde saat ve hava elle verilir
 	void Freeze(float Hour, float Cloud, float Rain) { bFrozen = true; FrozenHour = Hour; FrozenCloud = Cloud; FrozenRain = Rain; CaptureIn = 0.0f; }
 	void Unfreeze() { bFrozen = false; }
+	// Saat bir anda değişince gökyüzü ışığının yerine oturması için gereken kare (sürekli çekim yüzleri kareler arasında böler)
+	int32 SettleFrames() const;
 	// Sahnede o an görünen güneş yüksekliği (derece); lambalar buna göre yanar
 	static float SunAltitude() { return AltitudeNow; }
 

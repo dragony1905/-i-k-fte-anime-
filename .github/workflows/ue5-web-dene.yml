@@ -1,4 +1,4 @@
-# "gelisim" yayınındaki tarayıcı paketini gerçek Chrome'da açar (yazılımsal WebGPU). Sonuç: kanit-webdene dalı
+# "gelisim" yayınındaki tarayıcı paketini gerçek Chrome'da açar (ekran kartı yok, yazılımsal WebGPU). Sonuç: kanit-webdene dalı
 name: Web denemesi
 on:
   workflow_dispatch:
@@ -16,10 +16,20 @@ jobs:
         run: |
           mkdir -p /tmp/web /tmp/web_kanit; gh release download gelisim -p 'CigKofteci-web.zip' -D /tmp; unzip -q /tmp/CigKofteci-web.zip -d /tmp/web; ls /tmp/web
           pip install -q playwright --break-system-packages; google-chrome --version
-      - name: Aç ve oynat
+      - name: Windows sunucusu (PowerShell) sınaması
+        shell: pwsh
         run: |
-          K=$(dirname "$(find /tmp/web -name index.html | head -1)")
-          set -o pipefail; timeout 2700 python3 Tools/UE/ci/web_dene.py "$K" /tmp/web_kanit 1500 2>&1 | tee /tmp/web_kanit/cikti.txt
+          New-Item -ItemType Directory -Force /tmp/ps/Wasm | Out-Null; Copy-Item Tools/Web/sunucu.ps1 /tmp/ps/; Set-Content /tmp/ps/Wasm/index.html '<b>selam</b>'; [IO.File]::WriteAllBytes('/tmp/ps/Wasm/a.ucas', [byte[]](0..255))
+          $env:KOFTE_ACMA = '1'; $p = Start-Process pwsh -ArgumentList '-NoProfile','-File','/tmp/ps/sunucu.ps1' -PassThru; Start-Sleep 4
+          $a = curl -s -D - -o /tmp/ps/parca -r 10-19 http://localhost:8080/a.ucas; $a; $h = (Get-Item /tmp/ps/parca).Length; $b = curl -s http://localhost:8080/; Stop-Process $p
+          if (($a -join '') -notmatch '206' -or ($a -join '') -notmatch 'bytes 10-19/256' -or $h -ne 10 -or $b -notmatch 'selam') { throw 'PowerShell sunucusu hatali' }; 'PowerShell sunucusu dogru'
+      - name: Yazılımsal Vulkan
+        run: sudo apt-get update -q > /dev/null; sudo apt-get install -y -q mesa-vulkan-drivers > /dev/null; ls /usr/share/vulkan/icd.d | grep lvp
+      - name: Oyunun kendi testi (kısa) ve normal açılış
+        run: |
+          K=$(dirname "$(find /tmp/web -name index.html | head -1)"); export VK_ICD_FILENAMES=$(ls /usr/share/vulkan/icd.d/lvp_icd*.json | head -1); rc=0
+          timeout 1500 python3 Tools/UE/ci/web_dene.py "$K" /tmp/web_kanit/test 1300 --akis kisa --ara 20 2>&1 | tee /tmp/web_kanit/test.txt; rc=${PIPESTATUS[0]}
+          timeout 700 python3 Tools/UE/ci/web_dene.py "$K" /tmp/web_kanit/menu 480 --akis menu 2>&1 | tee /tmp/web_kanit/menu.txt; exit $(( rc + PIPESTATUS[0] ))
       - name: Sonucu dala koy
         if: always()
         run: Tools/UE/ci/kanit_yolla.sh kanit-webdene /tmp/web_kanit "web denemesi $(date -u +%F_%H%M)"
