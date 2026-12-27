@@ -1,0 +1,151 @@
+name: UE5 Web
+
+# Oyunun tarayıcı sürümünü (WebAssembly + WebGPU, Shipping) 8 ücretsiz makineye bölerek derler, pişirir ve ZIP yapar. (deneme 1)
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/ue5-web.yml']
+
+permissions:
+  contents: write # "gelisim" yayını ve kanit-web dalı
+concurrency:
+  group: ue5-web
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  UE: /ue
+  KOFTE_GECMISSIZ: '1'
+  HEDEF: Wasm
+  SURUM: w1
+
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        parca: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v5
+      - name: Önbellekte var mı
+        id: var
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/hedef-${{ matrix.parca }}.tar.zst
+          key: "ue59-web-${{ env.SURUM }}-${{ matrix.parca }}"
+          lookup-only: true
+      - name: Unreal'ı hazırla
+        if: steps.var.outputs.cache-hit != 'true'
+        run: Tools/UE/ci/hazirla.sh
+      - name: Emscripten
+        if: steps.var.outputs.cache-hit != 'true'
+        run: Tools/UE/ci/hedef_ortam.sh Wasm
+      - name: Derle
+        if: steps.var.outputs.cache-hit != 'true'
+        run: Tools/UE/ci/hedef_parca.sh Wasm Shipping ${{ matrix.parca }} 8 /tmp/hedef-${{ matrix.parca }}.tar.zst
+      - name: Önbelleğe koy
+        if: steps.var.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/hedef-${{ matrix.parca }}.tar.zst
+          key: "ue59-web-${{ env.SURUM }}-${{ matrix.parca }}"
+
+  paket:
+    needs: derle
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      MOTOR: e1
+    steps:
+      - uses: actions/checkout@v5
+      - name: Bağlanmış editör (UE5 oyun hattından)
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/birlesik.tar.zst
+          key: "ue59-${{ env.MOTOR }}-birlesik-x"
+          restore-keys: "ue59-${{ env.MOTOR }}-birlesik-"
+      - name: Editör hazır mı
+        run: ls -la /tmp/birlesik.tar.zst
+      - name: Parça 0
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/hedef-0.tar.zst
+          key: "ue59-web-${{ env.SURUM }}-0"
+          fail-on-cache-miss: true
+      - name: Parça 1
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/hedef-1.tar.zst
+          key: "ue59-web-${{ env.SURUM }}-1"
+          fail-on-cache-miss: true
+      - name: Parça 2
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/hedef-2.tar.zst
+          key: "ue59-web-${{ env.SURUM }}-2"
+          fail-on-cache-miss: true
+      - name: Parça 3
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/hedef-3.tar.zst
+          key: "ue59-web-${{ env.SURUM }}-3"
+          fail-on-cache-miss: true
+      - name: Parça 4
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/hedef-4.tar.zst
+          key: "ue59-web-${{ env.SURUM }}-4"
+          fail-on-cache-miss: true
+      - name: Parça 5
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/hedef-5.tar.zst
+          key: "ue59-web-${{ env.SURUM }}-5"
+          fail-on-cache-miss: true
+      - name: Parça 6
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/hedef-6.tar.zst
+          key: "ue59-web-${{ env.SURUM }}-6"
+          fail-on-cache-miss: true
+      - name: Parça 7
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/hedef-7.tar.zst
+          key: "ue59-web-${{ env.SURUM }}-7"
+          fail-on-cache-miss: true
+      - name: Unreal'ı hazırla
+        run: Tools/UE/ci/hazirla.sh
+      - name: Emscripten
+        run: Tools/UE/ci/hedef_ortam.sh Wasm
+      - name: Gölgelendirici önbelleği
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/ddc.tar.zst
+          key: "ddc-web-${{ github.run_id }}"
+          restore-keys: |
+            ddc-web-
+            ddc-e1-
+      # İçe aktarır, bağlar, pişirir, ZIP'i "gelisim" yayınına koyar; Tools/UE/ci/web_komut.sh değişirse yeniden yapar. Günlük: kanit-web dalı
+      - name: Canlı paketleme
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KOMUT: Tools/UE/ci/web_komut.sh
+          IZLE: Tools/UE/ci/web_komut.sh
+          DAL: kanit-web
+          CANLI_SURE: 17000
+        run: |
+          Tools/UE/ci/ddc.sh ac
+          Tools/UE/ci/canli.sh
+      - name: Gölgelendirici önbelleğini paketle
+        if: always()
+        run: Tools/UE/ci/ddc.sh paketle
+      - name: Gölgelendirici önbelleğini sakla
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/ddc.tar.zst
+          key: "ddc-web-${{ github.run_id }}"
