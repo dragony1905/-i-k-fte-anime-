@@ -9,10 +9,10 @@ son() { echo "::endgroup::"; }
 
 baslik "Disk alanı aç"
 df -h /
-sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/lib/android /opt/hostedtoolcache/CodeQL \
-  /usr/share/swift /usr/local/share/boost /usr/local/share/powershell /usr/local/share/chromium /usr/local/julia* \
-  /usr/share/miniconda /opt/microsoft /opt/google /opt/az /usr/lib/jvm /usr/local/lib/node_modules &
-wait
+# HEDEF=Android iken makinedeki Android SDK ve Java yerinde kalır; ANDROID adlı bağımlılık klasörleri de indirilir.
+SIL="/usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift /usr/local/share/boost /usr/local/share/powershell /usr/local/share/chromium /usr/share/miniconda /opt/microsoft /opt/google /opt/az /usr/local/lib/node_modules"
+[ "${HEDEF:-}" = Android ] || SIL="$SIL /usr/local/lib/android /usr/lib/jvm"
+sudo rm -rf $SIL /usr/local/julia*
 sudo docker image prune --all --force >/dev/null 2>&1 || true
 df -h /; free -h; nproc
 son
@@ -28,7 +28,7 @@ du -sh --exclude=.git . | tail -1
 son
 
 baslik "İkili bağımlılıklar"
-mapfile -t HARIC < <(grep -v '^#' "$GITHUB_WORKSPACE/Tools/UE/ci/bagimlilik_haric.txt" | sed '/^$/d;s/^/--exclude=/')
+mapfile -t HARIC < <(grep -v '^#' "$GITHUB_WORKSPACE/Tools/UE/ci/bagimlilik_haric.txt" | grep -vx "${HEDEF:-Linux}" | sed '/^$/d;s/^/--exclude=/')
 chmod +x Engine/Build/BatchFiles/Linux/*.sh Engine/Binaries/DotNET/GitDependencies/linux-x64/GitDependencies
 Engine/Build/BatchFiles/Linux/GitDependencies.sh --force --no-cache --threads=24 "${HARIC[@]}" 2>&1 | tr "\r" "\n" | tail -2
 du -sh --exclude=.git . | tail -1

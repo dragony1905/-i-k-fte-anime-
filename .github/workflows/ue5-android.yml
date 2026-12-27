@@ -1,0 +1,54 @@
+name: UE5 Android
+
+# Oyunun Android sürümünü (arm64, Shipping) 8 ücretsiz makineye bölerek derler. (deneme 1)
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/ue5-android.yml']
+
+permissions:
+  contents: read
+concurrency:
+  group: ue5-android
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  UE: /ue
+  KOFTE_GECMISSIZ: '1'
+  HEDEF: Android
+  SURUM: a1
+
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        parca: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v5
+      - name: Önbellekte var mı
+        id: var
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/hedef-${{ matrix.parca }}.tar.zst
+          key: "ue59-android-${{ env.SURUM }}-${{ matrix.parca }}"
+          lookup-only: true
+      - name: Unreal'ı hazırla
+        if: steps.var.outputs.cache-hit != 'true'
+        run: Tools/UE/ci/hazirla.sh
+      - name: Android araçları
+        if: steps.var.outputs.cache-hit != 'true'
+        run: Tools/UE/ci/hedef_ortam.sh Android
+      - name: Derle
+        if: steps.var.outputs.cache-hit != 'true'
+        run: Tools/UE/ci/hedef_parca.sh Android Shipping ${{ matrix.parca }} 8 /tmp/hedef-${{ matrix.parca }}.tar.zst
+      - name: Önbelleğe koy
+        if: steps.var.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/hedef-${{ matrix.parca }}.tar.zst
+          key: "ue59-android-${{ env.SURUM }}-${{ matrix.parca }}"

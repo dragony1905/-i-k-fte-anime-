@@ -7,7 +7,7 @@ AGIR = {"Engine": 1.5, "UnrealEd": 1.6, "Renderer": 1.8, "Chaos": 1.2, "CoreUObj
 yuk = collections.Counter()
 for a in d.get("Actions", d if isinstance(d, list) else []):
     if "Compile" not in str(a.get("Type")): continue
-    m = re.search(r"/Development/(\w+)/", " ".join(map(str, a.get("ProducedItems", []))))
+    m = re.search(r"/(?:Development|Shipping)/(\w+)/", " ".join(map(str, a.get("ProducedItems", []))))
     if m and not m[1].startswith(("Kofte", "CigKofte")): yuk[m[1]] += AGIR.get(m[1], 1.0)
 kutu = [[0.0, []] for _ in range(n)]
 for ad, y in sorted(yuk.items(), key=lambda t: (-t[1], t[0])):
@@ -24,7 +24,7 @@ for f in glob.glob(UE + "/Engine/**/*.[Bb]uild.cs", recursive=True):
 alt = collections.defaultdict(set)
 for a in d.get("Actions", d if isinstance(d, list) else []):
     for y in a.get("ProducedItems", []):
-        m = re.search(r"/Development/(\w+)/(\w+)/", str(y))
+        m = re.search(r"/(?:Development|Shipping)/(\w+)/(\w+)/", str(y))
         if m and m[2] in gercek: alt[m[1]].add(m[2])
         elif m and m[2] in kisa: alt[m[1]] |= kisa[m[2]]
 son, yok = [], []

@@ -12,7 +12,7 @@ for p in sys.argv[1:]:
         tur[t] += 1
         s = a.get("StatusDescription") or ""
         prod = " ".join(map(str, a.get("ProducedItems", [])))
-        m = re.search(r"/(?:UnrealEditor|UnrealGame|ShaderCompileWorker|CigKofteciSimulator\w*)/Development/(\w+)/", prod)
+        m = re.search(r"/(?:UnrealEditor|UnrealGame|ShaderCompileWorker|CigKofteciSimulator\w*)/(?:Development|Shipping)/(\w+)/", prod)
         if m and "Compile" in str(t): mod[m.group(1)] += 1
     print(p, "toplam", len(acts), dict(tur))
     print("  modül sayısı", len(mod), "en büyükler:", mod.most_common(40))

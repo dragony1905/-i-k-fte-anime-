@@ -19,7 +19,7 @@ permissions:
   contents: read
 concurrency:
   group: ue5-oyun
-  cancel-in-progress: true
+  cancel-in-progress: false   # uzun süren bağlama yarıda kesilmesin; yeni gönderim sıraya girer
 defaults:
   run:
     shell: bash
