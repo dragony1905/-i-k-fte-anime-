@@ -1,6 +1,10 @@
 #include "KofteMaterials.h"
 #include "Dom/JsonObject.h"
 #include "Engine/Texture2D.h"
+#include "Engine/Texture2DArray.h"
+#include "Engine/VolumeTexture.h"
+#include "ImageCore.h"
+#include "ImageUtils.h"
 #include "MaterialEditingLibrary.h"
 #include "Materials/Material.h"
 #include "Materials/MaterialExpressionCollectionParameter.h"
@@ -11,6 +15,8 @@
 #include "Materials/MaterialExpressionScalarParameter.h"
 #include "Materials/MaterialExpressionTextureCoordinate.h"
 #include "Materials/MaterialExpressionTextureSampleParameter2D.h"
+#include "Materials/MaterialExpressionTextureSampleParameter2DArray.h"
+#include "Materials/MaterialExpressionTextureSampleParameterVolume.h"
 #include "Materials/MaterialExpressionTime.h"
 #include "Materials/MaterialExpressionVectorParameter.h"
 #include "Materials/MaterialExpressionVertexColor.h"
@@ -19,6 +25,7 @@
 #include "Materials/MaterialInstanceConstant.h"
 #include "Materials/MaterialParameterCollection.h"
 #include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
 
@@ -103,18 +110,40 @@ const TCHAR* White = TEXT("T_White_BC");
 const TCHAR* WhiteOrm = TEXT("T_White_ORM");
 const TCHAR* FlatNormal = TEXT("T_White_N");
 
-// Dükkânın iç hacmi (x ±4,4 m, y -5,8..-14,2 m, 3,3 m altı): gökyüzü ışığı kısılır, lambaların dolgu ışığı eklenir.
-// Çıktı: in_ 0..1, sky_ gökyüzü payı, fill_ eklenecek ışık (Room, World/KofteSky.cpp'den gelir)
+// Gölgelendiricinin ortak ışık bölümü. Çıktı: raw_ (dükkânın içi 0..1), sky_ gökyüzü payı, fill_ eklenecek ışık.
+//  - Işık hacmi (Tools/Isik/isik_hacmi.py): V_Sky gökyüzü açıklığı (yön + açıklık), V_Lamp gece lambaları.
+//    Vol ve LampOn, World/KofteSky.cpp'den gelir; Lumen açıkken sıfırdır.
+//  - Dükkânın iç hacmi (x ±4,4 m, y -5,8..-14,2 m, 3,3 m altı): gökyüzü kısılır, tavan lambalarının dolgu ışığı (Room) eklenir.
 const TCHAR* RoomCode = TEXT(R"(
-float in_ = saturate(-max(max(abs(WP.x) - 440.0, abs(WP.y + 1000.0) - 420.0), WP.z - 330.0) / 22.0) * Room.a;
+float raw_ = saturate(-max(max(abs(WP.x) - 440.0, abs(WP.y + 1000.0) - 420.0), WP.z - 330.0) / 22.0);
+float in_ = raw_ * Room.a;
 float deep_ = saturate((-580.0 - WP.y) / 520.0);
-float sky_ = lerp(1.0, lerp(0.62, 0.20, deep_), in_);
-float3 fill_ = Room.rgb * in_ * (0.80 + 0.20 * RN.z);
+float2 side_ = min(WP.xy - float2(-4600.0, -4400.0), float2(4600.0, 1700.0) - WP.xy);
+float edge_ = saturate(min(min(side_.x, side_.y), 790.0 - WP.z) / 140.0);
+float open_ = saturate(VSky.a + dot(VSky.rgb - 0.5, RN * float3(1.0, -1.0, 1.0)));
+float sky_ = lerp(lerp(1.0, open_, edge_ * Vol), lerp(0.62, 0.20, deep_), in_);
+float3 fill_ = Room.rgb * in_ * (0.80 + 0.20 * RN.z) + VLamp.rgb * (1.91 * LampOn * edge_ * (1.0 - raw_) * (0.72 + 0.28 * RN.z));
 )");
+
+TArray<FIn> RoomInputs(FGraph& G, UVolumeTexture* Sky, UVolumeTexture* Lamp, UMaterialExpression* Wp, UMaterialExpression* Normal)
+{
+	auto* Uvw = G.Hlsl(TEXT("Hacim"), TEXT("return (WP + VN * 24.0 - float3(-4600.0, -4400.0, 0.0)) / float3(9200.0, 6100.0, 800.0);"), CMOT_Float3, {{"WP", Wp}, {"VN", G.Node<UMaterialExpressionVertexNormalWS>()}});
+	auto Volume = [&](const TCHAR* Name, UVolumeTexture* T)
+	{
+		auto* E = G.Node<UMaterialExpressionTextureSampleParameterVolume>();
+		E->ParameterName = Name;
+		E->Texture = T;
+		E->AutoSetSampleType();
+		E->Coordinates.Connect(0, Uvw);
+		return E;
+	};
+	return {{"WP", Wp}, {"RN", Normal}, {"Room", G.World(TEXT("Room"))}, {"VSky", Volume(TEXT("VolSky"), Sky), 5}, {"VLamp", Volume(TEXT("VolLamp"), Lamp)}, {"Vol", G.World(TEXT("Vol"))}, {"LampOn", G.World(TEXT("LampOn"))}};
+}
 
 UMaterial* NewMaterial(const TCHAR* Name, TArray<UObject*>& Made)
 {
 	UMaterial* M = NewObject<UMaterial>(KofteImport::NewPackage(TEXT("Materials/Master"), Name), Name, RF_Public | RF_Standalone);
+	M->FloatPrecisionMode = MFPM_Full_MaterialExpressionOnly; // telefonda yarım duyarlık döşeme UV'sini ve zamanı bozar
 	Made.Add(M);
 	return M;
 }
@@ -134,7 +163,26 @@ UMaterial* FKofteMaterials::Surface(const TCHAR* Name, int32 Kind)
 	ULib::SetBaseMaterialUsage(M, MATUSAGE_InstancedStaticMeshes, true);
 	if (Kind == 0 || Kind == 2) ULib::SetBaseMaterialUsage(M, MATUSAGE_Nanite, true);
 
-	auto* Bc = G.Tex(TEXT("BC"), White);
+	const bool bMerged = Kind == 4; // bütün opak yüzeyler tek malzemede: doku dizisi + köşe verisindeki parametreler
+	if (bMerged) { Kind = 0; ULib::SetBaseMaterialUsage(M, MATUSAGE_Nanite, true); }
+	UMaterialExpression *U1 = nullptr, *U2 = nullptr, *U3 = nullptr, *ArrayUv = nullptr;
+	if (bMerged)
+	{
+		auto Uv = [&G](int32 I) { auto* E = G.Node<UMaterialExpressionTextureCoordinate>(); E->CoordinateIndex = I; return E; };
+		U1 = Uv(1); U2 = Uv(2); U3 = Uv(3);
+		ArrayUv = G.Hlsl(TEXT("Dilim"), TEXT("return float3(Uv, floor(U1.x + 0.5));"), CMOT_Float3, {{"Uv", Uv(0)}, {"U1", U1}});
+	}
+	auto Layer = [&](const TCHAR* Param, const TCHAR* Default, UTexture2DArray* Array) -> UMaterialExpression*
+	{
+		if (!bMerged) return G.Tex(Param, Default);
+		auto* E = G.Node<UMaterialExpressionTextureSampleParameter2DArray>();
+		E->ParameterName = Param;
+		E->Texture = Array;
+		E->AutoSetSampleType();
+		E->Coordinates.Connect(0, ArrayUv);
+		return E;
+	};
+	UMaterialExpression* Bc = Layer(TEXT("BC"), White, ArrayBc);
 	UMaterialExpression* Vc = G.Node<UMaterialExpressionVertexColor>();
 	UMaterialExpression* Base = G.Vector(TEXT("Base"), FLinearColor::White);
 	UMaterialExpression* UseVc = G.Scalar(TEXT("VertexColor"), 1.0f);
@@ -144,9 +192,17 @@ UMaterial* FKofteMaterials::Surface(const TCHAR* Name, int32 Kind)
 
 	if (Kind == 0)
 	{
-		auto* N = G.Tex(TEXT("N"), FlatNormal);
-		auto* Orm = G.Tex(TEXT("ORM"), WhiteOrm);
+		UMaterialExpression* N = Layer(TEXT("N"), FlatNormal, ArrayN);
+		UMaterialExpression* Orm = Layer(TEXT("ORM"), WhiteOrm, ArrayOrm);
+		auto Pick = [&](const TCHAR* Param, float Default, UMaterialExpression* From, const TCHAR* Code) -> UMaterialExpression*
+		{
+			return bMerged ? static_cast<UMaterialExpression*>(G.Hlsl(Param, Code, CMOT_Float1, {{"U", From}})) : G.Scalar(Param, Default);
+		};
+		if (bMerged) Rough = Pick(TEXT("Rough"), 1.0f, U1, TEXT("return U.y;"));
 		auto* Wn = G.Node<UMaterialExpressionVertexNormalWS>();
+		TArray<FIn> In = RoomInputs(G, VolSky, VolLamp, Wp, Wn);
+		In.Append({{"BC", Bc}, {"VC", Vc}, {"Base", Base}, {"UseVc", UseVc}, {"N", N}, {"ORM", Orm}, {"RoughK", Rough}, {"MetalK", Pick(TEXT("Metal"), 1.0f, U2, TEXT("return U.x;"))}, {"NormalK", Pick(TEXT("NormalStrength"), 1.0f, U2, TEXT("return U.y;"))},
+			{"Wet", Pick(TEXT("Wet"), 0.5f, U3, TEXT("return U.x;"))}, {"WN", Wn}, {"Wetness", G.World(TEXT("Wetness"))}, {"Puddle", G.World(TEXT("Puddle"))}, {"Rain", G.World(TEXT("Rain"))}, {"T", G.Node<UMaterialExpressionTime>()}});
 		auto* E = G.Hlsl(TEXT("Yüzey"), Colour + FString(RoomCode) + TEXT(R"(
 // Büyük ölçekli hafif renk oynaması döşeme tekrarını gizler
 float3 w = WP * 0.0042;
@@ -156,9 +212,9 @@ Metal = ORM.b * MetalK;
 Ao = lerp(1.0, ORM.r, 0.85);
 float3 n = float3(N.xy * NormalK, max(N.z, 0.05));
 float up = saturate(WN.z * 1.6 - 0.35);
-float wet = Wetness * Wet * (0.35 + 0.65 * up);
+float wet = Wetness * Wet * (0.35 + 0.65 * up) * (1.0 - raw_);
 float blob = 0.5 + 0.28 * sin(WP.x * 0.011 + sin(WP.y * 0.017) * 1.7) + 0.22 * sin(WP.y * 0.013 + sin(WP.x * 0.009) * 2.1);
-float puddle = Puddle * step(0.7, Wet) * up * smoothstep(0.52, 0.68, blob);
+float puddle = Puddle * step(0.7, Wet) * up * smoothstep(0.52, 0.68, blob) * (1.0 - raw_);
 c *= lerp(1.0, 0.60, wet);
 Rough = lerp(lerp(Rough, 0.24, wet * 0.8), 0.045, puddle);
 // Damla halkaları
@@ -175,9 +231,7 @@ c = min(c, 1.0);
 Glow = c * fill_ * lerp(1.0, ORM.r, 0.6) * (1.0 - 0.30 * Metal);
 Ao *= sky_;
 return c;)"), CMOT_Float3,
-			{{"BC", Bc}, {"VC", Vc}, {"Base", Base}, {"UseVc", UseVc}, {"N", N}, {"ORM", Orm}, {"RoughK", Rough}, {"MetalK", G.Scalar(TEXT("Metal"), 1.0f)}, {"NormalK", G.Scalar(TEXT("NormalStrength"), 1.0f)},
-				{"Wet", G.Scalar(TEXT("Wet"), 0.5f)}, {"WP", Wp}, {"WN", Wn}, {"RN", Wn}, {"Room", G.World(TEXT("Room"))}, {"Wetness", G.World(TEXT("Wetness"))}, {"Puddle", G.World(TEXT("Puddle"))},
-				{"Rain", G.World(TEXT("Rain"))}, {"T", G.Node<UMaterialExpressionTime>()}},
+			In,
 			{{"Rough", CMOT_Float1}, {"Metal", CMOT_Float1}, {"Ao", CMOT_Float1}, {"Normal", CMOT_Float3}, {"Glow", CMOT_Float3}});
 		G.To(E, TEXT("Glow"), MP_EmissiveColor);
 		G.To(E, TEXT("return"), MP_BaseColor);
@@ -192,12 +246,14 @@ return c;)"), CMOT_Float3,
 		M->TwoSided = true;
 		M->OpacityMaskClipValue = 0.4f;
 		M->SetShadingModel(MSM_TwoSidedFoliage);
+		TArray<FIn> In = RoomInputs(G, VolSky, VolLamp, Wp, G.Node<UMaterialExpressionVertexNormalWS>());
+		In.Append({{"BC", Bc, 5}, {"VC", Vc}, {"Base", Base}, {"UseVc", UseVc}});
 		auto* E = G.Hlsl(TEXT("Yaprak"), Colour + FString(RoomCode) + TEXT(R"(
 Mask = BC.a;
 Through = c * float3(0.75, 0.85, 0.45) * sky_;
 Glow = c * fill_;
 Ao = sky_;
-return c;)"), CMOT_Float3, {{"BC", Bc, 5}, {"VC", Vc}, {"Base", Base}, {"UseVc", UseVc}, {"WP", Wp}, {"RN", G.Node<UMaterialExpressionVertexNormalWS>()}, {"Room", G.World(TEXT("Room"))}},
+return c;)"), CMOT_Float3, In,
 			{{"Mask", CMOT_Float1}, {"Through", CMOT_Float3}, {"Glow", CMOT_Float3}, {"Ao", CMOT_Float1}});
 		G.To(E, TEXT("Glow"), MP_EmissiveColor);
 		G.To(E, TEXT("Ao"), MP_AmbientOcclusion);
@@ -264,8 +320,8 @@ Glow = c * (float3(1.0, 0.90, 0.80) * amb_ * 0.20 * sky_ + fill_ * 0.9 + 0.012) 
 Ao = sky_;
 return c;)");
 	UMaterialExpression* Pn = G.Node<UMaterialExpressionPixelNormalWS>();
-	const TArray<FIn> Light = {{"WP", Wp}, {"Cam", G.Node<UMaterialExpressionCameraPositionWS>()}, {"WN", Pn}, {"RN", Pn}, {"Room", G.World(TEXT("Room"))}, {"Tone", G.Vector(TEXT("Tone"), FLinearColor(0.84f, 0.80f, 0.78f))}, {"Horizon", G.World(TEXT("Horizon"))}, {"SunC", G.World(TEXT("SunColor"))}, {"SunD", G.World(TEXT("SunDir"))}};
-	TArray<FIn> In = Light;
+	TArray<FIn> In = RoomInputs(G, VolSky, VolLamp, Wp, Pn);
+	In.Append({{"Cam", G.Node<UMaterialExpressionCameraPositionWS>()}, {"WN", Pn}, {"Tone", G.Vector(TEXT("Tone"), FLinearColor(0.84f, 0.80f, 0.78f))}, {"Horizon", G.World(TEXT("Horizon"))}, {"SunC", G.World(TEXT("SunColor"))}, {"SunD", G.World(TEXT("SunDir"))}});
 	UMaterialExpression* E;
 	if (bFace)
 	{
@@ -380,6 +436,50 @@ return lerp(Horizon.rgb, float3(1,1,1), 0.25) * 0.9;)"), CMOT_Float3,
 	return M;
 }
 
+// Döşenen doku takımlarını üç doku dizisinde toplar (renk, normal, ORM). 0. dilim dokusuz malzemeler içindir.
+void FKofteMaterials::BuildArrays(const FString& RawDir)
+{
+	constexpr int32 Size = 1024;
+	auto Make = [&](const TCHAR* Name, const TCHAR* Suffix, FColor Empty, TextureCompressionSettings Compression, bool bSRGB)
+	{
+		UTexture2DArray* A = NewObject<UTexture2DArray>(KofteImport::NewPackage(TEXT("Textures"), Name), Name, RF_Public | RF_Standalone);
+		TArray64<uint8> Data;
+		Data.SetNumUninitialized(static_cast<int64>(Size) * Size * 4 * (Sets.Num() + 1));
+		FColor* Out = reinterpret_cast<FColor*>(Data.GetData());
+		for (int32 I = 0; I < Size * Size; ++I) Out[I] = Empty;
+		for (int32 K = 0; K < Sets.Num(); ++K)
+		{
+			FColor* Slice = Out + static_cast<int64>(Size) * Size * (K + 1);
+			const FString File = RawDir / TEXT("Textures/T_") + Sets[K] + Suffix;
+			FImage Src, Fit;
+			if (!FImageUtils::LoadImage(*(File + TEXT(".jpg")), Src) && !FImageUtils::LoadImage(*(File + TEXT(".png")), Src))
+			{
+				UE_LOG(LogTemp, Warning, TEXT("KofteImport: dizi dokusu yok: %s"), *File);
+				for (int32 I = 0; I < Size * Size; ++I) Slice[I] = Empty;
+				continue;
+			}
+			const EGammaSpace Space = bSRGB ? EGammaSpace::sRGB : EGammaSpace::Linear;
+			Src.GammaSpace = Space;
+			FImageCore::ResizeImageAllocDest(Src, Fit, Size, Size, ERawImageFormat::BGRA8, Space);
+			FMemory::Memcpy(Slice, Fit.RawData.GetData(), static_cast<int64>(Size) * Size * 4);
+		}
+		A->PreEditChange(nullptr);
+		A->Source.Init(Size, Size, Sets.Num() + 1, 1, TSF_BGRA8, Data.GetData());
+		A->SRGB = bSRGB;
+		A->CompressionSettings = Compression;
+		A->LODGroup = Compression == TC_Normalmap ? TEXTUREGROUP_WorldNormalMap : Compression == TC_Masks ? TEXTUREGROUP_WorldSpecular : TEXTUREGROUP_World;
+		A->MipGenSettings = TMGS_FromTextureGroup;
+		A->AddressX = A->AddressY = TA_Wrap;
+		A->bFlipGreenChannel = Compression == TC_Normalmap; // kaynak dokular OpenGL yönünde
+		A->PostEditChange();
+		Made.Add(A);
+		return A;
+	};
+	ArrayBc = Make(TEXT("TA_Yuzey_BC"), TEXT("_BC"), FColor(255, 255, 255, 255), TC_Default, true);
+	ArrayN = Make(TEXT("TA_Yuzey_N"), TEXT("_N"), FColor(128, 128, 255, 255), TC_Normalmap, false);
+	ArrayOrm = Make(TEXT("TA_Yuzey_ORM"), TEXT("_ORM"), FColor(255, 255, 255, 255), TC_Masks, false);
+}
+
 UMaterialInterface* FKofteMaterials::Find(const FString& Name) const
 {
 	if (UMaterialInterface* const* Hit = Instances.Find(Name)) return *Hit;
@@ -423,20 +523,81 @@ UMaterialInterface* FKofteMaterials::Character(const FString& Slot)
 	return I;
 }
 
-bool FKofteMaterials::BuildAll(const FString& RawDir)
+// Dilimleri alt alta duran PNG -> 3B doku (sıkıştırılmaz: telefonlarda 3B ASTC yok). Boyutlar Tools/Isik/isik_hacmi.py ile aynı.
+UVolumeTexture* FKofteMaterials::Volume(const FString& RawDir, const TCHAR* Name, bool bSRGB, bool bRebuild)
+{
+	if (UVolumeTexture* Old = bRebuild ? nullptr : LoadObject<UVolumeTexture>(nullptr, *FString::Printf(TEXT("/Game/Kofte/Textures/%s.%s"), Name, Name), nullptr, LOAD_NoWarn | LOAD_Quiet)) return Old;
+	constexpr int32 X = 256, Y = 176, Z = 16;
+	FImage I;
+	if (!FImageUtils::LoadImage(*(RawDir / TEXT("Textures") / Name + TEXT(".png")), I) || I.SizeX != X || I.SizeY != Y * Z)
+	{
+		UE_LOG(LogTemp, Error, TEXT("KofteImport: ışık hacmi okunamadı: %s"), Name);
+		return nullptr;
+	}
+	const EGammaSpace Space = bSRGB ? EGammaSpace::sRGB : EGammaSpace::Linear;
+	I.GammaSpace = Space; // bayt değerleri olduğu gibi kalsın
+	I.ChangeFormat(ERawImageFormat::BGRA8, Space);
+	UVolumeTexture* V = NewObject<UVolumeTexture>(KofteImport::NewPackage(TEXT("Textures"), Name), Name, RF_Public | RF_Standalone);
+	V->PreEditChange(nullptr);
+	V->Source.Init(X, Y, Z, 1, TSF_BGRA8, I.RawData.GetData());
+	V->SRGB = bSRGB;
+	V->CompressionSettings = TC_Default;
+	V->CompressionNone = true;
+	V->MipGenSettings = TMGS_NoMipmaps;
+	V->NeverStream = true;
+	V->AddressMode = TA_Clamp;
+	V->PostEditChange();
+	Made.Add(V);
+	return V;
+}
+
+bool FKofteMaterials::Load(const FString& RawDir)
+{
+	FString Text;
+	if (!FFileHelper::LoadFileToString(Text, *(RawDir / TEXT("materials.json"))) || !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Root)) return false;
+	// Birleştirilebilecek opak malzemeler: 2048'lik tabela atlasları ayrı kalır
+	for (const auto& Pair : Root->GetObjectField(TEXT("materials"))->Values)
+	{
+		const TSharedPtr<FJsonObject> O = Pair.Value->AsObject();
+		FString Tex;
+		O->TryGetStringField(TEXT("tex"), Tex);
+		if (O->GetStringField(TEXT("ue_parent")) != TEXT("M_Master_Opaque") || Tex.StartsWith(TEXT("Signs"))) continue;
+		const TArray<TSharedPtr<FJsonValue>>& B = O->GetArrayField(TEXT("base"));
+		FKofteSurface F;
+		F.Base = FLinearColor(static_cast<float>(B[0]->AsNumber()), static_cast<float>(B[1]->AsNumber()), static_cast<float>(B[2]->AsNumber()));
+		F.Slice = Tex.IsEmpty() ? 0 : Sets.AddUnique(Tex) + 1;
+		F.Rough = static_cast<float>(O->GetNumberField(TEXT("rough")));
+		F.Metal = static_cast<float>(O->GetNumberField(TEXT("metal")));
+		F.Normal = static_cast<float>(O->GetNumberField(TEXT("normal")));
+		F.Wet = static_cast<float>(O->GetNumberField(TEXT("wet")));
+		F.bVertexColor = O->GetBoolField(TEXT("vcol"));
+		F.bTwoSided = O->GetBoolField(TEXT("two_sided"));
+		Surfaces.Add(FString(Pair.Key), F);
+	}
+	return true;
+}
+
+void FKofteMaterials::BuildAll(const FString& RawDir, bool bArrays)
 {
 	// Oyunun her kare yazdığı ortak değerler (World/KofteSky.cpp)
 	Params = NewObject<UMaterialParameterCollection>(KofteImport::NewPackage(TEXT("Materials"), TEXT("MPC_Kofte")), TEXT("MPC_Kofte"), RF_Public | RF_Standalone);
 	auto S = [this](const TCHAR* N, float V) { FCollectionScalarParameter P; P.ParameterName = N; P.DefaultValue = V; Params->ScalarParameters.Add(P); };
 	auto V = [this](const TCHAR* N, const FLinearColor& C) { FCollectionVectorParameter P; P.ParameterName = N; P.DefaultValue = C; Params->VectorParameters.Add(P); };
-	S(TEXT("Night"), 0); S(TEXT("Wetness"), 0); S(TEXT("Puddle"), 0); S(TEXT("Rain"), 0); S(TEXT("Wind"), 0.25f); S(TEXT("Cloud"), 0.35f); S(TEXT("Expo"), 1.0f);
+	S(TEXT("Night"), 0); S(TEXT("Wetness"), 0); S(TEXT("Puddle"), 0); S(TEXT("Rain"), 0); S(TEXT("Wind"), 0.25f); S(TEXT("Cloud"), 0.35f); S(TEXT("Expo"), 1.0f); S(TEXT("Vol"), 1.0f); S(TEXT("LampOn"), 0.0f);
 	V(TEXT("Zenith"), FLinearColor(0.075f, 0.235f, 0.62f)); V(TEXT("Horizon"), FLinearColor(0.47f, 0.70f, 0.93f)); V(TEXT("SunDir"), FLinearColor(0.4f, 0.5f, 0.77f, 0)); V(TEXT("SunColor"), FLinearColor(1, 0.95f, 0.85f));
 	V(TEXT("Room"), FLinearColor(0.5f, 0.42f, 0.34f, 1.0f));
 	V(TEXT("CloudLit"), FLinearColor::White); V(TEXT("CloudShade"), FLinearColor(0.5f, 0.6f, 0.78f));
 	Params->PostEditChange();
 	Made.Add(Params);
 
+	auto Old = [](const TCHAR* N) { return LoadObject<UTexture2DArray>(nullptr, *FString::Printf(TEXT("/Game/Kofte/Textures/%s.%s"), N, N), nullptr, LOAD_NoWarn | LOAD_Quiet); };
+	if (!bArrays) { ArrayBc = Old(TEXT("TA_Yuzey_BC")); ArrayN = Old(TEXT("TA_Yuzey_N")); ArrayOrm = Old(TEXT("TA_Yuzey_ORM")); }
+	if (!ArrayBc || !ArrayN || !ArrayOrm) BuildArrays(RawDir);
+	VolSky = Volume(RawDir, TEXT("V_Sky"), false, bArrays);
+	VolLamp = Volume(RawDir, TEXT("V_Lamp"), true, bArrays);
+
 	Masters.Add(TEXT("M_Master_Opaque"), Surface(TEXT("M_Master_Opaque"), 0));
+	Masters.Add(TEXT("M_Master_Merged"), Surface(TEXT("M_Master_Merged"), 4));
 	Masters.Add(TEXT("M_Master_Masked"), Surface(TEXT("M_Master_Masked"), 1));
 	Masters.Add(TEXT("M_Master_Emissive"), Surface(TEXT("M_Master_Emissive"), 2));
 	Masters.Add(TEXT("M_Master_Glass"), Surface(TEXT("M_Master_Glass"), 3));
@@ -448,10 +609,15 @@ bool FKofteMaterials::BuildAll(const FString& RawDir)
 	if (UTexture2D* C = KofteImport::Texture(TEXT("T_CloudPanorama"))) ULib::SetMaterialInstanceTextureParameterValue(SkyI, "Clouds", C);
 	Instances.Add(TEXT("M_Sky"), SkyI);
 	Instances.Add(TEXT("M_Rain"), NewInstance(TEXT("M_Rain"), RainMaster, Made));
+	for (const bool bTwo : {false, true})
+	{
+		UMaterialInstanceConstant* I = NewInstance(KofteImport::Merged(bTwo), Masters[TEXT("M_Master_Merged")], Made);
+		I->BasePropertyOverrides.bOverride_TwoSided = bTwo;
+		I->BasePropertyOverrides.TwoSided = bTwo;
+		ULib::UpdateMaterialInstance(I);
+		Instances.Add(KofteImport::Merged(bTwo), I);
+	}
 
-	FString Text;
-	TSharedPtr<FJsonObject> Root;
-	if (!FFileHelper::LoadFileToString(Text, *(RawDir / TEXT("materials.json"))) || !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Root)) return false;
 	for (const auto& Pair : Root->GetObjectField(TEXT("materials"))->Values)
 	{
 		const FString Name = FString(Pair.Key);
@@ -495,5 +661,4 @@ bool FKofteMaterials::BuildAll(const FString& RawDir)
 		ULib::UpdateMaterialInstance(I);
 		Instances.Add(Name, I);
 	}
-	return true;
 }

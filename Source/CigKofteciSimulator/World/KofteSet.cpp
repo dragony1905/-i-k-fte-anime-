@@ -129,6 +129,8 @@ float AKofteSet::LampLevel(const FKofteLamp& Lamp) const
 
 void AKofteSet::UpdateLamps()
 {
+	// Telefonda nokta ışık yok: aynı lambalar önceden hesaplanmış ışık hacminden gelir (KofteMaterials.cpp, RoomCode)
+	if (GetWorld()->GetFeatureLevel() < ERHIFeatureLevel::SM5) return;
 	const APlayerCameraManager* Cam = UGameplayStatics::GetPlayerCameraManager(this, 0);
 	const FVector Eye = Cam ? Cam->GetCameraLocation() : FVector::ZeroVector;
 	const UKofteGameSubsystem* Game = UKofteGameSubsystem::Get(this);

@@ -29,8 +29,8 @@ void SKofteRoot::Construct(const FArguments&, AKofteController* InPC)
 		B.IconName = Icon;
 		B.Size = Size;
 		B.Kind = EKofteBox::Panel;
-		B.Padding = FMargin(16);
-		B.Radius = 40;
+		B.Padding = FMargin(Size * 0.75f); // başparmakla basılır: küçük telefonda da en az 7 mm
+		B.Radius = Size * 1.25f;
 		B.Context = PC.Get();
 		return Ui::Button(B, MoveTemp(Do));
 	};
@@ -55,8 +55,8 @@ void SKofteRoot::Construct(const FArguments&, AKofteController* InPC)
 						SNew(SBox).Visibility_Lambda([this]() { return PC.IsValid() && PC->bTouch && PC->Mode() == EKofteMode::Play ? EVisibility::SelfHitTestInvisible : EVisibility::Collapsed; })
 						[
 							SNew(SHorizontalBox)
-							+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Bottom).Padding(0, 0, 14, 0)[Pad("goz", [this]() { PC->ToggleCamera(); }, 18)]
-							+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Bottom)[Pad("yukari", [this]() { if (PC->Hero()) PC->Hero()->TryJump(); }, 26)]
+							+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Bottom).Padding(0, 0, 14, 0)[Pad("goz", [this]() { PC->ToggleCamera(); }, 28)]
+							+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Bottom)[Pad("yukari", [this]() { if (PC->Hero()) PC->Hero()->TryJump(); }, 42)]
 						]
 					]
 					+ SOverlay::Slot()[SNew(SBox).Visibility(Show({EKofteMode::Cook}))[SNew(SKofteCook, InPC)]]
@@ -185,9 +185,21 @@ FReply SKofteTouch::OnTouchEnded(const FGeometry&, const FPointerEvent& E)
 int32 SKofteTouch::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateRect&, FSlateWindowElementList& Out, int32 Layer, const FWidgetStyle&, bool) const
 {
 	if (!PC.IsValid() || !PC->bTouch || PC->Mode() != EKofteMode::Play) return Layer;
-	static const FSlateRoundedBoxBrush Ring(FLinearColor(1, 1, 1, 0.10f), 90.0f, FLinearColor(1, 1, 1, 0.42f), 2.0f), Knob(FLinearColor(1, 1, 1, 0.62f), 38.0f);
-	const FVector2f Home = StickFinger >= 0 ? StickAt : FVector2f(170.0f, static_cast<float>(G.GetLocalSize().Y) - 170.0f), At = StickFinger >= 0 ? StickNow : Home;
-	FSlateDrawElement::MakeBox(Out, Layer, G.ToPaintGeometry(FVector2f(176, 176), FSlateLayoutTransform(Home - FVector2f(88, 88))), &Ring);
-	FSlateDrawElement::MakeBox(Out, Layer + 1, G.ToPaintGeometry(FVector2f(76, 76), FSlateLayoutTransform(At - FVector2f(38, 38))), &Knob);
+	// Buğulu cam halka ve topuz: basılıyken belirginleşir, koşu sınırında vurgu rengine döner
+	const bool bHeld = StickFinger >= 0;
+	const FVector2f Home = bHeld ? StickAt : FVector2f(180.0f, static_cast<float>(G.GetLocalSize().Y) - 180.0f), At = bHeld ? StickNow : Home;
+	const FKoftePalette& P = KofteUI::Colors();
+	auto Disc = [&](const FVector2f& C, float R, const FLinearColor& Fill, const FLinearColor& Line, float Width, int32 L)
+	{
+		const FSlateRoundedBoxBrush B(Fill, R, Line, Width);
+		FSlateDrawElement::MakeBox(Out, L, G.ToPaintGeometry(FVector2f(R * 2, R * 2), FSlateLayoutTransform(C - FVector2f(R, R))), &B, ESlateDrawEffect::None, B.TintColor.GetSpecifiedColor());
+	};
+	FLinearColor Glass = P.Panel, Rim = P.Text, Top = P.Text;
+	Glass.A = bHeld ? 0.42f : 0.26f;
+	Rim.A = bHeld ? 0.55f : 0.32f;
+	Top.A = bHeld ? 0.85f : 0.60f;
+	if (bHeld && (At - Home).Size() > 70.0f) { Top = P.Accent; Top.A = 0.95f; }
+	Disc(Home, 92.0f, Glass, Rim, 2.0f, Layer);
+	Disc(At, 40.0f, Top, FLinearColor(1, 1, 1, 0.35f), 1.5f, Layer + 1);
 	return Layer + 2;
 }

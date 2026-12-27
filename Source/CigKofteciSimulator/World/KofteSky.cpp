@@ -161,14 +161,14 @@ void AKofteSky::Tick(float Dt)
 	const AKofteShop* Shop = nullptr;
 	for (TActorIterator<AKofteShop> It(GetWorld()); It; ++It) Shop = *It;
 	static const IConsoleVariable* Gi = IConsoleManager::Get().FindConsoleVariable(TEXT("r.Lumen.DiffuseIndirect.Allow"));
-	const bool bLumen = GetWorld()->GetFeatureLevel() >= ERHIFeatureLevel::SM5 && Gi && Gi->GetInt() != 0;
+	const bool bMobile = GetWorld()->GetFeatureLevel() < ERHIFeatureLevel::SM5, bLumen = !bMobile && Gi && Gi->GetInt() != 0;
 	const bool bLamps = Shop && Shop->LightsOn();
 	FLinearColor Room = FMath::Lerp(FLinearColor(0.020f, 0.026f, 0.050f), FLinearColor(0.30f, 0.29f, 0.27f), S.Daylight * (1.0f - 0.45f * Grey));
 	if (bLamps) Room += FLinearColor(0.46f, 0.335f, 0.21f) * FMath::Lerp(1.15f, 0.9f, S.Daylight);
 	Room *= FMath::Pow(2.0f, -Ev); // pozlama gece açılır, içerisi hep aynı parlaklıkta görünsün
 	Room.A = bLumen ? 0.0f : 1.0f;
 
-	SkyLight->SetIntensity(FMath::Lerp(1.15f, 1.0f, S.Daylight));
+	SkyLight->SetIntensity(FMath::Lerp(1.15f, 1.0f, S.Daylight) * (bLumen ? 1.0f : 1.3f)); // hacim gölgeleri koyulaştırır, açık yerler aynı kalsın
 	SkyLight->SetLightColor(FLinearColor(1.0f, 0.90f, 0.78f)); // gölgeler masmavi olmasın
 	if (!SkyLight->IsRealTimeCaptureEnabled() && (CaptureIn -= Dt) <= 0.0f)
 	{
@@ -195,6 +195,8 @@ void AKofteSky::Tick(float Dt)
 		M->SetScalarParameterValue("Wind", Wind);
 		M->SetScalarParameterValue("Cloud", Cloud);
 		M->SetScalarParameterValue("Expo", FMath::Pow(2.0f, -FMath::Max(Ev, 0.0f)));
+		M->SetScalarParameterValue("Vol", bLumen ? 0.0f : 1.0f);    // önceden hesaplanmış gökyüzü açıklığı
+		M->SetScalarParameterValue("LampOn", bMobile ? FMath::Clamp((4.0f - S.AltitudeDeg) / 6.0f, 0.0f, 1.0f) : 0.0f); // telefonda gerçek lamba yerine hacim
 		M->SetVectorParameterValue("Room", Room);
 		M->SetVectorParameterValue("Zenith", Zenith);
 		M->SetVectorParameterValue("Horizon", Horizon);

@@ -29,6 +29,7 @@
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
 #include "Sound/SoundWave.h"
+#include "StaticMeshAttributes.h"
 #include "UObject/SavePackage.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogKofteImport, Display, All);
@@ -45,7 +46,7 @@ UTexture2D* KofteImport::Texture(const FString& Name) { return LoadObject<UTextu
 namespace
 {
 int32 Errors = 0, Saved = 0;
-// -Yalniz=malzeme,T_Ad,SM_Ad,karakter,ses,harita: yalnızca sayılanlar yenilenir (geliştirirken dakikalar kazandırır)
+// -Yalniz=malzeme,dizi,model,T_Ad,SM_Ad,karakter,ses,harita: yalnızca sayılanlar yenilenir (geliştirirken dakikalar kazandırır)
 TSet<FString> Only;
 bool Want(const TCHAR* Group, const FString& Name = FString()) { return Only.Num() == 0 || Only.Contains(Group) || (!Name.IsEmpty() && Only.Contains(Name)); }
 
@@ -152,10 +153,67 @@ void AssignMaterials(UStaticMesh* Mesh, FKofteMaterials& Mats)
 	}
 }
 
+// Opak yüzeyleri tek bölümde toplar: çizim çağrısı sayısı düşer (telefonda en pahalı kalem).
+// Malzeme rengi köşe rengine; doku dilimi, pürüz, metal, normal gücü ve ıslaklık 1-3. UV kanallarına yazılır.
+void MergeOpaque(UStaticMesh* Mesh, const FKofteMaterials& Mats)
+{
+	FMeshDescription* D = Mesh->GetMeshDescription(0);
+	if (!D) return;
+	FStaticMeshAttributes A(*D);
+	TPolygonGroupAttributesRef<FName> Slots = A.GetPolygonGroupMaterialSlotNames();
+	TArray<FPolygonGroupID> Groups;
+	int32 Count[2] = {0, 0};
+	for (const FPolygonGroupID G : D->PolygonGroups().GetElementIDs())
+	{
+		Groups.Add(G);
+		if (const FKofteSurface* S = Mats.Surfaces.Find(Slots[G].ToString())) ++Count[S->bTwoSided];
+	}
+	if (Count[0] < 2 && Count[1] < 2) return;
+	TVertexInstanceAttributesRef<FVector2f> Uv = A.GetVertexInstanceUVs();
+	TVertexInstanceAttributesRef<FVector4f> Colour = A.GetVertexInstanceColors();
+	Uv.SetNumChannels(4);
+	FPolygonGroupID Target[2] = {FPolygonGroupID(INDEX_NONE), FPolygonGroupID(INDEX_NONE)};
+	TBitArray<> Done(false, D->VertexInstances().GetArraySize());
+	for (const FPolygonGroupID G : Groups)
+	{
+		const FKofteSurface* S = Mats.Surfaces.Find(Slots[G].ToString());
+		if (!S || Count[S->bTwoSided] < 2) continue;
+		const FVector3f Tint(FMath::Pow(S->Base.R, 1.0f / 2.2f), FMath::Pow(S->Base.G, 1.0f / 2.2f), FMath::Pow(S->Base.B, 1.0f / 2.2f));
+		for (const FTriangleID T : D->GetPolygonGroupTriangles(G)) for (const FVertexInstanceID V : D->GetTriangleVertexInstances(T))
+		{
+			if (Done[V.GetValue()]) continue;
+			Done[V.GetValue()] = true;
+			Uv.Set(V, 1, FVector2f(static_cast<float>(S->Slice), S->Rough));
+			Uv.Set(V, 2, FVector2f(S->Metal, S->Normal));
+			Uv.Set(V, 3, FVector2f(S->Wet, 0.0f));
+			// Köşe rengi model tanımında doğrusal durur, çizim verisinde sRGB bayttır; malzeme baytı 2.2 üssüyle açar
+			const FColor Old = S->bVertexColor ? FLinearColor(Colour[V]).ToFColorSRGB() : FColor::White;
+			const FColor New(static_cast<uint8>(FMath::RoundToInt32(Old.R * Tint.X)), static_cast<uint8>(FMath::RoundToInt32(Old.G * Tint.Y)), static_cast<uint8>(FMath::RoundToInt32(Old.B * Tint.Z)), 255);
+			Colour[V] = FVector4f(FLinearColor(New));
+		}
+		FPolygonGroupID& To = Target[S->bTwoSided];
+		if (To == INDEX_NONE) To = G;
+		else D->TransferPolygonGroup(G, To);
+	}
+	for (int32 K = 0; K < 2; ++K) if (Target[K] != INDEX_NONE) Slots[Target[K]] = FName(KofteImport::Merged(K == 1));
+	TArray<FStaticMaterial> Materials;
+	Mesh->GetSectionInfoMap().Clear();
+	Mesh->GetOriginalSectionInfoMap().Clear();
+	for (const FPolygonGroupID G : D->PolygonGroups().GetElementIDs())
+	{
+		Mesh->GetSectionInfoMap().Set(0, Materials.Num(), FMeshSectionInfo(Materials.Num()));
+		Materials.Emplace(Mats.Find(Slots[G].ToString()), Slots[G], Slots[G]);
+	}
+	Mesh->GetOriginalSectionInfoMap().CopyFrom(Mesh->GetSectionInfoMap());
+	Mesh->SetStaticMaterials(Materials);
+	Mesh->CommitMeshDescription(0);
+}
+
 void Meshes(const FString& Raw, FKofteMaterials& Mats)
 {
 	const TArray<FString> List = Files(Raw / TEXT("Meshes"), TEXT("SM_*.fbx"));
 	int64 Triangles = 0;
+	int32 Before = 0, After = 0;
 	for (const FString& File : List)
 	{
 		const FString Name = FPaths::GetBaseFilename(File);
@@ -172,7 +230,10 @@ void Meshes(const FString& Raw, FKofteMaterials& Mats)
 		D->VertexColorImportOption = EVertexColorImportOption::Replace;
 		UStaticMesh* M = Import<UStaticMesh>(F, TEXT("Meshes"), Name, File, F->ImportUI);
 		if (!M) continue;
+		Before += M->GetStaticMaterials().Num();
+		MergeOpaque(M, Mats);
 		AssignMaterials(M, Mats);
+		After += M->GetStaticMaterials().Num();
 		const int32 Tris = M->GetNumTriangles(0);
 		Triangles += Tris;
 		bool bOpaque = true;
@@ -186,7 +247,7 @@ void Meshes(const FString& Raw, FKofteMaterials& Mats)
 		M->PostEditChange();
 		Save(M);
 	}
-	UE_LOG(LogKofteImport, Display, TEXT("Modeller: %d dosya, %lld üçgen"), List.Num(), Triangles);
+	UE_LOG(LogKofteImport, Display, TEXT("Modeller: %d dosya, %lld üçgen, malzeme bölümü %d -> %d"), List.Num(), Triangles, Before, After);
 }
 
 USkeletalMesh* Skeletal(const FString& File, USkeleton* Skeleton, FKofteMaterials& Mats)
@@ -330,7 +391,8 @@ int32 UKofteImportCommandlet::Main(const FString& Params)
 	Textures(Raw);
 	FAssetCompilingManager::Get().FinishAllCompilation();
 	FKofteMaterials Mats;
-	if (Want(TEXT("malzeme")) && !Mats.BuildAll(Raw)) Fail(TEXT("materials.json okunamadı"));
+	if (!Mats.Load(Raw)) Fail(TEXT("materials.json okunamadı"));
+	else if (Want(TEXT("malzeme"))) Mats.BuildAll(Raw, Want(TEXT("dizi")));
 	Meshes(Raw, Mats);
 	if (Want(TEXT("karakter"))) Characters(Raw, Mats);
 	else if (Want(TEXT("malzeme"))) for (const TCHAR* Dir : {TEXT("Characters")}) CharacterMaterials(Raw / Dir, Mats);
