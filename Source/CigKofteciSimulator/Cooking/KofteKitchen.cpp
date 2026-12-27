@@ -4,6 +4,7 @@
 #include "Core/KofteGameSubsystem.h"
 #include "People/KofteAnimInstance.h"
 #include "Player/KofteCharacter.h"
+#include "Player/KofteController.h"
 #include "World/KofteShop.h"
 #include "Camera/CameraComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
@@ -168,6 +169,7 @@ void AKofteKitchen::SetTool(EKofteTool T)
 	default: break;
 	}
 	ToolMesh->SetStaticMesh(Mesh.IsNone() || !Assets ? nullptr : Assets->Mesh(Mesh));
+	ToolMesh->SetRelativeScale3D(FVector(T == EKofteTool::Lettuce ? 0.36 : T == EKofteTool::Pickle ? 0.6 : 1.0)); // avuçtaki tutam: tahtayı kapatmaz
 	if (!Game || !Game->HasGame()) return;
 	RollLead = 0.0f;
 }
@@ -524,7 +526,9 @@ void AKofteKitchen::Tick(float Dt)
 	}
 
 	// elindeki malzeme parmağın üstünde durur; şişe basılıyken eğilir
-	const bool bTool = ToolMesh->GetStaticMesh() && BoardNow == EKofteBoard::Wrap && S.Wrap.Stage() == EWrapStage::Lavash;
+	const AKofteController* PC = Cast<AKofteController>(GetWorld()->GetFirstPlayerController());
+	const bool bHeld = bDown || !(PC && PC->bTouch); // parmak kalkınca eldeki de kaybolur; farede imleci izler
+	const bool bTool = bHeld && ToolMesh->GetStaticMesh() && BoardNow == EKofteBoard::Wrap && S.Wrap.Stage() == EWrapStage::Lavash;
 	ToolMesh->SetVisibility(bTool);
 	if (bTool)
 	{

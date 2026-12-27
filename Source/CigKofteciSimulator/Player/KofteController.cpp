@@ -126,7 +126,7 @@ void AKofteController::SetMode(EKofteMode M)
 	UKofteGameSubsystem* G = Game();
 	if (G) G->SetRunning(M == EKofteMode::Play || M == EKofteMode::Cook || M == EKofteMode::Phone); // sinematik ve fotoğraf modunda zaman durur
 	if (UKofteAudio* A = UKofteAudio::Get(this)) A->SetMenu(M == EKofteMode::Menu);
-	for (TActorIterator<AKofteSky> It(GetWorld()); It; ++It) M == EKofteMode::Menu ? It->Freeze(17.35f, 0.35f, 0.0f) : M == EKofteMode::Cine ? It->Freeze(6.9f, 0.3f, 0.0f) : M == EKofteMode::Summary ? It->Freeze(20.3f, 0.25f, 0.0f) : It->Unfreeze();
+	for (TActorIterator<AKofteSky> It(GetWorld()); It; ++It) M == EKofteMode::Menu ? It->Freeze(17.35f, 0.35f, 0.0f) : M == EKofteMode::Cine ? It->Freeze(6.9f, 0.3f, 0.0f) : M == EKofteMode::Summary && G->HasGame() ? It->Freeze(20.3f, G->Sim().Weather.Cloud, G->Sim().Weather.Rain) : It->Unfreeze();
 
 	const bool bDirector = M == EKofteMode::Menu || M == EKofteMode::Cine || M == EKofteMode::Summary || M == EKofteMode::Photo;
 	if (M != EKofteMode::Photo) Director->EndPhoto();
