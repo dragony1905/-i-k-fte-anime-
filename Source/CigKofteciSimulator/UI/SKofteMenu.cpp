@@ -108,6 +108,7 @@ TSharedRef<SWidget> SKofteMenu::Pause()
 		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 0, 0, 18)[Ui::Text(INVTEXT("Mola"), 32, 2)]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 10)[Entry("oynat", INVTEXT("Devam et"), [this]() { PC->Back(); }, true)]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 10)[Entry("kaydet", INVTEXT("Kaydet"), [this]() { PC->Notify(PC->Game()->SaveGame() ? INVTEXT("Oyun kaydedildi") : INVTEXT("Kayıt yazılamadı"), "kaydet", 1); })]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 10)[Entry("kamera", INVTEXT("Fotoğraf modu"), [this]() { PC->OpenPhoto(); })]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 10)[Entry("ayar", INVTEXT("Ayarlar"), [this]() { bSettings = true; })]
 		+ SVerticalBox::Slot().AutoHeight()[Entry("ev", INVTEXT("Ana menü"), [this]() { PC->ToMenu(); })], FMargin(34, 28), 34);
 }

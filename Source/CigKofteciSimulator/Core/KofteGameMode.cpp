@@ -1,4 +1,5 @@
 #include "Core/KofteGameMode.h"
+#include "Core/KofteGameSubsystem.h"
 #include "Core/KofteTypes.h"
 #include "Core/KofteUserSettings.h"
 #include "People/KofteCrowd.h"
@@ -20,6 +21,10 @@ AKofteGameMode::AKofteGameMode()
 	PlayerControllerClass = AKofteController::StaticClass();
 	HUDClass = nullptr; // arayüz Slate ile çizilir (UI/)
 	bUseSeamlessTravel = false;
+	SkyClass = AKofteSky::StaticClass();
+	StreetClass = AKofteStreet::StaticClass();
+	ShopClass = AKofteShop::StaticClass();
+	CrowdClass = AKofteCrowd::StaticClass();
 }
 
 FTransform AKofteGameMode::HomeTransform()
@@ -30,10 +35,11 @@ FTransform AKofteGameMode::HomeTransform()
 void AKofteGameMode::StartPlay()
 {
 	UWorld* W = GetWorld();
-	W->SpawnActor<AKofteSky>();
-	W->SpawnActor<AKofteStreet>();
-	W->SpawnActor<AKofteShop>();
-	W->SpawnActor<AKofteCrowd>();
+	W->SpawnActor<AKofteSky>(SkyClass);
+	W->SpawnActor<AKofteStreet>(StreetClass);
+	W->SpawnActor<AKofteShop>(ShopClass);
+	W->SpawnActor<AKofteCrowd>(CrowdClass);
+	if (UKofteGameSubsystem* G = UKofteGameSubsystem::Get(this)) G->OnEvent.AddUObject(this, &AKofteGameMode::Forward);
 	// Kendi kendini oynayan test: bilgisayarda -KofteSmoke, telefonda (komut satırı yok) Saved/KofteSmoke.txt dosyası
 	if (FParse::Param(FCommandLine::Get(), TEXT("KofteSmoke")) || FPaths::FileExists(FPaths::ProjectSavedDir() / TEXT("KofteSmoke.txt"))) W->SpawnActor<AKofteSmoke>();
 
@@ -50,6 +56,25 @@ void AKofteGameMode::StartPlay()
 	int32 Forced = -1; // -KofteKalite=0..3 (otomatik testler ve sorun giderme)
 	if (FParse::Value(FCommandLine::Get(), TEXT("KofteKalite="), Forced)) Settings->ApplyQuality(Forced);
 	Super::StartPlay();
+}
+
+void AKofteGameMode::EndPlay(const EEndPlayReason::Type Reason)
+{
+	if (UKofteGameSubsystem* G = UKofteGameSubsystem::Get(this)) G->OnEvent.RemoveAll(this);
+	Super::EndPlay(Reason);
+}
+
+void AKofteGameMode::Forward(const Kofte::FEvent& E)
+{
+	switch (E.Type)
+	{
+	case Kofte::EEvent::DayStarted: OnDayStarted(); break;
+	case Kofte::EEvent::ShopOpened: OnShopOpened(); break;
+	case Kofte::EEvent::ShopClosed: OnShopClosed(); break;
+	case Kofte::EEvent::Paid: OnSale(static_cast<int32>(E.Yen), E.B); break;
+	case Kofte::EEvent::LevelUp: OnLevelUp(E.A); break;
+	default: break;
+	}
 }
 
 void AKofteGameMode::RestartPlayer(AController* NewPlayer)

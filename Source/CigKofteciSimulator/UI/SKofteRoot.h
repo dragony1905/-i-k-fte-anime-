@@ -14,8 +14,11 @@ public:
 	SLATE_END_ARGS()
 	void Construct(const FArguments& A, AKofteController* InPC);
 	virtual void Tick(const FGeometry& G, const double Time, const float Dt) override;
+	virtual int32 OnPaint(const FPaintArgs& Args, const FGeometry& G, const FSlateRect& Clip, FSlateWindowElementList& Out, int32 Layer, const FWidgetStyle& Style, bool bEnabled) const override;
 
 private:
+	TSharedRef<SWidget> Cine();    // sinematikte alt yazı ve geçme ipucu
+	TSharedRef<SWidget> Photo();   // fotoğraf modunun düğmeleri
 	TWeakObjectPtr<AKofteController> PC;
 	TSharedPtr<SVerticalBox> Toasts;
 	uint32 ToastHash = 0;
@@ -40,6 +43,7 @@ public:
 
 private:
 	bool Cooking() const;
+	bool bDrag = false;            // fotoğraf modunda fareyle sürükleyip bakma
 	FVector2D Pixels(const FGeometry& G, const FPointerEvent& E) const;
 	TWeakObjectPtr<AKofteController> PC;
 	int32 StickFinger = -1, LookFinger = -1;

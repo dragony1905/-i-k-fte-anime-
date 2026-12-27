@@ -136,7 +136,7 @@ void AKofteSky::Tick(float Dt)
 	const float SunUp = FMath::SmoothStep(-2.0f, 9.0f, S.AltitudeDeg), MoonUp = FMath::SmoothStep(4.0f, 10.0f, -S.AltitudeDeg);
 	const FLinearColor SunTint(S.R, S.G, S.B);
 	Sun->SetLightColor(bMoon ? FLinearColor(0.42f, 0.56f, 1.0f) : SunTint);
-	Sun->SetIntensity(bMoon ? 0.16f * MoonUp * (1.0f - 0.7f * Grey) : 3.6f * SunUp * (1.0f - 0.82f * Grey));
+	Sun->SetIntensity(bMoon ? MoonStrength * MoonUp * (1.0f - 0.7f * Grey) : SunStrength * SunUp * (1.0f - 0.82f * Grey));
 
 	// --- gökyüzü renkleri: güneş yüksekliğine göre beş anahtar (gece, mor alacakaranlık, gün batımı, altın saat, gündüz)
 	struct FKey { float Alt; FLinearColor Zenith, Horizon, Lit, Shade; float Ev; };
@@ -155,7 +155,7 @@ void AKofteSky::Tick(float Dt)
 	Zenith.A = Horizon.A = 1.0f;
 	const FLinearColor CloudLit = FMath::Lerp(FMath::Lerp(Keys[K].Lit, Keys[K + 1].Lit, U), Overcast * 1.5f, Grey * 0.7f);
 	const FLinearColor CloudShade = FMath::Lerp(FMath::Lerp(Keys[K].Shade, Keys[K + 1].Shade, U), Overcast * 0.8f, Grey * 0.7f);
-	const float Ev = FMath::Lerp(Keys[K].Ev, Keys[K + 1].Ev, U);
+	const float Ev = FMath::Lerp(Keys[K].Ev, Keys[K + 1].Ev, U) + ExposureShift;
 
 	// --- dükkânın içi: tavan gökyüzünü keser, lambalar sıcak dolgu ışığı verir (Lumen açıkken bunu Lumen hesaplar)
 	const AKofteShop* Shop = nullptr;
@@ -164,7 +164,7 @@ void AKofteSky::Tick(float Dt)
 	const bool bMobile = GetWorld()->GetFeatureLevel() < ERHIFeatureLevel::SM5, bLumen = !bMobile && Gi && Gi->GetInt() != 0;
 	const bool bLamps = Shop && Shop->LightsOn();
 	FLinearColor Room = FMath::Lerp(FLinearColor(0.020f, 0.026f, 0.050f), FLinearColor(0.30f, 0.29f, 0.27f), S.Daylight * (1.0f - 0.45f * Grey));
-	if (bLamps) Room += FLinearColor(0.46f, 0.335f, 0.21f) * FMath::Lerp(1.15f, 0.9f, S.Daylight);
+	if (bLamps) Room += FLinearColor(0.46f, 0.335f, 0.21f) * (FMath::Lerp(1.15f, 0.9f, S.Daylight) * ShopLampStrength);
 	Room *= FMath::Pow(2.0f, -Ev); // pozlama gece açılır, içerisi hep aynı parlaklıkta görünsün
 	Room.A = bLumen ? 0.0f : 1.0f;
 

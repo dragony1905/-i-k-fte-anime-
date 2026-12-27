@@ -14,7 +14,7 @@ class UKofteGameSubsystem;
 struct FInputActionValue;
 
 UENUM()
-enum class EKofteMode : uint8 { Menu, Play, Cook, Phone, Pause, Summary };
+enum class EKofteMode : uint8 { Menu, Play, Cook, Phone, Pause, Summary, Cine, Photo };
 
 struct FKofteToast { FText Text; FName Icon; int32 Tone = 0; double Until = 0.0; }; // Tone: 0 bilgi, 1 iyi, 2 uyarı, 3 kötü
 
@@ -33,7 +33,10 @@ public:
 
 	EKofteMode Mode() const { return ModeNow; }
 	void SetMode(EKofteMode M);
-	void StartNew();
+	void StartNew(bool bIntro = true);   // bIntro: mahalleyi tanıtan kısa sinematik
+	void SkipCine();
+	void OpenPhoto();
+	void TakePhoto();
 	void Continue();
 	void ToMenu();
 	void EndDay();                       // dükkân kapalıyken: gün özeti
@@ -53,6 +56,8 @@ public:
 	void SetFast(bool bInFast) { bFast = bInFast; }
 	bool IsFast() const { return bFast; }
 	bool bTouch = false;                 // ekranda dokunmatik kumanda gösterilsin mi
+	bool HideUi() const { return HideFrames > 0; } // fotoğraf çekilirken
+	AKofteDirector* GetDirector() const { return Director; }
 
 	AKofteCharacter* Hero() const;
 	AKofteKitchen* Kitchen() const { return KitchenActor; }
@@ -72,6 +77,7 @@ private:
 	void OnPhone();
 	void OnZoom(const FInputActionValue& V);
 	void OnEvent(const Kofte::FEvent& E);
+	void Welcome();
 	UInputAction* Action(const TCHAR* Name, int32 Axes);
 
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UKofteInteraction> Interact;
@@ -84,4 +90,5 @@ private:
 	TArray<FKofteToast> Toasts;
 	FVector2D TouchAxis = FVector2D::ZeroVector;
 	bool bFast = false;
+	int32 HideFrames = 0;
 };

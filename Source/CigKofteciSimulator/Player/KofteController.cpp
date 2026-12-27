@@ -19,6 +19,9 @@
 #include "InputAction.h"
 #include "InputMappingContext.h"
 #include "InputModifiers.h"
+#include "Misc/DateTime.h"
+#include "Misc/Paths.h"
+#include "UnrealClient.h"
 
 using namespace Kofte;
 
@@ -121,12 +124,18 @@ void AKofteController::SetMode(EKofteMode M)
 	ModeNow = M;
 	bDrinkMenu = false;
 	UKofteGameSubsystem* G = Game();
-	if (G) G->SetRunning(M == EKofteMode::Play || M == EKofteMode::Cook || M == EKofteMode::Phone);
+	if (G) G->SetRunning(M == EKofteMode::Play || M == EKofteMode::Cook || M == EKofteMode::Phone); // sinematik ve fotoğraf modunda zaman durur
 	if (UKofteAudio* A = UKofteAudio::Get(this)) A->SetMenu(M == EKofteMode::Menu);
-	for (TActorIterator<AKofteSky> It(GetWorld()); It; ++It) M == EKofteMode::Menu ? It->Freeze(17.35f, 0.35f, 0.0f) : It->Unfreeze();
+	for (TActorIterator<AKofteSky> It(GetWorld()); It; ++It) M == EKofteMode::Menu ? It->Freeze(17.35f, 0.35f, 0.0f) : M == EKofteMode::Cine ? It->Freeze(6.9f, 0.3f, 0.0f) : It->Unfreeze();
 
-	if (M == EKofteMode::Menu) SetViewTargetWithBlend(Director, 0.0f);
-	else if (M == EKofteMode::Play && ModeBefore == EKofteMode::Menu && GetPawn()) SetViewTargetWithBlend(GetPawn(), 1.4f, VTBlend_Cubic);
+	const bool bDirector = M == EKofteMode::Menu || M == EKofteMode::Cine || M == EKofteMode::Summary || M == EKofteMode::Photo;
+	if (M != EKofteMode::Photo) Director->EndPhoto();
+	if (bDirector)
+	{
+		if (M != EKofteMode::Photo) Director->Play(M == EKofteMode::Cine ? EKofteReel::Intro : M == EKofteMode::Summary ? EKofteReel::DayEnd : EKofteReel::Menu);
+		SetViewTargetWithBlend(Director, 0.0f);
+	}
+	else if (GetPawn() && GetViewTarget() == Director) SetViewTargetWithBlend(GetPawn(), ModeBefore == EKofteMode::Photo ? 0.35f : 1.4f, VTBlend_Cubic);
 	if (M == EKofteMode::Phone && Hero()) Hero()->UsePhone(true);
 
 	const bool bPointer = M != EKofteMode::Play || bTouch;
@@ -141,14 +150,26 @@ void AKofteController::SetMode(EKofteMode M)
 	else SetInputMode(FInputModeGameOnly());
 }
 
-void AKofteController::StartNew()
+void AKofteController::StartNew(bool bIntro)
 {
 	Game()->NewGame();
 	Toasts.Reset();
 	if (AKofteCharacter* H = Hero()) H->SetActorTransform(AKofteGameMode::HomeTransform(), false, nullptr, ETeleportType::ResetPhysics);
 	SetControlRotation(FRotator(-8, 90, 0)); // karakterin arkasından dükkâna bakar
-	SetMode(EKofteMode::Play);
+	SetMode(bIntro ? EKofteMode::Cine : EKofteMode::Play);
 	Game()->Flush();
+	if (!bIntro) Welcome();
+}
+
+void AKofteController::SkipCine()
+{
+	if (ModeNow != EKofteMode::Cine) return;
+	SetMode(EKofteMode::Play);
+	Welcome();
+}
+
+void AKofteController::Welcome()
+{
 	Notify(INVTEXT("Mahalleye hoş geldin! Dükkân 08.00'de açılabilir. Önce tezgâhta bir deneme dürümü sar."), "dukkan");
 }
 
@@ -159,6 +180,21 @@ void AKofteController::Continue()
 	if (AKofteCharacter* H = Hero()) H->SetActorTransform(AKofteGameMode::HomeTransform(), false, nullptr, ETeleportType::ResetPhysics);
 	SetControlRotation(FRotator(-8, 90, 0));
 	SetMode(EKofteMode::Play);
+}
+
+void AKofteController::OpenPhoto()
+{
+	const APlayerCameraManager* Cam = PlayerCameraManager;
+	if (!Cam) return;
+	Director->BeginPhoto(Cam->GetCameraLocation(), Cam->GetCameraRotation(), Cam->GetFOVAngle());
+	SetMode(EKofteMode::Photo);
+}
+
+void AKofteController::TakePhoto()
+{
+	if (ModeNow != EKofteMode::Photo || HideFrames > 0) return;
+	HideFrames = 6; // arayüz birkaç kare gizlenir, görüntü ortasında alınır (PlayerTick)
+	if (UKofteAudio* A = UKofteAudio::Get(this)) A->Play("S_UIClick");
 }
 
 void AKofteController::ToMenu()
@@ -205,6 +241,8 @@ void AKofteController::Back()
 	case EKofteMode::Cook: case EKofteMode::Phone: SetMode(EKofteMode::Play); break;
 	case EKofteMode::Pause: SetMode(ModeBefore == EKofteMode::Cook ? EKofteMode::Cook : EKofteMode::Play); break;
 	case EKofteMode::Summary: NextMorning(); break;
+	case EKofteMode::Cine: SkipCine(); break;
+	case EKofteMode::Photo: SetMode(EKofteMode::Play); break;
 	default: break;
 	}
 }
@@ -220,7 +258,11 @@ void AKofteController::ToggleCamera()
 	}
 }
 
-void AKofteController::OnMove(const FInputActionValue& V) { if (ModeNow == EKofteMode::Play && Hero()) Hero()->MoveInput(V.Get<FVector2D>()); }
+void AKofteController::OnMove(const FInputActionValue& V)
+{
+	if (ModeNow == EKofteMode::Play && Hero()) Hero()->MoveInput(V.Get<FVector2D>());
+	else if (ModeNow == EKofteMode::Photo) Director->PhotoMove(V.Get<FVector2D>(), GetWorld()->GetDeltaSeconds());
+}
 void AKofteController::OnLook(const FInputActionValue& V)
 {
 	if (ModeNow != EKofteMode::Play || !Hero() || bTouch) return;
@@ -230,27 +272,37 @@ void AKofteController::OnLook(const FInputActionValue& V)
 }
 void AKofteController::OnStick(const FInputActionValue& V)
 {
-	if (ModeNow != EKofteMode::Play || !Hero()) return;
+	if ((ModeNow != EKofteMode::Play && ModeNow != EKofteMode::Photo) || !Hero()) return;
 	const UKofteUserSettings* S = UKofteUserSettings::Get();
 	const FVector2D D = V.Get<FVector2D>() * (150.0 * S->LookSpeed * GetWorld()->GetDeltaSeconds());
-	Hero()->LookInput(FVector2D(D.X, S->bInvertY ? -D.Y : D.Y));
+	const FVector2D Turn(D.X, S->bInvertY ? -D.Y : D.Y);
+	ModeNow == EKofteMode::Photo ? Director->PhotoLook(Turn) : Hero()->LookInput(Turn);
 }
 void AKofteController::TouchLook(FVector2D Pixels)
 {
-	if (ModeNow != EKofteMode::Play || !Hero()) return;
+	if ((ModeNow != EKofteMode::Play && ModeNow != EKofteMode::Photo) || !Hero()) return;
 	const UKofteUserSettings* S = UKofteUserSettings::Get();
-	Hero()->LookInput(FVector2D(Pixels.X, S->bInvertY ? Pixels.Y : -Pixels.Y) * (0.16 * S->LookSpeed));
+	const FVector2D Turn = FVector2D(Pixels.X, S->bInvertY ? Pixels.Y : -Pixels.Y) * (0.16 * S->LookSpeed);
+	ModeNow == EKofteMode::Photo ? Director->PhotoLook(Turn) : Hero()->LookInput(Turn);
 }
-void AKofteController::OnJump() { if (ModeNow == EKofteMode::Play && Hero()) Hero()->TryJump(); }
+void AKofteController::OnJump() { if (ModeNow == EKofteMode::Cine) SkipCine(); else if (ModeNow == EKofteMode::Photo) TakePhoto(); else if (ModeNow == EKofteMode::Play && Hero()) Hero()->TryJump(); }
 void AKofteController::OnRun(const FInputActionValue& V) { if (Hero()) Hero()->SetRunning(V.Get<bool>()); }
 void AKofteController::OnUse() { Interact->SetHold(true); if (ModeNow == EKofteMode::Play) Interact->Use(0); }
 void AKofteController::OnUseEnd() { Interact->SetHold(false); }
 void AKofteController::OnPhone() { if (ModeNow == EKofteMode::Play) OpenPhone(PhoneTab); else if (ModeNow == EKofteMode::Phone) SetMode(EKofteMode::Play); }
-void AKofteController::OnZoom(const FInputActionValue& V) { if (ModeNow == EKofteMode::Play && Hero()) Hero()->Zoom(-V.Get<float>()); }
+void AKofteController::OnZoom(const FInputActionValue& V) { if (ModeNow == EKofteMode::Play && Hero()) Hero()->Zoom(-V.Get<float>()); else if (ModeNow == EKofteMode::Photo) Director->PhotoZoom(-V.Get<float>()); }
 
 void AKofteController::PlayerTick(float Dt)
 {
 	Super::PlayerTick(Dt);
+	if (ModeNow == EKofteMode::Cine && Director->Finished()) SkipCine();
+	if (ModeNow == EKofteMode::Photo && !TouchAxis.IsNearlyZero(0.05)) Director->PhotoMove(TouchAxis, Dt);
+	if (HideFrames > 0 && --HideFrames == 3)
+	{
+		const FString File = FPaths::ProjectSavedDir() / TEXT("Fotograflar") / FDateTime::Now().ToString(TEXT("Hoshinodai_%Y%m%d_%H%M%S")) + TEXT(".png");
+		FScreenshotRequest::RequestScreenshot(File, false, false);
+		Notify(INVTEXT("Fotoğraf kaydedildi"), "kamera", 1);
+	}
 	if (ModeNow == EKofteMode::Play && !TouchAxis.IsNearlyZero(0.05) && Hero())
 	{
 		Hero()->SetRunning(TouchAxis.Size() > 0.92);

@@ -8,14 +8,17 @@
 #include "UI/SKofteHud.h"
 #include "UI/SKofteMenu.h"
 #include "UI/SKoftePhone.h"
+#include "World/KofteDirector.h"
 #include "Brushes/SlateRoundedBoxBrush.h"
 #include "Engine/World.h"
 #include "Rendering/DrawElements.h"
+#include "Styling/CoreStyle.h"
 #include "Widgets/Layout/SBox.h"
 #include "Widgets/Layout/SDPIScaler.h"
 #include "Widgets/Layout/SSafeZone.h"
 #include "Widgets/SBoxPanel.h"
 #include "Widgets/SOverlay.h"
+#include "Widgets/Text/STextBlock.h"
 
 namespace Ui = KofteUI;
 
@@ -41,11 +44,11 @@ void SKofteRoot::Construct(const FArguments&, AKofteController* InPC)
 			SNew(SOverlay)
 			+ SOverlay::Slot()
 			[
-				SNew(SBox).Visibility_Lambda([this]() { return PC.IsValid() && (PC->Mode() == EKofteMode::Cook || (PC->Mode() == EKofteMode::Play && PC->bTouch)) ? EVisibility::Visible : EVisibility::Collapsed; })[SNew(SKofteTouch, InPC)]
+				SNew(SBox).Visibility_Lambda([this]() { return PC.IsValid() && (PC->Mode() == EKofteMode::Cook || PC->Mode() == EKofteMode::Photo || PC->Mode() == EKofteMode::Cine || (PC->Mode() == EKofteMode::Play && PC->bTouch)) ? EVisibility::Visible : EVisibility::Collapsed; })[SNew(SKofteTouch, InPC)]
 			]
 			+ SOverlay::Slot()
 			[
-				SNew(SSafeZone).Visibility(EVisibility::SelfHitTestInvisible)
+				SNew(SSafeZone).Visibility_Lambda([this]() { return PC.IsValid() && PC->HideUi() ? EVisibility::Collapsed : EVisibility::SelfHitTestInvisible; })
 				[
 					SNew(SOverlay).Visibility(EVisibility::SelfHitTestInvisible)
 					+ SOverlay::Slot()[SNew(SBox).Visibility(Show({EKofteMode::Play}))[SNew(SKofteHud, InPC)]]
@@ -62,6 +65,8 @@ void SKofteRoot::Construct(const FArguments&, AKofteController* InPC)
 					+ SOverlay::Slot()[SNew(SBox).Visibility(Show({EKofteMode::Cook}))[SNew(SKofteCook, InPC)]]
 					+ SOverlay::Slot()[SNew(SBox).Visibility(Show({EKofteMode::Phone}))[SNew(SKoftePhone, InPC)]]
 					+ SOverlay::Slot()[SNew(SBox).Visibility(Show({EKofteMode::Menu, EKofteMode::Pause, EKofteMode::Summary}))[SNew(SKofteMenu, InPC)]]
+					+ SOverlay::Slot()[SNew(SBox).Visibility(Show({EKofteMode::Cine}))[Cine()]]
+					+ SOverlay::Slot()[SNew(SBox).Visibility(Show({EKofteMode::Photo}))[Photo()]]
 					// klavye ipuçları
 					+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom).Padding(28, 22)
 					[
@@ -73,6 +78,74 @@ void SKofteRoot::Construct(const FArguments&, AKofteController* InPC)
 			]
 		]
 	];
+}
+
+TSharedRef<SWidget> SKofteRoot::Cine()
+{
+	return SNew(SOverlay).Visibility(EVisibility::HitTestInvisible)
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(40, 0, 40, 34)
+		[
+			SNew(STextBlock).Text_Lambda([this]() { return PC.IsValid() && PC->GetDirector() ? PC->GetDirector()->Caption() : FText::GetEmpty(); })
+				.Font(Ui::Font(27, 1)).ColorAndOpacity(FLinearColor(1.0f, 0.96f, 0.90f)).ShadowOffset(FVector2D(0, 2)).ShadowColorAndOpacity(FLinearColor(0, 0, 0, 0.8f)).Justification(ETextJustify::Center)
+		]
+		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Top).Padding(0, 30, 36, 0)
+		[
+			SNew(STextBlock).Text_Lambda([this]() { return PC.IsValid() && PC->bTouch ? INVTEXT("Geçmek için dokun") : INVTEXT("Geçmek için Boşluk"); }).Font(Ui::Font(15, 1)).ColorAndOpacity(FLinearColor(1, 1, 1, 0.62f))
+		];
+}
+
+TSharedRef<SWidget> SKofteRoot::Photo()
+{
+	auto Key = [this](FName Icon, TFunction<void()> Do, float Size, EKofteBox Kind)
+	{
+		Ui::FButton B;
+		B.IconName = Icon;
+		B.Size = Size;
+		B.Kind = Kind;
+		B.Padding = FMargin(Size * 0.62f);
+		B.Radius = Size * 1.12f;
+		B.Context = PC.Get();
+		return Ui::Button(B, MoveTemp(Do));
+	};
+	static const FName Poses[] = {"Wave", "Cheer", "Bow", "Interact"};
+	return SNew(SOverlay).Visibility(EVisibility::SelfHitTestInvisible)
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0, 0, 0, 40)
+		[
+			Ui::Panel(SNew(SHorizontalBox)
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Key("kapat", [this]() { PC->Back(); }, 24, EKofteBox::Field)]
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(12, 0, 0, 0)[Key("eksi", [this]() { PC->GetDirector()->PhotoZoom(1.5f); }, 24, EKofteBox::Field)]
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(18, 0)[Key("kamera", [this]() { PC->TakePhoto(); }, 36, EKofteBox::Accent)]
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 12, 0)[Key("arti", [this]() { PC->GetDirector()->PhotoZoom(-1.5f); }, 24, EKofteBox::Field)]
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Key("el", [this]() { static int32 K = 0; if (PC->Hero()) PC->Hero()->Gesture(Poses[K++ % UE_ARRAY_COUNT(Poses)]); }, 24, EKofteBox::Field)], FMargin(18, 14), 40)
+		]
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Top).Padding(0, 34, 0, 0)
+		[
+			Ui::Panel(SNew(STextBlock).Text_Lambda([this]() { return PC.IsValid() && PC->bTouch ? INVTEXT("Solda gez, sağda bak") : INVTEXT("WASD gez · sürükleyip bak · tekerlek yakınlaştır · Boşluk çek"); }).Font(Ui::Font(14, 1)).ColorAndOpacity_Lambda([]() { return FSlateColor(Ui::Ink(EKofteInk::Text)); }), FMargin(18, 10), 20)
+		];
+}
+
+// Sinematik kararma ve geniş ekran şeridi: bütün arayüzün altında, oyun görüntüsünün üstünde
+int32 SKofteRoot::OnPaint(const FPaintArgs& Args, const FGeometry& G, const FSlateRect& Clip, FSlateWindowElementList& Out, int32 Layer, const FWidgetStyle& Style, bool bEnabled) const
+{
+	if (PC.IsValid() && PC->GetDirector())
+	{
+		const EKofteMode M = PC->Mode();
+		const FSlateBrush* White = FCoreStyle::Get().GetBrush("WhiteBrush");
+		const FVector2f S = FVector2f(G.GetLocalSize());
+		auto Fill = [&](FVector2f At, FVector2f Size, float Alpha) { FSlateDrawElement::MakeBox(Out, Layer, G.ToPaintGeometry(Size, FSlateLayoutTransform(At)), White, ESlateDrawEffect::None, FLinearColor(0.0f, 0.0f, 0.0f, Alpha)); };
+		if (M == EKofteMode::Menu || M == EKofteMode::Cine || M == EKofteMode::Summary)
+		{
+			if (const float Dark = PC->GetDirector()->Fade(); Dark > 0.003f) { Fill(FVector2f::ZeroVector, S, Dark); ++Layer; }
+		}
+		if (M == EKofteMode::Cine)
+		{
+			const float Bar = S.Y * 0.105f;
+			Fill(FVector2f::ZeroVector, FVector2f(S.X, Bar), 1.0f);
+			Fill(FVector2f(0.0f, S.Y - Bar), FVector2f(S.X, Bar), 1.0f);
+			++Layer;
+		}
+	}
+	return SCompoundWidget::OnPaint(Args, G, Clip, Out, Layer, Style, bEnabled);
 }
 
 void SKofteRoot::Tick(const FGeometry& G, const double Time, const float Dt)
@@ -114,18 +187,28 @@ FVector2D SKofteTouch::Pixels(const FGeometry& G, const FPointerEvent& E) const
 
 FReply SKofteTouch::OnMouseButtonDown(const FGeometry& G, const FPointerEvent& E)
 {
+	if (PC.IsValid() && PC->Mode() == EKofteMode::Cine) { PC->SkipCine(); return FReply::Handled(); }
+	if (PC.IsValid() && PC->Mode() == EKofteMode::Photo) { bDrag = true; LookLast = Pixels(G, E); return FReply::Handled().CaptureMouse(SharedThis(this)); }
 	if (!Cooking() || E.GetEffectingButton() != EKeys::LeftMouseButton) return FReply::Unhandled();
 	PC->Kitchen()->PointerDown(Pixels(G, E));
 	return FReply::Handled().CaptureMouse(SharedThis(this));
 }
 FReply SKofteTouch::OnMouseMove(const FGeometry& G, const FPointerEvent& E)
 {
+	if (bDrag && PC.IsValid())
+	{
+		const FVector2D Now = Pixels(G, E);
+		PC->TouchLook(Now - LookLast);
+		LookLast = Now;
+		return FReply::Handled();
+	}
 	if (!Cooking()) return FReply::Unhandled();
 	PC->Kitchen()->PointerMove(Pixels(G, E));
 	return FReply::Handled();
 }
 FReply SKofteTouch::OnMouseButtonUp(const FGeometry& G, const FPointerEvent& E)
 {
+	if (bDrag) { bDrag = false; return FReply::Handled().ReleaseMouseCapture(); }
 	if (!Cooking()) return FReply::Unhandled();
 	PC->Kitchen()->PointerUp();
 	return FReply::Handled().ReleaseMouseCapture();
@@ -135,6 +218,7 @@ FReply SKofteTouch::OnTouchStarted(const FGeometry& G, const FPointerEvent& E)
 {
 	if (!PC.IsValid()) return FReply::Unhandled();
 	PC->bTouch = true;
+	if (PC->Mode() == EKofteMode::Cine) { PC->SkipCine(); return FReply::Handled(); }
 	const int32 Finger = static_cast<int32>(E.GetPointerIndex());
 	if (Cooking())
 	{
@@ -184,7 +268,7 @@ FReply SKofteTouch::OnTouchEnded(const FGeometry&, const FPointerEvent& E)
 
 int32 SKofteTouch::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateRect&, FSlateWindowElementList& Out, int32 Layer, const FWidgetStyle&, bool) const
 {
-	if (!PC.IsValid() || !PC->bTouch || PC->Mode() != EKofteMode::Play) return Layer;
+	if (!PC.IsValid() || !PC->bTouch || PC->HideUi() || (PC->Mode() != EKofteMode::Play && PC->Mode() != EKofteMode::Photo)) return Layer;
 	// Buğulu cam halka ve topuz: basılıyken belirginleşir, koşu sınırında vurgu rengine döner
 	const bool bHeld = StickFinger >= 0;
 	const FVector2f Home = bHeld ? StickAt : FVector2f(180.0f, static_cast<float>(G.GetLocalSize().Y) - 180.0f), At = bHeld ? StickNow : Home;

@@ -28,6 +28,12 @@ public:
 	// Sahnede o an görünen güneş yüksekliği (derece); lambalar buna göre yanar
 	static float SunAltitude() { return AltitudeNow; }
 
+	// Blueprint'te (BP_Gokyuzu) derlemeden değiştirilebilen ışık ayarları
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Kofte") float SunStrength = 3.6f;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Kofte") float MoonStrength = 0.16f;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Kofte") float ExposureShift = 0.0f; // EV
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Kofte") float ShopLampStrength = 1.0f;
+
 private:
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UDirectionalLightComponent> Sun;
 	UPROPERTY(VisibleAnywhere) TObjectPtr<USkyLightComponent> SkyLight;

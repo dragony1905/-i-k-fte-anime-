@@ -234,12 +234,12 @@ void AKofteCharacter::Tick(float Dt)
 	if ((TrayTimer -= Dt) <= 0.0f) { TrayTimer = 0.1f; UpdateTray(); }
 	const bool bCarry = Tray->IsVisible();
 	const float Speed2D = static_cast<float>(GetVelocity().Size2D()) / 100.0f;
-	GetCharacterMovement()->MaxWalkSpeed = bCarry ? (bRun ? 235.0f : 165.0f) : bRun ? 420.0f : 175.0f;
+	GetCharacterMovement()->MaxWalkSpeed = bCarry ? (bRun ? CarryRunSpeed : CarryWalkSpeed) : bRun ? RunSpeed : WalkSpeed;
 
 	// kamera: içeride yaklaşır, koşarken hafif açılır
 	if (!bFirst)
 	{
-		const float Goal = (bInsideShop ? FMath::Min(ArmWanted, 205.0f) : ArmWanted) + (Speed2D > 2.6f ? 25.0f : 0.0f);
+		const float Goal = (bInsideShop ? FMath::Min(ArmWanted, IndoorCameraDistance) : ArmWanted) + (Speed2D > 2.6f ? 25.0f : 0.0f);
 		Arm->TargetArmLength = FMath::FInterpTo(Arm->TargetArmLength, Goal, Dt, 4.0f);
 	}
 	const bool bHide = bFirst || StanceNow == EKofteStance::Working; // birinci şahısta ve tezgâhta kendi kafası görünmez

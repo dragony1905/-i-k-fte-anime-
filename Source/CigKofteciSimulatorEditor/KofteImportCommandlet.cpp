@@ -1,12 +1,20 @@
 #include "KofteImportCommandlet.h"
 #include "KofteMaterials.h"
 #include "Core/KofteGameMode.h"
+#include "People/KofteCrowd.h"
+#include "Player/KofteCharacter.h"
+#include "Player/KofteController.h"
+#include "World/KofteShop.h"
+#include "World/KofteSky.h"
+#include "World/KofteStreet.h"
 #include "Animation/AnimSequence.h"
 #include "Animation/Skeleton.h"
 #include "AssetCompilingManager.h"
 #include "AssetImportTask.h"
 #include "AssetRegistry/AssetRegistryModule.h"
 #include "Dom/JsonObject.h"
+#include "Engine/Blueprint.h"
+#include "Engine/BlueprintGeneratedClass.h"
 #include "Engine/SkeletalMesh.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/Texture2D.h"
@@ -24,6 +32,7 @@
 #include "HAL/IConsoleManager.h"
 #include "IMeshReductionInterfaces.h"
 #include "IMeshReductionManagerModule.h"
+#include "Kismet2/KismetEditorUtilities.h"
 #include "Materials/MaterialInterface.h"
 #include "Misc/FileHelper.h"
 #include "Misc/PackageName.h"
@@ -394,7 +403,42 @@ void Sounds(const FString& Raw)
 	UE_LOG(LogKofteImport, Display, TEXT("Sesler: %d"), Count);
 }
 
-// Boş dünya: her şeyi AKofteGameMode kurar
+// Gerçek Blueprint sınıfları: C++ sınıflarından türer, oyun bunları kullanır; ayarları derlemeden değiştirilebilir
+UBlueprint* Blueprint(UClass* Parent, const TCHAR* Name)
+{
+	UPackage* P = KofteImport::NewPackage(TEXT("Blueprints"), Name);
+	UBlueprint* B = FindObject<UBlueprint>(P, Name);
+	if (!B) B = FKismetEditorUtilities::CreateBlueprint(Parent, P, Name, BPTYPE_Normal, UBlueprint::StaticClass(), UBlueprintGeneratedClass::StaticClass());
+	if (!B) { Fail(FString::Printf(TEXT("Blueprint oluşturulamadı: %s"), Name)); return nullptr; }
+	FKismetEditorUtilities::CompileBlueprint(B);
+	if (B->Status == BS_Error || !B->GeneratedClass) Fail(FString::Printf(TEXT("Blueprint derlenmedi: %s"), Name));
+	return B;
+}
+
+UClass* Blueprints()
+{
+	UBlueprint* Mode = Blueprint(AKofteGameMode::StaticClass(), TEXT("BP_OyunModu"));
+	UBlueprint* Hero = Blueprint(AKofteCharacter::StaticClass(), TEXT("BP_Oyuncu"));
+	UBlueprint* Input = Blueprint(AKofteController::StaticClass(), TEXT("BP_Kumanda"));
+	UBlueprint* Sky = Blueprint(AKofteSky::StaticClass(), TEXT("BP_Gokyuzu"));
+	UBlueprint* Street = Blueprint(AKofteStreet::StaticClass(), TEXT("BP_Mahalle"));
+	UBlueprint* Shop = Blueprint(AKofteShop::StaticClass(), TEXT("BP_Dukkan"));
+	UBlueprint* Crowd = Blueprint(AKofteCrowd::StaticClass(), TEXT("BP_Kalabalik"));
+	if (Errors || !Mode) return nullptr;
+	AKofteGameMode* D = CastChecked<AKofteGameMode>(Mode->GeneratedClass->GetDefaultObject());
+	D->DefaultPawnClass = Hero->GeneratedClass;
+	D->PlayerControllerClass = Input->GeneratedClass;
+	D->SkyClass = Sky->GeneratedClass;
+	D->StreetClass = Street->GeneratedClass;
+	D->ShopClass = Shop->GeneratedClass;
+	D->CrowdClass = Crowd->GeneratedClass;
+	D->MarkPackageDirty();
+	for (UBlueprint* B : {Hero, Input, Sky, Street, Shop, Crowd, Mode}) Save(B);
+	UE_LOG(LogKofteImport, Display, TEXT("Blueprint: 7 sınıf"));
+	return Mode->GeneratedClass;
+}
+
+// Boş dünya: her şeyi oyun modu kurar
 void Map()
 {
 	UPackage* P = KofteImport::NewPackage(TEXT("Maps"), TEXT("Mahalle"));
@@ -404,7 +448,8 @@ void Map()
 	UWorld* W = Cast<UWorld>(F->FactoryCreateNew(UWorld::StaticClass(), P, "Mahalle", RF_Public | RF_Standalone, nullptr, GWarn));
 	if (!W) { Fail(TEXT("Harita oluşturulamadı")); return; }
 	AWorldSettings* S = W->GetWorldSettings();
-	S->DefaultGameMode = AKofteGameMode::StaticClass();
+	UClass* Mode = Blueprints();
+	S->DefaultGameMode = Mode ? Mode : AKofteGameMode::StaticClass();
 	S->bForceNoPrecomputedLighting = true;
 	S->bEnableWorldBoundsChecks = false;
 	Save(W, true);

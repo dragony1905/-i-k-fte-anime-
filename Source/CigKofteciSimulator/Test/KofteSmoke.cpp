@@ -55,6 +55,13 @@ const FShot Shots[] = {
 
 AKofteSmoke::AKofteSmoke() { PrimaryActorTick.bCanEverTick = true; }
 
+int32 AKofteSmoke::CountPhotos() const
+{
+	TArray<FString> Found;
+	IFileManager::Get().FindFiles(Found, *(FPaths::ProjectSavedDir() / TEXT("Fotograflar/*.png")), true, false);
+	return Found.Num();
+}
+
 void AKofteSmoke::Check(const TCHAR* Name, bool bOk, const FString& Detail)
 {
 	(bOk ? Passed : Failed)++;
@@ -233,7 +240,7 @@ void AKofteSmoke::Tick(float Dt)
 	else if (Step == 1) { Shoot(TEXT("ana_menu")); Next(4); }
 	else if (Step == 2)
 	{
-		PC->StartNew();
+		PC->StartNew(false);
 		Check(TEXT("yeni_oyun"), G->HasGame() && G->IsRunning());
 		Next(60);
 	}
@@ -343,6 +350,31 @@ void AKofteSmoke::Tick(float Dt)
 		else if (K == 15) { Shoot(TEXT("dokunmatik")); Next(4); }
 		else if (K == 16) { PC->OpenKitchen(EKofteBoard::Wrap); PC->Kitchen()->LayLavash(); Next(24); }
 		else if (K == 17) { Shoot(TEXT("dokunmatik_tezgah")); Next(4); }
+		else if (K == 18) { PC->Kitchen()->Discard(); PC->SetMode(EKofteMode::Play); PC->SetMode(EKofteMode::Cine); Next(50); } // açılış sinematiği
+		else if (K == 19) { Shoot(TEXT("sinematik")); Next(4); }
+		else if (K == 20)
+		{
+			const bool bCine = PC->Mode() == EKofteMode::Cine;
+			PC->SkipCine();
+			Check(TEXT("sinematik"), bCine && PC->Mode() == EKofteMode::Play && PC->GetViewTarget() == PC->GetPawn());
+			Next(20);
+		}
+		else if (K == 21) // fotoğraf modu: serbest kamera gezer, arayüzsüz görüntü diske yazılır
+		{
+			PC->OpenPhoto();
+			for (int32 I = 0; I < 20; ++I) Director->PhotoMove(FVector2D(0.6, -0.4), 0.05f);
+			Director->PhotoLook(FVector2D(-16.0, 4.0));
+			Next(20);
+		}
+		else if (K == 22) { Shoot(TEXT("fotograf_modu")); PhotosBefore = CountPhotos(); Next(4); }
+		else if (K == 23) { PC->TakePhoto(); Next(30); }
+		else if (K == 24)
+		{
+			const int32 After = CountPhotos();
+			Check(TEXT("fotograf_modu"), PC->Mode() == EKofteMode::Photo && After == PhotosBefore + 1, FString::Printf(TEXT("%d dosya"), After));
+			PC->Back();
+			Next(4);
+		}
 		else Finish();
 	}
 }

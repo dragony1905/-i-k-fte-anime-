@@ -46,6 +46,13 @@ public:
 	bool bInsideShop = false;
 	UCameraComponent* GetCamera() const { return Camera; }
 
+	// Blueprint'te (BP_Oyuncu) derlemeden değiştirilebilen ayarlar, cm ve sn
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Kofte") float WalkSpeed = 175.0f;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Kofte") float RunSpeed = 420.0f;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Kofte") float CarryWalkSpeed = 165.0f;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Kofte") float CarryRunSpeed = 235.0f;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Kofte") float IndoorCameraDistance = 205.0f;
+
 private:
 	void UpdateTray();
 	UPROPERTY(VisibleAnywhere) TObjectPtr<USpringArmComponent> Arm;

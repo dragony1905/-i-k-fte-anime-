@@ -24,13 +24,14 @@ private:
 	void Probe(const TCHAR* Name); // görüntüde geçersiz (NaN/sonsuz) piksel var mı, varsa hangi nesnede
 	void Shoot(const TCHAR* Name);
 	void Finish();
+	int32 CountPhotos() const;
 	bool Serve(); // bekleyen müşterinin ürününü gerçek tezgâh sınıfıyla hazırlar
 	int32 Step = 0, Passed = 0, Failed = 0, Served = 0, Wait = 0;
 	bool ShotServe = false;
 	double Began = 0.0, StepBegan = 0.0;
 	FString Report;
 	TArray<FString> Shots;
-	int32 BadPixels = 0;
+	int32 BadPixels = 0, PhotosBefore = 0;
 	UPROPERTY(Transient) TObjectPtr<USceneCaptureComponent2D> Eye;
 	UPROPERTY(Transient) TObjectPtr<UTextureRenderTarget2D> EyeTarget;
 };
