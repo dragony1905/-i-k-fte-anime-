@@ -15,7 +15,7 @@ not "öykünücü kuruluyor"
 sudo apt-get update -q > /dev/null 2>&1; for k in libpulse0 libnss3 libxkbfile1 libxcb-cursor0 libxcomposite1 libxdamage1 libxi6 libxtst6 libgl1 libasound2t64 libdbus-1-3; do sudo apt-get install -y -q $k > /dev/null 2>&1 || echo "kurulamadı: $k"; done
 for f in "$SDK"/emulator/emulator "$SDK"/emulator/qemu/linux-x86_64/qemu-system-x86_64 "$SDK"/emulator/qemu/linux-x86_64/qemu-system-x86_64-headless; do LD_LIBRARY_PATH="$SDK/emulator/lib64:$SDK/emulator/lib64/qt/lib" ldd "$f" 2>/dev/null | grep "not found" | sed "s|^|$(basename "$f"): |"; done
 mkdir -p ~/.android; printf 'Vulkan = on\nGLDirectMem = on\nGLESDynamicVersion = on\n' > ~/.android/advancedFeatures.ini
-yes 2>/dev/null | timeout 600 "$T/sdkmanager" "platform-tools" "emulator" > /dev/null 2>&1; ls -la /dev/kvm; "$SDK/emulator/emulator" -version | head -1
+printf 'y\n%.0s' {1..60} | timeout 600 "$T/sdkmanager" "platform-tools" "emulator" > /dev/null 2>&1; ls -la /dev/kvm; "$SDK/emulator/emulator" -version | head -1
 baslat() {
   nohup "$SDK/emulator/emulator" -avd kofte -no-window -no-audio -no-boot-anim -no-snapshot -gpu "$1" -accel on -memory 6144 -cores 4 -camera-back none -camera-front none > "$CIK/oykunucu.log" 2>&1 &
   E=$!; for i in $(seq 1 110); do
@@ -25,7 +25,7 @@ baslat() {
 }
 UYGUN=0
 for IMAJ in "${IMAJLAR[@]}"; do
-  not "deneniyor: $IMAJ"; yes 2>/dev/null | timeout 900 "$T/sdkmanager" "$IMAJ" > /tmp/sdk.txt 2>&1 || { not "indirilemedi"; tail -c 300 /tmp/sdk.txt; continue; }
+  not "deneniyor: $IMAJ"; printf 'y\n%.0s' {1..60} | timeout 900 "$T/sdkmanager" "$IMAJ" > /tmp/sdk.txt 2>&1 || { not "indirilemedi"; tail -c 300 /tmp/sdk.txt; continue; }
   echo no | timeout 120 "$T/avdmanager" create avd -n kofte -k "$IMAJ" -d pixel_6 --force > /dev/null 2>&1
   printf 'hw.lcd.width=720\nhw.lcd.height=1280\nhw.lcd.density=280\nhw.ramSize=6144\nhw.cpu.ncore=4\ndisk.dataPartition.size=8G\nhw.keyboard=yes\n' >> "$ANDROID_AVD_HOME/kofte.avd/config.ini"
   baslat "${GPU:-swiftshader_indirect}" || baslat swiftshader || { ilet "Android açılmadı: $IMAJ"; continue; }
