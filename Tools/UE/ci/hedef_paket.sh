@@ -33,8 +33,15 @@ echo "derlenen: $(grep -cE '\] Compile ' /tmp/hedef.log) | bağlanan: $(grep -cE
 ls -la "$GITHUB_WORKSPACE/Binaries/$PL" | head; echo "::endgroup::"
 
 echo "::group::Pişir ve paketle"; date +%T; free -m | sed -n 2p
+for deneme in $(seq 1 10); do   # süzgecin indirmediği bir dosya gerekirse onu getirip yeniden dener
 "$UE/Engine/Build/BatchFiles/RunUAT.sh" BuildCookRun -project="$PR" -platform="$PL" -clientconfig="$CF" -skipbuild -nocompileeditor -cook -stage -pak -iostore -package -archive \
   -archivedirectory="$CIK" -unattended -utf8output -nodebuginfo -nocrashreporter -AdditionalCookerOptions="-unattended -nopause -nosplash -nullrhi -DDC=KofteCI" "$@" > /tmp/uat.log 2>&1 && rc=0 || rc=$?
+[ "$rc" = 0 ] && break
+mapfile -t YOK < <(grep -oE "(Could not copy the file \"|Could not find (a part of the path|file) '|does not exist: ?'?|Unable to find '?|No such file or directory: ?'?|DirectoryNotFoundException: .*path ')/ue/[^\"']+" /tmp/uat.log | grep -oE "/ue/.*" | sort -u | head -20)
+GETIRILDI=0
+for y in "${YOK[@]}"; do [ -e "$y" ] && continue; s=$(python3 "$B/bagimlilik_getir.py" "$UE" "$(dirname "$y")"); echo "$y -> $s"; case "$s" in "0 dosya"*) ;; *) GETIRILDI=1;; esac; done
+[ "$GETIRILDI" = 1 ] || break
+done
 date +%T
 grep -E "Error:|ERROR|error:|BUILD (SUCCESSFUL|FAILED)|AutomationTool exiting|Packages Cooked|Cooked packages|Failed|Exception" /tmp/uat.log | sed -E 's/^\[[^]]*\]\[[^]]*\]//' | sort | uniq -c | sort -rn | head -50
 [ "$rc" = 0 ] || tail -60 /tmp/uat.log
