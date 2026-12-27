@@ -121,9 +121,11 @@ float in_ = raw_ * Room.a;
 float deep_ = saturate((-580.0 - WP.y) / 520.0);
 float2 side_ = min(WP.xy - float2(-4600.0, -4400.0), float2(4600.0, 1700.0) - WP.xy);
 float edge_ = saturate(min(min(side_.x, side_.y), 790.0 - WP.z) / 140.0);
-float open_ = saturate(VSky.a + dot(VSky.rgb - 0.5, RN * float3(1.0, -1.0, 1.0)));
+float open_ = pow(saturate(VSky.a + dot(VSky.rgb - 0.5, RN * float3(1.0, -1.0, 1.0))) + 0.0005, 0.80);
 float sky_ = lerp(lerp(1.0, open_, edge_ * Vol), lerp(0.62, 0.20, deep_), in_);
 float3 fill_ = Room.rgb * in_ * (0.80 + 0.20 * RN.z) + (VLamp.rgb * LampOn + VLamp.a * VLamp.a * float3(1.0, 0.92, 0.80) * ((1.0 - LampOn) * Vol)) * (1.20 * edge_ * (1.0 - raw_) * (0.72 + 0.28 * RN.z));
+// Güneşli zeminden seken ışık: gölgedeki duvarlar sıcak kalır (SunDr.a = 1 iken ay)
+fill_ += SunCol.rgb * (0.12 * VSky.a * edge_ * Vol * (1.0 - raw_) * (1.0 - 0.96 * SunDr.a) * (0.65 - 0.35 * RN.z));
 )");
 
 TArray<FIn> RoomInputs(FGraph& G, UVolumeTexture* Sky, UVolumeTexture* Lamp, UMaterialExpression* Wp, UMaterialExpression* Normal)
@@ -138,7 +140,7 @@ TArray<FIn> RoomInputs(FGraph& G, UVolumeTexture* Sky, UVolumeTexture* Lamp, UMa
 		E->Coordinates.Connect(0, Uvw);
 		return E;
 	};
-	return {{"WP", Wp}, {"RN", Normal}, {"Room", G.World(TEXT("Room"))}, {"VSky", Volume(TEXT("VolSky"), Sky), 5}, {"VLamp", Volume(TEXT("VolLamp"), Lamp), 5}, {"Vol", G.World(TEXT("Vol"))}, {"LampOn", G.World(TEXT("LampOn"))}};
+	return {{"WP", Wp}, {"RN", Normal}, {"Room", G.World(TEXT("Room"))}, {"VSky", Volume(TEXT("VolSky"), Sky), 5}, {"VLamp", Volume(TEXT("VolLamp"), Lamp), 5}, {"Vol", G.World(TEXT("Vol"))}, {"LampOn", G.World(TEXT("LampOn"))}, {"SunCol", G.World(TEXT("SunColor"))}, {"SunDr", G.World(TEXT("SunDir"))}};
 }
 
 UMaterial* NewMaterial(const TCHAR* Name, TArray<UObject*>& Made)
