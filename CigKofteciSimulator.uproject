@@ -7,7 +7,7 @@
 	"Modules": [
 		{ "Name": "KofteCore", "Type": "Runtime", "LoadingPhase": "PreDefault" },
 		{ "Name": "CigKofteciSimulator", "Type": "Runtime", "LoadingPhase": "Default", "AdditionalDependencies": [ "Engine" ] },
-		{ "Name": "CigKofteciSimulatorEditor", "Type": "Editor", "LoadingPhase": "PostEngineInit" }
+		{ "Name": "CigKofteciSimulatorEditor", "Type": "Editor", "LoadingPhase": "Default" }
 	],
 	"Plugins": [
 		{ "Name": "EnhancedInput", "Enabled": true },
