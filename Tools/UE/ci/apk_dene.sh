@@ -2,8 +2,8 @@
 # Üretilen APK'yı gerçek bir Android sistemine (öykünücü, KVM) kurar, açar ve oyunun kendi kendini oynayan testini çalıştırır.
 # Kullanım: apk_dene.sh <dosya.apk> <çıktı klasörü> [sistem görüntüsü ...]
 # Not: APK arm64 derlenir; öykünücü ARM kodunu çevirerek çalıştırır (yalnızca bazı Android görüntülerinde var, sırayla denenir).
-# Sanal telefonun ekran kartı yazılımsaldır ve motor onu bilerek reddeder: APK'nın deneme kopyasına yalnızca "-AllowCPUDevices"
-# seçeneği eklenip yeniden imzalanır; oyunun kodu ve varlıkları yayındaki APK ile aynıdır.
+# Yayındaki APK değiştirilmeden kurulur. Sanal telefonun ekran kartı yazılımsaldır ve motor onu bilerek reddeder; bu yüzden
+# "-AllowCPUDevices" seçeneği, motorun oyun klasöründe aradığı UECommandLine.txt dosyasıyla verilir (gerçek telefonda gerekmez).
 # Hız gerçek telefonu temsil etmez. Ortam: IST=işlemci türü (arm64-v8a, x86_64), TEST=kisa|tam
 set -uo pipefail
 APK=$1; CIK=$2; shift 2; IST=${IST:-arm64-v8a}; IMAJLAR=("$@")
@@ -20,14 +20,11 @@ sudo apt-get update -q > /dev/null 2>&1; for k in libpulse0 libnss3 libxkbfile1 
 for f in "$SDK"/emulator/emulator "$SDK"/emulator/qemu/linux-x86_64/qemu-system-x86_64 "$SDK"/emulator/qemu/linux-x86_64/qemu-system-x86_64-headless; do LD_LIBRARY_PATH="$SDK/emulator/lib64:$SDK/emulator/lib64/qt/lib" ldd "$f" 2>/dev/null | grep "not found" | sed "s|^|$(basename "$f"): |"; done
 mkdir -p ~/.android; printf 'Vulkan = on\nGLDirectMem = on\nGLESDynamicVersion = on\n' > ~/.android/advancedFeatures.ini
 printf 'y\n%.0s' {1..60} | timeout 600 "$T/sdkmanager" "platform-tools" "emulator" > /dev/null 2>&1; ls -la /dev/kvm; "$SDK/emulator/emulator" -version | head -1
-BT=$(ls -d "$SDK"/build-tools/* | sort -V | tail -1); KS=/tmp/deneme.keystore
-[ -f $KS ] || keytool -genkeypair -keystore $KS -storepass android -keypass android -alias d -keyalg RSA -keysize 2048 -validity 3650 -dname "CN=Deneme" 2>/dev/null
-kopya() { # kopya <çıktı.apk> <ek seçenekler>
-  local t=/tmp/kopya_$$; rm -rf $t "$1"; mkdir -p $t/assets; cp "$APK" $t/a.apk; { unzip -p "$APK" assets/UECommandLine.txt | tr -d '\r\n'; printf ' %s\n' "$2"; } > $t/assets/UECommandLine.txt
-  (cd $t && zip -q a.apk assets/UECommandLine.txt && { zip -q -d a.apk 'META-INF/*.SF' 'META-INF/*.RSA' 'META-INF/MANIFEST.MF' > /dev/null 2>&1; true; })
-  "$BT/zipalign" -P 16 -f 4 $t/a.apk "$1" || "$BT/zipalign" -p -f 4 $t/a.apk "$1"; "$BT/apksigner" sign --ks $KS --ks-pass pass:android --key-pass pass:android "$1" && echo "deneme kopyası: $(cat $t/assets/UECommandLine.txt)"; rm -rf $t
+# Oyunun bir sonraki açılışında kullanacağı seçenekler
+komut() {
+  local d=/sdcard/Android/data/$P/files/UnrealGame/CigKofteciSimulator; printf '%s %s\n' '-project="../../../CigKofteciSimulator/CigKofteciSimulator.uproject"' "$1" > /tmp/UECommandLine.txt
+  adb shell mkdir -p $d; adb push /tmp/UECommandLine.txt $d/UECommandLine.txt 2>&1 | tail -1; echo "  seçenekler: $(adb shell cat $d/UECommandLine.txt | tr -d '\r')"
 }
-DUZ=/tmp/duz.apk; SINAV=/tmp/sinav.apk; kopya $DUZ "-AllowCPUDevices"; kopya $SINAV "-AllowCPUDevices -KofteSmoke $([ "${TEST:-kisa}" = tam ] || echo -KofteKisa)"
 baslat() {
   nohup "$SDK/emulator/emulator" -avd kofte -no-window -no-audio -no-boot-anim -no-snapshot -gpu "$1" -accel on -memory 6144 -cores 4 -camera-back none -camera-front none ${EK:-} > "$CIK/oykunucu.log" 2>&1 &
   E=$!; for i in $(seq 1 110); do
@@ -56,7 +53,8 @@ for IMAJ in "${IMAJLAR[@]}"; do  # (dışarıdan gelen IMAJ listesi yukarıda ok
   adb shell settings put global window_animation_scale 0; adb shell settings put system accelerometer_rotation 0
   adb shell settings put secure immersive_mode_confirmations confirmed; adb shell pm list features 2>/dev/null | grep -iE "vulkan|opengles" | tr -d '\r' | sed 's/^/  /'
   adb shell cmd gpu vkjson 2>/dev/null | tr -d '\r' | grep -E '"(apiVersion|deviceName|driverVersion)"' | sort -u | head -4
-  SINIR=600 adb install -r -g --abi "$IST" $DUZ 2>&1 | tail -2; adb shell pm path $P | grep -q package || { not "kurulamadı"; kapat; continue; }
+  SINIR=600 adb install -r -g --abi "$IST" "$APK" 2>&1 | tail -2; adb shell pm path $P | grep -q package || { not "kurulamadı"; kapat; continue; }
+  sleep 20; ac > /dev/null; sleep 15; adb shell am force-stop $P; komut "-AllowCPUDevices"  # ilk açılış oyunun klasörünü oluşturur
   M=""; adb logcat -c; ac > /dev/null; not "açıldı"; ilet "$AD: açıldı"
   for i in $(seq 1 24); do sleep 15; cek "${AD}_$(printf %02d $i)"; [ $i = 3 ] && { M=$(metin); echo "$M"; echo "$M" | grep -qE "Unable to run|No Vulkan driver" && { not "bu sanal aygıtın grafik desteği yetmiyor"; break; }; }; calisiyor || { not "süreç kapandı ($((i*15)) sn)"; break; }; [ $((i % 6)) = 0 ] && { adb logcat -d > "$CIK/logcat_$AD.txt"; ilet "$AD: açılış $((i*15)) sn"; }; done
   adb logcat -d > "$CIK/logcat_$AD.txt"; ozet "$CIK/logcat_$AD.txt" 45
@@ -68,7 +66,7 @@ adb shell dumpsys meminfo $P 2>/dev/null | grep -E "TOTAL PSS|TOTAL:|Native Heap
 # 2) dokunma: ana menüde "Yeni oyun"
 adb shell input tap 136 443; sleep 90; cek dokunus_1; adb shell input tap 1190 40; sleep 60; cek dokunus_2; ilet "dokunma denendi"
 # 3) oyunun kendi testi
-adb shell am force-stop $P; SINIR=600 adb install -r -g --abi "$IST" $SINAV 2>&1 | tail -1; adb logcat -c; ac > /dev/null; BAS=$(date +%s); n=0
+adb shell am force-stop $P; komut "-AllowCPUDevices -KofteSmoke $([ "${TEST:-kisa}" = tam ] || echo -KofteKisa)"; adb logcat -c; ac > /dev/null; BAS=$(date +%s); n=0
 Y=/sdcard/Android/data/$P/files/UnrealGame/CigKofteciSimulator/CigKofteciSimulator/Saved/KofteSmoke
 while [ $(( $(date +%s) - BAS )) -lt "${SURE:-3000}" ]; do
   sleep 20; calisiyor || { not "test süreci kapandı"; break; }; n=$((n+1))

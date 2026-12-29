@@ -1,6 +1,6 @@
 # Araç ve ortam analizi
 
-Her satır denenerek yazıldı; denenmeyenler ayrıca belirtildi. (27 Aralık 2026)
+Her satır denenerek yazıldı; denenmeyenler ayrıca belirtildi. (29 Aralık 2026)
 
 | # | Soru | Sonuç |
 |---|---|---|
@@ -11,9 +11,9 @@ Her satır denenerek yazıldı; denenmeyenler ayrıca belirtildi. (27 Aralık 20
 | 5 | C++ derlenir mi? | Evet: çekirdek clang ve gcc ile, oyun modülleri Unreal'ın kendi derleme aracıyla. |
 | 6 | Blender çalışır mı? | Evet (Blender 5.3 Python modülü, işlemciyle çizim). |
 | 7 | Gerçek 3B model üretilir mi? | Evet: 206 model, 13 karakter, 38 animasyon; FBX ve GLB. |
-| 8 | Proje paketlenebilir mi? | Bkz. `TEST_RAPORU.md` (paketleme hattı sonucu orada). |
+| 8 | Proje paketlenebilir mi? | Evet, hepsi GitHub Actions'ta: Android APK, tarayıcı paketi (WebAssembly ve WebGPU) ve Unreal'da doğrudan açılan proje ZIP'i. |
 | 9 | Ne tamamen ücretsiz? | Kod, testler, modeller, dokular, sesler, herkese açık depoda sınırsız Actions süresi, Unreal (gelir 1 milyon doları aşana kadar). |
-| 10 | Ne için bilgisayar ya da ücretli hizmet gerekir? | Unreal editöründe elle sahne düzenleme (ekran kartlı bilgisayar), Windows paketi (Windows makine), iOS paketi (Mac ve yıllık 99 dolar Apple hesabı), gerçek cihazda FPS ölçümü. |
+| 10 | Ne için bilgisayar ya da ücretli hizmet gerekir? | Unreal editöründe elle sahne düzenleme (ekran kartlı bilgisayar), iOS paketi (Mac ve yıllık 99 dolar Apple hesabı), gerçek cihazda FPS ölçümü. Windows `.exe` paketi için GitHub'ın ücretsiz Windows makineleri kullanılabilir; o hat henüz kurulmadı. |
 
 ## Denenip elenen yollar
 
