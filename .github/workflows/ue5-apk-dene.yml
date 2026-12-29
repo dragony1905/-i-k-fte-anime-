@@ -9,7 +9,7 @@ on:
       test: { description: "kisa ya da tam", default: "tam" }
   push: { branches: [main], paths: [".github/workflows/ue5-apk-dene.yml", "Tools/UE/ci/apk_dene.sh"] }
 permissions: { contents: write } # kanit-apk dalı
-concurrency: { group: apk-dene, cancel-in-progress: true }
+concurrency: { group: apk-dene, cancel-in-progress: false } # süren deneme bitsin, yeni APK sırada beklesin
 jobs:
   dene:
     runs-on: ubuntu-latest

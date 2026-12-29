@@ -137,6 +137,13 @@ int32 SKofteRoot::OnPaint(const FPaintArgs& Args, const FGeometry& G, const FSla
 		{
 			if (const float Dark = PC->GetDirector()->Fade(); Dark > 0.003f) { Fill(FVector2f::ZeroVector, S, Dark); ++Layer; }
 		}
+		if (M == EKofteMode::Menu) // yazının altına soldan sağa incelen koyu perde: arkadaki tabelalarla karışmasın; çentikli ekranda da kenara kadar uzanır
+		{
+			const FLinearColor Shade(0.030f, 0.008f, 0.010f);
+			TArray<FSlateGradientStop> Stops;
+			for (const TPair<float, float>& K : {TPair<float, float>(0.0f, 0.78f), TPair<float, float>(0.24f, 0.58f), TPair<float, float>(0.44f, 0.20f), TPair<float, float>(0.60f, 0.0f)}) Stops.Add(FSlateGradientStop(FVector2D(S.X * K.Key, 0.0), Shade.CopyWithNewOpacity(K.Value)));
+			FSlateDrawElement::MakeGradient(Out, Layer++, G.ToPaintGeometry(FVector2f(S.X * 0.60f, S.Y), FSlateLayoutTransform()), Stops, Orient_Vertical);
+		}
 		if (M == EKofteMode::Cine)
 		{
 			const float Bar = S.Y * 0.105f;

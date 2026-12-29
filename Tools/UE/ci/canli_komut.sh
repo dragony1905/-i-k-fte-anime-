@@ -17,7 +17,7 @@ MOBIL=1; MASAUSTU=1; ZIP=1
 [ "$ZIP" = 1 ] && { Tools/UE/ci/proje_zip.sh; echo "proje zip rc=$?"; }
 if [ "$MASAUSTU" = 1 ]; then
   mkdir -p Config/Linux; printf '[ShaderPlatformConfig VULKAN_SM6]\nBindlessConfiguration=Disabled\n' > Config/Linux/LinuxEngine.ini
-  # Sanal gölge haritası dalga işlemi ister, yazılımsal çizicide yok: denemede yalnızca o kapalı
-  CVAR=r.Shadow.Virtual.Enable=0 EN=640 BOY=360 Tools/UE/ci/oyun_dene.sh masaustu 2 4500 -KofteKisa; echo "masaüstü rc=$?"; rm -rf Config/Linux
+  # Sanal gölge haritası ve Nanite dalga işlemi ister, yazılımsal çizicide yok: denemede ikisi kapalı
+  CVAR=r.Shadow.Virtual.Enable=0,r.Nanite=0 EN=640 BOY=360 Tools/UE/ci/oyun_dene.sh masaustu 2 4500 -KofteKisa; echo "masaüstü rc=$?"; rm -rf Config/Linux
 fi
 true

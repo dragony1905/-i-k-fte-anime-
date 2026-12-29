@@ -50,20 +50,6 @@ void SKofteMenu::Construct(const FArguments&, AKofteController* InPC)
 	];
 }
 
-// Ana menüde yazının altına soldan sağa incelen koyu perde: arkadaki tabelalarla karışmasın
-int32 SKofteMenu::OnPaint(const FPaintArgs& Args, const FGeometry& G, const FSlateRect& Clip, FSlateWindowElementList& Out, int32 Layer, const FWidgetStyle& Style, bool bEnabled) const
-{
-	if (PC.IsValid() && PC->Mode() == EKofteMode::Menu && !bSettings)
-	{
-		const FVector2f S = FVector2f(G.GetLocalSize());
-		const FLinearColor Shade(0.030f, 0.008f, 0.010f);
-		TArray<FSlateGradientStop> Stops;
-		for (const TPair<float, float>& K : {TPair<float, float>(0.0f, 0.78f), TPair<float, float>(0.24f, 0.58f), TPair<float, float>(0.44f, 0.20f), TPair<float, float>(0.60f, 0.0f)}) Stops.Add(FSlateGradientStop(FVector2D(S.X * K.Key, 0.0), Shade.CopyWithNewOpacity(K.Value)));
-		FSlateDrawElement::MakeGradient(Out, Layer++, G.ToPaintGeometry(FVector2f(S.X * 0.60f, S.Y), FSlateLayoutTransform()), Stops, Orient_Vertical);
-	}
-	return SCompoundWidget::OnPaint(Args, G, Clip, Out, Layer, Style, bEnabled);
-}
-
 TSharedRef<SWidget> SKofteMenu::Title()
 {
 	auto Shadow = [](const FText& T, float Size, int32 Weight, const FLinearColor& C)
