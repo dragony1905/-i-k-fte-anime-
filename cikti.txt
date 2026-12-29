@@ -1,0 +1,45 @@
+Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+/usr/local/lib/android/sdk/emulator/lib64/vulkan/lvp_icd.json
+/usr/local/lib/android/sdk/emulator/lib64/vulkan/libvk_swiftshader.so
+/usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan_lvp.so
+/usr/local/lib/android/sdk/emulator/lib64/vulkan/vk_swiftshader_icd.json
+/usr/local/lib/android/sdk/emulator/lib64/gles_swiftshader
+/usr/local/lib/android/sdk/emulator/lib64/gles_angle/libvk_swiftshader.so
+/usr/local/lib/android/sdk/emulator/lib64/gles_angle/vk_swiftshader_icd.json
+[21:41:26] Android açıldı
+					"driverInfo" : "",
+					"driverName" : "SwiftShader driver",
+				"apiVersion" : 4206592.0,
+				"deviceName" : "SwiftShader Device (Subzero)",
+				"driverVersion" : 20971520.0,
+	"apiVersion" : 4206592.0,
+Success
+<stdin>:4: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  temel                                                                               ortalama RGB 88 85 157  doygunluk 80  YANLIŞ
+chmod: /sdcard/Android/data/com.dragony1905.cigkofteci/files/UnrealGame/CigKofteciSimulator/CigKofteciSimulator/Saved/Config/Android/Engine.ini: No such file or directory
+<stdin>:4: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  fxaa_yok               r.Mobile.AntiAliasing=0                                      ortalama RGB 126 82 199  doygunluk 119  YANLIŞ
+chmod: /sdcard/Android/data/com.dragony1905.cigkofteci/files/UnrealGame/CigKofteciSimulator/CigKofteciSimulator/Saved/Config/Android/Engine.ini: No such file or directory
+<stdin>:4: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  renk_float             r.Mobile.SceneColorFormat=1                                  ortalama RGB 82 75 159  doygunluk 92  YANLIŞ
+chmod: /sdcard/Android/data/com.dragony1905.cigkofteci/files/UnrealGame/CigKofteciSimulator/CigKofteciSimulator/Saved/Config/Android/Engine.ini: No such file or directory
+<stdin>:4: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  lut16                  r.LUT.Size=16                                                ortalama RGB 121 89 208  doygunluk 131  YANLIŞ
+chmod: /sdcard/Android/data/com.dragony1905.cigkofteci/files/UnrealGame/CigKofteciSimulator/CigKofteciSimulator/Saved/Config/Android/Engine.ini: No such file or directory
+<stdin>:4: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  lut_grafik_kuyrugu     r.LUT.AsyncCompute=0                                         ortalama RGB 124 84 204  doygunluk 125  YANLIŞ
+chmod: /sdcard/Android/data/com.dragony1905.cigkofteci/files/UnrealGame/CigKofteciSimulator/CigKofteciSimulator/Saved/Config/Android/Engine.ini: No such file or directory
+<stdin>:4: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  isilti_yok             r.BloomQuality=0;r.DefaultFeature.Bloom=0                    ortalama RGB 123 83 206  doygunluk 131  YANLIŞ
+chmod: /sdcard/Android/data/com.dragony1905.cigkofteci/files/UnrealGame/CigKofteciSimulator/CigKofteciSimulator/Saved/Config/Android/Engine.ini: No such file or directory
+<stdin>:4: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  lut_pq                 r.LUT.Shaper=1                                               ortalama RGB 122 90 209  doygunluk 131  YANLIŞ
+chmod: /sdcard/Android/data/com.dragony1905.cigkofteci/files/UnrealGame/CigKofteciSimulator/CigKofteciSimulator/Saved/Config/Android/Engine.ini: No such file or directory
+<stdin>:4: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  renk_ayari_yok         r.Color.Grading=0                                            ortalama RGB 78 77 156  doygunluk 90  YANLIŞ
+chmod: /sdcard/Android/data/com.dragony1905.cigkofteci/files/UnrealGame/CigKofteciSimulator/CigKofteciSimulator/Saved/Config/Android/Engine.ini: No such file or directory
+<stdin>:4: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  yarim_cozunurluk       r.MobileContentScaleFactor=0.5                               ortalama RGB 131 82 204  doygunluk 125  YANLIŞ
+chmod: /sdcard/Android/data/com.dragony1905.cigkofteci/files/UnrealGame/CigKofteciSimulator/CigKofteciSimulator/Saved/Config/Android/Engine.ini: No such file or directory
+<stdin>:4: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  isleyici_tek           r.Vulkan.RHIThread=0;r.RHIThread.Enable=0                    ortalama RGB 122 89 210  doygunluk 132  YANLIŞ
