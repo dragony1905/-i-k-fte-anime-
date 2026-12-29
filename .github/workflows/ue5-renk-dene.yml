@@ -1,0 +1,25 @@
+# Sanal telefonda görüntü ayarlarını karşılaştırır (Tools/UE/ci/renk_dene.sh). Sonuç: kanit-renk dalı
+name: Telefon görüntü ayarları
+on:
+  workflow_dispatch:
+    inputs:
+      ayarlar: { description: "ad|r.X=1;r.Y=2 (boşlukla ayrılır)", default: "" }
+      gpu: { description: "Öykünücü çizicisi", default: "" }
+      ek: { description: "Öykünücüye ek seçenekler", default: "" }
+  push: { branches: [main], paths: [".github/workflows/ue5-renk-dene.yml", "Tools/UE/ci/renk_dene.sh"] }
+permissions: { contents: write } # kanit-renk dalı
+concurrency: { group: renk-dene, cancel-in-progress: true }
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { GH_TOKEN: "${{ github.token }}", AYARLAR: "${{ inputs.ayarlar }}", GPU: "${{ inputs.gpu }}", EK: "${{ inputs.ek }}" }
+    steps:
+      - uses: actions/checkout@v5
+      - run: mkdir -p /tmp/apk /tmp/renk; gh release download gelisim -p '*.apk' -D /tmp/apk; ls -la /tmp/apk
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - run: set -o pipefail; Tools/UE/ci/renk_dene.sh "$(find /tmp/apk -name '*.apk' | head -1)" /tmp/renk 2>&1 | tee /tmp/renk/cikti.txt
+      - if: always()
+        run: Tools/UE/ci/kanit_yolla.sh kanit-renk /tmp/renk "bitti"
