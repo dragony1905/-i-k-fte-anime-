@@ -211,6 +211,7 @@ bool AKofteSmoke::Serve()
 				S.Wrap.FoldSides(1.0f);
 				for (int32 I = 0; I < 40; ++I) S.Wrap.Roll(0.026f, 0.0f, 0.62f, 0.05f);
 				PC->Kitchen()->Pack(L.Packaging == EPackaging::Takeaway ? EPackaging::Takeaway : EPackaging::Paper);
+				if (S.Wrap.Stage() != EWrapStage::Empty) PC->Kitchen()->Discard(); // malzeme bittiyse yarım dürüm tahtada kalmasın
 				PC->SetMode(EKofteMode::Play);
 			}
 			for (size_t I = 0; I < S.Tray.size(); ++I) if (S.Deliver(Id, I) == ECommand::Ok) return true;
@@ -297,6 +298,7 @@ void AKofteSmoke::Tick(float Dt)
 		{
 			for (const EIngredient W : {EIngredient::Lavash, EIngredient::CigKofte, EIngredient::Lettuce}) S.Stock.Add(W, 400.0f, 1.0f, 1.0f, 0.0f); // yoğun bir günün sonunda depo boş olabilir
 			PC->OpenKitchen(EKofteBoard::Wrap);
+			PC->Kitchen()->Discard();
 			PC->Kitchen()->LayLavash();
 			for (int32 I = 0; I < 7; ++I) S.CookKofte(-9.0f + 3.0f * static_cast<float>(I), 0.0f, 15.0f);
 			for (float Y = -2.0f; Y <= 2.0f; Y += 0.8f) for (float X = -10.0f; X < 10.0f; X += 1.0f) S.Wrap.Spread(X, Y, X + 1.0f, Y, 0.6f);
