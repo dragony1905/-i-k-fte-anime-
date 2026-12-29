@@ -1,0 +1,22 @@
+Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+/usr/local/lib/android/sdk/emulator/lib64/vulkan/lvp_icd.json
+/usr/local/lib/android/sdk/emulator/lib64/vulkan/libvk_swiftshader.so
+/usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan_lvp.so
+/usr/local/lib/android/sdk/emulator/lib64/vulkan/vk_swiftshader_icd.json
+/usr/local/lib/android/sdk/emulator/lib64/gles_swiftshader
+/usr/local/lib/android/sdk/emulator/lib64/gles_angle/libvk_swiftshader.so
+/usr/local/lib/android/sdk/emulator/lib64/gles_angle/vk_swiftshader_icd.json
+[21:49:38] Android açıldı
+					"driverInfo" : "Mesa 26.2.0-devel (LLVM 21.1.8)",
+					"driverName" : "llvmpipe",
+				"apiVersion" : 4206592.0,
+				"deviceName" : "llvmpipe (LLVM 21.1.8, 256 bits)",
+				"driverVersion" : 109056099.0,
+	"apiVersion" : 4206592.0,
+Success
+[21:51:23] temel: süreç kapandı
+<stdin>:4: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  temel                                                                               ortalama RGB 53 55 67  doygunluk 17  doğal
+chmod: /sdcard/Android/data/com.dragony1905.cigkofteci/files/UnrealGame/CigKofteciSimulator/CigKofteciSimulator/Saved/Config/Android/Engine.ini: No such file or directory
+<stdin>:4: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  renk_yok               r.Color.Grading=0                                            ortalama RGB 85 79 75  doygunluk 12  doğal
