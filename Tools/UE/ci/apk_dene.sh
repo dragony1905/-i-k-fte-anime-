@@ -29,6 +29,8 @@ ac() { adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 2>&1 | tail 
 calisiyor() { [ -n "$(adb shell pidof $P 2>/dev/null)" ]; }
 cek() { adb exec-out screencap -p > "$CIK/$1.png"; }
 ozet() { grep -aE "FATAL|SIGILL|SIGSEGV|SIGABRT|DEBUG   :| UE +:|libc +: Fatal|AndroidRuntime: (FATAL|Process|java|Caused|	at)|ActivityManager: (Process|Start proc|Displayed).*$P" "$1" | cut -c1-260 | head -${2:-60}; }
+# Ekranda bir Android iletisi varsa yazısı (oyunun kendi arayüzü burada görünmez)
+metin() { adb shell uiautomator dump /sdcard/w.xml > /dev/null 2>&1; adb shell cat /sdcard/w.xml 2>/dev/null | grep -oE 'text="[^"]+"' | sort -u | head -12; }
 kapat() { adb emu kill > /dev/null 2>&1; sleep 8; kill -9 $E 2>/dev/null; sleep 2; }
 # 1) düz açılış: ARM kodunu çalıştırabilen ilk Android'i bul, ana menü gelene kadar bekle
 UYGUN=0
@@ -42,9 +44,11 @@ for IMAJ in "${IMAJLAR[@]}"; do
   adb root > /dev/null 2>&1; sleep 3; adb wait-for-device
   for k in ro.build.version.release ro.hardware.vulkan ro.opengles.version ro.dalvik.vm.native.bridge; do echo "  $k = $(adb shell getprop $k | tr -d '\r')"; done
   adb shell settings put global window_animation_scale 0; adb shell settings put system accelerometer_rotation 0
+  adb shell settings put secure immersive_mode_confirmations confirmed; adb shell pm list features 2>/dev/null | grep -iE "vulkan|opengles" | tr -d '\r' | sed 's/^/  /'
+  adb shell cmd gpu vkjson 2>/dev/null | tr -d '\r' | grep -E '"(apiVersion|deviceName|driverVersion)"' | sort -u | head -4
   SINIR=600 adb install -r -g --abi "$IST" "$APK" 2>&1 | tail -2; adb shell pm path $P | grep -q package || { not "kurulamadı"; kapat; continue; }
   adb logcat -c; ac > /dev/null; not "açıldı"; ilet "$AD: açıldı"
-  for i in $(seq 1 24); do sleep 15; cek "${AD}_$(printf %02d $i)"; calisiyor || { not "süreç kapandı ($((i*15)) sn)"; break; }; [ $((i % 6)) = 0 ] && { adb logcat -d > "$CIK/logcat_$AD.txt"; ilet "$AD: açılış $((i*15)) sn"; }; done
+  for i in $(seq 1 24); do sleep 15; cek "${AD}_$(printf %02d $i)"; [ $i = 3 ] && { metin; }; calisiyor || { not "süreç kapandı ($((i*15)) sn)"; break; }; [ $((i % 6)) = 0 ] && { adb logcat -d > "$CIK/logcat_$AD.txt"; ilet "$AD: açılış $((i*15)) sn"; }; done
   adb logcat -d > "$CIK/logcat_$AD.txt"; ozet "$CIK/logcat_$AD.txt" 45
   calisiyor && { UYGUN=1; break; }
   ilet "$AD: oyun kapandı"; kapat
