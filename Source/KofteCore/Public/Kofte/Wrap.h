@@ -24,7 +24,7 @@ struct FPreparedItem
 	float AgeSeconds = 0.0f;  // bekledikçe lavaş yumuşar
 	FYen Cost = 0;
 
-	float Craft() const; // el işçiliği puanı 0..1
+	KOFTECORE_API float Craft() const; // el işçiliği puanı 0..1
 	template <class Ar> void Serialize(Ar& A)
 	{
 		A & Kind & Drink & Packaging & Grams & Evenness & Tightness & Straightness & Integrity & Leak & Freshness & IngredientQuality & AgeSeconds & Cost;
