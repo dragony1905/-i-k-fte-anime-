@@ -62,12 +62,13 @@ done
 adb shell dumpsys meminfo $P 2>/dev/null | grep -E "TOTAL PSS|TOTAL:|Native Heap|Graphics" | head -4
 # 2) dokunma: ana menüde "Yeni oyun"
 adb shell input tap ${DUGME:-300 467}; sleep 45; bekle_de; sleep 45; cek dokunus_1; adb shell input tap 1190 40; sleep 30; bekle_de; sleep 30; cek dokunus_2; ilet "dokunma denendi"
-# 3) oyunun kendi testi
+# 3) oyunun kendi testi. Çizimi işlemci yaptığı için kare 6 saniye sürüyor: yalnızca bu bölüm yarım çözünürlükte
 adb shell am force-stop $P; S=/sdcard/Android/data/$P/files/UnrealGame/CigKofteciSimulator/CigKofteciSimulator/Saved
-echo "${TEST:-kisa}" > /tmp/KofteSmoke.txt; adb shell mkdir -p $S; adb push /tmp/KofteSmoke.txt $S/KofteSmoke.txt 2>&1 | tail -1; adb shell "chmod 666 $S/KofteSmoke.txt; ls -la $S"  # dosyayı kabuk yazar, oyun okur
+printf '[SystemSettings]\nr.MobileContentScaleFactor=0.5\nr.ScreenPercentage=75\n' > /tmp/Engine.ini; adb shell mkdir -p $S/Config/Android; adb push /tmp/Engine.ini $S/Config/Android/Engine.ini > /dev/null 2>&1; adb shell "chmod 777 $S/Config/Android; chmod 666 $S/Config/Android/Engine.ini"
+echo "${TEST:-tam}" > /tmp/KofteSmoke.txt; adb shell mkdir -p $S; adb push /tmp/KofteSmoke.txt $S/KofteSmoke.txt 2>&1 | tail -1; adb shell "chmod 666 $S/KofteSmoke.txt; ls -la $S"  # dosyayı kabuk yazar, oyun okur
 adb logcat -c; ac > /dev/null; BAS=$(date +%s); n=0
 Y=$S/KofteSmoke
-while [ $(( $(date +%s) - BAS )) -lt "${SURE:-3000}" ]; do
+while [ $(( $(date +%s) - BAS )) -lt "${SURE:-4300}" ]; do
   sleep 20; calisiyor || { not "test süreci kapandı"; break; }; n=$((n+1)); [ $((n % 3)) = 0 ] && bekle_de
   [ $((n % 9)) = 0 ] && { cek "oyun_$(printf %03d $n)"; SINIR=120 adb pull "$Y" "$CIK/" > /dev/null 2>&1; ilet "test $((n*20)) sn"; [ -f "$CIK/KofteSmoke/sonuc.json" ] && break; }
 done
