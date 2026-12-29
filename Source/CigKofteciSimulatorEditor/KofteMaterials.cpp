@@ -151,7 +151,7 @@ if (rin_ > 0.01)
 	float soft_ = 6.0 + ro_ * (40.0 + 0.55 * dist_); // koni genişliği
 	float3 env_ = lerp(float3(0.26, 0.135, 0.055), float3(0.64, 0.57, 0.45), smoothstep(112.0 - soft_, 112.0 + soft_, hit_.z));
 	env_ = lerp(float3(0.115, 0.050, 0.036), env_, smoothstep(-soft_ * 0.5, soft_ * 0.7, hit_.z));
-	env_ = lerp(float3(0.24, 0.20, 0.165), env_, smoothstep(-soft_ * 0.5, soft_ * 0.7, 330.0 - hit_.z)) * Room.rgb;
+	env_ = lerp(float3(0.34, 0.30, 0.255), env_, smoothstep(-soft_ * 0.5, soft_ * 0.7, 330.0 - hit_.z)) * Room.rgb;
 	// sokağa bakan camlar: gündüz parlak, gece koyu
 	float glass_ = smoothstep(-582.0 - soft_ * 1.6, -581.0, hit_.y) * smoothstep(72.0 - soft_, 72.0 + soft_, hit_.z) * smoothstep(-soft_, soft_, 252.0 - hit_.z);
 	glass_ *= lerp(step(0.10, frac(hit_.x / 88.0 + 0.5)), 0.90, saturate(ro_ * 4.0));

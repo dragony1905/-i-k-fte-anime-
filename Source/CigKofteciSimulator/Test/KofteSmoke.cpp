@@ -284,7 +284,7 @@ void AKofteSmoke::Tick(float Dt)
 		{
 			for (int32 I = 0; I < 40; ++I) { S.Tick(0.1f); Serve(); }
 			G->Flush();
-			if (Served == 3 && !ShotServe) { ShotServe = true; Shoot(TEXT("servis")); Wait = 3; }
+			if (Served >= 3 && !ShotServe) { ShotServe = true; Shoot(TEXT("servis")); Wait = 3; }
 			if (S.Phase() == EDayPhase::Night)
 			{
 				Check(TEXT("musteri_servisi"), Served >= 6, FString::FromInt(Served) + TEXT(" musteri"));
