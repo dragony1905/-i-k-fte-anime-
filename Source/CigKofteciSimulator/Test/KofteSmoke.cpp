@@ -295,6 +295,7 @@ void AKofteSmoke::Tick(float Dt)
 		}
 		else if (K == 3)
 		{
+			for (const EIngredient W : {EIngredient::Lavash, EIngredient::CigKofte, EIngredient::Lettuce}) S.Stock.Add(W, 400.0f, 1.0f, 1.0f, 0.0f); // yoğun bir günün sonunda depo boş olabilir
 			PC->OpenKitchen(EKofteBoard::Wrap);
 			PC->Kitchen()->LayLavash();
 			for (int32 I = 0; I < 7; ++I) S.CookKofte(-9.0f + 3.0f * static_cast<float>(I), 0.0f, 15.0f);

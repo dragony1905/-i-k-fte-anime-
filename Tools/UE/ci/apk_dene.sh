@@ -23,7 +23,8 @@ printf 'y\n%.0s' {1..60} | timeout 600 "$T/sdkmanager" "platform-tools" "emulato
 # Oyunun bir sonraki açılışında kullanacağı seçenekler
 komut() {
   local d=/sdcard/Android/data/$P/files/UnrealGame/CigKofteciSimulator; printf '%s %s\n' '-project="../../../CigKofteciSimulator/CigKofteciSimulator.uproject"' "$1" > /tmp/UECommandLine.txt
-  adb shell mkdir -p $d; adb push /tmp/UECommandLine.txt $d/UECommandLine.txt 2>&1 | tail -1; echo "  seçenekler: $(adb shell cat $d/UECommandLine.txt | tr -d '\r')"
+  adb shell mkdir -p $d; adb push /tmp/UECommandLine.txt $d/UECommandLine.txt 2>&1 | tail -1; adb shell "chmod 777 $d; chmod 666 $d/UECommandLine.txt; ls -la $d" | tail -4  # dosyayı kabuk yazar, oyun okur
+  echo "  seçenekler: $(adb shell cat $d/UECommandLine.txt | tr -d '\r')"
 }
 baslat() {
   nohup "$SDK/emulator/emulator" -avd kofte -no-window -no-audio -no-boot-anim -no-snapshot -gpu "$1" -accel on -memory 6144 -cores 4 -camera-back none -camera-front none ${EK:-} > "$CIK/oykunucu.log" 2>&1 &

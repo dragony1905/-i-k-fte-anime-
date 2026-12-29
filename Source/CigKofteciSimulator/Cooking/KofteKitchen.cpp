@@ -104,7 +104,8 @@ void AKofteKitchen::Open(EKofteBoard InBoard, AKofteCharacter* Who, const AKofte
 	const FKoftePoint* P = Shop->GetLayout().Point(InBoard == EKofteBoard::Knead ? TEXT("knead") : TEXT("wrap"));
 	if (P)
 	{
-		SetActorLocationAndRotation(P->Target, FRotator(0, KofteUE::ActorYaw(P->Yaw), 0));
+		// Hedef nokta tahtanın tam üst yüzeyi: lavaş aynı düzlemde kalırsa bazı ekran kartlarında tahtayla iç içe görünüyor
+		SetActorLocationAndRotation(P->Target + FVector(0, 0, 0.18), FRotator(0, KofteUE::ActorYaw(P->Yaw), 0));
 		// Klipler çalışma noktasının 45,5 cm gerisinde durulduğunu varsayar (animations.json -> contact)
 		const FVector Back = -FRotator(0, KofteUE::ActorYaw(P->Yaw), 0).Vector() * 45.5;
 		if (Who) Who->Work(FVector(P->Target.X + Back.X, P->Target.Y + Back.Y, P->Stand.Z), P->Yaw);
