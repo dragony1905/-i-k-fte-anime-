@@ -47,10 +47,10 @@ for IMAJ in "${IMAJLAR[@]}"; do  # (dışarıdan gelen IMAJ listesi yukarıda ok
   adb shell settings put secure immersive_mode_confirmations confirmed; adb shell pm list features 2>/dev/null | grep -iE "vulkan|opengles" | tr -d '\r' | sed 's/^/  /'
   adb shell cmd gpu vkjson 2>/dev/null | tr -d '\r' | grep -E '"(apiVersion|deviceName|driverVersion)"' | sort -u | head -4
   SINIR=600 adb install -r -g --abi "$IST" "$APK" 2>&1 | tail -2; adb shell pm path $P | grep -q package || { not "kurulamadı"; kapat; continue; }
-  adb logcat -c; ac > /dev/null; not "açıldı"; ilet "$AD: açıldı"
-  for i in $(seq 1 24); do sleep 15; cek "${AD}_$(printf %02d $i)"; [ $i = 3 ] && { metin; }; calisiyor || { not "süreç kapandı ($((i*15)) sn)"; break; }; [ $((i % 6)) = 0 ] && { adb logcat -d > "$CIK/logcat_$AD.txt"; ilet "$AD: açılış $((i*15)) sn"; }; done
+  M=""; adb logcat -c; ac > /dev/null; not "açıldı"; ilet "$AD: açıldı"
+  for i in $(seq 1 24); do sleep 15; cek "${AD}_$(printf %02d $i)"; [ $i = 3 ] && { M=$(metin); echo "$M"; echo "$M" | grep -q "Unable to run" && { not "bu sanal aygıtın grafik desteği yetmiyor"; break; }; }; calisiyor || { not "süreç kapandı ($((i*15)) sn)"; break; }; [ $((i % 6)) = 0 ] && { adb logcat -d > "$CIK/logcat_$AD.txt"; ilet "$AD: açılış $((i*15)) sn"; }; done
   adb logcat -d > "$CIK/logcat_$AD.txt"; ozet "$CIK/logcat_$AD.txt" 45
-  calisiyor && { UYGUN=1; break; }
+  calisiyor && ! echo "${M:-}" | grep -q "Unable to run" && { UYGUN=1; break; }
   ilet "$AD: oyun kapandı"; kapat
 done
 [ $UYGUN = 1 ] || { not "Oyunu açık tutan Android görüntüsü yok"; exit 1; }
