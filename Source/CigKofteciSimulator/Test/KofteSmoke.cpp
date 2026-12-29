@@ -57,7 +57,13 @@ const FShot Shots[] = {
 
 AKofteSmoke::AKofteSmoke() { PrimaryActorTick.bCanEverTick = true; }
 
-void AKofteSmoke::BeginPlay() { Super::BeginPlay(); bShort = FParse::Param(FCommandLine::Get(), TEXT("KofteKisa")); }
+void AKofteSmoke::BeginPlay()
+{
+	Super::BeginPlay();
+	FString File; // telefonda komut satırı yok: Saved/KofteSmoke.txt içinde "kisa" yazıyorsa kısa sürüm
+	FFileHelper::LoadFileToString(File, *(FPaths::ProjectSavedDir() / TEXT("KofteSmoke.txt")), FFileHelper::EHashOptions::None, FILEREAD_Silent);
+	bShort = FParse::Param(FCommandLine::Get(), TEXT("KofteKisa")) || File.Contains(TEXT("kisa"));
+}
 
 int32 AKofteSmoke::CountPhotos() const
 {

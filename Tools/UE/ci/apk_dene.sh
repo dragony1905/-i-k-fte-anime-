@@ -2,9 +2,11 @@
 # Üretilen APK'yı gerçek bir Android sistemine (öykünücü, KVM) kurar, açar ve oyunun kendi kendini oynayan testini çalıştırır.
 # Kullanım: apk_dene.sh <dosya.apk> <çıktı klasörü> [sistem görüntüsü ...]
 # Not: APK arm64 derlenir; öykünücü ARM kodunu çevirerek çalıştırır (yalnızca bazı Android görüntülerinde var, sırayla denenir).
-# Hız gerçek telefonu temsil etmez.
+# Hız gerçek telefonu temsil etmez. Ortam: IST=işlemci türü (arm64-v8a, x86_64), TEST=kisa|tam
 set -uo pipefail
-APK=$1; CIK=$2; shift 2; IMAJLAR=("$@"); [ $# -gt 0 ] || IMAJLAR=("system-images;android-30;google_apis;x86_64" "system-images;android-31;google_apis;x86_64" "system-images;android-33;google_apis_playstore;x86_64"); P=com.dragony1905.cigkofteci; mkdir -p "$CIK"
+APK=$1; CIK=$2; shift 2; IST=${IST:-arm64-v8a}; IMAJLAR=("$@")
+[ $# -gt 0 ] || for i in 34:google_apis_playstore 35:google_apis_playstore 31:google_apis 33:google_apis_playstore 36:google_apis_playstore; do IMAJLAR+=("system-images;android-${i%%:*};${i#*:};x86_64"); done
+ P=com.dragony1905.cigkofteci; mkdir -p "$CIK"
 SDK=${ANDROID_HOME:-/usr/local/lib/android/sdk}; T=$(ls -d "$SDK"/cmdline-tools/*/bin | tail -1)
 adb() { timeout "${SINIR:-60}" "$SDK/platform-tools/adb" "$@"; }                # hiçbir adb çağrısı sonsuza kadar beklemesin
 export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"  # avdmanager ile öykünücü aynı yere baksın
@@ -23,36 +25,36 @@ baslat() {
     [ "$(SINIR=8 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && { not "Android açıldı ($1, $((i*4)) sn civarı)"; return 0; }; sleep 4
   done; not "Android açılmadı ($1)"; tail -25 "$CIK/oykunucu.log"; kill $E 2>/dev/null; sleep 5; kill -9 $E 2>/dev/null; return 1
 }
-UYGUN=0
-for IMAJ in "${IMAJLAR[@]}"; do
-  not "deneniyor: $IMAJ"; printf 'y\n%.0s' {1..60} | timeout 900 "$T/sdkmanager" "$IMAJ" > /tmp/sdk.txt 2>&1 || { not "indirilemedi"; tail -c 300 /tmp/sdk.txt; continue; }
-  echo no | timeout 120 "$T/avdmanager" create avd -n kofte -k "$IMAJ" -d pixel_6 --force > /dev/null 2>&1
-  printf 'hw.lcd.width=720\nhw.lcd.height=1280\nhw.lcd.density=280\nhw.ramSize=6144\nhw.cpu.ncore=4\ndisk.dataPartition.size=8G\nhw.keyboard=yes\n' >> "$ANDROID_AVD_HOME/kofte.avd/config.ini"
-  baslat "${GPU:-swiftshader_indirect}" || baslat swiftshader || { ilet "Android açılmadı: $IMAJ"; continue; }
-  ABI=$(adb shell getprop ro.product.cpu.abilist | tr -d '\r'); not "işlemci türleri: $ABI"
-  case "$ABI" in *arm64-v8a*) UYGUN=1; break;; esac
-  adb emu kill > /dev/null 2>&1; sleep 8; kill -9 $E 2>/dev/null; ilet "ARM çevirisi yok: $IMAJ"
-done
-[ $UYGUN = 1 ] || { not "ARM kodu çalıştırabilen Android görüntüsü bulunamadı"; exit 1; }
-adb root; sleep 3; adb wait-for-device
-for k in ro.product.cpu.abilist ro.build.version.release ro.hardware.vulkan ro.opengles.version ro.dalvik.vm.native.bridge; do echo "$k = $(adb shell getprop $k | tr -d '\r')"; done
-adb shell dumpsys SurfaceFlinger | grep -iE "GLES|Vulkan" | head -3
-adb shell settings put global window_animation_scale 0; adb shell settings put system accelerometer_rotation 0
-not "kurulum"; ls -la "$APK"; SINIR=600 adb install -r -g --abi arm64-v8a "$APK" 2>&1 | tail -3; adb shell pm path $P | grep -q package || { not "kurulamadı"; ilet "kurulamadı"; exit 1; }; ilet "kuruldu"
 ac() { adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 2>&1 | tail -1; }
 calisiyor() { [ -n "$(adb shell pidof $P 2>/dev/null)" ]; }
 cek() { adb exec-out screencap -p > "$CIK/$1.png"; }
 ozet() { grep -aE "FATAL|SIGILL|SIGSEGV|SIGABRT|DEBUG   :| UE +:|libc +: Fatal|AndroidRuntime: (FATAL|Process|java|Caused|	at)|ActivityManager: (Process|Start proc|Displayed).*$P" "$1" | cut -c1-260 | head -${2:-60}; }
-# 1) düz açılış: ana menü gelene kadar bekle
-adb logcat -c; ac; not "açıldı"
-for i in $(seq 1 20); do sleep 15; cek "acilis_$(printf %02d $i)"; calisiyor || { not "süreç kapandı ($((i*15)) sn)"; break; }; [ $((i % 5)) = 0 ] && { adb logcat -d > "$CIK/logcat_acilis.txt"; ilet "açılış $((i*15)) sn"; }; done
-adb logcat -d > "$CIK/logcat_acilis.txt"; ozet "$CIK/logcat_acilis.txt"; ilet "açılış bitti"
-adb shell "find /sdcard/Android/data/$P /data/data/$P -maxdepth 7 -type d 2>/dev/null" | head -40
+kapat() { adb emu kill > /dev/null 2>&1; sleep 8; kill -9 $E 2>/dev/null; sleep 2; }
+# 1) düz açılış: ARM kodunu çalıştırabilen ilk Android'i bul, ana menü gelene kadar bekle
+UYGUN=0
+for IMAJ in "${IMAJLAR[@]}"; do
+  not "deneniyor: $IMAJ"; printf 'y\n%.0s' {1..60} | timeout 900 "$T/sdkmanager" "$IMAJ" > /tmp/sdk.txt 2>&1 || { not "indirilemedi"; tail -c 300 /tmp/sdk.txt; continue; }
+  AD=$(echo "$IMAJ" | cut -d';' -f2,3 | tr ';' '_'); echo no | timeout 120 "$T/avdmanager" create avd -n kofte -k "$IMAJ" -d pixel_6 --force > /dev/null 2>&1
+  printf 'hw.lcd.width=720\nhw.lcd.height=1280\nhw.lcd.density=280\nhw.ramSize=6144\nhw.cpu.ncore=4\ndisk.dataPartition.size=8G\nhw.keyboard=yes\n' >> "$ANDROID_AVD_HOME/kofte.avd/config.ini"
+  baslat "${GPU:-swiftshader_indirect}" || baslat swiftshader || { ilet "Android açılmadı: $AD"; continue; }
+  ABI=$(adb shell getprop ro.product.cpu.abilist | tr -d '\r'); not "$AD işlemci türleri: $ABI"
+  case "$ABI" in *$IST*) ;; *) kapat; continue;; esac
+  adb root > /dev/null 2>&1; sleep 3; adb wait-for-device
+  for k in ro.build.version.release ro.hardware.vulkan ro.opengles.version ro.dalvik.vm.native.bridge; do echo "  $k = $(adb shell getprop $k | tr -d '\r')"; done
+  adb shell settings put global window_animation_scale 0; adb shell settings put system accelerometer_rotation 0
+  SINIR=600 adb install -r -g --abi "$IST" "$APK" 2>&1 | tail -2; adb shell pm path $P | grep -q package || { not "kurulamadı"; kapat; continue; }
+  adb logcat -c; ac > /dev/null; not "açıldı"; ilet "$AD: açıldı"
+  for i in $(seq 1 24); do sleep 15; cek "${AD}_$(printf %02d $i)"; calisiyor || { not "süreç kapandı ($((i*15)) sn)"; break; }; [ $((i % 6)) = 0 ] && { adb logcat -d > "$CIK/logcat_$AD.txt"; ilet "$AD: açılış $((i*15)) sn"; }; done
+  adb logcat -d > "$CIK/logcat_$AD.txt"; ozet "$CIK/logcat_$AD.txt" 45
+  calisiyor && { UYGUN=1; break; }
+  ilet "$AD: oyun kapandı"; kapat
+done
+[ $UYGUN = 1 ] || { not "Oyunu açık tutan Android görüntüsü yok"; exit 1; }
 # 2) kendi testi: Saved/KofteSmoke.txt varken açılış
 if calisiyor; then
   Y=$(adb shell "find /sdcard/Android/data/$P /data/data/$P -type d -name Saved 2>/dev/null" | tr -d '\r' | head -1); [ -n "$Y" ] || Y=/sdcard/Android/data/$P/files/UnrealGame/CigKofteciSimulator/CigKofteciSimulator/Saved
   U=$(adb shell "stat -c %u:%g $(dirname "$Y")" | tr -d '\r'); not "kayıt klasörü: $Y ($U)"
-  adb shell am force-stop $P; adb shell "mkdir -p $Y && echo 1 > $Y/KofteSmoke.txt && chown -R $U $Y; ls -la $Y"; adb logcat -c; ac; BAS=$(date +%s); n=0
+  adb shell am force-stop $P; adb shell "mkdir -p $Y && echo ${TEST:-kisa} > $Y/KofteSmoke.txt; chown -R $U $Y 2>/dev/null; ls -la $Y"; adb logcat -c; ac; BAS=$(date +%s); n=0
   while [ $(( $(date +%s) - BAS )) -lt "${SURE:-2700}" ]; do
     sleep 20; calisiyor || break; n=$((n+1))
     [ $((n % 9)) = 0 ] && { cek "oyun_$(printf %03d $n)"; SINIR=120 adb pull "$Y/KofteSmoke" "$CIK/" > /dev/null 2>&1; ilet "test $((n*20)) sn"; [ -f "$CIK/KofteSmoke/sonuc.json" ] && break; }

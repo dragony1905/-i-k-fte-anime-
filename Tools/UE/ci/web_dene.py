@@ -28,6 +28,19 @@ OPFS = """async () => { const cik = []; const gez = async (d, yol) => { for awai
   await gez(await navigator.storage.getDirectory(), ''); return cik; }"""
 
 
+# Ekran görüntüsü yazılımsal WebGPU tuvalini boş gösterir; tuvalin içeriği çizimin hemen ardından doğrudan okunur
+TUVAL = """async (sure) => { const c = document.getElementById('canvas'), bas = performance.now(); let en = '', n = 0;
+  while (performance.now() - bas < sure && en.length < 40000) { await new Promise((r) => requestAnimationFrame(r)); const d = c.toDataURL('image/jpeg', 0.9); n++; if (d.length > en.length) en = d; }
+  return en; }"""
+
+
+def goruntu(s, ad, kapak):
+    try:
+        if kapak: s.screenshot(path=os.path.join(C, ad + ".png"), timeout=90000)
+        else: open(os.path.join(C, ad + ".jpg"), "wb").write(base64.b64decode(s.evaluate(TUVAL, 9000).split(",")[1]))
+    except Exception as e: yaz("görüntü alınamadı", str(e)[:120])
+
+
 def opfs_al(s):
     try: L = s.evaluate(OPFS)
     except Exception as e: yaz("OPFS okunamadı", str(e)[:200]); return False
@@ -39,7 +52,7 @@ def opfs_al(s):
 
 with sync_playwright() as p:
     t = p.chromium.launch(channel="chrome" if os.path.exists("/opt/google/chrome") else None, executable_path=None if os.path.exists("/opt/google/chrome") else "/usr/bin/google-chrome", headless=True, args=BAYRAK)
-    s = t.new_page(viewport=dict(width=960, height=540))
+    s = t.new_context(viewport=dict(width=960, height=540), locale="tr-TR").new_page()
     # Shipping sayfası bağlantıdan yalnızca güvenli seçenek alır; test seçenekleri sayfa betiği yoluyla verilir
     secenek = ([] if A.akis == "menu" else ["-KofteSmoke"]) + (["-KofteKisa"] if A.akis == "kisa" else []) + A.ek.split()
     if secenek: s.add_init_script(f"window.ueExtraArgs = {json.dumps(secenek)};")
@@ -51,18 +64,16 @@ with sync_playwright() as p:
         try: s.wait_for_timeout(A.ara * 1000)
         except Exception as e: yaz("bekleme", e); break
         n += 1
-        try: s.screenshot(path=os.path.join(C, f"web_{n:03d}.png"), timeout=90000)
-        except Exception as e: yaz("görüntü alınamadı", str(e)[:120])
         try: d = s.evaluate("({kapak: !document.getElementById('cover').hidden, hata: getComputedStyle(document.getElementById('error')).display !== 'none', yazi: document.body.innerText.slice(0, 160)})")
         except Exception as e: d = dict(kapak=True, hata=False, yazi=str(e)[:80])
-        yaz("durum", n, d["yazi"].replace("\n", " | ")); durdu = d["hata"]
+        goruntu(s, f"web_{n:03d}", d["kapak"] or d["hata"]); yaz("durum", n, d["yazi"].replace("\n", " | ")); durdu = d["hata"]
         if d["kapak"]:
             if n % 2 == 0: s.mouse.click(480, 270); yaz("tıklandı")                                # "başlat" ve ses izni
         else:
             acildi = acildi or time.time()
             if A.akis == "menu":
                 gecen = time.time() - acildi
-                if adim == 0 and gecen > 60: s.mouse.click(114, 334); adim = 1; yaz("menü: yeni oyun")   # ana menüdeki ilk düğme
+                if adim == 0 and gecen > 60: s.mouse.click(102, 332); adim = 1; yaz("menü: yeni oyun")   # ana menüdeki ilk düğme
                 elif adim == 1 and gecen > 150: s.keyboard.press("Space"); adim = 2; yaz("sinematiği geç")
                 elif adim == 2 and gecen > 200: s.keyboard.down("w"); s.wait_for_timeout(2500); s.keyboard.up("w")
         if A.akis != "menu" and n % 4 == 0 and opfs_al(s): sonuc = True; break
