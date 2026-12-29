@@ -6,7 +6,7 @@ on:
       imaj: { description: "Denenecek Android görüntüleri (ör. 34:google_apis_playstore)", default: "" }
       gpu: { description: "Öykünücü çizicisi (swiftshader_indirect, swangle_indirect)", default: "" }
       ek: { description: "Öykünücüye ek seçenekler (ör. -feature GuestAngle)", default: "" }
-      test: { description: "kisa ya da tam", default: "tam" }
+      test: { description: "kisa, gun, tam; yarim eklenirse 3B sahne yarı çözünürlükte", default: "gun yarim" }
   push: { branches: [main], paths: [".github/workflows/ue5-apk-dene.yml", "Tools/UE/ci/apk_dene.sh"] }
 permissions: { contents: write } # kanit-apk dalı
 concurrency: { group: apk-dene, cancel-in-progress: false } # süren deneme bitsin, yeni APK sırada beklesin

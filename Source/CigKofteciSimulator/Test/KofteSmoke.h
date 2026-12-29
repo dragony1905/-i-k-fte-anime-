@@ -17,6 +17,8 @@ class CIGKOFTECISIMULATOR_API AKofteSmoke : public AActor
 
 public:
 	AKofteSmoke();
+	static bool Asked();                // bilgisayarda -KofteSmoke, telefonda (komut satırı yok) Folder()/KofteSmoke.txt dosyası
+	static FString Folder();            // sonuçların yazıldığı yer
 	virtual void BeginPlay() override;
 	virtual void Tick(float Dt) override;
 
@@ -33,7 +35,7 @@ private:
 	bool RunTry();                      // deneme sürüyorsa true
 	void Tap(const FKey& Key);          // basar, iki kare sonra bırakır
 	int32 Step = 0, Passed = 0, Failed = 0, Served = 0, Wait = 0;
-	bool ShotServe = false, bShort = false;
+	bool ShotServe = false, bShort = false, bBrief = false; // bBrief: yavaş aygıtta iki çekim + tam gün, kısa beklemeler
 	bool bTried[static_cast<int32>(ETry::Count)] = {};
 	ETry Trying = ETry::Count;
 	int32 TryVisit = -1, TryAge = 0, TryTray = 0, HeldFrames = 0;

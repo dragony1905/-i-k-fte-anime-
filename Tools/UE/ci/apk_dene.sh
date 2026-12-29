@@ -2,7 +2,7 @@
 # Üretilen APK'yı gerçek bir Android sistemine (öykünücü, KVM) kurar, açar ve oyunun kendi kendini oynayan testini çalıştırır.
 # Kullanım: apk_dene.sh <dosya.apk> <çıktı klasörü> [sistem görüntüsü ...]
 # Not: APK arm64 derlenir; öykünücü ARM kodunu çevirerek çalıştırır (yalnızca bazı Android görüntülerinde var, sırayla denenir).
-# Yayındaki APK değiştirilmeden kurulur. Oyunun kendi testi Saved/KofteSmoke.txt dosyasıyla başlatılır ("kisa" ya da "tam" yazar).
+# Yayındaki APK değiştirilmeden kurulur. Oyunun kendi testi KofteSmoke.txt dosyasıyla başlatılır (içinde "kisa", "gun", "yarim" yazabilir; boşsa tam test).
 # Hız gerçek telefonu temsil etmez. Ortam: IST=işlemci türü (arm64-v8a, x86_64), TEST=kisa|tam
 set -uo pipefail
 APK=$1; CIK=$2; shift 2; IST=${IST:-arm64-v8a}; IMAJLAR=("$@")
@@ -62,10 +62,10 @@ done
 adb shell dumpsys meminfo $P 2>/dev/null | grep -E "TOTAL PSS|TOTAL:|Native Heap|Graphics" | head -4
 # 2) dokunma: ana menüde "Yeni oyun"
 adb shell input tap ${DUGME:-300 467}; sleep 45; bekle_de; sleep 45; cek dokunus_1; adb shell input tap 1190 40; sleep 30; bekle_de; sleep 30; cek dokunus_2; ilet "dokunma denendi"
-# 3) oyunun kendi testi. Çizimi işlemci yaptığı için kare 6 saniye sürüyor: yalnızca bu bölüm yarım çözünürlükte
-adb shell am force-stop $P; S=/sdcard/Android/data/$P/files/UnrealGame/CigKofteciSimulator/CigKofteciSimulator/Saved
-printf '[SystemSettings]\nr.MobileContentScaleFactor=0.5\nr.ScreenPercentage=75\n' > /tmp/Engine.ini; adb shell mkdir -p $S/Config/Android; adb push /tmp/Engine.ini $S/Config/Android/Engine.ini > /dev/null 2>&1; adb shell "chmod 777 $S/Config/Android; chmod 666 $S/Config/Android/Engine.ini"
-echo "${TEST:-tam}" > /tmp/KofteSmoke.txt; adb shell mkdir -p $S; adb push /tmp/KofteSmoke.txt $S/KofteSmoke.txt 2>&1 | tail -1; adb shell "chmod 666 $S/KofteSmoke.txt; ls -la $S"  # dosyayı kabuk yazar, oyun okur
+# 3) oyunun kendi testi: tam bir iş günü. Çizimi işlemci yaptığı için kare saniyeler sürüyor, 3B sahne yarı çözünürlükte
+# Oyunun Saved klasörü dışarıya kapalı; test dosyası ve sonuçlar uygulamanın paylaşılan klasöründe (AKofteSmoke::Folder)
+adb shell am force-stop $P; S=/sdcard/Android/data/$P/files
+echo "${TEST:-gun yarim}" > /tmp/KofteSmoke.txt; adb shell mkdir -p $S; adb push /tmp/KofteSmoke.txt $S/KofteSmoke.txt 2>&1 | tail -1; adb shell "chmod 666 $S/KofteSmoke.txt; ls -la $S"  # dosyayı kabuk yazar, oyun okur
 adb logcat -c; ac > /dev/null; BAS=$(date +%s); n=0
 Y=$S/KofteSmoke
 while [ $(( $(date +%s) - BAS )) -lt "${SURE:-4300}" ]; do

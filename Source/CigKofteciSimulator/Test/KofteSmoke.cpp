@@ -57,12 +57,25 @@ const FShot Shots[] = {
 
 AKofteSmoke::AKofteSmoke() { PrimaryActorTick.bCanEverTick = true; }
 
+bool AKofteSmoke::Asked() { return FParse::Param(FCommandLine::Get(), TEXT("KofteSmoke")) || FPaths::FileExists(Folder() / TEXT("KofteSmoke.txt")); }
+
+FString AKofteSmoke::Folder()
+{
+#if PLATFORM_ANDROID
+	return FPlatformMisc::GamePersistentDownloadDir(); // Saved uygulamaya kapalı bir yerde; buraya bilgisayardan dosya konup sonuç alınabilir
+#else
+	return FPaths::ProjectSavedDir();
+#endif
+}
+
 void AKofteSmoke::BeginPlay()
 {
 	Super::BeginPlay();
-	FString File; // telefonda komut satırı yok: Saved/KofteSmoke.txt içinde "kisa" yazıyorsa kısa sürüm
-	FFileHelper::LoadFileToString(File, *(FPaths::ProjectSavedDir() / TEXT("KofteSmoke.txt")), FFileHelper::EHashOptions::None, FILEREAD_Silent);
+	FString File; // "kisa": yalnızca iki sokak çekimi; "gun": iki çekim ve tam bir iş günü; "yarim": 3B sahne yarı çözünürlükte
+	FFileHelper::LoadFileToString(File, *(Folder() / TEXT("KofteSmoke.txt")), FFileHelper::EHashOptions::None, FILEREAD_Silent);
 	bShort = FParse::Param(FCommandLine::Get(), TEXT("KofteKisa")) || File.Contains(TEXT("kisa"));
+	bBrief = FParse::Param(FCommandLine::Get(), TEXT("KofteGun")) || File.Contains(TEXT("gun"));
+	if (File.Contains(TEXT("yarim"))) if (IConsoleVariable* Scale = IConsoleManager::Get().FindConsoleVariable(TEXT("r.ScreenPercentage"))) Scale->Set(50.0f, ECVF_SetByCode);
 }
 
 int32 AKofteSmoke::CountPhotos() const
@@ -161,7 +174,7 @@ void AKofteSmoke::Probe(const TCHAR* Name)
 
 void AKofteSmoke::Shoot(const TCHAR* Name)
 {
-	const FString Path = FPaths::ProjectSavedDir() / TEXT("KofteSmoke") / FString(Name) + TEXT(".png");
+	const FString Path = Folder() / TEXT("KofteSmoke") / FString(Name) + TEXT(".png");
 	Settle();
 	UE_LOG(LogKofte, Display, TEXT("CEKIM %s (%.0f sn) cizim cagrisi %d, ucgen %d"), Name, GetWorld()->GetRealTimeSeconds() - Began, GNumDrawCallsRHI[0], GNumPrimitivesDrawnRHI[0]);
 	Probe(Name);
@@ -324,10 +337,10 @@ void AKofteSmoke::Tick(float Dt)
 	UKofteGameSubsystem* G = UKofteGameSubsystem::Get(this);
 	if (!PC || !G) return;
 	const double Now = GetWorld()->GetRealTimeSeconds();
-	if (Began == 0.0) { Began = StepBegan = Now; IFileManager::Get().MakeDirectory(*(FPaths::ProjectSavedDir() / TEXT("KofteSmoke")), true); }
+	if (Began == 0.0) { Began = StepBegan = Now; IFileManager::Get().MakeDirectory(*(Folder() / TEXT("KofteSmoke")), true); }
 	if (HeldFrames > 0 && --HeldFrames == 0) PC->InputKey(FInputKeyEventArgs::CreateSimulated(Held, IE_Released, 0.0f));
 	if (Wait > 0) { if (--Wait == 3) Settle(); return; }
-	auto Next = [&](int32 Frames) { ++Step; StepBegan = Now; Wait = Frames; };
+	auto Next = [&](int32 Frames) { ++Step; StepBegan = Now; Wait = bBrief ? FMath::Max(4, Frames / 4) : Frames; };
 	AKofteSky* Sky = FindOne<AKofteSky>(GetWorld());
 	AKofteDirector* Director = FindOne<AKofteDirector>(GetWorld());
 	if (Now - Began > 4200.0) { Check(TEXT("sure"), false, TEXT("test 70 dakikayi asti")); Finish(); return; }
@@ -355,7 +368,7 @@ void AKofteSmoke::Tick(float Dt)
 	{
 		const int32 K = (Step - 3) / 2;
 		const FShot& X = ::Shots[K];
-		if (bShort && K % 5 != 0) { ++Step; return; } // -KofteKisa: yalnızca gündüz ve gece caddesi (ağır çizici denemeleri için)
+		if ((bShort || bBrief) && K % 5 != 0) { ++Step; return; } // yalnızca gündüz ve gece caddesi (ağır çizici ve yavaş aygıt denemeleri için)
 		if ((Step - 3) % 2 == 0)
 		{
 			Sky->Freeze(X.Hour, X.Cloud, X.Rain);
@@ -390,7 +403,7 @@ void AKofteSmoke::Tick(float Dt)
 				Check(TEXT("satis"), S.Today.Get(ELedger::Sales) > 0, KofteUE::Yen(S.Today.Get(ELedger::Sales)).Replace(TEXT("\u00A5"), TEXT("yen")));
 				Next(2);
 			}
-			else if (Now - StepBegan > 1500.0) { Check(TEXT("gun_tamamlandi"), false, TEXT("sure asimi")); Next(2); }
+			else if (Now - StepBegan > (bBrief ? 3000.0 : 1500.0)) { Check(TEXT("gun_tamamlandi"), false, TEXT("sure asimi")); Next(2); }
 		}
 		else if (K == 3)
 		{
@@ -499,7 +512,7 @@ void AKofteSmoke::Finish()
 	Check(TEXT("gecersiz_piksel"), BadPixels == 0, FString::FromInt(BadPixels));
 	Check(TEXT("ekran_goruntuleri"), Written == Shots.Num(), FString::Printf(TEXT("%d/%d"), Written, Shots.Num()));
 	const FString Json = FString::Printf(TEXT("{\"gecen\":%d,\"kalan\":%d,\"sure_sn\":%.0f,\"denetimler\":[\n%s\n]}\n"), Passed, Failed, GetWorld()->GetRealTimeSeconds() - Began, *Report);
-	FFileHelper::SaveStringToFile(Json, *(FPaths::ProjectSavedDir() / TEXT("KofteSmoke/sonuc.json")), FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
+	FFileHelper::SaveStringToFile(Json, *(Folder() / TEXT("KofteSmoke/sonuc.json")), FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
 	UE_LOG(LogKofte, Display, TEXT("KOFTE DUMAN TESTI: %d gecti, %d kaldi"), Passed, Failed);
 	SetActorTickEnabled(false);
 	FPlatformMisc::RequestExitWithStatus(false, Failed ? 1 : 0);

@@ -40,8 +40,7 @@ void AKofteGameMode::StartPlay()
 	W->SpawnActor<AKofteShop>(ShopClass);
 	W->SpawnActor<AKofteCrowd>(CrowdClass);
 	if (UKofteGameSubsystem* G = UKofteGameSubsystem::Get(this)) G->OnEvent.AddUObject(this, &AKofteGameMode::Forward);
-	// Kendi kendini oynayan test: bilgisayarda -KofteSmoke, telefonda (komut satırı yok) Saved/KofteSmoke.txt dosyası
-	if (FParse::Param(FCommandLine::Get(), TEXT("KofteSmoke")) || FPaths::FileExists(FPaths::ProjectSavedDir() / TEXT("KofteSmoke.txt"))) W->SpawnActor<AKofteSmoke>();
+	if (AKofteSmoke::Asked()) W->SpawnActor<AKofteSmoke>(); // kendi kendini oynayan test
 
 	// İlk açılışta cihaza göre kalite seçilir
 	UKofteUserSettings* Settings = UKofteUserSettings::Get();

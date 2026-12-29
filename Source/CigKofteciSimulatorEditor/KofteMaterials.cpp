@@ -14,6 +14,7 @@
 #include "Materials/MaterialExpressionCameraPositionWS.h"
 #include "Materials/MaterialExpressionScalarParameter.h"
 #include "Materials/MaterialExpressionTextureCoordinate.h"
+#include "Materials/MaterialExpressionTextureObjectParameter.h"
 #include "Materials/MaterialExpressionTextureSampleParameter2D.h"
 #include "Materials/MaterialExpressionTextureSampleParameter2DArray.h"
 #include "Materials/MaterialExpressionTextureSampleParameterVolume.h"
@@ -52,6 +53,14 @@ struct FGraph
 		E->Texture = KofteImport::Texture(Default);
 		E->AutoSetSampleType(); // örnekleyici türü dokunun sıkıştırmasına uyar
 		if (Uv) E->Coordinates.Connect(0, Uv);
+		return E;
+	}
+	UMaterialExpression* Object(const TCHAR* Name, const TCHAR* Default) // özel düğümün kendisi örnekler
+	{
+		auto* E = Node<UMaterialExpressionTextureObjectParameter>();
+		E->ParameterName = Name;
+		E->Texture = KofteImport::Texture(Default);
+		E->AutoSetSampleType();
 		return E;
 	}
 	UMaterialExpression* Scalar(const TCHAR* Name, float V)
@@ -171,6 +180,39 @@ if (rin_ > 0.01)
 }
 )");
 
+// Caddedeki parlak yüzeyler (vitrin camı, su birikintisi, ıslak asfalt, araba boyası) karşı kaldırımı yansıtır. Telefon ve tarayıcı çizicisinin
+// yansıma küpünde yalnızca gökyüzü var; caddenin iki yüzü önceden çizilmiş bir şeritten (Tools/Isik/cephe.py) kutu izdüşümüyle okunur.
+// Girdi: ray_, brdf_, ro_, rin_. Çıktı: far_col_ eklenecek yansıma, hide_ gökyüzü yansımasının ne kadarını binaların kapattığı, amb_ ortam ışığı
+const TCHAR* StreetCode = TEXT(R"(
+float3 far_col_ = 0.0;
+float hide_ = 0.0;
+float3 amb_ = (Horizon.rgb * 0.55 + Zenith.rgb * 0.45) * float3(1.30, 1.17, 1.01);
+float slick_ = (1.0 - smoothstep(0.30, 0.54, ro_)) * Vol * (1.0 - rin_) * saturate((640.0 - abs(WP.y)) / 40.0) * saturate((4700.0 - abs(WP.x)) / 100.0);
+BRANCH
+if (slick_ > 0.01)
+{
+	float turn_ = abs(ray_.y) < 0.002 ? 0.002 : ray_.y;
+	float side_ = turn_ > 0.0 ? 1.0 : -1.0;                     // +1 güney yüzü, -1 dükkânın olduğu kuzey yüzü
+	float wall_ = max((side_ * 580.0 - WP.y) / turn_, 0.0);
+	float road_ = ray_.z < -0.001 ? WP.z / -ray_.z : 100000.0;
+	float trip_ = min(wall_, road_);
+	float2 at_ = float2(WP.x + ray_.x * trip_, WP.z + ray_.z * trip_);
+	float cone_ = ro_ * 0.55 * trip_ + 0.0018 * (length(Cam - WP) + trip_); // pürüzlülük ve uzaklık bulanıklaştırır (cm)
+	float mip_ = clamp(log2(max(cone_ / 4.5, 1.0)), 0.0, 5.0);
+	float pad_ = 0.5 * exp2(mip_) / 256.0;
+	float2 uv_ = float2((at_.x + 4600.0) / 9200.0, (clamp(1.0 - at_.y / 1150.0, pad_, 1.0 - pad_) + (side_ > 0.0 ? 1.0 : 0.0)) * 0.25);
+	float4 day_ = Mirror.SampleLevel(MirrorSampler, uv_, mip_);
+	float3 nite_ = Mirror.SampleLevel(MirrorSampler, uv_ + float2(0.0, 0.5), mip_).rgb * 3.0;
+	float in_strip_ = step(abs(at_.x), 4600.0) * step(at_.y, 1150.0);
+	float sun_ = 0.85 * (1.0 - 0.95 * SunDr.a);                  // güneş gücü / pi, sokağın kendi gölgesi düşülmüş
+	float3 look_ = day_.rgb * (amb_ + SunCol.rgb * (sun_ * saturate(-side_ * SunDr.y))) + nite_ * (Night * Expo * 0.62);
+	float3 ground_ = float3(0.115, 0.115, 0.120) * (amb_ + SunCol.rgb * (sun_ * saturate(SunDr.z)));
+	bool bRoad_ = road_ < wall_;
+	hide_ = (bRoad_ ? 1.0 : day_.a * in_strip_) * slick_;
+	far_col_ = (bRoad_ ? ground_ : look_ * in_strip_) * brdf_ * slick_;
+}
+)");
+
 TArray<FIn> RoomInputs(FGraph& G, UVolumeTexture* Sky, UVolumeTexture* Lamp, UMaterialExpression* Wp, UMaterialExpression* Normal)
 {
 	auto* Uvw = G.Hlsl(TEXT("Hacim"), TEXT("return (WP + VN * 24.0 - float3(-4600.0, -4400.0, 0.0)) / float3(9200.0, 6100.0, 800.0);"), CMOT_Float3, {{"WP", Wp}, {"VN", G.Node<UMaterialExpressionVertexNormalWS>()}});
@@ -249,7 +291,7 @@ UMaterial* FKofteMaterials::Surface(const TCHAR* Name, int32 Kind)
 		TArray<FIn> In = RoomInputs(G, VolSky, VolLamp, Wp, Wn);
 		In.Append({{"BC", Bc}, {"VC", Vc}, {"Base", Base}, {"UseVc", UseVc}, {"N", N}, {"ORM", Orm}, {"RoughK", Rough}, {"MetalK", Pick(TEXT("Metal"), 1.0f, U2, TEXT("return U.x;"))}, {"NormalK", Pick(TEXT("NormalStrength"), 1.0f, U2, TEXT("return U.y;"))},
 			{"Wet", Pick(TEXT("Wet"), 0.5f, U3, TEXT("return U.x;"))}, {"WN", Wn}, {"Wetness", G.World(TEXT("Wetness"))}, {"Puddle", G.World(TEXT("Puddle"))}, {"Rain", G.World(TEXT("Rain"))}, {"T", G.Node<UMaterialExpressionTime>()},
-			{"Cam", G.Node<UMaterialExpressionCameraPositionWS>()}, {"Horizon", G.World(TEXT("Horizon"))}});
+			{"Cam", G.Node<UMaterialExpressionCameraPositionWS>()}, {"Horizon", G.World(TEXT("Horizon"))}, {"Zenith", G.World(TEXT("Zenith"))}, {"Night", G.World(TEXT("Night"))}, {"Expo", G.World(TEXT("Expo"))}, {"Mirror", G.Object(TEXT("Mirror"), TEXT("T_StreetMirror"))}});
 		auto* E = G.Hlsl(TEXT("Yüzey"), Colour + FString(RoomCode) + TEXT(R"(
 // Büyük ölçekli hafif renk oynaması döşeme tekrarını gizler
 float3 w = WP * 0.0042;
@@ -259,9 +301,16 @@ Metal = ORM.b * MetalK;
 Ao = lerp(1.0, ORM.r, 0.85);
 float3 n = float3(N.xy * NormalK, max(N.z, 0.05));
 float up = saturate(WN.z * 1.6 - 0.35);
+float open_ground = step(0.7, Wet) * up * (1.0 - raw_);
+// Tekerlek izleri: iki şeridin tekerlek hatlarında asfalt aşınıp parlar, çizgiler solar
+float track = smoothstep(27.0, 7.0, abs(abs(abs(WP.y) - 140.0) - 72.0)) * step(abs(WP.y), 272.0) * step(WP.z, 14.0) * open_ground * (0.60 + 0.40 * sin(WP.x * 0.0031 + 2.0 * sin(WP.x * 0.0013)));
+c *= 1.0 - 0.11 * track;
+Rough -= 0.10 * track * (1.0 - Metal);
 float wet = Wetness * Wet * (0.35 + 0.65 * up) * (1.0 - raw_);
-float blob = 0.5 + 0.28 * sin(WP.x * 0.011 + sin(WP.y * 0.017) * 1.7) + 0.22 * sin(WP.y * 0.013 + sin(WP.x * 0.009) * 2.1);
-float puddle = Puddle * step(0.7, Wet) * up * smoothstep(0.52, 0.68, blob) * (1.0 - raw_);
+// Su, geniş çukurlarda toplanır; kenarını zeminin kendi pütürü ve derzi belirler
+float blob = 0.5 + 0.27 * sin(WP.x * 0.011 + sin(WP.y * 0.017) * 1.7) + 0.21 * sin(WP.y * 0.013 + sin(WP.x * 0.009) * 2.1)
+	+ 0.09 * sin(WP.x * 0.041 + 1.3 * sin(WP.y * 0.053)) * sin(WP.y * 0.047 + 1.7) - 0.30 * (ORM.r - 0.98) + clamp(1.6 * (ORM.g - 0.81), -0.10, 0.10) + 0.05 * track;
+float puddle = Puddle * open_ground * smoothstep(0.60, 0.67, blob);
 c *= lerp(1.0, 0.60, wet);
 Rough = lerp(lerp(Rough, 0.24, wet * 0.8), 0.045, puddle);
 // Damla halkaları
@@ -282,8 +331,11 @@ float3 nw_ = normalize(mul(Normal, (float3x3)Parameters.TangentToWorld));
 float ro_ = Rough;
 float3 f0_ = lerp(float3(0.04, 0.04, 0.04), c, Metal);
 float rin_ = in_;
-)") + FString(ReflectCode) + TEXT(R"(
-Glow += refl_ * lerp(1.0, ORM.r, 0.7);
+)") + FString(ReflectCode) + StreetCode + TEXT(R"(
+Glow += (refl_ + far_col_) * lerp(1.0, ORM.r, 0.7);
+// Binaların kapattığı yönde gökyüzü yansımaz (AO motorun gökyüzü yansımasını kısar); yayınık payı geri eklenir
+Glow += c * (1.0 - Metal) * amb_ * (hide_ * 0.9 * Ao * saturate(0.55 + 0.45 * RN.z));
+Ao *= 1.0 - 0.9 * hide_;
 return c;)"), CMOT_Float3,
 			In,
 			{{"Rough", CMOT_Float1}, {"Metal", CMOT_Float1}, {"Ao", CMOT_Float1}, {"Normal", CMOT_Float3}, {"Glow", CMOT_Float3}});
@@ -340,7 +392,8 @@ return c * lerp(1.0, 0.25, Windows);)"), CMOT_Float3,
 	}
 	else
 	{
-		M->BlendMode = BLEND_Translucent;
+		// Önceden çarpılmış saydamlık: yansıma camın arkasındakine eklenir, saydamlıkla sönmez (gerçek camda olduğu gibi)
+		M->BlendMode = BLEND_AlphaComposite;
 		M->TranslucencyLightingMode = TLM_SurfacePerPixelLighting;
 		auto* E = G.Hlsl(TEXT("Cam"), Colour + TEXT(R"(
 float3 v = normalize(Cam - WP);
@@ -348,19 +401,21 @@ float f = pow(1.0 - saturate(abs(dot(v, WN))), 4.0);
 float3 nw_ = dot(v, WN) < 0.0 ? -WN : WN; // cam iki yüzünden de bakana göre yansıtır
 float3 rp_ = WP + nw_ * 26.0;
 float rin_ = saturate(-max(max(abs(rp_.x) - 440.0, abs(rp_.y + 1000.0) - 420.0), rp_.z - 330.0) / 22.0) * Room.a;
+nw_ = normalize(nw_ + float3(sin(WP.z * 0.021 + WP.x * 0.013), sin(WP.z * 0.017 + WP.y * 0.011), sin(WP.x * 0.017 + WP.z * 0.009)) * (0.006 * (1.0 - rin_))); // pencere camının hafif dalgası
 float ro_ = 0.05;
 float3 f0_ = float3(0.04, 0.04, 0.04);
-)") + FString(ReflectCode) + TEXT(R"(
-float shine_ = saturate(max(refl_.r, max(refl_.g, refl_.b)));
-Alpha = saturate(Opacity + f * 0.55 + shine_ * 0.5);
-Glow = refl_;
-return c;)"), CMOT_Float3, {{"BC", Bc}, {"VC", Vc}, {"Base", Base}, {"UseVc", UseVc}, {"WP", Wp}, {"Cam", G.Node<UMaterialExpressionCameraPositionWS>()}, {"WN", G.Node<UMaterialExpressionVertexNormalWS>()}, {"Opacity", G.Scalar(TEXT("Opacity"), 0.16f)}, {"Room", G.World(TEXT("Room"))}, {"Horizon", G.World(TEXT("Horizon"))}, {"SunCol", G.World(TEXT("SunColor"))}},
-			{{"Alpha", CMOT_Float1}, {"Glow", CMOT_Float3}});
+)") + FString(ReflectCode) + StreetCode + TEXT(R"(
+float veil_ = saturate(Opacity + f * 0.55 * rin_);              // camın kendi rengi
+Glow = refl_ * 0.55 + far_col_ * 1.7;                           // dışarıda camın iki yüzü de yansıtır
+Spec = SpecK * (1.0 - hide_);
+Alpha = saturate(1.0 - (1.0 - veil_) * (1.0 - brdf_.g));
+return c * veil_;)"), CMOT_Float3, {{"Zenith", G.World(TEXT("Zenith"))}, {"Night", G.World(TEXT("Night"))}, {"Expo", G.World(TEXT("Expo"))}, {"Vol", G.World(TEXT("Vol"))}, {"SunDr", G.World(TEXT("SunDir"))}, {"SpecK", G.Scalar(TEXT("Specular"), 0.8f)}, {"Mirror", G.Object(TEXT("Mirror"), TEXT("T_StreetMirror"))}, {"BC", Bc}, {"VC", Vc}, {"Base", Base}, {"UseVc", UseVc}, {"WP", Wp}, {"Cam", G.Node<UMaterialExpressionCameraPositionWS>()}, {"WN", G.Node<UMaterialExpressionVertexNormalWS>()}, {"Opacity", G.Scalar(TEXT("Opacity"), 0.16f)}, {"Room", G.World(TEXT("Room"))}, {"Horizon", G.World(TEXT("Horizon"))}, {"SunCol", G.World(TEXT("SunColor"))}},
+			{{"Alpha", CMOT_Float1}, {"Glow", CMOT_Float3}, {"Spec", CMOT_Float1}});
 		G.To(E, TEXT("Glow"), MP_EmissiveColor);
 		G.To(E, TEXT("return"), MP_BaseColor);
 		G.To(E, TEXT("Alpha"), MP_Opacity);
 		G.To(Rough, TEXT(""), MP_Roughness);
-		G.To(G.Scalar(TEXT("Specular"), 0.8f), TEXT(""), MP_Specular);
+		G.To(E, TEXT("Spec"), MP_Specular);
 	}
 	Finish(M);
 	return M;

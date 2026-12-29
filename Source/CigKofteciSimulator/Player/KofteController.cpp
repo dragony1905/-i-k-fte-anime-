@@ -2,6 +2,7 @@
 #include "Audio/KofteAudio.h"
 #include "Core/KofteGameMode.h"
 #include "Core/KofteGameSubsystem.h"
+#include "Core/KoftePhoto.h"
 #include "Core/KofteUserSettings.h"
 #include "Player/KofteCharacter.h"
 #include "Player/KofteInteraction.h"
@@ -19,6 +20,7 @@
 #include "InputAction.h"
 #include "InputMappingContext.h"
 #include "InputModifiers.h"
+#include "HAL/FileManager.h"
 #include "Misc/DateTime.h"
 #include "Misc/Paths.h"
 #include "UnrealClient.h"
@@ -226,7 +228,7 @@ void AKofteController::OpenPhoto()
 
 void AKofteController::TakePhoto()
 {
-	if (ModeNow != EKofteMode::Photo || HideFrames > 0) return;
+	if (ModeNow != EKofteMode::Photo || HideFrames > 0 || !PhotoFile.IsEmpty()) return;
 	HideFrames = 6; // arayüz birkaç kare gizlenir, görüntü ortasında alınır (PlayerTick)
 	if (UKofteAudio* A = UKofteAudio::Get(this)) A->Play("S_UIClick");
 }
@@ -336,7 +338,18 @@ void AKofteController::PlayerTick(float Dt)
 	{
 		const FString File = FPaths::ProjectSavedDir() / TEXT("Fotograflar") / FDateTime::Now().ToString(TEXT("Hoshinodai_%Y%m%d_%H%M%S")) + TEXT(".png");
 		FScreenshotRequest::RequestScreenshot(File, false, false);
-		Notify(INVTEXT("Fotoğraf kaydedildi"), "kamera", 1);
+		PhotoFile = File;
+		PhotoSize = -1;
+		PhotoWait = 0.0f;
+	}
+	// Görüntü arka planda yazılır; dosya tamamlanınca (iki karede aynı boy) oyuncunun bulacağı yere konur
+	if (!PhotoFile.IsEmpty())
+	{
+		const int64 Size = IFileManager::Get().FileSize(*PhotoFile);
+		PhotoWait += Dt;
+		if (Size > 1000 && Size == PhotoSize) { Notify(KoftePhoto::Share(PhotoFile), "kamera", 1); PhotoFile.Reset(); }
+		else if (PhotoWait > 30.0f) { Notify(INVTEXT("Fotoğraf kaydedilemedi"), "kamera", 3); PhotoFile.Reset(); }
+		PhotoSize = Size;
 	}
 	if (ModeNow == EKofteMode::Play && !TouchAxis.IsNearlyZero(0.05) && Hero())
 	{

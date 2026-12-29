@@ -98,4 +98,7 @@ private:
 	bool bFast = false, bDrinkMenu = false;
 	FVector DrinkFrom = FVector::ZeroVector;
 	int32 HideFrames = 0;
+	FString PhotoFile;                   // diske yazılması beklenen fotoğraf
+	int64 PhotoSize = -1;
+	float PhotoWait = 0.0f;
 };
