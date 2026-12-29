@@ -33,3 +33,26 @@ jobs:
       - name: Sonucu dala koy
         if: always()
         run: Tools/UE/ci/kanit_yolla.sh kanit-webdene /tmp/web_kanit "web denemesi $(date -u +%F_%H%M)"
+  windows: # paketin bir Windows kullanıcısının yapacağı gibi açılması: ZIP'i çıkar, BASLAT.bat
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env: { GH_TOKEN: "${{ github.token }}", KOFTE_ACMA: "1", PYTHONUTF8: "1" }
+    steps:
+      - uses: actions/checkout@v5
+      - name: ZIP'i çıkar, BASLAT.bat ile aç
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Force D:\kanit | Out-Null; gh release download gelisim -p 'CigKofteci-web.zip' -D D:\indir
+          Expand-Archive D:\indir\CigKofteci-web.zip D:\oyun; Get-ChildItem D:\oyun\CigKofteci | Select-Object Name, Length
+          Start-Process cmd -ArgumentList '/c', 'D:\oyun\CigKofteci\BASLAT.bat > D:\kanit\baslat.txt 2>&1'; Start-Sleep 6
+          $a = curl.exe -s -D - -o D:\kanit\sayfa.html http://localhost:8080/; $a; $b = curl.exe -s -D - -o D:\kanit\parca.bin -r 100-299 http://localhost:8080/CigKofteciSimulator/Content/Paks/CigKofteciSimulator-Wasm.ucas; $b
+          Get-Content D:\kanit\baslat.txt; "Windows $([Environment]::OSVersion.Version) PowerShell $($PSVersionTable.PSVersion)" | Tee-Object D:\kanit\ozet.txt
+          $iyi = (($a -join '') -match 'same-origin') -and (($a -join '') -match 'require-corp') -and (($b -join '') -match ' 206 ') -and ((Get-Item D:\kanit\parca.bin).Length -eq 200) -and ((Get-Item D:\kanit\sayfa.html).Length -gt 20000)
+          "BASLAT.bat sunucusu: $(if ($iyi) { 'dogru' } else { 'HATALI' })" | Tee-Object -Append D:\kanit\ozet.txt; if (-not $iyi) { exit 1 }
+          pip install -q playwright; python Tools/UE/ci/web_dene.py - D:\kanit\menu 900 --adres http://localhost:8080/ --cizici windows --akis kisa --ara 20 | Tee-Object D:\kanit\menu.txt | Select-String -NotMatch 'konsol log'; "oyun rc=$LASTEXITCODE" | Tee-Object -Append D:\kanit\ozet.txt
+      - name: Sonucu dala koy
+        if: always()
+        shell: bash
+        run: |
+          rm -rf /d/kanit/parca.bin /d/kanit/sayfa.html; cd /d/kanit; git init -q; git checkout -q -b kanit-windows; git add -A
+          git -c user.name=kofte-ci -c user.email=noreply@github.com commit -q -m "windows denemesi $(date -u +%F_%H%M)"; git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" kanit-windows

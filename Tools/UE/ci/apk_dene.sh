@@ -5,7 +5,7 @@
 # Hız gerçek telefonu temsil etmez. Ortam: IST=işlemci türü (arm64-v8a, x86_64), TEST=kisa|tam
 set -uo pipefail
 APK=$1; CIK=$2; shift 2; IST=${IST:-arm64-v8a}; IMAJLAR=("$@")
-[ $# -gt 0 ] || for i in 34:google_apis_playstore 35:google_apis_playstore 31:google_apis 33:google_apis_playstore 36:google_apis_playstore; do IMAJLAR+=("system-images;android-${i%%:*};${i#*:};x86_64"); done
+[ $# -gt 0 ] || for i in ${IMAJ:-34:google_apis_playstore 35:google_apis_playstore 31:google_apis 33:google_apis_playstore 36:google_apis_playstore}; do IMAJLAR+=("system-images;android-${i%%:*};${i#*:};x86_64"); done
  P=com.dragony1905.cigkofteci; mkdir -p "$CIK"
 SDK=${ANDROID_HOME:-/usr/local/lib/android/sdk}; T=$(ls -d "$SDK"/cmdline-tools/*/bin | tail -1)
 adb() { timeout "${SINIR:-60}" "$SDK/platform-tools/adb" "$@"; }                # hiçbir adb çağrısı sonsuza kadar beklemesin
@@ -19,7 +19,7 @@ for f in "$SDK"/emulator/emulator "$SDK"/emulator/qemu/linux-x86_64/qemu-system-
 mkdir -p ~/.android; printf 'Vulkan = on\nGLDirectMem = on\nGLESDynamicVersion = on\n' > ~/.android/advancedFeatures.ini
 printf 'y\n%.0s' {1..60} | timeout 600 "$T/sdkmanager" "platform-tools" "emulator" > /dev/null 2>&1; ls -la /dev/kvm; "$SDK/emulator/emulator" -version | head -1
 baslat() {
-  nohup "$SDK/emulator/emulator" -avd kofte -no-window -no-audio -no-boot-anim -no-snapshot -gpu "$1" -accel on -memory 6144 -cores 4 -camera-back none -camera-front none > "$CIK/oykunucu.log" 2>&1 &
+  nohup "$SDK/emulator/emulator" -avd kofte -no-window -no-audio -no-boot-anim -no-snapshot -gpu "$1" -accel on -memory 6144 -cores 4 -camera-back none -camera-front none ${EK:-} > "$CIK/oykunucu.log" 2>&1 &
   E=$!; for i in $(seq 1 110); do
     kill -0 $E 2>/dev/null || { not "öykünücü kapandı ($1)"; tail -15 "$CIK/oykunucu.log"; return 1; }
     [ "$(SINIR=8 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && { not "Android açıldı ($1, $((i*4)) sn civarı)"; return 0; }; sleep 4
@@ -34,7 +34,7 @@ metin() { adb shell uiautomator dump /sdcard/w.xml > /dev/null 2>&1; adb shell c
 kapat() { adb emu kill > /dev/null 2>&1; sleep 8; kill -9 $E 2>/dev/null; sleep 2; }
 # 1) düz açılış: ARM kodunu çalıştırabilen ilk Android'i bul, ana menü gelene kadar bekle
 UYGUN=0
-for IMAJ in "${IMAJLAR[@]}"; do
+for IMAJ in "${IMAJLAR[@]}"; do  # (dışarıdan gelen IMAJ listesi yukarıda okundu)
   not "deneniyor: $IMAJ"; printf 'y\n%.0s' {1..60} | timeout 900 "$T/sdkmanager" "$IMAJ" > /tmp/sdk.txt 2>&1 || { not "indirilemedi"; tail -c 300 /tmp/sdk.txt; continue; }
   AD=$(echo "$IMAJ" | cut -d';' -f2,3 | tr ';' '_'); echo no | timeout 120 "$T/avdmanager" create avd -n kofte -k "$IMAJ" -d pixel_6 --force > /dev/null 2>&1
   printf 'hw.lcd.width=720\nhw.lcd.height=1280\nhw.lcd.density=280\nhw.ramSize=6144\nhw.cpu.ncore=4\ndisk.dataPartition.size=8G\nhw.keyboard=yes\n' >> "$ANDROID_AVD_HOME/kofte.avd/config.ini"

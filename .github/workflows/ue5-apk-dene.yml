@@ -2,6 +2,11 @@
 name: APK denemesi
 on:
   workflow_dispatch:
+    inputs:
+      imaj: { description: "Denenecek Android görüntüleri (ör. 34:google_apis_playstore)", default: "" }
+      gpu: { description: "Öykünücü çizicisi (swiftshader_indirect, swangle_indirect)", default: "" }
+      ek: { description: "Öykünücüye ek seçenekler (ör. -feature GuestAngle)", default: "" }
+      test: { description: "kisa ya da tam", default: "kisa" }
   push: { branches: [main], paths: [".github/workflows/ue5-apk-dene.yml", "Tools/UE/ci/apk_dene.sh"] }
 permissions: { contents: write } # kanit-apk dalı
 concurrency: { group: apk-dene, cancel-in-progress: true }
@@ -9,7 +14,7 @@ jobs:
   dene:
     runs-on: ubuntu-latest
     timeout-minutes: 110
-    env: { GH_TOKEN: "${{ github.token }}" }
+    env: { GH_TOKEN: "${{ github.token }}", IMAJ: "${{ inputs.imaj }}", GPU: "${{ inputs.gpu }}", EK: "${{ inputs.ek }}", TEST: "${{ inputs.test }}" }
     steps:
       - uses: actions/checkout@v5
       - name: APK var mı

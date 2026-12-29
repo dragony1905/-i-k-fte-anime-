@@ -6,11 +6,13 @@ from playwright.sync_api import sync_playwright
 
 a = argparse.ArgumentParser(); a.add_argument("paket"); a.add_argument("cikti"); a.add_argument("sure", type=int, nargs="?", default=1500)
 a.add_argument("--cizici", default="lavapipe"); a.add_argument("--akis", default="menu"); a.add_argument("--ara", type=int, default=15); a.add_argument("--kapi", type=int, default=8123); a.add_argument("--ek", default="", help="oyuna verilecek ek seçenekler, boşlukla")
+a.add_argument("--adres", default="", help="hazır çalışan sunucu; verilmezse sunucu.py açılır")
 A = a.parse_args(); C = A.cikti; os.makedirs(C, exist_ok=True); B = os.path.dirname(os.path.abspath(__file__))
-S = subprocess.Popen([sys.executable, os.path.join(B, "../../Web/sunucu.py"), A.paket, str(A.kapi), "--acma"], stdout=subprocess.DEVNULL); time.sleep(1)
+S = None if A.adres else subprocess.Popen([sys.executable, os.path.join(B, "../../Web/sunucu.py"), A.paket, str(A.kapi), "--acma"], stdout=subprocess.DEVNULL); time.sleep(1)
 BAYRAK = ["--enable-unsafe-webgpu", "--ignore-gpu-blocklist", "--autoplay-policy=no-user-gesture-required", "--no-sandbox", "--disable-gpu-watchdog", "--disable-gpu-process-crash-limit",
           "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--enable-logging", "--v=0", "--log-file=" + os.path.abspath(os.path.join(C, "chrome.log"))]
 BAYRAK += {"lavapipe": ["--enable-features=Vulkan,SharedArrayBuffer", "--use-angle=vulkan", "--use-vulkan=native", "--disable-vulkan-surface"],
+           "windows": ["--enable-features=SharedArrayBuffer", "--use-angle=d3d11", "--use-webgpu-adapter=swiftshader"],
            "swiftshader": ["--enable-features=SharedArrayBuffer", "--use-angle=swiftshader", "--use-webgpu-adapter=swiftshader"]}[A.cizici]
 G = open(os.path.join(C, "konsol.txt"), "w", encoding="utf-8"); bas = time.time()
 ATLA = re.compile(r"^(WORKER \d+|SW STORED|LOADTIME)"); hata = []
@@ -51,13 +53,14 @@ def opfs_al(s):
 
 
 with sync_playwright() as p:
-    t = p.chromium.launch(channel="chrome" if os.path.exists("/opt/google/chrome") else None, executable_path=None if os.path.exists("/opt/google/chrome") else "/usr/bin/google-chrome", headless=True, args=BAYRAK)
+    hazir = sys.platform == "win32" or os.path.exists("/opt/google/chrome")
+    t = p.chromium.launch(channel="chrome" if hazir else None, executable_path=None if hazir else "/usr/bin/google-chrome", headless=True, args=BAYRAK)
     s = t.new_context(viewport=dict(width=960, height=540), locale="tr-TR").new_page()
     # Shipping sayfası bağlantıdan yalnızca güvenli seçenek alır; test seçenekleri sayfa betiği yoluyla verilir
     secenek = ([] if A.akis == "menu" else ["-KofteSmoke"]) + (["-KofteKisa"] if A.akis == "kisa" else []) + A.ek.split()
     if secenek: s.add_init_script(f"window.ueExtraArgs = {json.dumps(secenek)};")
     s.on("console", lambda m: yaz("konsol", m.type, m.text)); s.on("pageerror", lambda e: (hata.append(str(e)), yaz("SAYFA HATASI", e))); s.on("crash", lambda: (hata.append("çöktü"), yaz("SEKME ÇÖKTÜ")))
-    s.goto(f"http://localhost:{A.kapi}/", wait_until="domcontentloaded", timeout=120000)
+    s.goto(A.adres or f"http://localhost:{A.kapi}/", wait_until="domcontentloaded", timeout=120000)
     yaz("gpu", s.evaluate("""async () => { if (!navigator.gpu) return 'navigator.gpu yok'; const a = await navigator.gpu.requestAdapter(); if (!a) return 'bağdaştırıcı yok'; const i = a.info || {}; return JSON.stringify({vendor: i.vendor, arch: i.architecture, desc: i.description, bc: a.features.has('texture-compression-bc'), astc: a.features.has('texture-compression-astc'), ornek: a.limits.maxSampledTexturesPerShaderStage, izole: crossOriginIsolated, cpu: navigator.hardwareConcurrency, bellek: navigator.deviceMemory}) }"""))
     n = 0; adim = 0; durdu = False; sonuc = False; acildi = 0.0
     while time.time() - bas < A.sure and "çöktü" not in hata and not durdu:
@@ -79,4 +82,5 @@ with sync_playwright() as p:
         if A.akis != "menu" and n % 4 == 0 and opfs_al(s): sonuc = True; break
     if A.akis != "menu" and not sonuc: sonuc = opfs_al(s)
     yaz("bitti", len(hata), "sayfa hatası;", "test sonucu var" if sonuc else "test sonucu yok" if A.akis != "menu" else ""); t.close()
-S.terminate(); sys.exit(1 if durdu or (A.akis != "menu" and not sonuc) else 0)
+if S: S.terminate()
+sys.exit(1 if durdu or (A.akis != "menu" and not sonuc) else 0)
