@@ -24,6 +24,7 @@ public:
 	FVec3 Map(float X, float Y, float Height = 0.0f) const;
 	float OuterRadius() const { return Outer; }
 	float FrontY() const { return Front; } // rulonun masaya değdiği çizgi
+	bool IsRolled(float Y) const { return Roll > 0.0f && Y < Front; } // düz lavaştaki bu çizgi ruloya girdi mi
 
 private:
 	float Theta(float S) const;

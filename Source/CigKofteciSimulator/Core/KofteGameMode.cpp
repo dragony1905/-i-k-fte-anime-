@@ -29,7 +29,7 @@ AKofteGameMode::AKofteGameMode()
 
 FTransform AKofteGameMode::HomeTransform()
 {
-	return FTransform(FRotator(0, KofteUE::ActorYaw(0.0f), 0), KofteUE::ToUE(Kofte::FVec2(1.6f, 4.2f), 1.1)); // dükkân kapısının önü, sokağa bakar
+	return FTransform(FRotator(0, -90, 0), KofteUE::ToUE(Kofte::FVec2(1.15f, 3.7f), 1.1)); // kaldırımda, dükkânına bakar: oyuncunun ilk gördüğü şey kapısı ve tabelası
 }
 
 void AKofteGameMode::StartPlay()

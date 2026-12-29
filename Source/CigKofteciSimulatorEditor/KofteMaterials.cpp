@@ -128,6 +128,49 @@ float3 fill_ = Room.rgb * in_ * (0.80 + 0.20 * RN.z) + (VLamp.rgb * LampOn + VLa
 fill_ += SunCol.rgb * (0.12 * VSky.a * edge_ * Vol * (1.0 - raw_) * (1.0 - 0.96 * SunDr.a) * (0.65 - 0.35 * RN.z));
 )");
 
+// Fiziksel tabanlı yansıma. Telefon ve tarayıcı çizicisinde içeride yansıtılacak ortam yoktur (yalnızca gökyüzü küpü), metal ve çini mat kalır.
+// Burada dükkânın odası çözümsel ortam olarak kurulur: kutuya paralaks düzeltmeli vuruş (lambri, sıva, zemin, tavan, gündüz camlar) ve
+// lambaların pürüzlülüğe göre yayılan parlaması. Sonuç ortam BRDF'iyle çarpılır (bölünmüş toplam). Lumen açıkken Room.a sıfırdır, bu bölüm çalışmaz.
+// Girdi: nw_ dünya normali, ro_ pürüzlülük, f0_ dik yansıtma, rin_ oda payı. Çıktı: refl_
+const TCHAR* ReflectCode = TEXT(R"(
+float3 refl_ = 0.0;
+float3 view_ = normalize(Cam - WP);
+float nov_ = saturate(abs(dot(nw_, view_)) + 0.0001);
+float3 ray_ = reflect(-view_, nw_);
+// Ortam BRDF yaklaşımı (Karis, mobil)
+float4 br_ = ro_ * float4(-1.0, -0.0275, -0.572, 0.022) + float4(1.0, 0.0425, 1.04, -0.04);
+float ab_ = min(br_.x * br_.x, exp2(-9.28 * nov_)) * br_.x + br_.y;
+float3 brdf_ = f0_ * (br_.z - 1.04 * ab_) + saturate(50.0 * f0_.g) * (br_.w + 1.04 * ab_);
+BRANCH
+if (rin_ > 0.01)
+{
+	float3 safe_ = float3(abs(ray_.x) < 0.001 ? 0.001 : ray_.x, abs(ray_.y) < 0.001 ? 0.001 : ray_.y, abs(ray_.z) < 0.001 ? 0.001 : ray_.z);
+	float3 far_ = max((float3(-440.0, -1420.0, 0.0) - WP) / safe_, (float3(440.0, -580.0, 330.0) - WP) / safe_);
+	float dist_ = clamp(min(far_.x, min(far_.y, far_.z)), 0.0, 1400.0);
+	float3 hit_ = WP + ray_ * dist_;
+	float soft_ = 6.0 + ro_ * (40.0 + 0.55 * dist_); // koni genişliği
+	float3 env_ = lerp(float3(0.26, 0.135, 0.055), float3(0.64, 0.57, 0.45), smoothstep(112.0 - soft_, 112.0 + soft_, hit_.z));
+	env_ = lerp(float3(0.115, 0.050, 0.036), env_, smoothstep(-soft_ * 0.5, soft_ * 0.7, hit_.z));
+	env_ = lerp(float3(0.085, 0.048, 0.028), env_, smoothstep(-soft_ * 0.5, soft_ * 0.7, 330.0 - hit_.z)) * Room.rgb;
+	// sokağa bakan camlar: gündüz parlak, gece koyu
+	float glass_ = smoothstep(-582.0 - soft_ * 1.6, -581.0, hit_.y) * smoothstep(72.0 - soft_, 72.0 + soft_, hit_.z) * smoothstep(-soft_, soft_, 252.0 - hit_.z);
+	glass_ *= lerp(step(0.10, frac(hit_.x / 88.0 + 0.5)), 0.90, saturate(ro_ * 4.0));
+	env_ = lerp(env_, Horizon.rgb * 1.25 + SunCol.rgb * 0.18, glass_ * 0.92);
+	float al_ = max(ro_ * ro_, 0.004);
+	const float3 lamp_[7] = { float3(-330.0, -685.0, 222.0), float3(-330.0, -855.0, 222.0), float3(300.0, -646.0, 222.0), float3(210.0, -1000.0, 222.0), float3(-60.0, -1050.0, 272.0), float3(-60.0, -1215.0, 292.0), float3(290.0, -1215.0, 292.0) };
+	float glint_ = 0.0;
+	for (int li_ = 0; li_ < 7; ++li_)
+	{
+		float3 to_ = (lamp_[li_] - WP) * 0.01;
+		float d2_ = max(dot(to_, to_), 0.09);
+		float sharp_ = 1.0 / (2.2 * al_ * al_ + 0.011 / d2_); // yansıma lobu + lambanın kendi boyu
+		float cos_ = dot(ray_, to_) / sqrt(d2_) - 1.0;
+		glint_ += (sharp_ * exp(sharp_ * cos_) + 0.9 * exp(4.0 * cos_)) / d2_; // lambanın kendisi + aydınlattığı tavan
+	}
+	refl_ = (env_ + Room.rgb * float3(1.0, 0.90, 0.74) * min(glint_ * 0.72, 26.0)) * brdf_ * rin_;
+}
+)");
+
 TArray<FIn> RoomInputs(FGraph& G, UVolumeTexture* Sky, UVolumeTexture* Lamp, UMaterialExpression* Wp, UMaterialExpression* Normal)
 {
 	auto* Uvw = G.Hlsl(TEXT("Hacim"), TEXT("return (WP + VN * 24.0 - float3(-4600.0, -4400.0, 0.0)) / float3(9200.0, 6100.0, 800.0);"), CMOT_Float3, {{"WP", Wp}, {"VN", G.Node<UMaterialExpressionVertexNormalWS>()}});
@@ -205,7 +248,8 @@ UMaterial* FKofteMaterials::Surface(const TCHAR* Name, int32 Kind)
 		auto* Wn = G.Node<UMaterialExpressionVertexNormalWS>();
 		TArray<FIn> In = RoomInputs(G, VolSky, VolLamp, Wp, Wn);
 		In.Append({{"BC", Bc}, {"VC", Vc}, {"Base", Base}, {"UseVc", UseVc}, {"N", N}, {"ORM", Orm}, {"RoughK", Rough}, {"MetalK", Pick(TEXT("Metal"), 1.0f, U2, TEXT("return U.x;"))}, {"NormalK", Pick(TEXT("NormalStrength"), 1.0f, U2, TEXT("return U.y;"))},
-			{"Wet", Pick(TEXT("Wet"), 0.5f, U3, TEXT("return U.x;"))}, {"WN", Wn}, {"Wetness", G.World(TEXT("Wetness"))}, {"Puddle", G.World(TEXT("Puddle"))}, {"Rain", G.World(TEXT("Rain"))}, {"T", G.Node<UMaterialExpressionTime>()}});
+			{"Wet", Pick(TEXT("Wet"), 0.5f, U3, TEXT("return U.x;"))}, {"WN", Wn}, {"Wetness", G.World(TEXT("Wetness"))}, {"Puddle", G.World(TEXT("Puddle"))}, {"Rain", G.World(TEXT("Rain"))}, {"T", G.Node<UMaterialExpressionTime>()},
+			{"Cam", G.Node<UMaterialExpressionCameraPositionWS>()}, {"Horizon", G.World(TEXT("Horizon"))}});
 		auto* E = G.Hlsl(TEXT("Yüzey"), Colour + FString(RoomCode) + TEXT(R"(
 // Büyük ölçekli hafif renk oynaması döşeme tekrarını gizler
 float3 w = WP * 0.0042;
@@ -231,8 +275,15 @@ float ring = sin((d - t * 0.48) * 58.0) * smoothstep(0.09, 0.0, abs(d - t * 0.48
 n.xy = lerp(n.xy, o / d * ring * 0.55 * Rain, puddle);
 Normal = normalize(n);
 c = min(c, 1.0);
-Glow = c * fill_ * lerp(1.0, ORM.r, 0.6) * (1.0 - 0.30 * Metal);
-Ao *= sky_;
+// Metalde yayınık ışık olmaz, yalnızca yansıtır: odanın içinde dolgu ışığının yerini yansıma alır
+Glow = c * fill_ * lerp(1.0, ORM.r, 0.6) * (1.0 - lerp(0.30, 0.94, in_) * Metal);
+Ao *= sky_ * (1.0 - 0.80 * in_ * Metal);
+float3 nw_ = normalize(mul(Normal, (float3x3)Parameters.TangentToWorld));
+float ro_ = Rough;
+float3 f0_ = lerp(float3(0.04, 0.04, 0.04), c, Metal);
+float rin_ = in_;
+)") + FString(ReflectCode) + TEXT(R"(
+Glow += refl_ * lerp(1.0, ORM.r, 0.7);
 return c;)"), CMOT_Float3,
 			In,
 			{{"Rough", CMOT_Float1}, {"Metal", CMOT_Float1}, {"Ao", CMOT_Float1}, {"Normal", CMOT_Float3}, {"Glow", CMOT_Float3}});
@@ -294,9 +345,18 @@ return c * lerp(1.0, 0.25, Windows);)"), CMOT_Float3,
 		auto* E = G.Hlsl(TEXT("Cam"), Colour + TEXT(R"(
 float3 v = normalize(Cam - WP);
 float f = pow(1.0 - saturate(abs(dot(v, WN))), 4.0);
-Alpha = saturate(Opacity + f * 0.55);
-return c;)"), CMOT_Float3, {{"BC", Bc}, {"VC", Vc}, {"Base", Base}, {"UseVc", UseVc}, {"WP", Wp}, {"Cam", G.Node<UMaterialExpressionCameraPositionWS>()}, {"WN", G.Node<UMaterialExpressionVertexNormalWS>()}, {"Opacity", G.Scalar(TEXT("Opacity"), 0.16f)}},
-			{{"Alpha", CMOT_Float1}});
+float3 nw_ = dot(v, WN) < 0.0 ? -WN : WN; // cam iki yüzünden de bakana göre yansıtır
+float3 rp_ = WP + nw_ * 26.0;
+float rin_ = saturate(-max(max(abs(rp_.x) - 440.0, abs(rp_.y + 1000.0) - 420.0), rp_.z - 330.0) / 22.0) * Room.a;
+float ro_ = 0.05;
+float3 f0_ = float3(0.04, 0.04, 0.04);
+)") + FString(ReflectCode) + TEXT(R"(
+float shine_ = saturate(max(refl_.r, max(refl_.g, refl_.b)));
+Alpha = saturate(Opacity + f * 0.55 + shine_ * 0.5);
+Glow = refl_;
+return c;)"), CMOT_Float3, {{"BC", Bc}, {"VC", Vc}, {"Base", Base}, {"UseVc", UseVc}, {"WP", Wp}, {"Cam", G.Node<UMaterialExpressionCameraPositionWS>()}, {"WN", G.Node<UMaterialExpressionVertexNormalWS>()}, {"Opacity", G.Scalar(TEXT("Opacity"), 0.16f)}, {"Room", G.World(TEXT("Room"))}, {"Horizon", G.World(TEXT("Horizon"))}, {"SunCol", G.World(TEXT("SunColor"))}},
+			{{"Alpha", CMOT_Float1}, {"Glow", CMOT_Float3}});
+		G.To(E, TEXT("Glow"), MP_EmissiveColor);
 		G.To(E, TEXT("return"), MP_BaseColor);
 		G.To(E, TEXT("Alpha"), MP_Opacity);
 		G.To(Rough, TEXT(""), MP_Roughness);

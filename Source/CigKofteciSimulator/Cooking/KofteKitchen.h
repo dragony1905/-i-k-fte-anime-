@@ -63,6 +63,7 @@ private:
 	void Rebuild();
 	void PlaceBits();
 	void Report(Kofte::ECookResult R);
+	void Present(FName Mesh);
 	void Upload(UProceduralMeshComponent* Mesh, const Kofte::FMeshBuffers& B, bool& bCreated) const;
 	UInstancedStaticMeshComponent* Pile(Kofte::EIngredient What);
 
@@ -72,6 +73,7 @@ private:
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> ToolMesh;
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Plate;
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Dough;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Done;
 	UPROPERTY(Transient) TArray<TObjectPtr<UInstancedStaticMeshComponent>> Piles;
 	UPROPERTY(Transient) TObjectPtr<UKofteGameSubsystem> Game;
 	UPROPERTY(Transient) TObjectPtr<AKofteCharacter> Chef;
@@ -85,6 +87,9 @@ private:
 	FVector World = FVector::ZeroVector;
 	float DropTimer = 0.0f, SoundTimer = 0.0f, GripNow = 0.0f, RollPressure = 0.0f, RollLead = 0.0f, FoldStart = 0.0f, LavashIn = 0.0f, DoughSpin = 0.0f, DoughSquash = 0.0f, BitDebt = 0.0f;
 	double LastTouched = 0.0;
+	float DoneAge = -1.0f;
+	FRotator DoneTurn = FRotator::ZeroRotator;
+	FVector DoneAt = FVector::ZeroVector;
 	FText Message;
 	float MessageLeft = 0.0f;
 };

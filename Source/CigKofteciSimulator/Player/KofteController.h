@@ -78,6 +78,7 @@ private:
 	void OnZoom(const FInputActionValue& V);
 	void OnEvent(const Kofte::FEvent& E);
 	void Welcome();
+	void GoHome();
 	UInputAction* Action(const TCHAR* Name, int32 Axes);
 
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UKofteInteraction> Interact;

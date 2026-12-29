@@ -21,6 +21,7 @@ public:
 protected:
 	void Build(const FString& LayoutName, Kofte::FVec3 Origin);
 	void RefreshTags();                 // yükseltme/dekor görünürlüğü
+	UPrimitiveComponent* Part(FName Mesh) const; // bu modeli çizen parça
 	virtual float LampLevel(const FKofteLamp& Lamp) const; // 0..1
 
 	FKofteLayout Layout;

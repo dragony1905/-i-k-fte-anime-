@@ -5,7 +5,7 @@ set -uo pipefail
 APK=$1; CIK=$2; P=com.dragony1905.cigkofteci; mkdir -p "$CIK"; SDK=${ANDROID_HOME:-/usr/local/lib/android/sdk}; T=$(ls -d "$SDK"/cmdline-tools/*/bin | tail -1)
 adb() { timeout "${SINIR:-60}" "$SDK/platform-tools/adb" "$@"; }
 export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"; not() { echo "[$(date +%T)] $*"; }
-ilet() { timeout 120 Tools/UE/ci/kanit_yolla.sh kanit-renk "$CIK" "sürüyor: $1" > /dev/null 2>&1; }
+ilet() { timeout 120 Tools/UE/ci/kanit_yolla.sh "${DAL:-kanit-renk}" "$CIK" "sürüyor: $1" > /dev/null 2>&1; }
 VARSAYILAN="temel| fxaa_yok|r.Mobile.AntiAliasing=0 renk_float|r.Mobile.SceneColorFormat=1 lut16|r.LUT.Size=16 lut_grafik_kuyrugu|r.LUT.AsyncCompute=0 isilti_yok|r.BloomQuality=0;r.DefaultFeature.Bloom=0 lut_pq|r.LUT.Shaper=1 renk_ayari_yok|r.Color.Grading=0 yarim_cozunurluk|r.MobileContentScaleFactor=0.5 isleyici_tek|r.Vulkan.RHIThread=0;r.RHIThread.Enable=0"
 sudo apt-get update -q > /dev/null 2>&1; for k in libpulse0 libnss3 libxkbfile1 libxcb-cursor0 libxcomposite1 libxdamage1 libxi6 libxtst6 libgl1 libasound2t64 libdbus-1-3; do sudo apt-get install -y -q $k > /dev/null 2>&1; done
 mkdir -p ~/.android; printf 'Vulkan = on\nGLDirectMem = on\nGLESDynamicVersion = on\n' > ~/.android/advancedFeatures.ini

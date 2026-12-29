@@ -642,8 +642,8 @@ def _():
     p.c.rectangle(6, 6, w - 12, h - 12); p.stroke(RED, 4); p.c.rectangle(12, 12, w - 24, h - 24); p.stroke(GOLD, 1.6)
     p.text("営業時間", w / 2, 52, 34, JPX, INK, "c"); p.text("ÇALIŞMA SAATLERİ", w / 2, 78, 16, SANS, RED, "c")
     waves(p, 40, 98, 130, 10, 8, GOLD, 2.2, second=False)
-    p.text("11:00", w / 2, 148, 46, SERIF, RED, "c"); p.text("–  21:00", w / 2, 192, 40, SERIF, RED, "c")
-    p.text("Pazartesi kapalı", w / 2, 222, 17, SANS, CHAR, "c"); p.text("月曜定休", w / 2, 246, 18, JP, CHAR, "c")
+    p.text("08:00", w / 2, 148, 46, SERIF, RED, "c"); p.text("–  22:00", w / 2, 192, 40, SERIF, RED, "c")
+    p.text("Her gün açık", w / 2, 222, 17, SANS, CHAR, "c"); p.text("年中無休", w / 2, 246, 18, JP, CHAR, "c")
     return p.img()
 
 

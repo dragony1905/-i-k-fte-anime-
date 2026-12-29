@@ -67,6 +67,12 @@ void AKofteSet::Build(const FString& LayoutName, Kofte::FVec3 Origin)
 	UpdateLamps();
 }
 
+UPrimitiveComponent* AKofteSet::Part(FName Mesh) const
+{
+	for (UPrimitiveComponent* P : Parts) if (const UStaticMeshComponent* S = Cast<UStaticMeshComponent>(P); S && S->GetStaticMesh() && S->GetStaticMesh()->GetFName() == Mesh) return P;
+	return nullptr;
+}
+
 // Elektrik ve telefon kabloları: sarkan üç kenarlı ince borular, hepsi tek ağ
 void AKofteSet::BuildCables()
 {

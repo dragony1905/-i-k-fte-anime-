@@ -61,6 +61,7 @@ private:
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> HandProp;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> TrayItems;
 	UPROPERTY(Transient) FKofteFaceRig FaceRig;
+	void ShowHead(bool bShow);
 	EKofteStance StanceNow = EKofteStance::Free;
 	bool bFirst = false, bRun = false, bHeadHidden = false;
 	float ArmWanted = 270.0f, LookLeft = 0.0f, TrayTimer = 0.0f, StandLock = 0.0f, IdleFor = 0.0f;

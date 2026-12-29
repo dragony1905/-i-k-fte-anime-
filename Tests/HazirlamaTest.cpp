@@ -164,6 +164,13 @@ TEST(hazirlama, lavas_kagit_gibi_kivrilir)
 	CHECK_MSG(Full.OuterRadius() > 1.5f && Full.OuterRadius() < 3.6f, "dürüm yarıçapı %.2f cm", double(Full.OuterRadius()));
 	const FLavashSurface Mega(1.0f, 1.0f, 260.0f, 0.0f);
 	CHECK(Mega.OuterRadius() > Full.OuterRadius());
+	// Ruloya giren ve henüz girmeyen yer: içerideki yeşillik ekranda buna göre gizlenir
+	const FLavashSurface Flat(0.0f, 0.0f, 140.0f, 0.0f), Half(0.5f, 0.0f, 140.0f, 0.0f);
+	for (float Y : {-12.0f, -3.0f, 3.0f, 12.0f})
+	{
+		CHECK(!Flat.IsRolled(Y) && Full.IsRolled(Y));
+		CHECK_MSG(Half.IsRolled(Y) == (Y < 0.0f), "yarı sarılı lavaşta y=%.0f", double(Y));
+	}
 }
 TEST(hazirlama, ag_gecerli)
 {

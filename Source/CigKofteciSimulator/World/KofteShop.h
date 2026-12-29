@@ -29,6 +29,7 @@ private:
 	UStaticMeshComponent* Prop(int32 Index);
 	UPROPERTY(Transient) TObjectPtr<UKofteGameSubsystem> Game;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> DoorParts;
+	UPROPERTY(Transient) TObjectPtr<UPrimitiveComponent> Noren;
 	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Props;
 	float DoorOpen = 0.0f, TableTimer = 0.0f, Upgrades = -1.0f;
 	bool bDoorWanted = false;

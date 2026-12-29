@@ -1,4 +1,4 @@
-# Sanal telefonda görüntü ayarlarını karşılaştırır (Tools/UE/ci/renk_dene.sh). Sonuç: kanit-renk dalı
+# Sanal telefonda görüntü ayarlarını karşılaştırır (Tools/UE/ci/renk_dene.sh). Sonuç: kanit-renk ya da kanit-renk-<çizici> dalı
 name: Telefon görüntü ayarları
 on:
   workflow_dispatch:
@@ -6,14 +6,13 @@ on:
       ayarlar: { description: "ad|r.X=1;r.Y=2 (boşlukla ayrılır)", default: "" }
       gpu: { description: "Öykünücü çizicisi", default: "" }
       ek: { description: "Öykünücüye ek seçenekler", default: "" }
-  push: { branches: [main], paths: [".github/workflows/ue5-renk-dene.yml", "Tools/UE/ci/renk_dene.sh"] }
 permissions: { contents: write } # kanit-renk dalı
-concurrency: { group: renk-dene, cancel-in-progress: true }
+concurrency: { group: "renk-dene-${{ inputs.gpu }}", cancel-in-progress: true }
 jobs:
   dene:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    env: { GH_TOKEN: "${{ github.token }}", AYARLAR: "${{ inputs.ayarlar }}", GPU: "${{ inputs.gpu }}", EK: "${{ inputs.ek }}" }
+    env: { GH_TOKEN: "${{ github.token }}", AYARLAR: "${{ inputs.ayarlar }}", GPU: "${{ inputs.gpu }}", EK: "${{ inputs.ek }}", DAL: "kanit-renk${{ inputs.gpu && '-' }}${{ inputs.gpu }}" }
     steps:
       - uses: actions/checkout@v5
       - run: mkdir -p /tmp/apk /tmp/renk; gh release download gelisim -p '*.apk' -D /tmp/apk; ls -la /tmp/apk
@@ -22,4 +21,4 @@ jobs:
           sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
       - run: set -o pipefail; Tools/UE/ci/renk_dene.sh "$(find /tmp/apk -name '*.apk' | head -1)" /tmp/renk 2>&1 | tee /tmp/renk/cikti.txt
       - if: always()
-        run: Tools/UE/ci/kanit_yolla.sh kanit-renk /tmp/renk "bitti"
+        run: Tools/UE/ci/kanit_yolla.sh "$DAL" /tmp/renk "bitti"

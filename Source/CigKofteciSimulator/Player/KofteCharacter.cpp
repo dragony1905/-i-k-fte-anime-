@@ -136,12 +136,20 @@ void AKofteCharacter::Sit(const FVector& Seat, float SeatPlanYaw)
 	if (UKofteAnimInstance* A = Anim()) A->Play("SitDown", false, 0.2f, 1.0f, "SitIdle");
 }
 
+void AKofteCharacter::ShowHead(bool bShow)
+{
+	if (bShow != bHeadHidden) return;
+	bHeadHidden = !bShow;
+	bShow ? GetMesh()->UnHideBoneByName("Head") : GetMesh()->HideBoneByName("Head", PBO_None);
+}
+
 void AKofteCharacter::Stand()
 {
 	if (StanceNow == EKofteStance::Free) return;
 	const bool bSeated = StanceNow == EKofteStance::Seated;
 	StanceNow = EKofteStance::Free;
 	StandLock = bSeated ? 1.1f : 0.15f;
+	ShowHead(!bFirst);
 	GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
 	GetCharacterMovement()->SetMovementMode(MOVE_Walking);
 	if (UKofteAnimInstance* A = Anim())
@@ -242,12 +250,7 @@ void AKofteCharacter::Tick(float Dt)
 		const float Goal = (bInsideShop ? FMath::Min(ArmWanted, IndoorCameraDistance) : ArmWanted) + (Speed2D > 2.6f ? 25.0f : 0.0f);
 		Arm->TargetArmLength = FMath::FInterpTo(Arm->TargetArmLength, Goal, Dt, 4.0f);
 	}
-	const bool bHide = bFirst || StanceNow == EKofteStance::Working; // birinci şahısta ve tezgâhta kendi kafası görünmez
-	if (bHide != bHeadHidden)
-	{
-		bHeadHidden = bHide;
-		bHide ? GetMesh()->HideBoneByName("Head", PBO_None) : GetMesh()->UnHideBoneByName("Head");
-	}
+	ShowHead(!bFirst && StanceNow != EKofteStance::Working); // birinci şahısta ve tezgâhta kendi kafası görünmez
 
 	UKofteAnimInstance* A = Anim();
 	if (A)

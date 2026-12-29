@@ -64,7 +64,7 @@ void SKofteCook::Construct(const FArguments&, AKofteController* InPC)
 		// sipariş ve ipucu
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Top).Padding(0, 24)
 		[
-			SNew(SBox).MaxDesiredWidth(560)
+			SNew(SBox).MaxDesiredWidth(760)
 			[
 				Ui::Panel(SNew(SVerticalBox)
 					+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Ui::Text(TAttribute<FText>::CreateLambda([this]() { return PC.IsValid() && PC->Kitchen() ? PC->Kitchen()->Hint() : FText(); }), 17, 1)]

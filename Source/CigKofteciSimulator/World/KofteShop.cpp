@@ -30,6 +30,7 @@ void AKofteShop::BeginPlay()
 		C->RegisterComponent();
 		DoorParts.Add(C);
 	}
+	Noren = Part("SM_ShopNoren");
 	Game = UKofteGameSubsystem::Get(this);
 	if (!Game) return;
 	Game->OnEvent.AddUObject(this, &AKofteShop::OnEvent);
@@ -135,6 +136,21 @@ void AKofteShop::Tick(float Dt)
 	if (Sum != Upgrades) { Upgrades = Sum; RefreshTags(); }
 
 	if ((TableTimer -= Dt) <= 0.0f) { TableTimer = 0.2f; UpdateTables(); }
+
+	// Kapıdan geçen oyuncuyla kamerasının arasına giren noren çekilir, yoksa ekranı kapatır
+	if (Noren)
+	{
+		const APlayerController* PC = GetWorld()->GetFirstPlayerController();
+		const APawn* Me = PC ? PC->GetPawn() : nullptr;
+		bool bBetween = false;
+		if (Me && PC->PlayerCameraManager && PC->GetViewTarget() == Me)
+		{
+			const FVector Eye = PC->PlayerCameraManager->GetCameraLocation(), At = Me->GetActorLocation(), Cloth = Noren->Bounds.Origin;
+			const double Depth = Eye.Y - At.Y, U = FMath::Abs(Depth) > 1.0 ? (Cloth.Y - At.Y) / Depth : -1.0;
+			bBetween = U > 0.0 && U < 1.05 && FMath::Abs(FMath::Lerp(At.X, Eye.X, U) - Cloth.X) < Noren->Bounds.BoxExtent.X + 40.0;
+		}
+		if (Noren->IsVisible() == bBetween) Noren->SetVisibility(!bBetween);
+	}
 
 	// Kayan kapı: yaklaşan oyuncu ya da müşteri açar
 	bool bNear = false;

@@ -150,12 +150,19 @@ void AKofteController::SetMode(EKofteMode M)
 	else SetInputMode(FInputModeGameOnly());
 }
 
+// Güne dükkânın önünde başlar; kamera karakterin arkasından kapıya ve tabelaya bakar
+void AKofteController::GoHome()
+{
+	const FTransform T = AKofteGameMode::HomeTransform();
+	if (AKofteCharacter* H = Hero()) H->SetActorTransform(T, false, nullptr, ETeleportType::ResetPhysics);
+	SetControlRotation(FRotator(3.0, T.Rotator().Yaw, 0));
+}
+
 void AKofteController::StartNew(bool bIntro)
 {
 	Game()->NewGame();
 	Toasts.Reset();
-	if (AKofteCharacter* H = Hero()) H->SetActorTransform(AKofteGameMode::HomeTransform(), false, nullptr, ETeleportType::ResetPhysics);
-	SetControlRotation(FRotator(-8, 90, 0)); // karakterin arkasından dükkâna bakar
+	GoHome();
 	SetMode(bIntro ? EKofteMode::Cine : EKofteMode::Play);
 	Game()->Flush();
 	if (!bIntro) Welcome();
@@ -177,8 +184,7 @@ void AKofteController::Continue()
 {
 	if (!Game()->LoadGame()) { Notify(INVTEXT("Kayıt açılamadı"), "kaydet", 3); return; }
 	Toasts.Reset();
-	if (AKofteCharacter* H = Hero()) H->SetActorTransform(AKofteGameMode::HomeTransform(), false, nullptr, ETeleportType::ResetPhysics);
-	SetControlRotation(FRotator(-8, 90, 0));
+	GoHome();
 	SetMode(EKofteMode::Play);
 }
 
@@ -212,7 +218,7 @@ void AKofteController::EndDay()
 
 void AKofteController::NextMorning()
 {
-	if (AKofteCharacter* H = Hero()) H->SetActorTransform(AKofteGameMode::HomeTransform(), false, nullptr, ETeleportType::ResetPhysics);
+	GoHome();
 	SetMode(EKofteMode::Play);
 }
 
