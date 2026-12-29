@@ -228,6 +228,7 @@ void AKofteController::OpenKitchen(EKofteBoard Board)
 	for (TActorIterator<AKofteShop> It(GetWorld()); It; ++It) Shop = *It;
 	SetMode(EKofteMode::Cook);
 	KitchenActor->Open(Board, Hero(), Shop);
+	if (Board != EKofteBoard::Knead) SetControlRotation(FRotator(-8, 90, 0)); // tahtadan kalkınca tezgâhın önündeki müşterileri görür
 	if (UKofteAudio* A = UKofteAudio::Get(this)) A->Play("S_UIOpen", 0.6f);
 }
 

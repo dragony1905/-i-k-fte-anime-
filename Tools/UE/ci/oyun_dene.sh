@@ -8,7 +8,7 @@ export SDL_AUDIODRIVER=dummy
 date +%T
 timeout $((SURE + 120)) "$UE/Engine/Binaries/Linux/UnrealEditor" "$PROJE" /Game/Kofte/Maps/Mahalle -game -RenderOffScreen -vulkan -AllowCPUDevices \
   -ResX="${EN:-1280}" -ResY="${BOY:-720}" -ForceRes -KofteSmoke -KofteKalite="$KALITE" -unattended -nosplash -nopause -stdout -FullStdOutLogOutput -DDC=KofteCI \
-  -dpcvars="r.PSOPrecaching=0,r.TextureStreaming=0,r.OneFrameThreadLag=0,r.RDG.TransientAllocator=0" -NoProgressTimeout=2400 -HangTimeout=0 -ExitTimeout="$SURE" -abslog="$K/oyun.log" "$@" > "/tmp/oyun_$AD.txt" 2>&1; rc=$?
+  -dpcvars="r.PSOPrecaching=0,r.TextureStreaming=0,r.OneFrameThreadLag=0,r.RDG.TransientAllocator=0${CVAR:+,$CVAR}" -NoProgressTimeout=2400 -HangTimeout=0 -ExitTimeout="$SURE" -abslog="$K/oyun.log" "$@" > "/tmp/oyun_$AD.txt" 2>&1; rc=$?
 date +%T
 cp -r "$GITHUB_WORKSPACE"/Saved/KofteSmoke/* "$K/" 2>/dev/null
 echo "çıkış kodu: $rc"; ls -la "$K"

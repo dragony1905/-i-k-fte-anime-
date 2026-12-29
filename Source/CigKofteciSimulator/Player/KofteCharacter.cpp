@@ -251,6 +251,10 @@ void AKofteCharacter::Tick(float Dt)
 		Arm->TargetArmLength = FMath::FInterpTo(Arm->TargetArmLength, Goal, Dt, 4.0f);
 	}
 	ShowHead(!bFirst && StanceNow != EKofteStance::Working); // birinci şahısta ve tezgâhta kendi kafası görünmez
+	// Dar yerde kamera duvara dayanıp ensesine girerse karakter kendi oyuncusuna görünmez olur: ekranı saçı kapatmaz, tezgâhın önü görünür
+	const double Near = FVector::Dist(Camera->GetComponentLocation(), GetActorLocation() + FVector(0, 0, EyeHeight - HalfHeight));
+	const bool bSqueezed = !bFirst && StanceNow != EKofteStance::Working && Near < (GetMesh()->bOwnerNoSee ? 105.0 : 85.0);
+	if (bSqueezed != static_cast<bool>(GetMesh()->bOwnerNoSee)) GetMesh()->SetOwnerNoSee(bSqueezed);
 
 	UKofteAnimInstance* A = Anim();
 	if (A)

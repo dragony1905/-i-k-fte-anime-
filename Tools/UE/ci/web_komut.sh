@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tarayıcı sürümünün paketleme işi (.github/workflows/ue5-web.yml). Bu dosya değişince yeniden çalışır. istek: 4
+# Tarayıcı sürümünün paketleme işi (.github/workflows/ue5-web.yml). Bu dosya değişince yeniden çalışır. istek: 5
 set -uo pipefail
 export GITHUB_OUTPUT=/tmp/cikti.env
 Tools/UE/ci/oyun_bagla.sh || exit 1

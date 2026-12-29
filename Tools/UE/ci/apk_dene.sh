@@ -32,6 +32,9 @@ cek() { adb exec-out screencap -p > "$CIK/$1.png"; }
 ozet() { grep -aE "FATAL|SIGILL|SIGSEGV|SIGABRT|DEBUG   :| UE +:|libc +: Fatal|AndroidRuntime: (FATAL|Process|java|Caused|	at)|ActivityManager: (Process|Start proc|Displayed).*$P" "$1" | cut -c1-260 | head -${2:-60}; }
 # Ekranda bir Android iletisi varsa yazısı (oyunun kendi arayüzü burada görünmez)
 metin() { adb shell uiautomator dump /sdcard/w.xml > /dev/null 2>&1; adb shell cat /sdcard/w.xml 2>/dev/null | grep -oE 'text="[^"]+"' | sort -u | head -12; }
+# Yazılımsal çizici ilk gölgelendiricileri derlerken Android "yanıt vermiyor" diyebilir: "Bekle"ye basılır
+bekle_de() { local K; adb shell uiautomator dump /sdcard/w.xml > /dev/null 2>&1; K=$(adb shell cat /sdcard/w.xml 2>/dev/null | grep -oE 'text="Wait"[^>]*bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' | grep -oE '[0-9]+' | tail -4 | tr '\n' ' ')
+  [ -n "$K" ] && { set -- $K; adb shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 )); not "yanıt vermiyor iletisi: bekle"; }; }
 kapat() { adb emu kill > /dev/null 2>&1; sleep 8; kill -9 $E 2>/dev/null; sleep 2; }
 # 1) düz açılış: ARM kodunu çalıştırabilen ilk Android'i bul, ana menü gelene kadar bekle
 UYGUN=0
@@ -39,7 +42,8 @@ for IMAJ in "${IMAJLAR[@]}"; do  # (dışarıdan gelen IMAJ listesi yukarıda ok
   not "deneniyor: $IMAJ"; printf 'y\n%.0s' {1..60} | timeout 900 "$T/sdkmanager" "$IMAJ" > /tmp/sdk.txt 2>&1 || { not "indirilemedi"; tail -c 300 /tmp/sdk.txt; continue; }
   AD=$(echo "$IMAJ" | cut -d';' -f2,3 | tr ';' '_'); echo no | timeout 120 "$T/avdmanager" create avd -n kofte -k "$IMAJ" -d pixel_6 --force > /dev/null 2>&1
   printf 'hw.lcd.width=720\nhw.lcd.height=1280\nhw.lcd.density=280\nhw.ramSize=6144\nhw.cpu.ncore=4\ndisk.dataPartition.size=8G\nhw.keyboard=yes\n' >> "$ANDROID_AVD_HOME/kofte.avd/config.ini"
-  baslat "${GPU:-swiftshader_indirect}" || baslat swiftshader || { ilet "Android açılmadı: $AD"; continue; }
+  # lavapipe: SwiftShader motorun renk tablosunu bozuk hesaplıyor (sahne mor çıkar), lavapipe ile renkler doğru
+  baslat "${GPU:-lavapipe}" || baslat swiftshader_indirect || { ilet "Android açılmadı: $AD"; continue; }
   ABI=$(adb shell getprop ro.product.cpu.abilist | tr -d '\r'); not "$AD işlemci türleri: $ABI"
   case "$ABI" in *$IST*) ;; *) kapat; continue;; esac
   adb root > /dev/null 2>&1; sleep 3; adb wait-for-device
@@ -49,7 +53,7 @@ for IMAJ in "${IMAJLAR[@]}"; do  # (dışarıdan gelen IMAJ listesi yukarıda ok
   adb shell cmd gpu vkjson 2>/dev/null | tr -d '\r' | grep -E '"(apiVersion|deviceName|driverVersion)"' | sort -u | head -4
   SINIR=600 adb install -r -g --abi "$IST" "$APK" 2>&1 | tail -2; adb shell pm path $P | grep -q package || { not "kurulamadı"; kapat; continue; }
   sleep 20; M=""; adb logcat -c; ac > /dev/null; not "açıldı"; ilet "$AD: açıldı"
-  for i in $(seq 1 24); do sleep 15; cek "${AD}_$(printf %02d $i)"; [ $i = 3 ] && { M=$(metin); echo "$M"; echo "$M" | grep -qE "Unable to run|No Vulkan driver" && { not "bu sanal aygıtın grafik desteği yetmiyor"; break; }; }; calisiyor || { not "süreç kapandı ($((i*15)) sn)"; break; }; [ $((i % 6)) = 0 ] && { adb logcat -d > "$CIK/logcat_$AD.txt"; ilet "$AD: açılış $((i*15)) sn"; }; done
+  for i in $(seq 1 ${ACILIS:-14}); do sleep 15; bekle_de; cek "${AD}_$(printf %02d $i)"; [ $i = 3 ] && { M=$(metin); echo "$M"; echo "$M" | grep -qE "Unable to run|No Vulkan driver" && { not "bu sanal aygıtın grafik desteği yetmiyor"; break; }; }; calisiyor || { not "süreç kapandı ($((i*15)) sn)"; break; }; [ $((i % 6)) = 0 ] && { adb logcat -d > "$CIK/logcat_$AD.txt"; ilet "$AD: açılış $((i*15)) sn"; }; done
   adb logcat -d > "$CIK/logcat_$AD.txt"; ozet "$CIK/logcat_$AD.txt" 45
   calisiyor && ! echo "${M:-}" | grep -qE "Unable to run|No Vulkan driver" && { UYGUN=1; break; }
   ilet "$AD: oyun kapandı"; kapat
@@ -57,14 +61,14 @@ done
 [ $UYGUN = 1 ] || { not "Oyunu açık tutan Android görüntüsü yok"; exit 1; }
 adb shell dumpsys meminfo $P 2>/dev/null | grep -E "TOTAL PSS|TOTAL:|Native Heap|Graphics" | head -4
 # 2) dokunma: ana menüde "Yeni oyun"
-adb shell input tap 136 443; sleep 90; cek dokunus_1; adb shell input tap 1190 40; sleep 60; cek dokunus_2; ilet "dokunma denendi"
+adb shell input tap ${DUGME:-300 467}; sleep 45; bekle_de; sleep 45; cek dokunus_1; adb shell input tap 1190 40; sleep 30; bekle_de; sleep 30; cek dokunus_2; ilet "dokunma denendi"
 # 3) oyunun kendi testi
 adb shell am force-stop $P; S=/sdcard/Android/data/$P/files/UnrealGame/CigKofteciSimulator/CigKofteciSimulator/Saved
 echo "${TEST:-kisa}" > /tmp/KofteSmoke.txt; adb shell mkdir -p $S; adb push /tmp/KofteSmoke.txt $S/KofteSmoke.txt 2>&1 | tail -1; adb shell "chmod 666 $S/KofteSmoke.txt; ls -la $S"  # dosyayı kabuk yazar, oyun okur
 adb logcat -c; ac > /dev/null; BAS=$(date +%s); n=0
 Y=$S/KofteSmoke
 while [ $(( $(date +%s) - BAS )) -lt "${SURE:-3000}" ]; do
-  sleep 20; calisiyor || { not "test süreci kapandı"; break; }; n=$((n+1))
+  sleep 20; calisiyor || { not "test süreci kapandı"; break; }; n=$((n+1)); [ $((n % 3)) = 0 ] && bekle_de
   [ $((n % 9)) = 0 ] && { cek "oyun_$(printf %03d $n)"; SINIR=120 adb pull "$Y" "$CIK/" > /dev/null 2>&1; ilet "test $((n*20)) sn"; [ -f "$CIK/KofteSmoke/sonuc.json" ] && break; }
 done
 not "test $(( $(date +%s) - BAS )) sn sürdü"; adb logcat -d > "$CIK/logcat_test.txt"; ozet "$CIK/logcat_test.txt" 40
