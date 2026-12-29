@@ -65,6 +65,23 @@ TEST(musteri, tam_akis)
 	CHECK(G.Cash > Cash && G.Today.Served >= 1);
 	CHECK(R.State != EAgentState::InShop); // sokağa döndü
 }
+TEST(musteri, ilk_gun_ilk_musteri_bekletmez)
+{
+	// Hangi mahalle kurulursa kurulsun, ilk gün dükkânı açan oyuncu boş dükkânda uzun süre beklemez
+	double Worst = 0.0;
+	for (uint64_t Seed = 1; Seed <= 60; ++Seed)
+	{
+		FGameSim G(Seed * 7919ull);
+		while (G.Clock.Hour() < 8.0f) G.Tick(0.1f);
+		CHECK(G.OpenShop());
+		const double Opened = G.TotalMinutes();
+		for (int I = 0; I < 3000 && G.Visits.empty(); ++I) G.Tick(0.1f);
+		CHECK_MSG(!G.Visits.empty(), "tohum %d: 300 saniyede kimse gelmedi", int(Seed));
+		Worst = std::max(Worst, G.TotalMinutes() - Opened);
+	}
+	CHECK_MSG(Worst < 75.0, "en uzun bekleme %.0f oyun dakikası", Worst);
+	printf("      ilk müşteri en geç %.0f oyun dakikasında geldi\n", Worst);
+}
 TEST(musteri, ilgilenilmezse_kizar)
 {
 	FGameSim G(21);

@@ -183,6 +183,7 @@ private:
 	void UpdateDeliveries();
 	void UpdateQuests();
 	void DecideMeal(FResident& R);
+	void InviteNeighbor();
 	void EnterShop(FResident& R);
 	bool Decide(FVisit& V);                 // menüye bakınca: siparişi kurar ya da vazgeçer
 	void GoTo(FVisit& V, FVec2 Target, int32_t SeatFrom, int32_t SeatTo);

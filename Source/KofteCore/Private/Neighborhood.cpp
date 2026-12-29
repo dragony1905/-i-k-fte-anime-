@@ -60,6 +60,13 @@ int32_t FNavGraph::Find(const char* Id) const
 	return -1;
 }
 
+int32_t FNavGraph::Nearest(FVec2 P) const
+{
+	int32_t Best = 0;
+	for (int32_t I = 1; I < Num(); ++I) if ((Node(I).At - P).Len() < (Node(Best).At - P).Len()) Best = I;
+	return Best;
+}
+
 std::vector<int32_t> FNavGraph::OfKind(const char* Kind) const
 {
 	std::vector<int32_t> V;
@@ -318,7 +325,9 @@ void FNeighborhood::StartDay(const FGameClock& Clock, FRng& Rng)
 void FNeighborhood::SendTo(FResident& R, int32_t Node, EActivity What, float StayMinutes, const FGameClock& Clock)
 {
 	const FNavGraph& G = FNavGraph::Get();
-	const std::vector<int32_t> P = G.Path(R.AtNode, Node);
+	// Yoldayken hedefi değişen, çıktığı yere dönmez: önündeki köşeden yeni hedefe yönelir
+	const int32_t From = R.State == EAgentState::Walking && R.Body.IsMoving() ? G.Nearest(R.Body.Path[static_cast<size_t>(R.Body.At)]) : R.AtNode;
+	const std::vector<int32_t> P = G.Path(From, Node);
 	std::vector<FVec2> Pts;
 	for (size_t I = 0; I < P.size(); ++I)
 	{

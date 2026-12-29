@@ -14,6 +14,7 @@ public:
 	int32_t Num() const { return static_cast<int32_t>(Nodes.size()); }
 	const FNavNode& Node(int32_t I) const { return Nodes[static_cast<size_t>(I)]; }
 	int32_t Find(const char* Id) const;                    // yoksa -1
+	int32_t Nearest(FVec2 P) const;
 	std::vector<int32_t> OfKind(const char* Kind) const;
 	std::vector<int32_t> Path(int32_t From, int32_t To) const; // A*; iki uç dahil
 	float Length(const std::vector<int32_t>& P) const;

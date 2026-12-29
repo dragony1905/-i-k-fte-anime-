@@ -318,6 +318,9 @@ void AKofteCrowd::Tick(float Dt)
 		A.Yaw = T.PrevYaw + FMath::FindDeltaAngleDegrees(T.PrevYaw, T.CurYaw) * Alpha;
 		A.Speed = T.Speed;
 		P->Act(A, Dt);
+		// Kameranın içinden geçen kişi o an çizilmez: ekranı ceketinin içi kapatmasın
+		const bool bInEye = FVector::Dist2D(Eye, A.Pos) < 55.0 && Eye.Z > A.Pos.Z && Eye.Z < A.Pos.Z + 190.0;
+		if (P->IsHidden() != bInEye) P->SetActorHiddenInGame(bInEye);
 	}
 	TickCats(Dt);
 }

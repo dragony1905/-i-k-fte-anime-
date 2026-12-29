@@ -163,11 +163,11 @@ if (rin_ > 0.01)
 	{
 		float3 to_ = (lamp_[li_] - WP) * 0.01;
 		float d2_ = max(dot(to_, to_), 0.09);
-		float sharp_ = 1.0 / (2.2 * al_ * al_ + 0.011 / d2_); // yansıma lobu + lambanın kendi boyu
+		float sharp_ = 1.0 / (2.2 * al_ * al_ + 0.006 / d2_); // yansıma lobu + lambanın kendi boyu
 		float cos_ = dot(ray_, to_) / sqrt(d2_) - 1.0;
 		glint_ += (sharp_ * exp(sharp_ * cos_) + 1.5 * exp(4.0 * cos_)) / d2_; // lambanın kendisi + aydınlattığı tavan
 	}
-	refl_ = (env_ + dot(Room.rgb, 0.3333) * float3(1.10, 1.0, 0.86) * min(glint_ * 0.72, 26.0)) * brdf_ * rin_;
+	refl_ = (env_ + dot(Room.rgb, 0.3333) * float3(1.10, 1.0, 0.86) * min(glint_ * 0.72, 18.0)) * brdf_ * rin_;
 }
 )");
 

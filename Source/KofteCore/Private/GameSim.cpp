@@ -176,6 +176,7 @@ void FGameSim::Step(float Dt)
 	if (bTrain) Emit(EEvent::TrainArriving);
 	for (int32_t Id : Hungry) DecideMeal(Town.Residents[static_cast<size_t>(Id)]);
 	for (int32_t Id : AtDoor) EnterShop(Town.Residents[static_cast<size_t>(Id)]);
+	if (Clock.Day == 1 && PhaseV == EDayPhase::Open && NextVisitId == 1 && Clock.Hour() - OpenedHour > 0.2f) InviteNeighbor();
 	// Dükkânın önünden geçenler tabelayı görür
 	const FVec2 Door(Plan::ShopOriginX, Plan::ShopOriginY);
 	for (FResident& R : Town.Residents)
@@ -275,6 +276,22 @@ void FGameSim::DecideMeal(FResident& R)
 			break;
 		}
 	Town.SendToPlayerShop(R, Group, Clock);
+}
+
+// İlk gün ilk müşteri bekletmez: dükkân açılalı 12 dakika olduysa ve kimse yolda değilse yakındaki bir komşu merak edip uğrar
+void FGameSim::InviteNeighbor()
+{
+	const FVec2 Door(Plan::ShopOriginX, Plan::ShopOriginY);
+	FResident* Best = nullptr;
+	float Near = 70.0f;
+	for (FResident& R : Town.Residents)
+	{
+		if (R.bGoingToPlayer) return;
+		if (R.State != EAgentState::Walking && R.State != EAgentState::Standing && R.State != EAgentState::Sitting) continue;
+		const float D = (R.Body.Pos - Door).Len();
+		if (D < Near) { Near = D; Best = &R; }
+	}
+	if (Best) Town.SendToPlayerShop(*Best, 0, Clock);
 }
 
 void FGameSim::EnterShop(FResident& R)
