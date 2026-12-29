@@ -175,11 +175,21 @@ bool AKofteSmoke::Serve()
 	AKofteController* PC = Cast<AKofteController>(GetWorld()->GetFirstPlayerController());
 	UKofteGameSubsystem* G = UKofteGameSubsystem::Get(this);
 	FGameSim& S = G->Sim();
+	if (!bTried[static_cast<int32>(ETry::Give)]) // ilk ürün tepside, teslimi RunTry tuşla yapacak
+	{
+		for (size_t I = 0; I < S.Tray.size(); ++I)
+		{
+			if (S.Tray[I].Kind == EItemKind::Drink) continue;
+			for (const FVisit& V : S.Visits) for (const FOrderLine& L : V.Order.Lines) if (V.State == EVisitState::Waiting && !L.bDelivered && ItemMatches(L, S.Tray[I])) return false;
+			S.TrashTray(I); // sahibi gitti
+			break;
+		}
+	}
 	for (const FVisit& V : S.Visits)
 	{
 		const int32 Id = V.Id;
-		if (V.State == EVisitState::Ordering) { S.TakeOrder(Id); return true; }
-		if (V.State == EVisitState::WantsToPay) { if (S.TakePayment(Id) == ECommand::Ok) ++Served; return true; }
+		if (V.State == EVisitState::Ordering) { if (!bTried[static_cast<int32>(ETry::Order)]) return false; S.TakeOrder(Id); return true; }
+		if (V.State == EVisitState::WantsToPay) { if (!bTried[static_cast<int32>(ETry::Pay)]) return false; if (S.TakePayment(Id) == ECommand::Ok) ++Served; return true; }
 		if (V.State != EVisitState::Waiting) continue;
 		for (const FOrderLine& L : V.Order.Lines)
 		{
@@ -214,12 +224,97 @@ bool AKofteSmoke::Serve()
 				if (S.Wrap.Stage() != EWrapStage::Empty) PC->Kitchen()->Discard(); // malzeme bittiyse yarım dürüm tahtada kalmasın
 				PC->SetMode(EKofteMode::Play);
 			}
+			if (!bTried[static_cast<int32>(ETry::Give)] && P.Kind != EItemKind::Drink) return false; // ilk teslim tuşla yapılacak
 			for (size_t I = 0; I < S.Tray.size(); ++I) if (S.Deliver(Id, I) == ECommand::Ok) return true;
 			S.TrashTray(0);
 			return false;
 		}
 	}
 	return false;
+}
+
+void AKofteSmoke::Tap(const FKey& Key)
+{
+	Held = Key;
+	HeldFrames = 2;
+	GetWorld()->GetFirstPlayerController()->InputKey(FInputKeyEventArgs::CreateSimulated(Key, IE_Pressed, 1.0f));
+}
+
+// Oyuncu işin başına konur, gövdesi yana, kamerası işe dönüktür. İstenen iş ilk sırada önerilmeli ve E tuşu onu yapmalı.
+bool AKofteSmoke::RunTry()
+{
+	AKofteController* PC = Cast<AKofteController>(GetWorld()->GetFirstPlayerController());
+	const AKofteShop* Shop = FindOne<AKofteShop>(GetWorld());
+	const AKofteCrowd* Crowd = FindOne<AKofteCrowd>(GetWorld());
+	AKofteCharacter* Hero = PC ? PC->Hero() : nullptr;
+	FGameSim& S = UKofteGameSubsystem::Get(this)->Sim();
+	if (!Hero || !Shop || !Crowd) return false;
+	auto Tried = [this](ETry T) -> bool& { return bTried[static_cast<int32>(T)]; };
+	static const EKofteUse Want[] = {EKofteUse::Drinks, EKofteUse::TakeOrder, EKofteUse::Deliver, EKofteUse::Pay};
+	static const TCHAR* Names[] = {TEXT("icecek_tusu"), TEXT("siparis_tusu"), TEXT("teslim_tusu"), TEXT("hesap_tusu")};
+
+	if (Trying == ETry::Count)
+	{
+		FVector Goal = FVector::ZeroVector, Stand = FVector::ZeroVector;
+		auto Begin = [&](ETry T, int32 Visit, const TCHAR* Point)
+		{
+			const FKoftePoint* P = Shop->GetLayout().Point(Point);
+			if (!P) return;
+			Trying = T;
+			TryVisit = Visit;
+			TryAge = 0;
+			Stand = P->Stand;
+			const AKoftePerson* Who = Visit >= 0 && S.FindVisit(Visit) ? Crowd->Find(S.FindVisit(Visit)->Resident) : nullptr;
+			Goal = Who ? Who->GetActorLocation() : P->Target;
+			if (T == ETry::Give && Who && FVector::Dist2D(Goal, Stand) > 200.0) Stand = Goal + (P->Stand - Goal).GetSafeNormal2D() * 95.0; // masada oturana yanına gidilir
+		};
+		if (!Tried(ETry::Drink)) Begin(ETry::Drink, -1, TEXT("fridge_drink"));
+		for (const FVisit& V : S.Visits)
+		{
+			if (Trying != ETry::Count) break;
+			if (V.State == EVisitState::Ordering && !Tried(ETry::Order)) Begin(ETry::Order, V.Id, TEXT("register"));
+			else if (V.State == EVisitState::WantsToPay && !V.Body.IsMoving() && !Tried(ETry::Pay)) Begin(ETry::Pay, V.Id, TEXT("register"));
+			else if (V.State == EVisitState::Waiting && !V.Body.IsMoving() && !Tried(ETry::Give))
+			{
+				bool bReady = false;
+				for (const FOrderLine& L : V.Order.Lines) for (const FPreparedItem& I : S.Tray) bReady |= !L.bDelivered && Info(L.Product).Kind != EItemKind::Drink && ItemMatches(L, I);
+				if (bReady) Begin(ETry::Give, V.Id, TEXT("wrap"));
+			}
+		}
+		if (Trying == ETry::Count) return false;
+		PC->SetMode(EKofteMode::Play);
+		const float To = static_cast<float>((Goal - Stand).Rotation().Yaw);
+		Hero->SetActorLocationAndRotation(FVector(Stand.X, Stand.Y, Hero->GetActorLocation().Z), FRotator(0, To + 100.0f, 0), false, nullptr, ETeleportType::TeleportPhysics);
+		PC->SetControlRotation(FRotator(-8, To, 0));
+		return true;
+	}
+
+	const int32 K = static_cast<int32>(Trying);
+	const FVisit* V = S.FindVisit(TryVisit);
+	++TryAge;
+	if (TryAge == 6)
+	{
+		const FKofteTarget* T = PC->Interaction()->Best();
+		bTryRight = T && T->Use == Want[K] && (TryVisit < 0 || T->Id == TryVisit);
+		TrySeen = T ? T->Title.ToString() + TEXT(" ") + T->Detail.ToString() : FString(TEXT("oneri yok"));
+		TryTray = static_cast<int32>(S.Tray.size());
+		Tap(EKeys::E);
+	}
+	else if (TryAge == 11 && Trying == ETry::Drink)
+	{
+		bTryRight &= PC->DrinkMenu() && (PC->bTouch || PC->bShowMouseCursor); // dolap açıkken fare serbest kalmalı
+		Tap(EKeys::One);
+	}
+	else if (TryAge >= 16)
+	{
+		const int32 Now = static_cast<int32>(S.Tray.size());
+		const bool bDone = Trying == ETry::Drink ? Now == TryTray + 1 && !PC->DrinkMenu() : Trying == ETry::Give ? Now == TryTray - 1 : !V || V->State != (Trying == ETry::Pay ? EVisitState::WantsToPay : EVisitState::Ordering);
+		Check(Names[K], bTryRight && bDone, FString::Printf(TEXT("ilk oneri: %s%s"), *TrySeen, bDone ? TEXT("") : TEXT("; tus ise yaramadi")));
+		if (Trying == ETry::Pay && bDone) ++Served;
+		bTried[K] = true;
+		Trying = ETry::Count;
+	}
+	return true;
 }
 
 void AKofteSmoke::Tick(float Dt)
@@ -230,6 +325,7 @@ void AKofteSmoke::Tick(float Dt)
 	if (!PC || !G) return;
 	const double Now = GetWorld()->GetRealTimeSeconds();
 	if (Began == 0.0) { Began = StepBegan = Now; IFileManager::Get().MakeDirectory(*(FPaths::ProjectSavedDir() / TEXT("KofteSmoke")), true); }
+	if (HeldFrames > 0 && --HeldFrames == 0) PC->InputKey(FInputKeyEventArgs::CreateSimulated(Held, IE_Released, 0.0f));
 	if (Wait > 0) { if (--Wait == 3) Settle(); return; }
 	auto Next = [&](int32 Frames) { ++Step; StepBegan = Now; Wait = Frames; };
 	AKofteSky* Sky = FindOne<AKofteSky>(GetWorld());
@@ -283,11 +379,13 @@ void AKofteSmoke::Tick(float Dt)
 		}
 		else if (K == 2) // bir iş gününü gerçek sınıflarla oyna
 		{
+			if (RunTry()) return;
 			for (int32 I = 0; I < 40; ++I) { S.Tick(0.1f); Serve(); }
 			G->Flush();
 			if (Served >= 3 && !ShotServe) { ShotServe = true; Shoot(TEXT("servis")); Wait = 3; }
 			if (S.Phase() == EDayPhase::Night)
 			{
+				for (const bool b : bTried) if (!b) Check(TEXT("tus_denemeleri"), false, TEXT("bazi isler gun boyunca denenemedi"));
 				Check(TEXT("musteri_servisi"), Served >= 6, FString::FromInt(Served) + TEXT(" musteri"));
 				Check(TEXT("satis"), S.Today.Get(ELedger::Sales) > 0, KofteUE::Yen(S.Today.Get(ELedger::Sales)).Replace(TEXT("\u00A5"), TEXT("yen")));
 				Next(2);

@@ -101,6 +101,9 @@ public:
 	ECookResult AddPiece(float Grams, float Grip);
 	ECookResult AddTopping(EIngredient What, float Amount);
 	int32_t Pieces() const { return PieceCount; }
+	static constexpr int32_t ClassicPieces = 6;  // klasik porsiyon
+	float GramsOf(EIngredient What) const { const size_t L = Idx(What) - 1; return L < NumFillings ? Grams[L] : 0.0f; }
+	float GripMean() const { return PieceCount ? GripSum / static_cast<float>(PieceCount) : 0.0f; } // parçalar ne kadar iyi sıkılmış, 0..1
 	FPreparedItem Finish(float Freshness, float Quality, FYen Cost) const;
 	template <class Ar> void Serialize(Ar& A) { A & bActive & PieceCount & Grams & GripSum & WeightSq; }
 

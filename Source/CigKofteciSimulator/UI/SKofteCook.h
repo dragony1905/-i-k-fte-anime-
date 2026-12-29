@@ -15,6 +15,7 @@ public:
 
 private:
 	const Kofte::FGameSim* Sim() const;
+	bool OnPlate() const;
 	const Kofte::FOrderLine* Wanted(int32* OutVisit = nullptr) const; // sıradaki dürüm/porsiyon siparişi
 	TSharedRef<SWidget> WrapTools();
 	TSharedRef<SWidget> PlateTools();

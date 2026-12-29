@@ -319,7 +319,7 @@ FPreparedItem FPlateBuild::Finish(float Freshness, float Quality, FYen Cost) con
 	const float Cv = Mean > 0.0f ? std::sqrt(std::max(0.0f, WeightSq / Count - Mean * Mean)) / Mean : 1.0f;
 	I.Evenness = Clamp01(1.05f - 1.6f * Cv);      // parçalar birbirine eş mi
 	I.Tightness = GripSum / Count;                // iyi sıkılmış mı
-	I.Straightness = Clamp01(1.0f - std::fabs(Count - 6.0f) * 0.12f); // klasik porsiyon 6 parça
+	I.Straightness = Clamp01(1.0f - std::fabs(Count - static_cast<float>(ClassicPieces)) * 0.12f);
 	I.Integrity = 1.0f;
 	I.Leak = 0.0f;
 	I.Freshness = Freshness;

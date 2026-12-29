@@ -71,7 +71,7 @@ void SKofteRoot::Construct(const FArguments&, AKofteController* InPC)
 					+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom).Padding(28, 22)
 					[
 						SNew(SBox).Visibility_Lambda([this]() { return PC.IsValid() && !PC->bTouch && PC->Mode() == EKofteMode::Play && UKofteUserSettings::Get()->bShowHints ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
-						[Ui::Panel(Ui::Text(INVTEXT("WASD yürü · Shift koş · Boşluk zıpla · E kullan · Tab telefon · V kamera"), 12.5f, 0, EKofteInk::Dim), FMargin(16, 9), 16)]
+						[Ui::Panel(Ui::Text(INVTEXT("WASD yürü · Shift koş · Boşluk zıpla · E kullan · R öteki seçenek · Tab telefon · V kamera"), 12.5f, 0, EKofteInk::Dim), FMargin(16, 9), 16)]
 					]
 					+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Top).Padding(0, 118, 0, 0)[SAssignNew(Toasts, SVerticalBox)]
 				]

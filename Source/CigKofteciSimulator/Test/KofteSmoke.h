@@ -1,6 +1,7 @@
 #pragma once
 #include "Core/KofteTypes.h"
 #include "GameFramework/Actor.h"
+#include "Player/KofteInteraction.h"
 #include "KofteSmoke.generated.h"
 
 class AKofteController;
@@ -27,8 +28,18 @@ private:
 	void Finish();
 	int32 CountPhotos() const;
 	bool Serve(); // bekleyen müşterinin ürününü gerçek tezgâh sınıfıyla hazırlar
+	// Günlük işlerin ilk örnekleri gerçek tuş basışıyla yapılır: öneri doğru mu, tuş onu yapıyor mu
+	enum class ETry : uint8 { Drink, Order, Give, Pay, Count };
+	bool RunTry();                      // deneme sürüyorsa true
+	void Tap(const FKey& Key);          // basar, iki kare sonra bırakır
 	int32 Step = 0, Passed = 0, Failed = 0, Served = 0, Wait = 0;
 	bool ShotServe = false, bShort = false;
+	bool bTried[static_cast<int32>(ETry::Count)] = {};
+	ETry Trying = ETry::Count;
+	int32 TryVisit = -1, TryAge = 0, TryTray = 0, HeldFrames = 0;
+	bool bTryRight = false;
+	FString TrySeen;
+	FKey Held;
 	double Began = 0.0, StepBegan = 0.0;
 	FString Report;
 	TArray<FString> Shots;

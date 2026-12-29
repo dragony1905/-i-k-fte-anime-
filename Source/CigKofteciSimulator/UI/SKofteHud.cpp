@@ -194,12 +194,15 @@ TSharedRef<SWidget> SKofteHud::Bottom()
 	Other.Size = 15;
 	Other.Padding = FMargin(16, 11);
 	Other.IconName = TAttribute<FName>::CreateLambda([Target]() { const FKofteTarget* T = Target(1); return T ? T->Icon : FName(); });
-	Other.Label = TAttribute<FText>::CreateLambda([Target]() { const FKofteTarget* T = Target(1); return T ? T->Title : FText(); });
+	Other.Label = TAttribute<FText>::CreateLambda([Target]() { const FKofteTarget *First = Target(0), *T = Target(1); return !T ? FText() : First && First->Use == T->Use && !T->Detail.IsEmpty() ? FText::Format(INVTEXT("{0} · {1}"), T->Title, T->Detail) : T->Title; }); // aynı iş iki kişi için önerilirse adı da yazar
+
+	const TAttribute<EVisibility> KeyHint = TAttribute<EVisibility>::CreateLambda([this]() { return PC.IsValid() && !PC->bTouch ? EVisibility::HitTestInvisible : EVisibility::Collapsed; });
 
 	// içecek dolabı
 	const TSharedRef<SHorizontalBox> Drinks = SNew(SHorizontalBox);
-	for (EProduct P : {EProduct::Ayran, EProduct::Salgam, EProduct::Gazoz, EProduct::Water})
+	for (int32 I = 0; I < AKofteController::NumDrinks; ++I)
 	{
+		const EProduct P = AKofteController::DrinkAt(I);
 		Ui::FButton B;
 		B.IconName = DrinkIcon(P);
 		B.Label = TAttribute<FText>::CreateLambda([this, P]() { const FGameSim* S = Sim(); return S ? FText::Format(INVTEXT("{0} · {1}"), KofteUE::Txt(Info(P).NameTr), KofteUE::Num(FMath::FloorToInt(S->Stock.Amount(Info(P).Drink)))) : FText(); });
@@ -208,12 +211,20 @@ TSharedRef<SWidget> SKofteHud::Bottom()
 		B.Padding = FMargin(16, 12);
 		B.Context = PC.Get();
 		B.bEnabled = TAttribute<bool>::CreateLambda([this, P]() { const FGameSim* S = Sim(); return S && S->Stock.Amount(Info(P).Drink) >= 1.0f && S->Shop.Level >= Info(P).UnlockLevel; });
-		Drinks->AddSlot().AutoWidth().Padding(5, 0)[Ui::Button(B, [this, P]() { if (PC.IsValid() && PC->ReportCommand(PC->Game()->Sim().GrabDrink(P))) PC->bDrinkMenu = false; })];
+		Drinks->AddSlot().AutoWidth().Padding(5, 0)
+		[
+			SNew(SVerticalBox)
+			+ SVerticalBox::Slot().AutoHeight()[Ui::Button(B, [this, I]() { if (PC.IsValid()) PC->PickDrink(I); })]
+			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 6, 0, 0)
+			[
+				SNew(SBox).Visibility(KeyHint)[Ui::Text(KofteUE::Num(I + 1), 14, 2, EKofteInk::Accent)]
+			]
+		];
 	}
 	return SNew(SVerticalBox).Visibility(EVisibility::SelfHitTestInvisible)
 		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 0, 0, 14)
 		[
-			SNew(SBox).Visibility_Lambda([this]() { return PC.IsValid() && PC->bDrinkMenu ? EVisibility::Visible : EVisibility::Collapsed; })[Ui::Panel(Drinks, FMargin(12))]
+			SNew(SBox).Visibility_Lambda([this]() { return PC.IsValid() && PC->DrinkMenu() ? EVisibility::Visible : EVisibility::Collapsed; })[Ui::Panel(Drinks, FMargin(12))]
 		]
 		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)
 		[
@@ -228,8 +239,7 @@ TSharedRef<SWidget> SKofteHud::Bottom()
 						SNew(SHorizontalBox)
 						+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 10, 0)
 						[
-							SNew(SBox).Visibility_Lambda([this]() { return PC.IsValid() && !PC->bTouch ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
-							[Ui::Panel(Ui::Text(INVTEXT("E"), 17, 2, EKofteInk::Accent), FMargin(14, 8), 14)]
+							SNew(SBox).Visibility(KeyHint)[Ui::Panel(Ui::Text(INVTEXT("E"), 17, 2, EKofteInk::Accent), FMargin(14, 8), 14)]
 						]
 						+ SHorizontalBox::Slot().AutoWidth()[Ui::Button(Use, [this]() { if (PC.IsValid()) PC->Interaction()->Use(0); })]
 					]
@@ -242,7 +252,12 @@ TSharedRef<SWidget> SKofteHud::Bottom()
 			]
 			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Top).Padding(12, 3, 0, 0)
 			[
-				SNew(SBox).Visibility_Lambda([Target]() { return Target(1) ? EVisibility::Visible : EVisibility::Collapsed; })[Ui::Button(Other, [this]() { if (PC.IsValid()) PC->Interaction()->Use(1); })]
+				SNew(SBox).Visibility_Lambda([Target]() { return Target(1) ? EVisibility::Visible : EVisibility::Collapsed; })
+				[
+					SNew(SHorizontalBox)
+					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 8, 0)[SNew(SBox).Visibility(KeyHint)[Ui::Panel(Ui::Text(INVTEXT("R"), 13, 2, EKofteInk::Accent), FMargin(11, 6), 12)]]
+					+ SHorizontalBox::Slot().AutoWidth()[Ui::Button(Other, [this]() { if (PC.IsValid()) PC->Interaction()->Use(1); })]
+				]
 			]
 		]
 		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 16, 0, 0)[Tray.ToSharedRef()];
@@ -264,7 +279,7 @@ void SKofteHud::RebuildTickets()
 			[
 				SNew(SHorizontalBox)
 				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Top).Padding(0, 0, 8, 0)[Ui::Picture(L.bDelivered ? FName("tamam") : DrinkIcon(L.Product), 18, L.bDelivered ? EKofteInk::Good : EKofteInk::Accent)]
-				+ SHorizontalBox::Slot().FillWidth(1)[Ui::Text(KofteUE::Txt(DescribeLine(L)), 12.5f, 0, L.bDelivered ? EKofteInk::Dim : EKofteInk::Text, 262)]
+				+ SHorizontalBox::Slot().FillWidth(1)[Ui::Text(KofteUE::Txt(DescribeLine(L)), 12.5f, 0, L.bDelivered ? EKofteInk::Dim : EKofteInk::Text, 236)]
 			];
 		}
 		const int32 Id = V.Id;

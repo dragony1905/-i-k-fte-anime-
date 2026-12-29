@@ -64,7 +64,11 @@ public:
 	UKofteInteraction* Interaction() const { return Interact; }
 	UKofteGameSubsystem* Game() const;
 	int32 PhoneTab = 0;
-	bool bDrinkMenu = false;             // içecek dolabı seçimi açık mı
+	bool DrinkMenu() const { return bDrinkMenu; } // içecek dolabı seçimi açık mı
+	void SetDrinkMenu(bool bOpen);       // açıkken fare serbesttir, sayı tuşları da seçer
+	static constexpr int32 NumDrinks = 4;
+	static Kofte::EProduct DrinkAt(int32 I);
+	bool PickDrink(int32 I);
 
 private:
 	void OnMove(const FInputActionValue& V);
@@ -79,6 +83,7 @@ private:
 	void OnEvent(const Kofte::FEvent& E);
 	void Welcome();
 	void GoHome();
+	void FreePointer(bool bFree);        // true: imleç görünür ve düğmelere basılabilir; false: fare kamerayı çevirir
 	UInputAction* Action(const TCHAR* Name, int32 Axes);
 
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UKofteInteraction> Interact;
@@ -90,6 +95,7 @@ private:
 	EKofteMode ModeNow = EKofteMode::Menu, ModeBefore = EKofteMode::Menu;
 	TArray<FKofteToast> Toasts;
 	FVector2D TouchAxis = FVector2D::ZeroVector;
-	bool bFast = false;
+	bool bFast = false, bDrinkMenu = false;
+	FVector DrinkFrom = FVector::ZeroVector;
 	int32 HideFrames = 0;
 };

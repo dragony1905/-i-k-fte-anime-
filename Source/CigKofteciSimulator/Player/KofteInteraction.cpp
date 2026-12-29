@@ -19,14 +19,22 @@ namespace
 {
 template <class T> T* First(UWorld* World) { for (TActorIterator<T> It(World); It; ++It) return *It; return nullptr; }
 
-// Tepsideki hangi ürün bu müşterinin bekleyen satırına uyuyor? Yoksa -1
-int32 MatchTray(const FGameSim& S, const FVisit& V)
+// Tepsideki hangi ürün bu müşterinin siparişine en iyi uyuyor? Yoksa -1. Fit: isteğe uyumu, 0..1
+int32 MatchTray(const FGameSim& S, const FVisit& V, float& Fit)
 {
+	int32 Best = -1;
+	Fit = 0.0f;
+	const FPersonality& P = S.Town.Residents[static_cast<size_t>(V.Resident)].P;
 	for (size_t I = 0; I < S.Tray.size(); ++I)
 	{
-		for (const FOrderLine& L : V.Order.Lines) if (!L.bDelivered && ItemMatches(L, S.Tray[I])) return static_cast<int32>(I);
+		for (const FOrderLine& L : V.Order.Lines)
+		{
+			if (L.bDelivered || !ItemMatches(L, S.Tray[I])) continue;
+			const float F = ScoreItem(L, S.Tray[I], P).Accuracy;
+			if (Best < 0 || F > Fit) { Best = static_cast<int32>(I); Fit = F; }
+		}
 	}
-	return -1;
+	return Best;
 }
 
 FText Small(const FResident& R)
@@ -62,7 +70,9 @@ void UKofteInteraction::Scan()
 	if (!Hero || !Game || !Game->HasGame() || PC->Mode() != EKofteMode::Play || Hero->Stance() != EKofteStance::Free) return;
 	FGameSim& S = Game->Sim();
 	const FVector Me = Hero->GetActorLocation();
-	const FVector Facing = (Hero->IsFirstPerson() ? PC->GetControlRotation() : FRotator(0, (Hero->GetActorRotation().Yaw), 0)).Vector().GetSafeNormal2D();
+	const FVector Look = FRotator(0, PC->GetControlRotation().Yaw, 0).Vector();
+	const FVector Body = FRotator(0, Hero->GetActorRotation().Yaw, 0).Vector();
+	const bool bEyes = Hero->IsFirstPerson();
 	const AKofteCrowd* Crowd = First<AKofteCrowd>(GetWorld());
 	const AKofteShop* Shop = First<AKofteShop>(GetWorld());
 	const AKofteStreet* Street = First<AKofteStreet>(GetWorld());
@@ -71,7 +81,10 @@ void UKofteInteraction::Scan()
 	{
 		const double D = FVector::Dist2D(Me, At);
 		if (D > Radius) return;
-		const double Dot = FVector::DotProduct((At - Me).GetSafeNormal2D(), Facing);
+		// Gövde yana dönükken bile ekranda görünen şey kullanılabilsin: gövdenin ve kameranın yönünden uygun olanı sayılır
+		const FVector To = (At - Me).GetSafeNormal2D();
+		const double Seen = FVector::DotProduct(To, Look);
+		const double Dot = bEyes ? Seen : FMath::Max(FVector::DotProduct(To, Body), Seen * 0.85);
 		if (Dot < -0.35 && D > 90.0) return; // arkasında kalan uzak şeyler önerilmez
 		FKofteTarget T;
 		T.Use = Use;
@@ -88,6 +101,7 @@ void UKofteInteraction::Scan()
 
 	// --- müşteriler
 	const bool bAtCounter = Shop && Shop->GetLayout().Point(TEXT("register")) && FVector::Dist2D(Me, Shop->GetLayout().Point(TEXT("register"))->Stand) < 170.0;
+	const double Guest = bAtCounter ? 0.5 : 1.0; // tezgâhta bekleyen müşteri telefondan, dolaptan önce gelir
 	for (const FVisit& V : S.Visits)
 	{
 		const FResident& R = S.Town.Residents[static_cast<size_t>(V.Resident)];
@@ -97,23 +111,25 @@ void UKofteInteraction::Scan()
 		const double Reach = bAtCounter ? 330.0 : 215.0;
 		switch (V.State)
 		{
-		case EVisitState::Ordering: Add(EKofteUse::TakeOrder, V.Id, At, Reach, 0.35, INVTEXT("Siparişi al"), Name, "liste"); break;
-		case EVisitState::WantsToPay: Add(EKofteUse::Pay, V.Id, At, Reach, 0.4, INVTEXT("Hesabı al"), FText::Format(INVTEXT("{0} · {1}"), Name, KofteUE::YenText(V.Order.Total)), "para"); break;
+		case EVisitState::Ordering: Add(EKofteUse::TakeOrder, V.Id, At, Reach, 0.35 * Guest, INVTEXT("Siparişi al"), Name, "liste"); break;
+		case EVisitState::WantsToPay: Add(EKofteUse::Pay, V.Id, At, Reach, 0.4 * Guest, INVTEXT("Hesabı al"), FText::Format(INVTEXT("{0} · {1}"), Name, KofteUE::YenText(V.Order.Total)), "para"); break;
 		case EVisitState::Waiting:
 		{
-			const int32 I = MatchTray(S, V);
-			if (I >= 0) Add(EKofteUse::Deliver, V.Id, At, Reach, 0.38, INVTEXT("Teslim et"), Name, "servis", I);
-			else if (!V.bGotTea && V.Patience < 0.75f && S.Stock.Amount(EIngredient::Tea) >= 1.0f) Add(EKofteUse::OfferTea, V.Id, At, Reach, 0.9, INVTEXT("Çay ikram et"), Name, "cay");
+			float Fit = 0.0f;
+			const int32 I = MatchTray(S, V, Fit); // elde sipariş varken önce teslim önerilir; iki kişi aynı ürünü bekliyorsa isteğine en çok uyan
+			if (I >= 0) Add(EKofteUse::Deliver, V.Id, At, Reach, 0.2 * (3.0 - 2.0 * Fit), INVTEXT("Teslim et"), Name, "servis", I);
+			else if (!V.bGotTea && V.Patience < 0.75f && S.Stock.Amount(EIngredient::Tea) >= 1.0f) Add(EKofteUse::OfferTea, V.Id, At, Reach, 0.9 * Guest, INVTEXT("Çay ikram et"), Name, "cay");
 			break;
 		}
 		case EVisitState::Reading: case EVisitState::Queuing:
-			if (!V.bGreeted) Add(EKofteUse::Greet, V.Id, At, Reach, 0.8, INVTEXT("Karşıla"), Name, "el");
+			if (!V.bGreeted) Add(EKofteUse::Greet, V.Id, At, Reach, 0.8 * Guest, INVTEXT("Karşıla"), Name, "el");
 			break;
 		default: break;
 		}
 	}
 
 	// --- dükkândaki noktalar
+	const bool bServing = Found.ContainsByPredicate([](const FKofteTarget& T) { return T.Use == EKofteUse::Deliver; }); // elde sahibi belli ürün varken tezgâh ikinci sıraya iner
 	if (Shop)
 	{
 		for (const FKoftePoint& P : Shop->GetLayout().Points)
@@ -121,7 +137,7 @@ void UKofteInteraction::Scan()
 			if (!KofteTagVisible(P.Tag, S.Shop)) continue;
 			const double Reach = 105.0;
 			const FVector& At = P.Stand;
-			if (P.Kind == TEXT("wrap")) Add(EKofteUse::Wrap, 0, At, Reach, 0.7, INVTEXT("Tezgâha geç"), INVTEXT("Dürüm ya da porsiyon hazırla"), "durum");
+			if (P.Kind == TEXT("wrap")) Add(EKofteUse::Wrap, 0, At, Reach, bServing ? 1.6 : 0.7, INVTEXT("Tezgâha geç"), INVTEXT("Dürüm ya da porsiyon hazırla"), "durum");
 			else if (P.Kind == TEXT("knead")) Add(EKofteUse::Knead, 0, At, Reach, 0.95, INVTEXT("Köfte yoğur"), FText::Format(INVTEXT("Harç: {0} g"), KofteUE::Num(FMath::RoundToInt(S.Stock.Amount(EIngredient::KofteMix)))), "yogur");
 			else if (P.Kind == TEXT("tea")) Add(EKofteUse::TeaPot, 0, At, Reach, 0.95, INVTEXT("Çay doldur"), FText::GetEmpty(), "cay");
 			else if (P.Id == TEXT("fridge_drink")) Add(EKofteUse::Drinks, 0, At, Reach, 0.8, INVTEXT("İçecek al"), FText::GetEmpty(), "dolap");
@@ -243,7 +259,7 @@ void UKofteInteraction::Perform(const FKofteTarget& T)
 		break;
 	}
 	case EKofteUse::Knead: PC->OpenKitchen(EKofteBoard::Knead); break;
-	case EKofteUse::Drinks: PC->bDrinkMenu = !PC->bDrinkMenu; if (Audio) Audio->Play(PC->bDrinkMenu ? "S_FridgeOpen" : "S_FridgeClose"); break;
+	case EKofteUse::Drinks: PC->SetDrinkMenu(!PC->DrinkMenu()); break;
 	case EKofteUse::TeaPot: if (PC->ReportCommand(S.GrabDrink(EProduct::Tea))) { Hero->Gesture("Interact"); if (Audio) Audio->Play("S_PourDrink"); } break;
 	case EKofteUse::Storage: PC->OpenPhone(0); break;
 	case EKofteUse::Supplier: PC->OpenPhone(0); if (Audio) Audio->Play("S_PhoneRing", 0.5f); break;

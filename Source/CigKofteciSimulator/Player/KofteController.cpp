@@ -70,6 +70,7 @@ void AKofteController::SetupInputComponent()
 	UInputAction* Jump = Button(TEXT("Jump"), {EKeys::SpaceBar, EKeys::Gamepad_FaceButton_Bottom});
 	UInputAction* Run = Button(TEXT("Run"), {EKeys::LeftShift, EKeys::Gamepad_LeftThumbstick});
 	UInputAction* Use = Button(TEXT("Use"), {EKeys::E, EKeys::Gamepad_FaceButton_Left});
+	UInputAction* Other = Button(TEXT("UseOther"), {EKeys::R, EKeys::Gamepad_FaceButton_Top});
 	UInputAction* Phone = Button(TEXT("Phone"), {EKeys::Tab, EKeys::T, EKeys::Gamepad_Special_Left});
 	UInputAction* View = Button(TEXT("View"), {EKeys::V, EKeys::Gamepad_RightThumbstick});
 	UInputAction* BackKey = Button(TEXT("Back"), {EKeys::Escape, EKeys::P, EKeys::Android_Back, EKeys::Gamepad_Special_Right, EKeys::Gamepad_FaceButton_Right});
@@ -84,6 +85,7 @@ void AKofteController::SetupInputComponent()
 	In->BindAction(Run, ETriggerEvent::Completed, this, &AKofteController::OnRun);
 	In->BindAction(Use, ETriggerEvent::Started, this, &AKofteController::OnUse);
 	In->BindAction(Use, ETriggerEvent::Completed, this, &AKofteController::OnUseEnd);
+	In->BindActionValueLambda(Other, ETriggerEvent::Started, [this](const FInputActionValue&) { if (ModeNow == EKofteMode::Play) Interact->Use(1); }); // fare kamerada olduğu için ikinci öneri tuşla seçilir
 	In->BindAction(Phone, ETriggerEvent::Started, this, &AKofteController::OnPhone);
 	In->BindAction(View, ETriggerEvent::Started, this, &AKofteController::ToggleCamera);
 	In->BindAction(BackKey, ETriggerEvent::Started, this, &AKofteController::Back);
@@ -138,9 +140,13 @@ void AKofteController::SetMode(EKofteMode M)
 	else if (GetPawn() && GetViewTarget() == Director) SetViewTargetWithBlend(GetPawn(), ModeBefore == EKofteMode::Photo ? 0.35f : 1.4f, VTBlend_Cubic);
 	if (M == EKofteMode::Phone && Hero()) Hero()->UsePhone(true);
 
-	const bool bPointer = M != EKofteMode::Play || bTouch;
-	bShowMouseCursor = bPointer && !bTouch;
-	if (bPointer)
+	FreePointer(M != EKofteMode::Play);
+}
+
+void AKofteController::FreePointer(bool bFree)
+{
+	bShowMouseCursor = bFree && !bTouch;
+	if (bFree || bTouch)
 	{
 		FInputModeGameAndUI In;
 		In.SetHideCursorDuringCapture(false);
@@ -148,6 +154,28 @@ void AKofteController::SetMode(EKofteMode M)
 		SetInputMode(In);
 	}
 	else SetInputMode(FInputModeGameOnly());
+}
+
+void AKofteController::SetDrinkMenu(bool bOpen)
+{
+	if (bDrinkMenu == bOpen || (bOpen && ModeNow != EKofteMode::Play)) return;
+	bDrinkMenu = bOpen;
+	if (Hero()) DrinkFrom = Hero()->GetActorLocation();
+	FreePointer(bOpen);
+	if (UKofteAudio* A = UKofteAudio::Get(this)) A->Play(bOpen ? "S_FridgeOpen" : "S_FridgeClose");
+}
+
+EProduct AKofteController::DrinkAt(int32 I)
+{
+	static const EProduct All[NumDrinks] = {EProduct::Ayran, EProduct::Salgam, EProduct::Gazoz, EProduct::Water};
+	return All[FMath::Clamp(I, 0, NumDrinks - 1)];
+}
+
+bool AKofteController::PickDrink(int32 I)
+{
+	if (!bDrinkMenu || !ReportCommand(Game()->Sim().GrabDrink(DrinkAt(I)))) return false;
+	SetDrinkMenu(false);
+	return true;
 }
 
 // Güne dükkânın önünde başlar; kamera karakterin arkasından kapıya ve tabelaya bakar
@@ -244,7 +272,7 @@ void AKofteController::Back()
 	if (UKofteAudio* A = UKofteAudio::Get(this)) A->Play("S_UIClose", 0.7f);
 	switch (ModeNow)
 	{
-	case EKofteMode::Play: if (bDrinkMenu) bDrinkMenu = false; else SetMode(EKofteMode::Pause); break;
+	case EKofteMode::Play: if (bDrinkMenu) SetDrinkMenu(false); else SetMode(EKofteMode::Pause); break;
 	case EKofteMode::Cook: case EKofteMode::Phone: SetMode(EKofteMode::Play); break;
 	case EKofteMode::Pause: SetMode(ModeBefore == EKofteMode::Cook ? EKofteMode::Cook : EKofteMode::Play); break;
 	case EKofteMode::Summary: NextMorning(); break;
@@ -272,7 +300,7 @@ void AKofteController::OnMove(const FInputActionValue& V)
 }
 void AKofteController::OnLook(const FInputActionValue& V)
 {
-	if (ModeNow != EKofteMode::Play || !Hero() || bTouch) return;
+	if (ModeNow != EKofteMode::Play || !Hero() || bTouch || bDrinkMenu) return;
 	const UKofteUserSettings* S = UKofteUserSettings::Get();
 	const FVector2D D = V.Get<FVector2D>() * (1.35 * S->LookSpeed);
 	Hero()->LookInput(FVector2D(D.X, S->bInvertY ? -D.Y : D.Y));
@@ -323,6 +351,14 @@ void AKofteController::PlayerTick(float Dt)
 	}
 	const double Now = GetWorld()->GetRealTimeSeconds();
 	Toasts.RemoveAll([Now](const FKofteToast& T) { return T.Until < Now; });
+
+	// Dolap açıkken sayı tuşları ya da oyun kolunun yön tuşları içecek seçer; uzaklaşınca dolap kapanır
+	if (bDrinkMenu)
+	{
+		static const FKey Pick[NumDrinks][2] = {{EKeys::One, EKeys::Gamepad_DPad_Left}, {EKeys::Two, EKeys::Gamepad_DPad_Up}, {EKeys::Three, EKeys::Gamepad_DPad_Right}, {EKeys::Four, EKeys::Gamepad_DPad_Down}};
+		for (int32 I = 0; I < NumDrinks && bDrinkMenu; ++I) if (WasInputKeyJustPressed(Pick[I][0]) || WasInputKeyJustPressed(Pick[I][1])) PickDrink(I);
+		if (bDrinkMenu && Hero() && FVector::Dist2D(Hero()->GetActorLocation(), DrinkFrom) > 120.0) SetDrinkMenu(false);
+	}
 
 	// Tezgâhta sayı tuşları araç seçer
 	if (ModeNow == EKofteMode::Cook)

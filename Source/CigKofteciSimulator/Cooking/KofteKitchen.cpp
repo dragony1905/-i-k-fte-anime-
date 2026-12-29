@@ -20,7 +20,8 @@ namespace
 {
 // Tahta uzayı: aktörün +X'i ileri (sarma yönü), +Y'si sağ. Çekirdekte x sağ, y ileri.
 FVector Local(const FVec3& P) { return FVector(P.Y, P.X, P.Z); }
-constexpr float LumpGrams = 15.0f, PieceGrams = 30.0f, MixGrams = 900.0f, RollTravel = 24.0f;
+constexpr float LumpGrams = 15.0f, MixGrams = 900.0f, RollTravel = 24.0f;
+constexpr float PieceGrams = 24.0f; // altı parça bir porsiyonun gramını tutturur
 
 EIngredient ToolIngredient(EKofteTool T)
 {
@@ -92,6 +93,7 @@ void AKofteKitchen::BeginPlay()
 	Pile(EIngredient::Pomegranate)->SetMaterial(0, Assets->Material("M_SaucePomegranate"));
 	Pile(EIngredient::HotSauce)->SetMaterial(0, Assets->Material("M_SauceHot"));
 	Plate->SetStaticMesh(Assets->Mesh("SM_PlateOval"));
+	Plate->SetRelativeRotation(FRotator(0, 90, 0)); // uzun kenarı sağa sola
 	Dough->SetStaticMesh(Assets->Mesh("SM_KofteMound"));
 }
 
@@ -207,9 +209,11 @@ void AKofteKitchen::PointerUp()
 		Report(R);
 		if (R == ECookResult::Ok)
 		{
-			const int32 N = Game->Sim().Plate.Pieces() - 1;
-			const float Ang = static_cast<float>(N) * 2.399f, Rad = N == 0 ? 0.0f : 3.2f * FMath::Sqrt(static_cast<float>(N));
-			Bits.Add({EIngredient::CigKofte, FVector2f(FMath::Cos(Ang) * Rad * 1.25f, FMath::Sin(Ang) * Rad), 1.4f, FMath::FRandRange(0.0f, 360.0f), FMath::Lerp(1.08f, 0.9f, GripNow)});
+			// Bitmiş tabaktaki dizilişin aynısı: altta dört parça yan yana, üstüne iki; fazlası öne ve arkaya
+			static const float Row[10][4] = {{-7.8f, -0.4f, 8.0f, 0.7f}, {-3.4f, -1.2f, 2.0f, 0.7f}, {1.0f, -1.4f, -2.0f, 0.7f}, {5.4f, -0.8f, -8.0f, 0.7f}, {-5.0f, 0.4f, 84.0f, 3.5f},
+				{2.6f, -0.2f, 98.0f, 3.5f}, {-1.2f, 0.2f, 90.0f, 6.2f}, {-3.0f, 5.6f, 88.0f, 0.9f}, {5.4f, 5.2f, 94.0f, 0.9f}, {1.0f, -6.6f, 90.0f, 0.9f}};
+			const float* At = Row[FMath::Clamp(Game->Sim().Plate.Pieces() - 1, 0, 9)];
+			Bits.Add({EIngredient::CigKofte, FVector2f(At[0], At[1]), At[3], At[2] + FMath::FRandRange(-5.0f, 5.0f), FMath::Lerp(1.08f, 0.9f, GripNow)});
 			bDirty = true;
 			if (UKofteAudio* A = UKofteAudio::Get(this)) A->PlayAny(TEXT("S_KofteSquish"), 3);
 		}
@@ -288,11 +292,21 @@ void AKofteKitchen::AddPlateTopping(EIngredient What)
 	const ECookResult R = Game->Sim().PlateTopping(What, Amount);
 	Report(R);
 	if (R != ECookResult::Ok) return;
-	const int32 N = What == EIngredient::Pickle ? 2 : What == EIngredient::Lettuce ? 5 : 7;
+	const bool bSauce = What == EIngredient::Lemon || What == EIngredient::Pomegranate || What == EIngredient::HotSauce;
+	TArray<FBit> Pieces = Bits.FilterByPredicate([](const FBit& B) { return B.What == EIngredient::CigKofte; });
+	const int32 N = What == EIngredient::Pickle ? 2 : What == EIngredient::Lettuce ? 7 : 6;
+	const float Side = FMath::FRandRange(0.0f, UE_TWO_PI); // her tutam tabağın bir yanına düşer
 	for (int32 I = 0; I < N; ++I)
 	{
-		const float Ang = FMath::FRandRange(0.0f, UE_TWO_PI), Rad = FMath::FRandRange(3.0f, 8.0f);
-		Bits.Add({What, FVector2f(FMath::Cos(Ang) * Rad * 1.25f, FMath::Sin(Ang) * Rad), FMath::FRandRange(1.0f, 2.6f), FMath::FRandRange(0.0f, 360.0f), FMath::FRandRange(0.85f, 1.1f)});
+		if (bSauce && Pieces.Num()) // sos parçaların üstüne gezdirilir
+		{
+			const FBit& P = Pieces[FMath::RandRange(FMath::Max(0, Pieces.Num() - 4), Pieces.Num() - 1)];
+			const float Along = FMath::FRandRange(-2.4f, 2.4f), Yaw = FMath::DegreesToRadians(P.Yaw);
+			Bits.Add({What, P.At + FVector2f(FMath::Sin(Yaw), FMath::Cos(Yaw)) * Along, P.Height + 3.3f * P.Scale, FMath::FRandRange(0.0f, 360.0f), FMath::FRandRange(0.7f, 1.0f)});
+			continue;
+		}
+		const float Ang = Side + FMath::FRandRange(-0.9f, 0.9f), Rad = FMath::FRandRange(0.66f, 0.80f); // yeşillik kenarda, köftenin çevresinde
+		Bits.Add({What, FVector2f(FMath::Cos(Ang) * Rad * 15.0f, FMath::Sin(Ang) * Rad * 10.2f), FMath::FRandRange(1.0f, 1.9f), FMath::FRandRange(0.0f, 360.0f), FMath::FRandRange(0.85f, 1.1f)});
 	}
 	bDirty = true;
 	if (UKofteAudio* A = UKofteAudio::Get(this)) A->Play(What == EIngredient::Lettuce ? "S_LettuceDrop" : What == EIngredient::Pickle ? "S_PickleDrop" : What == EIngredient::Parsley ? "S_ParsleySprinkle" : "S_LemonSqueeze");
@@ -491,7 +505,8 @@ void AKofteKitchen::PlaceBits()
 			const FVec3 P = bPlate ? FVec3(B.At.X, B.At.Y, B.Height) : Surface.Map(B.At.X, B.At.Y, bInRoll ? 1.0f : B.Height);
 			const float Scale = B.Scale * BitScale(B.What) * (bInRoll ? 0.5f : 1.0f);
 			const bool bDrop = B.What == EIngredient::Lemon || B.What == EIngredient::Pomegranate || B.What == EIngredient::HotSauce;
-			T[Idx(B.What) - 1].Add(FTransform(FRotator(bDrop ? 0 : (B.Yaw * 7.0f - FMath::FloorToFloat(B.Yaw * 7.0f / 24.0f) * 24.0f) - 12.0f, B.Yaw, 0), Local(P), FVector(Scale)));
+			const bool bFlat = bDrop || (bPlate && B.What == EIngredient::CigKofte);
+			T[Idx(B.What) - 1].Add(FTransform(FRotator(bFlat ? 0 : (B.Yaw * 7.0f - FMath::FloorToFloat(B.Yaw * 7.0f / 24.0f) * 24.0f) - 12.0f, B.Yaw, 0), Local(P), FVector(Scale)));
 		}
 	}
 	for (size_t I = 0; I < NumFillings; ++I)

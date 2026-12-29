@@ -18,11 +18,13 @@ const FGameSim* SKofteCook::Sim() const
 	return G && G->HasGame() ? &G->Sim() : nullptr;
 }
 
+bool SKofteCook::OnPlate() const { return PC.IsValid() && PC->Kitchen() && PC->Kitchen()->Board() == EKofteBoard::Plate; }
+
 const FOrderLine* SKofteCook::Wanted(int32* OutVisit) const
 {
 	const FGameSim* S = Sim();
 	if (!S || !PC->Kitchen()) return nullptr;
-	const EItemKind Kind = PC->Kitchen()->Board() == EKofteBoard::Plate ? EItemKind::Plate : EItemKind::Wrap;
+	const EItemKind Kind = OnPlate() ? EItemKind::Plate : EItemKind::Wrap;
 	// Tepside zaten hazır olanları düş: aynı siparişi iki kez göstermesin
 	std::vector<const FPreparedItem*> Ready;
 	for (const FPreparedItem& T : S->Tray) Ready.push_back(&T);
@@ -97,7 +99,7 @@ void SKofteCook::Construct(const FArguments&, AKofteController* InPC)
 			]
 			+ SHorizontalBox::Slot().AutoWidth()[Ui::Button(Close, [this]() { if (PC.IsValid()) PC->Back(); })]
 		]
-		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Center).Padding(28, 0)[SNew(SBox).Visibility(Show(EKofteBoard::Wrap))[Scale()]]
+		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Center).Padding(28, 0)[SNew(SBox).Visibility_Lambda([this]() { const EKofteBoard B = PC.IsValid() && PC->Kitchen() ? PC->Kitchen()->Board() : EKofteBoard::None; return B == EKofteBoard::Wrap || B == EKofteBoard::Plate ? EVisibility::SelfHitTestInvisible : EVisibility::Collapsed; })[Scale()]]
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0, 0, 0, 26)[SNew(SBox).Visibility(Show(EKofteBoard::Wrap))[WrapTools()]]
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0, 0, 0, 26)[SNew(SBox).Visibility(Show(EKofteBoard::Plate))[PlateTools()]]
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0, 0, 0, 26)[SNew(SBox).Visibility(Show(EKofteBoard::Knead))[KneadTools()]]
@@ -178,11 +180,11 @@ TSharedRef<SWidget> SKofteCook::Scale()
 		auto Target = [this, I]() -> float
 		{
 			const FOrderLine* L = Wanted();
-			const FProductInfo& P = Info(L ? L->Product : EProduct::Durum);
+			const FProductInfo& P = Info(L ? L->Product : OnPlate() ? EProduct::Portion : EProduct::Durum);
 			if (I == 0) return P.KofteGrams;
 			return ToppingTarget(I - 1, L ? L->Toppings[I - 1] : EAmount::Normal, P.ToppingScale);
 		};
-		auto Now = [this, W]() { const FGameSim* S = Sim(); return S ? S->Wrap.GramsOf(W) : 0.0f; };
+		auto Now = [this, W]() { const FGameSim* S = Sim(); return !S ? 0.0f : OnPlate() ? S->Plate.GramsOf(W) : S->Wrap.GramsOf(W); };
 		List->AddSlot().AutoHeight().Padding(0, 4)
 		[
 			SNew(SHorizontalBox)
@@ -203,7 +205,7 @@ TSharedRef<SWidget> SKofteCook::Scale()
 	}
 	List->AddSlot().AutoHeight().Padding(0, 8, 0, 0)
 	[
-		Ui::Text(TAttribute<FText>::CreateLambda([this]() { const FGameSim* S = Sim(); return S ? FText::Format(INVTEXT("Yayılım %{0} · doluluk %{1}"), KofteUE::Num(FMath::RoundToInt(S->Wrap.Evenness() * 100.0f)), KofteUE::Num(FMath::RoundToInt(S->Wrap.FillRatio() * 100.0f))) : FText(); }), 12, 0, EKofteInk::Dim)
+		Ui::Text(TAttribute<FText>::CreateLambda([this]() { const FGameSim* S = Sim(); return S && OnPlate() ? FText::Format(INVTEXT("Sıkım %{0}"), KofteUE::Num(FMath::RoundToInt(S->Plate.GripMean() * 100.0f))) : S ? FText::Format(INVTEXT("Yayılım %{0} · doluluk %{1}"), KofteUE::Num(FMath::RoundToInt(S->Wrap.Evenness() * 100.0f)), KofteUE::Num(FMath::RoundToInt(S->Wrap.FillRatio() * 100.0f))) : FText(); }), 12, 0, EKofteInk::Dim)
 	];
 	return SNew(SBox).Visibility(EVisibility::HitTestInvisible)[Ui::Panel(List, FMargin(18, 14), 22)];
 }
@@ -236,7 +238,7 @@ TSharedRef<SWidget> SKofteCook::PlateTools()
 			Ui::Panel(SNew(SHorizontalBox)
 				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 12, 0)[Ui::Text(INVTEXT("Avuç gücü"), 13, 1)]
 				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[SNew(SKofteBar).Width(280).Height(12).bNeedle(true).ZoneMin(0.42f).ZoneMax(0.63f).Value_Lambda([this]() { return PC.IsValid() ? PC->Kitchen()->Grip() / 1.15f : 0.0f; }).Color_Lambda([]() { return Ui::Colors().Accent; })]
-				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(16, 0, 0, 0)[Ui::Text(TAttribute<FText>::CreateLambda([this]() { const FGameSim* S = Sim(); return FText::Format(INVTEXT("{0} parça"), KofteUE::Num(S ? S->Plate.Pieces() : 0)); }), 14, 1)],
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(16, 0, 0, 0)[Ui::Text(TAttribute<FText>::CreateLambda([this]() { const FGameSim* S = Sim(); return FText::Format(INVTEXT("{0} / {1} parça"), KofteUE::Num(S ? S->Plate.Pieces() : 0), KofteUE::Num(FPlateBuild::ClassicPieces)); }), 14, 1)],
 				FMargin(20, 13))
 		]
 		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Ui::Panel(Row, FMargin(12), 26)];
