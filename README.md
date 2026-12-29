@@ -11,6 +11,7 @@
 <br>
 
 [![Android APK indir](https://img.shields.io/badge/Android_APK-indir-c8202b?style=for-the-badge&logo=android&logoColor=white)](https://github.com/dragony1905/-i-k-fte-anime-/releases/download/gelisim/CigKofteci-android-arm64.apk)
+[![Tarayıcı sürümü](https://img.shields.io/badge/Bilgisayar-tarayıcı_sürümü-1f3a5f?style=for-the-badge&logo=googlechrome&logoColor=white)](https://github.com/dragony1905/-i-k-fte-anime-/releases/download/gelisim/CigKofteci-web.zip)
 [![Tüm sürümler](https://img.shields.io/badge/Sürümler-gör-1f1f24?style=for-the-badge&logo=github&logoColor=white)](https://github.com/dragony1905/-i-k-fte-anime-/releases/tag/gelisim)
 
 [![Testler](https://github.com/dragony1905/-i-k-fte-anime-/actions/workflows/testler.yml/badge.svg)](https://github.com/dragony1905/-i-k-fte-anime-/actions/workflows/testler.yml)
@@ -26,6 +27,9 @@ de, kasan da buna göre değişiyor.
 > [!NOTE]
 > **İndirme:** APK otomatik derlenen bir geliştirme sürümü (Android, arm64, yaklaşık 220 MB). Henüz gerçek bir
 > telefonda denenmedi; kare hızı ve ısınma bilinmiyor. Ayrıntılar [test raporunda](Docs/TEST_RAPORU.md).
+
+**Bilgisayarda, kurulumsuz:** tarayıcı sürümünün ZIP'ini bir klasöre çıkar. Windows'ta `BASLAT.bat` dosyasına çift
+tıkla, Mac ve Linux'ta `python3 sunucu.py` çalıştır; oyun Chrome ya da Edge'de açılır.
 
 ## Oyundan görüntüler
 
@@ -169,6 +173,7 @@ Bu görüntüler oyunun kendisinden, Unreal Engine içinde çekildi.
 |---|---|
 | [Teknik mimari](Docs/MIMARI.md) | Modüller, varlık hattı, derleme hattı |
 | [Test raporu](Docs/TEST_RAPORU.md) | Neyin gerçekten çalıştırıldığı, sonuçlar, bilinen eksikler |
+| [Aşamalar](Docs/ASAMALAR.md) | 14 aşamanın durumu |
 | [Ortam analizi](Docs/ORTAM_ANALIZI.md) | Hangi araç nerede çalışıyor, ne ücretsiz |
 | [Sanat rehberi](Docs/SANAT_REHBERI.md) · [Varlık sözleşmesi](Docs/VARLIK_SOZLESMESI.md) | Görsel dil, ölçü ve adlandırma |
 | [Varlık lisansları](Docs/VARLIK_LISANSLARI.md) · [Depo düzeni](Docs/GITHUB_VE_LFS.md) | Kaynaklar ve kurallar |

@@ -1,0 +1,16 @@
+# Actions önbelleğinin doluluğunu listeler (sınır 10 GB). Sonuç: kanit-onbellek dalı
+name: Önbellek durumu
+on:
+  workflow_dispatch:
+  push: { branches: [main], paths: [".github/workflows/onbellek.yml"] }
+permissions: { contents: write, actions: read }
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          mkdir -p /tmp/o; gh api "repos/$GITHUB_REPOSITORY/actions/cache/usage" | tee /tmp/o/toplam.json
+          gh cache list -L 100 --json key,sizeInBytes,lastAccessedAt -q '.[] | "\(.sizeInBytes/1048576|floor) MB \(.lastAccessedAt) \(.key)"' | tee /tmp/o/liste.txt
+          Tools/UE/ci/kanit_yolla.sh kanit-onbellek /tmp/o "önbellek"

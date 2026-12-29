@@ -1,0 +1,21 @@
+# Tarayıcı sürümünü GitHub Pages'te site olarak yayınlar. Yalnızca elle başlatılır (depo sahibinin onayıyla).
+name: Web yayını
+on: { workflow_dispatch: }
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  yayin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: { name: github-pages, url: "${{ steps.site.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          gh release download gelisim -p CigKofteci-web.zip -D /tmp; unzip -q /tmp/CigKofteci-web.zip -d /tmp/web
+          python3 Tools/Web/site_hazirla.py /tmp/web/CigKofteci/Wasm /tmp/site
+        env: { GH_TOKEN: "${{ github.token }}" }
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with: { path: /tmp/site }
+      - id: site
+        uses: actions/deploy-pages@v4
