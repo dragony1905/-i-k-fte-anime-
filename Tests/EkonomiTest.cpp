@@ -4,11 +4,12 @@
 using namespace Kofte;
 
 struct FRun { double Profit = 0, Served = 0, Sat = 0, Angry = 0; };
-static FRun Play(float Skill, float PriceMul, int Days = 24, int From = 6)
+// Mahalleler birbirinden epey farklı (usta için günlük kâr sapması ~1.100 yen): sınıra yakın ölçümler çok mahalleyle yapılır
+static FRun Play(float Skill, float PriceMul, int Days = 24, int From = 6, uint64_t Towns = 3)
 {
 	FRun R;
 	int N = 0;
-	for (uint64_t Seed : {1u, 2u, 3u})
+	for (uint64_t Seed = 1; Seed <= Towns; ++Seed)
 	{
 		FGameSim G(Seed);
 		FAutoPlayer P;
@@ -77,7 +78,7 @@ TEST(ekonomi, yanlis_fiyat_musteri_kaybettirir)
 }
 TEST(ekonomi, ustalik_odullendirilir)
 {
-	const FRun Novice = Play(0.2f, 1.0f), Mid = Play(0.6f, 1.0f), Master = Play(1.0f, 1.0f);
+	const FRun Novice = Play(0.2f, 1.0f, 24, 6, 5), Mid = Play(0.6f, 1.0f, 24, 6, 5), Master = Play(1.0f, 1.0f, 24, 6, 12);
 	std::printf("    acemi: %.0f yen/gün, memnuniyet %.1f, kızgın %.1f | orta: %.0f, %.1f, %.1f | usta: %.0f, %.1f, %.1f\n", Novice.Profit, Novice.Sat, Novice.Angry, Mid.Profit, Mid.Sat, Mid.Angry, Master.Profit, Master.Sat, Master.Angry);
 	CHECK(Master.Profit > Mid.Profit && Mid.Profit > Novice.Profit);
 	CHECK(Master.Sat > Novice.Sat + 4);

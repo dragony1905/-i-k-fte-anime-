@@ -14,6 +14,7 @@ struct FAutoPlayer
 	int Step = 0;
 	int Rejected = 0;
 
+	// Aynı çağrıda iki rastgele sayı istenmez: parametrelerin hesaplanma sırası derleyiciye göre değişir, sonuç da değişirdi
 	float Hand(float Sd) { return Sd * (2.3f - 2.1f * Skill) * Rng.Gauss(); }
 	float Pace() const { return Kofte::Lerp(1.9f, 0.85f, Skill); }
 
@@ -68,7 +69,7 @@ struct FAutoPlayer
 		if (P.Kind == EItemKind::Plate)
 		{
 			if (Step == 0) { if (G.PlateStart() != ECookResult::Ok) return false; Busy = 0.6f * Pace(); ++Step; return true; }
-			if (Step <= 6) { if (G.PlatePiece(P.KofteGrams / 6.0f * (1.0f + Hand(0.10f)), 0.6f + Hand(0.12f)) != ECookResult::Ok) return false; Busy = 0.9f * Pace(); ++Step; return true; }
+			if (Step <= 6) { const float Size = 1.0f + Hand(0.10f), Grip = 0.6f + Hand(0.12f); if (G.PlatePiece(P.KofteGrams / 6.0f * Size, Grip) != ECookResult::Ok) return false; Busy = 0.9f * Pace(); ++Step; return true; }
 			const size_t K = static_cast<size_t>(Step - 7);
 			if (K < NumToppings) { if (L.Toppings[K] != EAmount::None) { G.PlateTopping(ToppingAt(K), ToppingTarget(K, L.Toppings[K], P.ToppingScale) * (1.0f + Hand(0.18f))); Busy = 0.7f * Pace(); } ++Step; return true; }
 			Busy = 0.8f * Pace();
@@ -78,10 +79,11 @@ struct FAutoPlayer
 		if (Step <= 4) // dört parça köfteyi boydan boya diz
 		{
 			const float X = -8.4f + 5.6f * static_cast<float>(Step - 1) + Hand(1.2f);
-			if (G.CookKofte(X, -2.0f + Hand(1.0f), P.KofteGrams / 4.0f * (1.0f + Hand(0.12f))) != ECookResult::Ok) return false;
+			const float Y = -2.0f + Hand(1.0f), Size = 1.0f + Hand(0.12f);
+			if (G.CookKofte(X, Y, P.KofteGrams / 4.0f * Size) != ECookResult::Ok) return false;
 			Busy = 0.6f * Pace(); ++Step; return true;
 		}
-		if (Step <= 7) { for (int I = 0; I < 2; ++I) { G.Wrap.Spread(-10.5f, -2.0f + Hand(0.5f), 10.5f, -2.0f + Hand(0.5f), 0.75f + Hand(0.1f)); G.Wrap.Spread(10.5f, -2.0f, -10.5f, -2.0f, 0.75f); } Busy = 0.7f * Pace(); ++Step; return true; }
+		if (Step <= 7) { for (int I = 0; I < 2; ++I) { const float Y0 = Hand(0.5f), Y1 = Hand(0.5f), Push = Hand(0.1f); G.Wrap.Spread(-10.5f, -2.0f + Y0, 10.5f, -2.0f + Y1, 0.75f + Push); G.Wrap.Spread(10.5f, -2.0f, -10.5f, -2.0f, 0.75f); } Busy = 0.7f * Pace(); ++Step; return true; }
 		const size_t K = static_cast<size_t>(Step - 8);
 		if (K < NumToppings)
 		{
@@ -103,7 +105,7 @@ struct FAutoPlayer
 			G.Wrap.FoldSides(Skill > 0.35f ? 1.0f : 0.4f);
 			const float Press = 0.62f + Hand(0.14f);
 			ECookResult R = ECookResult::Ok;
-			for (int I = 0; I < 12 && R == ECookResult::Ok && G.Wrap.Stage() != EWrapStage::Rolled; ++I) R = G.Wrap.Roll(0.09f + 0.02f * Rng.Unit(), Hand(0.35f), Press, 0.1f);
+			for (int I = 0; I < 12 && R == ECookResult::Ok && G.Wrap.Stage() != EWrapStage::Rolled; ++I) { const float Turn = 0.09f + 0.02f * Rng.Unit(), Drift = Hand(0.35f); R = G.Wrap.Roll(Turn, Drift, Press, 0.1f); }
 			Busy = 1.6f * Pace();
 			if (R == ECookResult::Torn) { G.CookDiscard(); Step = 0; return true; } // baştan
 			++Step;
