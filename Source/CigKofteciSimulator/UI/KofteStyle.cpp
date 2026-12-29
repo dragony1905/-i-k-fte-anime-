@@ -1,14 +1,17 @@
 #include "UI/KofteStyle.h"
 #include "Audio/KofteAudio.h"
-#include "Brushes/SlateDynamicImageBrush.h"
 #include "Brushes/SlateRoundedBoxBrush.h"
 #include "Core/KofteUserSettings.h"
+#include "Engine/Texture2D.h"
 #include "Fonts/CompositeFont.h"
 #include "HAL/FileManager.h"
+#include "ImageCore.h"
+#include "ImageUtils.h"
 #include "Misc/Paths.h"
 #include "Rendering/DrawElements.h"
 #include "Styling/CoreStyle.h"
 #include "Styling/SlateTypes.h"
+#include "TextureResource.h"
 #include "Widgets/Images/SImage.h"
 #include "Widgets/Input/SButton.h"
 #include "Widgets/Layout/SBackgroundBlur.h"
@@ -106,13 +109,53 @@ const FSlateBrush* KofteUI::Box(EKofteBox Kind, float Radius)
 	return B.Get();
 }
 
+// Simge dokusu, küçültülmüş katmanlarıyla birlikte: 96 piksellik çizim 10-20 piksele inince ince çizgileri (artı, eksi) kaybolmasın
+static UTexture2D* LoadIcon(const FString& Path)
+{
+	FImage Full;
+	if (!FImageUtils::LoadImage(*Path, Full)) return nullptr;
+	Full.ChangeFormat(ERawImageFormat::BGRA8, EGammaSpace::sRGB);
+	UTexture2D* T = UTexture2D::CreateTransient(Full.SizeX, Full.SizeY, PF_B8G8R8A8);
+	if (!T) return nullptr;
+	T->AddToRoot(); // oyun boyunca kalır
+	T->Filter = TF_Trilinear;
+	T->LODGroup = TEXTUREGROUP_UI;
+	T->NeverStream = true;
+	T->SRGB = true;
+	auto Fill = [](FTexture2DMipMap& M, const FImage& I)
+	{
+		M.BulkData.Lock(LOCK_READ_WRITE);
+		FMemory::Memcpy(M.BulkData.Realloc(I.RawData.Num()), I.RawData.GetData(), I.RawData.Num());
+		M.BulkData.Unlock();
+	};
+	TIndirectArray<FTexture2DMipMap>& Mips = T->GetPlatformData()->Mips;
+	Fill(Mips[0], Full);
+	for (int32 K = 1; (Full.SizeX >> K) >= 6; ++K)
+	{
+		FImage Small;
+		Small.Init(Full.SizeX >> K, Full.SizeY >> K, ERawImageFormat::BGRA8, EGammaSpace::sRGB);
+		FImageCore::ResizeImage(Full, Small);
+		for (FColor& C : Small.AsBGRA8()) C.A = static_cast<uint8>(FMath::Min(255, FMath::RoundToInt(static_cast<float>(C.A) * (1.0f + 0.16f * static_cast<float>(K))))); // küçülen çizgi solmasın
+		Mips.Add(new FTexture2DMipMap(static_cast<uint32>(Small.SizeX), static_cast<uint32>(Small.SizeY), 1));
+		Fill(Mips.Last(), Small);
+	}
+	T->UpdateResource();
+	return T;
+}
+
 const FSlateBrush* KofteUI::Icon(FName Name)
 {
-	static TMap<FName, TSharedPtr<FSlateDynamicImageBrush>> Cache;
-	if (const TSharedPtr<FSlateDynamicImageBrush>* Hit = Cache.Find(Name)) return Hit->IsValid() ? Hit->Get() : FCoreStyle::Get().GetBrush("NoBrush");
+	static TMap<FName, TSharedPtr<FSlateBrush>> Cache;
+	if (const TSharedPtr<FSlateBrush>* Hit = Cache.Find(Name)) return Hit->IsValid() ? Hit->Get() : FCoreStyle::Get().GetBrush("NoBrush");
 	const FString Path = FPaths::ProjectContentDir() / TEXT("UI/Icons") / Name.ToString() + TEXT(".png");
-	TSharedPtr<FSlateDynamicImageBrush> B;
-	if (!Name.IsNone() && FPaths::FileExists(Path)) B = MakeShared<FSlateDynamicImageBrush>(FName(*Path), FVector2D(96, 96));
+	TSharedPtr<FSlateBrush> B;
+	if (UTexture2D* T = !Name.IsNone() && FPaths::FileExists(Path) ? LoadIcon(Path) : nullptr)
+	{
+		B = MakeShared<FSlateBrush>();
+		B->SetResourceObject(T);
+		B->ImageSize = FVector2D(96, 96);
+		B->DrawAs = ESlateBrushDrawType::Image;
+	}
 	Cache.Add(Name, B);
 	return B.IsValid() ? B.Get() : FCoreStyle::Get().GetBrush("NoBrush");
 }

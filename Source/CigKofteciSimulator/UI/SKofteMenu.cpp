@@ -185,10 +185,10 @@ TSharedRef<SWidget> SKofteMenu::Summary()
 {
 	auto Day = [this]() -> const FDayBook* { const UKofteGameSubsystem* G = PC.IsValid() ? PC->Game() : nullptr; return G && G->HasGame() && !G->Sim().History.empty() ? &G->Sim().History.back() : nullptr; };
 	const TSharedRef<SVerticalBox> Box = SNew(SVerticalBox);
-	Box->AddSlot().AutoHeight().HAlign(HAlign_Center)[Ui::Text(TAttribute<FText>::CreateLambda([Day]() { const FDayBook* D = Day(); return D ? FText::Format(INVTEXT("{0}. gün bitti"), FText::AsNumber(D->Day)) : FText(); }), 32, 2)];
+	Box->AddSlot().AutoHeight().HAlign(HAlign_Center)[Ui::Text(TAttribute<FText>::CreateLambda([Day]() { const FDayBook* D = Day(); return D ? FText::Format(INVTEXT("{0}. gün bitti"), KofteUE::Num(D->Day)) : FText(); }), 32, 2)];
 	Box->AddSlot().AutoHeight().HAlign(HAlign_Center).Padding(0, 4, 0, 18)
 	[
-		Ui::Text(TAttribute<FText>::CreateLambda([Day]() { const FDayBook* D = Day(); return D ? FText::Format(INVTEXT("{0} müşteri · {1} kızgın · ortalama memnuniyet %{2}"), FText::AsNumber(D->Served), FText::AsNumber(D->Angry), FText::AsNumber(FMath::RoundToInt(D->AvgSatisfaction()))) : FText(); }), 15, 0, EKofteInk::Dim)
+		Ui::Text(TAttribute<FText>::CreateLambda([Day]() { const FDayBook* D = Day(); return D ? FText::Format(INVTEXT("{0} müşteri · {1} kızgın · ortalama memnuniyet %{2}"), KofteUE::Num(D->Served), KofteUE::Num(D->Angry), KofteUE::Num(FMath::RoundToInt(D->AvgSatisfaction()))) : FText(); }), 15, 0, EKofteInk::Dim)
 	];
 	auto Row = [&Box, Day](const FText& Label, TFunction<FYen(const FDayBook&)> Get, bool bBig = false)
 	{

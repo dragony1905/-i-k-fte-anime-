@@ -71,7 +71,7 @@ TSharedRef<SWidget> SKofteHud::TopLeft()
 	auto Time = [this]() { const FGameSim* S = Sim(); return S ? KofteUE::Txt(S->Clock.TimeText()) : FText(); };
 	auto Date = [this]() { const FGameSim* S = Sim(); return S ? KofteUE::Txt(S->Clock.DateText()) : FText(); };
 	auto Weather = [this]() { const FGameSim* S = Sim(); return S ? (S->Weather.State == EWeather::Sunny && S->Clock.LampsOn() ? FName("ay") : WeatherIcon(S->Weather.State)) : FName(); };
-	auto Temp = [this]() { const FGameSim* S = Sim(); return S ? FText::Format(INVTEXT("{0}°"), FText::AsNumber(FMath::RoundToInt(S->Weather.TemperatureC))) : FText(); };
+	auto Temp = [this]() { const FGameSim* S = Sim(); return S ? FText::Format(INVTEXT("{0}°"), KofteUE::Num(FMath::RoundToInt(S->Weather.TemperatureC))) : FText(); };
 	auto PhaseText = [this]() -> FText
 	{
 		const FGameSim* S = Sim();
@@ -133,8 +133,8 @@ TSharedRef<SWidget> SKofteHud::TopLeft()
 TSharedRef<SWidget> SKofteHud::TopRight()
 {
 	auto Cash = [this]() { const FGameSim* S = Sim(); return S ? KofteUE::YenText(S->Cash) : FText(); };
-	auto Stars = [this]() { const FGameSim* S = Sim(); return S ? FText::FromString(FString::Printf(TEXT("%.1f"), S->Reputation.Score())) : FText(); };
-	auto Level = [this]() { const FGameSim* S = Sim(); return S ? FText::Format(INVTEXT("Seviye {0}"), FText::AsNumber(S->Shop.Level)) : FText(); };
+	auto Stars = [this]() { const FGameSim* S = Sim(); return S ? KofteUE::Dec(S->Reputation.Score(), 1) : FText(); };
+	auto Level = [this]() { const FGameSim* S = Sim(); return S ? FText::Format(INVTEXT("Seviye {0}"), KofteUE::Num(S->Shop.Level)) : FText(); };
 	auto Xp = [this]() { const FGameSim* S = Sim(); if (!S) return 0.0f; const float A = static_cast<float>(FGameSim::XpForLevel(S->Shop.Level)), B = static_cast<float>(FGameSim::XpForLevel(S->Shop.Level + 1)); return (static_cast<float>(S->Shop.Xp) - A) / FMath::Max(1.0f, B - A); };
 	Ui::FButton Phone, Pause, Fast;
 	Phone.IconName = FName("telefon");
@@ -202,7 +202,7 @@ TSharedRef<SWidget> SKofteHud::Bottom()
 	{
 		Ui::FButton B;
 		B.IconName = DrinkIcon(P);
-		B.Label = TAttribute<FText>::CreateLambda([this, P]() { const FGameSim* S = Sim(); return S ? FText::Format(INVTEXT("{0} · {1}"), KofteUE::Txt(Info(P).NameTr), FText::AsNumber(FMath::FloorToInt(S->Stock.Amount(Info(P).Drink)))) : FText(); });
+		B.Label = TAttribute<FText>::CreateLambda([this, P]() { const FGameSim* S = Sim(); return S ? FText::Format(INVTEXT("{0} · {1}"), KofteUE::Txt(Info(P).NameTr), KofteUE::Num(FMath::FloorToInt(S->Stock.Amount(Info(P).Drink)))) : FText(); });
 		B.Size = 15;
 		B.bColumn = true;
 		B.Padding = FMargin(16, 12);
@@ -303,7 +303,7 @@ void SKofteHud::RebuildTray()
 		{
 			const FPreparedItem& T = S->Tray[I];
 			Icon = T.Packaging == EPackaging::Takeaway ? FName("torba") : T.Kind == EItemKind::Wrap ? FName("durum") : T.Kind == EItemKind::Plate ? FName("tabak") : DrinkIcon(T.Drink);
-			if (T.Kind != EItemKind::Drink) Score = FText::Format(INVTEXT("%{0}"), FText::AsNumber(FMath::RoundToInt(T.Craft() * 100.0f)));
+			if (T.Kind != EItemKind::Drink) Score = FText::Format(INVTEXT("%{0}"), KofteUE::Num(FMath::RoundToInt(T.Craft() * 100.0f)));
 		}
 		Row->AddSlot().AutoWidth().Padding(4, 0)
 		[

@@ -197,13 +197,13 @@ TSharedRef<SWidget> SKofteCook::Scale()
 			]
 			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(10, 0, 0, 0)
 			[
-				SNew(SBox).MinDesiredWidth(74)[Ui::Text(TAttribute<FText>::CreateLambda([Target, Now]() { const float T = Target(); return T > 0.0f ? FText::Format(INVTEXT("{0} / {1}"), FText::AsNumber(FMath::RoundToInt(Now())), FText::AsNumber(FMath::RoundToInt(T))) : Now() > 0.5f ? FText::AsNumber(FMath::RoundToInt(Now())) : INVTEXT("istemiyor"); }), 12.5f, 1, EKofteInk::Dim)]
+				SNew(SBox).MinDesiredWidth(74)[Ui::Text(TAttribute<FText>::CreateLambda([Target, Now]() { const float T = Target(); return T > 0.0f ? FText::Format(INVTEXT("{0} / {1}"), KofteUE::Num(FMath::RoundToInt(Now())), KofteUE::Num(FMath::RoundToInt(T))) : Now() > 0.5f ? KofteUE::Num(FMath::RoundToInt(Now())) : INVTEXT("istemiyor"); }), 12.5f, 1, EKofteInk::Dim)]
 			]
 		];
 	}
 	List->AddSlot().AutoHeight().Padding(0, 8, 0, 0)
 	[
-		Ui::Text(TAttribute<FText>::CreateLambda([this]() { const FGameSim* S = Sim(); return S ? FText::Format(INVTEXT("Yayılım %{0} · doluluk %{1}"), FText::AsNumber(FMath::RoundToInt(S->Wrap.Evenness() * 100.0f)), FText::AsNumber(FMath::RoundToInt(S->Wrap.FillRatio() * 100.0f))) : FText(); }), 12, 0, EKofteInk::Dim)
+		Ui::Text(TAttribute<FText>::CreateLambda([this]() { const FGameSim* S = Sim(); return S ? FText::Format(INVTEXT("Yayılım %{0} · doluluk %{1}"), KofteUE::Num(FMath::RoundToInt(S->Wrap.Evenness() * 100.0f)), KofteUE::Num(FMath::RoundToInt(S->Wrap.FillRatio() * 100.0f))) : FText(); }), 12, 0, EKofteInk::Dim)
 	];
 	return SNew(SBox).Visibility(EVisibility::HitTestInvisible)[Ui::Panel(List, FMargin(18, 14), 22)];
 }
@@ -236,7 +236,7 @@ TSharedRef<SWidget> SKofteCook::PlateTools()
 			Ui::Panel(SNew(SHorizontalBox)
 				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 12, 0)[Ui::Text(INVTEXT("Avuç gücü"), 13, 1)]
 				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[SNew(SKofteBar).Width(280).Height(12).bNeedle(true).ZoneMin(0.42f).ZoneMax(0.63f).Value_Lambda([this]() { return PC.IsValid() ? PC->Kitchen()->Grip() / 1.15f : 0.0f; }).Color_Lambda([]() { return Ui::Colors().Accent; })]
-				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(16, 0, 0, 0)[Ui::Text(TAttribute<FText>::CreateLambda([this]() { const FGameSim* S = Sim(); return FText::Format(INVTEXT("{0} parça"), FText::AsNumber(S ? S->Plate.Pieces() : 0)); }), 14, 1)],
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(16, 0, 0, 0)[Ui::Text(TAttribute<FText>::CreateLambda([this]() { const FGameSim* S = Sim(); return FText::Format(INVTEXT("{0} parça"), KofteUE::Num(S ? S->Plate.Pieces() : 0)); }), 14, 1)],
 				FMargin(20, 13))
 		]
 		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Ui::Panel(Row, FMargin(12), 26)];

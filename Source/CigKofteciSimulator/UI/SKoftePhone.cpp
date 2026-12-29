@@ -27,7 +27,7 @@ FName StockIcon(EIngredient W)
 		TEXT("ayran"), TEXT("salgam"), TEXT("gazoz"), TEXT("su"), TEXT("cay"), TEXT("fis"), TEXT("torba"), TEXT("yogur")};
 	return Names[Idx(W)];
 }
-FText Num(float V) { return FText::AsNumber(FMath::RoundToInt(V)); }
+FText Num(float V) { return KofteUE::Num(V); }
 FText Tr(const char* S) { return KofteUE::Txt(S); }
 TSharedRef<SWidget> Gap(float W) { return SNew(SBox).WidthOverride(W); }
 TSharedRef<SWidget> Line(TSharedRef<SWidget> A, TSharedRef<SWidget> B)
@@ -121,6 +121,7 @@ void SKoftePhone::Tick(const FGeometry& G, const double Time, const float Dt)
 	// yalnızca yapıyı değiştiren şeyler: sayılar zaten canlı bağlı
 	uint32 H = static_cast<uint32>(S->Deliveries.size()) * 7 + static_cast<uint32>(S->Staff.size()) * 97 + static_cast<uint32>(S->Reviews.size()) * 389 + static_cast<uint32>(S->Shop.Level) * 1543 + static_cast<uint32>(S->Clock.Day) * 6151;
 	for (bool Q : S->QuestDone) H = H * 2 + (Q ? 1 : 0);
+	PixelScale = G.GetAccumulatedLayoutTransform().GetScale();
 	if (Tab != PC->PhoneTab || H != Hash) { Hash = H; Tab = PC->PhoneTab; Rebuild(); }
 }
 
@@ -143,6 +144,7 @@ void SKoftePhone::Rebuild()
 	default: W = Town(); break;
 	}
 	Page->SetContent(W);
+	Page->SlatePrepass(PixelScale); // yeni sayfa aynı karede ölçülür; yoksa bir kare boyunca üst üste ve renksiz görünür
 }
 
 void SKoftePhone::Do(ECommand C, const FText& Done)
@@ -189,8 +191,9 @@ TSharedRef<SWidget> SKoftePhone::Stock()
 	for (int32 F = 0; F < static_cast<int32>(NumSuppliers); ++F)
 	{
 		const FSupplierInfo& I = SupplierInfo(static_cast<size_t>(F));
-		Ui::FButton B = Small(FText::Format(INVTEXT("{0}\nfiyat ×{1} · kalite %{2} · {3} saat"), Tr(I.NameTr), FText::FromString(FString::Printf(TEXT("%.2f"), I.Price)), Num(I.Quality * 100), Num(I.LeadHours)), PC.Get(), EKofteBox::Field);
-		B.Size = 12.5f;
+		Ui::FButton B = Small(FText::Format(INVTEXT("{0}\nfiyat ×{1} · kalite %{2} · {3} sa"), Tr(I.NameTr), KofteUE::Dec(I.Price, 2), Num(I.Quality * 100), Num(I.LeadHours)), PC.Get(), EKofteBox::Field);
+		B.Size = 12.0f;
+		B.Padding = FMargin(8, 9);
 		B.bActive = TAttribute<bool>::CreateLambda([this, F]() { return Supplier == F; });
 		Firms->AddSlot().FillWidth(1).Padding(F ? 8 : 0, 0, 0, 0)[Ui::Button(B, [this, F]() { Supplier = F; Packs.Init(0, static_cast<int32>(NumIngredients)); Rebuild(); })];
 	}
@@ -236,7 +239,7 @@ TSharedRef<SWidget> SKoftePhone::Stock()
 		for (const FDelivery& D : S->Deliveries)
 		{
 			const double Left = FMath::Max(0.0, D.PromisedMinute - S->TotalMinutes());
-			Foot->AddSlot().AutoHeight().Padding(0, 2)[Ui::Text(FText::Format(INVTEXT("Yolda: {0}, {1} kalem, yaklaşık {2} saat"), Tr(SupplierInfo(static_cast<size_t>(D.Supplier)).NameTr), FText::AsNumber(static_cast<int32>(D.Lines.size())), Num(static_cast<float>(Left / 60.0))), 13, 1, EKofteInk::Good)];
+			Foot->AddSlot().AutoHeight().Padding(0, 2)[Ui::Text(FText::Format(INVTEXT("Yolda: {0}, {1} kalem, yaklaşık {2} saat"), Tr(SupplierInfo(static_cast<size_t>(D.Supplier)).NameTr), KofteUE::Num(static_cast<int32>(D.Lines.size())), Num(static_cast<float>(Left / 60.0))), 13, 1, EKofteInk::Good)];
 		}
 	}
 	Ui::FButton Auto = Small(INVTEXT("Eksikleri öner"), PC.Get(), EKofteBox::Field), Send = Small(INVTEXT("Sipariş ver"), PC.Get());
@@ -289,7 +292,7 @@ TSharedRef<SWidget> SKoftePhone::Prices()
 			Row->AddSlot().AutoWidth().VAlign(VAlign_Center)[Ui::Button(Plus, [this, P, I, Step]() { FGameSim* S = Sim(); S->SetPrice(P, S->Shop.Price[I] + Step); })];
 			Row->AddSlot().AutoWidth().VAlign(VAlign_Center).Padding(18, 0, 0, 0)[SNew(SKofteSwitch).bOn_Lambda([this, I]() { const FGameSim* S = Sim(); return S && S->Shop.OnMenu[I]; }).OnToggle([this, P, I]() { FGameSim* S = Sim(); S->SetOnMenu(P, !S->Shop.OnMenu[I]); })];
 		}
-		else Row->AddSlot().AutoWidth().VAlign(VAlign_Center)[Ui::Text(FText::Format(INVTEXT("Seviye {0}'de açılır"), FText::AsNumber(N.UnlockLevel)), 13, 1, EKofteInk::Dim)];
+		else Row->AddSlot().AutoWidth().VAlign(VAlign_Center)[Ui::Text(FText::Format(INVTEXT("Seviye {0}'de açılır"), KofteUE::Num(N.UnlockLevel)), 13, 1, EKofteInk::Dim)];
 		List->AddSlot().Padding(0, 0, 8, 8)[Ui::Card(Row, FMargin(16, 11))];
 	}
 	return List;
@@ -311,7 +314,7 @@ TSharedRef<SWidget> SKoftePhone::Upgrades()
 		if (!bMax)
 		{
 			const bool bLocked = Sim()->Shop.Level < N.UnlockLevel[static_cast<size_t>(L)];
-			Ui::FButton B = Small(bLocked ? FText::Format(INVTEXT("Seviye {0} gerekli"), FText::AsNumber(N.UnlockLevel[static_cast<size_t>(L)])) : KofteUE::YenText(N.Cost[static_cast<size_t>(L)]), PC.Get());
+			Ui::FButton B = Small(bLocked ? FText::Format(INVTEXT("Seviye {0} gerekli"), KofteUE::Num(N.UnlockLevel[static_cast<size_t>(L)])) : KofteUE::YenText(N.Cost[static_cast<size_t>(L)]), PC.Get());
 			B.bEnabled = !bLocked;
 			Act = Ui::Button(B, [this, U]() { Do(Sim()->BuyUpgrade(U), INVTEXT("Yükseltme kuruldu")); });
 		}
@@ -366,11 +369,11 @@ TSharedRef<SWidget> SKoftePhone::Campaigns()
 		const ECampaign C = static_cast<ECampaign>(I);
 		const FCampaignInfo& N = Info(C);
 		const int32 Left = Sim()->Shop.CampaignDays[I];
-		TSharedRef<SWidget> Act = Left > 0 ? Ui::Text(FText::Format(INVTEXT("{0} gün kaldı"), FText::AsNumber(Left)), 14, 1, EKofteInk::Good) : TSharedRef<SWidget>(Ui::Text(FText(), 1));
+		TSharedRef<SWidget> Act = Left > 0 ? Ui::Text(FText::Format(INVTEXT("{0} gün kaldı"), KofteUE::Num(Left)), 14, 1, EKofteInk::Good) : TSharedRef<SWidget>(Ui::Text(FText(), 1));
 		if (Left <= 0)
 		{
 			const bool bLocked = Sim()->Shop.Level < N.UnlockLevel;
-			Ui::FButton B = Small(bLocked ? FText::Format(INVTEXT("Seviye {0} gerekli"), FText::AsNumber(N.UnlockLevel)) : FText::Format(INVTEXT("Başlat · {0}"), KofteUE::YenText(N.Cost)), PC.Get());
+			Ui::FButton B = Small(bLocked ? FText::Format(INVTEXT("Seviye {0} gerekli"), KofteUE::Num(N.UnlockLevel)) : FText::Format(INVTEXT("Başlat · {0}"), KofteUE::YenText(N.Cost)), PC.Get());
 			B.bEnabled = !bLocked;
 			Act = Ui::Button(B, [this, C]() { Do(Sim()->StartCampaign(C), INVTEXT("Kampanya başladı")); });
 		}
@@ -403,7 +406,7 @@ TSharedRef<SWidget> SKoftePhone::Staff()
 TSharedRef<SWidget> SKoftePhone::Branches()
 {
 	const TSharedRef<SScrollBox> List = SNew(SScrollBox).ScrollBarThickness(FVector2D(5, 5));
-	for (const FBranch& B : Sim()->Branches) List->AddSlot().Padding(0, 0, 8, 8)[Ui::Card(Line(TwoLines(KofteUE::Txt(B.Name), FText::Format(INVTEXT("{0} gündür açık · tanınırlık %{1}"), FText::AsNumber(B.DaysOpen), Num(B.Fame * 100))), Ui::Text(KofteUE::YenText(B.LastProfit), 17, 2, B.LastProfit >= 0 ? EKofteInk::Good : EKofteInk::Bad)), FMargin(16, 12))];
+	for (const FBranch& B : Sim()->Branches) List->AddSlot().Padding(0, 0, 8, 8)[Ui::Card(Line(TwoLines(KofteUE::Txt(B.Name), FText::Format(INVTEXT("{0} gündür açık · tanınırlık %{1}"), KofteUE::Num(B.DaysOpen), Num(B.Fame * 100))), Ui::Text(KofteUE::YenText(B.LastProfit), 17, 2, B.LastProfit >= 0 ? EKofteInk::Good : EKofteInk::Bad)), FMargin(16, 12))];
 	List->AddSlot().Padding(0, 4, 8, 0)
 	[
 		Ui::Card(Line(TwoLines(INVTEXT("Yeni şube aç"), INVTEXT("Şube kendi müdürüyle çalışır ve her gün kâr ya da zarar yazar. Tanınırlığı zamanla artar.")),
@@ -415,7 +418,7 @@ TSharedRef<SWidget> SKoftePhone::Branches()
 TSharedRef<SWidget> SKoftePhone::Reviews()
 {
 	const TSharedRef<SScrollBox> List = SNew(SScrollBox).ScrollBarThickness(FVector2D(5, 5));
-	List->AddSlot().Padding(0, 0, 0, 10)[Ui::Text(FText::Format(INVTEXT("Ortalama {0} yıldız · {1} yorum"), FText::FromString(FString::Printf(TEXT("%.2f"), Sim()->Reputation.Score())), FText::AsNumber(static_cast<int32>(Sim()->Reviews.size()))), 16, 1)];
+	List->AddSlot().Padding(0, 0, 0, 10)[Ui::Text(FText::Format(INVTEXT("Ortalama {0} yıldız · {1} yorum"), KofteUE::Dec(Sim()->Reputation.Score(), 2), KofteUE::Num(static_cast<int32>(Sim()->Reviews.size()))), 16, 1)];
 	for (size_t K = Sim()->Reviews.size(); K-- > 0;)
 	{
 		const FReview& R = Sim()->Reviews[K];
@@ -424,7 +427,7 @@ TSharedRef<SWidget> SKoftePhone::Reviews()
 		List->AddSlot().Padding(0, 0, 8, 8)
 		[
 			Ui::Card(SNew(SVerticalBox)
-				+ SVerticalBox::Slot().AutoHeight()[Line(Ui::Text(FText::Format(INVTEXT("{0} · {1}. gün"), KofteUE::Txt(R.Name), FText::AsNumber(R.Day)), 14, 1), Stars)]
+				+ SVerticalBox::Slot().AutoHeight()[Line(Ui::Text(FText::Format(INVTEXT("{0} · {1}. gün"), KofteUE::Txt(R.Name), KofteUE::Num(R.Day)), 14, 1), Stars)]
 				+ SVerticalBox::Slot().AutoHeight().Padding(0, 4, 0, 0)[Ui::Text(KofteUE::Txt(R.Text), 13.5f, 0, EKofteInk::Text, 740)], FMargin(16, 11))
 		];
 	}
@@ -457,14 +460,14 @@ TSharedRef<SWidget> SKoftePhone::Ledger()
 		[
 			SNew(SVerticalBox)
 			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[SNew(SBox).WidthOverride(30).HeightOverride(H).ToolTipText(KofteUE::YenText(P))[SNew(SBorder).BorderImage_Lambda([P]() { return Ui::Box(P >= 0 ? EKofteBox::Good : EKofteBox::Bad, 7); })]]
-			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 4, 0, 0)[Ui::Text(FText::AsNumber(S->History[I].Day), 11, 0, EKofteInk::Dim)]
+			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 4, 0, 0)[Ui::Text(KofteUE::Num(S->History[I].Day), 11, 0, EKofteInk::Dim)]
 		];
 	}
 	return SNew(SVerticalBox)
 		+ SVerticalBox::Slot().AutoHeight()[Ui::Card(Rows, FMargin(18, 14))]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 14, 0, 6)[Ui::Text(S->History.empty() ? INVTEXT("Geçmiş günler ilk gün bitince burada görünür.") : INVTEXT("Son günlerin kârı"), 14, 1, EKofteInk::Dim)]
 		+ SVerticalBox::Slot().AutoHeight()[SNew(SBox).HeightOverride(150).VAlign(VAlign_Bottom)[Chart]]
-		+ SVerticalBox::Slot().AutoHeight().Padding(0, 12, 0, 0)[Ui::Text(FText::Format(INVTEXT("Bugün {0} müşteri, {1} kızgın, ortalama memnuniyet %{2}. Günlük kira {3}."), FText::AsNumber(S->Today.Served), FText::AsNumber(S->Today.Angry), Num(S->Today.AvgSatisfaction()), KofteUE::YenText(FGameSim::RentPerDay)), 13.5f, 0, EKofteInk::Dim, 760)];
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 12, 0, 0)[Ui::Text(FText::Format(INVTEXT("Bugün {0} müşteri, {1} kızgın, ortalama memnuniyet %{2}. Günlük kira {3}."), KofteUE::Num(S->Today.Served), KofteUE::Num(S->Today.Angry), Num(S->Today.AvgSatisfaction()), KofteUE::YenText(FGameSim::RentPerDay)), 13.5f, 0, EKofteInk::Dim, 760)];
 }
 
 TSharedRef<SWidget> SKoftePhone::Quests()
@@ -488,7 +491,7 @@ TSharedRef<SWidget> SKoftePhone::Quests()
 						+ SVerticalBox::Slot().AutoHeight()[TwoLines(Tr(Q.TitleTr), Tr(Q.DescTr))]
 						+ SVerticalBox::Slot().AutoHeight().Padding(0, 7, 0, 0)[SNew(SKofteBar).Width(300).Height(6).Value_Lambda([this, I, bDone]() { const FGameSim* S = Sim(); return bDone ? 1.0f : S ? static_cast<float>(S->QuestProgress(I)) / static_cast<float>(FMath::Max(1, QuestInfo(I).Target)) : 0.0f; }).Color_Lambda([bDone]() { return bDone ? Ui::Colors().Good : Ui::Colors().Accent; })]
 					]
-					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Ui::Text(FText::Format(INVTEXT("{0} · {1} deneyim"), KofteUE::YenText(Q.Reward), FText::AsNumber(Q.Xp)), 13, 1, EKofteInk::Dim)], FMargin(16, 11))
+					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Ui::Text(FText::Format(INVTEXT("{0} · {1} deneyim"), KofteUE::YenText(Q.Reward), KofteUE::Num(Q.Xp)), 13, 1, EKofteInk::Dim)], FMargin(16, 11))
 			];
 		}
 	}
@@ -502,20 +505,20 @@ TSharedRef<SWidget> SKoftePhone::Town()
 	Box->AddSlot().AutoHeight().Padding(0, 0, 0, 8)
 	[
 		Ui::Card(Line(TwoLines(FText::Format(INVTEXT("Şimdi: {0}, {1}°"), Tr(FWeather::NameTr(S->Weather.State)), Num(S->Weather.TemperatureC)), FText::Format(INVTEXT("Yaklaşık {0} saat sonra: {1}"), Num(FMath::Max(1.0f, S->Weather.HoursLeft)), Tr(FWeather::NameTr(S->Weather.Forecast)))),
-			Ui::Text(FText::Format(INVTEXT("sokak kalabalığı ×{0}"), FText::FromString(FString::Printf(TEXT("%.2f"), S->Weather.FootTraffic()))), 14, 1, EKofteInk::Dim)), FMargin(16, 12))
+			Ui::Text(FText::Format(INVTEXT("sokak kalabalığı ×{0}"), KofteUE::Dec(S->Weather.FootTraffic(), 2)), 14, 1, EKofteInk::Dim)), FMargin(16, 12))
 	];
 	Box->AddSlot().AutoHeight().Padding(0, 8)[Ui::Text(INVTEXT("Komşu işletmeler"), 15, 1, EKofteInk::Dim)];
 	for (const FRival& R : S->Rivals)
 	{
 		Box->AddSlot().AutoHeight().Padding(0, 0, 0, 8)
 		[
-			Ui::Card(Line(TwoLines(Tr(RivalNameTr(R.Kind)), FText::Format(INVTEXT("dün {0} müşteri · fiyat ×{1}{2}"), FText::AsNumber(R.GuestsYesterday), FText::FromString(FString::Printf(TEXT("%.2f"), R.PriceIndex)), R.CampaignDays > 0 ? FText::Format(INVTEXT(" · kampanya, {0} gün"), FText::AsNumber(R.CampaignDays)) : FText())),
+			Ui::Card(Line(TwoLines(Tr(RivalNameTr(R.Kind)), FText::Format(INVTEXT("dün {0} müşteri · fiyat ×{1}{2}"), KofteUE::Num(R.GuestsYesterday), KofteUE::Dec(R.PriceIndex, 2), R.CampaignDays > 0 ? FText::Format(INVTEXT(" · kampanya, {0} gün"), KofteUE::Num(R.CampaignDays)) : FText())),
 				SNew(SHorizontalBox) + SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 14, 0)[Stat(INVTEXT("Kalite"), R.Quality)] + SHorizontalBox::Slot().AutoWidth()[Stat(INVTEXT("Ün"), R.Fame)]), FMargin(16, 12))
 		];
 	}
 	int32 Known = 0, Regular = 0;
 	for (const FResident& R : S->Town.Residents) { Known += R.Awareness > 0.35f ? 1 : 0; Regular += R.bRegular ? 1 : 0; }
-	Box->AddSlot().AutoHeight().Padding(0, 8)[Ui::Text(FText::Format(INVTEXT("Mahallede {0} kişi yaşıyor. {1} kişi dükkânı tanıyor, {2} kişi müdavim."), FText::AsNumber(static_cast<int32>(S->Town.Residents.size())), FText::AsNumber(Known), FText::AsNumber(Regular)), 14, 0, EKofteInk::Text, 760)];
+	Box->AddSlot().AutoHeight().Padding(0, 8)[Ui::Text(FText::Format(INVTEXT("Mahallede {0} kişi yaşıyor. {1} kişi dükkânı tanıyor, {2} kişi müdavim."), KofteUE::Num(static_cast<int32>(S->Town.Residents.size())), KofteUE::Num(Known), KofteUE::Num(Regular)), 14, 0, EKofteInk::Text, 760)];
 	const TSharedRef<SWrapBox> Names = SNew(SWrapBox).UseAllottedSize(true).InnerSlotPadding(FVector2D(8, 8));
 	for (const FResident& R : S->Town.Residents) if (R.bRegular) Names->AddSlot()[Ui::Card(SNew(SHorizontalBox) + SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 6, 0)[Ui::Picture(FName("kalp_dolu"), 15, EKofteInk::Accent)] + SHorizontalBox::Slot().AutoWidth()[Ui::Text(KofteUE::Txt(R.Name), 13, 1)], FMargin(11, 7), 14)];
 	Box->AddSlot().AutoHeight()[Names];

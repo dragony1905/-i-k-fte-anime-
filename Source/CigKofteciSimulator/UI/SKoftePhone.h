@@ -36,5 +36,6 @@ private:
 	int32 Tab = -1, Supplier = 0;
 	TArray<int32> Packs;
 	uint32 Hash = 0;
+	float PixelScale = 1.0f;
 	float Timer = 0.0f;
 };

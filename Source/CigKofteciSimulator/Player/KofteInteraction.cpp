@@ -122,14 +122,14 @@ void UKofteInteraction::Scan()
 			const double Reach = 105.0;
 			const FVector& At = P.Stand;
 			if (P.Kind == TEXT("wrap")) Add(EKofteUse::Wrap, 0, At, Reach, 0.7, INVTEXT("Tezgâha geç"), INVTEXT("Dürüm ya da porsiyon hazırla"), "durum");
-			else if (P.Kind == TEXT("knead")) Add(EKofteUse::Knead, 0, At, Reach, 0.95, INVTEXT("Köfte yoğur"), FText::Format(INVTEXT("Harç: {0} g"), FText::AsNumber(FMath::RoundToInt(S.Stock.Amount(EIngredient::KofteMix)))), "yogur");
+			else if (P.Kind == TEXT("knead")) Add(EKofteUse::Knead, 0, At, Reach, 0.95, INVTEXT("Köfte yoğur"), FText::Format(INVTEXT("Harç: {0} g"), KofteUE::Num(FMath::RoundToInt(S.Stock.Amount(EIngredient::KofteMix)))), "yogur");
 			else if (P.Kind == TEXT("tea")) Add(EKofteUse::TeaPot, 0, At, Reach, 0.95, INVTEXT("Çay doldur"), FText::GetEmpty(), "cay");
 			else if (P.Id == TEXT("fridge_drink")) Add(EKofteUse::Drinks, 0, At, Reach, 0.8, INVTEXT("İçecek al"), FText::GetEmpty(), "dolap");
 			else if (P.Kind == TEXT("storage") || P.Id == TEXT("fridge_food")) Add(EKofteUse::Storage, 0, At, Reach, 1.05, INVTEXT("Depoya bak"), FText::GetEmpty(), "paket");
 			else if (P.Kind == TEXT("computer")) Add(EKofteUse::Office, 0, At, Reach, 0.9, INVTEXT("İşletme ekranı"), FText::GetEmpty(), "gosterge");
 			else if (P.Kind == TEXT("phone")) Add(EKofteUse::Supplier, 0, At, 90.0, 1.25, INVTEXT("Tedarikçiyi ara"), FText::GetEmpty(), "kamyon");
 			else if (P.Kind == TEXT("waste") && !S.Tray.empty()) Add(EKofteUse::Trash, 0, At, 95.0, 1.3, INVTEXT("Tepsidekini çöpe at"), FText::GetEmpty(), "cop");
-			else if (P.Kind == TEXT("sink") && S.Shop.Cleanliness < 0.97f) Add(EKofteUse::Clean, 0, At, Reach, 0.95, INVTEXT("Temizlik yap (basılı tut)"), FText::Format(INVTEXT("Temizlik %{0}"), FText::AsNumber(FMath::RoundToInt(S.Shop.Cleanliness * 100.0f))), "supur");
+			else if (P.Kind == TEXT("sink") && S.Shop.Cleanliness < 0.97f) Add(EKofteUse::Clean, 0, At, Reach, 0.95, INVTEXT("Temizlik yap (basılı tut)"), FText::Format(INVTEXT("Temizlik %{0}"), KofteUE::Num(FMath::RoundToInt(S.Shop.Cleanliness * 100.0f))), "supur");
 			else if (P.Kind == TEXT("locker") && S.Phase() == EDayPhase::Night) Add(EKofteUse::Sleep, 0, At, Reach, 0.6, INVTEXT("Günü bitir"), INVTEXT("Eve git ve uyu"), "yatak");
 		}
 		const FVector Door = KofteUE::ToUE(FVec2(0.0f, 5.8f), 1.0);

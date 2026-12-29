@@ -18,12 +18,20 @@ inline FString Str(const std::string& S) { return Str(S.c_str()); }
 inline FText Txt(const char* S) { return FText::FromString(Str(S)); }
 inline FText Txt(const std::string& S) { return FText::FromString(Str(S)); }
 
-// 12500 -> "12.500 ¥"
-inline FString Yen(int64 V)
+// Sayılar cihazın dilinden bağımsız Türkçe yazılır: 12500 -> "12.500", 3.2 -> "3,2"
+inline FString Group(int64 V)
 {
 	FString D = FString::Printf(TEXT("%lld"), FMath::Abs(V));
 	for (int32 I = D.Len() - 3; I > 0; I -= 3) D.InsertAt(I, TEXT("."));
-	return (V < 0 ? TEXT("-") : TEXT("")) + D + TEXT(" ¥");
+	return (V < 0 ? TEXT("-") : TEXT("")) + D;
 }
+inline FText Num(double V) { return FText::FromString(Group(FMath::RoundToInt64(V))); }
+inline FText Dec(double V, int32 Digits)
+{
+	FString S = Digits == 1 ? FString::Printf(TEXT("%.1f"), V) : FString::Printf(TEXT("%.2f"), V);
+	S.ReplaceCharInline(TEXT('.'), TEXT(','));
+	return FText::FromString(S);
+}
+inline FString Yen(int64 V) { return Group(V) + TEXT(" ¥"); }
 inline FText YenText(int64 V) { return FText::FromString(Yen(V)); }
 } // namespace KofteUE
