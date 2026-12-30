@@ -271,7 +271,7 @@ def happi():
     ch.info = dict(S=S, vb=vb, L=S.lengths(u0=.5), vz=vz)
     m = .02 / (LV + .02)
     W = lambda V, *_: torso_w(V, legs=.42, top=.955, bot=.860)  # noqa: E731
-    body = sheet("Happi", S, un, vn, ch, W=W, hem={"v0": (.0035, .030)}, clip=lambda P: hole_f(P, .0040), vr=(m, 1.0))
+    body = sheet("Happi", S, un, vn, ch, W=W, hem={"v0": (.0035, .030)}, clip=lambda P: hole_f(P, .0075), vr=(m, 1.0))
     # iç astar: etek ucu
     lc = Chart("happi_ic", "Outfit", .10, .04, P.flat("#7E141B", .86), k=.6)
     ic = lining("HappiIc", S, np.linspace(0, 1, 31), np.linspace(.0, vb - .01, 5), lc, .0050, W=W)
@@ -318,16 +318,16 @@ def sleeves():
     st2 = [([(a + 1, b) for a, b in p], *r) for p, *r in st if min(a for a, _ in p) < .15] + [([(a - 1, b) for a, b in p], *r) for p, *r in st if max(a for a, _ in p) > .85]
     F2 = stroke_field(st2, (lu, LV))
 
-    v1 = vs[1]                                   # kol evi dikişi: kol gövdenin 1 mm üstünden başlar, ilk halkası içeri girer
+    v1 = vs[1]                                   # kol evi dikişi: kol gövdenin 2 mm üstünden, dar bir basamakla başlar; ilk halkaları içeridedir (kenar düzgün görünür)
 
     def disp(u, v):
         v = np.asarray(v, float)
-        dik = .0010 * ss((v - v1 * .55) / (v1 * .45)) * ss((v1 * 2.6 - v) / (v1 * 1.4)) - .0030 * ss((v1 * .9 - v) / (v1 * .9))
+        dik = .0021 * ss((v - v1 * .80) / (v1 * .20)) * ss((v1 * 6.5 - v) / (v1 * 5.0)) - .0024 * ss((v1 * .98 - v) / (v1 * .18))
         return (F1(u, v) + F2(u, v)) * ss((v - .04) / .10) + dik
     S = Surf(g, None, vs, closed=True, disp=disp)
     S.sg = S0.sg
     un = np.linspace(0, 1, 33)
-    vn = np.concatenate([[0], [vs[1]], np.linspace(vs[1] * 2.6, 1, 17)])
+    vn = np.concatenate([[0, vs[1] * .80, vs[1]], np.linspace(vs[1] * 2.6, 1, 17)])
     ch = Chart("kol", "Outfit", float(LU[int(len(LU) * .75)]), LV + .035, P.sleeve)
     m = .035 / (LV + .035)
     ch.info = dict(S=S, L=S.lengths(u0=.25, v0=1.0), LV=LV)
