@@ -39,6 +39,9 @@ tıkla, Mac ve Linux'ta `python3 sunucu.py` çalıştır; oyun Chrome ya da Edge
 
 **Son sürümde:**
 
+- Oyun saati üç kat yavaşladı (bir saat 2 dakika, ayarlardan değişir); telefonda ve menülerde zaman, tezgâhta saat duruyor.
+- İlk gün saat, dükkânı açmanı bekliyor; malzemeler daha geç bozuluyor, para bitince tedarikçi veresiye veriyor.
+- "Siparişi al" ilk dokunuşta çalışıyor; ayar paneli küçük ekranda kayıyor. Sıradakiler: [yol haritası](Docs/YOL_HARITASI.md).
 - Üç yeni ürün: cipsli çiğ köfte tabağı, jelibon ve suşi kutusu.
 - Mahallenin dışına çıkılamıyor, komşu dükkânların kapılarından içeri geçilemiyor.
 - Çiğ köftenin bulguru modelde görünüyor; buhar, uçuşan taç yaprağı, yağmur sıçraması ve sokakta dökülmüş yapraklar var.

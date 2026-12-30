@@ -17,9 +17,9 @@ boyuta göre. Şehri büyütmeden önce haritanın bölgelere ayrılıp uzaktaki
 | # | Başlık | Bugün | Durum |
 |---|---|---|---|
 | **1** | **Oynanış ve ekonomi** | | |
-| 1 | Oyun saati | bir oyun saati 40 saniyeydi, telefonda bile işliyordu | sınanıyor: 1 saat = 2 dakika (ayarlanır); telefon ve menülerde durur, tezgâhta saat durur |
-| 2 | Ekonomi ve stok | ilk gün açılmadan bitebiliyor, malzeme satıştan önce bozuluyordu | sınanıyor: ilk gün oyuncuyu bekler, kira 2. gün başlar, raf ömürleri uzadı, veresiye var |
-| 3 | Sipariş alma | bas-bırak çalışan düğme, öneri değişince dokunuşu kaçırıyordu | sınanıyor: dokunuş anında çalışır, çift basış yok sayılır |
+| 1 | Oyun saati | bir oyun saati 40 saniyeydi, telefonda bile işliyordu | tamam: 1 saat = 2 dakika (ayarlardan kısa, normal, uzun); telefon ve menülerde her şey, tezgâhta yalnız saat durur |
+| 2 | Ekonomi ve stok | ilk gün açılmadan bitebiliyor, malzeme satıştan önce bozuluyordu | tamam: ilk gün oyuncuyu bekler, kira 2. gün başlar, raf ömürleri uzadı, 20.000 yene kadar veresiye var |
+| 3 | Sipariş alma | bas-bırak çalışan düğme, öneri değişince dokunuşu kaçırıyordu | tamam: dokunuş anında çalışır, çift basış yok sayılır; gerçek telefonda denenmedi |
 | **2** | **Karakter ve fizik** | | |
 | 4 | Saç ve kıyafet | saçta kemik salınımı var, kıyafet sabit | yapılacak |
 | 5 | Sprint | yürüme ve koşma var, sprint yok | yapılacak |
@@ -36,9 +36,20 @@ boyuta göre. Şehri büyütmeden önce haritanın bölgelere ayrılıp uzaktaki
 | **5** | **Şehir** | park, küçük tapınak, istasyon, market, kafe var | yapılacak: bölge altyapısı, meydan ve cami, parklar, okul, hastane, sahalar, gizli bar ve rulet, fare yarışı, müzisyenler |
 | **6** | **Ulaşım** | trafikte duran araçlar, geçen tren | yapılacak: trafik, otomobil, bisiklet, ev, tren yolculuğu, sahil |
 | **7** | **Görüntü** | bulut, HDRI, saçılma var | yapılacak: uzak dağlar, yaprakların kaybolması, üst üste binen kaplamalar |
-| **8** | **Ayarlar** | tema, kalite, ses, hassasiyet, arayüz boyutu | kısmen: panel artık kaydırılıyor (sınanıyor); FPS sınırı, V-Sync, tuş atama ve öbürleri yapılacak |
+| **8** | **Ayarlar** | tema, kalite, ses, hassasiyet, arayüz boyutu | kısmen: panel ekrana sığmayınca kaydırılıyor (tamam); FPS sınırı, V-Sync, tuş atama ve öbürleri yapılacak |
 | **9** | **Çay ve tabelalar** | çay stoğu ve müşteriye ikram var | yapılacak: oyuncunun içmesi, canlı fiyat tabelası, AÇIK/KAPALI tabelası |
 | **10** | **Performans ve son test** | çizim yükü ve oyun içi test her gönderimde | sürekli |
+
+## 1. aşamanın sonucu (30 Aralık 2026)
+
+- **Değişen dosyalar:** `Clock.h`, `GameSim.h/.cpp`, `Catalog.cpp` (kurallar); `KofteController`, `KofteInteraction`, `KofteGameSubsystem`,
+  `KofteUserSettings`, `SKofteMenu`, `SKofteHud`, `SKoftePhone`, `KofteStyle` (oyun); dört test dosyası.
+- **Derleme:** Unreal editöründe ve telefon çizicisinde temiz.
+- **Testler:** çekirdekte 81 testin 81'i; oyunun içinde 49 denetimin 49'u; 26 görüntüde bozuk renk yok.
+- **Denge (30 günlük benzetim):** acemi oyuncu günde ortalama 13.052 yen, usta 30.689 yen kâr ediyor. Hiç satış yapmayan
+  oyuncunun ilk gün kaybı sıfır.
+- **Performans:** çizim yükü değişmedi (gündüz caddesi yaklaşık 730-740 çağrı).
+- **Eksik kalan:** gerçek telefonda dokunma denemesi. Saklama koşulu olarak yalnız dolap yükseltmesi ve gece etkili.
 
 ## Kurallar
 
