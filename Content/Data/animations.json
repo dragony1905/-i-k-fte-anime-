@@ -196,8 +196,8 @@
    "notes": "çöküş ve sıçrama; son kare = JumpLoop ilk karesi, yerden kopuş 10. karede",
    "start_pose": "Idle",
    "check": {
-    "sole_min_mm": 0.0,
-    "slip_mm_per_frame": 7.07
+    "sole_min_mm": -0.9,
+    "slip_mm_per_frame": 0.7
    },
    "root_motion": false
   },
