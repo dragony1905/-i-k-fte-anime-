@@ -1,6 +1,6 @@
 # Depo düzeni ve Git LFS kararı
 
-- Depoda kaynak kod, ham varlıklar ve belgeler durur. Toplam ham varlık yaklaşık 168 MB; en büyük dosya 6,2 MB
+- Depoda kaynak kod, ham varlıklar ve belgeler durur. Toplam ham varlık yaklaşık 173 MB; en büyük dosya 6,2 MB
   (ana karakterin GLB modeli).
 - **LFS kullanılmıyor**, çünkü tek tek dosyalar küçük ve seyrek değişiyor; ücretsiz LFS kotası her indirmede tükenir.
 - `.uasset` dosyaları git'e girmez; ham varlıklardan her derlemede yeniden üretilir ve sürüm sayfasındaki proje ZIP'ine

@@ -111,6 +111,9 @@ Bu görüntüler oyunun kendisinden, Unreal Engine içinde çekildi.
   </tr>
 </table>
 
+Ana karakterin Blender dosyası depoda: [`AnaKarakter.blend`](RawAssets/Characters/Source/AnaKarakter.blend) (iskelet ve 10
+animasyon; Blender 5.3 ile kaydedildi, dokuları `RawAssets/Characters/Textures` klasöründen okur).
+
 ## Dükkân ve yemekler
 
 <table>
