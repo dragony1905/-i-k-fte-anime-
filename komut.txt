@@ -214,3 +214,6 @@
 214 swipe 640 540 640 260 2500
 215 wait 3
 216 shot 43_sar
+217 tap 1115 655
+218 wait 3
+219 shot 44_kagit
