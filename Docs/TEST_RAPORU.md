@@ -6,7 +6,7 @@ Son güncelleme: 30 Aralık 2026. Aşağıdaki her satır gerçekten çalıştı
 
 | Ne sınandı | Nerede | Sonuç |
 |---|---|---|
-| Oyun kuralları (çekirdek) | GitHub Actions: clang, gcc ve bellek/tanımsız davranış denetimi | **75 test, 263.050 denetim, 0 hata** (üçü de yeşil) |
+| Oyun kuralları (çekirdek) | GitHub Actions: clang, gcc ve bellek/tanımsız davranış denetimi | **77 test, 263.063 denetim, 0 hata** (üçü de yeşil) |
 | 30 günlük denge benzetimi | GitHub Actions ve sohbet makinesi | acemi, orta ve usta oyuncuda dükkân ayakta kalıyor (tablo altta) |
 | Varlık bütünlüğü | GitHub Actions | 211 model, 13 karakter, 38 animasyon, 387 doku, 81 ses; eksik ya da bozuk dosya yok |
 | Unreal 5.9 editörüne içe aktarma | GitHub Actions, gerçek editör | **856 varlık, 0 hata** |
@@ -78,17 +78,19 @@ geçti ve gölgeler geldi (görüntünün ışığı %14,9 değişti).
 ## Performans
 
 Ekran kartı olmayan bir makinede kare hızı ölçmek anlamsız; onun yerine karttan bağımsız sayılar ölçüldü. Duran eşyaların
-bölge bölge birleştirilmesi çizim çağrısını azalttı; ayrıntılı yiyecek modelleri ve birleşik parçalar ise üçgen sayısını artırdı.
+bölge bölge birleştirilmesi çizim çağrısını azalttı. İlk hâli üçgen sayısını artırmıştı (gündüz caddesinde 882 bin); sade
+modellere geçiş uzaklıkları düzeltilip dükkânın içindeki eşya gölge haritasından çıkarılınca sayı eski düzeyine indi.
 
 | Sahne (orta kalite, 1280×720) | Çizim çağrısı, önce | Şimdi | Üçgen, önce | Şimdi |
 |---|---|---|---|---|
-| Cadde, gündüz | 1.213 | **749** | 594 bin | 882 bin |
-| Cadde, yağmurlu (en ağır) | 1.505 | **1.030** | 1.150 bin | 1.568 bin |
-| Dükkânın içi | 1.252 | **572** | 379 bin | 777 bin |
-| Tezgâh, dürüm hazırlama | 717 | **395** | 502 bin | 858 bin |
+| Cadde, gündüz | 1.213 | **741** | 594 bin | 592 bin |
+| Cadde, yağmurlu (en ağır) | 1.505 | **1.026** | 1.150 bin | 1.024 bin |
+| Dükkânın içi | 1.252 | **570** | 379 bin | 353 bin |
+| Tezgâh, dürüm hazırlama | 717 | **336** | 502 bin | 560 bin |
 
-Örtme elemesi açıkken dükkânın içinde 733 yerine 592, gündüz caddesinde 891 yerine 826 çağrı var; gece caddesinde
-fark yok (882 ve 876).
+Sayılar sokaktan geçenlere göre her koşuda biraz değişir. Motor, örneklenerek çizilen eşyanın üçgenlerini saymaz; önceki
+sürümde böyle çizilen eşya daha çoktu, yani "önce" sütunu gerçekte olduğundan düşük görünüyor. Örtme elemesi dükkânın
+içinde 701 çağrıyı 585'e, gündüz caddesinde 827'yi 820'ye indiriyor.
 
 **Gerçek bir telefondaki kare hızı ölçülmedi.** Oyun kurallarının yükü önemsiz: öğle
 yoğunluğunda kare başına en kötü 0,006 ms (`performans` testleri, 2 çekirdekli bulut işlemcisi). Sanal telefonda ana
@@ -167,6 +169,10 @@ sahneyi mor gösteriyor. Aynı APK, aynı sanal telefonda lavapipe çizicisiyle 
 Bir başkası: sanal telefonda bazı tabelalar bulanık görünüyor. En olası neden, öykünücünün telefonların doğrudan okuduğu
 sıkıştırılmış dokuları (ASTC) açması: dokular dokuz kat yer kaplayınca motor onları küçültüyor. Aynı "Düşük" kalite
 öykünücü dışında çizildiğinde tabelalar okunuyor; gerçek telefonda denenmedi.
+
+Son turda bulunup düzeltilenler: üçüncü ve dördüncü müşteri yükseltmeden önce görünmez bar taburelerine oturuyordu; malzemesi
+biten satır çalışan aşçıyı kilitliyordu; mola ekranında kapatılan oyun kaydedilmiyordu; yüklenen kayıttaki yarım tabak boş
+görünüyordu; kalite yükseltilince kişi havuzu büyümüyordu. İlk ikisi için çekirdek testi eklendi.
 
 ## Sınanmayanlar ve bilinen eksikler
 

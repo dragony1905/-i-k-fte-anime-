@@ -38,7 +38,7 @@ tıkla, Mac ve Linux'ta `python3 sunucu.py` çalıştır; oyun Chrome ya da Edge
 - Mahallenin dışına çıkılamıyor, komşu dükkânların kapılarından içeri geçilemiyor.
 - Çiğ köftenin bulguru modelde görünüyor; buhar, uçuşan taç yaprağı, yağmur sıçraması ve sokakta dökülmüş yapraklar var.
 - Dükkânın içi ve gece caddesi önceden hesaplanmış, bir kez sekmiş ışıkla aydınlanıyor; gökyüzünün rengi güneşin açısından geliyor.
-- Çizim çağrısı gündüz caddesinde 1.213'ten 749'a, dükkânın içinde 1.252'den 572'ye indi
+- Çizim çağrısı gündüz caddesinde 1.213'ten 741'e, dükkânın içinde 1.252'den 570'e indi
   ([ölçümler](Docs/TEST_RAPORU.md#performans)).
 - Yağmur, rüzgâr ve dolap sesi dosyadan çalınmıyor, oyun sırasında üretiliyor.
 - Yeni ana karakter: proje sahibinin çizimi Blender'da baştan modellendi (yüz, tutam tutam saç, kıyafet, eller, 10 ifade).
