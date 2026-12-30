@@ -100,6 +100,7 @@ dörtte üçünde 16 ve üstü. İlk müşteri en geç 49 oyun dakikasında, yan
 | Oyundan ana menüye dönünce dükkânın, yağmurun ve sokağın sesi arkada kalıyordu | kod incelemesi | menüde yalnızca müzik çalıyor |
 | Kalite "Düşük"ten yükseltilince binalar gölgesiz kalıyordu | gölge testi | motorun sakladığı çizim komutları yeniden üretiliyor |
 | Alacakaranlıkta güneş tam sönünce motor bütün çizim komutlarını baştan üretiyordu (telefonda takılma yapabilirdi) | kod incelemesi | ışık görünmeyecek kadar kısık kalıyor, sıfıra inmiyor |
+| Eteğin pile çizgilerinde uzaktan ve "Düşük" kalitede kırmızı noktalar vardı | sanal telefonun görüntüsü | kıyafet dokusunda parçaların arası açıldı |
 | Sinematikte ve kuş bakışında gölge yoktu | oyun içi görüntü | kamera yükselince gölge haritası 2,5 kat uzağa uzanıyor |
 | Zıplarken karakterin ayak ucu yerde kayıyordu (kare başına 9,9 mm) | animasyon denetimi | klip düzeltildi, kayma 0,7 mm |
 | Gölge haritası için yazılan bir ayar motorun bu sürümünde yoktu, etkisizdi | motor kaynağı | kademe ve çözünürlük kalite düzeylerine taşındı |
