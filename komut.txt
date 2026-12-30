@@ -217,3 +217,9 @@
 217 tap 1115 655
 218 wait 3
 219 shot 44_kagit
+220 tap 1227 47
+221 wait 3
+222 shot 45_cikis
+223 tap 1167 55
+224 wait 4
+225 shot 46_telefon
