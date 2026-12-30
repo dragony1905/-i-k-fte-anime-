@@ -1,0 +1,50 @@
+name: UE5 Windows exe
+
+# 1) Windows makinesi: önbellekteki motor parçalarıyla oyunun .exe dosyasını bağlar.
+# 2) Linux makinesi: içeriği pişirir, .exe ile birleştirip ZIP yapar, "gelisim" yayınına koyar.
+# 3) Windows makinesi: ZIP'i indirir, oyunu gerçekten açar ve oynatır. (deneme 1)
+on:
+  workflow_dispatch:
+    inputs:
+      asama: { description: 'hepsi | bagla | dene', default: hepsi }
+
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: ue5-exe
+  cancel-in-progress: true
+env:
+  SURUM: p1
+  PYTHONUTF8: '1'
+
+jobs:
+  bagla:
+    if: inputs.asama != 'dene'
+    runs-on: windows-2022
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/cache/restore@v4
+        with: { path: C:/tmp/parca/hedef-0.tar, key: "ue59-win-${{ env.SURUM }}-0", fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v4
+        with: { path: C:/tmp/parca/hedef-1.tar, key: "ue59-win-${{ env.SURUM }}-1", fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v4
+        with: { path: C:/tmp/parca/hedef-2.tar, key: "ue59-win-${{ env.SURUM }}-2", fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v4
+        with: { path: C:/tmp/parca/hedef-3.tar, key: "ue59-win-${{ env.SURUM }}-3", fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v4
+        with: { path: C:/tmp/parca/hedef-4.tar, key: "ue59-win-${{ env.SURUM }}-4", fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v4
+        with: { path: C:/tmp/parca/hedef-5.tar, key: "ue59-win-${{ env.SURUM }}-5", fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v4
+        with: { path: C:/tmp/parca/hedef-6.tar, key: "ue59-win-${{ env.SURUM }}-6", fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v4
+        with: { path: C:/tmp/parca/hedef-7.tar, key: "ue59-win-${{ env.SURUM }}-7", fail-on-cache-miss: true }
+      - name: Unreal'ı hazırla
+        run: python Tools/UE/ci/win.py hazirla
+      - name: Bağla
+        run: python Tools/UE/ci/win.py bagla C:/tmp/parca
+      # Bağlanmış oyun (motor kaynağı ya da nesne dosyası değil); içerik makinesi önbellekten alır
+      - uses: actions/cache/save@v4
+        with: { path: win_cikti, key: "win-exe-${{ github.run_id }}", enableCrossOsArchive: true }

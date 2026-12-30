@@ -127,6 +127,14 @@ def bagla(yer):
         ubt([*HEDEF, PR, "-NoDebugInfo", "-NoLink", "-Module=" + M], T + "/tamam.log"); sahte(); os.path.exists(E) and os.remove(E)
     ubt([*HEDEF, PR, "-NoDebugInfo"], T + "/bagla.log"); tail(T + "/bagla.log", 6)
     for p in glob.glob(W + "/Binaries/Win64/*"): say(p, os.path.getsize(p) >> 20, "MB")
+    # Dağıtılacaklar: .exe, yapı makbuzundaki Win64 kitaplıkları ve makbuzun kendisi (içerik listesi Linux'ta kullanılır)
+    import json
+    C = W + "/win_cikti"; shutil.rmtree(C, ignore_errors=True); os.makedirs(C + "/dosya")
+    M = glob.glob(W + "/Binaries/Win64/*.target")[0]; shutil.copy(M, C + "/oyun.target"); R = json.load(open(M, encoding="utf-8-sig"))
+    ac = lambda x: x.replace("$(EngineDir)", UE + "/Engine").replace("$(ProjectDir)", W)
+    for x in [y["Path"] for y in R["BuildProducts"]] + [y["Path"] for y in R["RuntimeDependencies"]]:
+        if not x.lower().endswith((".exe", ".dll")) or "ShaderConductor" in x or not os.path.exists(ac(x)): continue
+        h = C + "/dosya/" + x.replace("$(EngineDir)", "Engine").replace("$(ProjectDir)", "CigKofteciSimulator"); os.makedirs(os.path.dirname(h), exist_ok=True); shutil.copy(ac(x), h); say(x, os.path.getsize(h) >> 10, "KB")
 
 
 dict(hazirla=hazirla, parca=parca, bagla=bagla)[sys.argv[1]](*sys.argv[2:])
