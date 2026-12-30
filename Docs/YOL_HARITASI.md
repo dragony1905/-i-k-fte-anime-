@@ -28,7 +28,7 @@ boyuta göre. Şehri büyütmeden önce haritanın bölgelere ayrılıp uzaktaki
 | 8 | Oturma ve kalkma | komşular banktan 40-65 cm uzakta, havada oturuyordu | tamam: herkes gerçek oturağa oturur, kalkınca oturmadan önceki boş yere döner |
 | 9 | Kedi sevme | hareket geneldi, el kediye değmiyordu | tamam: çömelip sırtını okşar (avuç en yakın 2,3 cm), kedi gözünü kapatıp sürtünür |
 | 10 | Çarpışma | harita sınırı ve komşu kapıları kapalıydı | tamam: çarpışma kutuları modellerle karşılaştırıldı, kamera 56 bakışta duvara girmedi. Dükkânın kendi kapısı bilerek çarpışmasız |
-| **3** | **Yeni hazırlama tezgâhı** | malzeme alttaki düğmelerden seçiliyor | yapılacak: kaba dokun, 1/2/3 dokunuş az/orta/çok |
+| **3** | **Yeni hazırlama tezgâhı** | malzeme alttaki düğmelerden seçiliyordu | sınanıyor: kaba dokun, 1/2/3 dokunuş az/orta/çok |
 | **4** | **İnsanlar ve dükkânlar** | | |
 | 11 | Yoğunluk ve doğma | kişiler kapı ve harita ucundan çıkıyor | denetlenecek |
 | 12 | İletişim | tek "Konuş" seçeneği | yapılacak |

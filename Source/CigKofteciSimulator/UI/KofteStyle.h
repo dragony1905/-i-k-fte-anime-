@@ -86,7 +86,7 @@ public:
 		SLATE_ATTRIBUTE(FLinearColor, Color)
 	SLATE_END_ARGS()
 	void Construct(const FArguments& A) { Filled = A._Filled; Ring = A._Ring; Color = A._Color; }
-	virtual FVector2D ComputeDesiredSize(float) const override { return FVector2D(15, 15); }
+	virtual FVector2D ComputeDesiredSize(float) const override { return FVector2D(18, 18); }
 	virtual int32 OnPaint(const FPaintArgs& Args, const FGeometry& G, const FSlateRect& Clip, FSlateWindowElementList& Out, int32 Layer, const FWidgetStyle& Style, bool bEnabled) const override;
 
 private:

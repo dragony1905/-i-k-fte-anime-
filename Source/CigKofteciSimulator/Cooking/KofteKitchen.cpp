@@ -51,7 +51,7 @@ EKofteTool ToolFor(EIngredient W)
 	}
 }
 // Şişelerin tezgâhtaki yeri (tahta uzayı, cm): elde değilken burada durur
-const FVector BottleHome[2] = {FVector(9.0, -50.0, -2.8), FVector(9.0, -62.0, -2.8)};
+const FVector BottleHome[2] = {FVector(9.0, -49.0, -2.8), FVector(9.0, -67.0, -2.8)};
 const EKofteTool BottleTool[2] = {EKofteTool::Pomegranate, EKofteTool::HotSauce};
 constexpr float ReachT = 0.17f, GrabT = 0.10f, CarryT = 0.19f, SweepT = 0.40f; // bir dokunuşun evreleri, sn
 constexpr int32 NumDrops = 9;
@@ -176,7 +176,7 @@ void AKofteKitchen::FindSpots(const AKofteShop* Shop)
 		for (FSpot& S : SpotList) if (S.Kind == ESpot::Tray && S.What == static_cast<EIngredient>(W) && (!Best || FMath::Abs(S.At.Y) < FMath::Abs(Best->At.Y) - 0.5)) Best = &S;
 		if (!Best) continue;
 		Best->bLabel = true;
-		Best->LabelAt = FVector(Best->At.X - 17.5, Best->At.Y, -2.0);
+		Best->LabelAt = FVector(Best->At.X - 11.0, Best->At.Y, -2.0);
 		for (const FSpot& S : SpotList) if (&S != Best && S.What == Best->What && S.Kind == ESpot::Tray && FMath::Abs(S.At.Y - Best->At.Y) < 22.0) { Best->LabelAt.Y = (S.At.Y + Best->At.Y) * 0.5; break; }
 	}
 }
@@ -253,8 +253,10 @@ void AKofteKitchen::StepToss(float Dt)
 	if (!T.bReady)
 	{
 		T.bReady = true;
+		float Falling = 0.0f; // önceki dokunuştan hâlâ havada olan da sayılır
+		for (const FFlying& F : Flying) if (F.What == T.What) Falling += F.Grams;
 		if (T.What == EIngredient::Chips) T.Drops.Add({FVec2(0, 0), 1.0f});
-		else for (const FPortionDrop& D : PortionDrops(T.What, PortionGrams(T.What, T.To, Product) - Grams(T.What), (TossSide++ % 2) != 0, S.Rng)) T.Drops.Add(D);
+		else for (const FPortionDrop& D : PortionDrops(T.What, PortionGrams(T.What, T.To, Product) - Grams(T.What) - Falling, (TossSide++ % 2) != 0, S.Rng)) T.Drops.Add(D);
 		SetTool(ToolFor(T.What));
 	}
 	T.Age += Dt * (1.0f + 0.55f * static_cast<float>(FMath::Min(4, Tosses.Num() - 1))); // art arda dokunuşta el hızlanır

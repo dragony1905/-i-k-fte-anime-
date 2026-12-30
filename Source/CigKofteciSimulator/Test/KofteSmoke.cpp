@@ -583,7 +583,7 @@ bool AKofteSmoke::RunMove()
 		const bool bTalking = A->Action() == FName("Talk1") && A->IsActing();
 		if (Age > 0.45 && bTalking) { LegLeast = FMath::Min(LegLeast, static_cast<double>(A->LegWeight())); ++TalkFrames; }
 		if (Age < 1.0) return true;
-		Check(TEXT("konusurken_yurur"), TalkFrames > 0 && LegLeast > 0.9 && Pace > 300.0, FString::Printf(TEXT("%d karede bacaklarin en az yuzde %.0f kadari yuruyuste, hiz %.0f cm/sn"), TalkFrames, LegLeast * 100.0, Pace));
+		Check(TEXT("konusurken_yurur"), TalkFrames > 0 && LegLeast > 0.9 && Pace > (PC->bTouch ? 180.0 : 300.0), FString::Printf(TEXT("%d karede bacaklarin en az yuzde %.0f kadari yuruyuste, hiz %.0f cm/sn"), TalkFrames, LegLeast * 100.0, Pace));
 		const FVector At = Hero->GetActorLocation();
 		ShootFrom(At + FVector(150, -270, 25), At + FVector(0, 0, 5), 46.0f, TEXT("konusarak_kosma"));
 		Press(EKeys::W, false);

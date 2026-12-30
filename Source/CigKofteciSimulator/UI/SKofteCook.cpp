@@ -234,7 +234,7 @@ TSharedRef<SWidget> SKofteCook::Labels()
 				{
 					const FKoftePalette& P = Ui::Colors();
 					const int32 Has = PC.IsValid() && PC->Kitchen() ? PC->Kitchen()->Level(W) : 0, Want = WantedLevel(W);
-					return Has > Want ? P.Bad : Has == Want ? P.Good : P.Accent; // fazla: kırmızı, tam: yeşil, eksik: vurgu rengi
+					return Has > Want ? P.Bad : Has == Want ? P.Good : P.Warn; // fazla: kırmızı, tam: yeşil, eksik: sarı
 				})
 			];
 		Marks->AddSlot().Position(TAttribute<FVector2D>::CreateLambda([this, W, Size]() { return SpotAt(W) - FVector2D(Size.X * 0.5, 0); })).Size(Size)
