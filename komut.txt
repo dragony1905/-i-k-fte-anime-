@@ -3,3 +3,6 @@
 3 tap 300 523
 4 wait 4
 5 shot 02_ayarlar
+6 tap 526 446
+7 wait 15
+8 shot 03_bekle
