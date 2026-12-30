@@ -43,6 +43,7 @@ private:
 	int32 TryVisit = -1, TryAge = 0, TryTray = 0, HeldFrames = 0;
 	bool bTryRight = false, bSat = false, bRising = false;
 	int32 Side = 0, SideAge = 0, SideId = -1;
+	TArray<int32> SideTried;            // sohbet denemesinde yanına gidilen ama bir karede uzaklaşan komşular
 	double SideBegan = 0.0;
 	FString TrySeen;
 	FKey Held;

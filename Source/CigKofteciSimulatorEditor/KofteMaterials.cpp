@@ -466,12 +466,12 @@ c *= Tone.rgb;
 float amb_ = dot(Horizon.rgb, 0.3333);
 float3 v = normalize(Cam - WP);
 float rim = pow(1.0 - saturate(dot(v, WN)), 3.2);
-Glow = c * (float3(1.0, 0.90, 0.80) * amb_ * 0.30 * lerp(sky_, 1.0, 0.25 * (1.0 - rin_)) + fill_ * 0.9 + 0.012) + (Horizon.rgb * 0.10 * sky_ + fill_ * 0.18 + SunC.rgb * 0.10 * saturate(dot(WN, SunD.xyz) + 0.35) * sky_) * rim;
+Glow = c * (float3(1.0, 0.92, 0.86) * amb_ * 0.30 * Fill * lerp(sky_, 1.0, 0.25 * (1.0 - rin_)) + fill_ * 0.9 + 0.012) + (Horizon.rgb * 0.10 * sky_ + fill_ * 0.18 + SunC.rgb * 0.10 * saturate(dot(WN, SunD.xyz) + 0.35) * sky_) * rim;
 Ao = sky_;
 return c;)");
 	UMaterialExpression* Pn = G.Node<UMaterialExpressionPixelNormalWS>();
 	TArray<FIn> In = RoomInputs(G, VolSky, VolLamp, Wp, Pn);
-	In.Append({{"Cam", G.Node<UMaterialExpressionCameraPositionWS>()}, {"WN", Pn}, {"Tone", G.Vector(TEXT("Tone"), FLinearColor(0.84f, 0.80f, 0.78f))}, {"Horizon", G.World(TEXT("Horizon"))}, {"SunC", G.World(TEXT("SunColor"))}, {"SunD", G.World(TEXT("SunDir"))}});
+	In.Append({{"Cam", G.Node<UMaterialExpressionCameraPositionWS>()}, {"WN", Pn}, {"Tone", G.Vector(TEXT("Tone"), FLinearColor(0.84f, 0.80f, 0.78f))}, {"Horizon", G.World(TEXT("Horizon"))}, {"SunC", G.World(TEXT("SunColor"))}, {"SunD", G.World(TEXT("SunDir"))}, {"Fill", G.Scalar(TEXT("Fill"), 1.0f)}});
 	UMaterialExpression* E;
 	if (bFace)
 	{
@@ -683,8 +683,10 @@ UMaterialInterface* FKofteMaterials::Character(const FString& Slot)
 	Short.RemoveFromStart(TEXT("M_"));
 	const bool bFace = Short.EndsWith(TEXT("_Face"));
 	UMaterialInstanceConstant* I = NewInstance(Slot, bFace ? Masters[TEXT("Face")] : Masters[TEXT("Skin")], Made);
-	if (Short.Contains(TEXT("Hair"))) ULib::SetMaterialInstanceScalarParameterValue(I, "Spec", 0.20f); // gökyüzü saçın üstünde gri leke gibi parlamasın
-	if (Short.StartsWith(TEXT("Player_"))) ULib::SetMaterialInstanceVectorParameterValue(I, "Tone", FLinearColor(0.93f, 0.90f, 0.89f)); // ana karakterin renkleri tasarımından ölçüldü
+	const bool bHero = Short.StartsWith(TEXT("Player_")), bHair = Short.Contains(TEXT("Hair"));
+	if (bHair) ULib::SetMaterialInstanceScalarParameterValue(I, "Spec", 0.20f); // gökyüzü saçın üstünde gri leke gibi parlamasın
+	if (bHair || bHero) ULib::SetMaterialInstanceScalarParameterValue(I, "Fill", bHair ? 3.0f : 1.5f); // gölgede koyu saç siyaha, yüz kahverengiye kaçmasın
+	if (bHero) ULib::SetMaterialInstanceVectorParameterValue(I, "Tone", FLinearColor(0.93f, 0.90f, 0.89f)); // ana karakterin renkleri tasarımından ölçüldü
 	auto Set = [I](const TCHAR* Param, const FString& Tex) { if (UTexture2D* T = KofteImport::Texture(Tex)) { ULib::SetMaterialInstanceTextureParameterValue(I, Param, T); return true; } return false; };
 	if (bFace)
 	{

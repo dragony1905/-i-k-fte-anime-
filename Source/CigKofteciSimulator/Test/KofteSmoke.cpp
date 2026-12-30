@@ -420,8 +420,15 @@ bool AKofteSmoke::RunSide()
 		if (Use == EKofteUse::Cat) { SideId = Crowd->NearestCat(Hero->GetActorLocation(), 1.0e6f, Goal); Z = Goal.Z + 84.0; }
 		else if (Use == EKofteUse::Talk)
 		{
-			for (const AKoftePerson* P : Crowd->People())
-				if (SideId < 0 && P && P->Key >= 0 && P->Key < AKofteCrowd::StaffKey && S.Town.Residents[static_cast<size_t>(P->Key)].State != EAgentState::InShop) SideId = P->Key;
+			// Duran en yakın komşu; hepsi yürüyorsa en yakını. (Yavaş aygıtta bir kare bir saniyeyi bulur, yürüyen kişi o arada menzilden çıkar.)
+			double Best = 1.0e9;
+			if (SideId < 0) for (const AKoftePerson* P : Crowd->People())
+			{
+				if (!P || P->Key < 0 || P->Key >= AKofteCrowd::StaffKey || SideTried.Contains(P->Key)) continue;
+				const FResident& R = S.Town.Residents[static_cast<size_t>(P->Key)];
+				const double Cost = FVector::Dist2D(P->GetActorLocation(), Hero->GetActorLocation()) + (R.Body.IsMoving() ? 1.0e6 : 0.0);
+				if (R.State != EAgentState::InShop && Cost < Best) { Best = Cost; SideId = P->Key; }
+			}
 			if (const AKoftePerson* P = SideId >= 0 ? Crowd->Find(SideId) : nullptr) { Goal = P->GetActorLocation(); Z = Goal.Z + 4.0; }
 			Gap = 110.0;
 		}
@@ -442,6 +449,8 @@ bool AKofteSmoke::RunSide()
 		const int32 I = L.IndexOfByPredicate([Use](const FKofteTarget& T) { return T.Use == Use; });
 		TrySeen = I != INDEX_NONE ? FString::Printf(TEXT("%s (%d. oneri)"), *L[I].Title.ToString(), I + 1) : L.Num() ? TEXT("yerine: ") + L[0].Title.ToString() : FString(TEXT("oneri yok"));
 		bTryRight = I == 0 || (I == 1 && Use != EKofteUse::Clean); // basılı tutma yalnızca ilk öneride
+		if (Use == EKofteUse::Talk && !bTryRight && SideTried.Num() < 4) { SideTried.Add(SideId); SideAge = 0; return true; } // uzaklaştı: bir başkasını dene
+		if (SideTried.Num()) TrySeen += FString::Printf(TEXT(", %d. kiside"), SideTried.Num() + 1);
 		if (bTryRight) Tap(I == 0 ? EKeys::E : EKeys::R);
 		if (Use == EKofteUse::Clean) HeldFrames = 100000; // iş bitene kadar basılı
 		SideBegan = Now;
@@ -465,6 +474,7 @@ bool AKofteSmoke::RunSide()
 		if (HeldFrames > 2) HeldFrames = 1;
 		++Side;
 		SideAge = 0;
+		SideTried.Reset();
 	}
 	return true;
 }
