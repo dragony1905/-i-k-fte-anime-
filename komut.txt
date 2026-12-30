@@ -29,3 +29,14 @@
 29 tap 1003 463
 30 wait 3
 31 shot 09_geri
+32 tap 1040 472
+33 tap 1040 516
+34 wait 3
+35 shot 10_ayar_duzelt
+36 tap 984 632
+37 wait 4
+38 tap 300 466
+39 wait 20
+40 shot 11_yeni_oyun
+41 wait 20
+42 shot 12_yeni_oyun_2
