@@ -1,5 +1,6 @@
 #include "Test/KofteSmoke.h"
 #include "Core/KofteAssets.h"
+#include "Core/KofteGameMode.h"
 #include "Core/KofteGameSubsystem.h"
 #include "Core/KofteUserSettings.h"
 #include "Cooking/KofteKitchen.h"
@@ -340,6 +341,82 @@ bool AKofteSmoke::RunTry()
 	return true;
 }
 
+// Sabahın ilk dakikaları, sokakta ve dükkânda yapılan küçük işler. Hedef yürüyor olabilir: tuşa basılana kadar her karede yanına konur.
+bool AKofteSmoke::RunSide()
+{
+	static const TCHAR* Names[] = {TEXT("kedi_tusu"), TEXT("sohbet_tusu"), TEXT("otur_tusu"), TEXT("temizlik_tusu")};
+	static const EKofteUse Want[] = {EKofteUse::Cat, EKofteUse::Talk, EKofteUse::Sit, EKofteUse::Clean};
+	AKofteController* PC = Cast<AKofteController>(GetWorld()->GetFirstPlayerController());
+	const AKofteShop* Shop = FindOne<AKofteShop>(GetWorld());
+	const AKofteCrowd* Crowd = FindOne<AKofteCrowd>(GetWorld());
+	AKofteCharacter* Hero = PC ? PC->Hero() : nullptr;
+	FGameSim& S = UKofteGameSubsystem::Get(this)->Sim();
+	if (Side >= static_cast<int32>(UE_ARRAY_COUNT(Want)) || !Hero || !Shop || !Crowd) return false;
+	const EKofteUse Use = Want[Side];
+	const double Now = GetWorld()->GetTimeSeconds();
+	++SideAge;
+	if (SideAge == 1)
+	{
+		SideId = -1;
+		bSat = bRising = false;
+		if (Use == EKofteUse::Clean) S.Shop.Cleanliness = 0.5f;
+	}
+	if (SideAge <= 12)
+	{
+		FVector Goal = FVector::ZeroVector, Away(1, 0, 0);
+		double Gap = 80.0, Z = Hero->GetActorLocation().Z;
+		if (Use == EKofteUse::Cat) { SideId = Crowd->NearestCat(Hero->GetActorLocation(), 1.0e6f, Goal); Z = Goal.Z + 84.0; }
+		else if (Use == EKofteUse::Talk)
+		{
+			for (const AKoftePerson* P : Crowd->People())
+				if (SideId < 0 && P && P->Key >= 0 && P->Key < AKofteCrowd::StaffKey && S.Town.Residents[static_cast<size_t>(P->Key)].State != EAgentState::InShop) SideId = P->Key;
+			if (const AKoftePerson* P = SideId >= 0 ? Crowd->Find(SideId) : nullptr) { Goal = P->GetActorLocation(); Z = Goal.Z + 4.0; }
+			Gap = 110.0;
+		}
+		else if (Use == EKofteUse::Sit && Shop->GetLayout().Seats.Num())
+		{
+			Goal = Shop->GetLayout().Seats[0].Pos;
+			Away = (KofteUE::ToUE(FVec2(-1.0f, 8.6f), 1.0) - Goal).GetSafeNormal2D();
+			Gap = 62.0;
+			Z = Goal.Z + 84.0;
+		}
+		else if (const FKoftePoint* P = Shop->GetLayout().Point(TEXT("sink"))) { Goal = P->Target; Away = (P->Stand - P->Target).GetSafeNormal2D(); Gap = FVector::Dist2D(P->Stand, P->Target); Z = P->Stand.Z + 84.0; }
+		const FVector At(Goal.X + Away.X * Gap, Goal.Y + Away.Y * Gap, Z);
+		const FRotator To(0, (-Away).Rotation().Yaw, 0);
+		Hero->SetActorLocationAndRotation(At, To, false, nullptr, ETeleportType::TeleportPhysics);
+		PC->SetControlRotation(FRotator(-12, To.Yaw, 0));
+		if (SideAge < 12) return true;
+		const TArray<FKofteTarget>& L = PC->Interaction()->Targets();
+		const int32 I = L.IndexOfByPredicate([Use](const FKofteTarget& T) { return T.Use == Use; });
+		TrySeen = I != INDEX_NONE ? FString::Printf(TEXT("%s (%d. oneri)"), *L[I].Title.ToString(), I + 1) : L.Num() ? TEXT("yerine: ") + L[0].Title.ToString() : FString(TEXT("oneri yok"));
+		bTryRight = I == 0 || (I == 1 && Use != EKofteUse::Clean); // basılı tutma yalnızca ilk öneride
+		if (bTryRight) Tap(I == 0 ? EKeys::E : EKeys::R);
+		if (Use == EKofteUse::Clean) HeldFrames = 100000; // iş bitene kadar basılı
+		SideBegan = Now;
+		return true;
+	}
+	bool bDone = false;
+	switch (Use)
+	{
+	case EKofteUse::Cat: bDone = Crowd->CatJoy(SideId) > 0.0f; break;
+	case EKofteUse::Talk: bDone = PC->GetToasts().ContainsByPredicate([](const FKofteToast& T) { return T.Icon == "sohbet"; }); break;
+	case EKofteUse::Sit:
+		if (!bSat && Hero->Stance() == EKofteStance::Seated) { bSat = true; SideBegan = Now; }
+		if (bSat && !bRising && Now - SideBegan > 1.6) { bRising = true; Tap(EKeys::W); } // yürümek isteyince kalkar
+		bDone = bRising && Hero->Stance() == EKofteStance::Free;
+		break;
+	default: bDone = S.Shop.Cleanliness > 0.55f; break;
+	}
+	if (bDone || !bTryRight || (SideAge > 30 && Now - SideBegan > 9.0))
+	{
+		Check(Names[Side], bTryRight && bDone, TrySeen + (bDone || !bTryRight ? TEXT("") : TEXT("; tus ise yaramadi")));
+		if (HeldFrames > 2) HeldFrames = 1;
+		++Side;
+		SideAge = 0;
+	}
+	return true;
+}
+
 void AKofteSmoke::Tick(float Dt)
 {
 	Super::Tick(Dt);
@@ -506,7 +583,13 @@ void AKofteSmoke::Tick(float Dt)
 			Check(TEXT("kalabalik"), Crowd->People().Num() > 3, FString::Printf(TEXT("%d aktor, %d etkin"), Crowd->People().Num(), Alive));
 			Next(10);
 		}
-		else if (K == 17) // yakın plan: yüz, saç, kumaş
+		else if (K == 17)
+		{
+			if (RunSide()) return;
+			if (AKofteCharacter* Hero = PC->Hero()) Hero->SetActorTransform(AKofteGameMode::HomeTransform(), false, nullptr, ETeleportType::ResetPhysics);
+			Next(10);
+		}
+		else if (K == 18) // yakın plan: yüz, saç, kumaş
 		{
 			Sky->Freeze(10.2f, 0.3f, 0.0f);
 			const APawn* Me = PC->GetPawn();
@@ -515,8 +598,8 @@ void AKofteSmoke::Tick(float Dt)
 			PC->SetViewTarget(Director);
 			Next(30);
 		}
-		else if (K == 18) { Shoot(TEXT("oyuncu_yakin")); Next(4); }
-		else if (K == 19) // telefonda görünecek dokunmatik düzen
+		else if (K == 19) { Shoot(TEXT("oyuncu_yakin")); Next(4); }
+		else if (K == 20) // telefonda görünecek dokunmatik düzen
 		{
 			Director->Release();
 			Sky->Unfreeze();
@@ -524,28 +607,28 @@ void AKofteSmoke::Tick(float Dt)
 			PC->bTouch = true;
 			Next(24);
 		}
-		else if (K == 20) { Shoot(TEXT("dokunmatik")); Next(4); }
-		else if (K == 21) { PC->OpenKitchen(EKofteBoard::Wrap); PC->Kitchen()->LayLavash(); Next(24); }
-		else if (K == 22) { Shoot(TEXT("dokunmatik_tezgah")); Next(4); }
-		else if (K == 23) { PC->Kitchen()->Discard(); PC->SetMode(EKofteMode::Play); PC->SetMode(EKofteMode::Cine); Next(50); } // açılış sinematiği
-		else if (K == 24) { Shoot(TEXT("sinematik")); Next(4); }
-		else if (K == 25)
+		else if (K == 21) { Shoot(TEXT("dokunmatik")); Next(4); }
+		else if (K == 22) { PC->OpenKitchen(EKofteBoard::Wrap); PC->Kitchen()->LayLavash(); Next(24); }
+		else if (K == 23) { Shoot(TEXT("dokunmatik_tezgah")); Next(4); }
+		else if (K == 24) { PC->Kitchen()->Discard(); PC->SetMode(EKofteMode::Play); PC->SetMode(EKofteMode::Cine); Next(50); } // açılış sinematiği
+		else if (K == 25) { Shoot(TEXT("sinematik")); Next(4); }
+		else if (K == 26)
 		{
 			const bool bCine = PC->Mode() == EKofteMode::Cine;
 			PC->SkipCine();
 			Check(TEXT("sinematik"), bCine && PC->Mode() == EKofteMode::Play && PC->GetViewTarget() == PC->GetPawn());
 			Next(20);
 		}
-		else if (K == 26) // fotoğraf modu: serbest kamera gezer, arayüzsüz görüntü diske yazılır
+		else if (K == 27) // fotoğraf modu: serbest kamera gezer, arayüzsüz görüntü diske yazılır
 		{
 			PC->OpenPhoto();
 			for (int32 I = 0; I < 20; ++I) Director->PhotoMove(FVector2D(0.6, -0.4), 0.05f);
 			Director->PhotoLook(FVector2D(-16.0, 4.0));
 			Next(20);
 		}
-		else if (K == 27) { Shoot(TEXT("fotograf_modu")); PhotosBefore = CountPhotos(); Next(4); }
-		else if (K == 28) { PC->TakePhoto(); Next(30); }
-		else if (K == 29)
+		else if (K == 28) { Shoot(TEXT("fotograf_modu")); PhotosBefore = CountPhotos(); Next(4); }
+		else if (K == 29) { PC->TakePhoto(); Next(30); }
+		else if (K == 30)
 		{
 			const int32 After = CountPhotos();
 			Check(TEXT("fotograf_modu"), PC->Mode() == EKofteMode::Photo && After == PhotosBefore + 1, FString::Printf(TEXT("%d dosya"), After));

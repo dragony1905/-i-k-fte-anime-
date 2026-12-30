@@ -115,7 +115,7 @@ def fill():
     put("SM_Dishwasher", .48, 7.75, F + .092, 0, "upgrade:dishwasher1")
     put("SM_FridgeUpright", -4.00, 5.985, F)
     put("SM_KneaderMachine", -3.15, 5.98, F, 0, "upgrade:kneader1")
-    put("SM_WasteBin", 2.22, 5.74, F)
+    put("SM_WasteBin", 3.92, 5.72, F)  # köşede: kasanın arkasındaki yolu kapatmasın
     put("SM_ChiliString", -3.44, YL, F + 2.02)
     put("SM_NazarBead", -2.92, YL, F + 2.02)
 
@@ -228,7 +228,7 @@ POINTS = [
     pt("phone", "phone", (1.22, 5.30), 0, (1.22, 4.70, CT + .10), "tedarikçiyi arama"),
     pt("computer", "computer", (-3.55, 7.33), 0, (-3.55, 6.70, F + .88), "işletme ekranı"),
     pt("locker", "locker", (-3.30, 7.52), 180, (-3.40, 7.92, F + 1.2), "personel dolabı"),
-    pt("waste", "waste", (2.22, 5.22), 180, (2.22, 5.74, F + .6), "çöp"),
+    pt("waste", "waste", (3.48, 5.36), 180, (3.92, 5.72, F + .6), "çöp"),
     pt("door", "door", (0, .75), 0, (0, .125, F + 1.1), "giriş; AÇIK/KAPALI", radius=1.0),
 ]
 DOORS = [
