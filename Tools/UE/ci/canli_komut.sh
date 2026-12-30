@@ -18,13 +18,13 @@ if [ "$OZET" != "$(cat /tmp/aktarim_ozet 2>/dev/null)" ]; then
   echo "$OZET" > /tmp/aktarim_ozet; git rev-parse HEAD > /tmp/aktarim_commit
 fi
 # MOBIL=1 telefon çizicisi (tam gün), MASAUSTU=1 bilgisayar çizicisi (SM6, Lumen; işlemciyle çok yavaş, yalnızca iki görüntü; lavapipe bindless desteklemediği için yalnızca burada kapalı)
-MOBIL=1; MASAUSTU=1; ZIP=1; DUSUK=0
+MOBIL=1; MASAUSTU=0; ZIP=1; DUSUK=0
 # DUSUK=1 "Düşük" kalitede doku netliği: doku akışı açık, bir kez oyunun ayarıyla, bir kez motorun ilk değeriyle (Boost 0,3)
 if [ "$DUSUK" = 1 ]; then
   CVAR=r.TextureStreaming=1 Tools/UE/ci/oyun_dene.sh dusuk 0 1500 -FeatureLevelES31 -KofteKisa; echo "düşük rc=$?"
   CVAR=r.TextureStreaming=1,r.Streaming.Boost=0.3 Tools/UE/ci/oyun_dene.sh dusuk_eski 0 1500 -FeatureLevelES31 -KofteKisa; echo "düşük (eski) rc=$?"
 fi
-OYUN=0; [ "$MOBIL" = 1 ] && { CVAR="r.StaticMeshLODDistanceScale=1.4" Tools/UE/ci/oyun_dene.sh mobil 1 3600 -FeatureLevelES31; OYUN=$?; echo "deneme rc=$OYUN"; }
+OYUN=0; [ "$MOBIL" = 1 ] && { CVAR="r.StaticMeshLODDistanceScale=1.4,r.Shadow.LODDistanceFactor.CascadeScale=1.0" Tools/UE/ci/oyun_dene.sh mobil 1 3600 -FeatureLevelES31; OYUN=$?; echo "deneme rc=$OYUN"; }
 # ZIP=1 Unreal'da doğrudan açılabilen proje paketi, oyun testi geçtiyse yayına konur
 [ "$ZIP" = 1 ] && [ "$OYUN" = 0 ] && { Tools/UE/ci/proje_zip.sh; echo "proje zip rc=$?"; }
 if [ "$MASAUSTU" = 1 ]; then

@@ -180,7 +180,7 @@ TSharedRef<SWidget> SKofteCook::Scale()
 		auto Target = [this, I]() -> float
 		{
 			const FOrderLine* L = Wanted();
-			const FProductInfo& P = Info(L ? L->Product : OnPlate() ? EProduct::Portion : EProduct::Durum);
+			const FProductInfo& P = Info(L ? L->Product : OnPlate() ? (Sim() && Sim()->Plate.HasChips() ? EProduct::ChipsPlate : EProduct::Portion) : EProduct::Durum);
 			if (I == 0) return P.KofteGrams;
 			return ToppingTarget(I - 1, L ? L->Toppings[I - 1] : EAmount::Normal, P.ToppingScale);
 		};

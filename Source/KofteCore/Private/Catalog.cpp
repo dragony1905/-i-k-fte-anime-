@@ -36,9 +36,9 @@ constexpr FProductInfo Products[NumProducts] = {
 	{"gazoz", "Gazoz", "ガゾズ", EItemKind::Drink, 280, 2, 0.60f, 0.0f, 0.0f, EIngredient::Gazoz},
 	{"water", "Su", "お水", EItemKind::Drink, 130, 1, 0.35f, 0.0f, 0.0f, EIngredient::Water},
 	{"tea", "Çay", "チャイ", EItemKind::Drink, 180, 2, 0.70f, 0.0f, 0.0f, EIngredient::Tea},
-	{"chips_plate", "Cipsli çiğ köfte", "チーキョフテ＆チップス", EItemKind::Plate, 1180, 1, 0.55f, 120.0f, 1.0f, EIngredient::Chips},
+	{"chips_plate", "Cipsli çiğ köfte", "チーキョフテ・チップス", EItemKind::Plate, 1180, 1, 0.55f, 120.0f, 1.0f, EIngredient::Chips},
 	{"gummies", "Jelibon", "グミ", EItemKind::Drink, 200, 1, 0.45f, 0.0f, 0.0f, EIngredient::Gummies},
-	{"sushi", "Suşi", "お寿司", EItemKind::Drink, 680, 1, 0.40f, 0.0f, 0.0f, EIngredient::SushiBox},
+	{"sushi", "Suşi", "スシ", EItemKind::Drink, 680, 1, 0.40f, 0.0f, 0.0f, EIngredient::SushiBox},
 };
 
 constexpr FSupplierInfo Suppliers[NumSuppliers] = {

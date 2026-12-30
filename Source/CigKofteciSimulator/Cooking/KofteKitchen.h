@@ -66,6 +66,9 @@ private:
 	void Drop(Kofte::EIngredient What, const FVector2D& At, float Rate, float Dt, bool bLiquid);
 	void Rebuild();
 	void PlaceBits();
+	void BuildChipRing();
+	void LayPiece(int32 Index, float Grip);
+	void Sync();
 	void Report(Kofte::ECookResult R);
 	void Present(FName Mesh);
 	void Upload(UProceduralMeshComponent* Mesh, const Kofte::FMeshBuffers& B, bool& bCreated) const;

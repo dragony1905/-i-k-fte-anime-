@@ -7,7 +7,7 @@ namespace
 {
 constexpr float FixedStep = 0.1f;
 constexpr float OpenFrom = 8.0f, CloseAt = 22.0f;
-constexpr int32_t SeatOrder[7] = {0, 1, 4, 5, 2, 3, 6}; // önce T1 ve iki bar, sonra T2, en son B3
+constexpr int32_t SeatOrder[7] = {0, 1, 2, 3, 4, 5, 6}; // plan sırası: önce iki masa, bar tabureleri yükseltmeyle gelir
 constexpr FVec2 DoorIn(0.0f, 0.45f), DoorOut(0.0f, -0.8f), Hall(0.2f, 1.45f), PaySpot(0.7f, 3.40f);
 constexpr FVec2 WaitSpots[4] = {{-0.4f, 3.45f}, {-1.15f, 3.45f}, {-0.35f, 2.75f}, {-1.1f, 2.75f}};
 constexpr int32_t LevelXp[10] = {0, 260, 800, 1700, 3000, 4600, 6500, 8700, 11200, 14000};
@@ -592,7 +592,7 @@ void FGameSim::ApplyDelivery(FVisit& V, FOrderLine& L, const FPreparedItem& Item
 	for (size_t I = 0; I < NumReasons; ++I) V.Reasons[I] = std::max(V.Reasons[I], S.Reasons[I]);
 	++Today.Items;
 	++Today.Sold[Idx(L.Product)];
-	if (Info(L.Product).Kind == EItemKind::Drink) ++Stats.Drinks;
+	if (Info(L.Product).Kind == EItemKind::Drink) { if (L.Product != EProduct::Gummies && L.Product != EProduct::Sushi) ++Stats.Drinks; } // jelibon ve suşi içecek görevine sayılmaz
 	else
 	{
 		if (Item.Kind == EItemKind::Wrap) ++Stats.Wraps;
@@ -1103,7 +1103,7 @@ void FGameSim::UpdateStaff(float Dt)
 			else if (V->State == EVisitState::Waiting)
 				for (FOrderLine& L : V->Order.Lines)
 				{
-					if (L.bDelivered) continue;
+					if (L.bDelivered || !CanOffer(L.Product)) continue; // malzemesi biten satır ötekileri bekletmez
 					bool bOk = false;
 					const FPreparedItem I = StaffItem(L, S.Care, bOk);
 					if (bOk) ApplyDelivery(*V, L, I);

@@ -228,8 +228,8 @@ void AKofteCharacter::UpdateTray()
 		static const FName Cup[8] = {FName("SM_AyranCup"), FName("SM_SalgamBottle"), FName("SM_GazozBottle"), FName("SM_WaterBottle"), FName("SM_TeaGlass"), FName("SM_PlateChips"), FName("SM_GummyBag"), FName("SM_SushiBox")};
 		const FName Item = P.Packaging == EPackaging::Takeaway ? FName("SM_TakeawayBag") : P.Kind == EItemKind::Wrap ? FName("SM_DurumPaper") : P.Kind == EItemKind::Plate && P.Drink != EProduct::ChipsPlate ? FName("SM_PlatePortion") : Cup[Idx(P.Drink) - Idx(EProduct::Ayran)];
 		TrayItems[I]->SetStaticMesh(Assets->Mesh(Item));
-		const float Scale = P.Kind == EItemKind::Plate || P.Packaging == EPackaging::Takeaway ? 0.7f : 0.92f;
-		TrayItems[I]->SetRelativeTransform(FTransform(FRotator(0, P.Kind == EItemKind::Wrap ? 90 : 0, 0), FVector(-12.0 + 12.0 * (I % 3), I < 3 ? -6.0 : 7.0, 1.6), FVector(Scale)));
+		const float Scale = P.Kind == EItemKind::Plate ? 0.52f : P.Packaging == EPackaging::Takeaway ? 0.7f : 0.92f;
+		TrayItems[I]->SetRelativeTransform(FTransform(FRotator(0, P.Kind == EItemKind::Wrap || P.Drink == EProduct::Sushi ? 90 : 0, 0), FVector(-12.0 + 12.0 * (I % 3), I < 3 ? -6.0 : 7.0, 1.6), FVector(Scale)));
 	}
 }
 

@@ -128,3 +128,63 @@ TEST(siparis, yeni_urunler_satiliyor)
 	CHECK_MSG(Sold[0] > 0 && Sold[1] > 0 && Sold[2] > 0, "cipsli %d, jelibon %d, susi %d", Sold[0], Sold[1], Sold[2]);
 	std::printf("    12 günde: cipsli %d, jelibon %d, suşi %d\n", Sold[0], Sold[1], Sold[2]);
 }
+
+static void AddWaiting(FGameSim& G, int Id, int Resident, std::initializer_list<EProduct> Products)
+{
+	FVisit V;
+	V.Id = Id;
+	V.Resident = Resident;
+	V.State = EVisitState::Waiting;
+	V.bDineIn = false;
+	V.Spot = 0;
+	V.Body.Pos = FVec2(-0.4f, 3.45f);
+	for (EProduct P : Products)
+	{
+		FOrderLine L;
+		L.Product = P;
+		L.Packaging = Info(P).Kind == EItemKind::Plate ? EPackaging::Plate : EPackaging::Takeaway;
+		V.Order.Lines.push_back(L);
+		V.Order.Total += Info(P).FairPrice;
+	}
+	G.Town.Residents[static_cast<size_t>(Resident)].State = EAgentState::InShop;
+	G.Visits.push_back(V);
+}
+
+// Biten cips, aynı siparişteki ayranı ve arkadaki müşteriyi bekletmesin
+TEST(siparis, asci_biten_malzemede_takilmaz)
+{
+	FGameSim G(7);
+	G.Tick(0.1f);
+	G.Clock.Minute = 600;
+	G.OpenShop();
+	FStaff Cook;
+	Cook.Role = EStaffRole::Cook;
+	Cook.Speed = 0.9f;
+	G.Staff.push_back(Cook);
+	G.Stock.Take(EIngredient::Chips, 100.0f);
+	AddWaiting(G, 900, 1, {EProduct::ChipsPlate, EProduct::Ayran});
+	AddWaiting(G, 901, 2, {EProduct::Durum});
+	bool bAyran = false, bDurum = false;
+	for (int I = 0; I < 600; ++I)
+	{
+		G.Tick(0.1f);
+		if (const FVisit* V = G.FindVisit(900)) bAyran |= V->Order.Lines[1].bDelivered;
+		if (const FVisit* V = G.FindVisit(901)) bDurum |= V->Order.Lines[0].bDelivered;
+	}
+	CHECK(bAyran && bDurum);
+}
+
+// Oturan müşterinin yeri, dükkân planındaki aynı numaralı yerdir; bar tabureleri yükseltmeden önce kullanılmaz
+TEST(siparis, oturma_yerleri_planla_ayni)
+{
+	FGameSim G(3);
+	CHECK(G.SeatCount() == 4);
+	constexpr float Plan[4][2] = {{-3.95f, 1.05f}, {-2.65f, 1.05f}, {-3.95f, 2.75f}, {-2.65f, 2.75f}}; // shop_layout.json: T1A, T1B, T2A, T2B
+	for (int32_t I = 0; I < 4; ++I)
+	{
+		const FVec2 P = FGameSim::SeatPos(I);
+		CHECK_NEAR(P.X, Plan[I][0], 1e-3);
+		CHECK_NEAR(P.Y, Plan[I][1], 1e-3);
+	}
+	for (int32_t I = 4; I < 7; ++I) CHECK(FGameSim::SeatPos(I).X > 1.0f); // bar
+}

@@ -115,7 +115,8 @@ void AKofteShop::UpdateTables()
 				else
 				{
 					static const FName Cup[8] = {FName("SM_AyranCup"), FName("SM_SalgamBottle"), FName("SM_GazozBottle"), FName("SM_WaterBottle"), FName("SM_TeaGlass"), FName("SM_PlateChips"), FName("SM_GummyBag"), FName("SM_SushiBox")};
-					Put(Cup[Idx(L.Product) - Idx(EProduct::Ayran)], S.Plate + Right * (17.0 + 8.0 * Drinks++), 0.0f);
+					// suşi kutusu geniş: bardakların sırasına girmez
+					Put(Cup[Idx(L.Product) - Idx(EProduct::Ayran)], S.Plate + Right * (L.Product == EProduct::Sushi ? 31.0 : 17.0 + 8.0 * Drinks++), 0.0f);
 				}
 			}
 			if (V.bGotTea) Put("SM_TeaGlass", S.Plate - Right * 16.0, 0.0f);

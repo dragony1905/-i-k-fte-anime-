@@ -329,10 +329,12 @@ void AddCollision(UBodySetup* To, const UBodySetup* From, const FTransform& T)
 
 // Bir bölgedeki eşyaları tek modelde toplar. Bölgenin uzaklık basamaklarında her eşya, o uzaklıkta kendi başına kullanacağı sade modelle katılır;
 // o uzaklıkta zaten çizilmeyecek kadar küçük olanlar (kaşık, saksı) katılmaz.
+const TCHAR* const NoShadow = TEXT("_golgesiz");
+
 void Chunk(const KofteBatch::FChunk& C, const FKofteLayout& L, FKofteMaterials& Mats, int64& Triangles, int32& Made)
 {
 	const bool bShop = C.Name.EndsWith(TEXT("Dukkan"));
-	static const double Steps[4] = {0.0, 600.0, 1500.0, 3400.0};       // bölgenin kenarına bu kadar uzaktan sonra o basamak çizilir (cm)
+	const double Steps[4] = {0.0, bShop ? 800.0 : 600.0, bShop ? 1700.0 : 1500.0, bShop ? 3600.0 : 3400.0};       // bölgenin kenarına bu kadar uzaktan sonra o basamak çizilir (cm)
 	const double Detail[4] = {bShop ? 130.0 : 330.0, 800.0, 1800.0, 3800.0}; // o basamakta eşyaların görüldüğü uzaklık: her eşyanın sade modeli buna göre seçilir
 	static const double ItemScreen[3] = {0.45, 0.20, 0.075};      // AddLods ile aynı
 	FBox Box(ForceInit);
@@ -382,6 +384,13 @@ void Chunk(const KofteBatch::FChunk& C, const FKofteLayout& L, FKofteMaterials& 
 				}
 				FElementIDRemappings Remap;
 				D.Compact(Remap);
+				// Dükkânın içindeki küçük eşya güneş görmez: gölge haritasına çizilmesin diye ayrı bölüme girer
+				const FVector Mid = M->GetBoundingBox().TransformBy(T).GetCenter();
+				if (bShop && Part == 0 && L.Items[C.Items[K]].Mesh != "SM_ShopBuilding" && ((Mid.Y < -580.0 && R < 45.0) || (Mid.Y < -980.0 && R < 115.0)))
+				{
+					const TPolygonGroupAttributesRef<FName> Slot = FStaticMeshAttributes(D).GetPolygonGroupMaterialSlotNames();
+					for (const FPolygonGroupID G : D.PolygonGroups().GetElementIDs()) Slot[G] = FName(Slot[G].ToString() + NoShadow);
+				}
 				FStaticMeshAttributes(D).GetVertexInstanceUVs().SetNumChannels(1);
 				FStaticMeshOperations::FAppendSettings S;
 				S.MeshTransform = T;
@@ -413,19 +422,22 @@ void Chunk(const KofteBatch::FChunk& C, const FKofteLayout& L, FKofteMaterials& 
 		M->SetNumSourceModels(Lods.Num());
 		for (int32 Lod = 0; Lod < Lods.Num(); ++Lod)
 		{
+			// Motor ekran boyunu yatay ve dikey izdüşümün büyüğüyle ölçer (16:9 ve 62 derecede 2,96); telefon ayarı 1,4 ve FOV/90 ile çarpar: 2,96 / (1,4 x 0,69) = 3,07
 			FStaticMeshSourceModel& Model = M->GetSourceModel(Lod);
 			Model.BuildSettings = Source[0]->GetSourceModel(0).BuildSettings;
 			Model.BuildSettings.bRecomputeNormals = false;
 			Model.BuildSettings.bGenerateLightmapUVs = false;
-			Model.ScreenSize.Default = Lod == 0 ? 1.0f : static_cast<float>(FMath::Min(0.98, 1.66 * Radius / (Radius * 0.75 + Steps[Lod])));
+			Model.ScreenSize.Default = Lod == 0 ? 1.0f : static_cast<float>(FMath::Min(2.0, 3.07 * Radius / (Radius * 0.75 + Steps[Lod])));
 			FMeshDescription* D = M->CreateMeshDescription(Lod, MoveTemp(Lods[Lod]));
 			const TPolygonGroupAttributesRef<FName> Slots = FStaticMeshAttributes(*D).GetPolygonGroupMaterialSlotNames();
 			int32 Section = 0;
 			for (const FPolygonGroupID G : D->PolygonGroups().GetElementIDs())
 			{
 				int32 Slot = Materials.IndexOfByPredicate([&](const FStaticMaterial& X) { return X.ImportedMaterialSlotName == Slots[G]; });
-				if (Slot == INDEX_NONE) Slot = Materials.Emplace(Mats.Find(Slots[G].ToString()), Slots[G], Slots[G]);
-				M->GetSectionInfoMap().Set(Lod, Section++, FMeshSectionInfo(Slot));
+				if (Slot == INDEX_NONE) Slot = Materials.Emplace(Mats.Find(Slots[G].ToString().Replace(NoShadow, TEXT(""))), Slots[G], Slots[G]);
+				FMeshSectionInfo Part0(Slot);
+				Part0.bCastShadow = !Slots[G].ToString().EndsWith(NoShadow);
+				M->GetSectionInfoMap().Set(Lod, Section++, Part0);
 			}
 			M->CommitMeshDescription(Lod);
 		}

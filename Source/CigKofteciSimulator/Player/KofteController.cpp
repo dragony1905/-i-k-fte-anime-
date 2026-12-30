@@ -184,7 +184,11 @@ bool AKofteController::PickDrink(int32 I)
 void AKofteController::GoHome()
 {
 	const FTransform T = AKofteGameMode::HomeTransform();
-	if (AKofteCharacter* H = Hero()) H->SetActorTransform(T, false, nullptr, ETeleportType::ResetPhysics);
+	if (AKofteCharacter* H = Hero())
+	{
+		H->Stand(); // otururken ana menüye dönülmüş olabilir
+		H->SetActorTransform(T, false, nullptr, ETeleportType::ResetPhysics);
+	}
 	SetControlRotation(FRotator(3.0, T.Rotator().Yaw, 0));
 }
 

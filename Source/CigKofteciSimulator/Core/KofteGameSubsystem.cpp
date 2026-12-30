@@ -26,7 +26,7 @@ void UKofteGameSubsystem::Deinitialize()
 }
 
 UWorld* UKofteGameSubsystem::GetTickableGameObjectWorld() const { return GetGameInstance() ? GetGameInstance()->GetWorld() : nullptr; }
-void UKofteGameSubsystem::OnBackground() { if (Game && bRunning) SaveGame(); }
+void UKofteGameSubsystem::OnBackground() { if (Game) SaveGame(); }
 
 void UKofteGameSubsystem::Tick(float DeltaTime)
 {

@@ -78,6 +78,7 @@ void AKofteKitchen::BeginPlay()
 	Game = UKofteGameSubsystem::Get(this);
 	UKofteAssets* Assets = UKofteAssets::Get(this);
 	if (!Assets) return;
+	if (Game) Game->OnReset.AddWeakLambda(this, [this]() { Bits.Reset(); if (ChipRing) ChipRing->ClearInstances(); bDirty = true; });
 	static const FName Mesh[NumFillings] = {FName("SM_KoftePiece"), FName("SM_LettuceShred"), FName("SM_ParsleySprig"), FName("SM_SauceDrop"), FName("SM_SauceDrop"), FName("SM_SauceDrop"), FName("SM_PickleSlices")};
 	for (size_t I = 0; I < NumFillings; ++I)
 	{
@@ -122,9 +123,11 @@ void AKofteKitchen::Open(EKofteBoard InBoard, AKofteCharacter* Who, const AKofte
 	if (!Game || !Game->HasGame() || !Shop) return;
 	BoardNow = InBoard;
 	Chef = Who;
+	if (Who) Who->GetMesh()->SetCastShadow(false); // tezgâha güneş vurmaz: 62 bin üçgen gölge haritasına boşuna çizilmesin
 	bDown = bPouring = false;
 	PourTime = 0.0f;
 	bDirty = true;
+	Sync();
 	const FKoftePoint* P = Shop->GetLayout().Point(InBoard == EKofteBoard::Knead ? TEXT("knead") : TEXT("wrap"));
 	if (P)
 	{
@@ -148,7 +151,7 @@ void AKofteKitchen::Close()
 	bDirty = true;
 	Present(NAME_None);
 	if (UKofteAudio* A = UKofteAudio::Get(this)) A->Loop("S_SaucePour", 0.0f);
-	if (Chef) Chef->Stand();
+	if (Chef) { Chef->GetMesh()->SetCastShadow(true); Chef->Stand(); }
 	if (APlayerController* PC = GetWorld()->GetFirstPlayerController()) PC->SetViewTargetWithBlend(PC->GetPawn(), 0.35f, VTBlend_Cubic);
 }
 
@@ -260,11 +263,7 @@ void AKofteKitchen::PointerUp()
 		Report(R);
 		if (R == ECookResult::Ok)
 		{
-			// Bitmiş tabaktaki dizilişin aynısı: altta dört parça yan yana, üstüne iki; fazlası öne ve arkaya
-			static const float Row[10][4] = {{-7.8f, -0.4f, 8.0f, 0.7f}, {-3.4f, -1.2f, 2.0f, 0.7f}, {1.0f, -1.4f, -2.0f, 0.7f}, {5.4f, -0.8f, -8.0f, 0.7f}, {-5.0f, 0.4f, 84.0f, 3.5f},
-				{2.6f, -0.2f, 98.0f, 3.5f}, {-1.2f, 0.2f, 90.0f, 6.2f}, {-3.0f, 5.6f, 88.0f, 0.9f}, {5.4f, 5.2f, 94.0f, 0.9f}, {1.0f, -6.6f, 90.0f, 0.9f}};
-			const float* At = Row[FMath::Clamp(Game->Sim().Plate.Pieces() - 1, 0, 9)];
-			Bits.Add({EIngredient::CigKofte, FVector2f(At[0], At[1]), At[3], At[2] + FMath::FRandRange(-5.0f, 5.0f), FMath::Lerp(1.08f, 0.9f, GripNow)});
+			LayPiece(Game->Sim().Plate.Pieces() - 1, GripNow);
 			bDirty = true;
 			if (UKofteAudio* A = UKofteAudio::Get(this)) A->PlayAny(TEXT("S_KofteSquish"), 3);
 		}
@@ -337,6 +336,41 @@ void AKofteKitchen::StartPlate()
 	if (R == ECookResult::Ok) { Bits.Reset(); Present(NAME_None); bDirty = true; if (UKofteAudio* A = UKofteAudio::Get(this)) A->Play("S_PlateSet"); }
 }
 
+void AKofteKitchen::BuildChipRing()
+{
+	TArray<FTransform> Ring;
+	for (int32 I = 0; I < 14; ++I)
+	{
+		const float A = UE_TWO_PI * static_cast<float>(I) / 14.0f;
+		const FVector At(FMath::Sin(A) * 7.8, FMath::Cos(A) * 11.8, 2.6 + 0.4 * (I % 2));
+		Ring.Add(FTransform(FRotator(FMath::FRandRange(38.0f, 60.0f), static_cast<float>(FVector(At.X, At.Y, 0).Rotation().Yaw) + FMath::FRandRange(-14.0f, 14.0f), 0.0f), At));
+	}
+	ChipRing->ClearInstances();
+	ChipRing->AddInstances(Ring, false);
+}
+
+// Bitmiş tabaktaki dizilişin aynısı: altta dört parça yan yana, üstüne iki; fazlası öne ve arkaya
+void AKofteKitchen::LayPiece(int32 Index, float Grip)
+{
+	static const float Row[10][4] = {{-7.8f, -0.4f, 8.0f, 0.7f}, {-3.4f, -1.2f, 2.0f, 0.7f}, {1.0f, -1.4f, -2.0f, 0.7f}, {5.4f, -0.8f, -8.0f, 0.7f}, {-5.0f, 0.4f, 84.0f, 3.5f},
+		{2.6f, -0.2f, 98.0f, 3.5f}, {-1.2f, 0.2f, 90.0f, 6.2f}, {-3.0f, 5.6f, 88.0f, 0.9f}, {5.4f, 5.2f, 94.0f, 0.9f}, {1.0f, -6.6f, 90.0f, 0.9f}};
+	const float* At = Row[FMath::Clamp(Index, 0, 9)];
+	Bits.Add({EIngredient::CigKofte, FVector2f(At[0], At[1]), At[3], At[2] + FMath::FRandRange(-5.0f, 5.0f), FMath::Lerp(1.08f, 0.9f, Grip)});
+}
+
+// Tahtadaki görüntü benzetimle aynı olsun: gün bitince ya da yeni oyunda eskisi kalmaz, yüklenen kayıtta yarım tabak yeniden dizilir
+void AKofteKitchen::Sync()
+{
+	if (!Game || !Game->HasGame()) { Bits.Reset(); return; }
+	const FGameSim& S = Game->Sim();
+	if (S.Wrap.Stage() == EWrapStage::Empty && !S.Plate.IsActive()) Bits.Reset();
+	if (!S.Plate.IsActive()) return;
+	int32 Laid = 0;
+	for (const FBit& B : Bits) Laid += B.What == EIngredient::CigKofte ? 1 : 0;
+	for (; Laid < S.Plate.Pieces(); ++Laid) LayPiece(Laid, 0.6f);
+	if (S.Plate.HasChips() && ChipRing->GetInstanceCount() == 0) BuildChipRing();
+}
+
 void AKofteKitchen::AddPlateTopping(EIngredient What)
 {
 	if (What == EIngredient::Chips) // paketiyle konur: tabağın çevresine dizilir
@@ -344,15 +378,7 @@ void AKofteKitchen::AddPlateTopping(EIngredient What)
 		const ECookResult C = Game->Sim().PlateTopping(What, 1.0f);
 		Report(C);
 		if (C != ECookResult::Ok) return;
-		TArray<FTransform> Ring;
-		for (int32 I = 0; I < 14; ++I)
-		{
-			const float A = UE_TWO_PI * static_cast<float>(I) / 14.0f;
-			const FVector At(FMath::Sin(A) * 7.8, FMath::Cos(A) * 11.8, 2.6 + 0.4 * (I % 2));
-			Ring.Add(FTransform(FRotator(FMath::FRandRange(38.0f, 60.0f), static_cast<float>(FVector(At.X, At.Y, 0).Rotation().Yaw) + FMath::FRandRange(-14.0f, 14.0f), 0.0f), At));
-		}
-		ChipRing->ClearInstances();
-		ChipRing->AddInstances(Ring, false);
+		BuildChipRing();
 		ChipRing->SetVisibility(true);
 		if (UKofteAudio* A = UKofteAudio::Get(this)) A->Play("S_PaperWrap", 0.7f, 1.5f);
 		if (AKofteParticles* Motes = AKofteParticles::Get(this)) Motes->Burst(EKofteMote::Speck, GetActorLocation() + FVector(0, 0, 4), 12, 9.0f, 0.8f);
