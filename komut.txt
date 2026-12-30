@@ -320,3 +320,5 @@
 320 hold 700 575 200
 321 wait 8
 322 shot 74b
+323 wait 90
+324 shot 75_sabah8
