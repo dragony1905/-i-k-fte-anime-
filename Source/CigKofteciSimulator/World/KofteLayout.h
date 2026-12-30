@@ -9,7 +9,7 @@ struct FKoftePoint { FString Id, Kind, Tag; FVector Stand, Target; float Yaw = 0
 struct FKofteDoor { FName Mesh; FTransform Transform; FVector Slide, Trigger; float Radius = 150.0f; };
 struct FKofteSeat { FVector Pos, Plate; float Yaw = 0.0f; FString Tag; };
 
-struct FKofteLayout
+struct CIGKOFTECISIMULATOR_API FKofteLayout
 {
 	TArray<FKofteItem> Items;
 	TArray<FKofteLamp> Lamps;
