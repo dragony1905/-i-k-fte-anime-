@@ -463,7 +463,7 @@ bool AKofteSmoke::RunTry()
 
 	if (Trying == ETry::Count)
 	{
-		auto Begin = [&](ETry T, int32 Visit) { Trying = T; TryVisit = Visit; TryAge = 0; };
+		auto Begin = [&](ETry T, int32 Visit) { Trying = T; TryVisit = Visit; TryAge = 0; TryQueue = 0; };
 		if (!Tried(ETry::Drink)) Begin(ETry::Drink, -1);
 		for (const FVisit& V : S.Visits)
 		{
@@ -513,6 +513,8 @@ bool AKofteSmoke::RunTry()
 		// Kasada aynı anda iki müşteri varsa öteki önde önerilebilir; o zaman istenen iş ikinci düğmede (R) durmalı
 		const bool bOther = L.Num() > 1 && (L[0].Use == EKofteUse::TakeOrder || L[0].Use == EKofteUse::Pay || L[0].Use == EKofteUse::Deliver || L[0].Use == EKofteUse::Greet);
 		const int32 At = Right(0) ? 0 : bOther && Right(1) ? 1 : INDEX_NONE;
+		// Üç müşteri birden kasadaysa istenen iş üçüncü sıraya düşebilir: oyuncu gibi önce öndeki halledilir, sonra yeniden bakılır
+		if (At == INDEX_NONE && bOther && TryQueue < 3) { ++TryQueue; TryAge = 4; Tap(EKeys::E); return true; }
 		bTryRight = At != INDEX_NONE;
 		const FKofteTarget* T = bTryRight ? &L[At] : PC->Interaction()->Best();
 		TrySeen = T ? FString::Printf(TEXT("%d. oneri: %s %s"), At == 1 ? 2 : 1, *T->Title.ToString(), *T->Detail.ToString()) : FString(TEXT("oneri yok"));

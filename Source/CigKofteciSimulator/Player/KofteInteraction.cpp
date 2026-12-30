@@ -112,7 +112,7 @@ void UKofteInteraction::Scan()
 		switch (V.State)
 		{
 		case EVisitState::Ordering: Add(EKofteUse::TakeOrder, V.Id, At, Reach, 0.35 * Guest, INVTEXT("Siparişi al"), Name, "liste"); break;
-		case EVisitState::WantsToPay: Add(EKofteUse::Pay, V.Id, At, Reach, 0.4 * Guest, INVTEXT("Hesabı al"), FText::Format(INVTEXT("{0} · {1}"), Name, KofteUE::YenText(V.Order.Total)), "para"); break;
+		case EVisitState::WantsToPay: Add(EKofteUse::Pay, V.Id, At, Reach, 0.28 * Guest, INVTEXT("Hesabı al"), FText::Format(INVTEXT("{0} · {1}"), Name, KofteUE::YenText(V.Order.Total)), "para"); break;
 		case EVisitState::Waiting:
 		{
 			float Fit = 0.0f;
