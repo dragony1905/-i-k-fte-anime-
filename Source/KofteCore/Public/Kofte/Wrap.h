@@ -11,7 +11,7 @@ enum class ECookResult : uint8_t { Ok, WrongStage, NoStock, NeedKofte, OffLavash
 struct FPreparedItem
 {
 	EItemKind Kind = EItemKind::Wrap;
-	EProduct Drink = EProduct::Ayran;      // Kind == Drink ise hangi içecek
+	EProduct Drink = EProduct::Ayran;      // Kind == Drink ise hangisi; cipsli tabakta ChipsPlate
 	EPackaging Packaging = EPackaging::None;
 	std::array<float, NumFillings> Grams{}; // CigKofte..Pickle
 	float Evenness = 1.0f;    // çiğ köftenin dürüm boyunca eşit dağılımı
@@ -100,18 +100,21 @@ public:
 	// Grip: sıkma gücü 0..1 (0.6 civarı ideal: parmak izi çıkar ama ezilmez)
 	ECookResult AddPiece(float Grams, float Grip);
 	ECookResult AddTopping(EIngredient What, float Amount);
+	ECookResult AddChips() { if (!bActive || bChips) return ECookResult::WrongStage; bChips = true; return ECookResult::Ok; }
+	bool HasChips() const { return bChips; }
 	int32_t Pieces() const { return PieceCount; }
 	static constexpr int32_t ClassicPieces = 6;  // klasik porsiyon
 	float GramsOf(EIngredient What) const { const size_t L = Idx(What) - 1; return L < NumFillings ? Grams[L] : 0.0f; }
 	float GripMean() const { return PieceCount ? GripSum / static_cast<float>(PieceCount) : 0.0f; } // parçalar ne kadar iyi sıkılmış, 0..1
 	FPreparedItem Finish(float Freshness, float Quality, FYen Cost) const;
-	template <class Ar> void Serialize(Ar& A) { A & bActive & PieceCount & Grams & GripSum & WeightSq; }
+	template <class Ar> void Serialize(Ar& A) { A & bActive & PieceCount & Grams & GripSum & WeightSq; if (A.GetVersion() >= 2) A & bChips; }
 
 private:
 	bool bActive = false;
 	int32_t PieceCount = 0;
 	std::array<float, NumFillings> Grams{};
 	float GripSum = 0.0f, WeightSq = 0.0f;
+	bool bChips = false;
 };
 
 // Çiğ köfte yoğurma: kuru harç + su + isot; ne az ne çok yoğurmak gerekir.

@@ -218,7 +218,7 @@ TSharedRef<SWidget> SKofteCook::PlateTools()
 	Row->AddSlot().AutoWidth().Padding(3, 0)[Ui::Button(Piece, [this]() { PC->Kitchen()->SetTool(EKofteTool::Piece); })];
 	struct FTop { EIngredient What; const TCHAR* Icon; const TCHAR* Label; };
 	static const FTop Tops[] = {{EIngredient::Lettuce, TEXT("marul"), TEXT("Marul")}, {EIngredient::Parsley, TEXT("maydanoz"), TEXT("Maydanoz")}, {EIngredient::Lemon, TEXT("limon"), TEXT("Limon")},
-		{EIngredient::Pomegranate, TEXT("nar"), TEXT("Nar ekşisi")}, {EIngredient::HotSauce, TEXT("aci"), TEXT("Acı sos")}, {EIngredient::Pickle, TEXT("tursu"), TEXT("Turşu")}};
+		{EIngredient::Pomegranate, TEXT("nar"), TEXT("Nar ekşisi")}, {EIngredient::HotSauce, TEXT("aci"), TEXT("Acı sos")}, {EIngredient::Pickle, TEXT("tursu"), TEXT("Turşu")}, {EIngredient::Chips, TEXT("cips"), TEXT("Mısır cipsi")}};
 	const TAttribute<bool> bPlate = TAttribute<bool>::CreateLambda([this]() { const FGameSim* S = Sim(); return S && S->Plate.IsActive(); });
 	for (const FTop& T : Tops)
 	{

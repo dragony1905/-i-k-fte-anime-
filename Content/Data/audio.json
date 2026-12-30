@@ -327,15 +327,6 @@
    "channels": 1
   },
   {
-   "name": "S_SinkWater",
-   "file": "RawAssets/Audio/S_SinkWater.wav",
-   "loop": true,
-   "category": "kitchen",
-   "gain": 0.27,
-   "duration": 2.5,
-   "channels": 1
-  },
-  {
    "name": "S_RegisterDing",
    "file": "RawAssets/Audio/S_RegisterDing.wav",
    "loop": false,
@@ -651,33 +642,6 @@
    "channels": 2
   },
   {
-   "name": "S_RainLight",
-   "file": "RawAssets/Audio/S_RainLight.flac",
-   "loop": true,
-   "category": "weather",
-   "gain": 0.5,
-   "duration": 10.0,
-   "channels": 2
-  },
-  {
-   "name": "S_RainHeavy",
-   "file": "RawAssets/Audio/S_RainHeavy.flac",
-   "loop": true,
-   "category": "weather",
-   "gain": 0.85,
-   "duration": 9.0,
-   "channels": 2
-  },
-  {
-   "name": "S_Wind",
-   "file": "RawAssets/Audio/S_Wind.flac",
-   "loop": true,
-   "category": "weather",
-   "gain": 0.5,
-   "duration": 12.0,
-   "channels": 2
-  },
-  {
    "name": "S_Birds",
    "file": "RawAssets/Audio/S_Birds.flac",
    "loop": true,
@@ -694,24 +658,6 @@
    "gain": 0.45,
    "duration": 11.0,
    "channels": 2
-  },
-  {
-   "name": "S_ShopRoomTone",
-   "file": "RawAssets/Audio/S_ShopRoomTone.flac",
-   "loop": true,
-   "category": "ambience",
-   "gain": 0.35,
-   "duration": 8.0,
-   "channels": 2
-  },
-  {
-   "name": "S_FridgeHum",
-   "file": "RawAssets/Audio/S_FridgeHum.flac",
-   "loop": true,
-   "category": "ambience",
-   "gain": 0.3,
-   "duration": 6.0,
-   "channels": 1
   },
   {
    "name": "S_CustomersMurmur",

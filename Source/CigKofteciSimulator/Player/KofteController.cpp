@@ -169,7 +169,7 @@ void AKofteController::SetDrinkMenu(bool bOpen)
 
 EProduct AKofteController::DrinkAt(int32 I)
 {
-	static const EProduct All[NumDrinks] = {EProduct::Ayran, EProduct::Salgam, EProduct::Gazoz, EProduct::Water};
+	static const EProduct All[NumDrinks] = {EProduct::Ayran, EProduct::Salgam, EProduct::Gazoz, EProduct::Water, EProduct::Gummies, EProduct::Sushi};
 	return All[FMath::Clamp(I, 0, NumDrinks - 1)];
 }
 
@@ -368,7 +368,7 @@ void AKofteController::PlayerTick(float Dt)
 	// Dolap açıkken sayı tuşları ya da oyun kolunun yön tuşları içecek seçer; uzaklaşınca dolap kapanır
 	if (bDrinkMenu)
 	{
-		static const FKey Pick[NumDrinks][2] = {{EKeys::One, EKeys::Gamepad_DPad_Left}, {EKeys::Two, EKeys::Gamepad_DPad_Up}, {EKeys::Three, EKeys::Gamepad_DPad_Right}, {EKeys::Four, EKeys::Gamepad_DPad_Down}};
+		static const FKey Pick[NumDrinks][2] = {{EKeys::One, EKeys::Gamepad_DPad_Left}, {EKeys::Two, EKeys::Gamepad_DPad_Up}, {EKeys::Three, EKeys::Gamepad_DPad_Right}, {EKeys::Four, EKeys::Gamepad_DPad_Down}, {EKeys::Five, EKeys::Gamepad_LeftShoulder}, {EKeys::Six, EKeys::Gamepad_RightShoulder}};
 		for (int32 I = 0; I < NumDrinks && bDrinkMenu; ++I) if (WasInputKeyJustPressed(Pick[I][0]) || WasInputKeyJustPressed(Pick[I][1])) PickDrink(I);
 		if (bDrinkMenu && Hero() && FVector::Dist2D(Hero()->GetActorLocation(), DrinkFrom) > 120.0) SetDrinkMenu(false);
 	}

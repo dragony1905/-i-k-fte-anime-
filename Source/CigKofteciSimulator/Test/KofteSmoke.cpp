@@ -10,6 +10,12 @@
 #include "Player/KofteController.h"
 #include "World/KofteContact.h"
 #include "World/KofteDirector.h"
+#include "World/KofteParticles.h"
+#include "Audio/KofteAudio.h"
+#include "Audio/KofteSynth.h"
+#include "Dom/JsonObject.h"
+#include "Components/PostProcessComponent.h"
+#include "Components/CapsuleComponent.h"
 #include "World/KofteShop.h"
 #include "World/KofteSky.h"
 #include "World/KofteStreet.h"
@@ -259,6 +265,105 @@ bool AKofteSmoke::RunLight()
 	return true;
 }
 
+// Her görüntü tekniği tek tek kapatılıp görüntünün ne kadar değiştiği ölçülür: "var" demek yetmez, etkisi görülmeli
+bool AKofteSmoke::RunParts()
+{
+	struct FPart { const TCHAR* Check; const TCHAR* Cvar; int32 Shot; double Least; const TCHAR* Title; };
+	static const FPart Parts[] = {
+		{TEXT("pisirilmis_isik"), TEXT("kofte.Bake"), 0, 1.0, TEXT("onceden hesaplanmis isik")}, {TEXT("normal_haritasi"), TEXT("kofte.NormalMap"), 1, 0.2, TEXT("normal haritalari")},
+		{TEXT("yansima"), TEXT("kofte.Reflection"), 2, 0.3, TEXT("yansimalar")}, {TEXT("isikli_yuzey"), TEXT("kofte.Emissive"), 5, 1.0, TEXT("kendinden isikli yuzeyler")},
+		{TEXT("hava_sacilmasi"), TEXT("kofte.Scattering"), 3, 0.5, TEXT("hava sacilmasi")}};
+	if (Part >= static_cast<int32>(UE_ARRAY_COUNT(Parts)) * 3 || bShort || GMaxRHIFeatureLevel >= ERHIFeatureLevel::SM5) return false;
+	AKofteSky* Sky = FindOne<AKofteSky>(GetWorld());
+	AKofteDirector* Director = FindOne<AKofteDirector>(GetWorld());
+	AKofteCrowd* Crowd = FindOne<AKofteCrowd>(GetWorld());
+	const FPart& P = Parts[Part / 3];
+	IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(P.Cvar);
+	if (!V || !Crowd) return false;
+	const int32 Phase = Part % 3;
+	if (Phase == 0)
+	{
+		// Yoldan geçenler ölçümü bozmasın
+		Crowd->SetActorTickEnabled(false);
+		for (AKoftePerson* Who : Crowd->People()) if (Who) Who->SetActorHiddenInGame(true);
+		const FShot& X = ::Shots[P.Shot];
+		Sky->Freeze(X.Hour, X.Cloud, X.Rain);
+		Director->Shot(KofteUE::ToUE(X.From), KofteUE::ToUE(X.At), X.Fov);
+		Wait = Sky->SettleFrames();
+	}
+	else if (Phase == 1) { Settle(); Probe(*FString::Printf(TEXT("%s_acik"), P.Check)); CellsOn = Cells; V->Set(0, ECVF_SetByCode); Wait = 8; }
+	else
+	{
+		Probe(*FString::Printf(TEXT("%s_kapali"), P.Check));
+		double Diff = 0, All = 0;
+		for (int32 I = 0; I < FMath::Min(Cells.Num(), CellsOn.Num()); ++I) { Diff += FMath::Abs(Cells[I] - CellsOn[I]); All += CellsOn[I]; }
+		const double Change = All > 0 ? 100.0 * Diff / All : 0.0;
+		Check(P.Check, Change > P.Least, FString::Printf(TEXT("%s kapaninca goruntunun isigi yuzde %.1f degisti"), P.Title, Change));
+		V->Set(1, ECVF_SetByCode);
+		Wait = 6;
+		if (Part == static_cast<int32>(UE_ARRAY_COUNT(Parts)) * 3 - 1) Crowd->SetActorTickEnabled(true); // kişilerin görünürlüğünü kalabalık kendisi geri açar
+	}
+	++Part;
+	return true;
+}
+
+// Çizim yükü: örtme elemesi (occlusion) açık ve kapalıyken aynı görüntünün çizim çağrısı
+bool AKofteSmoke::RunLoad()
+{
+	static const TCHAR* Names[3] = {TEXT("cadde"), TEXT("dukkan ici"), TEXT("cadde gece")};
+	static const int32 ShotOf[3] = {0, 2, 5};
+	AKofteSky* Sky = FindOne<AKofteSky>(GetWorld());
+	AKofteDirector* Director = FindOne<AKofteDirector>(GetWorld());
+	IConsoleVariable* Occ = IConsoleManager::Get().FindConsoleVariable(TEXT("r.AllowOcclusionQueries"));
+	if (Load >= 9 || bShort || !Occ) return false;
+	const int32 K = Load / 3, Phase = Load % 3;
+	if (Phase == 0) { const FShot& X = ::Shots[ShotOf[K]]; Sky->Freeze(X.Hour, X.Cloud, X.Rain); Director->Shot(KofteUE::ToUE(X.From), KofteUE::ToUE(X.At), X.Fov); Occ->Set(1, ECVF_SetByCode); Wait = Sky->SettleFrames(); }
+	else if (Phase == 1) { LoadOn[K] = GNumDrawCallsRHI[0]; LoadTri[K] = GNumPrimitivesDrawnRHI[0]; Occ->Set(0, ECVF_SetByCode); Wait = 10; }
+	else
+	{
+		LoadText += FString::Printf(TEXT("%s%s: %d cizim %dk ucgen (ortme elemesi kapali: %d cizim %dk)"), K ? TEXT("; ") : TEXT(""), Names[K], LoadOn[K], LoadTri[K] / 1000, GNumDrawCallsRHI[0], GNumPrimitivesDrawnRHI[0] / 1000);
+		bLoadGain |= GNumDrawCallsRHI[0] > LoadOn[K];
+		Occ->Set(1, ECVF_SetByCode);
+		Wait = 4;
+		if (K == 2) Check(TEXT("cizim_yuku"), bLoadGain, LoadText);
+	}
+	++Load;
+	return true;
+}
+
+// Mahallenin çevresi ve komşu dükkânların kapıları: oyuncunun kapsülü dışarı ya da içeri itilir, her yerde bir şeye çarpmalı
+void AKofteSmoke::CheckWalls()
+{
+	const FCollisionShape Body = FCollisionShape::MakeCapsule(24.0f, 82.0f);
+	FCollisionQueryParams Q;
+	if (const APawn* Me = GetWorld()->GetFirstPlayerController()->GetPawn()) Q.AddIgnoredActor(Me);
+	auto Blocked = [&](FVec2 From, FVec2 To, double Z) { FHitResult H; return GetWorld()->SweepSingleByChannel(H, KofteUE::ToUE(From, Z), KofteUE::ToUE(To, Z), FQuat::Identity, ECC_Pawn, Body, Q); };
+	int32 Tried = 0;
+	TArray<FString> Open;
+	auto Out = [&](FVec2 P, FVec2 Dir) { for (const double Z : {1.0, 2.2, 5.0}) { ++Tried; if (!Blocked(P, P + Dir * 4.0f, Z)) Open.Add(FString::Printf(TEXT("%.0f,%.0f (%.0f m)"), P.X, P.Y, Z)); } };
+	for (float X = -45.0f; X <= 45.0f; X += 1.5f) { Out({X, -14.6f}, {0, -1}); if (X < -42.5f || X > -25.5f) Out({X, 33.6f}, {0, 1}); else if (X > -41.0f && X < -27.0f) Out({X, 36.6f}, {0, 1}); }
+	for (float Y = -14.5f; Y <= 33.8f; Y += 1.5f) { Out({-44.6f, Y}, {-1, 0}); Out({44.6f, Y}, {1, 0}); }
+	Check(TEXT("harita_siniri"), Open.Num() == 0, Open.Num() ? TEXT("acik yerler: ") + FString::Join(Open, TEXT("; ")).Left(300) : FString::Printf(TEXT("%d noktadan disari cikma denendi, hepsi engellendi"), Tried));
+
+	Tried = 0;
+	Open.Reset();
+	const TArray<TSharedPtr<FJsonValue>>* Lots = nullptr;
+	const TSharedPtr<FJsonObject> Root = UKofteAssets::LoadJson(TEXT("neighborhood_plan"));
+	if (Root && Root->TryGetArrayField(TEXT("lots"), Lots)) for (const TSharedPtr<FJsonValue>& V : *Lots)
+	{
+		const TSharedPtr<FJsonObject> O = V->AsObject();
+		const TArray<TSharedPtr<FJsonValue>>* Door = nullptr;
+		FString Use, Facing;
+		O->TryGetStringField(TEXT("use"), Use);
+		O->TryGetStringField(TEXT("facing"), Facing);
+		if (Use == TEXT("SHOP") || Use == TEXT("station") || !O->TryGetArrayField(TEXT("door"), Door) || Door->Num() < 2) continue;
+		const FVec2 At(static_cast<float>((*Door)[0]->AsNumber()), static_cast<float>((*Door)[1]->AsNumber())), In = Facing == TEXT("S") ? FVec2(0, 1) : Facing == TEXT("N") ? FVec2(0, -1) : Facing == TEXT("E") ? FVec2(-1, 0) : FVec2(1, 0);
+		const FVec2 Along(In.Y, In.X);
+		for (float S = -0.5f; S <= 0.51f; S += 0.25f) { ++Tried; if (!Blocked(At + Along * S - In * 1.0f, At + Along * S + In * 2.6f, 1.15)) Open.Add(O->GetStringField(TEXT("name_tr"))); }
+	}
+	Check(TEXT("komsu_kapilari"), Tried > 20 && Open.Num() == 0, Open.Num() ? TEXT("girilebilen: ") + FString::Join(Open, TEXT(", ")).Left(300) : FString::Printf(TEXT("%d deneme, hicbir komsu binanin kapisindan gecilemedi"), Tried));
+}
+
 void AKofteSmoke::Shoot(const TCHAR* Name)
 {
 	const FString Path = Folder() / TEXT("KofteSmoke") / FString(Name) + TEXT(".png");
@@ -302,6 +407,7 @@ bool AKofteSmoke::Serve()
 				PC->Kitchen()->StartPlate();
 				for (int32 I = 0; I < 4; ++I) S.PlatePiece(P.KofteGrams / 4.0f, 0.6f);
 				for (size_t T = 0; T < NumToppings; ++T) if (L.Toppings[T] != EAmount::None) S.PlateTopping(ToppingAt(T), ToppingTarget(T, L.Toppings[T], P.ToppingScale));
+				if (L.Product == EProduct::ChipsPlate) PC->Kitchen()->AddPlateTopping(EIngredient::Chips);
 				PC->Kitchen()->FinishPlate();
 				PC->SetMode(EKofteMode::Play);
 			}
@@ -539,6 +645,10 @@ void AKofteSmoke::Tick(float Dt)
 		Check(TEXT("dukkan"), Shop && Shop->GetLayout().Items.Num() > 60, Shop ? FString::FromInt(Shop->GetLayout().Items.Num()) + TEXT(" esya") : TEXT("yok"));
 		Check(TEXT("eksik_varlik"), Assets && Assets->Missing().Num() == 0, Assets ? FString::Join(Assets->Missing(), TEXT(", ")).Left(900) : TEXT("?"));
 		Check(TEXT("oyuncu"), PC->Hero() != nullptr);
+		Check(TEXT("bolge_parcalari"), Street && Shop && Street->Chunks() > 10 && Shop->Chunks() > 0, FString::Printf(TEXT("%d parca + %d ayri cizim nesnesi"), (Street ? Street->Chunks() : 0) + (Shop ? Shop->Chunks() : 0), Street && Shop ? Street->NumParts() + Shop->NumParts() - Street->Chunks() - Shop->Chunks() : 0));
+		for (const TCHAR* N : {TEXT("SM_PlateChips"), TEXT("SM_CornChip"), TEXT("SM_GummyBag"), TEXT("SM_SushiBox")}) UKofteAssets::Get(this)->Mesh(N);
+		Check(TEXT("yeni_urunler"), Assets->Missing().Num() == 0, FString::Join(Assets->Missing(), TEXT(", ")).Left(300));
+		CheckWalls();
 		PC->SetMode(EKofteMode::Menu);
 		Next(GMaxRHIFeatureLevel >= ERHIFeatureLevel::SM5 ? 150 : 40); // Lumen ilk karelerde sahneyi daha toplamamıştır
 	}
@@ -585,6 +695,7 @@ void AKofteSmoke::Tick(float Dt)
 		FGameSim& S = G->Sim();
 		if (bShort) { Finish(); return; }
 		if (K == 0 && RunLight()) return;
+		if (K == 0 && !bBrief && (RunParts() || RunLoad())) return;
 		if (K == 0) { Director->Release(); Sky->Unfreeze(); PC->SetViewTarget(PC->GetPawn()); G->Speed = 1.0f; Shoot(TEXT("oyuncu_arkadan")); Next(4); }
 		else if (K == 1) // sabah hazırlığı: malzeme siparişi ve açılış
 		{
@@ -687,6 +798,11 @@ void AKofteSmoke::Tick(float Dt)
 			for (const AKoftePerson* P : Crowd->People()) Alive += P && P->Key >= 0 ? 1 : 0;
 			Check(TEXT("kalabalik"), Crowd->People().Num() > 3, FString::Printf(TEXT("%d aktor, %d etkin"), Crowd->People().Num(), Alive));
 			const AKofteContact* Contact = FindOne<AKofteContact>(GetWorld());
+			Check(TEXT("nesne_havuzu"), Crowd->LateSpawns() == 0, FString::Printf(TEXT("%d kisilik havuz; gun boyunca %d kez ayni, %d kez baska modelle yeniden kullanildi, sonradan yaratilan %d"), Crowd->People().Num(), Crowd->PoolReuse(), Crowd->PoolChanges(), Crowd->LateSpawns()));
+			const AKofteParticles* Motes = AKofteParticles::Get(this);
+			Check(TEXT("parcaciklar"), Motes && Motes->Spawned(EKofteMote::Puff) + Motes->Spawned(EKofteMote::Petal) + Motes->Spawned(EKofteMote::Speck) > 0, Motes ? FString::Printf(TEXT("buhar %d, yaprak %d, sicrama %d, kirinti %d"), Motes->Spawned(EKofteMote::Puff), Motes->Spawned(EKofteMote::Petal), Motes->Spawned(EKofteMote::Splash), Motes->Spawned(EKofteMote::Speck)) : TEXT("yok"));
+			const AKofteStreet* Lane = FindOne<AKofteStreet>(GetWorld());
+			Check(TEXT("sokak_serpintisi"), Lane && Lane->NumLitter() > 100, FString::Printf(TEXT("%d parca"), Lane ? Lane->NumLitter() : 0));
 			Check(TEXT("temas_golgesi"), Contact && Contact->Visible() >= 3, FString::Printf(TEXT("%d leke"), Contact ? Contact->Visible() : 0));
 			Next(10);
 		}
@@ -753,6 +869,9 @@ void AKofteSmoke::Finish()
 	int32 Active = 0;
 	const FString Stuck = StuckLoops(GetWorld(), Active);
 	Check(TEXT("susmayan_ses"), Stuck.IsEmpty(), !Stuck.IsEmpty() ? Stuck : Active < 0 ? FString(TEXT("ses aygiti yok, bakilamadi")) : FString::Printf(TEXT("yok (%d ses etkin)"), Active));
+	const UKofteAudio* Audio = UKofteAudio::Get(this);
+	const int64 Made = Audio && Audio->Synth() ? Audio->Synth()->Generated() : 0;
+	Check(TEXT("uretilen_ses"), Active < 0 || Made > 0, Active < 0 ? FString(TEXT("ses aygiti yok, bakilamadi")) : FString::Printf(TEXT("%.1f sn ortam sesi calisirken uretildi"), static_cast<double>(Made) / Kofte::FAmbienceSynth::Rate));
 	Check(TEXT("gecersiz_piksel"), BadPixels == 0, FString::FromInt(BadPixels));
 	Check(TEXT("ekran_goruntuleri"), Written == Shots.Num(), FString::Printf(TEXT("%d/%d"), Written, Shots.Num()));
 	const FString Json = FString::Printf(TEXT("{\"gecen\":%d,\"kalan\":%d,\"sure_sn\":%.0f,\"denetimler\":[\n%s\n]}\n"), Passed, Failed, GetWorld()->GetRealTimeSeconds() - Began, *Report);

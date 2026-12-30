@@ -1,0 +1,24 @@
+{
+ "name": "SM_SushiBox",
+ "category": "Food",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Food/SM_SushiBox.fbx",
+ "glb": "RawAssets/Meshes/Food/SM_SushiBox.glb",
+ "triangles": 6088,
+ "dimensions_m": [
+  0.179,
+  0.118,
+  0.052
+ ],
+ "materials": [
+  "M_Plastic",
+  "M_Food",
+  "M_FoodWet",
+  "M_Lettuce",
+  "M_Glass"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "suşi kutusu: dört nigiri (somon, ton, omlet, karides), dört maki, zencefil ve wasabi; saydam kapak"
+}

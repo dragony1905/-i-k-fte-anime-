@@ -35,7 +35,7 @@ struct FDayBook
 		return Income() - Get(ELedger::Supplies) - Get(ELedger::Rent) - Get(ELedger::Electricity) - Get(ELedger::Water) - Get(ELedger::Wages) - Get(ELedger::Marketing) - Get(ELedger::Investment);
 	}
 	float AvgSatisfaction() const { return Served > 0 ? SatisfactionSum / static_cast<float>(Served) : 0.0f; }
-	template <class Ar> void Serialize(Ar& A) { A & Day & Sum & Served & Angry & TurnedAway & Items & SatisfactionSum & Sold; }
+	template <class Ar> void Serialize(Ar& A) { A & Day & Sum & Served & Angry & TurnedAway & Items & SatisfactionSum; A.Grown(Sold, 8, 2); }
 };
 
 // Yorumların ağırlıklı ortalaması; eski yorumların etkisi azalır, az yorumda 3 yıldıza yakın durur.

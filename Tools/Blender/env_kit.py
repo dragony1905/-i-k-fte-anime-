@@ -1088,7 +1088,8 @@ def gable_roof(m, W, D, z, pitch=26, oe=.55, og=.45, axis="x", tint="#7F8A96", s
         under = [a + k0, b + k0, b + k0 + up * L, a + k0 + up * L]
         m.push(under, [(3, 2, 1, 0)], *soffit)
         fa = [a + k0 - n * .13, b + k0 - n * .13, b + k0 * .0 - n * .02, a - n * .02]   # alın tahtası
-        m.push([fa[0] + up * .015, fa[1] + up * .015, fa[2] + up * .015, fa[3] + up * .015, fa[0] + up * .05, fa[1] + up * .05], [(0, 1, 2, 3), (4, 5, 1, 0)], *barge)
+        m.push([fa[0] + up * .015, fa[1] + up * .015, fa[2] + up * .015, fa[3] + up * .015, fa[0] + up * .05, fa[1] + up * .05], [(4, 5, 1, 0)], *barge)
+        fascia_strip(m, [p + up * .015 for p in fa], barge)
         if rafters:
             q = int(((b - a).length - .2) / rafters)
             for i in range(q + 1):
@@ -1177,7 +1178,7 @@ def hip_roof(m, W, D, z, pitch=24, o=.55, tint="#7F8A96", style="slate", gut="#6
             m.push([A - Z * .05, B - Z * .05, B, A], [(0, 1, 2, 3)], "M_MetalPainted", shade(tint, .85))
         # alın + saçak altı (yatay)
         A2, B2 = A + (e - out) * .02, B - (e + out) * .02
-        m.push([A2 - Z * .22, B2 - Z * .22, B2 - Z * .04, A2 - Z * .04], [(0, 1, 2, 3)], *barge)
+        fascia_strip(m, [A2 - Z * .22, B2 - Z * .22, B2 - Z * .04, A2 - Z * .04], barge)
         ia, ib = c - e * (half - o) + out * (dist - o) + Z * (ze - .22), c + e * (half - o) + out * (dist - o) + Z * (ze - .22)
         m.push([A2 - Z * .22, B2 - Z * .22, ib, ia], [(3, 2, 1, 0)], *soffit)
         gutter(m, A + out * .055 - Z * .05, B + out * .055 - Z * .05, gut)
@@ -1222,7 +1223,8 @@ def pent_roof(f, u0, u1, v, dep, pitch=18, tint="#7F8A96", style="kawara", oe=0.
             m.push(V + [w + up * L for w in V], [(0, 1, 2, 3), (1, 5, 6, 2), (3, 2, 6, 7), (4, 0, 3, 7)], "M_MetalPainted", shade(tint, .94), smooth=False)
     k0 = n * -.05
     m.push([a + k0, b + k0, b + k0 + up * L, a + k0 + up * L], [(3, 2, 1, 0)], *soffit)
-    m.push([a - n * .15 + up * .015, b - n * .15 + up * .015, b - n * .02 + up * .015, a - n * .02 + up * .015, a - n * .15 + up * .05, b - n * .15 + up * .05], [(0, 1, 2, 3), (4, 5, 1, 0)], *fascia)
+    m.push([a - n * .15 + up * .015, b - n * .15 + up * .015, b - n * .02 + up * .015, a - n * .02 + up * .015, a - n * .15 + up * .05, b - n * .15 + up * .05], [(4, 5, 1, 0)], *fascia)
+    fascia_strip(m, [a - n * .15 + up * .015, b - n * .15 + up * .015, b - n * .02 + up * .015, a - n * .02 + up * .015], fascia)
     for s, c in ((-1, a), (1, b)):
         o = f.U * s
         V = [c - n * .16, c - n * .01, c - n * .01 + up * L, c - n * .16 + up * L]; V += [w - o * .03 for w in V]
@@ -1247,10 +1249,31 @@ def pent_roof(f, u0, u1, v, dep, pitch=18, tint="#7F8A96", style="kawara", oe=0.
 def flat_roof(m, W, D, z, par=.55, tint="#E9E6DE", mat="M_Plaster", cope="#A9AEB0", deck="#9FA39F", x=0.0, y=0.0, wall_in=True, over=.04):
     """Parapetli düz çatı: iç döşeme, iç parapet yüzü, metal harpuşta."""
     F = m.faces(W, D, 0, x, y)
+    belt(m, W, D, z + par - .24, z + par, over * .85, mat, shade(tint, .97), x, y, bottom=True)          # parapet altında silme (T_Trim)
     rim(m, W, D, z + par, z + par + .06, .20, over, "M_MetalPainted", cope, x, y)
     for f, w in ((F["S"], W), (F["E"], D), (F["N"], W), (F["W"], D)):
         f.quad(.18, z, w - .18, z + par, -.18, mat, shade(tint, .82), inward=True)
     m.push([V3((x - W / 2 + .1, y - D / 2 + .1, z)), V3((x + W / 2 - .1, y - D / 2 + .1, z)), V3((x + W / 2 - .1, y + D / 2 - .1, z)), V3((x - W / 2 + .1, y + D / 2 - .1, z))], [(0, 1, 2, 3)], "M_Concrete", deck)
+
+
+TRIM = dict(stone=(0.0, .25), metal=(.25, .50), wood=(.50, .75), plinth=(.75, 1.0))   # T_Trim şeritleri (Tools/Textures/trim.py), alttan
+
+
+def strip(m, Q, kind, tint, rows=None):
+    """Dörtgenleri şerit dokusuyla kaplar: ilk kenar U (1 m = 1 döşeme), karşı kenara gidiş V. rows: dörtgen başına şeridin (alt, üst) payı."""
+    lo, hi = TRIM[kind]; uv = []
+    for i, q in enumerate(Q):
+        a, b = rows[i] if rows else (0.0, 1.0); v0, v1 = lo + (hi - lo) * (.01 + .98 * a), lo + (hi - lo) * (.01 + .98 * b)
+        ax = max(range(3), key=lambda j: abs(q[1][j] - q[0][j])); s = 1 if q[1][ax] >= q[0][ax] else -1
+        uv += [(s * p[ax], v) for p, v in zip(q, (v0, v0, v1, v1))]
+    m.quads(Q, "M_Trim", tint, uvs=uv)
+
+
+def fascia_strip(m, q, spec):
+    """Saçak alın tahtası: ahşapsa oymalı kiriş, metalse harpuşta şeridi (ton, eski dokunun rengine eşitlenir)."""
+    if spec[0] == "M_WoodDark": strip(m, [q], "wood", tohex([v * k_ for v, k_ in zip(hexrgb(spec[1]), (.46, .374, .34))]))
+    elif spec[0] == "M_MetalPainted": strip(m, [q], "metal", spec[1])
+    else: m.push(q, [(0, 1, 2, 3)], *spec)
 
 
 def belt(m, W, D, z0, z1, t, mat="M_Concrete", tint="#D8D6D0", x=0.0, y=0.0, gaps=(), c=0.0, bottom=False, sides="SENW"):
@@ -1273,7 +1296,7 @@ def belt(m, W, D, z0, z1, t, mat="M_Concrete", tint="#D8D6D0", x=0.0, y=0.0, gap
             if bottom: Q.append([p(a, z0, 0), p(b, z0, 0), p(b + r, z0, t), p(a - l, z0, t)])
             if a > 0: Q.append([p(a, z0, 0), p(a, z0, t), p(a, z1 - c, t), p(a, z1, 0)])
             if b < L: Q.append([p(b, z0, t), p(b, z0, 0), p(b, z1, 0), p(b, z1 - c, t)])
-            m.quads(Q, mat, tint)
+            strip(m, Q[:1], "plinth" if z0 < .05 else "stone", tint); m.quads(Q[1:], mat, tint)
 
 
 def rim(m, W, D, z0, z1, wi, wo, mat="M_MetalPainted", tint="#A9AEB0", x=0.0, y=0.0, c=.01):
@@ -1281,11 +1304,13 @@ def rim(m, W, D, z0, z1, wi, wo, mat="M_MetalPainted", tint="#A9AEB0", x=0.0, y=
     F = m.faces(W, D, 0, x, y)
     for f, L in ((F["S"], W), (F["E"], D), (F["N"], W), (F["W"], D)):
         p = f.p
-        m.quads([[p(-wo, z0, wo), p(L + wo, z0, wo), p(L + wo, z1 - c, wo), p(-wo, z1 - c, wo)],
+        Q = [[p(-wo, z0, wo), p(L + wo, z0, wo), p(L + wo, z1 - c, wo), p(-wo, z1 - c, wo)],
                  [p(-wo, z1 - c, wo), p(L + wo, z1 - c, wo), p(L + wo - c, z1, wo - c), p(-wo + c, z1, wo - c)],
                  [p(-wo + c, z1, wo - c), p(L + wo - c, z1, wo - c), p(L - wi, z1, -wi), p(wi, z1, -wi)],
                  [p(L - wi, z0, -wi), p(wi, z0, -wi), p(wi, z1, -wi), p(L - wi, z1, -wi)],
-                 [p(wi, z0, -wi), p(L - wi, z0, -wi), p(L + wo, z0, wo), p(-wo, z0, wo)]], mat, tint)
+                 [p(wi, z0, -wi), p(L - wi, z0, -wi), p(L + wo, z0, wo), p(-wo, z0, wo)]]
+        if mat == "M_MetalPainted": strip(m, [Q[2]], "metal", tint); m.quads(Q[:2] + Q[3:], mat, tint)
+        else: m.quads(Q, mat, tint)
 
 
 def ucap(f, u0, u1, v0, v1, d, depth, wi, wo, mat="M_MetalPainted", tint="#C9CDCF"):

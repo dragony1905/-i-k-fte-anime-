@@ -450,6 +450,46 @@
    "scale": 1.0
   },
   {
+   "mesh": "SM_GummyJar",
+   "at": [
+    2.16,
+    4.74,
+    1.04
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_GummyBag",
+   "at": [
+    2.02,
+    4.78,
+    1.04
+   ],
+   "yaw": 12,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_GummyBag",
+   "at": [
+    1.9,
+    4.8,
+    1.04
+   ],
+   "yaw": -8,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_SushiBox",
+   "at": [
+    0.78,
+    4.4,
+    1.04
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
    "mesh": "SM_CuttingBoard",
    "at": [
     -1.1,

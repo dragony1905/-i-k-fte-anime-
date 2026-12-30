@@ -20,7 +20,8 @@
   "M_Concrete",
   "M_SignsStreet",
   "M_Fabric",
-  "M_Plaster"
+  "M_Plaster",
+  "M_Trim"
  ],
  "collisions": 4,
  "license": "Özgün (bu proje için kodla üretildi)",

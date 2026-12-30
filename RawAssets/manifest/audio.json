@@ -360,16 +360,6 @@
   "license": "Özgün (bu proje için kodla sentezlendi)"
  },
  {
-  "name": "S_SinkWater",
-  "file": "RawAssets/Audio/S_SinkWater.wav",
-  "seconds": 2.5,
-  "channels": 1,
-  "loop": true,
-  "category": "kitchen",
-  "source": "Tools/Audio/ses_uret.py",
-  "license": "Özgün (bu proje için kodla sentezlendi)"
- },
- {
   "name": "S_RegisterDing",
   "file": "RawAssets/Audio/S_RegisterDing.wav",
   "seconds": 1.142,
@@ -720,36 +710,6 @@
   "license": "Özgün (bu proje için kodla sentezlendi)"
  },
  {
-  "name": "S_RainLight",
-  "file": "RawAssets/Audio/S_RainLight.flac",
-  "seconds": 10.0,
-  "channels": 2,
-  "loop": true,
-  "category": "weather",
-  "source": "Tools/Audio/ses_uret.py",
-  "license": "Özgün (bu proje için kodla sentezlendi)"
- },
- {
-  "name": "S_RainHeavy",
-  "file": "RawAssets/Audio/S_RainHeavy.flac",
-  "seconds": 9.0,
-  "channels": 2,
-  "loop": true,
-  "category": "weather",
-  "source": "Tools/Audio/ses_uret.py",
-  "license": "Özgün (bu proje için kodla sentezlendi)"
- },
- {
-  "name": "S_Wind",
-  "file": "RawAssets/Audio/S_Wind.flac",
-  "seconds": 12.0,
-  "channels": 2,
-  "loop": true,
-  "category": "weather",
-  "source": "Tools/Audio/ses_uret.py",
-  "license": "Özgün (bu proje için kodla sentezlendi)"
- },
- {
   "name": "S_Birds",
   "file": "RawAssets/Audio/S_Birds.flac",
   "seconds": 17.0,
@@ -764,26 +724,6 @@
   "file": "RawAssets/Audio/S_Cicadas.flac",
   "seconds": 11.0,
   "channels": 2,
-  "loop": true,
-  "category": "ambience",
-  "source": "Tools/Audio/ses_uret.py",
-  "license": "Özgün (bu proje için kodla sentezlendi)"
- },
- {
-  "name": "S_ShopRoomTone",
-  "file": "RawAssets/Audio/S_ShopRoomTone.flac",
-  "seconds": 8.0,
-  "channels": 2,
-  "loop": true,
-  "category": "ambience",
-  "source": "Tools/Audio/ses_uret.py",
-  "license": "Özgün (bu proje için kodla sentezlendi)"
- },
- {
-  "name": "S_FridgeHum",
-  "file": "RawAssets/Audio/S_FridgeHum.flac",
-  "seconds": 6.0,
-  "channels": 1,
   "loop": true,
   "category": "ambience",
   "source": "Tools/Audio/ses_uret.py",

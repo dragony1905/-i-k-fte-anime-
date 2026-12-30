@@ -37,7 +37,7 @@ public:
 	// Geçen saat kadar bayatlatır; atılan malın maliyetini döndürür.
 	float Decay(float Hours, float FridgeFactor, std::vector<EIngredient>& OutSpoiled);
 	static FYen BasketPrice(size_t Supplier, const std::vector<FBasketLine>& Lines);
-	template <class Ar> void Serialize(Ar& A) { A & Lots; }
+	template <class Ar> void Serialize(Ar& A) { A.Grown(Lots, 16, 2); }
 
 private:
 	std::array<std::vector<FStockLot>, NumIngredients> Lots;

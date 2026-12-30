@@ -74,6 +74,10 @@ def fill():
     put("SM_DurumPaper", .54, 4.13, DECK, 8)
     put("SM_DurumPaper", .54, 4.215, DECK, -5)
     put("SM_DurumPaper", .54, 4.30, DECK, 4)
+    put("SM_GummyJar", 2.16, 4.74, CT, 0)          # jelibon kavanozu, yanında satılık poşetler; suşi kutuları teslim yerinin yanında
+    put("SM_GummyBag", 2.02, 4.78, CT, 12)
+    put("SM_GummyBag", 1.90, 4.80, CT, -8)
+    put("SM_SushiBox", .78, 4.40, CT, 0)
     bx, by, _ = PLAN["wrap_station"]["board"]
     put("SM_CuttingBoard", bx, by, CT)
     put("SM_LavashStack", -1.73, 4.63, CT, 20)

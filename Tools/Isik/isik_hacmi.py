@@ -1,8 +1,12 @@
-"""Mahallenin ışık hacmi: telefonda Lumen yerine kullanılan, önceden hesaplanmış iki küçük 3B doku.
+"""Işık pişirme (light baking): telefonda ve tarayıcıda Lumen yerine kullanılan, önceden hesaplanmış üç 3B doku.
 
   V_Sky      : gökyüzünün ne kadarının göründüğü (küresel harmonik L1). RGB = yön + 0,5, A = açıklık. Saçak altı, ara sokak, dükkân içi kararır.
   V_Lamp     : RGB gece yanan sokak lambası, tabela, fener ve vitrinlerin ışığı (duvarların gölgesiyle); A gündüz de yanan
                dükkân içi lambaları (karekök kodlu).
+  V_Dukkan   : dükkânın içi, 10 cm'lik hücreler. RGB = tavan ve tezgâh lambalarının ışığı (doğrudan, yumuşak gölgeli + bir sekme), ortalaması 0,5;
+               A = camlardan ve kapıdan gökyüzünün ne kadarının göründüğü (karekök kodlu). Şiddeti ve rengi oyun verir (Room).
+V_Sky.A ve V_Lamp.RGB bir sekme yansıyan ışığı da içerir: ışın çarptığı yüzeyin rengiyle boyanıp geri gelir.
+Güneş gün boyunca hareket ettiği için pişirilmez; o gerçek zamanlı gölge haritasındadır.
 Dilimler (z) alt alta tek PNG'dedir; KofteImport bunları UVolumeTexture yapar. Sınırlar World/KofteSky ve KofteMaterials.cpp ile aynı.
 Kullanım: python3 Tools/Isik/isik_hacmi.py            (gerekli: numpy, numba, opencv, embreex)
 """
@@ -15,7 +19,8 @@ from embreex.mesh_construction import TriangleMesh
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LO, HI = np.array([-46.0, -17.0, 0.0]), np.array([46.0, 44.0, 8.0])   # metre, plan ekseni (+Y kuzey)
-N = np.array([256, 176, 16])
+N = np.array([368, 244, 20])
+LO2, HI2, N2 = np.array([-4.6, 5.6, 0.0]), np.array([4.6, 14.4, 3.4]), np.array([92, 88, 34])   # dükkânın içi
 EMAX = 6.0                                                             # dokudaki 1,0 kaç lüks
 MATS = json.load(open(os.path.join(ROOT, "RawAssets/materials.json"), encoding="utf-8"))["materials"]
 FILES = {os.path.basename(p)[:-4]: p for p in glob.glob(os.path.join(ROOT, "RawAssets/Meshes/**/*.glb"), recursive=True)}
@@ -28,15 +33,28 @@ def kind(mat):                                       # 0 opak, 1 yaprak (ışı�
     return 1 if p == "M_Master_Masked" else 0
 
 
+_mean = {}
+
+
+def mean(mat):                                       # malzemenin ortalama doğrusal rengi (doku x taban)
+    if mat not in _mean:
+        m = MATS.get(mat, {}); c = np.ones(3)
+        for ext in ("jpg", "png"):
+            f = os.path.join(ROOT, f"RawAssets/Textures/T_{m.get('tex')}_BC.{ext}")
+            if m.get("tex") and os.path.exists(f): c = (cv2.resize(cv2.imread(f)[..., 2::-1], (32, 32), interpolation=cv2.INTER_AREA).reshape(-1, 3) / 255.0).mean(0) ** 2.2
+        _mean[mat] = c * np.array(m.get("base", [1, 1, 1]), float)[:3]
+    return _mean[mat]
+
+
 def load(name):                                      # GLB -> {tür: üçgenler (n,3,3)}, z yukarı
     if name in _cache: return _cache[name]
     b = open(FILES[name], "rb").read(); l = struct.unpack("<I", b[12:16])[0]; j = json.loads(b[20:20 + l]); d = b[28 + l:]
 
     def acc(i):
-        a = j["accessors"][i]; v = j["bufferViews"][a["bufferView"]]; w = {"SCALAR": 1, "VEC3": 3}[a["type"]]
+        a = j["accessors"][i]; v = j["bufferViews"][a["bufferView"]]; w = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}[a["type"]]
         t = {5126: "<f4", 5123: "<u2", 5125: "<u4", 5121: "u1"}[a["componentType"]]
         return np.frombuffer(d, t, a["count"] * w, v.get("byteOffset", 0) + a.get("byteOffset", 0)).reshape(-1, w)
-    out = {0: [], 1: []}
+    out = {0: [], 1: []}; alb = {0: [], 1: []}
     for n in j["nodes"]:
         if "mesh" not in n: continue
         assert not set(n) & {"matrix", "rotation", "scale", "translation"}, name
@@ -44,25 +62,28 @@ def load(name):                                      # GLB -> {tür: üçgenler 
             k = kind(j["materials"][p["material"]]["name"])
             if k is None: continue
             v = acc(p["attributes"]["POSITION"]).astype(np.float64); v = np.stack([v[:, 0], -v[:, 2], v[:, 1]], 1)
-            out[k].append(v[acc(p["indices"])[:, 0].astype(np.int64)].reshape(-1, 3, 3))
-    _cache[name] = {k: (np.concatenate(v) if v else np.zeros((0, 3, 3))) for k, v in out.items()}
+            ix = acc(p["indices"])[:, 0].astype(np.int64); mat = j["materials"][p["material"]]["name"]; c = np.ones((len(ix) // 3, 3)) * mean(mat)
+            if "COLOR_0" in p["attributes"] and MATS.get(mat, {}).get("vcol"):
+                q = acc(p["attributes"]["COLOR_0"]).astype(np.float64)[:, :3]; q /= {5121: 255.0, 5123: 65535.0}.get(j["accessors"][p["attributes"]["COLOR_0"]]["componentType"], 1.0); c = c * q[ix].reshape(-1, 3, 3).mean(1)     # glTF köşe rengi doğrusaldır
+            out[k].append(v[ix].reshape(-1, 3, 3)); alb[k].append(np.clip(c, 0, .85))
+    _cache[name] = {k: (np.concatenate(v), np.concatenate(alb[k])) if v else (np.zeros((0, 3, 3)), np.zeros((0, 3))) for k, v in out.items()}
     return _cache[name]
 
 
 def world():
-    tris = {0: [], 1: []}; lights = []
+    tris = {0: [], 1: []}; col = {0: [], 1: []}; lights = []; indoor = []
     for f in ("neighborhood_layout", "shop_layout"):
         s = json.load(open(os.path.join(ROOT, "Content/Data", f + ".json"), encoding="utf-8")); o = np.array(s.get("origin_world", [0, 0, 0]), float)
         for i in s["instances"]:
             t = i.get("tag") or ""
             if t == "tren" or ":" in t: continue
             a = math.radians(i.get("yaw", 0)); R = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]]) * i.get("scale", 1)
-            for k, v in load(i["mesh"]).items(): tris[k].append(v @ R.T + np.array(i["at"], float) + o)
+            for k, v in load(i["mesh"]).items(): tris[k].append(v[0] @ R.T + np.array(i["at"], float) + o); col[k].append(v[1])
         for l in s["lights"]:
             if ":" in (l.get("tag") or ""): continue
-            if f[0] == "s" and l["type"] == "interior": continue                    # dükkânın içi oyun durumuna bağlı (Room)
+            if f[0] == "s" and l["type"] == "interior": indoor.append((np.array(l["at"], float) + o, l)); continue   # dükkânın içi ayrı hacimde; şiddeti oyun durumuna bağlı (Room)
             lights.append((np.array(l["at"], float) + o, l))
-    return {k: np.concatenate(v).astype(np.float32) for k, v in tris.items()}, lights
+    return {k: np.concatenate(v).astype(np.float32) for k, v in tris.items()}, {k: np.concatenate(v).astype(np.float32) for k, v in col.items()}, lights, indoor
 
 
 def scene(t):
@@ -98,27 +119,21 @@ def dilate(v, ok, rounds):                           # duvar içindeki hücreler
     return v, ok
 
 
-def main():
-    t0 = time.time(); tris, lights = world(); print({k: len(v) for k, v in tris.items()}, "üçgen,", len(lights), "ışık")
-    sc = {k: scene(v) for k, v in tris.items() if len(v)}
-    step = (HI - LO) / N; ax = [LO[i] + (np.arange(N[i]) + 0.5) * step[i] for i in range(3)]
-    P = np.stack(np.meshgrid(*ax, indexing="ij"), -1).reshape(-1, 3); M = len(P)
-    # --- katı içinde kalan hücreler: ışınların çoğu yüzeylerin arkasına çarpar
+def rays(n, full=False):                             # Fibonacci: üst yarımküre ya da tam küre
+    i = np.arange(n) + 0.5; z = 1 - 2 * i / n if full else i / n; a = math.pi * (1 + 5 ** 0.5) * i; r = np.sqrt(1 - z * z); return np.stack([np.cos(a) * r, np.sin(a) * r, z], 1)
+
+
+def solid(sc, P):                                    # katı içinde kalan hücreler: ışınların çoğu yüzeylerin arkasına çarpar
     probe = np.array([(x, y, z) for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1) if (x, y, z) != (0, 0, 0)], float); probe /= np.linalg.norm(probe, axis=1)[:, None]
-    back = np.zeros(M, np.float32)
+    back = np.zeros(len(P), np.float32)
     for d in probe:
-        h = sc[0].run(P.astype(np.float32), np.repeat(d[None], M, 0).astype(np.float32), query="INTERSECT", output=1)
+        h = sc[0].run(P.astype(np.float32), np.repeat(d[None], len(P), 0).astype(np.float32), query="INTERSECT", output=1)
         back += ((h["primID"] != -1) & ((h["Ng"] @ d) * NG_SIGN > 0))
-    ok = (back < 0.45 * len(probe)); print(f"katı içi {100 * (1 - ok.mean()):.1f} %  {time.time() - t0:.0f} sn")
-    # --- gökyüzü açıklığı: üst yarımkürede 128 yön (Fibonacci)
-    S = 128; i = np.arange(S) + 0.5; z = i / S; a = math.pi * (1 + 5 ** 0.5) * i; r = np.sqrt(1 - z * z); D = np.stack([np.cos(a) * r, np.sin(a) * r, z], 1)
-    v0 = np.zeros(M, np.float32); v1 = np.zeros((M, 3), np.float32); far = np.full(M, 60.0)
-    for d in D:
-        f = free(sc, P, np.repeat(d[None], M, 0), far); v0 += f; v1 += f[:, None] * d.astype(np.float32)
-    v0 /= S; v1 /= S
-    sky = np.stack([2 * v1[:, 0], 2 * v1[:, 1], v1[:, 2] - 0.5 * v0, v0], 1).astype(np.float64); print(f"gökyüzü: ortalama açıklık {v0[ok].mean():.2f}  {time.time() - t0:.0f} sn")
-    # --- lambalar: oyundaki PointLight ile aynı güç ve azalma (World/KofteSet.cpp), yumuşak gölge
-    lamp = np.zeros((M, 4)); rng = np.random.default_rng(3); J = rng.normal(size=(8, 3)); J = J / np.linalg.norm(J, axis=1)[:, None] * 0.14
+    return back < 0.45 * len(probe)
+
+
+def lamps(sc, P, lights, keep_colour=True):          # oyundaki PointLight ile aynı güç ve azalma (World/KofteSet.cpp), yumuşak gölge
+    lamp = np.zeros((len(P), 4)); rng = np.random.default_rng(3); J = rng.normal(size=(8, 3)); J = J / np.linalg.norm(J, axis=1)[:, None] * 0.14
     for at, l in lights:
         R = float(l["radius_m"]); q = at - P; d2 = (q * q).sum(1); sel = np.nonzero(d2 < R * R)[0]
         if not len(sel): continue
@@ -128,25 +143,93 @@ def main():
         d2 = d2[sel]; win = np.clip(1 - (d2 / (R * R)) ** 2, 0, 1) ** 2; up = np.clip(q[sel][:, 2] / np.sqrt(d2 + 1e-6), 0, 1)
         E = l.get("power", 1) * R * R * 0.55 / (d2 + 0.35) * win * vis / len(J) * (0.34 + 0.66 * up)
         c = np.array([int(l["color"][k:k + 2], 16) / 255 for k in (1, 3, 5)]); c = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+        if not keep_colour: c = c / (c @ [.2126, .7152, .0722])
         lamp[sel, :3] += E[:, None] * c
         if l["type"] == "interior": lamp[sel, 3] += E
-    print(f"lambalar: en çok {lamp.max():.1f} lüks  {time.time() - t0:.0f} sn")
+    return lamp
+
+
+def at_cells(vol, lo, hi, X):                        # hacimden üç doğrusal okuma
+    n = np.array(vol.shape[:3]); g = np.clip((X - lo) / (hi - lo) * n - 0.5, 0, n - 1.001); i = g.astype(int); f = g - i; out = 0
+    for dx in (0, 1):
+        for dy in (0, 1):
+            for dz in (0, 1):
+                w = np.where(dx, f[:, 0], 1 - f[:, 0]) * np.where(dy, f[:, 1], 1 - f[:, 1]) * np.where(dz, f[:, 2], 1 - f[:, 2])
+                out = out + w[:, None] * vol[np.minimum(i[:, 0] + dx, n[0] - 1), np.minimum(i[:, 1] + dy, n[1] - 1), np.minimum(i[:, 2] + dz, n[2] - 1)]
+    return out
+
+
+def bounce(sc, alb, P, vol, lo, hi, n, far):         # bir sekme: ışının çarptığı yüzey, oradaki ışığı kendi rengiyle geri yollar
+    out = np.zeros((len(P), vol.shape[-1] if vol.shape[-1] != 1 else 3), np.float32)
+    for d in rays(n, True):
+        D = np.repeat(d[None], len(P), 0).astype(np.float32); h = sc[0].run(P.astype(np.float32), D, dists=np.full(len(P), far, np.float32), query="INTERSECT", output=1)
+        s = np.nonzero((h["primID"] != -1) & ((h["Ng"] @ d) * NG_SIGN < 0))[0]                                       # yalnızca ön yüzler
+        if not len(s): continue
+        X = P[s] + d * np.maximum(h["tfar"][s] - 0.15, 0)[:, None]; e = at_cells(vol, lo, hi, X); a = alb[0][h["primID"][s]]
+        if e.shape[1] == 4: e = np.concatenate([e[:, :3] * a, e[:, 3:] * a.mean(1, keepdims=True)], 1)
+        else: e = e * a
+        out[s] += e
+    return out / n
+
+
+def srgb(q): return np.where(q <= 0.0031308, q * 12.92, 1.055 * np.maximum(q, 1e-9) ** (1 / 2.4) - 0.055)
+
+
+def cells(lo, hi, n):
+    step = (hi - lo) / n; ax = [lo[i] + (np.arange(n[i]) + 0.5) * step[i] for i in range(3)]; return np.stack(np.meshgrid(*ax, indexing="ij"), -1).reshape(-1, 3)
+
+
+def smooth(v, sig):                                  # hücre geçişleri görünmesin
+    for c in range(v.shape[-1]):
+        for z in range(v.shape[2]): v[:, :, z, c] = cv2.GaussianBlur(v[:, :, z, c], (3, 3), sig)
+    return v
+
+
+def write(name, v):                                  # dilimler alt alta, satır 0 = kuzey (Unreal'da -Y)
+    a = np.concatenate([(np.clip(v[:, ::-1, z], 0, 1) * 255 + 0.5).astype(np.uint8).transpose(1, 0, 2) for z in range(v.shape[2])], 0); f = os.path.join(ROOT, "RawAssets/Textures", name + ".png")
+    cv2.imwrite(f, cv2.cvtColor(a, cv2.COLOR_RGBA2BGRA)); print("yazıldı", name, a.shape, os.path.getsize(f) // 1024, "KB"); return a
+
+
+def shop(sc, alb, indoor, t0):                       # dükkânın içi: 10 cm hücre
+    P = cells(LO2, HI2, N2); ok = solid(sc, P).reshape(*N2); shp = (*N2, -1)
+    lit = [x for x in indoor if not x[1].get("tag")]; print(len(lit), "iç lamba,", f"katı {100 * (1 - ok.mean()):.0f} %")
+    e = lamps(sc, P, lit, False)[:, :3]; full, _ = dilate(e.reshape(shp), ok, 12); b1 = bounce(sc, alb, P, full, LO2, HI2, 160, 14.0); two, _ = dilate(b1.reshape(shp).astype(np.float64), ok, 12); b2 = bounce(sc, alb, P, two, LO2, HI2, 96, 14.0)
+    e = e + 1.5 * (b1 + 1.6 * b2)                    # ikinci sekmeden sonrası yaklaşık
+    sky = np.zeros(len(P), np.float32); D = rays(320, True); far = np.full(len(P), 60.0); D = D[D[:, 2] > -0.05]
+    for d in D: sky += free(sc, P, np.repeat(d[None], len(P), 0), far)
+    sky = sky / len(D); s3, _ = dilate(sky.reshape(shp).astype(np.float64), ok, 12); sb = bounce(sc, alb, P, np.repeat(s3, 3, -1), LO2, HI2, 96, 14.0).mean(1); sky = sky + 1.4 * sb
+    v = np.concatenate([e, sky[:, None]], 1).reshape(shp).astype(np.float64); v, _ = dilate(v, ok, 12); v = smooth(v, 0.6)
+    room = v[:, :, 6:16][ok[:, :, 6:16]]; k = room[:, :3].mean(); print(f"iç ışık ortalaması {k:.2f}, en çok {v[..., :3].max() / k:.1f} kat; pencere payı ortalama {room[:, 3].mean():.3f}  {time.time() - t0:.0f} sn")
+    v[..., :3] = np.clip(v[..., :3] / k / (1 + v[..., :3] / k * 0.18) * 1.18, 0, 4) / 4                                # lamba dibi bembeyaz olmasın; 1/4 = ortalama
+    v[..., 3] = np.sqrt(np.clip(v[..., 3] / 0.40, 0, 1)); v[..., :3] = srgb(v[..., :3]); return write("V_Dukkan", v)
+
+
+def main():
+    t0 = time.time(); tris, alb, lights, indoor = world(); print({k: len(v) for k, v in tris.items()}, "üçgen,", len(lights), "ışık")
+    sc = {k: scene(v) for k, v in tris.items() if len(v)}
+    a2 = shop(sc, alb, indoor, t0)
+    if "--yalniz-dukkan" in sys.argv: cv2.imwrite("/tmp/isik_ic.png", cv2.resize(np.hstack([cv2.cvtColor(a2[z * N2[1]:(z + 1) * N2[1], :, :3], cv2.COLOR_RGB2BGR) for z in (1, 9, 20, 30)] + [cv2.cvtColor(a2[9 * N2[1]:10 * N2[1], :, 3], cv2.COLOR_GRAY2BGR)]), None, fx=4, fy=4)); return
+    P = cells(LO, HI, N); M = len(P); ok = solid(sc, P); print(f"katı içi {100 * (1 - ok.mean()):.1f} %  {time.time() - t0:.0f} sn")
+    # --- gökyüzü açıklığı: üst yarımkürede 128 yön
+    S = 128; v0 = np.zeros(M, np.float32); v1 = np.zeros((M, 3), np.float32); far = np.full(M, 60.0)
+    for d in rays(S):
+        f = free(sc, P, np.repeat(d[None], M, 0), far); v0 += f; v1 += f[:, None] * d.astype(np.float32)
+    v0 /= S; v1 /= S
+    print(f"gökyüzü: ortalama açıklık {v0[ok].mean():.2f}  {time.time() - t0:.0f} sn")
+    lamp = lamps(sc, P, lights); print(f"lambalar: en çok {lamp.max():.1f} lüks  {time.time() - t0:.0f} sn")
+    # --- bir sekme: gökyüzü payı ve lambalar aynı ışınlarla (RGB lamba, A gökyüzü)
     shp = (*N, -1); o3 = ok.reshape(*N)
-    sky, _ = dilate(sky.reshape(shp), o3, 12); lamp, _ = dilate(lamp.reshape(shp), o3, 12)
-    # hafif yumuşatma (hücre geçişleri görünmesin)
-    for v in (sky, lamp):
-        for c in range(v.shape[-1]):
-            for z in range(N[2]): v[:, :, z, c] = cv2.GaussianBlur(v[:, :, z, c], (3, 3), 0.55)
-    enc = np.concatenate([np.clip(sky[..., :3] + 0.5, 0, 1), np.clip(sky[..., 3:], 0, 1)], -1); q = np.clip(lamp / EMAX, 0, 1); q = np.where(q <= 0.0031308, q * 12.92, 1.055 * q ** (1 / 2.4) - 0.055)
-    q[..., 3] = np.sqrt(np.clip(lamp[..., 3] / EMAX, 0, 1))
-    enc8 = lambda v: np.concatenate([(v[:, ::-1, z] * 255 + 0.5).astype(np.uint8).transpose(1, 0, 2) for z in range(N[2])], 0)   # satır 0 = kuzey (Unreal'da -Y)
-    a8, l8 = enc8(enc), enc8(q); out = os.path.join(ROOT, "RawAssets/Textures")
-    cv2.imwrite(os.path.join(out, "V_Sky.png"), cv2.cvtColor(a8, cv2.COLOR_RGBA2BGRA)); cv2.imwrite(os.path.join(out, "V_Lamp.png"), cv2.cvtColor(l8, cv2.COLOR_RGBA2BGRA))
-    print("yazıldı", a8.shape, l8.shape, [os.path.getsize(os.path.join(out, n)) // 1024 for n in ("V_Sky.png", "V_Lamp.png")], f"KB  {time.time() - t0:.0f} sn")
+    src, _ = dilate(np.concatenate([np.minimum(lamp[:, :3], 5.0), v0[:, None]], 1).reshape(shp).astype(np.float64), o3, 12); b = bounce(sc, alb, P, src, LO, HI, 48, 12.0)
+    print(f"seken ışık: gökyüzü {b[ok, 3].mean():.3f}, lamba {b[ok, :3].mean():.3f}  {time.time() - t0:.0f} sn")
+    lamp[:, :3] += 1.6 * b[:, :3]; s0 = np.minimum(v0 + 0.8 * b[:, 3], 1.0)
+    sky = np.stack([2 * v1[:, 0], 2 * v1[:, 1], v1[:, 2] - 0.5 * v0, s0], 1).astype(np.float64)
+    sky, _ = dilate(sky.reshape(shp), o3, 12); lamp, _ = dilate(lamp.reshape(shp), o3, 12); smooth(sky, 0.55); smooth(lamp, 0.55)
+    enc = np.concatenate([sky[..., :3] + 0.5, sky[..., 3:]], -1); q = srgb(np.clip(lamp / EMAX, 0, 1)); q[..., 3] = np.sqrt(np.clip(lamp[..., 3] / EMAX, 0, 1))
+    a8, l8 = write("V_Sky", enc), write("V_Lamp", q); print(f"{time.time() - t0:.0f} sn")
     if "--onizle" in sys.argv:                       # insan gözüyle denetim: 0. ve 3. dilim
         tile = lambda im, z: im[z * N[1]:(z + 1) * N[1]]
         g = lambda z: cv2.cvtColor(tile(a8, z)[..., 3], cv2.COLOR_GRAY2BGR); m = lambda z: cv2.cvtColor(tile(l8, z)[..., :3], cv2.COLOR_RGB2BGR)
-        im = np.vstack([np.hstack([g(0), m(0)]), np.hstack([g(3), m(3)]), np.hstack([g(9), m(9)])]); cv2.imwrite("/tmp/isik.png", cv2.resize(im, None, fx=3, fy=3, interpolation=cv2.INTER_CUBIC))
+        im = np.vstack([np.hstack([g(0), m(0)]), np.hstack([g(3), m(3)]), np.hstack([g(9), m(9)])]); cv2.imwrite("/tmp/isik.png", cv2.resize(im, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC))
 
 
 NG_SIGN = 1.0

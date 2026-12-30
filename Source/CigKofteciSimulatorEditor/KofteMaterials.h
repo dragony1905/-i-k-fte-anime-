@@ -13,7 +13,8 @@ struct FKofteSurface
 {
 	FLinearColor Base = FLinearColor::White;
 	int32 Slice = 0; // doku dizisindeki dilim; 0 dokusuz
-	float Rough = 1.0f, Metal = 0.0f, Normal = 1.0f, Wet = 0.0f;
+	float Rough = 1.0f, Metal = 0.0f, Normal = 1.0f, Wet = 0.0f, Coat = 0.0f; // Coat: üst vernik
+	int32 Id = 0; // köşe renginin alfasına yazılan numara
 	bool bVertexColor = false, bTwoSided = false;
 };
 
@@ -32,6 +33,7 @@ private:
 	UMaterial* Skin(const TCHAR* Name, bool bFace);
 	UMaterial* Sky();
 	UMaterial* Rain();
+	UMaterial* Mote();
 	UMaterial* Contact();                                 // ayak altındaki temas gölgesi
 	void BuildArrays(const FString& RawDir);
 	UVolumeTexture* Volume(const FString& RawDir, const TCHAR* Name, bool bSRGB, bool bRebuild);
@@ -41,7 +43,7 @@ private:
 	TMap<FString, UMaterialInterface*> Instances;
 	UMaterialParameterCollection* Params = nullptr;
 	UTexture2DArray *ArrayBc = nullptr, *ArrayN = nullptr, *ArrayOrm = nullptr;
-	UVolumeTexture *VolSky = nullptr, *VolLamp = nullptr;
+	UVolumeTexture *VolSky = nullptr, *VolLamp = nullptr, *VolShop = nullptr;
 };
 
 namespace KofteImport

@@ -31,7 +31,8 @@ FGameSim::FGameSim(uint64_t Seed) : Rng(Seed)
 	constexpr FStart Start[] = {
 		{EIngredient::Lavash, 24.0f}, {EIngredient::CigKofte, 2600.0f}, {EIngredient::Lettuce, 600.0f}, {EIngredient::Parsley, 150.0f}, {EIngredient::Lemon, 240.0f},
 		{EIngredient::Pomegranate, 300.0f}, {EIngredient::HotSauce, 250.0f}, {EIngredient::Pickle, 500.0f}, {EIngredient::Ayran, 12.0f}, {EIngredient::Water, 12.0f},
-		{EIngredient::Paper, 60.0f}, {EIngredient::TakeawayBag, 30.0f}, {EIngredient::KofteMix, 2000.0f}};
+		{EIngredient::Paper, 60.0f}, {EIngredient::TakeawayBag, 30.0f}, {EIngredient::KofteMix, 2000.0f},
+		{EIngredient::Chips, 6.0f}, {EIngredient::Gummies, 10.0f}, {EIngredient::SushiBox, 4.0f}};
 	for (const FStart& S : Start) Stock.Add(S.W, S.Amount, 0.97f, 0.92f, Info(S.W).CostPerUnit);
 	Rivals[0] = {0, 0.72f, 1.10f, 0.75f, 0, 0, 0};
 	Rivals[1] = {1, 0.66f, 1.35f, 0.62f, 0, 0, 0};
@@ -324,6 +325,7 @@ bool FGameSim::CanOffer(EProduct P) const
 	const FProductInfo& I = Info(P);
 	if (!Shop.OnMenu[Idx(P)] || Shop.Level < I.UnlockLevel) return false;
 	if (I.Kind == EItemKind::Drink) return Stock.Amount(I.Drink) >= 1.0f;
+	if (P == EProduct::ChipsPlate && Stock.Amount(EIngredient::Chips) < 1.0f) return false;
 	return Stock.Amount(EIngredient::CigKofte) >= I.KofteGrams * 0.7f && (I.Kind != EItemKind::Wrap || Stock.Amount(EIngredient::Lavash) >= 1.0f);
 }
 
@@ -337,6 +339,8 @@ bool FGameSim::Decide(FVisit& V)
 	auto Accepts = [&](EProduct P) { return Rng.Chance(Market::AcceptChance(PriceOf(P), Info(P).FairPrice, R.P.PriceSense, Rep, AmbianceNorm())); };
 
 	std::vector<EProduct> Mains;
+	const bool bYoung = IsStudent(R.Type) || R.Type == EArchetype::Musician || R.Type == EArchetype::Athlete;
+	if (CanOffer(EProduct::ChipsPlate) && Rng.Chance(bYoung ? 0.30f : 0.08f)) Mains.push_back(EProduct::ChipsPlate);
 	if (CanOffer(R.Favorite) && !Rng.Chance(0.2f)) Mains.push_back(R.Favorite);
 	for (EProduct P : {EProduct::Durum, EProduct::Portion, EProduct::DurumMega}) if (CanOffer(P) && std::find(Mains.begin(), Mains.end(), P) == Mains.end()) Mains.push_back(P);
 	if (Mains.empty()) { V.Reasons[Idx(EReason::Ignored)] = 0.4f; return false; }
@@ -367,6 +371,10 @@ bool FGameSim::Decide(FVisit& V)
 	if (!CanOffer(Drink)) for (EProduct P : {EProduct::Ayran, EProduct::Gazoz, EProduct::Water, EProduct::Tea}) if (CanOffer(P)) { Drink = P; break; }
 	const float Thirst = R.DrinkLove * (Drink == EProduct::Tea ? 1.6f - 0.6f * Weather.ColdDrinkDemand() : Weather.ColdDrinkDemand());
 	if (CanOffer(Drink) && Rng.Chance(Clamp01(Thirst)) && Total + PriceOf(Drink) <= A.Budget && Accepts(Drink)) AddLine(Drink);
+	// Yanına: çocuklu anneler ve öğrenciler jelibon, büyükler suşi alır
+	auto Side = [&](EProduct P, float Chance) { if (CanOffer(P) && Rng.Chance(Chance) && Total + PriceOf(P) <= A.Budget && Accepts(P)) AddLine(P); };
+	Side(EProduct::Gummies, IsStudent(R.Type) ? 0.26f : R.Type == EArchetype::Mother ? 0.34f : 0.05f);
+	Side(EProduct::Sushi, bYoung ? 0.05f : 0.13f);
 	V.Order.Total = Total;
 	return true;
 }
@@ -784,12 +792,12 @@ ECookResult FGameSim::PlatePiece(float Grams, float Grip)
 
 ECookResult FGameSim::PlateTopping(EIngredient W, float Amount)
 {
-	if (!Plate.IsActive()) return ECookResult::WrongStage;
-	const FTaken T = Stock.Take(W, Amount);
+	if (!Plate.IsActive() || (W == EIngredient::Chips && Plate.HasChips())) return ECookResult::WrongStage;
+	const FTaken T = Stock.Take(W, W == EIngredient::Chips ? 1.0f : Amount); // cips paketle konur
 	if (T.Amount <= 0.0f) return ECookResult::NoStock;
 	CookMass += T.Amount; CookFresh += T.Amount * T.Freshness; CookQuality += T.Amount * T.Quality; CookCost += T.Cost;
 	Book(ELedger::UsedGoods, static_cast<FYen>(std::llround(T.Cost)));
-	return Plate.AddTopping(W, T.Amount);
+	return W == EIngredient::Chips ? Plate.AddChips() : Plate.AddTopping(W, T.Amount);
 }
 
 ECookResult FGameSim::PlateFinish()
@@ -1045,6 +1053,7 @@ FPreparedItem FGameSim::StaffItem(const FOrderLine& L, float Care, bool& bOk)
 		return I;
 	}
 	if (Stock.Amount(EIngredient::CigKofte) < P.KofteGrams * 0.6f || (P.Kind == EItemKind::Wrap && !UseStock(EIngredient::Lavash, 1.0f))) return I;
+	if (L.Product == EProduct::ChipsPlate) { if (!UseStock(EIngredient::Chips, 1.0f)) return I; I.Drink = L.Product; }
 	float Mass = 0.0f, Fresh = 0.0f, Qual = 0.0f, Cost = 0.0f;
 	const float Err = 0.30f * (1.0f - Care);
 	auto Use = [&](size_t Layer, EIngredient W, float Amount)

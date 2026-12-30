@@ -22,6 +22,7 @@ public:
 	AKofteCharacter();
 	virtual void BeginPlay() override;
 	virtual void Tick(float Dt) override;
+	int32 Rescues() const { return Rescued; } // sınırın dışından geri getirilme sayısı
 	virtual void Landed(const FHitResult& Hit) override;
 
 	void MoveInput(FVector2D Axis);
@@ -54,6 +55,9 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Kofte") float IndoorCameraDistance = 205.0f;
 
 private:
+	FVector Safe = FVector::ZeroVector;
+	int32 Rescued = 0;
+	float SafeIn = 0.0f;
 	void UpdateTray();
 	UPROPERTY(VisibleAnywhere) TObjectPtr<USpringArmComponent> Arm;
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UCameraComponent> Camera;

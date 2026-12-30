@@ -1537,6 +1537,11 @@ def _():
 
 
 # ================================================================= komut satırı
+# Girilemeyen dükkânların kapı ağzı: görünen kapının hemen önünde oyuncuyu durduran kutu (x0, x1, y). Denetimi: Tools/Kontrol/kapi_denetle.py
+DOOR_STOP = dict(SM_BldMarket=(-1.15, 1.15, -3.96), SM_BldLaundry=(-.9, .9, -3.27), SM_BldRamen=(-.9, .9, -3.55), SM_BldIzakaya=(-.95, .95, -3.96),
+                 SM_BldClinic=(-1.15, .95, -4.18), SM_BldHouseC=(.1, .9, -4.13), SM_BldFlower=(1.85, 2.95, -3.38))
+
+
 def main(argv):
     pre = None
     if "--onizle" in argv:
@@ -1546,6 +1551,7 @@ def main(argv):
     for n in names:
         k.reset()
         m = BUILD[n]()
+        if n in DOOR_STOP: a, b, y = DOOR_STOP[n]; m.collide((b - a, .10, 2.4), ((a + b) / 2, y + .03, 1.2))
         tot += m.tris()
         e.zfight(m)
         ob = m.save(note="mahalle binası", keep=bool(pre))

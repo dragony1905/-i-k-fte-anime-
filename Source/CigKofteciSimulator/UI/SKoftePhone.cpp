@@ -24,7 +24,7 @@ constexpr int32 NumTabs = UE_ARRAY_COUNT(Tabs);
 FName StockIcon(EIngredient W)
 {
 	static const TCHAR* Names[NumIngredients] = {TEXT("lavas"), TEXT("kofte"), TEXT("marul"), TEXT("maydanoz"), TEXT("limon"), TEXT("nar"), TEXT("aci"), TEXT("tursu"),
-		TEXT("ayran"), TEXT("salgam"), TEXT("gazoz"), TEXT("su"), TEXT("cay"), TEXT("fis"), TEXT("torba"), TEXT("yogur")};
+		TEXT("ayran"), TEXT("salgam"), TEXT("gazoz"), TEXT("su"), TEXT("cay"), TEXT("fis"), TEXT("torba"), TEXT("yogur"), TEXT("cips"), TEXT("jelibon"), TEXT("susi")};
 	return Names[Idx(W)];
 }
 FText Num(float V) { return KofteUE::Num(V); }
@@ -165,7 +165,7 @@ void SKoftePhone::Suggest()
 	if (!S) return;
 	float Guests = 10.0f;
 	for (size_t I = S->History.size() > 3 ? S->History.size() - 3 : 0; I < S->History.size(); ++I) Guests = FMath::Max(Guests, static_cast<float>(S->History[I].Served) * 1.2f);
-	static const float PerGuest[NumIngredients] = {0.95f, 130, 25, 6.5f, 8, 11, 7, 17, 0.35f, 0.14f, 0.18f, 0.18f, 0.3f, 1.0f, 0.6f, 0};
+	static const float PerGuest[NumIngredients] = {0.95f, 130, 25, 6.5f, 8, 11, 7, 17, 0.35f, 0.14f, 0.18f, 0.18f, 0.3f, 1.0f, 0.6f, 0, 0.16f, 0.16f, 0.11f};
 	for (size_t I = 0; I < NumIngredients; ++I)
 	{
 		const EIngredient W = static_cast<EIngredient>(I);

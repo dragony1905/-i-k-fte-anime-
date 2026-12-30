@@ -11,10 +11,11 @@
   1.661
  ],
  "materials": [
-  "M_MetalPainted",
+  "M_CarPaint",
   "M_Rubber",
   "M_GlassDark",
   "M_Plastic",
+  "M_MetalPainted",
   "M_Chrome",
   "M_SignsProps"
  ],

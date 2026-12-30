@@ -58,6 +58,7 @@ AKoftePerson::AKoftePerson()
 void AKoftePerson::Become(int32 InKey, FName CharacterMesh)
 {
 	Key = InKey;
+	Worn = CharacterMesh;
 	Current = EKofteAct::Stand;
 	OneShotLeft = 0.0f;
 	UKofteAssets* Assets = UKofteAssets::Get(this);
@@ -87,7 +88,7 @@ void AKoftePerson::Become(int32 InKey, FName CharacterMesh)
 		Anim->StopAction(0.0f);
 		Anim->SetCrowdPhase(static_cast<float>(InKey % 17) * 0.61f); // herkes aynı anda nefes almasın
 	}
-	if (Assets) Umbrella->SetStaticMesh(Assets->Mesh(FName(*FString::Printf(TEXT("SM_UmbrellaOpen%c"), TCHAR('A' + InKey % 3)))));
+	if (Assets) Umbrella->SetStaticMesh(Assets->Mesh(FName(*FString::Printf(TEXT("SM_UmbrellaOpen%c"), TCHAR('A' + FMath::Max(InKey, 0) % 3)))));
 	Hold(NAME_None);
 	Face_.Set(EKofteFace::Default);
 	SetActorHiddenInGame(false);

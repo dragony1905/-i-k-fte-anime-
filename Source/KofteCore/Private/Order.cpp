@@ -5,6 +5,7 @@ namespace Kofte
 bool ItemMatches(const FOrderLine& Line, const FPreparedItem& Item)
 {
 	const FProductInfo& P = Info(Line.Product);
+	if (P.Kind == EItemKind::Plate) return Item.Kind == P.Kind && (Line.Product == EProduct::ChipsPlate) == (Item.Drink == EProduct::ChipsPlate); // cipsli isteyene cipsli
 	return P.Kind == Item.Kind && (P.Kind != EItemKind::Drink || Item.Drink == Line.Product);
 }
 

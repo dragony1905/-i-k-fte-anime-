@@ -3,7 +3,7 @@
 set -uo pipefail
 export GITHUB_OUTPUT=/tmp/cikti.env
 Tools/UE/ci/oyun_bagla.sh || exit 1
-OZET=$(git ls-tree -r HEAD RawAssets Content/Data Source/CigKofteciSimulatorEditor | sha1sum)
+OZET=$(git ls-tree -r HEAD RawAssets Content/Data Source | sha1sum)
 if [ "$OZET" != "$(cat /tmp/aktarim_ozet 2>/dev/null)" ]; then
   # İçe aktarma Android araçlarını görmez: editör açılırken "adb" sunucusunu başlatıp onun kapanmasını bekliyordu
   env -u ANDROID_HOME -u ANDROID_SDK_ROOT -u NDKROOT -u NDK_ROOT YALNIZ="" timeout 2400 Tools/UE/ci/oyun_aktar.sh && echo "$OZET" > /tmp/aktarim_ozet; rc=$?; echo "aktarım rc=$rc"

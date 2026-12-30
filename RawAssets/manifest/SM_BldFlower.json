@@ -25,10 +25,11 @@
   "M_Fabric",
   "M_SignsStreetGlow",
   "M_Concrete",
+  "M_Trim",
   "M_WindowGlow",
   "M_Chrome"
  ],
- "collisions": 4,
+ "collisions": 5,
  "license": "Özgün (bu proje için kodla üretildi)",
  "source": "Tools/Blender/env_buildings.py",
  "note": "mahalle binası",
@@ -354,6 +355,19 @@
     1.95,
     0.62,
     0.45
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    2.4,
+    -3.35,
+    1.2
+   ],
+   "size": [
+    1.1,
+    0.1,
+    2.4
    ],
    "yaw": 0.0
   }

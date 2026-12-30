@@ -1,4 +1,5 @@
 #include "Audio/KofteAudio.h"
+#include "Audio/KofteSynth.h"
 #include "Core/KofteAssets.h"
 #include "Core/KofteGameSubsystem.h"
 #include "Core/KofteUserSettings.h"
@@ -48,6 +49,8 @@ void UKofteAudio::OnWorldBeginPlay(UWorld& World)
 	};
 	Near = MakeAttenuation(160.0f, 1500.0f);
 	Far = MakeAttenuation(500.0f, 5500.0f);
+	Ambience = NewObject<UKofteSynthWave>(this);
+	AmbiencePlayer = UGameplayStatics::CreateSound2D(this, Ambience, 1.0f, 1.0f, 0.0f, nullptr, false, false);
 	if (UKofteGameSubsystem* Game = UKofteGameSubsystem::Get(this)) Game->OnEvent.AddUObject(this, &UKofteAudio::OnEvent);
 }
 
@@ -158,6 +161,7 @@ void UKofteAudio::Tick(float Dt)
 	const bool bGame = Game && Game->HasGame() && !bMenu;
 	FName Want("S_MusicMenu");
 	float MusicLevel = 1.0f;
+	Kofte::FAmbienceTarget Made; // dosyadan değil, o an üretilen sesler
 	Inside = FMath::FInterpTo(Inside, bInside ? 1.0f : 0.0f, Dt, 3.0f);
 	if (bGame)
 	{
@@ -175,11 +179,11 @@ void UKofteAudio::Tick(float Dt)
 		Loop("S_Birds", Day * Out * FMath::Clamp(1.0f - S.Weather.Rain * 3.0f, 0.0f, 1.0f) * (Hour < 11.0f ? 1.0f : 0.45f));
 		const int32 Month = S.Clock.Month();
 		Loop("S_Cicadas", Month >= 7 && Month <= 9 && Hour > 9.0f && Hour < 19.5f ? Out * (1.0f - S.Weather.Rain) : 0.0f);
-		Loop("S_RainLight", FMath::Clamp(S.Weather.Rain * 2.2f, 0.0f, 1.0f) * Out);
-		Loop("S_RainHeavy", FMath::Clamp((S.Weather.Rain - 0.45f) * 2.0f, 0.0f, 1.0f) * Out);
-		Loop("S_Wind", FMath::Clamp((S.Weather.Wind - 0.25f) * 1.3f, 0.0f, 1.0f) * Out);
-		Loop("S_ShopRoomTone", Inside);
-		Loop("S_FridgeHum", Inside * 0.6f);
+		Made.Rain = S.Weather.Rain * Out * Out;
+		Made.Wind = FMath::Clamp((S.Weather.Wind - 0.25f) * 1.3f, 0.0f, 1.0f) * Out;
+		Made.Room = Inside;
+		Made.Fridge = Inside * 0.6f;
+		Made.Sink = Sink;
 		Loop("S_CustomersMurmur", Inside * FMath::Clamp((Guests - 1) / 6.0f, 0.0f, 1.0f));
 		Loop("S_KitchenBusy", Inside * (S.Staff.empty() || S.Phase() != EDayPhase::Open ? 0.0f : 0.5f));
 		if (S.Weather.State == EWeather::HeavyRain && (ThunderIn -= Dt) <= 0.0f)
@@ -199,6 +203,12 @@ void UKofteAudio::Tick(float Dt)
 		Song = Want;
 	}
 	Loop(Song, MusicLevel);
+	if (Ambience && AmbiencePlayer)
+	{
+		const UKofteUserSettings* Set = UKofteUserSettings::Get();
+		Ambience->Set(Made, Set->MasterVolume * Set->SfxVolume);
+		if (!AmbiencePlayer->IsPlaying()) AmbiencePlayer->Play();
+	}
 
 	for (TPair<FName, FLoop>& L : Loops)
 	{

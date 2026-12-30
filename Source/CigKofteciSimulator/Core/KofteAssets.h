@@ -19,7 +19,7 @@ class CIGKOFTECISIMULATOR_API UKofteAssets : public UGameInstanceSubsystem
 public:
 	static UKofteAssets* Get(const UObject* Context);
 
-	UStaticMesh* Mesh(FName Name);
+	UStaticMesh* Mesh(FName Name, bool bQuiet = false);
 	USkeletalMesh* Character(FName Name);
 	UAnimSequence* Clip(FName Name);       // "Walk" -> A_Walk
 	USoundWave* Sound(FName Name);         // "S_DoorChime"

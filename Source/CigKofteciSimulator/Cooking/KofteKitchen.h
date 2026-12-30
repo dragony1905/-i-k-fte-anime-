@@ -79,6 +79,7 @@ private:
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Dough;
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Done;
 	UPROPERTY(Transient) TArray<TObjectPtr<UInstancedStaticMeshComponent>> Piles;
+	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> ChipRing; // cipsli tabakta çevreye dizilen cipsler
 	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Drops; // şişenin ağzından düşen damlalar
 	UPROPERTY(Transient) TObjectPtr<UKofteGameSubsystem> Game;
 	UPROPERTY(Transient) TObjectPtr<AKofteCharacter> Chef;

@@ -66,7 +66,7 @@ public:
 	int32 PhoneTab = 0;
 	bool DrinkMenu() const { return bDrinkMenu; } // içecek dolabı seçimi açık mı
 	void SetDrinkMenu(bool bOpen);       // açıkken fare serbesttir, sayı tuşları da seçer
-	static constexpr int32 NumDrinks = 4;
+	static constexpr int32 NumDrinks = 6; // dört içecek, jelibon, suşi
 	static Kofte::EProduct DrinkAt(int32 I);
 	bool PickDrink(int32 I);
 

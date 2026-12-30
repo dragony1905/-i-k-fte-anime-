@@ -17,6 +17,8 @@ public:
 	AKofteSet();
 	virtual void Tick(float Dt) override;
 	const FKofteLayout& GetLayout() const { return Layout; }
+	int32 Chunks() const { return NumChunks; }     // birleştirilmiş bölge parçası
+	int32 NumParts() const { return Parts.Num(); } // çizim nesnesi
 
 protected:
 	void Build(const FString& LayoutName, Kofte::FVec3 Origin);
@@ -33,6 +35,6 @@ private:
 	TArray<FTagged> Tagged;
 	UPROPERTY(Transient) TArray<TObjectPtr<UPrimitiveComponent>> Parts;
 	UPROPERTY(Transient) TArray<TObjectPtr<UPointLightComponent>> Lights; // havuz: yalnızca en yakın ışıklar açık
-	TArray<int32> LightFor;
+	int32 NumChunks = 0;
 	float LampTimer = 0.0f;
 };

@@ -1,4 +1,5 @@
 #include "World/KofteSky.h"
+#include "Kofte/Atmosphere.h"
 #include "World/KofteShop.h"
 #include "Core/KofteAssets.h"
 #include "Core/KofteGameSubsystem.h"
@@ -22,6 +23,13 @@ static TAutoConsoleVariable<int32> CVarRain(TEXT("kofte.RainDrops"), 2400, TEXT(
 static TAutoConsoleVariable<int32> CVarSkyCapture(TEXT("kofte.RealTimeSky"), 1, TEXT("Gökyüzü ışığı sürekli yenilensin mi (0: aralıklı çekim)"), ECVF_Scalability);
 
 static TAutoConsoleVariable<int32> CVarHdri(TEXT("kofte.Hdri"), 1, TEXT("Gökyüzü ışığı ve yansımalar gerçek HDRI'den gelsin (0: çizilmiş gökyüzünden)"));
+
+// Tek tek kapatılabilen ışık bölümleri: test, her birinin görüntüye katkısını bunlarla ölçer
+static TAutoConsoleVariable<int32> CVarBake(TEXT("kofte.Bake"), 1, TEXT("Önceden hesaplanmış ışık (yalnızca telefon ve tarayıcı çizicisi)"));
+static TAutoConsoleVariable<int32> CVarNormal(TEXT("kofte.NormalMap"), 1, TEXT("Normal haritaları"));
+static TAutoConsoleVariable<int32> CVarGlow(TEXT("kofte.Emissive"), 1, TEXT("Kendinden ışıklı yüzeyler"));
+static TAutoConsoleVariable<int32> CVarRefl(TEXT("kofte.Reflection"), 1, TEXT("Yüzeylerdeki oda ve cadde yansıması"));
+static TAutoConsoleVariable<int32> CVarScatter(TEXT("kofte.Scattering"), 1, TEXT("Gökyüzünün rengi hava saçılmasından hesaplansın"));
 
 float AKofteSky::AltitudeNow = 45.0f;
 static constexpr float StreetReach = 6500.0f, RoofReach = 16000.0f; // gölge haritasının uzandığı mesafe (cm, kalite çarpanından önce)
@@ -101,8 +109,23 @@ void AKofteSky::BeginPlay()
 	P.ColorContrast = FVector4(1.03, 1.03, 1.03, 1.0);
 	P.bOverride_AmbientOcclusionIntensity = true;
 	P.AmbientOcclusionIntensity = 0.6f;
+	// ACES filmik ton eşlemesi: motorun eğrisi ACES'e göre kuruludur; değerleri burada açıkça yazılır ki hiçbir ayar dosyası değiştirmesin
+	P.bOverride_ToneCurveAmount = P.bOverride_FilmSlope = P.bOverride_FilmToe = P.bOverride_FilmShoulder = P.bOverride_FilmBlackClip = P.bOverride_FilmWhiteClip = true;
+	P.ToneCurveAmount = 1.0f;
+	P.FilmSlope = 0.88f;
+	P.FilmToe = 0.55f;
+	P.FilmShoulder = 0.26f;
+	P.FilmBlackClip = 0.0f;
+	P.FilmWhiteClip = 0.04f;
 	P.bOverride_MotionBlurAmount = true;
 	P.MotionBlurAmount = 0.15f;
+}
+
+void AKofteSky::Weather(const UObject* Context, float& Rain, float& Wind, int32& Month)
+{
+	const UKofteGameSubsystem* Game = UKofteGameSubsystem::Get(Context);
+	if (Game && Game->HasGame()) { Rain = Game->Sim().Weather.Rain; Wind = Game->Sim().Weather.Wind; Month = Game->Sim().Clock.Month(); }
+	for (TActorIterator<AKofteSky> It(Context->GetWorld()); It; ++It) if (It->bFrozen) Rain = It->FrozenRain;
 }
 
 int32 AKofteSky::Cascades() const { return Sun->DynamicShadowCascades; }
@@ -144,7 +167,13 @@ void AKofteSky::Tick(float Dt)
 	const FVector ToSun(FMath::Sin(Az) * FMath::Cos(Alt), -FMath::Cos(Az) * FMath::Cos(Alt), FMath::Sin(Alt)); // plan kuzeyi +Y, Unreal'da -Y
 	Sun->SetWorldRotation((-ToSun).Rotation());
 	const float SunUp = FMath::SmoothStep(-2.0f, 9.0f, S.AltitudeDeg), MoonUp = FMath::SmoothStep(4.0f, 10.0f, -S.AltitudeDeg);
-	const FLinearColor SunTint(S.R, S.G, S.B);
+	// Hava saçılması (Kofte/Atmosphere): gökyüzünün, ufkun ve güneş ışığının rengi güneşin yüksekliğinden hesaplanır
+	const float Pus = 1.0f + 3.0f * Cloud;
+	if (FMath::Abs(S.AltitudeDeg - AirAlt) > 0.08f || FMath::Abs(Pus - AirPus) > 0.05f) { AirAlt = S.AltitudeDeg; AirPus = Pus; Air = MakeShared<Kofte::FAtmosphere>(Kofte::FAtmosphere::At(AirAlt, Pus)); }
+	auto Lin = [](const Kofte::FAirColor& C) { return FLinearColor(C.R, C.G, C.B); };
+	const float Phys = CVarScatter.GetValueOnGameThread() ? FMath::SmoothStep(-6.0f, 0.5f, S.AltitudeDeg) * (1.0f - Grey) : 0.0f;
+	const float AirSun = FMath::Max3(Air->Sun.R, Air->Sun.G, Air->Sun.B);
+	const FLinearColor SunTint = AirSun > 1.0e-4f ? FMath::Lerp(FLinearColor(S.R, S.G, S.B), Lin(Air->Sun) * (1.0f / AirSun), 0.55f * Phys) : FLinearColor(S.R, S.G, S.B);
 	Sun->SetLightColor(bMoon ? FLinearColor(0.42f, 0.56f, 1.0f) : SunTint);
 	// Işık tam sıfıra inmez: telefonda motor, sönen ve yanan güneş için bütün çizim komutlarını baştan üretir, alacakaranlıkta takılma olurdu
 	Sun->SetIntensity(FMath::Max(0.02f, bMoon ? MoonStrength * MoonUp * (1.0f - 0.7f * Grey) : SunStrength * SunUp * (1.0f - 0.82f * Grey)));
@@ -163,6 +192,11 @@ void AKofteSky::Tick(float Dt)
 	const FLinearColor Overcast = FMath::Lerp(FLinearColor(0.012f, 0.015f, 0.026f), FLinearColor(0.40f, 0.45f, 0.52f), S.Daylight);
 	FLinearColor Zenith = FMath::Lerp(FMath::Lerp(Keys[K].Zenith, Keys[K + 1].Zenith, U), Overcast * 0.75f, Grey * 0.9f);
 	FLinearColor Horizon = FMath::Lerp(FMath::Lerp(Keys[K].Horizon, Keys[K + 1].Horizon, U), Overcast, Grey * 0.85f);
+	// Elle seçilmiş renkler parlaklığı (ve sabit pozlamayı) belirler; ton saçılma hesabından gelir. Gece ve kapalı havada hesap devreden çıkar
+	const FLinearColor AirLow = (Lin(Air->Radiance(1, 0.0f)) + Lin(Air->Radiance(1, 0.7f)) + Lin(Air->Radiance(1, -0.7f))) * (1.0f / 3.0f), AirTop = Lin(Air->Radiance(3, FMath::Sin(FMath::DegreesToRadians(FMath::Max(S.AltitudeDeg, 0.0f)))));
+	const float AirLum = (AirLow * 0.66f + AirTop * 0.34f).GetLuminance(), Match = AirLum > 1.0e-7f ? (Horizon * 0.66f + Zenith * 0.34f).GetLuminance() / AirLum : 0.0f;
+	Zenith = FMath::Lerp(Zenith, AirTop * Match, 0.7f * Phys);
+	Horizon = FMath::Lerp(Horizon, AirLow * Match, 0.7f * Phys);
 	Zenith.A = Horizon.A = 1.0f;
 	const FLinearColor CloudLit = FMath::Lerp(FMath::Lerp(Keys[K].Lit, Keys[K + 1].Lit, U), Overcast * 1.5f, Grey * 0.7f);
 	const FLinearColor CloudShade = FMath::Lerp(FMath::Lerp(Keys[K].Shade, Keys[K + 1].Shade, U), Overcast * 0.8f, Grey * 0.7f);
@@ -207,7 +241,7 @@ void AKofteSky::Tick(float Dt)
 	Fog->SetFogHeightFalloff(0.08f);
 	Fog->SetStartDistance(1800.0f);
 	Fog->SetFogInscatteringColor(Horizon * 0.85f);
-	Fog->SetDirectionalInscatteringColor(SunTint * (0.35f * SunUp * (1.0f - Grey)));
+	Fog->SetDirectionalInscatteringColor(FMath::Lerp(SunTint * 0.35f, Lin(Air->Haze[1]) * (Match * 0.28f), Phys) * (SunUp * (1.0f - Grey))); // uzaktaki binalar havanın rengine karışır
 
 	// gece göz karanlığa alışır
 	Post->Settings.AutoExposureBias = Ev;
@@ -223,12 +257,24 @@ void AKofteSky::Tick(float Dt)
 		M->SetScalarParameterValue("Wind", Wind);
 		M->SetScalarParameterValue("Cloud", Cloud);
 		M->SetScalarParameterValue("Expo", FMath::Pow(2.0f, -FMath::Max(Ev, 0.0f)));
-		M->SetScalarParameterValue("Vol", bLumen ? 0.0f : 1.0f);    // önceden hesaplanmış gökyüzü açıklığı
+		M->SetScalarParameterValue("NormalOn", CVarNormal.GetValueOnGameThread() ? 1.0f : 0.0f);
+		M->SetScalarParameterValue("GlowOn", CVarGlow.GetValueOnGameThread() ? 1.0f : 0.0f);
+		M->SetScalarParameterValue("ReflOn", CVarRefl.GetValueOnGameThread() ? 1.0f : 0.0f);
+		M->SetScalarParameterValue("Vol", bLumen || !CVarBake.GetValueOnGameThread() ? 0.0f : 1.0f);    // önceden hesaplanmış gökyüzü açıklığı
 		M->SetScalarParameterValue("LampOn", bMobile ? FMath::Clamp((4.0f - S.AltitudeDeg) / 6.0f, 0.0f, 1.0f) : 0.0f); // telefonda gerçek lamba yerine hacim
 		M->SetVectorParameterValue("Room", Room);
 		M->SetVectorParameterValue("Zenith", Zenith);
 		M->SetVectorParameterValue("Horizon", Horizon);
 		M->SetVectorParameterValue("HdriW", HdriW);
+		static const FName AirName[4] = {"Air0", "Air1", "Air2", "Air3"}, HazeName[4] = {"Haze0", "Haze1", "Haze2", "Haze3"};
+		for (int32 I = 0; I < 4; ++I)
+		{
+			FLinearColor A = Lin(Air->Air[static_cast<size_t>(I)]) * Match, H = Lin(Air->Haze[static_cast<size_t>(I)]) * Match;
+			A.A = Phys * 0.8f;
+			H.A = 1.0f;
+			M->SetVectorParameterValue(AirName[I], A);
+			M->SetVectorParameterValue(HazeName[I], H);
+		}
 		M->SetVectorParameterValue("HdriTint", HdriTint);
 		M->SetVectorParameterValue("CloudLit", CloudLit);
 		M->SetVectorParameterValue("CloudShade", CloudShade);

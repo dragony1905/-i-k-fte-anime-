@@ -4,9 +4,9 @@
  "type": "static",
  "fbx": "RawAssets/Meshes/Food/SM_KofteMound.fbx",
  "glb": "RawAssets/Meshes/Food/SM_KofteMound.glb",
- "triangles": 1500,
+ "triangles": 20930,
  "dimensions_m": [
-  0.301,
+  0.302,
   0.304,
   0.1
  ],

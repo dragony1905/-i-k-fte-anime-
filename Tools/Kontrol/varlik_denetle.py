@@ -54,7 +54,7 @@ for dosya in ("neighborhood_layout", "shop_layout"):
 
 # 3) kodda adı geçen varlıklar
 kod = "".join(open(os.path.join(d, f), encoding="utf-8").read() for k in ("Source/CigKofteciSimulator", "Source/CigKofteciSimulatorEditor") for d, _, fs in os.walk(k) for f in fs if f.endswith((".cpp", ".h")))
-for ad in sorted(set(re.findall(r'(?<!StartsWith\(TEXT\()"(SM_[A-Za-z0-9_]+)"', kod))): ok(ad in fbx, f"kodda geçen model yok: {ad}")
+for ad in sorted(set(re.findall(r'(?<!StartsWith\(TEXT\()"(SM_[A-Za-z0-9_]+)"', kod))): ok(ad in fbx or ad.startswith("SM_Parca_"), f"kodda geçen model yok: {ad}")   # bölge parçalarını içe aktarıcı üretir
 for ad in sorted(set(re.findall(r'"(SK_[A-Za-z0-9]+)"', kod))): ok(ad in karakter, f"kodda geçen karakter yok: {ad}")
 sesler = {s["name"]: s for s in js("Content/Data/audio.json")["sounds"]}
 for ad in sorted(set(re.findall(r'"(S_[A-Z][A-Za-z0-9]+)"', kod))): ok(ad in sesler or ad + "1" in sesler, f"kodda geçen ses yok: {ad}")

@@ -1,4 +1,5 @@
 #include "Cooking/KofteKitchen.h"
+#include "World/KofteParticles.h"
 #include "Audio/KofteAudio.h"
 #include "Core/KofteAssets.h"
 #include "Core/KofteGameSubsystem.h"
@@ -98,6 +99,13 @@ void AKofteKitchen::BeginPlay()
 	Drops->RegisterComponent();
 	for (int32 I = 0; I < NumDrops; ++I) Drops->AddInstance(FTransform::Identity);
 	Drops->SetVisibility(false);
+	ChipRing = NewObject<UInstancedStaticMeshComponent>(this);
+	ChipRing->SetStaticMesh(Assets->Mesh("SM_CornChip"));
+	ChipRing->SetMobility(EComponentMobility::Movable);
+	ChipRing->SetupAttachment(RootComponent);
+	ChipRing->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	ChipRing->SetVisibility(false);
+	ChipRing->RegisterComponent();
 	// Sosların rengi malzemeden gelir
 	Pile(EIngredient::Lemon)->SetMaterial(0, Assets->Material("M_LemonJuice"));
 	Pile(EIngredient::Pomegranate)->SetMaterial(0, Assets->Material("M_SaucePomegranate"));
@@ -331,6 +339,25 @@ void AKofteKitchen::StartPlate()
 
 void AKofteKitchen::AddPlateTopping(EIngredient What)
 {
+	if (What == EIngredient::Chips) // paketiyle konur: tabağın çevresine dizilir
+	{
+		const ECookResult C = Game->Sim().PlateTopping(What, 1.0f);
+		Report(C);
+		if (C != ECookResult::Ok) return;
+		TArray<FTransform> Ring;
+		for (int32 I = 0; I < 14; ++I)
+		{
+			const float A = UE_TWO_PI * static_cast<float>(I) / 14.0f;
+			const FVector At(FMath::Sin(A) * 7.8, FMath::Cos(A) * 11.8, 2.6 + 0.4 * (I % 2));
+			Ring.Add(FTransform(FRotator(FMath::FRandRange(38.0f, 60.0f), static_cast<float>(FVector(At.X, At.Y, 0).Rotation().Yaw) + FMath::FRandRange(-14.0f, 14.0f), 0.0f), At));
+		}
+		ChipRing->ClearInstances();
+		ChipRing->AddInstances(Ring, false);
+		ChipRing->SetVisibility(true);
+		if (UKofteAudio* A = UKofteAudio::Get(this)) A->Play("S_PaperWrap", 0.7f, 1.5f);
+		if (AKofteParticles* Motes = AKofteParticles::Get(this)) Motes->Burst(EKofteMote::Speck, GetActorLocation() + FVector(0, 0, 4), 12, 9.0f, 0.8f);
+		return;
+	}
 	const float Amount = ToppingTarget(Idx(What) - Idx(EIngredient::Lettuce), EAmount::Light, Info(EProduct::Portion).ToppingScale);
 	const ECookResult R = Game->Sim().PlateTopping(What, Amount);
 	Report(R);
@@ -362,7 +389,7 @@ void AKofteKitchen::FinishPlate()
 	if (R != ECookResult::Ok) return;
 	Bits.Reset();
 	bDirty = true;
-	Present("SM_PlatePortion");
+	Present(Game->Sim().Tray.back().Drink == EProduct::ChipsPlate ? "SM_PlateChips" : "SM_PlatePortion");
 	if (UKofteAudio* A = UKofteAudio::Get(this)) A->Play("S_PlateSet");
 	Game->Flush();
 	OnFinished.Broadcast();
@@ -406,6 +433,7 @@ void AKofteKitchen::Drop(EIngredient What, const FVector2D& At, float Rate, floa
 			if (FVector2f::DistSquared(B.At, P) < 9.0f) Leaves += B.What == EIngredient::Lettuce ? 0.24f : 0.12f;
 		}
 		Leaves = FMath::Min(Leaves, What == EIngredient::Lettuce ? 0.5f : What == EIngredient::Parsley ? 1.1f : 1.9f);
+		if (!bLiquid) if (AKofteParticles* Motes = AKofteParticles::Get(this)) Motes->Burst(EKofteMote::Speck, GetActorTransform().TransformPosition(FVector(P.Y, P.X, 2.5)), 1, 1.0f, What == EIngredient::Lettuce || What == EIngredient::Parsley ? 0.3f : 0.7f);
 		Bits.Add({What, P, S.Wrap.HeightAt(P.X, P.Y) * 0.55f + Leaves + (bLiquid ? 0.12f : 0.3f), FMath::FRandRange(0.0f, 360.0f), FMath::FRandRange(0.8f, 1.15f)});
 	}
 	bDirty = true;
@@ -583,6 +611,7 @@ void AKofteKitchen::Rebuild()
 		Upload(Fill, Buffers, bFill);
 	}
 	Plate->SetVisibility(BoardNow == EKofteBoard::Plate && S.Plate.IsActive());
+	ChipRing->SetVisibility(BoardNow == EKofteBoard::Plate && S.Plate.IsActive() && S.Plate.HasChips());
 	PlaceBits();
 }
 

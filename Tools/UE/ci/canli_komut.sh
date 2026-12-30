@@ -8,8 +8,10 @@ YALNIZ=""; SON=$(cat /tmp/aktarim_commit 2>/dev/null)
 if [ -n "$SON" ] && git cat-file -e "$SON" 2>/dev/null; then
   DEGISEN=$(git diff --name-only "$SON" HEAD -- RawAssets | sed -E 's#.*/##; s/\.[^.]+$//' | sort -u)
   YALNIZ=$( { echo malzeme; echo hacim; echo harita; echo "$DEGISEN"; echo "$DEGISEN" | grep -qE '^T_.*_(BC|N|ORM)$' && echo dizi; git diff --name-only "$SON" HEAD -- RawAssets | grep -qE 'Characters|Animations' && echo karakter; git diff --name-only "$SON" HEAD -- RawAssets | grep -q Audio && echo ses; } | grep . | paste -sd,)
+  # Köşe rengindeki malzeme numarası materials.json sırasına bağlı: o değişince bütün modeller yenilenir
+  echo "$DEGISEN" | grep -qx materials && YALNIZ="$YALNIZ,model"
 fi
-OZET=$(git ls-tree -r HEAD RawAssets Content/Data Source/CigKofteciSimulatorEditor | sha1sum)
+OZET=$(git ls-tree -r HEAD RawAssets Content/Data Source/CigKofteciSimulatorEditor Source/CigKofteciSimulator/World/KofteBatch.h | sha1sum)
 if [ ! -f Content/Kofte/Maps/Mahalle.umap ]; then YALNIZ=""; fi
 if [ "$OZET" != "$(cat /tmp/aktarim_ozet 2>/dev/null)" ]; then
   export YALNIZ; echo "yenilenecek: ${YALNIZ:-hepsi}"; Tools/UE/ci/oyun_aktar.sh; rc=$?; echo "aktarım rc=$rc"; [ "$rc" = 0 ] || exit 1   # yarım içerik sınanmaz, yayına çıkmaz

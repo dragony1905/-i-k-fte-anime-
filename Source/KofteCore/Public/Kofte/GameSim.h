@@ -7,7 +7,7 @@
 
 namespace Kofte
 {
-constexpr uint32_t SaveVersion = 1;
+constexpr uint32_t SaveVersion = 2; // 2: cipsli tabak, jelibon, suşi
 
 enum class EVisitState : uint8_t { Entering, Reading, Queuing, Ordering, Waiting, Eating, WantsToPay, Leaving, Done };
 
@@ -70,7 +70,7 @@ struct FShopState
 	int32_t Xp = 0;
 	int32_t Upgrade(EUpgrade U) const { return Upgrades[Idx(U)]; }
 	bool Has(ECampaign C) const { return CampaignDays[Idx(C)] > 0; }
-	template <class Ar> void Serialize(Ar& A) { A & Upgrades & Decor & Price & OnMenu & CampaignDays & Cleanliness & Level & Xp; }
+	template <class Ar> void Serialize(Ar& A) { A & Upgrades & Decor; A.Grown(Price, 8, 2).Grown(OnMenu, 8, 2) & CampaignDays & Cleanliness & Level & Xp; }
 };
 
 struct FStats

@@ -1,9 +1,13 @@
 #include "KofteImportCommandlet.h"
 #include "KofteMaterials.h"
 #include "Core/KofteGameMode.h"
+#include "Core/KofteRoots.h"
+#include "Internationalization/Regex.h"
 #include "People/KofteCrowd.h"
+#include "PhysicsEngine/BodySetup.h"
 #include "Player/KofteCharacter.h"
 #include "Player/KofteController.h"
+#include "World/KofteBatch.h"
 #include "World/KofteShop.h"
 #include "World/KofteSky.h"
 #include "World/KofteStreet.h"
@@ -198,15 +202,10 @@ void AddLods(UStaticMesh* Mesh, int32 Triangles)
 }
 
 // Opak yüzeyleri tek bölümde toplar: çizim çağrısı sayısı düşer (telefonda en pahalı kalem).
-// Malzeme rengi köşe rengine; doku dilimi, pürüz, metal, normal gücü ve ıslaklık 1-3. UV kanallarına yazılır.
+// Malzeme rengi köşe rengine, malzemenin numarası köşe renginin alfasına yazılır; doku dilimi, pürüz, metal, normal gücü, ıslaklık ve vernik
+// gölgelendiricideki tablodan okunur (KofteMaterials.cpp, "Yüzey tablosu"). Köşe başına veri 40 bayttan 28 bayta iner.
 void MergeOpaque(UStaticMesh* Mesh, const FKofteMaterials& Mats)
 {
-	int32 Count[2] = {0, 0};
-	{
-		const FMeshDescription* D = Mesh->GetMeshDescription(0);
-		FStaticMeshConstAttributes A(*D);
-		for (const FPolygonGroupID G : D->PolygonGroups().GetElementIDs()) if (const FKofteSurface* S = Mats.Surfaces.Find(A.GetPolygonGroupMaterialSlotNames()[G].ToString())) ++Count[S->bTwoSided];
-	}
 	TArray<FStaticMaterial> Materials;
 	Mesh->GetSectionInfoMap().Clear();
 	Mesh->GetOriginalSectionInfoMap().Clear();
@@ -216,9 +215,8 @@ void MergeOpaque(UStaticMesh* Mesh, const FKofteMaterials& Mats)
 		if (!D) { Fail(FString::Printf(TEXT("%s: %d. sade model boş"), *Mesh->GetName(), Lod)); continue; }
 		FStaticMeshAttributes A(*D);
 		TPolygonGroupAttributesRef<FName> Slots = A.GetPolygonGroupMaterialSlotNames();
-		TVertexInstanceAttributesRef<FVector2f> Uv = A.GetVertexInstanceUVs();
 		TVertexInstanceAttributesRef<FVector4f> Colour = A.GetVertexInstanceColors();
-		if (Count[0] > 1 || Count[1] > 1) Uv.SetNumChannels(4);
+		A.GetVertexInstanceUVs().SetNumChannels(1);
 		TArray<FPolygonGroupID> Groups;
 		for (const FPolygonGroupID G : D->PolygonGroups().GetElementIDs()) Groups.Add(G);
 		FPolygonGroupID Target[2] = {FPolygonGroupID(INDEX_NONE), FPolygonGroupID(INDEX_NONE)};
@@ -227,18 +225,15 @@ void MergeOpaque(UStaticMesh* Mesh, const FKofteMaterials& Mats)
 		{
 			if (D->GetNumPolygonGroupTriangles(G) == 0) { D->DeletePolygonGroup(G); continue; }
 			const FKofteSurface* S = Mats.Surfaces.Find(Slots[G].ToString());
-			if (!S || Count[S->bTwoSided] < 2) continue;
+			if (!S) continue;
 			const FVector3f Tint(FMath::Pow(S->Base.R, 1.0f / 2.2f), FMath::Pow(S->Base.G, 1.0f / 2.2f), FMath::Pow(S->Base.B, 1.0f / 2.2f));
 			for (const FTriangleID T : D->GetPolygonGroupTriangles(G)) for (const FVertexInstanceID V : D->GetTriangleVertexInstances(T))
 			{
 				if (Done[V.GetValue()]) continue;
 				Done[V.GetValue()] = true;
-				Uv.Set(V, 1, FVector2f(static_cast<float>(S->Slice), S->Rough));
-				Uv.Set(V, 2, FVector2f(S->Metal, S->Normal));
-				Uv.Set(V, 3, FVector2f(S->Wet, 0.0f));
 				// Köşe rengi model tanımında doğrusal durur, çizim verisinde sRGB bayttır; malzeme baytı 2.2 üssüyle açar
 				const FColor Old = S->bVertexColor ? FLinearColor(Colour[V]).ToFColorSRGB() : FColor::White;
-				const FColor New(static_cast<uint8>(FMath::RoundToInt32(Old.R * Tint.X)), static_cast<uint8>(FMath::RoundToInt32(Old.G * Tint.Y)), static_cast<uint8>(FMath::RoundToInt32(Old.B * Tint.Z)), 255);
+				const FColor New(static_cast<uint8>(FMath::RoundToInt32(Old.R * Tint.X)), static_cast<uint8>(FMath::RoundToInt32(Old.G * Tint.Y)), static_cast<uint8>(FMath::RoundToInt32(Old.B * Tint.Z)), static_cast<uint8>(S->Id));
 				Colour[V] = FVector4f(FLinearColor(New));
 			}
 			FPolygonGroupID& To = Target[S->bTwoSided];
@@ -287,7 +282,7 @@ void Meshes(const FString& Raw, FKofteMaterials& Mats)
 		Before += M->GetStaticMaterials().Num();
 		const int32 Tris = M->GetMeshDescription(0)->Triangles().Num();
 		if (Tris > 600 && !Name.StartsWith(TEXT("SM_Ground")) && !Name.StartsWith(TEXT("SM_Shop"))) AddLods(M, Tris); // yer ve dükkân hep yakındır
-		MergeOpaque(M, Mats);
+		if (Name != TEXT("SM_SauceDrop") && Name != TEXT("SM_SkyDome") && Name != TEXT("SM_RainStreak")) MergeOpaque(M, Mats); // bunların malzemesini oyun değiştirir
 		AssignMaterials(M, Mats);
 		After += M->GetStaticMaterials().Num();
 		Triangles += Tris;
@@ -305,6 +300,203 @@ void Meshes(const FString& Raw, FKofteMaterials& Mats)
 		Save(M);
 	}
 	UE_LOG(LogKofteImport, Display, TEXT("Modeller: %d dosya, %lld üçgen, malzeme bölümü %d -> %d"), List.Num(), Triangles, Before, After);
+}
+
+// ------------------------------------------------------------------ bölge parçaları (World/KofteBatch.h)
+void AddCollision(UBodySetup* To, const UBodySetup* From, const FTransform& T)
+{
+	if (!From) return;
+	for (FKConvexElem C : From->AggGeom.ConvexElems)
+	{
+		const FTransform Full = C.GetTransform() * T;
+		for (FVector& V : C.VertexData) V = Full.TransformPosition(V);
+		C.SetTransform(FTransform::Identity);
+		C.UpdateElemBox();
+		To->AggGeom.ConvexElems.Add(C);
+	}
+	const float S = static_cast<float>(T.GetScale3D().X);
+	for (FKBoxElem B : From->AggGeom.BoxElems)
+	{
+		const FTransform Full = B.GetTransform() * T;
+		B.Center = Full.GetLocation();
+		B.Rotation = Full.Rotator();
+		B.X *= S; B.Y *= S; B.Z *= S;
+		To->AggGeom.BoxElems.Add(B);
+	}
+	for (FKSphereElem B : From->AggGeom.SphereElems) { B.Center = T.TransformPosition(B.Center); B.Radius *= S; To->AggGeom.SphereElems.Add(B); }
+	for (FKSphylElem B : From->AggGeom.SphylElems) { const FTransform Full = B.GetTransform() * T; B.Center = Full.GetLocation(); B.Rotation = Full.Rotator(); B.Radius *= S; B.Length *= S; To->AggGeom.SphylElems.Add(B); }
+}
+
+// Bir bölgedeki eşyaları tek modelde toplar. Bölgenin uzaklık basamaklarında her eşya, o uzaklıkta kendi başına kullanacağı sade modelle katılır;
+// o uzaklıkta zaten çizilmeyecek kadar küçük olanlar (kaşık, saksı) katılmaz.
+void Chunk(const KofteBatch::FChunk& C, const FKofteLayout& L, FKofteMaterials& Mats, int64& Triangles, int32& Made)
+{
+	static const double Steps[4] = {0.0, 1500.0, 3000.0, 5600.0}; // bölgenin kenarından uzaklık (cm)
+	static const double ItemScreen[3] = {0.45, 0.20, 0.075};      // AddLods ile aynı
+	FBox Box(ForceInit);
+	TArray<UStaticMesh*> Source;
+	for (const int32 K : C.Items)
+	{
+		const FKofteItem& I = L.Items[K];
+		UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/Kofte/Meshes/%s.%s"), *I.Mesh.ToString(), *I.Mesh.ToString()), nullptr, LOAD_NoWarn | LOAD_Quiet);
+		if (!M || !M->GetMeshDescription(0)) { Fail(FString::Printf(TEXT("%s: parçaya girecek model yok (%s)"), *C.Name, *I.Mesh.ToString())); return; }
+		Source.Add(M);
+		Box += M->GetBoundingBox().TransformBy(I.Transform);
+	}
+	for (int32 Part = 0; Part < 2; ++Part) // 0 opak, 1 saydam ve kesmeli
+	{
+		const FString Name = C.Name + (Part ? TEXT("_ek") : TEXT(""));
+		TArray<FMeshDescription> Lods;
+		for (int32 Lod = 0; Lod < 4; ++Lod)
+		{
+			FMeshDescription Out;
+			FStaticMeshAttributes OutA(Out);
+			OutA.Register();
+			OutA.GetVertexInstanceUVs().SetNumChannels(1);
+			for (int32 K = 0; K < C.Items.Num(); ++K)
+			{
+				const FTransform& T = L.Items[C.Items[K]].Transform;
+				UStaticMesh* M = Source[K];
+				const double R = M->GetBounds().SphereRadius * T.GetScale3D().X, Far = Steps[Lod];
+				if ((R < 25.0 && Far > 2500.0) || (R < 80.0 && Far > 5500.0)) continue;
+				int32 Use = 0;
+				while (Use + 1 < M->GetNumSourceModels() && Use < 3 && Far > 0.0 && 1.66 * R / Far < ItemScreen[Use]) ++Use;
+				while (Use > 0 && !M->GetMeshDescription(Use)) --Use;
+				FMeshDescription D = *M->GetMeshDescription(Use);
+				TArray<FPolygonGroupID> Drop;
+				int32 Kept = 0;
+				for (const FPolygonGroupID G : D.PolygonGroups().GetElementIDs())
+				{
+					const UMaterialInterface* Mat = Mats.Find(FStaticMeshAttributes(D).GetPolygonGroupMaterialSlotNames()[G].ToString());
+					const bool bOpaque = Mat && Mat->GetBlendMode() == BLEND_Opaque;
+					if (bOpaque != (Part == 0) || D.GetNumPolygonGroupTriangles(G) == 0) Drop.Add(G); else ++Kept;
+				}
+				if (!Kept) continue;
+				for (const FPolygonGroupID G : Drop)
+				{
+					const TArray<FTriangleID> Tris(D.GetPolygonGroupTriangles(G));
+					D.DeleteTriangles(Tris);
+					if (D.PolygonGroups().IsValid(G)) D.DeletePolygonGroup(G);
+				}
+				FElementIDRemappings Remap;
+				D.Compact(Remap);
+				FStaticMeshAttributes(D).GetVertexInstanceUVs().SetNumChannels(1);
+				FStaticMeshOperations::FAppendSettings S;
+				S.MeshTransform = T;
+				S.PolygonGroupsDelegate = FAppendPolygonGroupsDelegate::CreateLambda([](const FMeshDescription& From, FMeshDescription& To, PolygonGroupMap& Map) // aynı malzeme tek bölüm
+				{
+					const TPolygonGroupAttributesConstRef<FName> A = FStaticMeshConstAttributes(From).GetPolygonGroupMaterialSlotNames();
+					const TPolygonGroupAttributesRef<FName> B = FStaticMeshAttributes(To).GetPolygonGroupMaterialSlotNames();
+					for (const FPolygonGroupID G : From.PolygonGroups().GetElementIDs())
+					{
+						FPolygonGroupID Hit(INDEX_NONE);
+						for (const FPolygonGroupID H : To.PolygonGroups().GetElementIDs()) if (B[H] == A[G]) { Hit = H; break; }
+						if (Hit == INDEX_NONE) { Hit = To.CreatePolygonGroup(); B[Hit] = A[G]; }
+						Map.Add(G, Hit);
+					}
+				});
+				FStaticMeshOperations::AppendMeshDescription(D, Out, S);
+			}
+			if (Out.Triangles().Num() == 0) break;
+			if (Lod == 0) Triangles += Out.Triangles().Num();
+			Lods.Add(MoveTemp(Out));
+		}
+		if (!Lods.Num()) continue;
+		UStaticMesh* M = NewObject<UStaticMesh>(KofteImport::NewPackage(TEXT("Meshes"), Name), *Name, RF_Public | RF_Standalone);
+		M->InitResources();
+		M->SetLightingGuid();
+		M->SetAutoComputeLODScreenSize(false);
+		TArray<FStaticMaterial> Materials;
+		const double Radius = Box.GetExtent().Size();
+		M->SetNumSourceModels(Lods.Num());
+		for (int32 Lod = 0; Lod < Lods.Num(); ++Lod)
+		{
+			FStaticMeshSourceModel& Model = M->GetSourceModel(Lod);
+			Model.BuildSettings = Source[0]->GetSourceModel(0).BuildSettings;
+			Model.BuildSettings.bRecomputeNormals = false;
+			Model.BuildSettings.bGenerateLightmapUVs = false;
+			Model.ScreenSize.Default = Lod == 0 ? 1.0f : static_cast<float>(FMath::Min(0.98, 1.66 * Radius / (Radius * 0.75 + Steps[Lod])));
+			FMeshDescription* D = M->CreateMeshDescription(Lod, MoveTemp(Lods[Lod]));
+			const TPolygonGroupAttributesRef<FName> Slots = FStaticMeshAttributes(*D).GetPolygonGroupMaterialSlotNames();
+			int32 Section = 0;
+			for (const FPolygonGroupID G : D->PolygonGroups().GetElementIDs())
+			{
+				int32 Slot = Materials.IndexOfByPredicate([&](const FStaticMaterial& X) { return X.ImportedMaterialSlotName == Slots[G]; });
+				if (Slot == INDEX_NONE) Slot = Materials.Emplace(Mats.Find(Slots[G].ToString()), Slots[G], Slots[G]);
+				M->GetSectionInfoMap().Set(Lod, Section++, FMeshSectionInfo(Slot));
+			}
+			M->CommitMeshDescription(Lod);
+		}
+		M->GetOriginalSectionInfoMap().CopyFrom(M->GetSectionInfoMap());
+		M->SetStaticMaterials(Materials);
+		M->CreateBodySetup();
+		if (Part == 0) for (int32 K = 0; K < C.Items.Num(); ++K) AddCollision(M->GetBodySetup(), Source[K]->GetBodySetup(), L.Items[C.Items[K]].Transform);
+		M->GetBodySetup()->CreatePhysicsMeshes();
+		FMeshNaniteSettings N = M->GetNaniteSettings();
+		N.bEnabled = Part == 0;
+		N.FallbackTarget = ENaniteFallbackTarget::PercentTriangles;
+		N.FallbackPercentTriangles = 1.0f;
+		N.FallbackRelativeError = 0.0f;
+		M->SetNaniteSettings(N);
+		M->bAllowCPUAccess = false;
+		M->PostEditChange();
+		Save(M);
+		++Made;
+	}
+}
+
+void Chunks(FKofteMaterials& Mats)
+{
+	int64 Triangles = 0;
+	int32 Made = 0, Items = 0;
+	for (const bool bShop : {false, true})
+	{
+		FKofteLayout L;
+		if (!L.Load(bShop ? TEXT("shop_layout") : TEXT("neighborhood_layout"), bShop ? AKofteShop::Origin : Kofte::FVec3(0, 0, 0))) { Fail(TEXT("Yerleşim okunamadı")); return; }
+		for (const KofteBatch::FChunk& C : KofteBatch::Plan(L, bShop)) { Items += C.Items.Num(); Chunk(C, L, Mats, Triangles, Made); }
+	}
+	UE_LOG(LogKofteImport, Display, TEXT("Bölge parçaları: %d eşya -> %d model, %lld üçgen"), Items, Made, Triangles);
+}
+
+// ------------------------------------------------------------------ pakete girecekler (tree shaking)
+void Roots()
+{
+	// Kodda ve veri dosyalarında tırnak içinde geçen adlar; "SM_UmbrellaOpen%c" gibi yarım adlar önek sayılır
+	TSet<FString> Names;
+	auto Scan = [&Names](const FString& File)
+	{
+		FString Text;
+		if (!FFileHelper::LoadFileToString(Text, *File)) return;
+		FRegexMatcher M(FRegexPattern(TEXT("\"((?:SM|SK|S|M|T|A)_[A-Za-z][A-Za-z0-9_]+)")), Text);
+		while (M.FindNext()) Names.Add(M.GetCaptureGroup(1));
+	};
+	for (const TCHAR* Dir : {TEXT("Source/CigKofteciSimulator"), TEXT("Source/KofteCore")}) for (const TCHAR* Ext : {TEXT("*.cpp"), TEXT("*.h")}) for (const FString& F : Files(FPaths::ProjectDir() / Dir, Ext)) Scan(F);
+	for (const FString& F : Files(FPaths::ProjectContentDir() / TEXT("Data"), TEXT("*.json"))) if (!F.Contains(TEXT("_layout")) && !F.EndsWith(TEXT("audio.json"))) Scan(F);
+	for (const bool bShop : {false, true}) // yerleşimde parçalara girmeyenler ve kapılar
+	{
+		FKofteLayout L;
+		L.Load(bShop ? TEXT("shop_layout") : TEXT("neighborhood_layout"), {0, 0, 0});
+		TBitArray<> Merged;
+		KofteBatch::Plan(L, bShop, &Merged);
+		for (int32 K = 0; K < L.Items.Num(); ++K) if (!Merged[K]) Names.Add(L.Items[K].Mesh.ToString());
+		for (const FKofteDoor& D : L.Doors) Names.Add(D.Mesh.ToString());
+	}
+	TArray<FString> Prefix;
+	for (const FString& N : Names) if (N.Len() >= 6) Prefix.Add(N);
+	UKofteRoots* R = NewObject<UKofteRoots>(KofteImport::NewPackage(TEXT("Kok"), TEXT("Kokler")), TEXT("Kokler"), RF_Public | RF_Standalone);
+	TArray<FString> Left;
+	for (const FString& File : Files(FPaths::ProjectContentDir() / TEXT("Kofte"), TEXT("*.uasset")))
+	{
+		const FString Name = FPaths::GetBaseFilename(File), Folder = FPaths::GetCleanFilename(FPaths::GetPath(File));
+		if (Folder == TEXT("Kok") || Folder == TEXT("Master")) continue;
+		const bool bFace = Folder == TEXT("Textures") && (Name.Contains(TEXT("_Face")) || Name.StartsWith(TEXT("T_Cat_")));
+		bool bUse = bFace || Folder == TEXT("Animations") || Folder == TEXT("Blueprints") || Names.Contains(Name);
+		if (!bUse) for (const FString& P : Prefix) if (Name.StartsWith(P, ESearchCase::CaseSensitive)) { bUse = true; break; }
+		if (!bUse) { Left.Add(Name); continue; }
+		if (UObject* O = LoadObject<UObject>(nullptr, *FString::Printf(TEXT("/Game/Kofte/%s/%s.%s"), *Folder, *Name, *Name), nullptr, LOAD_NoWarn | LOAD_Quiet)) R->Items.Add(O);
+	}
+	Save(R);
+	UE_LOG(LogKofteImport, Display, TEXT("Kökler: %d varlık pakete girer; adıyla istenmeyen %d varlık yalnızca bir başkası kullanıyorsa girer: %s"), R->Items.Num(), Left.Num(), *FString::Join(Left, TEXT(" ")).Left(6000));
 }
 
 USkeletalMesh* Skeletal(const FString& File, USkeleton* Skeleton, FKofteMaterials& Mats)
@@ -493,12 +685,14 @@ int32 UKofteImportCommandlet::Main(const FString& Params)
 	if (!Mats.Load(Raw)) Fail(TEXT("materials.json okunamadı"));
 	else if (Want(TEXT("malzeme"))) Mats.BuildAll(Raw, Want(TEXT("dizi")), Want(TEXT("hacim")));
 	Meshes(Raw, Mats);
+	if (!Errors) Chunks(Mats);
 	if (Want(TEXT("karakter"))) Characters(Raw, Mats);
 	else if (Want(TEXT("malzeme"))) for (const TCHAR* Dir : {TEXT("Characters")}) CharacterMaterials(Raw / Dir, Mats);
 	if (Want(TEXT("ses"))) Sounds(Raw);
 	if (Want(TEXT("harita"))) Map();
 	FAssetCompilingManager::Get().FinishAllCompilation();
 	for (UObject* O : Mats.Made) Save(O);
+	if (!Errors) Roots();
 	UE_LOG(LogKofteImport, Display, TEXT("KOFTE AKTARIM: %d varlık kaydedildi, %d hata, %.0f sn"), Saved, Errors, FPlatformTime::Seconds() - Start);
 	return Errors ? 1 : 0;
 }

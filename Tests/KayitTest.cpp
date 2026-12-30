@@ -91,3 +91,20 @@ TEST(kayit, derleyiciden_bagimsiz_kurulum)
 	std::printf("    mahalle özeti %08x\n", H);
 	CHECK_MSG(H == 0x44521ef6u, "%08x", H);
 }
+
+TEST(kayit, eski_surum_acilir)
+{
+	// Tests/Veri/kayit_v1.bin: yeni ürünler eklenmeden önceki oyunla üç gün oynanıp yazılmış gerçek kayıt
+	std::vector<uint8_t> Old;
+	for (const char* P : {"Tests/Veri/kayit_v1.bin", "../Tests/Veri/kayit_v1.bin", KOFTE_VERI "/kayit_v1.bin"}) if (FILE* F = std::fopen(P, "rb")) { int C; Old.clear(); while ((C = std::fgetc(F)) != EOF) Old.push_back(static_cast<uint8_t>(C)); std::fclose(F); break; }
+	CHECK(Old.size() > 1000);
+	FGameSim G(2);
+	std::string Err;
+	CHECK_MSG(FGameSim::Load(Old, G, &Err), "%s", Err.c_str());
+	CHECK(G.Clock.Day == 4 && G.Stock.Amount(EIngredient::Lavash) >= 0.0f);
+	CHECK(G.Shop.Price[Idx(EProduct::Gummies)] == Info(EProduct::Gummies).FairPrice && G.Shop.OnMenu[Idx(EProduct::Sushi)]);
+	FAutoPlayer P;
+	P.PlayDays(G, 2);
+	FGameSim H(3);
+	CHECK(FGameSim::Load(G.Save(), H) && H.StateHash() == G.StateHash());
+}

@@ -3,6 +3,7 @@
 #include "Core/KofteGameSubsystem.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Components/HierarchicalInstancedStaticMeshComponent.h"
+#include "World/KofteBatch.h"
 #include "World/KofteSky.h"
 #include "Components/PointLightComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -27,16 +28,41 @@ void AKofteSet::Build(const FString& LayoutName, Kofte::FVec3 Origin)
 	UKofteAssets* Assets = UKofteAssets::Get(this);
 	if (!Assets) return;
 
-	// Aynı model + aynı etiket tek çizim çağrısında toplanır
-	TMap<TPair<FName, FString>, TArray<FTransform>> Groups;
-	for (const FKofteItem& I : Layout.Items)
+	// 1) Bölge parçaları: içe aktarıcının önceden birleştirdiği modeller (World/KofteBatch.h)
+	TBitArray<> Merged;
+	for (const KofteBatch::FChunk& C : KofteBatch::Plan(Layout, LayoutName.StartsWith(TEXT("shop")), &Merged))
 	{
-		if (I.Tag == TEXT("tren")) continue; // tren hareketlidir, KofteStreet sürer
-		Groups.FindOrAdd({I.Mesh, I.Tag.Contains(TEXT(":")) ? I.Tag : FString()}).Add(I.Transform); // ":" içermeyen etiketler yalnızca bilgi
+		for (const TCHAR* Suffix : {TEXT(""), TEXT("_ek")}) // "_ek": saydam ve kesmeli yüzeyler; her bölgede olmayabilir
+		{
+			UStaticMesh* Mesh = Assets->Mesh(FName(*(C.Name + Suffix)), *Suffix != 0);
+			if (!Mesh) continue;
+			UStaticMeshComponent* Part = NewObject<UStaticMeshComponent>(this);
+			Part->SetStaticMesh(Mesh);
+			Part->SetMobility(EComponentMobility::Movable);
+			Part->SetCollisionProfileName("BlockAll");
+			if (*Suffix) Part->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+			Part->SetupAttachment(RootComponent);
+			Part->RegisterComponent();
+			Parts.Add(Part);
+			++NumChunks;
+		}
 	}
-	for (const TPair<TPair<FName, FString>, TArray<FTransform>>& G : Groups)
+	// 2) Kalanlar: aynı model + aynı etiket, bölge başına tek çizim çağrısında toplanır
+	struct FKey { FName Mesh; FString Tag; FIntPoint Region; bool operator==(const FKey& O) const { return Mesh == O.Mesh && Tag == O.Tag && Region == O.Region; } };
+	TArray<TPair<FKey, TArray<FTransform>>> Groups;
+	for (int32 K = 0; K < Layout.Items.Num(); ++K)
 	{
-		UStaticMesh* Mesh = Assets->Mesh(G.Key.Key);
+		const FKofteItem& I = Layout.Items[K];
+		if (Merged[K] || I.Tag == TEXT("tren")) continue; // tren hareketlidir, KofteStreet sürer
+		const FVector At = I.Transform.GetLocation();
+		const FKey Key{I.Mesh, KofteBatch::IsPlain(I) ? FString() : I.Tag, FIntPoint(FMath::FloorToInt32(At.X / KofteBatch::Region), FMath::FloorToInt32(At.Y / KofteBatch::Region))};
+		TPair<FKey, TArray<FTransform>>* G = Groups.FindByPredicate([&Key](const TPair<FKey, TArray<FTransform>>& X) { return X.Key == Key; });
+		if (!G) G = &Groups.Emplace_GetRef(Key, TArray<FTransform>());
+		G->Value.Add(I.Transform);
+	}
+	for (const TPair<FKey, TArray<FTransform>>& G : Groups)
+	{
+		UStaticMesh* Mesh = Assets->Mesh(G.Key.Mesh);
 		if (!Mesh) continue;
 		UStaticMeshComponent* Part;
 		if (G.Value.Num() == 1)
@@ -60,7 +86,7 @@ void AKofteSet::Build(const FString& LayoutName, Kofte::FVec3 Origin)
 		Part->SetupAttachment(RootComponent);
 		Part->RegisterComponent();
 		Parts.Add(Part);
-		if (!G.Key.Value.IsEmpty()) Tagged.Add({G.Key.Value, Part});
+		if (!G.Key.Tag.IsEmpty()) Tagged.Add({G.Key.Tag, Part});
 	}
 	BuildCables();
 	RefreshTags();

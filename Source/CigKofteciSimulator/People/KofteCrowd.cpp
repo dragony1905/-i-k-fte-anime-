@@ -36,7 +36,23 @@ void AKofteCrowd::BeginPlay()
 	Game->OnAfterStep.AddUObject(this, &AKofteCrowd::AfterStep);
 	Game->OnReset.AddUObject(this, &AKofteCrowd::Reset);
 	Game->OnEvent.AddUObject(this, &AKofteCrowd::OnEvent);
+	Warm();
 	Reset();
+}
+
+// Nesne havuzu: sokağın alabileceği herkes açılışta yaratılır, modelleri yüklenir. Oyun sürerken kişi yaratılmaz ve silinmez
+void AKofteCrowd::Warm()
+{
+	const int32 Want = FMath::Max(8, CVarCrowd.GetValueOnGameThread());
+	for (size_t T = 0; Pool.Num() < Want; ++T)
+	{
+		AKoftePerson* P = GetWorld()->SpawnActor<AKoftePerson>();
+		if (!P) break;
+		Pool.Add(P);
+		P->Become(-1, FName(UTF8_TO_TCHAR(Kofte::Info(static_cast<Kofte::EArchetype>(T % Kofte::NumArchetypes)).Mesh)));
+		P->Release();
+	}
+	bWarm = true;
 }
 
 void AKofteCrowd::EndPlay(const EEndPlayReason::Type Reason)
@@ -211,10 +227,12 @@ AKoftePerson* AKofteCrowd::FindVisitor(int32 VisitId) const
 AKoftePerson* AKofteCrowd::Acquire(int32 Key, FName Mesh)
 {
 	if (AKoftePerson* P = Find(Key)) return P;
-	for (AKoftePerson* P : Pool)
+	// Boşta duran biri: önce aynı modeli taşıyan (dokusu, malzemesi ve iskeleti hazırdır), yoksa herhangi biri
+	for (const bool bSame : {true, false}) for (AKoftePerson* P : Pool)
 	{
-		if (P && P->Key < 0) { P->Become(Key, Mesh); return P; }
+		if (P && P->Key < 0 && (!bSame || P->Wears(Mesh))) { bSame ? ++Reused : ++Changed; P->Become(Key, Mesh); return P; }
 	}
+	if (bWarm) ++Late;
 	AKoftePerson* P = GetWorld()->SpawnActor<AKoftePerson>();
 	if (!P) return nullptr;
 	Pool.Add(P);

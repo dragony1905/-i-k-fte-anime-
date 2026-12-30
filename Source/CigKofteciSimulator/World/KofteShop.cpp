@@ -110,11 +110,11 @@ void AKofteShop::UpdateTables()
 			{
 				if (!L.bDelivered) continue;
 				const FProductInfo& P = Info(L.Product);
-				if (P.Kind == EItemKind::Plate) Put("SM_PlatePortion", S.Plate, 0.0f);
+				if (P.Kind == EItemKind::Plate) Put(L.Product == EProduct::ChipsPlate ? "SM_PlateChips" : "SM_PlatePortion", S.Plate, 0.0f);
 				else if (P.Kind == EItemKind::Wrap) { if (V.State == EVisitState::Waiting) Put("SM_DurumPaper", S.Plate + FVector(0, 0, 2), KofteUE::MeshYaw(S.Yaw) + 70.0f); } // yerken elindedir
 				else
 				{
-					static const FName Cup[5] = {FName("SM_AyranCup"), FName("SM_SalgamBottle"), FName("SM_GazozBottle"), FName("SM_WaterBottle"), FName("SM_TeaGlass")};
+					static const FName Cup[8] = {FName("SM_AyranCup"), FName("SM_SalgamBottle"), FName("SM_GazozBottle"), FName("SM_WaterBottle"), FName("SM_TeaGlass"), FName("SM_PlateChips"), FName("SM_GummyBag"), FName("SM_SushiBox")};
 					Put(Cup[Idx(L.Product) - Idx(EProduct::Ayran)], S.Plate + Right * (17.0 + 8.0 * Drinks++), 0.0f);
 				}
 			}

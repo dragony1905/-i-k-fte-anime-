@@ -4,7 +4,7 @@
  "type": "static",
  "fbx": "RawAssets/Meshes/Environment/SM_BldMaison.fbx",
  "glb": "RawAssets/Meshes/Environment/SM_BldMaison.glb",
- "triangles": 12155,
+ "triangles": 12179,
  "dimensions_m": [
   16.32,
   10.281,
@@ -31,7 +31,8 @@
   "M_Emissive",
   "M_Copper",
   "M_Soil",
-  "M_GlassDark"
+  "M_GlassDark",
+  "M_Trim"
  ],
  "collisions": 11,
  "license": "Özgün (bu proje için kodla üretildi)",

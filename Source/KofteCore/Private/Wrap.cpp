@@ -312,6 +312,7 @@ FPreparedItem FPlateBuild::Finish(float Freshness, float Quality, FYen Cost) con
 {
 	FPreparedItem I;
 	I.Kind = EItemKind::Plate;
+	if (bChips) I.Drink = EProduct::ChipsPlate;
 	I.Packaging = EPackaging::Plate;
 	I.Grams = Grams;
 	const float Count = static_cast<float>(std::max(1, PieceCount));

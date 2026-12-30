@@ -11,10 +11,11 @@
   4.619
  ],
  "materials": [
-  "M_MetalPainted",
+  "M_CarPaint",
   "M_Plastic",
   "M_Glass",
   "M_GlassDark",
+  "M_MetalPainted",
   "M_Rubber",
   "M_MetalBrushed",
   "M_SignsProps",

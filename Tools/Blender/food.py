@@ -425,7 +425,13 @@ def cli(registry):
 KOF, KOF_HI = "#FFFFFF", (1.10, 1.04, 1.0)
 
 
-def kofte_piece(m, L=.076, W=.037, H=.033, at=(0, 0, 0), rot=(0, 0, 0), rings=18, segs=14, seed=0, grip=1.0, fingers=4):
+def bulgur(x, y, z, S=0.0):
+    """Yüksek ayrıntılı modelde bulgur taneleri ve maydanoz kırıntısı: -1..1 (tane 2-3 mm, araları keskin çukur)."""
+    a = abs(ns(x * 430 + S, y * 430, z * 430)); b = abs(ns(x * 760, y * 760 + S, z * 760))
+    return min(1.0, 2.6 * a) * .75 + min(1.0, 2.6 * b) * .45 - .75
+
+
+def kofte_piece(m, L=.076, W=.037, H=.033, at=(0, 0, 0), rot=(0, 0, 0), rings=18, segs=14, seed=0, grip=1.0, fingers=4, grain=0.0):
     """Avuçta sıkılmış çiğ köfte (sıkım): üstte parmak olukları, altta avuç izi, küt uçlar."""
     R = []
     S = seed * 3.7
@@ -452,6 +458,8 @@ def kofte_piece(m, L=.076, W=.037, H=.033, at=(0, 0, 0), rot=(0, 0, 0), rings=18
             z = sz * H / 2 * r
             if z < 0:
                 z *= .80 + .10 * abs(cy)
+            if grain:
+                q = 1 + grain * bulgur(t * L / 2, y, z, S) / max(.006, math.hypot(y, z)); y *= q; z *= q
             ring.append((t * L / 2 * (1 + .02 * ns(S, a)), y + .0018 * math.sin(t * 2.4 + S), z + H * .42))
         R.append(ring)
     q = Part(m)
@@ -463,6 +471,7 @@ def kofte_piece(m, L=.076, W=.037, H=.033, at=(0, 0, 0), rot=(0, 0, 0), rings=18
         top = sstep(H * .10, H * .62, p.z)
         f = 1.04 - .30 * g * top - .22 * (1 - sstep(0, H * .40, p.z))
         v = .5 + .5 * ns(p.x * 60 + S, p.y * 60, p.z * 60)
+        if grain: f *= 1 + .16 * bulgur(p.x, p.y, p.z - H * .42, S)
         return (f * (.97 + .07 * v), f * (.94 + .06 * v), f * (.92 + .05 * v))
     q.paint(ao)
     M = m._xf(at, rot)
@@ -664,12 +673,12 @@ def heap_z(x, y, w, d, h, z0, edge=.35):
 # ================================================================== yemek varlıkları
 @asset("SM_KoftePiece", "Food", "avuçta sıkılmış tek parça; parmak olukları üstte, boyu X ekseninde", sharp=80)
 def _(m):
-    kofte_piece(m, .078, .038, .034, rings=22, segs=18, seed=1)
+    kofte_piece(m, .078, .038, .034, rings=62, segs=44, seed=1, grain=.0007)   # yakın plan: 5 bin üçgen, uzakta sade modeller devralır
 
 
 @asset("SM_KofteSpread", "Food", "lavaşa yayılmış katman 0.20x0.07; boyu X ekseninde", sharp=80)
 def _(m):
-    nx, ny = 22, 10
+    nx, ny = 84, 34
     L, W, H = .20, .07, .0085
 
     def outline(x):  # düzensiz kenar
@@ -687,7 +696,7 @@ def _(m):
                 e = max(0, 1 - abs(q) ** 4) ** .5 * max(0, 1 - abs(ox) ** 9) ** .5
                 fx = ox * L / 2
                 dim = math.cos(fx * TAU / .030 + .6 * math.sin(qy * 2.5)) * .5 + .5  # parmakla bastırma izleri
-                z = H * e * (.60 + .28 * dim + .20 * ns(fx * 55, y * 55, 3) + .10 * ns(fx * 160, y * 160, 7)) if sgn else 0.0
+                z = H * e * (.60 + .28 * dim + .20 * ns(fx * 55, y * 55, 3) + .10 * ns(fx * 160, y * 160, 7) + .09 * bulgur(fx, y, 0)) if sgn else 0.0
                 V.append((fx * (1 + .012 * ns(q * 3, 5)), y, max(z, .0004 if sgn else 0)))
     n1 = (nx + 1) * (ny + 1)
     for i in range(nx):
@@ -701,13 +710,13 @@ def _(m):
     used = sorted({i for f in F for i in f}); ix = {v: i for i, v in enumerate(used)}
     p = Part(m)
     m.mesh([V[i] for i in used], [[ix[i] for i in f] for f in F], "M_CigKofte", KOF)
-    p.paint(lambda v: tuple(c * (.70 + .36 * sstep(.001, H * .95, v.z)) for c in (1.0, .97, .95)))
+    p.paint(lambda v: tuple(c * (.70 + .36 * sstep(.001, H * .95, v.z)) * (1 + .12 * bulgur(v.x, v.y, 0)) for c in (1.0, .97, .95)))
 
 
 @asset("SM_KofteMound", "Food", "tepsiye konan büyük çiğ köfte yığını; üstünde sarmal parmak izleri", sharp=80)
 def _(m):
     R, H, NR = .150, .098, 15  # NR: tepeden etege kıvrılan parmak kaburgası sayısı
-    nr, na = 13, 60
+    nr, na = 46, 230
     rings = []
 
     def rib(a, t):
@@ -726,7 +735,8 @@ def _(m):
             wav = .012 * math.sin(t * 26 + a * 3)  # avuç kaydıkça oluşan enine iz
             nn = .016 * ns(math.cos(a) * 6, math.sin(a) * 6, t * 9)
             q = 1 - .135 * gr + wav * (1 - gr) + nn
-            ring.append((rad * q * math.cos(a), rad * q * math.sin(a), max(0, z * (1 - .10 * gr + wav + nn))))
+            zz = z * (1 - .10 * gr + wav + nn); b = .0011 * bulgur(rad * q * math.cos(a), rad * q * math.sin(a), zz) * sstep(0, .10, t)
+            ring.append(((rad * q + b * math.cos(t * PI / 2)) * math.cos(a), (rad * q + b * math.cos(t * PI / 2)) * math.sin(a), max(0, zz + b * math.sin(t * PI / 2))))
         rings.append(ring)
     p = Part(m)
     loft(m, rings, "M_CigKofte", KOF)
@@ -735,6 +745,7 @@ def _(m):
         t = 2 / PI * math.asin(min(1, (max(v.z, 0) / H) ** (1 / .84)))
         g = (1 - rib(math.atan2(v.y, v.x), t) ** .55) * (1 - sstep(.80, .98, t))
         f = (1.05 - .46 * g) * (.72 + .28 * sstep(0, .02, v.z))
+        f *= 1 + .14 * bulgur(v.x, v.y, v.z)
         return (f, f * .97, f * .95)
     p.paint(col)
 
@@ -1024,7 +1035,7 @@ def _(m):
     for i, (x, y, a, s) in enumerate(((-.075, -.012, 95, .13), (.055, .025, -60, .135), (.02, -.05, 200, .115), (-.02, .055, 20, .115))):
         lettuce_leaf(m, s, s * .74, (x, y, .011), (0, 0, a), nu=6, nv=6, seed=i + 3, cup=.012, ruf=.008, curl=.010)
     for i, (x, y, a, z) in enumerate(((-.078, -.004, 82, .017), (-.034, -.012, 88, .017), (.010, -.014, 92, .017), (.054, -.008, 98, .017), (-.050, .004, 6, .045), (.026, -.002, -8, .045))):
-        kofte_piece(m, .088, .042, .037, (x, y, z), (0, 0, a), rings=12, segs=9, seed=i + 1)
+        kofte_piece(m, .088, .042, .037, (x, y, z), (0, 0, a), rings=30, segs=22, seed=i + 1, grain=.0007)
     lemon_wedge(m, .029, 66, (.098, -.018, .014), (10, 0, 66), n=8, k_=3)
     lemon_wedge(m, .029, 66, (.100, .030, .014), (-8, 0, 112), n=8, k_=3)
     for i, (x, y, a, s) in enumerate(((.050, .046, 10, .058), (.040, .044, 48, .050), (.060, .044, -34, .050), (-.104, .040, 40, .050), (-.110, .034, 88, .044))):
@@ -1117,6 +1128,117 @@ def _(m):
         M = m._xf((x, .004, h - .040), (0, -90 + a, 0))
         q.deform(lambda v: M @ v)
 
+
+# ================================================================== hazır ürünler: mısır cipsi, jelibon, suşi
+def corn_chip(m, at, rot, s=.05, seed=0):
+    """Baharatlı üçgen mısır cipsi: köşeleri yuvarlak, hafif kıvrık, kabarcıklı ince levha."""
+    n, V, F = 9, [], []; r = random.Random(seed); bend = r.uniform(.16, .30)
+    co = lambda a, b: ((-.5 + b + a * .5) * (1 - .06 * a), (a - .333) * .87)
+    ix = {}
+    for i in range(n + 1):
+        for j in range(n + 1 - i):
+            a, b = i / n, j / n; x, y = co(a, b); c = min(a, b, 1 - a - b); k_ = 1 - .16 * max(0, 1 - 9 * max(0, (a * a + b * b + (1 - a - b) ** 2 - .80) * -1)) if a * a + b * b + (1 - a - b) ** 2 > .80 else 1
+            z = bend * (x * x - .12) + .035 * ns(x * 5 + seed, y * 5) + (.022 * abs(ns(x * 13, y * 13, seed)))
+            ix[i, j] = len(V); V.append((x * k_ * s, y * k_ * s, z * s))
+    N = len(V); V += [(x, y, z - .035 * s) for x, y, z in V]
+    for i in range(n):
+        for j in range(n - i):
+            F.append((ix[i, j], ix[i, j + 1], ix[i + 1, j]))
+            if j < n - i - 1: F.append((ix[i, j + 1], ix[i + 1, j + 1], ix[i + 1, j]))
+    F += [tuple(N + q for q in reversed(f)) for f in F[:]]
+    per = [ix[0, j] for j in range(n + 1)] + [ix[i, n - i] for i in range(1, n + 1)] + [ix[i, 0] for i in range(n - 1, 0, -1)]
+    F += [(b, a, a + N, b + N) for a, b in zip(per, per[1:] + per[:1])]
+    q = Part(m); m.mesh(V, F, "M_Food", "#F0A63A")
+    q.paint(lambda p: (lambda g: (.92 + .10 * g, .72 + .30 * g, .55 + .5 * g))(.5 + .5 * ns(p.x * 210 + seed, p.y * 210)) if ns(p.x * 90 + seed, p.y * 90, 3) > .05 else (1.0, .97, .90))
+    M = m._xf(at, rot); q.deform(lambda p: M @ p)
+
+
+GUM = ("#E8324A", "#F58A1F", "#F6CF2E", "#5DBB46", "#3E9BDC", "#B45BC8")
+
+
+def gummy(m, at, rot, kind, col, s=.011):
+    """Jelibon: halka, solucan, yıldız ya da ayıcık yerine damla; yarı saydam görünüm için cam tonlu malzeme."""
+    q = Part(m); mat = "M_FoodWet"
+    if kind == 0: m.tube([(s * .72 * math.cos(TAU * i / 12), s * .72 * math.sin(TAU * i / 12), 0) for i in range(12)], s * .34, mat, col, 7, closed=True)
+    elif kind == 1: m.tube([(s * (-1.6 + .4 * i), s * .45 * math.sin(i * 1.6), s * .1 * math.cos(i * 2.1)) for i in range(9)], [s * (.30 + .05 * (i % 2)) for i in range(9)], mat, col, 7)
+    elif kind == 2:
+        ring = lambda k_, z: [(s * k_ * (1.05 if j % 2 == 0 else .58) * math.cos(TAU * j / 10), s * k_ * (1.05 if j % 2 == 0 else .58) * math.sin(TAU * j / 10), z * s) for j in range(10)]
+        loft(m, [ring(.90, -.30), ring(1.0, -.15), ring(1.0, .12), ring(.72, .34)], mat, col, cap0=True, cap1=True)
+    else: m.sphere(s * .62, (0, 0, 0), mat, col, 9, 6, scale=(1, 1, .8))
+    M = m._xf(at, rot); q.deform(lambda p: M @ p)
+
+
+@asset("SM_CornChip", "Food", "tek baharatlı mısır cipsi; markasız", sharp=60)
+def _(m):
+    corn_chip(m, (0, 0, .004), (0, 0, 0), .056, 3)
+
+
+@asset("SM_PlateChips", "Food", "cipsli çiğ köfte tabağı: beş sıkım, çevresinde on dört mısır cipsi, marul ve limon", sharp=60)
+def _(m):
+    plate_oval(m)
+    r = random.Random(8)
+    for i, (x, y, a, s) in enumerate(((-.03, .0, 95, .12), (.04, .01, -70, .12))): lettuce_leaf(m, s, s * .74, (x, y, .011), (0, 0, a), nu=6, nv=6, seed=i + 13, cup=.012, ruf=.008, curl=.010)
+    for i, (x, y, a, z) in enumerate(((-.045, -.004, 82, .017), (-.002, -.010, 90, .017), (.041, -.004, 97, .017), (-.022, .002, 6, .046), (.026, -.002, -8, .046))): kofte_piece(m, .084, .040, .036, (x, y, z), (0, 0, a), rings=26, segs=20, seed=i + 21, grain=.0007)
+    for i in range(14):
+        a = TAU * i / 14 + r.uniform(-.1, .1); x, y = .118 * math.cos(a), .078 * math.sin(a)
+        corn_chip(m, (x, y, .024 + .004 * (i % 2)), (r.uniform(38, 62), 0, math.degrees(math.atan2(y * 1.6, x)) - 90 + r.uniform(-14, 14)), .054, i)
+    lemon_wedge(m, .027, 66, (.0, -.074, .016), (0, 0, 12), n=8, k_=3)
+
+
+@asset("SM_GummyBag", "Food", "jelibon poşeti: saydam torba, renkli bant, içinde halka-solucan-yıldız şekerler; markasız", sharp=50)
+def _(m):
+    r = random.Random(5); W, H, D = .105, .135, .034
+    for i in range(46):
+        z = .012 + (H - .058) * r.random(); w = W * .40; gummy(m, (r.uniform(-w, w), r.uniform(-.0085, .0085), z), (r.uniform(0, 360), r.uniform(0, 360), r.uniform(0, 360)), i % 4, GUM[i % 6], .0098)
+    def ring(z, k_, d): return [((W / 2 * k_) * math.copysign(abs(math.cos(TAU * j / 20)) ** .7, math.cos(TAU * j / 20)), d / 2 * math.copysign(abs(math.sin(TAU * j / 20)) ** .9, math.sin(TAU * j / 20)), z) for j in range(20)]
+    loft(m, [ring(.0, .96, .003), ring(.006, .99, .012), ring(.022, 1.0, D), ring(H * .45, .98, D), ring(H - .040, .97, .020), ring(H - .026, .98, .005)], "M_Glass", "#F4FBFF", cap0=True)
+    for y in (-1, 1): m.box((W * .99, .0012, .030), (0, y * .0018, H - .013), "M_Plastic", "#E8324A", bevel=.0004)
+    for y in (-1, 1):
+        for i in range(5): m.cyl(.0062, .0012, ((i - 2) * .0185, y * .0028, H - .013), "M_Plastic", GUM[(i + 1) % 6], rot=(90, 0, 0), segs=10)
+
+
+@asset("SM_GummyJar", "Food", "tezgâhtaki jelibon kavanozu", sharp=45)
+def _(m):
+    r = random.Random(9); R = .062
+    for i in range(120):
+        a, q = r.uniform(0, TAU), R * .86 * math.sqrt(r.random()); gummy(m, (q * math.cos(a), q * math.sin(a), .014 + .115 * (i / 120) + r.uniform(-.004, .004)), (r.uniform(0, 360), r.uniform(0, 360), r.uniform(0, 360)), i % 4, GUM[i % 6], .0115)
+    m.lathe([(0, .0), (R * .92, 0), (R, .006), (R, .140), (R * .80, .162), (R * .80, .170)], (0, 0, 0), "M_Glass", "#F4FBFF", segs=24)
+    m.lathe([(R * .86, .164), (R * .88, .168), (R * .88, .184), (R * .82, .190), (0, .191)], (0, 0, 0), "M_WoodWarm", "#F1D9B0", segs=24)
+    m.sphere(.012, (0, 0, .199), "M_WoodWarm", "#E2C294", 12, 8)
+
+
+def rice_block(m, at, L=.050, W=.021, H=.017, seed=0):
+    rings = []
+    for i in range(9):
+        t = -1 + 2 * i / 8; e = (1 - abs(t) ** 4) ** .5 if i not in (0, 8) else .45
+        rings.append([(at[0] + math.cos(TAU * j / 14) * W / 2 * e * (1 + .05 * ns(j * 1.7, i * 1.3, seed)), at[1] + t * L / 2, at[2] + H / 2 + math.sin(TAU * j / 14) * H / 2 * e * (1 + .05 * ns(j * 2.1, i * 1.9, seed + 4))) for j in range(14)])
+    q = Part(m); loft(m, rings, "M_Food", "#FBF8EF", cap0=True, cap1=True); q.paint(lambda p: (lambda g: (g, g, g * .985))(.93 + .08 * abs(ns(p.x * 420, p.y * 420, p.z * 420))))
+
+
+@asset("SM_SushiBox", "Food", "suşi kutusu: dört nigiri (somon, ton, omlet, karides), dört maki, zencefil ve wasabi; saydam kapak", sharp=50)
+def _(m):
+    W, D = .178, .118
+    m.extrude([(W / 2 * sx * a, D / 2 * sy * b) for sx, sy, a, b in ((-1, -1, .94, 1), (1, -1, .94, 1), (1, -1, 1, .92), (1, 1, 1, .92), (1, 1, .94, 1), (-1, 1, .94, 1), (-1, 1, 1, .92), (-1, -1, 1, .92))], .010, (0, 0, 0), "M_Plastic", "#1E1B1D", axis="Z", bevel=.0012)
+    m.box((W * .985, D * .975, .0012), (0, 0, .0102), "M_Plastic", "#A3262B", bevel=0)
+    tops = (("#F5823C", "#FFD9B8"), ("#C22B3A", "#D8505A"), ("#F7CE4B", "#F2B93A"), ("#F6B79C", "#FFF1E6"))
+    for i, (c, c2) in enumerate(tops):
+        x = -.066 + i * .0285; rice_block(m, (x, .022, .011), seed=i)
+        G = [[(x + (-.5 + u / 6) * .0245, .022 + (-.5 + v / 12) * .061, .0285 + .0032 * math.cos((-.5 + u / 6) * PI) - .010 * abs(-.5 + v / 12) ** 1.6 * 2.6 - .0045 * abs(-.5 + u / 6) ** 2 * 4) for u in range(7)] for v in range(13)]
+        V = [p for r_ in G for p in r_] + [(p[0], p[1], p[2] - .0042) for r_ in G for p in r_]; n0 = 91; F = []
+        for v in range(12):
+            for u in range(6): a = v * 7 + u; F += [(a, a + 1, a + 8, a + 7), (a + n0 + 7, a + n0 + 8, a + n0 + 1, a + n0)]
+        per = [u for u in range(7)] + [v * 7 + 6 for v in range(1, 13)] + [84 + u for u in range(5, -1, -1)] + [v * 7 for v in range(11, 0, -1)]; F += [(b, a, a + n0, b + n0) for a, b in zip(per, per[1:] + per[:1])]
+        q = Part(m); m.mesh(V, F, "M_FoodWet", c); A, B = hexc(c), hexc(c2)
+        q.paint(lambda p, A=A, B=B, i=i: tuple(y / max(z, .02) for y, z in zip(mixc(A, B, sstep(.55, .85, math.sin((p.y + p.x * .7) * (620 if i != 2 else 90)))), A)))
+        if i == 2: m.box((.0255, .009, .022), (x, .022, .0215), "M_Food", "#1D2A20", bevel=.003)
+    for i in range(4):
+        x, y, z = -.062 + i * .031, -.032, .011
+        m.cyl(.0138, .021, (x, y, z), "M_Food", "#1C2A20", segs=22, base="bottom", bevel=.0008); m.cyl(.0125, .0008, (x, y, z + .0209), "M_Food", "#FBF8EF", segs=20, base="bottom")
+        for j in range(14): a = TAU * j / 14; m.sphere(.0017, (x + .0100 * math.cos(a), y + .0100 * math.sin(a), z + .0214), "M_Food", "#FFFDF6", 5, 4, scale=(1.5, 1, .7), rot=(0, 0, 57 * j))
+        m.cyl(.0052, .0012, (x, y, z + .0213), "M_FoodWet", ("#F5823C", "#6FB04A", "#C22B3A", "#F7CE4B")[i], segs=12, base="bottom")
+    m.sphere(.0085, (.070, .030, .015), "M_Food", "#A9C75A", 10, 7, noise=.12, scale=(1, 1, .8))
+    for i in range(6): lettuce_leaf(m, .020, .014, (.069 + .003 * math.sin(i * 2), -.004 - .004 * i, .0125 + .0014 * i), (0, 14, 50 * i), nu=4, nv=3, seed=i + 30, cup=.002, ruf=.002, curl=.003, tint="#FFC4B8")
+    m.box((W * .97, D * .96, .040), (0, 0, .0315), "M_Glass", "#F6FBFF", bevel=.006)
 
 if __name__ == "__main__":
     cli(REGISTRY)

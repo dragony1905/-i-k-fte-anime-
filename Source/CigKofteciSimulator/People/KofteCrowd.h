@@ -29,12 +29,16 @@ public:
 	float CatJoy(int32 I) const { return CatHappy.IsValidIndex(I) ? CatHappy[I] : 0.0f; } // sevilince bir süre mutlu
 	void PetCat(int32 Index);
 	static constexpr int32 StaffKey = 1000;
+	int32 LateSpawns() const { return Late; }     // havuz dolduktan sonra yaratılan kişi: sıfır olmalı
+	int32 PoolReuse() const { return Reused; }    // modeli değişmeden yeniden kullanılan
+	int32 PoolChanges() const { return Changed; } // başka modele bürünen
 
 private:
 	struct FTrack { FVector Prev = FVector::ZeroVector, Cur = FVector::ZeroVector; float PrevYaw = 0.0f, CurYaw = 0.0f, Speed = 0.0f, GroundZ = 0.0f, GroundIn = 0.0f; bool bSeen = false; FVector2D Push = FVector2D::ZeroVector; };
 	void BeforeStep();
 	void AfterStep();
 	void Reset();
+	void Warm();
 	void OnEvent(const Kofte::FEvent& E);
 	void Move(int32 Key, const FVector& Pos, float Yaw, bool bIndoor);
 	AKoftePerson* Acquire(int32 Key, FName Mesh);
@@ -49,5 +53,6 @@ private:
 	TArray<FTrack> CatTracks;
 	TArray<uint8> CatAct;
 	TArray<float> CatHappy;
-	int32 Budget = 40;
+	int32 Budget = 40, Late = 0, Reused = 0, Changed = 0;
+	bool bWarm = false;
 };

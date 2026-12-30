@@ -1,6 +1,6 @@
 {
  "surum": 1,
- "aciklama": "Malzeme adı -> doku takımı ve parametreler. Blender, UE5 içe aktarma ve önizleme aynı dosyayı okur. Dokular: RawAssets/Textures/T_<tex>_{BC,N,ORM}.jpg (yaprak/maydanoz BC: PNG+alfa). Normal harita OpenGL (Y+). ORM: R=AO G=pürüzlülük B=metal. Köşe rengi (Col) taban rengi çarpar.",
+ "aciklama": "Malzeme adı -> doku takımı ve parametreler. Blender, UE5 içe aktarma ve önizleme aynı dosyayı okur. Dokular: RawAssets/Textures/T_<tex>_{BC,N,ORM}.jpg (yaprak/maydanoz BC: PNG+alfa). Normal harita OpenGL (Y+). ORM: R=AO G=pürüzlülük B=metal. Köşe rengi (Col) taban rengi çarpar. coat: üst vernik katmanı 0-1 (clear coat).",
  "doku_takimlari": [
   "Asphalt",
   "Bark",
@@ -35,6 +35,7 @@
   "TileFloor",
   "TileIznik",
   "TileWhite",
+  "Trim",
   "WoodCounter",
   "WoodDark",
   "WoodWarm"
@@ -98,7 +99,8 @@
    "vcol": true,
    "wet": 0.2,
    "ue_parent": "M_Master_Opaque",
-   "note": "cilalı tezgâh ahşabı"
+   "note": "cilalı tezgâh ahşabı",
+   "coat": 0.7
   },
   "M_Plaster": {
    "tex": "Plaster",
@@ -198,7 +200,8 @@
    "vcol": true,
    "wet": 0.1,
    "ue_parent": "M_Master_Opaque",
-   "note": "mutfak fayansı"
+   "note": "mutfak fayansı",
+   "coat": 0.6
   },
   "M_TileIznik": {
    "tex": "TileIznik",
@@ -218,7 +221,8 @@
    "vcol": false,
    "wet": 0.1,
    "ue_parent": "M_Master_Opaque",
-   "note": "özgün İznik esintili çini (Türk kimliği)"
+   "note": "özgün İznik esintili çini (Türk kimliği)",
+   "coat": 0.9
   },
   "M_TileFloor": {
    "tex": "TileFloor",
@@ -658,7 +662,8 @@
    "vcol": false,
    "wet": 0.3,
    "ue_parent": "M_Master_Opaque",
-   "note": "uzak bina camı, opak"
+   "note": "uzak bina camı, opak",
+   "coat": 0.5
   },
   "M_WindowGlow": {
    "tex": null,
@@ -978,7 +983,8 @@
    "vcol": true,
    "wet": 0.0,
    "ue_parent": "M_Master_Opaque",
-   "note": ""
+   "note": "",
+   "coat": 0.35
   },
   "M_Pickle": {
    "tex": "Pickle",
@@ -1038,7 +1044,8 @@
    "vcol": false,
    "wet": 0.0,
    "ue_parent": "M_Master_Opaque",
-   "note": ""
+   "note": "",
+   "coat": 0.8
   },
   "M_SauceHot": {
    "tex": null,
@@ -1058,7 +1065,8 @@
    "vcol": false,
    "wet": 0.0,
    "ue_parent": "M_Master_Opaque",
-   "note": ""
+   "note": "",
+   "coat": 0.8
   },
   "M_SignsProps": {
    "tex": "SignsProps",
@@ -1118,7 +1126,8 @@
    "vcol": true,
    "wet": 0.1,
    "ue_parent": "M_Master_Opaque",
-   "note": "sırlı seramik, porselen, emaye; renk köşe renginden"
+   "note": "sırlı seramik, porselen, emaye; renk köşe renginden",
+   "coat": 0.9
   },
   "M_Gold": {
    "tex": null,
@@ -1158,7 +1167,8 @@
    "vcol": true,
    "wet": 0.0,
    "ue_parent": "M_Master_Opaque",
-   "note": "ıslak, parlak yemek yüzeyi (limon içi, sos, turşu içi)"
+   "note": "ıslak, parlak yemek yüzeyi (limon içi, sos, turşu içi)",
+   "coat": 0.8
   },
   "M_LeafSolid": {
    "tex": null,
@@ -1258,7 +1268,49 @@
    "vcol": false,
    "wet": 0.0,
    "ue_parent": "M_Master_Opaque",
-   "note": "limon suyu damlası"
+   "note": "limon suyu damlası",
+   "coat": 0.8
+  },
+  "M_Trim": {
+   "tex": "Trim",
+   "tile_m": 1.0,
+   "grain": false,
+   "base": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1.0,
+   "metal": 1.0,
+   "normal": 1.0,
+   "emissive": 0.0,
+   "alpha": "OPAQUE",
+   "two_sided": false,
+   "vcol": true,
+   "wet": 0.8,
+   "ue_parent": "M_Master_Opaque",
+   "note": "şerit dokusu (trim sheet): silme, harpuşta, kiriş, kaide; UV şeridin kendisi"
+  },
+  "M_CarPaint": {
+   "tex": null,
+   "tile_m": 1.0,
+   "grain": false,
+   "base": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.42,
+   "metal": 0.0,
+   "normal": 1.0,
+   "emissive": 0.0,
+   "alpha": "OPAQUE",
+   "two_sided": false,
+   "vcol": true,
+   "wet": 0.6,
+   "ue_parent": "M_Master_Opaque",
+   "note": "araba ve vagon boyası: mat renk katı + üstünde parlak vernik (coat)",
+   "coat": 1.0
   }
  }
 }

@@ -12,6 +12,7 @@
  ],
  "materials": [
   "M_WoodDark",
+  "M_Trim",
   "M_StonePaving",
   "M_Plaster",
   "M_SignsStreetGlow",
@@ -27,7 +28,7 @@
   "M_Chrome",
   "M_GlassDark"
  ],
- "collisions": 4,
+ "collisions": 5,
  "license": "Özgün (bu proje için kodla üretildi)",
  "source": "Tools/Blender/env_buildings.py",
  "note": "mahalle binası",
@@ -299,6 +300,19 @@
     1.76,
     1.2,
     3.55
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    0.0,
+    -3.93,
+    1.2
+   ],
+   "size": [
+    1.9,
+    0.1,
+    2.4
    ],
    "yaw": 0.0
   }

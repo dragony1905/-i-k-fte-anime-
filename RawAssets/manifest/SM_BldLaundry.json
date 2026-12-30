@@ -4,7 +4,7 @@
  "type": "static",
  "fbx": "RawAssets/Meshes/Environment/SM_BldLaundry.fbx",
  "glb": "RawAssets/Meshes/Environment/SM_BldLaundry.glb",
- "triangles": 5540,
+ "triangles": 5564,
  "dimensions_m": [
   5.66,
   7.8,
@@ -26,9 +26,10 @@
   "M_Emissive",
   "M_Siding",
   "M_LeavesGreen",
-  "M_Concrete"
+  "M_Concrete",
+  "M_Trim"
  ],
- "collisions": 4,
+ "collisions": 5,
  "license": "Özgün (bu proje için kodla üretildi)",
  "source": "Tools/Blender/env_buildings.py",
  "note": "mahalle binası",
@@ -184,6 +185,19 @@
     1.7,
     1.0,
     3.5
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    0.0,
+    -3.24,
+    1.2
+   ],
+   "size": [
+    1.8,
+    0.1,
+    2.4
    ],
    "yaw": 0.0
   }

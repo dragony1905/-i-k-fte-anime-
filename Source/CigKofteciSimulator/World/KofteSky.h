@@ -13,6 +13,8 @@ class UStaticMeshComponent;
 
 // Gündüz-gece ve hava: çekirdekteki saat ve havayı ışığa, gökyüzüne, sise, yağmura ve ıslak zemine çevirir.
 // Tek yönlü ışık gündüz güneş, gece aydır; böylece mobilde de aynı sahne çalışır.
+namespace Kofte { struct FAtmosphere; }
+
 UCLASS(NotPlaceable)
 class CIGKOFTECISIMULATOR_API AKofteSky : public AActor
 {
@@ -31,6 +33,7 @@ public:
 	// Saat bir anda değişince gökyüzü ışığının yerine oturması için gereken kare (sürekli çekim yüzleri kareler arasında böler)
 	int32 SettleFrames() const;
 	// Sahnede o an görünen güneş yüksekliği (derece); lambalar buna göre yanar
+	static void Weather(const UObject* Context, float& Rain, float& Wind, int32& Month); // çizimde geçerli hava (dondurulmuş çekimde o çekimin havası)
 	static float SunAltitude() { return AltitudeNow; }
 
 	// Blueprint'te (BP_Gokyuzu) derlemeden değiştirilebilen ışık ayarları
@@ -48,6 +51,8 @@ private:
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UPostProcessComponent> Post;
 	UPROPERTY(Transient) TObjectPtr<UMaterialParameterCollection> Params;
 	static float AltitudeNow;
+	TSharedPtr<Kofte::FAtmosphere> Air;
+	float AirAlt = 1000.0f, AirPus = 0.0f;
 	bool bFrozen = true, bReachHigh = false;
 	float FrozenHour = 17.2f, FrozenCloud = 0.35f, FrozenRain = 0.0f, CaptureIn = 0.0f, CaptureAge = 0.0f, Flash = 0.0f;
 	int32 Captures = 0;

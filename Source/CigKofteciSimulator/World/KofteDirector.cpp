@@ -1,4 +1,5 @@
 #include "World/KofteDirector.h"
+#include "World/KofteStreet.h"
 #include "Camera/CameraTypes.h"
 #include "Core/KofteTypes.h"
 #include "Engine/World.h"
@@ -92,7 +93,7 @@ void AKofteDirector::PhotoMove(FVector2D Axis, float Dt)
 	FHitResult Hit;
 	const FVector To = PhotoAt + Step;
 	if (Step.IsNearlyZero() || GetWorld()->SweepSingleByChannel(Hit, PhotoAt, To, FQuat::Identity, ECC_Camera, FCollisionShape::MakeSphere(14.0f))) return; // duvardan geçmez
-	if (FVector::Dist(To, PhotoHome) < 1500.0 && To.Z > 25.0) PhotoAt = To;
+	if (FVector::Dist(To, PhotoHome) < 1500.0 && To.Z > 25.0 && AKofteStreet::InPlay(To)) PhotoAt = To; // mahallenin dışına çıkmaz
 }
 
 void AKofteDirector::CalcCamera(float, FMinimalViewInfo& Out)

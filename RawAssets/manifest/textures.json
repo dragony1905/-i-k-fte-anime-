@@ -727,5 +727,27 @@
   "note": "çizgiler V boyunca",
   "source": "Tools/Textures/doku_uret.py",
   "license": "Özgün (bu proje için kodla üretildi)"
+ },
+ {
+  "name": "T_Trim",
+  "files": [
+   "RawAssets/Textures/T_Trim_BC.jpg",
+   "RawAssets/Textures/T_Trim_N.jpg",
+   "RawAssets/Textures/T_Trim_ORM.jpg"
+  ],
+  "resolution": [
+   1024,
+   1024
+  ],
+  "tile_m": 1.0,
+  "materials": [
+   "M_Trim"
+  ],
+  "tileable": true,
+  "alpha": false,
+  "kb": 821,
+  "note": "dört yatay şerit: silme, harpuşta, kiriş, kaide",
+  "source": "Tools/Textures/trim.py",
+  "license": "Özgün (bu proje için kodla üretildi)"
  }
 ]

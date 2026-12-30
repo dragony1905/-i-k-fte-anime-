@@ -34,6 +34,7 @@ public:
 	AKoftePerson();
 	void Become(int32 InKey, FName CharacterMesh);
 	void Release();
+	bool Wears(FName CharacterMesh) const { return Worn == CharacterMesh; }
 	void Act(const FKofteActing& S, float Dt);
 	void OneShot(FName Clip, float Blend = 0.18f);            // Bow, Happy, Angry, Wave...
 	void Emote(EKofteFace Face, float Seconds) { Face_.Set(Face, Seconds); }
@@ -55,6 +56,6 @@ private:
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Umbrella;
 	UPROPERTY(Transient) FKofteFaceRig Face_;
 	UPROPERTY(Transient) TObjectPtr<UKofteAnimInstance> Anim;
-	FName HeldName;
+	FName HeldName, Worn;
 	float OneShotLeft = 0.0f;
 };

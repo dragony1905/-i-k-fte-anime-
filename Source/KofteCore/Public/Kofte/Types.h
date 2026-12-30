@@ -60,6 +60,7 @@ enum class EIngredient : uint8_t
 	Lavash, CigKofte, Lettuce, Parsley, Lemon, Pomegranate, HotSauce, Pickle, // dürüme/tabağa girenler
 	Ayran, Salgam, Gazoz, Water, Tea,                                          // içecekler
 	Paper, TakeawayBag, KofteMix,                                              // ambalaj ve yoğurma harcı
+	Chips, Gummies, SushiBox,                                                  // hazır gelenler (kayıt sürümü 2)
 	Count
 };
 constexpr size_t NumIngredients = Idx(EIngredient::Count);
@@ -68,9 +69,9 @@ constexpr size_t NumToppings = 6;  // Lettuce..Pickle: müşterinin miktarını 
 constexpr EIngredient ToppingAt(size_t I) { return static_cast<EIngredient>(Idx(EIngredient::Lettuce) + I); }
 constexpr EIngredient FillingAt(size_t I) { return static_cast<EIngredient>(Idx(EIngredient::CigKofte) + I); }
 
-enum class EProduct : uint8_t { Durum, DurumMega, Portion, Ayran, Salgam, Gazoz, Water, Tea, Count };
+enum class EProduct : uint8_t { Durum, DurumMega, Portion, Ayran, Salgam, Gazoz, Water, Tea, ChipsPlate, Gummies, Sushi, Count };
 constexpr size_t NumProducts = Idx(EProduct::Count);
-enum class EItemKind : uint8_t { Wrap, Plate, Drink };
+enum class EItemKind : uint8_t { Wrap, Plate, Drink }; // Drink: dolaptan hazır alınan her şey (içecek, jelibon, suşi)
 enum class EAmount : uint8_t { None, Light, Normal, Extra };
 enum class EPackaging : uint8_t { None, Paper, Plate, Takeaway };
 

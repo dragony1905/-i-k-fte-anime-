@@ -64,6 +64,13 @@ public:
 		for (T& E : V) *this & E;
 		return *this;
 	}
+	// Sonradan büyüyen dizi: eski kayıtta yalnızca ilk OldN öğe vardır, kalanlar yeni oyundaki değerinde kalır
+	template <class T, size_t N> FSaveArchive& Grown(std::array<T, N>& V, size_t OldN, uint32_t Since)
+	{
+		const size_t Count = bLoading && Version < Since ? OldN : N;
+		for (size_t I = 0; I < Count; ++I) *this & V[I];
+		return *this;
+	}
 	FSaveArchive& operator&(FVec2& V) { return *this & V.X & V.Y; }
 
 private:

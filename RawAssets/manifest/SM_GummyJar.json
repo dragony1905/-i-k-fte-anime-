@@ -1,0 +1,22 @@
+{
+ "name": "SM_GummyJar",
+ "category": "Food",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Food/SM_GummyJar.fbx",
+ "glb": "RawAssets/Meshes/Food/SM_GummyJar.glb",
+ "triangles": 14232,
+ "dimensions_m": [
+  0.127,
+  0.124,
+  0.214
+ ],
+ "materials": [
+  "M_FoodWet",
+  "M_Glass",
+  "M_WoodWarm"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "tezgâhtaki jelibon kavanozu"
+}

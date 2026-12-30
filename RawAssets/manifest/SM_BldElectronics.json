@@ -27,7 +27,8 @@
   "M_Rubber",
   "M_MetalCorrugated",
   "M_Concrete",
-  "M_GlassDark"
+  "M_GlassDark",
+  "M_Trim"
  ],
  "collisions": 1,
  "license": "Özgün (bu proje için kodla üretildi)",

@@ -36,6 +36,9 @@ FName SKofteHud::DrinkIcon(EProduct P)
 	case EProduct::Salgam: return "salgam";
 	case EProduct::Gazoz: return "gazoz";
 	case EProduct::Water: return "su";
+	case EProduct::ChipsPlate: return "cips";
+	case EProduct::Gummies: return "jelibon";
+	case EProduct::Sushi: return "susi";
 	default: return "cay";
 	}
 }
@@ -317,7 +320,7 @@ void SKofteHud::RebuildTray()
 		if (bHas)
 		{
 			const FPreparedItem& T = S->Tray[I];
-			Icon = T.Packaging == EPackaging::Takeaway ? FName("torba") : T.Kind == EItemKind::Wrap ? FName("durum") : T.Kind == EItemKind::Plate ? FName("tabak") : DrinkIcon(T.Drink);
+			Icon = T.Packaging == EPackaging::Takeaway ? FName("torba") : T.Kind == EItemKind::Wrap ? FName("durum") : T.Kind == EItemKind::Plate ? (T.Drink == EProduct::ChipsPlate ? FName("cips") : FName("tabak")) : DrinkIcon(T.Drink);
 			if (T.Kind != EItemKind::Drink) Score = FText::Format(INVTEXT("%{0}"), KofteUE::Num(FMath::RoundToInt(T.Craft() * 100.0f)));
 		}
 		Row->AddSlot().AutoWidth().Padding(4, 0)

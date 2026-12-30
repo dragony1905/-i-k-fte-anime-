@@ -142,7 +142,10 @@ float2 side_ = min(WP.xy - float2(-4600.0, -4400.0), float2(4600.0, 1700.0) - WP
 float edge_ = saturate(min(min(side_.x, side_.y), 790.0 - WP.z) / 140.0);
 float open_ = pow(saturate(VSky.a + dot(VSky.rgb - 0.5, RN * float3(1.0, -1.0, 1.0))) + 0.0005, 0.80);
 float sky_ = lerp(lerp(1.0, open_, edge_ * Vol), lerp(0.62, 0.20, deep_), rin_);
-float3 fill_ = Room.rgb * in_ * (0.80 + 0.20 * RN.z) + (VLamp.rgb * LampOn + VLamp.a * VLamp.a * float3(1.0, 0.92, 0.80) * ((1.0 - LampOn) * Vol)) * (1.20 * edge_ * (1.0 - raw_) * (0.72 + 0.28 * RN.z));
+// Dükkânın içi 10 cm'lik hücrelerde pişirilmiştir: lamba altı aydınlık, masa altı ve köşe loş; gökyüzü yalnızca camların gösterdiği kadar
+float3 bake_ = lerp(float3(1.0, 1.0, 1.0), VShop.rgb * 4.0, rin_ * 0.80);
+sky_ = lerp(sky_, 0.45 * sky_ + 0.55 * saturate(0.10 + 0.62 * VShop.a * VShop.a), rin_);
+float3 fill_ = Room.rgb * bake_ * in_ * (0.80 + 0.20 * RN.z) + (VLamp.rgb * LampOn + VLamp.a * VLamp.a * float3(1.0, 0.92, 0.80) * ((1.0 - LampOn) * Vol)) * (1.20 * edge_ * (1.0 - raw_) * (0.72 + 0.28 * RN.z));
 // Güneşli zeminden seken ışık: gölgedeki duvarlar sıcak kalır (SunDr.a = 1 iken ay)
 fill_ += SunCol.rgb * (0.12 * VSky.a * edge_ * Vol * (1.0 - raw_) * (1.0 - 0.96 * SunDr.a) * (0.65 - 0.35 * RN.z));
 )");
@@ -170,7 +173,7 @@ if (rin_ > 0.01)
 	float soft_ = 6.0 + ro_ * (40.0 + 0.55 * dist_); // koni genişliği
 	float3 env_ = lerp(float3(0.26, 0.135, 0.055), float3(0.64, 0.57, 0.45), smoothstep(112.0 - soft_, 112.0 + soft_, hit_.z));
 	env_ = lerp(float3(0.115, 0.050, 0.036), env_, smoothstep(-soft_ * 0.5, soft_ * 0.7, hit_.z));
-	env_ = lerp(float3(0.34, 0.30, 0.255), env_, smoothstep(-soft_ * 0.5, soft_ * 0.7, 330.0 - hit_.z)) * Room.rgb;
+	env_ = lerp(float3(0.34, 0.30, 0.255), env_, smoothstep(-soft_ * 0.5, soft_ * 0.7, 330.0 - hit_.z)) * Room.rgb * lerp(float3(1.0, 1.0, 1.0), bake_, 0.5);
 	// sokağa bakan camlar: gündüz parlak, gece koyu
 	float glass_ = smoothstep(-582.0 - soft_ * 1.6, -581.0, hit_.y) * smoothstep(72.0 - soft_, 72.0 + soft_, hit_.z) * smoothstep(-soft_, soft_, 252.0 - hit_.z);
 	glass_ *= lerp(step(0.10, frac(hit_.x / 88.0 + 0.5)), 0.90, saturate(ro_ * 4.0));
@@ -241,19 +244,20 @@ if (hw_ > 0.001)
 }
 )");
 
-TArray<FIn> RoomInputs(FGraph& G, UVolumeTexture* Sky, UVolumeTexture* Lamp, UMaterialExpression* Wp, UMaterialExpression* Normal)
+TArray<FIn> RoomInputs(FGraph& G, UVolumeTexture* Sky, UVolumeTexture* Lamp, UVolumeTexture* Shop, UMaterialExpression* Wp, UMaterialExpression* Normal)
 {
 	auto* Uvw = G.Hlsl(TEXT("Hacim"), TEXT("return (WP + VN * 24.0 - float3(-4600.0, -4400.0, 0.0)) / float3(9200.0, 6100.0, 800.0);"), CMOT_Float3, {{"WP", Wp}, {"VN", G.Node<UMaterialExpressionVertexNormalWS>()}});
-	auto Volume = [&](const TCHAR* Name, UVolumeTexture* T)
+	auto* UvwShop = G.Hlsl(TEXT("Dükkân hacmi"), TEXT("return (WP + VN * 9.0 - float3(-460.0, -1440.0, 0.0)) / float3(920.0, 880.0, 340.0);"), CMOT_Float3, {{"WP", Wp}, {"VN", G.Node<UMaterialExpressionVertexNormalWS>()}});
+	auto Volume = [&](const TCHAR* Name, UVolumeTexture* T, UMaterialExpression* At)
 	{
 		auto* E = G.Node<UMaterialExpressionTextureSampleParameterVolume>();
 		E->ParameterName = Name;
 		E->Texture = T;
 		E->AutoSetSampleType();
-		E->Coordinates.Connect(0, Uvw);
+		E->Coordinates.Connect(0, At);
 		return E;
 	};
-	return {{"WP", Wp}, {"RN", Normal}, {"Room", G.World(TEXT("Room"))}, {"VSky", Volume(TEXT("VolSky"), Sky), 5}, {"VLamp", Volume(TEXT("VolLamp"), Lamp), 5}, {"Vol", G.World(TEXT("Vol"))}, {"LampOn", G.World(TEXT("LampOn"))}, {"SunCol", G.World(TEXT("SunColor"))}, {"SunDr", G.World(TEXT("SunDir"))}};
+	return {{"WP", Wp}, {"RN", Normal}, {"Room", G.World(TEXT("Room"))}, {"VSky", Volume(TEXT("VolSky"), Sky, Uvw), 5}, {"VLamp", Volume(TEXT("VolLamp"), Lamp, Uvw), 5}, {"VShop", Volume(TEXT("VolShop"), Shop, UvwShop), 5}, {"Vol", G.World(TEXT("Vol"))}, {"LampOn", G.World(TEXT("LampOn"))}, {"SunCol", G.World(TEXT("SunColor"))}, {"SunDr", G.World(TEXT("SunDir"))}};
 }
 
 UMaterial* NewMaterial(const TCHAR* Name, TArray<UObject*>& Made)
@@ -285,6 +289,21 @@ UMaterial* FKofteMaterials::Surface(const TCHAR* Name, int32 Kind)
 	if (bMerged)
 	{
 		auto Uv = [&G](int32 I) { auto* E = G.Node<UMaterialExpressionTextureCoordinate>(); E->CoordinateIndex = I; return E; };
+		// Köşe verisi küçük kalsın: malzemenin numarası köşe renginin alfasındadır; değerleri köşe gölgelendiricisinde bu tablodan okunur
+		FString Table = FString::Printf(TEXT("static const float4 A_[%d] = {"), Surfaces.Num()), Rest = FString::Printf(TEXT("static const float2 B_[%d] = {"), Surfaces.Num());
+		for (const auto& S : Surfaces) // kayıt sırası = numara
+		{
+			Table += FString::Printf(TEXT("float4(%d.0, %.4f, %.4f, %.4f),"), S.Value.Slice, S.Value.Rough, S.Value.Metal, S.Value.Normal);
+			Rest += FString::Printf(TEXT("float2(%.4f, %.4f),"), S.Value.Wet, S.Value.Coat);
+		}
+		Table.LeftChopInline(1);
+		Rest.LeftChopInline(1);
+		auto* Look = G.Hlsl(TEXT("Yüzey tablosu"), Table + TEXT("};\n") + Rest + FString::Printf(TEXT("};\nint k_ = clamp((int)(Id * 255.0 + 0.5), 0, %d);\nBu = A_[k_].zw;\nCu = B_[k_];\nreturn A_[k_].xy;"), Surfaces.Num() - 1), CMOT_Float2,
+			{{"Id", G.Node<UMaterialExpressionVertexColor>(), 4}}, {{"Bu", CMOT_Float2}, {"Cu", CMOT_Float2}});
+		M->NumCustomizedUVs = 4;
+		G.To(Look, TEXT("return"), MP_CustomizedUVs1);
+		G.To(Look, TEXT("Bu"), MP_CustomizedUVs2);
+		G.To(Look, TEXT("Cu"), MP_CustomizedUVs3);
 		U1 = Uv(1); U2 = Uv(2); U3 = Uv(3);
 		ArrayUv = G.Hlsl(TEXT("Dilim"), TEXT("return float3(Uv, floor(U1.x + 0.5));"), CMOT_Float3, {{"Uv", Uv(0)}, {"U1", U1}});
 	}
@@ -316,9 +335,9 @@ UMaterial* FKofteMaterials::Surface(const TCHAR* Name, int32 Kind)
 		};
 		if (bMerged) Rough = Pick(TEXT("Rough"), 1.0f, U1, TEXT("return U.y;"));
 		auto* Wn = G.Node<UMaterialExpressionVertexNormalWS>();
-		TArray<FIn> In = RoomInputs(G, VolSky, VolLamp, Wp, Wn);
+		TArray<FIn> In = RoomInputs(G, VolSky, VolLamp, VolShop, Wp, Wn);
 		In.Append({{"BC", Bc}, {"VC", Vc}, {"Base", Base}, {"UseVc", UseVc}, {"N", N}, {"ORM", Orm}, {"RoughK", Rough}, {"MetalK", Pick(TEXT("Metal"), 1.0f, U2, TEXT("return U.x;"))}, {"NormalK", Pick(TEXT("NormalStrength"), 1.0f, U2, TEXT("return U.y;"))},
-			{"Wet", Pick(TEXT("Wet"), 0.5f, U3, TEXT("return U.x;"))}, {"WN", Wn}, {"Wetness", G.World(TEXT("Wetness"))}, {"Puddle", G.World(TEXT("Puddle"))}, {"Rain", G.World(TEXT("Rain"))}, {"T", G.Node<UMaterialExpressionTime>()},
+			{"Wet", Pick(TEXT("Wet"), 0.5f, U3, TEXT("return U.x;"))}, {"Coat", Pick(TEXT("Coat"), 0.0f, U3, TEXT("return U.y;"))}, {"Uv0", G.Node<UMaterialExpressionTextureCoordinate>()}, {"Micro", G.World(TEXT("Micro"))}, {"NormalOn", G.World(TEXT("NormalOn"))}, {"ReflOn", G.World(TEXT("ReflOn"))}, {"WN", Wn}, {"Wetness", G.World(TEXT("Wetness"))}, {"Puddle", G.World(TEXT("Puddle"))}, {"Rain", G.World(TEXT("Rain"))}, {"T", G.Node<UMaterialExpressionTime>()},
 			{"Cam", G.Node<UMaterialExpressionCameraPositionWS>()}, {"Horizon", G.World(TEXT("Horizon"))}, {"Zenith", G.World(TEXT("Zenith"))}, {"Night", G.World(TEXT("Night"))}, {"Expo", G.World(TEXT("Expo"))}, {"Mirror", G.Object(TEXT("Mirror"), TEXT("T_StreetMirror"))}});
 		auto* E = G.Hlsl(TEXT("Yüzey"), Colour + FString(RoomCode) + TEXT(R"(
 // Büyük ölçekli hafif renk oynaması döşeme tekrarını gizler
@@ -327,7 +346,29 @@ c *= 1.0 + 0.055 * sin(w.x * 1.7 + sin(w.y * 1.3)) * sin(w.y * 1.9 + sin(w.z * 2
 Rough = ORM.g * RoughK;
 Metal = ORM.b * MetalK;
 Ao = lerp(1.0, ORM.r, 0.85);
-float3 n = float3(N.xy * NormalK, max(N.z, 0.05));
+float3 n = float3(N.xy * (NormalK * NormalOn), max(N.z, 0.05));
+// Yakın plan ayrıntısı (kodla üretilen doku): 3,5 m'den yakında, dokunun çözünürlüğünün yetmediği yerde ince pütür. İki kat değer gürültüsü ve türevi
+float near_ = Micro * saturate(1.0 - length(Cam - WP) / 350.0) * (1.0 - 0.7 * Coat);
+BRANCH
+if (near_ > 0.01)
+{
+	float3 fine_ = 0.0;
+	float2 mq_ = Uv0 * 150.0;
+	float ma_ = 1.0;
+	for (int mi_ = 0; mi_ < 2; ++mi_)
+	{
+		float2 mc_ = floor(mq_), mf_ = frac(mq_);
+		float2 mu_ = mf_ * mf_ * (3.0 - 2.0 * mf_), md_ = 6.0 * mf_ * (1.0 - mf_);
+		float4 mh_ = frac(sin(float4(dot(mc_, float2(12.9898, 78.233)), dot(mc_ + float2(1.0, 0.0), float2(12.9898, 78.233)), dot(mc_ + float2(0.0, 1.0), float2(12.9898, 78.233)), dot(mc_ + 1.0, float2(12.9898, 78.233)))) * 43758.5453);
+		float mk_ = mh_.x - mh_.y - mh_.z + mh_.w;
+		fine_ += ma_ * float3(lerp(lerp(mh_.x, mh_.y, mu_.x), lerp(mh_.z, mh_.w, mu_.x), mu_.y) - 0.5, md_ * (mh_.yz - mh_.x + mk_ * mu_.yx));
+		mq_ = mq_ * 2.7 + 17.3;
+		ma_ *= 0.55;
+	}
+	n.xy += clamp(fine_.yz, -1.0, 1.0) * (0.085 * near_ * NormalK);
+	Rough = saturate(Rough + 0.07 * near_ * fine_.x);
+	c *= 1.0 + 0.045 * near_ * fine_.x;
+}
 float up = saturate(WN.z * 1.6 - 0.35);
 float open_ground = step(0.7, Wet) * up * (1.0 - raw_);
 // Tekerlek izleri: iki şeridin tekerlek hatlarında asfalt aşınıp parlar, çizgiler solar
@@ -359,7 +400,22 @@ float3 nw_ = normalize(mul(Normal, (float3x3)Parameters.TangentToWorld));
 float ro_ = Rough;
 float3 f0_ = lerp(float3(0.04, 0.04, 0.04), c, Metal);
 )") + FString(ReflectCode) + StreetCode + TEXT(R"(
-Glow += (refl_ + far_col_) * lerp(1.0, ORM.r, 0.7);
+Glow += (refl_ + far_col_) * (ReflOn * lerp(1.0, ORM.r, 0.7));
+// Vernik (clear coat): rengin üstünde ikinci, pürüzsüz ve renksiz katman. Alttaki pütürden bağımsız, yüzeyin kendi eğimiyle yansıtır
+float coat_ = Coat * lerp(1.0, ORM.r, 0.5);
+BRANCH
+if (coat_ > 0.01)
+{
+	float3 cw_ = normalize(WN);
+	float cv_ = saturate(abs(dot(cw_, view_)));
+	float3 cr_ = reflect(-view_, cw_);
+	float cf_ = (0.04 + 0.96 * pow(1.0 - cv_, 5.0)) * coat_;
+	float3 up_ = lerp(Horizon.rgb, Zenith.rgb, pow(saturate(cr_.z), 0.52)) * sky_;
+	float3 out_ = lerp(float3(0.10, 0.10, 0.105) * amb_, up_, smoothstep(-0.08, 0.10, cr_.z));
+	float3 inn_ = Room.rgb * bake_ * lerp(0.22, 0.95, smoothstep(-0.2, 0.8, cr_.z));
+	Glow += cf_ * lerp(out_, inn_, rin_) + SunCol.rgb * (coat_ * 4.0 * pow(saturate(dot(cr_, SunDr.xyz)), 900.0) * sky_ * sky_ * (1.0 - rin_) * (1.0 - 0.9 * SunDr.a));
+	c *= 1.0 - 0.5 * cf_;
+}
 // Binaların kapattığı yönde gökyüzü yansımaz (AO motorun gökyüzü yansımasını kısar); yayınık payı geri eklenir
 Glow += c * (1.0 - Metal) * amb_ * (hide_ * 0.9 * Ao * saturate(0.55 + 0.45 * RN.z));
 Ao *= 1.0 - 0.9 * hide_;
@@ -379,7 +435,7 @@ return c;)"), CMOT_Float3,
 		M->TwoSided = true;
 		M->OpacityMaskClipValue = 0.4f;
 		M->SetShadingModel(MSM_TwoSidedFoliage);
-		TArray<FIn> In = RoomInputs(G, VolSky, VolLamp, Wp, G.Node<UMaterialExpressionVertexNormalWS>());
+		TArray<FIn> In = RoomInputs(G, VolSky, VolLamp, VolShop, Wp, G.Node<UMaterialExpressionVertexNormalWS>());
 		In.Append({{"BC", Bc, 5}, {"VC", Vc}, {"Base", Base}, {"UseVc", UseVc}});
 		auto* E = G.Hlsl(TEXT("Yaprak"), Colour + FString(RoomCode) + TEXT(R"(
 Mask = BC.a;
@@ -409,9 +465,9 @@ float3 cell = floor(WP / float3(270.0, 270.0, 285.0));
 float h = frac(sin(dot(cell, float3(12.9898, 78.233, 37.719))) * 43758.5453);
 float on = lerp(1.0, step(0.38, h) * (0.55 + 0.45 * frac(h * 7.0)), Windows);
 float level = lerp(Lit, 1.0, Night) * on;
-Glow = c * Emissive * 0.62 * level * Expo;
+Glow = c * Emissive * 0.62 * level * Expo * GlowOn;
 return c * lerp(1.0, 0.25, Windows);)"), CMOT_Float3,
-			{{"BC", Bc}, {"VC", Vc}, {"Base", Base}, {"UseVc", UseVc}, {"WP", Wp}, {"Windows", G.Scalar(TEXT("Windows"), 0.0f)}, {"Night", G.World(TEXT("Night"))}, {"Expo", G.World(TEXT("Expo"))}, {"Lit", G.Scalar(TEXT("Lit"), 0.3f)}, {"Emissive", G.Scalar(TEXT("Emissive"), 3.0f)}},
+			{{"BC", Bc}, {"VC", Vc}, {"Base", Base}, {"UseVc", UseVc}, {"WP", Wp}, {"GlowOn", G.World(TEXT("GlowOn"))}, {"Windows", G.Scalar(TEXT("Windows"), 0.0f)}, {"Night", G.World(TEXT("Night"))}, {"Expo", G.World(TEXT("Expo"))}, {"Lit", G.Scalar(TEXT("Lit"), 0.3f)}, {"Emissive", G.Scalar(TEXT("Emissive"), 3.0f)}},
 			{{"Glow", CMOT_Float3}});
 		G.To(E, TEXT("return"), MP_BaseColor);
 		G.To(E, TEXT("Glow"), MP_EmissiveColor);
@@ -431,6 +487,7 @@ float rin_ = saturate(-max(max(abs(rp_.x) - 440.0, abs(rp_.y + 1000.0) - 420.0),
 nw_ = normalize(nw_ + float3(sin(WP.z * 0.021 + WP.x * 0.013), sin(WP.z * 0.017 + WP.y * 0.011), sin(WP.x * 0.017 + WP.z * 0.009)) * (0.006 * (1.0 - rin_))); // pencere camının hafif dalgası
 float ro_ = 0.05;
 float3 f0_ = float3(0.04, 0.04, 0.04);
+float3 bake_ = float3(1.0, 1.0, 1.0);
 )") + FString(ReflectCode) + StreetCode + TEXT("float3 hd_ = ray_;") + HdriCode + TEXT(R"(
 float veil_ = saturate(Opacity + f * 0.55 * rin_);              // camın kendi rengi
 // Dışarıda cam, gökyüzünü ve karşı kaldırımı yansıtır. Dükkânın içi oyunda gerçekte olduğundan aydınlık; yansıma da o oranda güçlü tutulur ki
@@ -470,7 +527,7 @@ Glow = c * (float3(1.0, 0.92, 0.86) * amb_ * 0.30 * (Fill + DarkFill * saturate(
 Ao = sky_;
 return c;)");
 	UMaterialExpression* Pn = G.Node<UMaterialExpressionPixelNormalWS>();
-	TArray<FIn> In = RoomInputs(G, VolSky, VolLamp, Wp, Pn);
+	TArray<FIn> In = RoomInputs(G, VolSky, VolLamp, VolShop, Wp, Pn);
 	In.Append({{"Cam", G.Node<UMaterialExpressionCameraPositionWS>()}, {"WN", Pn}, {"Tone", G.Vector(TEXT("Tone"), FLinearColor(0.84f, 0.80f, 0.78f))}, {"Horizon", G.World(TEXT("Horizon"))}, {"SunC", G.World(TEXT("SunColor"))}, {"SunD", G.World(TEXT("SunDir"))}, {"Fill", G.Scalar(TEXT("Fill"), 1.0f)}, {"DarkFill", G.Scalar(TEXT("DarkFill"), 0.0f)}});
 	UMaterialExpression* E;
 	if (bFace)
@@ -534,7 +591,13 @@ float3 sky = lerp(Horizon.rgb, Zenith.rgb, pow(up, 0.52));
 sky = lerp(sky, Horizon.rgb * 1.04, exp(-up * 9.0) * 0.55);
 float sd = dot(d, SunDir.xyz), moon = SunDir.w;
 // güneş çevresinde sıcak ışıma
-sky += SunColor.rgb * (pow(saturate(sd), 6.0) * 0.16 + pow(saturate(sd), 48.0) * 0.35) * (1.0 - moon * 0.85);
+float3 glow_ = SunColor.rgb * (pow(saturate(sd), 6.0) * 0.16 + pow(saturate(sd), 48.0) * 0.35) * (1.0 - moon * 0.85);
+// Hava saçılması (Kofte/Atmosphere.h): bakış yüksekliğine göre dört örnek arası, güneşle açıya göre Rayleigh ve Henyey-Greenstein fazı
+float hx_ = sqrt(up);
+float s0_ = saturate((hx_ - 0.110) / 0.263), s1_ = saturate((hx_ - 0.373) / 0.312), s2_ = saturate((hx_ - 0.685) / 0.315);
+float3 ray_ = lerp(lerp(lerp(Air0.rgb, Air1.rgb, s0_), Air2.rgb, s1_), Air3.rgb, s2_) * (0.0596831 * (1.0 + sd * sd));
+float3 mie_ = lerp(lerp(lerp(Haze0.rgb, Haze1.rgb, s0_), Haze2.rgb, s1_), Haze3.rgb, s2_) * (0.0336129 / pow(max(1.5776 - 1.52 * min(sd, 0.985), 0.01), 1.5));
+sky = lerp(sky + glow_, ray_ + min(mie_, 1.6), Air0.a);
 // yıldızlar
 float3 g = d * 210.0;
 float3 cell = floor(g);
@@ -563,6 +626,7 @@ if (View.RenderingReflectionCaptureMask > 0.0)
 }
 return max(sky, 0.0);)"), CMOT_Float3,
 		{{"Hdri", G.Object(TEXT("Hdri"), TEXT("T_Hdri"))}, {"HdriW", G.World(TEXT("HdriW"))}, {"HdriTint", G.World(TEXT("HdriTint"))}, {"SunDr", G.World(TEXT("SunDir"))}, {"WP", Wp}, {"Cam", Cam}, {"T", T}, {"C", Clouds}, {"Zenith", G.World(TEXT("Zenith"))}, {"Horizon", G.World(TEXT("Horizon"))}, {"SunDir", G.World(TEXT("SunDir")), 0}, {"SunColor", G.World(TEXT("SunColor"))},
+			{"Air0", G.World(TEXT("Air0"))}, {"Air1", G.World(TEXT("Air1"))}, {"Air2", G.World(TEXT("Air2"))}, {"Air3", G.World(TEXT("Air3"))}, {"Haze0", G.World(TEXT("Haze0"))}, {"Haze1", G.World(TEXT("Haze1"))}, {"Haze2", G.World(TEXT("Haze2"))}, {"Haze3", G.World(TEXT("Haze3"))},
 			{"CloudLit", G.World(TEXT("CloudLit"))}, {"CloudShade", G.World(TEXT("CloudShade"))}, {"Cloud", G.World(TEXT("Cloud"))}, {"Night", G.World(TEXT("Night"))}});
 	G.To(E, TEXT("return"), MP_EmissiveColor);
 	Finish(M);
@@ -611,6 +675,57 @@ UMaterial* FKofteMaterials::Contact()
 float s = saturate(1.0 - length(Uv * 2.0 - 1.0));
 Alpha = s * s * (3.0 - 2.0 * s) * K;
 return float3(0.020, 0.012, 0.014) * Expo;)"), CMOT_Float3, {{"Uv", G.Node<UMaterialExpressionTextureCoordinate>()}, {"K", K}, {"Expo", G.World(TEXT("Expo"))}}, {{"Alpha", CMOT_Float1}});
+	G.To(E, TEXT("return"), MP_EmissiveColor);
+	G.To(E, TEXT("Alpha"), MP_Opacity);
+	Finish(M);
+	return M;
+}
+
+// Parçacıkların hepsi tek malzeme: biçimi (buhar, taç yaprağı, su halkası, kırıntı) örneğin kendi verisi seçer, doku yoktur
+UMaterial* FKofteMaterials::Mote()
+{
+	UMaterial* M = NewMaterial(TEXT("M_Parcacik"), Made);
+	FGraph G{M, Params};
+	M->SetShadingModel(MSM_Unlit);
+	M->BlendMode = BLEND_Translucent;
+	M->TwoSided = true;
+	ULib::SetBaseMaterialUsage(M, MATUSAGE_InstancedStaticMeshes, true);
+	auto Data = [&G](int32 I) { auto* K = G.Node<UMaterialExpressionPerInstanceCustomData>(); K->DataIndex = I; K->ConstDefaultValue = 0.0f; return K; };
+	auto* E = G.Hlsl(TEXT("Parçacık"), TEXT(R"(
+float2 p = Uv * 2.0 - 1.0;
+float r = length(p);
+float in_ = saturate(-max(max(abs(WP.x) - 440.0, abs(WP.y + 1000.0) - 420.0), WP.z - 330.0) / 22.0) * saturate(Room.a * 4.0 - 3.0);
+float3 light = lerp(Horizon.rgb * 0.62 + Zenith.rgb * 0.38 + SunCol.rgb * 0.35 * (1.0 - SunDr.a), Room.rgb * 1.1, in_);
+float3 c = 1.0;
+float a = 0.0;
+if (Kind < 0.5)       // buhar: ortası dolgun, kenarı dağılan küme
+{
+	float n = sin(p.x * 5.0 + Age * 4.0 + Tone * 9.0) * sin(p.y * 6.0 - Age * 3.0) * 0.25;
+	a = saturate(1.0 - r + n * (1.0 - r));
+	a = a * a * 0.22;
+	c = lerp(float3(1.0, 0.98, 0.95), float3(0.98, 0.93, 0.82), Tone);
+}
+else if (Kind < 1.5)  // taç yaprağı: ucu çentikli damla
+{
+	float w = 0.62 * sqrt(saturate(1.0 - p.x * p.x)) * (0.75 + 0.25 * p.x);
+	float notch = saturate((p.x - 0.78 + abs(p.y) * 1.6) * 6.0) * step(0.7, p.x);
+	a = smoothstep(0.0, 0.10, w - abs(p.y)) * (1.0 - notch * step(abs(p.y), 0.14));
+	c = Tone < 0.5 ? lerp(float3(0.96, 0.66, 0.76), float3(1.0, 0.86, 0.91), saturate(p.x * 0.5 + 0.5)) : lerp(float3(0.42, 0.13, 0.03), float3(0.72, 0.38, 0.06), Tone * 2.0 - 1.0);
+}
+else if (Kind < 2.5)  // su halkası: açılırken incelir
+{
+	float ring = exp(-pow((r - 0.80) * lerp(7.0, 16.0, Age), 2.0));
+	a = ring * 0.55 * (1.0 - Age);
+	c = float3(0.95, 0.98, 1.0) * 1.15;
+}
+else                  // kırıntı
+{
+	a = step(r, 0.72);
+	c = Tone < 0.5 ? float3(0.18, 0.36, 0.06) : float3(0.62, 0.34, 0.16);
+}
+Alpha = saturate(a * Fade);
+return c * light;)"), CMOT_Float3, {{"Uv", G.Node<UMaterialExpressionTextureCoordinate>()}, {"WP", G.Node<UMaterialExpressionWorldPosition>()}, {"Kind", Data(0)}, {"Fade", Data(1)}, {"Tone", Data(2)}, {"Age", Data(3)},
+		{"Room", G.World(TEXT("Room"))}, {"Horizon", G.World(TEXT("Horizon"))}, {"Zenith", G.World(TEXT("Zenith"))}, {"SunCol", G.World(TEXT("SunColor"))}, {"SunDr", G.World(TEXT("SunDir"))}}, {{"Alpha", CMOT_Float1}});
 	G.To(E, TEXT("return"), MP_EmissiveColor);
 	G.To(E, TEXT("Alpha"), MP_Opacity);
 	Finish(M);
@@ -713,7 +828,8 @@ UMaterialInterface* FKofteMaterials::Character(const FString& Slot)
 UVolumeTexture* FKofteMaterials::Volume(const FString& RawDir, const TCHAR* Name, bool bSRGB, bool bRebuild)
 {
 	if (UVolumeTexture* Old = bRebuild ? nullptr : LoadObject<UVolumeTexture>(nullptr, *FString::Printf(TEXT("/Game/Kofte/Textures/%s.%s"), Name, Name), nullptr, LOAD_NoWarn | LOAD_Quiet)) return Old;
-	constexpr int32 X = 256, Y = 176, Z = 16;
+	const bool bShop = FCString::Strcmp(Name, TEXT("V_Dukkan")) == 0;
+	const int32 X = bShop ? 92 : 368, Y = bShop ? 88 : 244, Z = bShop ? 34 : 20;
 	FImage I;
 	if (!FImageUtils::LoadImage(*(RawDir / TEXT("Textures") / Name + TEXT(".png")), I) || I.SizeX != X || I.SizeY != Y * Z)
 	{
@@ -756,6 +872,10 @@ bool FKofteMaterials::Load(const FString& RawDir)
 		F.Metal = static_cast<float>(O->GetNumberField(TEXT("metal")));
 		F.Normal = static_cast<float>(O->GetNumberField(TEXT("normal")));
 		F.Wet = static_cast<float>(O->GetNumberField(TEXT("wet")));
+		double Coat = 0.0;
+		O->TryGetNumberField(TEXT("coat"), Coat);
+		F.Coat = static_cast<float>(Coat);
+		F.Id = Surfaces.Num();
 		F.bVertexColor = O->GetBoolField(TEXT("vcol"));
 		F.bTwoSided = O->GetBoolField(TEXT("two_sided"));
 		Surfaces.Add(FString(Pair.Key), F);
@@ -769,8 +889,9 @@ void FKofteMaterials::BuildAll(const FString& RawDir, bool bArrays, bool bVolume
 	Params = NewObject<UMaterialParameterCollection>(KofteImport::NewPackage(TEXT("Materials"), TEXT("MPC_Kofte")), TEXT("MPC_Kofte"), RF_Public | RF_Standalone);
 	auto S = [this](const TCHAR* N, float V) { FCollectionScalarParameter P; P.ParameterName = N; P.DefaultValue = V; Params->ScalarParameters.Add(P); };
 	auto V = [this](const TCHAR* N, const FLinearColor& C) { FCollectionVectorParameter P; P.ParameterName = N; P.DefaultValue = C; Params->VectorParameters.Add(P); };
-	S(TEXT("Night"), 0); S(TEXT("Wetness"), 0); S(TEXT("Puddle"), 0); S(TEXT("Rain"), 0); S(TEXT("Wind"), 0.25f); S(TEXT("Cloud"), 0.35f); S(TEXT("Expo"), 1.0f); S(TEXT("Vol"), 1.0f); S(TEXT("LampOn"), 0.0f);
+	S(TEXT("Night"), 0); S(TEXT("Wetness"), 0); S(TEXT("Puddle"), 0); S(TEXT("Rain"), 0); S(TEXT("Wind"), 0.25f); S(TEXT("Cloud"), 0.35f); S(TEXT("Expo"), 1.0f); S(TEXT("Vol"), 1.0f); S(TEXT("LampOn"), 0.0f); S(TEXT("Micro"), 1.0f); S(TEXT("NormalOn"), 1.0f); S(TEXT("GlowOn"), 1.0f); S(TEXT("ReflOn"), 1.0f);
 	V(TEXT("Zenith"), FLinearColor(0.075f, 0.235f, 0.62f)); V(TEXT("Horizon"), FLinearColor(0.47f, 0.70f, 0.93f)); V(TEXT("SunDir"), FLinearColor(0.4f, 0.5f, 0.77f, 0)); V(TEXT("SunColor"), FLinearColor(1, 0.95f, 0.85f));
+	for (int32 I = 0; I < 4; ++I) { V(*FString::Printf(TEXT("Air%d"), I), FLinearColor(0, 0, 0, 0)); V(*FString::Printf(TEXT("Haze%d"), I), FLinearColor(0, 0, 0, 1)); } // hava saçılması, dört bakış yüksekliği
 	V(TEXT("Room"), FLinearColor(0.5f, 0.42f, 0.34f, 1.0f));
 	V(TEXT("HdriW"), FLinearColor(0, 0, 0, 1)); V(TEXT("HdriTint"), FLinearColor(0.55f, 0.58f, 0.62f, 0)); // gece, alacakaranlık, akşam, gündüz; renk tonu + kapalı hava
 	V(TEXT("CloudLit"), FLinearColor::White); V(TEXT("CloudShade"), FLinearColor(0.5f, 0.6f, 0.78f));
@@ -782,6 +903,7 @@ void FKofteMaterials::BuildAll(const FString& RawDir, bool bArrays, bool bVolume
 	if (!ArrayBc || !ArrayN || !ArrayOrm) BuildArrays(RawDir);
 	VolSky = Volume(RawDir, TEXT("V_Sky"), false, bVolumes);
 	VolLamp = Volume(RawDir, TEXT("V_Lamp"), true, bVolumes);
+	VolShop = Volume(RawDir, TEXT("V_Dukkan"), true, bVolumes);
 
 	Masters.Add(TEXT("M_Master_Opaque"), Surface(TEXT("M_Master_Opaque"), 0));
 	Masters.Add(TEXT("M_Master_Merged"), Surface(TEXT("M_Master_Merged"), 4));
@@ -796,6 +918,7 @@ void FKofteMaterials::BuildAll(const FString& RawDir, bool bArrays, bool bVolume
 	if (UTexture2D* C = KofteImport::Texture(TEXT("T_CloudPanorama"))) ULib::SetMaterialInstanceTextureParameterValue(SkyI, "Clouds", C);
 	Instances.Add(TEXT("M_Sky"), SkyI);
 	Instances.Add(TEXT("M_Rain"), NewInstance(TEXT("M_Rain"), RainMaster, Made));
+	Instances.Add(TEXT("M_Parcacik"), NewInstance(TEXT("M_Parcacik"), Mote(), Made));
 	Instances.Add(TEXT("M_Contact"), NewInstance(TEXT("M_Contact"), Contact(), Made));
 	for (const bool bTwo : {false, true})
 	{
@@ -827,6 +950,7 @@ void FKofteMaterials::BuildAll(const FString& RawDir, bool bArrays, bool bVolume
 			Num(TEXT("metal"), TEXT("Metal"));
 			Num(TEXT("normal"), TEXT("NormalStrength"));
 			Num(TEXT("wet"), TEXT("Wet"));
+			if (O->HasField(TEXT("coat"))) Num(TEXT("coat"), TEXT("Coat"));
 			if (bTex) { Set(TEXT("N"), TEXT("_N")); Set(TEXT("ORM"), TEXT("_ORM")); }
 		}
 		else if (*Parent == Masters[TEXT("M_Master_Emissive")])

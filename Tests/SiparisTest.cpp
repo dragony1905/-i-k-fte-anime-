@@ -1,5 +1,6 @@
 // Sipariş puanlama ve müşteri memnuniyeti kuralları
 #include "Kofte/Order.h"
+#include "AutoPlayer.h"
 #include "Test.h"
 using namespace Kofte;
 
@@ -97,4 +98,33 @@ TEST(siparis, metin)
 	CHECK(T.find("bol Nar ekşisi") != std::string::npos);
 	CHECK(T.find("olmasın: Acı sos") != std::string::npos);
 	for (size_t R = 0; R < NumReasons; ++R) CHECK(ReasonTr(static_cast<EReason>(R))[0] != 0);
+}
+
+TEST(siparis, cipsli_tabak_ve_hazirlar)
+{
+	FGameSim G(8);
+	CHECK(G.PlateStart() == ECookResult::Ok);
+	for (int I = 0; I < 6; ++I) G.PlatePiece(20.0f, 0.6f);
+	const float Before = G.Stock.Amount(EIngredient::Chips);
+	CHECK(G.PlateTopping(EIngredient::Chips, 1.0f) == ECookResult::Ok);
+	CHECK(G.PlateTopping(EIngredient::Chips, 1.0f) == ECookResult::WrongStage); // ikinci paket konmaz
+	CHECK_NEAR(G.Stock.Amount(EIngredient::Chips), Before - 1.0f, 1e-4);
+	CHECK(G.PlateFinish() == ECookResult::Ok);
+	FOrderLine Chips, Plain;
+	Chips.Product = EProduct::ChipsPlate;
+	Plain.Product = EProduct::Portion;
+	CHECK(ItemMatches(Chips, G.Tray[0]) && !ItemMatches(Plain, G.Tray[0]));   // cipsli tabak sade porsiyon yerine geçmez
+	CHECK(G.GrabDrink(EProduct::Gummies) == ECommand::Ok && G.GrabDrink(EProduct::Sushi) == ECommand::Ok);
+	FOrderLine Sushi;
+	Sushi.Product = EProduct::Sushi;
+	CHECK(ItemMatches(Sushi, G.Tray[2]) && !ItemMatches(Sushi, G.Tray[1]));
+}
+TEST(siparis, yeni_urunler_satiliyor)
+{
+	FGameSim G(19);
+	FAutoPlayer P;
+	int32_t Sold[3] = {};
+	for (int D = 0; D < 12; ++D) { P.PlayDays(G, 1); if (!G.History.empty()) for (size_t I = 0; I < 3; ++I) Sold[I] += G.History.back().Sold[Idx(EProduct::ChipsPlate) + I]; }
+	CHECK_MSG(Sold[0] > 0 && Sold[1] > 0 && Sold[2] > 0, "cipsli %d, jelibon %d, susi %d", Sold[0], Sold[1], Sold[2]);
+	std::printf("    12 günde: cipsli %d, jelibon %d, suşi %d\n", Sold[0], Sold[1], Sold[2]);
 }

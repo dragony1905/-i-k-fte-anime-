@@ -24,7 +24,7 @@ def veh(*names):
 
 
 # ------------------------------------------------------------------ kesit ızgarası araçları
-def shell(m, G, skip, color, mat=MP, caps=(None, None), ref=(0, 0, .9)):
+def shell(m, G, skip, color, mat="M_CarPaint", caps=(None, None), ref=(0, 0, .9)):
     """G[i][r] noktalarından tek parça kabuk; skip hücreleri boş kalır, yüz rengi color(i, r)."""
     bm = bmesh.new(); D, cols = {}, []
     def vert(p):

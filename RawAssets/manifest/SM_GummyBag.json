@@ -1,0 +1,22 @@
+{
+ "name": "SM_GummyBag",
+ "category": "Food",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Food/SM_GummyBag.fbx",
+ "glb": "RawAssets/Meshes/Food/SM_GummyBag.glb",
+ "triangles": 5972,
+ "dimensions_m": [
+  0.105,
+  0.039,
+  0.137
+ ],
+ "materials": [
+  "M_FoodWet",
+  "M_Glass",
+  "M_Plastic"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "jelibon poşeti: saydam torba, renkli bant, içinde halka-solucan-yıldız şekerler; markasız"
+}

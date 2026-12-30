@@ -4,6 +4,7 @@
 #include "KofteAudio.generated.h"
 
 class UAudioComponent;
+class UKofteSynthWave;
 class USoundAttenuation;
 class USoundWave;
 
@@ -28,6 +29,8 @@ public:
 	void PlayAnyAt(const TCHAR* Prefix, int32 Count, const FVector& At, float Volume = 1.0f);
 	void Loop(FName Sound, float Volume);   // hedef düzey; 0 olunca yumuşakça susar
 	void SetMenu(bool bInMenu) { bMenu = bInMenu; }
+	void Water(float Volume) { Sink = Volume; } // akan musluk; çalışırken üretilir (Audio/KofteSynth)
+	const UKofteSynthWave* Synth() const { return Ambience; }
 	bool bInside = false;                   // oyuncu dükkânın içinde mi
 
 private:
@@ -39,12 +42,14 @@ private:
 	void Voice(int32 VisitId, const TCHAR* Mood);
 
 	UPROPERTY(Transient) TMap<FName, TObjectPtr<UAudioComponent>> Players; // toplayıcıya karşı
+	UPROPERTY(Transient) TObjectPtr<UKofteSynthWave> Ambience;
+	UPROPERTY(Transient) TObjectPtr<UAudioComponent> AmbiencePlayer;
 	UPROPERTY(Transient) TObjectPtr<USoundAttenuation> Near;
 	UPROPERTY(Transient) TObjectPtr<USoundAttenuation> Far;
 	TMap<FName, FLoop> Loops;
 	TMap<FName, float> Gains;
 	TSet<FName> MusicNames;
 	FName Song;
-	float Inside = 0.0f, ThunderIn = 20.0f;
+	float Sink = 0.0f, Inside = 0.0f, ThunderIn = 20.0f;
 	bool bMenu = true;
 };

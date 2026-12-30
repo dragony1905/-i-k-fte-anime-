@@ -28,7 +28,8 @@ struct FAutoPlayer
 		const FNeed Needs[] = {
 			{EIngredient::Lettuce, 26, 1}, {EIngredient::Parsley, 6.5f, 1}, {EIngredient::Lemon, 8, 1}, {EIngredient::Water, 0.18f, 1},
 			{EIngredient::Lavash, 0.95f, 0}, {EIngredient::CigKofte, 135, 0}, {EIngredient::Pomegranate, 12, 0}, {EIngredient::HotSauce, 7, 0}, {EIngredient::Pickle, 18, 0},
-			{EIngredient::Ayran, 0.35f, 0}, {EIngredient::Gazoz, 0.18f, 0}, {EIngredient::Tea, 0.3f, 0}, {EIngredient::Salgam, 0.14f, 0}, {EIngredient::Paper, 1.0f, 0}, {EIngredient::TakeawayBag, 0.6f, 0}};
+			{EIngredient::Ayran, 0.35f, 0}, {EIngredient::Gazoz, 0.18f, 0}, {EIngredient::Tea, 0.3f, 0}, {EIngredient::Salgam, 0.14f, 0}, {EIngredient::Paper, 1.0f, 0}, {EIngredient::TakeawayBag, 0.6f, 0},
+			{EIngredient::Chips, 0.16f, 0}, {EIngredient::Gummies, 0.16f, 0}, {EIngredient::SushiBox, 0.11f, 1}};
 		std::array<std::vector<FBasketLine>, 3> B;
 		for (const FNeed& N : Needs)
 		{
@@ -72,6 +73,7 @@ struct FAutoPlayer
 			if (Step <= 6) { const float Size = 1.0f + Hand(0.10f), Grip = 0.6f + Hand(0.12f); if (G.PlatePiece(P.KofteGrams / 6.0f * Size, Grip) != ECookResult::Ok) return false; Busy = 0.9f * Pace(); ++Step; return true; }
 			const size_t K = static_cast<size_t>(Step - 7);
 			if (K < NumToppings) { if (L.Toppings[K] != EAmount::None) { G.PlateTopping(ToppingAt(K), ToppingTarget(K, L.Toppings[K], P.ToppingScale) * (1.0f + Hand(0.18f))); Busy = 0.7f * Pace(); } ++Step; return true; }
+			if (L.Product == EProduct::ChipsPlate && !G.Plate.HasChips()) { Busy = 0.8f * Pace(); return G.PlateTopping(EIngredient::Chips, 1.0f) == ECookResult::Ok; }
 			Busy = 0.8f * Pace();
 			return G.PlateFinish() == ECookResult::Ok;
 		}

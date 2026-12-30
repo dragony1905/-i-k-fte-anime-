@@ -29,13 +29,13 @@ template <class T> T* UKofteAssets::Find(const TCHAR* Folder, const FString& Nam
 	if (Asset) Cache.Add(Path, Asset);
 	else if (!MissingNames.Contains(Path))
 	{
-		MissingNames.Add(Path);
+		if (!bQuiet) MissingNames.Add(Path);
 		if (!bQuiet) UE_LOG(LogKofte, Warning, TEXT("Eksik varlık: %s"), *Path);
 	}
 	return Asset;
 }
 
-UStaticMesh* UKofteAssets::Mesh(FName Name) { return Find<UStaticMesh>(TEXT("Meshes"), Name.ToString()); }
+UStaticMesh* UKofteAssets::Mesh(FName Name, bool bQuiet) { return Find<UStaticMesh>(TEXT("Meshes"), Name.ToString(), bQuiet); }
 USkeletalMesh* UKofteAssets::Character(FName Name) { return Find<USkeletalMesh>(TEXT("Characters"), Name.ToString()); }
 UAnimSequence* UKofteAssets::Clip(FName Name) { return Find<UAnimSequence>(TEXT("Animations"), TEXT("A_") + Name.ToString()); }
 USoundWave* UKofteAssets::Sound(FName Name) { return Find<USoundWave>(TEXT("Audio"), Name.ToString()); }

@@ -3,7 +3,7 @@
 set -uo pipefail
 export GITHUB_OUTPUT=/tmp/cikti.env
 Tools/UE/ci/oyun_bagla.sh || exit 1
-OZET=$(git ls-tree -r HEAD RawAssets Content/Data Source/CigKofteciSimulatorEditor | sha1sum)
+OZET=$(git ls-tree -r HEAD RawAssets Content/Data Source | sha1sum)
 if [ "$OZET" != "$(cat /tmp/aktarim_ozet 2>/dev/null)" ]; then
   YALNIZ="" timeout 2400 Tools/UE/ci/oyun_aktar.sh && echo "$OZET" > /tmp/aktarim_ozet; rc=$?; echo "aktarım rc=$rc"; [ "$rc" = 0 ] || exit 1
 fi

@@ -42,6 +42,12 @@ private:
 	ETry Trying = ETry::Count;
 	int32 TryVisit = -1, TryAge = 0, TryTray = 0, HeldFrames = 0;
 	bool bTryRight = false, bSat = false, bRising = false;
+	bool RunParts();                    // görüntü tekniklerinin her biri kapatılıp etkisi ölçülür
+	bool RunLoad();                     // çizim çağrısı ve üçgen, örtme elemesi açık/kapalı
+	void CheckWalls();                  // harita sınırı ve komşu kapılar
+	int32 Part = 0, Load = 0, LoadOn[3] = {}, LoadTri[3] = {};
+	bool bLoadGain = false;
+	FString LoadText;
 	int32 Side = 0, SideAge = 0, SideId = -1;
 	TArray<int32> SideTried;            // sohbet denemesinde yanına gidilen ama bir karede uzaklaşan komşular
 	double SideBegan = 0.0;

@@ -22,6 +22,9 @@ constexpr FIngredientInfo Ingredients[NumIngredients] = {
 	{"paper", "Dürüm kâğıdı", "adet", 6.0f, 1.0e9f, 1.0f, 50.0f, true, false, true},
 	{"bag", "Paket poşeti", "adet", 9.0f, 1.0e9f, 1.0f, 50.0f, true, false, true},
 	{"koftemix", "Yoğurma harcı", "g", 0.62f, 4000.0f, 0.8f, 1000.0f, true, false, false},
+	{"chips", "Mısır cipsi", "adet", 85.0f, 2500.0f, 0.2f, 6.0f, true, false, true},
+	{"gummies", "Jelibon", "adet", 70.0f, 5000.0f, 1.0f, 10.0f, true, false, true},
+	{"sushi", "Suşi kutusu", "adet", 290.0f, 30.0f, 1.0f, 4.0f, false, true, true},
 };
 
 constexpr FProductInfo Products[NumProducts] = {
@@ -33,6 +36,9 @@ constexpr FProductInfo Products[NumProducts] = {
 	{"gazoz", "Gazoz", "ガゾズ", EItemKind::Drink, 280, 2, 0.60f, 0.0f, 0.0f, EIngredient::Gazoz},
 	{"water", "Su", "お水", EItemKind::Drink, 130, 1, 0.35f, 0.0f, 0.0f, EIngredient::Water},
 	{"tea", "Çay", "チャイ", EItemKind::Drink, 180, 2, 0.70f, 0.0f, 0.0f, EIngredient::Tea},
+	{"chips_plate", "Cipsli çiğ köfte", "チーキョフテ＆チップス", EItemKind::Plate, 1180, 1, 0.55f, 120.0f, 1.0f, EIngredient::Chips},
+	{"gummies", "Jelibon", "グミ", EItemKind::Drink, 200, 1, 0.45f, 0.0f, 0.0f, EIngredient::Gummies},
+	{"sushi", "Suşi", "お寿司", EItemKind::Drink, 680, 1, 0.40f, 0.0f, 0.0f, EIngredient::SushiBox},
 };
 
 constexpr FSupplierInfo Suppliers[NumSuppliers] = {
