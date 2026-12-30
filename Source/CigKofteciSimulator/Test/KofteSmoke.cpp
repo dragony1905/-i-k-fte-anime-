@@ -185,8 +185,9 @@ bool AKofteSmoke::RunLight()
 	AKofteDirector* Director = FindOne<AKofteDirector>(GetWorld());
 	IConsoleVariable* Hdri = IConsoleManager::Get().FindConsoleVariable(TEXT("kofte.Hdri"));
 	IConsoleVariable* Shadow = IConsoleManager::Get().FindConsoleVariable(TEXT("r.ShadowQuality"));
-	if (Light > 3 || bShort || !Hdri || !Shadow) return false;
+	if (Light > 4 || bShort || !Hdri || !Shadow) return false;
 	static int32 ShadowBefore = 0;
+	static double Without = 0.0;
 	// Işığın hangi kısmı değişti: hücrelerin mutlak farkı / toplam parlaklık
 	auto Change = [this]()
 	{
@@ -211,15 +212,15 @@ bool AKofteSmoke::RunLight()
 		Shadow->SetWithCurrentPriority(0);
 		Sky->Refresh();
 	}
-	else
+	else if (Light == 3) { Probe(TEXT("golge_kapali")); Without = Change(); Shadow->SetWithCurrentPriority(ShadowBefore); }
+	else // gölgeler geri geldi mi: sonraki çekimler gölgesiz kalmasın
 	{
-		Probe(TEXT("golge_kapali"));
+		Probe(TEXT("golge_geri"));
 		const float Cascades = FMath::Min(Num(TEXT("r.Shadow.CSM.MaxCascades")), static_cast<float>(Sky->Cascades())), Far = Sky->ShadowDistance() * Num(TEXT("r.Shadow.DistanceScale")) * 0.01f;
-		Check(TEXT("golge_haritasi"), Change() > 2.0, FString::Printf(TEXT("%.0f kademe x %.0f, %.0f m; kapaninca goruntunun isigi yuzde %.1f degisti"), Cascades, Num(TEXT("r.Shadow.MaxCSMResolution")), Far, Change()));
-		Shadow->SetWithCurrentPriority(ShadowBefore);
+		Check(TEXT("golge_haritasi"), Without > 2.0 && Change() < 3.0, FString::Printf(TEXT("%.0f kademe x %.0f, %.0f m; kapaninca goruntunun isigi yuzde %.1f, geri acilinca yuzde %.1f farkli"), Cascades, Num(TEXT("r.Shadow.MaxCSMResolution")), Far, Without, Change()));
 	}
 	++Light;
-	Wait = Light < 4 ? Sky->SettleFrames() : 4;
+	Wait = Light < 5 ? Sky->SettleFrames() : 4;
 	return true;
 }
 
