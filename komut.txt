@@ -311,3 +311,6 @@
 311 tap 603 540
 312 wait 8
 313 shot 72_gun_sonu
+314 tap 704 572
+315 wait 10
+316 shot 73_gun2
