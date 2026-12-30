@@ -46,6 +46,7 @@ struct FButton
 	TAttribute<bool> bEnabled = true;
 	TWeakObjectPtr<const UObject> Context;
 	bool bColumn = false;               // ikon üstte, yazı altta
+	bool bOnPress = false;              // parmak değdiği anda çalışır: içeriği değişen öneri düğmeleri dokunuşu kaçırmasın
 	TFunction<void(bool)> OnHold;       // basılı tutulan düğme: basınca true, bırakınca false (tıklamadan önce)
 };
 TSharedRef<SWidget> Button(const FButton& B, TFunction<void()> OnClick);

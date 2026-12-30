@@ -6,10 +6,10 @@ namespace
 {
 constexpr FIngredientInfo Ingredients[NumIngredients] = {
 	//  kimlik          ad               birim   maliyet ömür(s) yoğunluk paket  t0     t1     t2
-	{"lavash", "Lavaş", "adet", 28.0f, 60.0f, 1.0f, 10.0f, true, false, true},
-	{"cigkofte", "Çiğ köfte (hazır)", "g", 1.15f, 22.0f, 1.12f, 500.0f, true, false, true},
-	{"lettuce", "Marul", "g", 0.45f, 40.0f, 0.34f, 250.0f, false, true, true},
-	{"parsley", "Maydanoz", "g", 1.60f, 44.0f, 0.30f, 50.0f, false, true, true},
+	{"lavash", "Lavaş", "adet", 28.0f, 110.0f, 1.0f, 10.0f, true, false, true},
+	{"cigkofte", "Çiğ köfte (hazır)", "g", 1.15f, 52.0f, 1.12f, 500.0f, true, false, true},
+	{"lettuce", "Marul", "g", 0.45f, 74.0f, 0.34f, 250.0f, false, true, true},
+	{"parsley", "Maydanoz", "g", 1.60f, 66.0f, 0.30f, 50.0f, false, true, true},
 	{"lemon", "Limon", "ml", 0.90f, 170.0f, 1.0f, 120.0f, false, true, true},
 	{"pomegranate", "Nar ekşisi", "ml", 1.10f, 2000.0f, 1.30f, 250.0f, true, false, true},
 	{"hotsauce", "Acı sos", "ml", 0.80f, 1200.0f, 1.10f, 250.0f, true, false, true},
@@ -24,7 +24,7 @@ constexpr FIngredientInfo Ingredients[NumIngredients] = {
 	{"koftemix", "Yoğurma harcı", "g", 0.62f, 4000.0f, 0.8f, 1000.0f, true, false, false},
 	{"chips", "Mısır cipsi", "adet", 85.0f, 2500.0f, 0.2f, 6.0f, true, false, true},
 	{"gummies", "Jelibon", "adet", 70.0f, 5000.0f, 1.0f, 10.0f, true, false, true},
-	{"sushi", "Suşi kutusu", "adet", 290.0f, 30.0f, 1.0f, 4.0f, false, true, true},
+	{"sushi", "Suşi kutusu", "adet", 290.0f, 48.0f, 1.0f, 4.0f, false, true, true},
 };
 
 constexpr FProductInfo Products[NumProducts] = {

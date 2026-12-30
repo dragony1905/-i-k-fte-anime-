@@ -83,7 +83,7 @@ TEST(ekonomi, ustalik_odullendirilir)
 	CHECK(Master.Profit > Mid.Profit && Mid.Profit > Novice.Profit);
 	CHECK(Master.Sat > Novice.Sat + 4);
 	CHECK(Master.Angry < Novice.Angry);
-	CHECK(Master.Profit > 9000 && Master.Profit < 30000); // orta zorluk
+	CHECK(Master.Profit > 9000 && Master.Profit < 45000); // oyuncu artık her müşteriye yetişecek zamanı buluyor
 	CHECK(Novice.Profit > -4000);                          // acemi hemen batmaz
 }
 TEST(ekonomi, yatirim_kurallari)

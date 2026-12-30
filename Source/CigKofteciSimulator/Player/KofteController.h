@@ -53,7 +53,11 @@ public:
 	// dokunmatik
 	void TouchMove(FVector2D Axis) { TouchAxis = Axis; }
 	void TouchLook(FVector2D Pixels);
+	bool bShowSettings = false;             // ayar paneli menü dışından da açılabilsin (test çekimi)
 	void SetFast(bool bInFast) { bFast = bInFast; }
+	// Zaman yönetimi tek yerde: hangi ekranda dünya döner, saat işler, müşteri sabrı tükenir
+	struct FTimeFlow { bool bRun; float Clock, Calm; };
+	static FTimeFlow TimeFlow(EKofteMode M, bool bDrinkMenu);
 	bool IsFast() const { return bFast; }
 	bool bTouch = false;                 // ekranda dokunmatik kumanda gösterilsin mi
 	bool HideUi() const { return HideFrames > 0; } // fotoğraf çekilirken

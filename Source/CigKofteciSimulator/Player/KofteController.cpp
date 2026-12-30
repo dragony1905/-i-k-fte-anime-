@@ -120,6 +120,16 @@ void AKofteController::EndPlay(const EEndPlayReason::Type Reason)
 	Super::EndPlay(Reason);
 }
 
+AKofteController::FTimeFlow AKofteController::TimeFlow(EKofteMode M, bool bDrinkMenu)
+{
+	switch (M)
+	{
+	case EKofteMode::Play: return bDrinkMenu ? FTimeFlow{true, 0.0f, 0.5f} : FTimeFlow{true, 1.0f, 1.0f};
+	case EKofteMode::Cook: return {true, 0.0f, 0.4f}; // saat durur, dükkân yaşamayı sürdürür, müşteri daha sabırlıdır
+	default: return {false, 0.0f, 0.0f};              // telefon, mola, menü, sinematik, fotoğraf, gün özeti: her şey durur
+	}
+}
+
 void AKofteController::SetMode(EKofteMode M)
 {
 	if (ModeNow == EKofteMode::Cook && M != EKofteMode::Cook && M != EKofteMode::Pause) KitchenActor->Close();
@@ -128,7 +138,7 @@ void AKofteController::SetMode(EKofteMode M)
 	ModeNow = M;
 	bDrinkMenu = false;
 	UKofteGameSubsystem* G = Game();
-	if (G) G->SetRunning(M == EKofteMode::Play || M == EKofteMode::Cook || M == EKofteMode::Phone); // sinematik ve fotoğraf modunda zaman durur
+	if (G) G->SetRunning(TimeFlow(M, false).bRun);
 	if (UKofteAudio* A = UKofteAudio::Get(this)) A->SetMenu(M == EKofteMode::Menu);
 	for (TActorIterator<AKofteSky> It(GetWorld()); It; ++It) M == EKofteMode::Menu ? It->Freeze(17.35f, 0.35f, 0.0f) : M == EKofteMode::Cine ? It->Freeze(6.9f, 0.3f, 0.0f) : M == EKofteMode::Summary && G->HasGame() ? It->Freeze(20.3f, G->Sim().Weather.Cloud, G->Sim().Weather.Rain) : It->Unfreeze();
 
@@ -362,9 +372,12 @@ void AKofteController::PlayerTick(float Dt)
 	}
 	if (UKofteGameSubsystem* G = Game(); G && G->HasGame())
 	{
-		// Boş dükkânda (sabah ve gece) zaman hızlandırılabilir; telefon açıkken yavaşlar
+		// Boş dükkânda (sabah ve gece) zaman hızlandırılabilir
 		const bool bIdle = G->Sim().Visits.empty();
-		G->Speed = ModeNow == EKofteMode::Phone ? 0.4f : bFast && bIdle ? 8.0f : 1.0f;
+		G->Speed = ModeNow == EKofteMode::Play && bFast && bIdle ? 8.0f : 1.0f;
+		const FTimeFlow Flow = TimeFlow(ModeNow, bDrinkMenu);
+		G->Sim().Clock.MinutesPerSecond = UKofteUserSettings::Get()->DayPace();
+		G->Sim().SetTimeFlow(Flow.Clock, Flow.Calm);
 	}
 	const double Now = GetWorld()->GetRealTimeSeconds();
 	Toasts.RemoveAll([Now](const FKofteToast& T) { return T.Until < Now; });

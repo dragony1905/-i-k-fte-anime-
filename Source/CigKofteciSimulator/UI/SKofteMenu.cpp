@@ -8,6 +8,7 @@
 #include "Rendering/DrawElements.h"
 #include "Widgets/Layout/SBorder.h"
 #include "Widgets/Layout/SBox.h"
+#include "Widgets/Layout/SScrollBox.h"
 #include "Widgets/SBoxPanel.h"
 #include "Widgets/SOverlay.h"
 #include "Widgets/Text/STextBlock.h"
@@ -41,7 +42,7 @@ void SKofteMenu::Construct(const FArguments&, AKofteController* InPC)
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)[SNew(SBox).Visibility(Show(EKofteMode::Pause, false))[Pause()]]
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
 		[
-			SNew(SBox).Visibility_Lambda([this]() { return bSettings && PC.IsValid() && (PC->Mode() == EKofteMode::Menu || PC->Mode() == EKofteMode::Pause) ? EVisibility::SelfHitTestInvisible : EVisibility::Collapsed; })[Settings()]
+			SNew(SBox).Visibility_Lambda([this]() { return PC.IsValid() && (bSettings || PC->bShowSettings) && (PC->Mode() == EKofteMode::Menu || PC->Mode() == EKofteMode::Pause) ? EVisibility::SelfHitTestInvisible : EVisibility::Collapsed; })[Settings()]
 		]
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
 		[
@@ -141,6 +142,20 @@ TSharedRef<SWidget> SKofteMenu::Settings()
 		Quality->AddSlot().AutoWidth().Padding(I ? 6 : 0, 0, 0, 0)[Ui::Button(B, [S, I]() { S()->ApplyQuality(I); })];
 	}
 	Row(INVTEXT("Görüntü kalitesi"), Quality);
+	const TSharedRef<SHorizontalBox> Length = SNew(SHorizontalBox);
+	static const TCHAR* Days[3] = {TEXT("Kısa"), TEXT("Normal"), TEXT("Uzun")};
+	for (int32 I = 0; I < 3; ++I)
+	{
+		Ui::FButton B;
+		B.Label = FText::FromString(Days[I]);
+		B.Size = 13;
+		B.Padding = FMargin(14, 9);
+		B.Radius = 15;
+		B.Context = PC.Get();
+		B.bActive = TAttribute<bool>::CreateLambda([S, I]() { return S()->DayLength == I; });
+		Length->AddSlot().AutoWidth().Padding(I ? 6 : 0, 0, 0, 0)[Ui::Button(B, [S, I]() { S()->DayLength = I; S()->Store(); })];
+	}
+	Row(INVTEXT("Gün uzunluğu"), Length);
 	auto Slide = [S](float UKofteUserSettings::* Field, float Min, float Max)
 	{
 		return SNew(SKofteSlider).Value_Lambda([S, Field, Min, Max]() { return (S()->*Field - Min) / (Max - Min); }).OnChanged([S, Field, Min, Max](float V) { S()->*Field = FMath::Lerp(Min, Max, V); S()->Store(); });
@@ -153,7 +168,8 @@ TSharedRef<SWidget> SKofteMenu::Settings()
 	Row(INVTEXT("Dikey bakışı ters çevir"), SNew(SKofteSwitch).bOn_Lambda([S]() { return S()->bInvertY; }).OnToggle([S]() { S()->bInvertY = !S()->bInvertY; S()->Store(); }));
 	Row(INVTEXT("Birinci şahıs kamera"), SNew(SKofteSwitch).bOn_Lambda([S]() { return S()->bFirstPerson; }).OnToggle([this]() { PC->ToggleCamera(); }));
 	Row(INVTEXT("Tuş ipuçları"), SNew(SKofteSwitch).bOn_Lambda([S]() { return S()->bShowHints; }).OnToggle([S]() { S()->bShowHints = !S()->bShowHints; S()->Store(); }));
-	Box->AddSlot().AutoHeight().Padding(0, 16, 0, 0)
+	const TSharedRef<SVerticalBox> Foot = SNew(SVerticalBox); // kaydırılan satırların altında hep görünür kalır
+	Foot->AddSlot().AutoHeight().Padding(0, 16, 0, 0)
 	[
 		SNew(SHorizontalBox)
 		+ SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center).Padding(0, 0, 24, 0)
@@ -162,9 +178,15 @@ TSharedRef<SWidget> SKofteMenu::Settings()
 			SNew(STextBlock).AutoWrapText(true).Font(Ui::Font(10, 0)).ColorAndOpacity_Lambda([]() { return Ui::Ink(EKofteInk::Dim); })
 			.Text(INVTEXT("Unreal® is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere. Unreal® Engine, Copyright 1998 – 2026, Epic Games, Inc. All rights reserved.  Yazı tipi: M PLUS Rounded 1c (OFL). Simgeler: Lucide (ISC)."))
 		]
-		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Entry("tamam", INVTEXT("Tamam"), [this]() { bSettings = false; }, true)]
+		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Entry("tamam", INVTEXT("Tamam"), [this]() { bSettings = false; if (PC.IsValid()) PC->bShowSettings = false; }, true)]
 	];
-	return SNew(SBox).WidthOverride(860)[Ui::Panel(Box, FMargin(34, 28), 34)];
+	// Ekrana sığmayınca (büyük arayüz, küçük ekran) satırlar kayar, Tamam düğmesi kesilmez
+	return SNew(SBox).WidthOverride(860)
+	[
+		Ui::Panel(SNew(SVerticalBox)
+			+ SVerticalBox::Slot().FillHeight(1)[SNew(SScrollBox).ScrollBarThickness(FVector2D(5, 5)) + SScrollBox::Slot().Padding(0, 0, 14, 0)[Box]]
+			+ SVerticalBox::Slot().AutoHeight()[Foot], FMargin(34, 28), 34)
+	];
 }
 
 TSharedRef<SWidget> SKofteMenu::Summary()

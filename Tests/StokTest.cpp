@@ -23,12 +23,12 @@ TEST(stok, bayatlama_ve_dolap)
 	FInventory A, B;
 	for (FInventory* V : {&A, &B}) { V->Add(EIngredient::CigKofte, 1000, 1, 1, 1.15f); V->Add(EIngredient::Paper, 50, 1, 1, 6); }
 	std::vector<EIngredient> Sp;
-	A.Decay(22, 1.0f, Sp);
-	B.Decay(22, 2.3f, Sp);
+	A.Decay(Info(EIngredient::CigKofte).ShelfHours, 1.0f, Sp);
+	B.Decay(Info(EIngredient::CigKofte).ShelfHours, 2.3f, Sp);
 	CHECK_NEAR(A.Freshness(EIngredient::CigKofte), 0.5, 0.01); // yarılanma süresi
 	CHECK(B.Freshness(EIngredient::CigKofte) > 0.7f);          // iyi dolap korur
 	CHECK(Sp.empty());
-	const float Waste = A.Decay(40, 1.0f, Sp);
+	const float Waste = A.Decay(2.0f * Info(EIngredient::CigKofte).ShelfHours, 1.0f, Sp);
 	CHECK(Sp.size() == 1 && Sp[0] == EIngredient::CigKofte);
 	CHECK_NEAR(Waste, 1150, 1);
 	CHECK(A.Amount(EIngredient::CigKofte) == 0.0f);

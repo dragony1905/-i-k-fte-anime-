@@ -17,4 +17,4 @@ Planın 14 aşamasının durumu. "Tamam" yazan her satır çalıştırılıp den
 | 11 | Ses ve atmosfer | Tamam, ayar bekliyor | 81 özgün ses dosyası ve canlı üretilen ortam sesi; kulakla karıştırma ayarı yapılmadı |
 | 12 | Optimizasyon | Kısmen | bölge birleştirme, eleme, ışık ve nesne havuzu; çizim çağrısı %32-54 azaldı; gerçek telefonda kare hızı ölçülmedi |
 | 13 | Test ve hata düzeltme | Tamam, cihaz denemesi bekliyor | [TEST_RAPORU.md](TEST_RAPORU.md), [Issues](https://github.com/dragony1905/-i-k-fte-anime-/issues) |
-| 14 | Proje teslimi | Tamam; iOS ve Windows `.exe` yok | APK, tarayıcı paketi ve Unreal proje ZIP'i: [sürümler](https://github.com/dragony1905/-i-k-fte-anime-/releases/tag/gelisim) |
+| 14 | Proje teslimi | Tamam; iOS yok | APK, Windows paketi, tarayıcı paketi ve Unreal proje ZIP'i: [sürümler](https://github.com/dragony1905/-i-k-fte-anime-/releases/tag/gelisim) |

@@ -62,6 +62,7 @@ TEST(npc, gun_boyu_yasam)
 	bool bCatWalk = false, bCatSleep = false, bJump = false;
 	std::vector<FVec2> Last(G.Town.Residents.size());
 	std::vector<EAgentState> LastS(G.Town.Residents.size(), EAgentState::Hidden);
+	G.Clock.Day = 2; // ilk gün saat, dükkân açılana kadar 11:00'de bekler
 	while (G.Clock.Minute < 23.5 * 60)
 	{
 		G.Tick(0.1f);
@@ -101,6 +102,7 @@ TEST(npc, yagmurda_sokak_tenha)
 		for (uint64_t S : {1u, 2u, 3u, 4u})
 		{
 			FGameSim G(S);
+			G.Clock.Day = 2;
 			while (G.Clock.Hour() < 17.0f)
 			{
 				G.Weather.State = G.Weather.Forecast = bRain ? EWeather::HeavyRain : EWeather::Sunny;

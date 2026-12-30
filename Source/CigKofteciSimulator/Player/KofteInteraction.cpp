@@ -109,7 +109,7 @@ void UKofteInteraction::Scan()
 		const FVector At = P ? P->GetActorLocation() : KofteUE::ToUE(V.Body.Pos + FVec2(0, 5.8f), 1.0);
 		const FText Name = KofteUE::Txt(R.Name);
 		const double Reach = bAtCounter ? 330.0 : 215.0;
-		switch (V.State)
+		switch (S.CanTakeOrder(V) ? EVisitState::Ordering : V.State)
 		{
 		case EVisitState::Ordering: Add(EKofteUse::TakeOrder, V.Id, At, Reach, 0.35 * Guest, INVTEXT("Siparişi al"), Name, "liste"); break;
 		case EVisitState::WantsToPay: Add(EKofteUse::Pay, V.Id, At, Reach, 0.28 * Guest, INVTEXT("Hesabı al"), FText::Format(INVTEXT("{0} · {1}"), Name, KofteUE::YenText(V.Order.Total)), "para"); break;
@@ -219,6 +219,12 @@ bool UKofteInteraction::Use(int32 Index)
 {
 	if (!Found.IsValidIndex(Index)) return false;
 	const FKofteTarget T = Found[Index]; // Perform listeyi değiştirebilir
+	// Aynı işe çift dokunuş yok sayılır; bir işin hemen ardından yerine geçen başka iş de yanlışlıkla başlamaz
+	const double Now = GetWorld()->GetRealTimeSeconds();
+	if (Now - LastAt < (T.Use == LastUse && T.Id == LastId ? 0.6 : 0.2)) return false;
+	LastUse = T.Use;
+	LastId = T.Id;
+	LastAt = Now;
 	Perform(T);
 	Timer = 0.0f;
 	return true;
@@ -236,7 +242,7 @@ void UKofteInteraction::Perform(const FKofteTarget& T)
 	switch (T.Use)
 	{
 	case EKofteUse::Greet: if (S.Greet(T.Id) == ECommand::Ok) { Hero->Gesture("Wave"); Hero->Emote(EKofteFace::Smile, 2.5f); Hero->Speak(1.0f); } break;
-	case EKofteUse::TakeOrder: if (PC->ReportCommand(S.TakeOrder(T.Id))) { Hero->Emote(EKofteFace::Smile, 2.0f); Hero->Speak(0.8f); } break;
+	case EKofteUse::TakeOrder: if (const FVisit* V = S.FindVisit(T.Id); V && S.CanTakeOrder(*V) && PC->ReportCommand(S.TakeOrder(T.Id))) { Hero->Emote(EKofteFace::Smile, 2.0f); Hero->Speak(0.8f); } break;
 	case EKofteUse::Deliver: if (PC->ReportCommand(S.Deliver(T.Id, static_cast<size_t>(T.Extra)))) { Hero->Gesture("Serve"); Hero->Emote(EKofteFace::HappyClosed, 1.8f); } break;
 	case EKofteUse::OfferTea: if (PC->ReportCommand(S.ServeTea(T.Id))) { Hero->Gesture("Serve"); if (Audio) Audio->Play("S_TeaStir"); } break;
 	case EKofteUse::Pay: if (PC->ReportCommand(S.TakePayment(T.Id))) { Hero->Gesture("CashRegister"); Hero->Emote(EKofteFace::Smile, 2.5f); if (Audio) Audio->Play("S_CashDrawer"); } break;

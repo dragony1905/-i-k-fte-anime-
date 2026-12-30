@@ -98,9 +98,13 @@ public:
 	void CloseShop();
 	ECommand EndDay();                      // kapandıktan sonra: gün özeti, uyku, yeni gün
 	EDayPhase Phase() const { return PhaseV; }
+	// Zamanın tek kapısı. Clock: oyun saatinin akışı (0 durur), Calm: müşterilerin sabrı ne kadar hızlı tükensin (1 normal, 0 hiç)
+	void SetTimeFlow(float Clock01, float Calm01) { Clock.Scale = Clamp(Clock01, 0.0f, 1.0f); PatienceFlow = Clamp(Calm01, 0.0f, 1.0f); }
+	bool IsWaitingToOpen() const;           // ilk gün: dükkân ilk kez açılana kadar saat bekler, malzeme bayatlamaz
 
 	// --- müşteri
 	ECommand Greet(int32_t VisitId);
+	bool CanTakeOrder(const FVisit& V) const;
 	ECommand TakeOrder(int32_t VisitId);
 	ECommand Deliver(int32_t VisitId, size_t TrayIndex);
 	ECommand ServeTea(int32_t VisitId);
@@ -174,6 +178,10 @@ public:
 	FStats Stats;
 	FYen Cash = 120000;
 	static constexpr FYen RentPerDay = 6500;
+	static constexpr FYen CreditLimit = 20000; // tedarikçi, kasa bu kadar eksiye düşene dek veresiye verir
+	FYen Spendable() const { return Cash + CreditLimit; } // malzeme alımında kullanılabilecek para
+	bool NeedsRescue() const;               // kasada para yok, eldekiyle tek dürüm bile yapılamıyor: tedarikçi küçük bir siparişi geri çevirmez
+	static constexpr FYen RescueLimit = 12000;
 
 private:
 	void Step(float Dt);
@@ -210,6 +218,7 @@ private:
 	// tezgâhtaki ürünün ağırlıklı tazelik/kalite/maliyet toplamı
 	float CookMass = 0.0f, CookFresh = 0.0f, CookQuality = 0.0f, CookCost = 0.0f;
 	bool bLampState = false;
+	float PatienceFlow = 1.0f;
 	std::vector<FEvent> Events;
 };
 } // namespace Kofte

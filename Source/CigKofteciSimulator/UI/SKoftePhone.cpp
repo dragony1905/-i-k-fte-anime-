@@ -258,7 +258,7 @@ TSharedRef<SWidget> SKoftePhone::Stock()
 			[
 				Ui::Text(TAttribute<FText>::CreateLambda([this, Basket]() { const FYen P = FInventory::BasketPrice(static_cast<size_t>(Supplier), Basket()); return FText::Format(INVTEXT("Toplam {0}"), KofteUE::YenText(P)); }), 18, 2)
 			]
-			+ SHorizontalBox::Slot().AutoWidth()[Ui::Button(Send, [this, Basket]() { const ECommand C = Sim()->OrderSupplies(static_cast<size_t>(Supplier), Basket()); if (C == ECommand::Ok) Packs.Init(0, static_cast<int32>(NumIngredients)); Do(C, INVTEXT("Sipariş alındı")); })]
+			+ SHorizontalBox::Slot().AutoWidth()[Ui::Button(Send, [this, Basket]() { const ECommand C = Sim()->OrderSupplies(static_cast<size_t>(Supplier), Basket()); if (C == ECommand::Ok) Packs.Init(0, static_cast<int32>(NumIngredients)); Do(C, Sim()->Cash < 0 ? INVTEXT("Sipariş alındı, tutar veresiye yazıldı") : INVTEXT("Sipariş alındı")); })]
 		];
 }
 

@@ -81,7 +81,7 @@ TSharedRef<SWidget> SKofteHud::TopLeft()
 		if (!S) return FText();
 		switch (S->Phase())
 		{
-		case EDayPhase::Morning: return S->Clock.Hour() < 8.0f ? INVTEXT("Hazırlık vakti · açılış 08.00") : INVTEXT("Dükkân kapalı · açabilirsin");
+		case EDayPhase::Morning: return S->Clock.Hour() < 8.0f ? INVTEXT("Hazırlık vakti · açılış 08.00") : S->IsWaitingToOpen() && S->Clock.Hour() >= 11.0f ? INVTEXT("Saat seni bekliyor · dükkânı aç") : INVTEXT("Dükkân kapalı · açabilirsin");
 		case EDayPhase::Open: return INVTEXT("Dükkân açık");
 		case EDayPhase::Closing: return INVTEXT("Kapanıyor · son müşteriler");
 		default: return INVTEXT("Dükkân kapalı · günü bitir");
@@ -187,6 +187,7 @@ TSharedRef<SWidget> SKofteHud::Bottom()
 	auto Target = [this](int32 I) -> const FKofteTarget* { return PC.IsValid() && PC->Interaction()->Targets().IsValidIndex(I) ? &PC->Interaction()->Targets()[I] : nullptr; };
 	Ui::FButton Use;
 	Use.Kind = EKofteBox::Panel;
+	Use.bOnPress = true;
 	Use.Size = 19;
 	Use.Padding = FMargin(22, 14);
 	Use.Radius = 28;

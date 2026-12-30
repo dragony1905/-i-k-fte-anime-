@@ -177,9 +177,11 @@ görünüyordu; kalite yükseltilince kişi havuzu büyümüyordu. İlk ikisi i�
 ## Sınanmayanlar ve bilinen eksikler
 
 - **Gerçek telefonda deneme yapılmadı:** kare hızı, ısınma, farklı ekran oranları ve ses gecikmesi bilinmiyor.
-- **Gerçek ekran kartlı bilgisayarda deneme yapılmadı:** tarayıcı sürümünün akıcılığı bilinmiyor.
+- **Tarayıcı sürümü gerçek ekran kartlı bilgisayarda denenmedi:** akıcılığı bilinmiyor.
 - **iOS sürümü yok:** Mac ve yıllık ücretli Apple geliştirici hesabı ister. Kod ve ayarlar iOS'u gözetiyor ama derlenmedi.
-- **Windows `.exe` paketi yok:** Windows'ta tarayıcı sürümü oynanıyor.
+- **Windows `.exe` tek bir gerçek bilgisayarda denendi** (RTX 5070, proje sahibi: renkler doğru, takılma yok); kare hızı
+  ölçülmedi, daha zayıf kartlar bilinmiyor. Lumen'li kip (`Yuksek goruntu.bat`) Windows'ta denenmedi. Dosya imzasız olduğu için
+  Windows ilk açılışta uyarır.
 - **Blueprint sınıfları gerçek ama grafiksiz:** yedi sınıf C++'tan türüyor ve oyunda kullanılıyor; görsel betik içermiyorlar.
 - **APK deneme anahtarıyla imzalı:** mağazaya konacak sürüm kalıcı bir anahtar ister.
 - Tarayıcı paketinde motorun kendi bütünlük denetiminin bir maddesi geçmiyor: kapak görseli (`splash.jpg`) çevrimdışı

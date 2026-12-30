@@ -710,7 +710,8 @@ void AKofteSmoke::Tick(float Dt)
 		else if (K == 2) // bir iş gününü gerçek sınıflarla oyna
 		{
 			if (RunTry()) return;
-			for (int32 I = 0; I < 40; ++I) { S.Tick(0.1f); Serve(); }
+			S.SetTimeFlow(1.0f, 1.0f);
+			for (int32 I = 0; I < 110; ++I) { S.Tick(0.1f); Serve(); }
 			G->Flush();
 			if (Served >= 3 && !ShotServe) { ShotServe = true; Shoot(TEXT("servis")); Wait = 3; }
 			if (S.Phase() == EDayPhase::Night)
@@ -776,8 +777,8 @@ void AKofteSmoke::Tick(float Dt)
 			Check(TEXT("su_dugmesi"), S.Batch.Moisture() > 0.02f && PC->Kitchen()->Tool() == EKofteTool::Knead, FString::Printf(TEXT("nem %.2f"), S.Batch.Moisture()));
 			Next(4);
 		}
-		else if (K == 11) { PC->Kitchen()->Discard(); PC->OpenPhone(1); Next(30); }
-		else if (K == 12) { Shoot(TEXT("telefon")); Next(4); }
+		else if (K == 11) { PC->Kitchen()->Discard(); PC->OpenPhone(1); HeldMinute = S.Clock.Minute; Next(30); }
+		else if (K == 12) { Check(TEXT("telefonda_saat_durur"), S.Clock.Minute == HeldMinute); Shoot(TEXT("telefon")); Next(4); }
 		else if (K == 13)
 		{
 			PC->SetMode(EKofteMode::Play);
@@ -835,8 +836,8 @@ void AKofteSmoke::Tick(float Dt)
 			Next(24);
 		}
 		else if (K == 21) { Shoot(TEXT("dokunmatik")); Next(4); }
-		else if (K == 22) { PC->OpenKitchen(EKofteBoard::Wrap); PC->Kitchen()->LayLavash(); Next(24); }
-		else if (K == 23) { Shoot(TEXT("dokunmatik_tezgah")); Next(4); }
+		else if (K == 22) { PC->OpenKitchen(EKofteBoard::Wrap); PC->Kitchen()->LayLavash(); HeldMinute = S.Clock.Minute; Next(24); }
+		else if (K == 23) { Check(TEXT("tezgahta_saat_durur"), FMath::Abs(S.Clock.Minute - HeldMinute) < 0.6, FString::Printf(TEXT("%.2f dakika"), S.Clock.Minute - HeldMinute)); Shoot(TEXT("dokunmatik_tezgah")); Next(4); }
 		else if (K == 24) { PC->Kitchen()->Discard(); PC->SetMode(EKofteMode::Play); PC->SetMode(EKofteMode::Cine); Next(50); } // açılış sinematiği
 		else if (K == 25) { Shoot(TEXT("sinematik")); Next(4); }
 		else if (K == 26)
@@ -893,6 +894,11 @@ void AKofteSmoke::Tick(float Dt)
 			Next(24);
 		}
 		else if (K == 35) { Shoot(TEXT("yeni_urunler")); Next(4); }
+		else if (K == 36) { PC->SetMode(EKofteMode::Pause); PC->bShowSettings = true; UKofteUserSettings::Get()->UiScale = 1.4f; Next(12); } // en büyük arayüzde Tamam düğmesi görünmeli
+		else if (K == 37) { Shoot(TEXT("ayarlar_buyuk")); Next(4); }
+		else if (K == 38) { UKofteUserSettings::Get()->UiScale = 1.0f; Next(10); }
+		else if (K == 39) { Shoot(TEXT("ayarlar")); Next(4); }
+		else if (K == 40) { PC->bShowSettings = false; Next(2); }
 		else Finish();
 	}
 }

@@ -42,4 +42,7 @@ private:
 	float Timer = 0.0f, Clean01 = 0.0f;
 	bool bHold = false;
 	int32 LastTip = -1;
+	EKofteUse LastUse = EKofteUse::None; // art arda basış aynı işi ikinci kez yapmasın
+	int32 LastId = -1;
+	double LastAt = -10.0;
 };

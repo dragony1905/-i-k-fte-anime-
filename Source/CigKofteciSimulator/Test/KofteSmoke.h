@@ -40,6 +40,7 @@ private:
 	bool ShotServe = false, bShort = false, bBrief = false; // bBrief: yavaş aygıtta iki çekim + tam gün, kısa beklemeler
 	bool bTried[static_cast<int32>(ETry::Count)] = {};
 	ETry Trying = ETry::Count;
+	double HeldMinute = 0.0;
 	int32 TryVisit = -1, TryAge = 0, TryQueue = 0, TryTray = 0, HeldFrames = 0;
 	bool bTryRight = false, bSat = false, bRising = false;
 	bool RunParts();                    // görüntü tekniklerinin her biri kapatılıp etkisi ölçülür

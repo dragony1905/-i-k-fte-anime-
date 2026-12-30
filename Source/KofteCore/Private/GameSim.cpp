@@ -89,9 +89,12 @@ void FGameSim::CloseShop()
 ECommand FGameSim::EndDay()
 {
 	if (PhaseV != EDayPhase::Night) return ECommand::NotNow;
-	Book(ELedger::Rent, RentPerDay);
-	Book(ELedger::Electricity, Market::Electricity(Shop.Upgrades, OpenHours, Weather.TemperatureC));
-	Book(ELedger::Water, Market::WaterBill(Today.Served, Shop.Upgrade(EUpgrade::Dishwasher) > 0));
+	if (Clock.Day > 1) // açılış günü ev sahibinden: kira ve faturalar ertesi gün başlar
+	{
+		Book(ELedger::Rent, RentPerDay);
+		Book(ELedger::Electricity, Market::Electricity(Shop.Upgrades, OpenHours, Weather.TemperatureC));
+		Book(ELedger::Water, Market::WaterBill(Today.Served, Shop.Upgrade(EUpgrade::Dishwasher) > 0));
+	}
 	const float Paid = std::max(OpenHours, 4.0f);
 	for (size_t I = 0; I < Staff.size();)
 	{
@@ -133,7 +136,7 @@ ECommand FGameSim::EndDay()
 	// Gece: stok bayatlamaya devam eder
 	std::vector<EIngredient> Spoiled;
 	const float NightHours = static_cast<float>(30.0 - Clock.Minute / 60.0);
-	const float Waste = Stock.Decay(std::max(0.0f, NightHours), 1.35f + 0.65f * static_cast<float>(Shop.Upgrade(EUpgrade::Fridge)), Spoiled);
+	const float Waste = Stats.Served == 0 ? 0.0f : Stock.Decay(std::max(0.0f, NightHours), 1.35f + 0.65f * static_cast<float>(Shop.Upgrade(EUpgrade::Fridge)), Spoiled);
 	Weather.Update(std::max(0.0f, NightHours), Rng, Clock);
 	Tray.clear();
 	Wrap.Reset();
@@ -148,6 +151,15 @@ ECommand FGameSim::EndDay()
 }
 
 // ================================================================= zaman akışı
+bool FGameSim::IsWaitingToOpen() const { return Clock.Day == 1 && PhaseV == EDayPhase::Morning; }
+
+bool FGameSim::NeedsRescue() const
+{
+	const float Durum = Info(EProduct::Durum).KofteGrams * 0.7f;
+	auto Coming = [this](EIngredient W) { float N = 0.0f; for (const FDelivery& D : Deliveries) for (const FBasketLine& L : D.Lines) if (L.What == W) N += L.Amount; return N; };
+	return Stock.Amount(EIngredient::CigKofte) + Stock.Amount(EIngredient::KofteMix) + Coming(EIngredient::CigKofte) < Durum || Stock.Amount(EIngredient::Lavash) + Coming(EIngredient::Lavash) < 1.0f;
+}
+
 void FGameSim::Tick(float RealSeconds)
 {
 	Accumulator += Clamp(RealSeconds, 0.0f, 5.0f);
@@ -156,14 +168,16 @@ void FGameSim::Tick(float RealSeconds)
 
 void FGameSim::Step(float Dt)
 {
-	if (!(PhaseV == EDayPhase::Night && Clock.Minute >= 25 * 60)) Clock.Advance(Dt); // gece 01:00'de saat bekler
-	const float Hours = Dt * Clock.MinutesPerSecond / 60.0f;
+	const double Began = TotalMinutes();
+	const bool bHeld = (PhaseV == EDayPhase::Night && Clock.Minute >= 25 * 60) || (IsWaitingToOpen() && Clock.Minute >= 11 * 60); // gece 01:00'de, ilk gün 11:00'de saat oyuncuyu bekler
+	if (!bHeld) Clock.Advance(Dt);
+	const float Hours = static_cast<float>((TotalMinutes() - Began) / 60.0);
 	if (Weather.Update(Hours, Rng, Clock)) Emit(EEvent::WeatherChanged, static_cast<int32_t>(Weather.State), 0, 0, FWeather::NameTr(Weather.State));
 	if (Clock.LampsOn() != bLampState) { bLampState = !bLampState; Emit(bLampState ? EEvent::LampsOn : EEvent::LampsOff); }
 	UpdateDeliveries();
 
-	const int64_t Quarter = static_cast<int64_t>(TotalMinutes() / 15.0), Before = static_cast<int64_t>((TotalMinutes() - static_cast<double>(Dt * Clock.MinutesPerSecond)) / 15.0);
-	if (Quarter != Before)
+	const int64_t Quarter = static_cast<int64_t>(TotalMinutes() / 15.0), Before = static_cast<int64_t>(Began / 15.0);
+	if (Quarter != Before && Stats.Served > 0) // ilk satıştan önce başlangıç stoğu bozulmaz
 	{
 		std::vector<EIngredient> Spoiled;
 		const float Waste = Stock.Decay(DecayStepHours, 1.0f + 0.65f * static_cast<float>(Shop.Upgrade(EUpgrade::Fridge)), Spoiled);
@@ -438,6 +452,7 @@ void FGameSim::UpdateVisit(FVisit& V, float Dt)
 	const bool bHarsh = Weather.TemperatureC > 29.0f || Weather.TemperatureC < 6.0f;
 	const float Calm = Lerp(0.60f, 1.60f, R.P.Patience) * (1.0f + 0.30f * AmbianceNorm()) * (bHarsh && Shop.Upgrade(EUpgrade::AirCon) == 0 ? 0.82f : 1.0f) * (V.Seat >= 0 ? 1.15f : 1.0f);
 	const bool bArrived = V.Body.IsMoving() ? V.Body.Step(Dt) : true;
+	const float Wear = Dt * PatienceFlow; // tezgâh başında sabır yavaş tükenir
 	switch (V.State)
 	{
 	case EVisitState::Entering:
@@ -463,16 +478,16 @@ void FGameSim::UpdateVisit(FVisit& V, float Dt)
 		const FVec2 T(Slot.X - 0.25f * static_cast<float>(std::max(0, Q - 3)), Slot.Y);
 		if ((T - V.Body.Pos).Len() > 0.05f) { if (!V.Body.IsMoving() || (V.Body.Path.back() - T).Len() > 0.05f) V.Body.Go({T}); }
 		else if (Q == 0) { V.State = EVisitState::Ordering; Emit(EEvent::CustomerReadyToOrder, V.Id); break; }
-		V.Patience -= Dt / (120.0f * Calm);
+		V.Patience -= Wear / (120.0f * Calm);
 		break;
 	}
 	case EVisitState::Ordering:
 		V.Body.Face({1.6f, 5.3f}, Dt);
-		V.Patience -= Dt / (46.0f * Calm);
+		V.Patience -= Wear / (60.0f * Calm);
 		break;
 	case EVisitState::Waiting:
-		V.Waited += Dt;
-		V.Patience -= Dt / (105.0f * Calm);
+		V.Waited += Wear;
+		V.Patience -= Wear / (105.0f * Calm);
 		if (bArrived && V.Seat < 0) V.Body.Face({-1.1f, 4.6f}, Dt);
 		if (bArrived && V.Seat >= 0) SeatPos(V.Seat, &V.Body.Yaw);
 		break;
@@ -495,7 +510,7 @@ void FGameSim::UpdateVisit(FVisit& V, float Dt)
 		V.Body.Face({1.6f, 5.3f}, Dt);
 		V.Timer -= Dt;
 		if (Shop.Upgrade(EUpgrade::Register) > 0 && V.Timer <= 0.0f) { Pay(V, 0.0f); break; }
-		V.Patience -= Dt / (50.0f * Calm);
+		V.Patience -= Wear / (60.0f * Calm);
 		if (V.Patience <= 0.0f) { V.Reasons[Idx(EReason::Ignored)] = 0.6f; Pay(V, -2.0f); } // parayı tezgâha bırakıp çıkar
 		return;
 	case EVisitState::Leaving:
@@ -526,11 +541,18 @@ ECommand FGameSim::Greet(int32_t VisitId)
 	return ECommand::Ok;
 }
 
+// Sıranın başındaki müşteri son adımlarını atarken de siparişini verebilir: düğme, tam yerine geçmesini beklemez
+bool FGameSim::CanTakeOrder(const FVisit& V) const
+{
+	if (V.State == EVisitState::Ordering) return true;
+	return V.State == EVisitState::Queuing && !V.Order.Lines.empty() && QueueIndex(V) == 0 && (V.Body.Pos - FVec2(Plan::QueueRows[0].X, Plan::QueueRows[0].Y)).Len() < 1.6f;
+}
+
 ECommand FGameSim::TakeOrder(int32_t VisitId)
 {
 	FVisit* V = FindVisit(VisitId);
 	if (!V) return ECommand::Invalid;
-	if (V->State != EVisitState::Ordering) return ECommand::NotNow;
+	if (!CanTakeOrder(*V)) return ECommand::NotNow;
 	V->State = EVisitState::Waiting;
 	V->Patience = std::min(1.0f, V->Patience + 0.40f);
 	V->Seat = V->bDineIn ? FreeSeat() : -1;
@@ -878,7 +900,7 @@ ECommand FGameSim::OrderSupplies(size_t Supplier, const std::vector<FBasketLine>
 	for (const FBasketLine& L : Lines) if (L.Amount > 0.0f && SupplierSells(Supplier, L.What)) D.Lines.push_back(L);
 	const FYen Price = FInventory::BasketPrice(Supplier, D.Lines);
 	if (Price <= 0) return ECommand::Invalid;
-	if (Price > Cash) return ECommand::NoMoney;
+	if (Price > Spendable() && !(NeedsRescue() && Price <= RescueLimit)) return ECommand::NoMoney; // borç oyuncuyu çıkmaza sokmaz
 	Book(ELedger::Supplies, Price);
 	const FSupplierInfo& S = SupplierInfo(Supplier);
 	auto Daytime = [](double M) // teslimat 07:00-21:30 arasında olur
@@ -1174,6 +1196,7 @@ bool FGameSim::Load(const std::vector<uint8_t>& Data, FGameSim& Out, std::string
 	Fresh.Events.clear();
 	Fresh.SerializeAll(A);
 	if (A.HasError() || !A.AtEnd()) return Fail("Kayıt okunamadı");
+	if (Fresh.Clock.MinutesPerSecond > 1.4f) Fresh.Clock.MinutesPerSecond = FGameClock::NormalPace; // eski kayıtlar: günler üç kat hızlı geçiyordu
 	Out = std::move(Fresh);
 	return true;
 }

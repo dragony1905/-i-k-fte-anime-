@@ -18,7 +18,7 @@ public:
 	virtual void Deinitialize() override;
 
 	virtual void Tick(float DeltaTime) override;
-	virtual bool IsTickable() const override { return bRunning && Game.IsValid(); }
+	virtual bool IsTickable() const override { return Game.IsValid(); }
 	virtual TStatId GetStatId() const override { RETURN_QUICK_DECLARE_CYCLE_STAT(UKofteGameSubsystem, STATGROUP_Tickables); }
 	virtual UWorld* GetTickableGameObjectWorld() const override;
 

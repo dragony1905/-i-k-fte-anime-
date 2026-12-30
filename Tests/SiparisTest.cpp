@@ -188,3 +188,29 @@ TEST(siparis, oturma_yerleri_planla_ayni)
 	}
 	for (int32_t I = 4; I < 7; ++I) CHECK(FGameSim::SeatPos(I).X > 1.0f); // bar
 }
+
+// "Siparişi al" bir kez basılınca bir kez işler; sıranın başına yürüyen müşteri de siparişini verebilir
+TEST(siparis, siparis_al_dugmesi)
+{
+	FGameSim G(4);
+	while (G.Clock.Hour() < 9.0f) G.Tick(0.1f);
+	CHECK(G.OpenShop());
+	int Early = 0, Taken = 0;
+	for (int I = 0; I < 40000 && Taken < 12 && G.Phase() == EDayPhase::Open; ++I)
+	{
+		G.Tick(0.1f);
+		for (FVisit& V : G.Visits)
+		{
+			if (!G.CanTakeOrder(V)) continue;
+			const int32_t Id = V.Id;
+			Early += V.State == EVisitState::Queuing ? 1 : 0;
+			CHECK(G.TakeOrder(Id) == ECommand::Ok);
+			const size_t Lines = G.FindVisit(Id)->Order.Lines.size();
+			CHECK(G.TakeOrder(Id) == ECommand::NotNow); // art arda basış ikinci sipariş açmaz
+			CHECK(G.FindVisit(Id)->Order.Lines.size() == Lines);
+			++Taken;
+			break;
+		}
+	}
+	CHECK_MSG(Taken >= 5 && Early > 0, "alınan %d, yürürken alınan %d", Taken, Early);
+}

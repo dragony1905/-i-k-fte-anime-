@@ -107,5 +107,46 @@ TEST(entegrasyon, tedarik_akisi)
 	for (int I = 0; I < 12000 && !bArrived; ++I) { G.Tick(0.1f); for (const FEvent& E : G.TakeEvents()) bArrived |= E.Type == EEvent::DeliveryArrived; }
 	CHECK(bArrived && G.Stock.Amount(EIngredient::Lettuce) > L0 + 490);
 	G.Cash = 100;
+	CHECK(G.OrderSupplies(0, {{EIngredient::Lavash, 100}}) == ECommand::Ok); // tedarikçi sınıra kadar veresiye verir
+	G.Cash = -FGameSim::CreditLimit;
 	CHECK(G.OrderSupplies(0, {{EIngredient::Lavash, 100}}) == ECommand::NoMoney);
+}
+TEST(entegrasyon, ilk_gun_oyuncuyu_bekler)
+{
+	// Oyuncu yarım saat hiçbir şey yapmasa da ilk gün bitmez, malzeme bozulmaz, para eksilmez
+	FGameSim G(6);
+	const FYen Cash = G.Cash;
+	const float Kofte = G.Stock.Amount(EIngredient::CigKofte), Fresh = G.Stock.Freshness(EIngredient::CigKofte);
+	for (int I = 0; I < 18000; ++I) G.Tick(0.1f);
+	CHECK(G.Clock.Day == 1 && G.Phase() == EDayPhase::Morning && G.Clock.Hour() < 11.1f);
+	CHECK(G.Cash == Cash && G.Stock.Amount(EIngredient::CigKofte) == Kofte && G.Stock.Freshness(EIngredient::CigKofte) == Fresh);
+	CHECK(G.OpenShop());
+	while (G.Phase() != EDayPhase::Night) G.Tick(0.1f);
+	CHECK(G.EndDay() == ECommand::Ok);
+	CHECK_MSG(G.Cash >= Cash, "hiç satış yapmayan oyuncunun ilk gün kaybı %lld", static_cast<long long>(Cash - G.Cash));
+}
+TEST(entegrasyon, saat_akisi)
+{
+	FGameSim G(6);
+	const double M0 = G.Clock.Minute;
+	for (int I = 0; I < 1200; ++I) G.Tick(0.1f);
+	CHECK_NEAR(G.Clock.Minute - M0, 60.0, 1.0); // bir oyun saati 2 gerçek dakika
+	G.SetTimeFlow(0.0f, 0.5f);                  // tezgâh başı: saat durur, dünya durmaz
+	const double M1 = G.Clock.Minute;
+	for (int I = 0; I < 1200; ++I) G.Tick(0.1f);
+	CHECK(G.Clock.Minute == M1);
+	G.SetTimeFlow(1.0f, 1.0f);
+	G.Tick(1.0f);
+	CHECK(G.Clock.Minute > M1);
+}
+TEST(entegrasyon, borc_cikmaz_sokak_degil)
+{
+	FGameSim G(6);
+	G.Stock.Take(EIngredient::CigKofte, 1.0e6f);
+	G.Stock.Take(EIngredient::KofteMix, 1.0e6f);
+	G.Cash = -90000;
+	CHECK(G.NeedsRescue());
+	CHECK(G.OrderSupplies(0, {{EIngredient::CigKofte, 2000.0f}, {EIngredient::Lavash, 20.0f}}) == ECommand::Ok); // satışa başlatacak kadarı her zaman gelir
+	CHECK(!G.NeedsRescue());
+	CHECK(G.OrderSupplies(0, {{EIngredient::Pickle, 500.0f}}) == ECommand::NoMoney); // gerisi için para gerekir
 }

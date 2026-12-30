@@ -193,6 +193,7 @@ TSharedRef<SWidget> KofteUI::Button(const FButton& B, TFunction<void()> OnClick)
 {
 	static const FButtonStyle Bare = FButtonStyle().SetNormal(FSlateNoResource()).SetHovered(FSlateNoResource()).SetPressed(FSlateNoResource()).SetDisabled(FSlateNoResource()).SetNormalPadding(0).SetPressedPadding(0);
 	TSharedRef<SButton> Btn = SNew(SButton).ButtonStyle(&Bare).ContentPadding(0).IsFocusable(false).IsEnabled(B.bEnabled)
+		.ClickMethod(B.bOnPress ? EButtonClickMethod::MouseDown : EButtonClickMethod::DownAndUp).TouchMethod(B.bOnPress ? EButtonTouchMethod::Down : EButtonTouchMethod::DownAndUp)
 		.OnClicked_Lambda([OnClick, Ctx = B.Context]() { Click(Ctx.Get()); OnClick(); return FReply::Handled(); })
 		.OnPressed_Lambda([Hold = B.OnHold]() { if (Hold) Hold(true); })
 		.OnReleased_Lambda([Hold = B.OnHold]() { if (Hold) Hold(false); });

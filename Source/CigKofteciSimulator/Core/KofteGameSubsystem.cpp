@@ -31,8 +31,8 @@ void UKofteGameSubsystem::OnBackground() { if (Game) SaveGame(); }
 void UKofteGameSubsystem::Tick(float DeltaTime)
 {
 	// Uzun takılmalarda (sekme değişimi, yükleme) en fazla 0.5 sn ileri sarılır.
-	Accumulator += FMath::Min(DeltaTime, 0.5f) * Speed;
-	while (Accumulator >= StepSeconds)
+	if (bRunning) Accumulator += FMath::Min(DeltaTime, 0.5f) * Speed; // dururken de komutların olayları (sipariş, kampanya) dağıtılır
+	while (bRunning && Accumulator >= StepSeconds)
 	{
 		OnBeforeStep.Broadcast();
 		Game->Tick(StepSeconds);

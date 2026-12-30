@@ -11,6 +11,7 @@
 <br>
 
 [![Android APK indir](https://img.shields.io/badge/Android_APK-indir-c8202b?style=for-the-badge&logo=android&logoColor=white)](https://github.com/dragony1905/-i-k-fte-anime-/releases/download/gelisim/CigKofteci-android-arm64.apk)
+[![Windows indir](https://img.shields.io/badge/Windows-indir-2b5fa8?style=for-the-badge&logoColor=white)](https://github.com/dragony1905/-i-k-fte-anime-/releases/download/gelisim/CigKofteci-Windows.zip)
 [![Tarayıcı sürümü](https://img.shields.io/badge/Bilgisayar-tarayıcı_sürümü-1f3a5f?style=for-the-badge&logo=googlechrome&logoColor=white)](https://github.com/dragony1905/-i-k-fte-anime-/releases/download/gelisim/CigKofteci-web.zip)
 [![Tüm sürümler](https://img.shields.io/badge/Sürümler-gör-1f1f24?style=for-the-badge&logo=github&logoColor=white)](https://github.com/dragony1905/-i-k-fte-anime-/releases/tag/gelisim)
 
@@ -29,7 +30,11 @@ de, kasan da buna göre değişiyor.
 > destekleyen telefon). Android 14 sanal telefonda açılıp oynandı; gerçek bir telefonda kare hızı ve ısınma bilinmiyor.
 > Ayrıntılar [test raporunda](Docs/TEST_RAPORU.md).
 
-**Bilgisayarda, kurulumsuz:** tarayıcı sürümünün ZIP'ini bir klasöre çıkar. Windows'ta `BASLAT.bat` dosyasına çift
+**Windows:** ZIP'in tamamını bir klasöre çıkar, `CigKofteci.exe` dosyasını aç. Oyun imzalı olmadığı için Windows uyarırsa
+**Ek bilgi > Yine de çalıştır**. Vulkan destekleyen bir ekran kartı ister. Güçlü kartlarda `Yuksek goruntu.bat` Lumen'li çiziciyi
+açar; o kip Windows'ta denenmedi.
+
+**Tarayıcıda, kurulumsuz:** tarayıcı sürümünün ZIP'ini bir klasöre çıkar. Windows'ta `BASLAT.bat` dosyasına çift
 tıkla, Mac ve Linux'ta `python3 sunucu.py` çalıştır; oyun Chrome ya da Edge'de açılır.
 
 **Son sürümde:**
