@@ -1,4 +1,5 @@
 // Dürüm, tabak, yoğurma ve lavaş geometrisi
+#include "Kofte/GameSim.h"
 #include "Kofte/LavashMesh.h"
 #include "Test.h"
 using namespace Kofte;
@@ -220,4 +221,51 @@ TEST(hazirlama, kofte_tabakasi_kenari_yumusak)
 	for (const FVec3& P : F.Positions) if (P.Z < 0.0501f) { ++Rim; const float Fx = std::fabs(P.X * 2.0f - std::round(P.X * 2.0f)), Fy = std::fabs(P.Y * 2.0f - std::round(P.Y * 2.0f)); Corner += Fx < 0.005f && Fy < 0.005f; }
 	CHECK(Down == 0);
 	CHECK(Rim > 40 && Corner * 5 < Rim);
+}
+
+namespace
+{
+// Kaplara dokunarak yapılmış, yayılmış ve sarılmış dürüm. Taps: köfte + altı garnitür
+FPreparedItem TapWrap(FGameSim& G, const std::array<int32_t, NumFillings>& Taps, EProduct Product)
+{
+	for (size_t I = 0; I < NumFillings; ++I) G.Stock.Add(FillingAt(I), 2000.0f, 1.0f, 1.0f, 0.0f);
+	G.Stock.Add(EIngredient::Lavash, 10.0f, 1.0f, 1.0f, 0.0f);
+	G.Stock.Add(EIngredient::Paper, 10.0f, 1.0f, 1.0f, 0.0f);
+	CHECK(G.CookLavash() == ECookResult::Ok);
+	for (size_t I = 0; I < NumFillings; ++I) for (int32_t K = 0; K < Taps[I]; ++K)
+	{
+		const EIngredient W = FillingAt(I);
+		const float Add = PortionGrams(W, PortionLevel(W, G.Wrap.GramsOf(W), Product) + 1, Product) - G.Wrap.GramsOf(W);
+		for (const FPortionDrop& D : PortionDrops(W, Add, K % 2 == 1, G.Rng))
+		{
+			const ECookResult R = I == 0 ? G.CookKofte(D.At.X, D.At.Y, D.Grams) : IsPourable(W) ? G.CookPour(W, D.At.X, D.At.Y, D.Grams) : G.CookSprinkle(W, D.At.X, D.At.Y, D.Grams);
+			CHECK(R == ECookResult::Ok);
+		}
+		CHECK_MSG(PortionLevel(W, G.Wrap.GramsOf(W), Product) == K + 1, "malzeme %d dokunus %d: %.1f g", static_cast<int>(I), K + 1, G.Wrap.GramsOf(W));
+		if (I == 0) for (int Pass = 0; Pass < 2; ++Pass) for (float Y = -2.4f; Y <= 2.4f; Y += 0.8f) for (float X = -10.5f; X < 10.5f; X += 1.0f) G.Wrap.Spread(X, Y, X + 1.0f, Y, 0.62f);
+	}
+	G.Wrap.FoldSides(1.0f);
+	for (int I = 0; I < 200 && G.Wrap.Stage() != EWrapStage::Rolled && G.Wrap.Stage() != EWrapStage::Torn; ++I) G.Wrap.Roll(0.012f, 0.0f, 0.62f, 0.02f);
+	G.CookPack(EPackaging::Paper);
+	return G.Tray.empty() ? FPreparedItem() : G.Tray.back();
+}
+}
+
+// Kaba dokunma: istenen basamak tam puan alır, eksik ya da fazla dokunuş puanı düşürür, fazlası daha pahalıya gelir
+TEST(hazirlama, kaba_dokunma)
+{
+	FPersonality P;
+	for (const EProduct Product : {EProduct::Durum, EProduct::DurumMega})
+	{
+		FOrderLine L;
+		L.Product = Product;
+		L.Toppings = {EAmount::Normal, EAmount::Light, EAmount::Normal, EAmount::Extra, EAmount::None, EAmount::Light};
+		std::array<int32_t, NumFillings> Right{2, 2, 1, 2, 3, 0, 1}, Many{2, 3, 3, 3, 3, 0, 3}, Few{1, 1, 1, 0, 1, 0, 0}, Hot{2, 2, 1, 2, 3, 3, 1};
+		FGameSim A(5), B(5), C(5), D(5);
+		const FPreparedItem Good = TapWrap(A, Right, Product), Much = TapWrap(B, Many, Product), Less = TapWrap(C, Few, Product), Spicy = TapWrap(D, Hot, Product);
+		const float G0 = ScoreItem(L, Good, P).Accuracy, G1 = ScoreItem(L, Much, P).Accuracy, G2 = ScoreItem(L, Less, P).Accuracy, G3 = ScoreItem(L, Spicy, P).Accuracy;
+		if (Product == EProduct::DurumMega) { CHECK_MSG(B.Wrap.Stage() == EWrapStage::Torn, "her seyi cok konan mega yirtilmali"); CHECK(G0 > 0.93f && G2 < G0 - 0.08f); continue; }
+		CHECK_MSG(G0 > 0.93f && G1 < G0 - 0.08f && G2 < G0 - 0.08f && G3 < G0 - 0.05f, "dogru %.2f, fazla %.2f, az %.2f, istenmeyen aci %.2f", G0, G1, G2, G3);
+		CHECK(Much.Cost > Good.Cost && Good.Cost > Less.Cost);
+	}
 }

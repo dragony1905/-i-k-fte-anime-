@@ -7,9 +7,9 @@ namespace
 constexpr float Half = static_cast<float>(FWrapBuild::N) * 0.5f;
 float CellX(int32_t Ix) { return static_cast<float>(Ix) + 0.5f - Half; }
 int32_t ToCell(float V) { return static_cast<int32_t>(std::floor(V + Half)); }
-bool IsPourable(EIngredient W) { return W == EIngredient::Lemon || W == EIngredient::Pomegranate || W == EIngredient::HotSauce; }
 bool IsSprinkle(EIngredient W) { return W == EIngredient::Lettuce || W == EIngredient::Parsley || W == EIngredient::Pickle; }
 } // namespace
+bool IsPourable(EIngredient W) { return W == EIngredient::Lemon || W == EIngredient::Pomegranate || W == EIngredient::HotSauce; }
 
 float FPreparedItem::Craft() const
 {
@@ -347,5 +347,44 @@ float FKneadBatch::Quality() const
 	const float S = Clamp01(1.0f - std::max(0.0f, std::fabs(IsotGrams / MixGrams - 0.05f) - 0.015f) / 0.06f);
 	const float T = 1.0f - 0.5f * SmoothStep(33.0f, 45.0f, Heat);
 	return Clamp01(W * (0.45f + 0.35f * M + 0.20f * S) * T);
+}
+
+float PortionGrams(EIngredient What, int32_t Level, EProduct Product)
+{
+	const FProductInfo& P = Info(Product);
+	const int32_t L = std::clamp(Level, 0, MaxPortion);
+	if (What == EIngredient::CigKofte)
+	{
+		constexpr float Mul[4] = {0.0f, 0.65f, 1.0f, 1.4f};
+		return P.KofteGrams * Mul[L];
+	}
+	const size_t I = Idx(What) - Idx(EIngredient::Lettuce);
+	return I < NumToppings ? ToppingTarget(I, static_cast<EAmount>(L), P.ToppingScale) : 0.0f;
+}
+
+int32_t PortionLevel(EIngredient What, float Grams, EProduct Product)
+{
+	int32_t Best = 0;
+	for (int32_t L = 1; L <= MaxPortion; ++L)
+		if (std::fabs(Grams - PortionGrams(What, L, Product)) < std::fabs(Grams - PortionGrams(What, Best, Product))) Best = L;
+	return Best;
+}
+
+std::vector<FPortionDrop> PortionDrops(EIngredient What, float Grams, bool bFromRight, FRng& Rng)
+{
+	std::vector<FPortionDrop> Out;
+	if (Grams <= 0.0f) return Out;
+	const bool bKofte = What == EIngredient::CigKofte, bLiquid = IsPourable(What);
+	const int32_t N = bKofte ? std::max(2, static_cast<int32_t>(std::lround(Grams / 15.0f))) : bLiquid ? 14 : 6;
+	const float Row = bKofte ? 9.6f : 8.4f;
+	Out.reserve(static_cast<size_t>(N));
+	for (int32_t I = 0; I < N; ++I)
+	{
+		const float T = (static_cast<float>(I) + 0.5f) / static_cast<float>(N);
+		const float X = (bFromRight ? -1.0f : 1.0f) * (T * 2.0f - 1.0f) * Row + Rng.Range(-0.4f, 0.4f);
+		const float Y = bLiquid ? 1.3f * std::sin(T * 14.0f) : Rng.Range(-1.1f, 1.1f); // sos ince ince gezdirilir
+		Out.push_back({FVec2(X, Y), Grams / static_cast<float>(N)});
+	}
+	return Out;
 }
 } // namespace Kofte

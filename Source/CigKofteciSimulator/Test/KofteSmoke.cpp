@@ -444,6 +444,85 @@ bool AKofteSmoke::Serve()
 	return false;
 }
 
+// Kabın ekrandaki yerine gerçek bir dokunuş
+bool AKofteSmoke::Click(AKofteKitchen::ESpot Kind, EIngredient What)
+{
+	AKofteController* PC = Cast<AKofteController>(GetWorld()->GetFirstPlayerController());
+	AKofteKitchen* K = PC->Kitchen();
+	const AKofteKitchen::FSpot* Best = nullptr;
+	for (const AKofteKitchen::FSpot& S : K->Spots()) if (S.Kind == Kind && S.What == What && (!Best || S.bLabel)) Best = &S;
+	FVector2D Px;
+	if (!Best || !UGameplayStatics::ProjectWorldToScreen(PC, K->SpotWorld(*Best), Px)) return false;
+	K->PointerDown(Px);
+	K->PointerUp();
+	return true;
+}
+
+// Yeni tezgâh: her kap ekranda görünür ve kendisi seçilir; 1, 2, 3 dokunuş az, orta, çok koyar; stok düşer; dördüncüsü eklemez
+bool AKofteSmoke::RunTaps()
+{
+	AKofteController* PC = Cast<AKofteController>(GetWorld()->GetFirstPlayerController());
+	AKofteKitchen* K = PC->Kitchen();
+	FGameSim& S = UKofteGameSubsystem::Get(this)->Sim();
+	static const EIngredient What[NumFillings] = {EIngredient::CigKofte, EIngredient::Lettuce, EIngredient::Parsley, EIngredient::Lemon, EIngredient::Pomegranate, EIngredient::Pickle, EIngredient::HotSauce};
+	static const int32 Times[NumFillings] = {2, 1, 3, 1, 2, 1, 0};
+	++TapAge;
+	if (TapAge == 1)
+	{
+		int32 W = 0, H = 0;
+		PC->GetViewportSize(W, H);
+		TArray<FString> Bad;
+		for (const AKofteKitchen::FSpot& P : K->Spots())
+		{
+			if (P.Kind == AKofteKitchen::ESpot::Tray && !P.bLabel) continue;
+			FVector2D Px;
+			const FString Name = KofteUE::Str(Info(P.What).NameTr);
+			if (!UGameplayStatics::ProjectWorldToScreen(PC, K->SpotWorld(P), Px) || Px.X < 8 || Px.Y < 8 || Px.X > W - 8 || Px.Y > H - 8) { Bad.Add(Name + FString::Printf(TEXT(" ekran disinda (%.0f,%.0f)"), Px.X, Px.Y)); continue; }
+			const AKofteKitchen::FSpot* Got = K->SpotUnder(Px);
+			if (!Got || Got->What != P.What) Bad.Add(Name + TEXT(" secilmiyor"));
+		}
+		Check(TEXT("kaplar_ekranda"), K->Spots().Num() >= 10 && Bad.Num() == 0, FString::Printf(TEXT("%dx%d ekran, %d yer; "), W, H, K->Spots().Num()) + FString::Join(Bad, TEXT(", ")));
+		Click(AKofteKitchen::ESpot::Lavash, EIngredient::Lavash);
+		Check(TEXT("lavasa_dokunma"), S.Wrap.Stage() == EWrapStage::Lavash);
+		return true;
+	}
+	if (TapAge < 24) return true;
+	if (TapAge == 24)
+	{
+		StockBefore = S.Stock.Amount(EIngredient::Parsley);
+		for (size_t I = 0; I < NumFillings; ++I) for (int32 N = 0; N < Times[I]; ++N)
+		{
+			Click(What[I] == EIngredient::Pomegranate ? AKofteKitchen::ESpot::Bottle : AKofteKitchen::ESpot::Tray, What[I]);
+		}
+		bPetShot = false;
+		return true;
+	}
+	if (!bPetShot && S.Wrap.GramsOf(EIngredient::Lettuce) > 0.0f) { bPetShot = true; Shoot(TEXT("tezgah_el")); return true; }
+	if (K->IsTossing() && TapAge < 900) return true;
+	if (TapAge < 900) { TapAge = 900; return true; }
+	if (TapAge < 906) return true; // son parçalar yere değsin
+	TArray<FString> Seen;
+	bool bAll = true;
+	for (size_t I = 0; I < NumFillings; ++I) { const int32 Has = PortionLevel(What[I], S.Wrap.GramsOf(What[I]), K->Product); bAll &= Has == Times[I]; Seen.Add(FString::Printf(TEXT("%s %d/%d (%.0f g)"), *KofteUE::Str(Info(What[I]).NameTr), Has, Times[I], S.Wrap.GramsOf(What[I]))); }
+	Check(TEXT("az_orta_cok"), bAll, FString::Join(Seen, TEXT(", ")));
+	const double Used = StockBefore - S.Stock.Amount(EIngredient::Parsley);
+	Check(TEXT("stoktan_duser"), FMath::Abs(Used - PortionGrams(EIngredient::Parsley, 3, K->Product)) < 0.6, FString::Printf(TEXT("maydanoz %.1f g"), Used));
+	Check(TEXT("dorduncu_dokunus"), !K->Tap(EIngredient::Parsley) && !K->IsTossing());
+	// parmakla yayma: lavaşın üstünde gerçek sürükleme
+	const float Before = S.Wrap.Evenness();
+	for (float Y = -2.4f; Y <= 2.5f; Y += 0.8f)
+	{
+		FVector2D A, B;
+		UGameplayStatics::ProjectWorldToScreen(PC, K->GetActorTransform().TransformPosition(FVector(Y, -10.5, 0)), A);
+		UGameplayStatics::ProjectWorldToScreen(PC, K->GetActorTransform().TransformPosition(FVector(Y, 10.5, 0)), B);
+		K->PointerDown(A);
+		for (int32 I = 1; I <= 16; ++I) { K->PointerMove(FMath::Lerp(A, B, I / 16.0)); K->Tick(0.02f); }
+		K->PointerUp();
+	}
+	Check(TEXT("parmakla_yayma"), S.Wrap.Evenness() > 0.6f && S.Wrap.Evenness() >= Before - 0.05f, FString::Printf(TEXT("yayilim yuzde %.0f, once %.0f"), S.Wrap.Evenness() * 100.0f, Before * 100.0f));
+	return false;
+}
+
 void AKofteSmoke::Press(const FKey& Key, bool bDown)
 {
 	GetWorld()->GetFirstPlayerController()->InputKey(FInputKeyEventArgs::CreateSimulated(Key, bDown ? IE_Pressed : IE_Released, bDown ? 1.0f : 0.0f));
@@ -937,42 +1016,21 @@ void AKofteSmoke::Tick(float Dt)
 			for (const EIngredient W : {EIngredient::Lavash, EIngredient::CigKofte, EIngredient::Lettuce}) S.Stock.Add(W, 400.0f, 1.0f, 1.0f, 0.0f); // yoğun bir günün sonunda depo boş olabilir
 			PC->OpenKitchen(EKofteBoard::Wrap);
 			PC->Kitchen()->Discard();
-			PC->Kitchen()->LayLavash();
-			for (int32 I = 0; I < 7; ++I) S.CookKofte(-9.0f + 3.0f * static_cast<float>(I), 0.0f, 15.0f);
-			for (float Y = -2.0f; Y <= 2.0f; Y += 0.8f) for (float X = -10.0f; X < 10.0f; X += 1.0f) S.Wrap.Spread(X, Y, X + 1.0f, Y, 0.6f);
-			PC->Kitchen()->SetTool(EKofteTool::Lettuce);
+			for (size_t I = 0; I < NumFillings; ++I) S.Stock.Add(FillingAt(I), 500.0f, 1.0f, 1.0f, 0.0f);
 			Next(40);
 		}
-		else if (K == 4) // dokunma yolu: ekrandaki nokta -> tahta -> çekirdek
-		{
-			int32 W = 0, H = 0;
-			PC->GetViewportSize(W, H);
-			const float Before = S.Wrap.GramsOf(EIngredient::Lettuce);
-			PC->Kitchen()->PointerDown(FVector2D(W * 0.5, H * 0.5));
-			for (int32 I = 0; I < 12; ++I) PC->Kitchen()->Tick(0.05f);
-			PC->Kitchen()->PointerUp();
-			Check(TEXT("tezgah_dokunma"), W > 0 && S.Wrap.GramsOf(EIngredient::Lettuce) > Before + 3.0f, FString::Printf(TEXT("%dx%d ekran, %.1f g marul"), W, H, S.Wrap.GramsOf(EIngredient::Lettuce) - Before));
-			Next(6);
-		}
+		else if (K == 4) { if (RunTaps()) return; Next(6); }
 		else if (K == 5) { Shoot(TEXT("tezgah")); Next(4); }
-		else if (K == 6) // şişe: ağzı imlecin üstünde, damlalar düşüyor
+		else if (K == 6) { Click(AKofteKitchen::ESpot::Bottle, EIngredient::HotSauce); TapAge = 0; Next(1); }
+		else if (K == 7) // şişe eldeyken: ağzı lavaşın üstünde, damlalar düşüyor
 		{
-			int32 W = 0, H = 0;
-			PC->GetViewportSize(W, H);
-			PC->Kitchen()->SetTool(EKofteTool::HotSauce);
-			PC->Kitchen()->PointerDown(FVector2D(W * 0.46, H * 0.44));
-			Next(12);
-		}
-		else if (K == 7)
-		{
-			// Basılı tutulan parmak kıpırdamadan durunca da dökmeye devam etmeli
-			Check(TEXT("sos_basili"), S.Wrap.GramsOf(EIngredient::HotSauce) > 3.0f, FString::Printf(TEXT("%.1f g"), S.Wrap.GramsOf(EIngredient::HotSauce)));
+			if (PC->Kitchen()->IsTossing() && S.Wrap.GramsOf(EIngredient::HotSauce) <= 0.0f && ++TapAge < 200) return;
 			Shoot(TEXT("sos"));
-			Next(4);
+			Next(20);
 		}
 		else if (K == 8) // yoğurma: su, düğmenin kendisine basılı tutunca akar
 		{
-			PC->Kitchen()->PointerUp();
+			Check(TEXT("sos_dokunma"), PC->Kitchen()->Level(EIngredient::HotSauce) == 1, FString::Printf(TEXT("tek dokunus %.1f g"), S.Wrap.GramsOf(EIngredient::HotSauce)));
 			PC->Kitchen()->Discard();
 			S.Stock.Add(EIngredient::KofteMix, 2500.0f, 1.0f, 1.0f, 0.0f);
 			PC->OpenKitchen(EKofteBoard::Knead);
@@ -1084,17 +1142,20 @@ void AKofteSmoke::Tick(float Dt)
 			PC->OpenKitchen(EKofteBoard::Plate);
 			PC->Kitchen()->Discard();
 			PC->Kitchen()->StartPlate();
-			PC->Kitchen()->AddPlateTopping(EIngredient::Lettuce);
 			for (int32 I = 0; I < 5; ++I)
 			{
 				PC->Kitchen()->PointerDown(FVector2D(W * (0.43 + 0.035 * I), H * (0.47 + 0.02 * (I % 2))));
 				for (int32 J = 0; J < 9; ++J) PC->Kitchen()->Tick(0.05f);
 				PC->Kitchen()->PointerUp();
 			}
-			PC->Kitchen()->AddPlateTopping(EIngredient::Chips);
+			PC->Kitchen()->Tap(EIngredient::Lettuce);
+			PC->Kitchen()->Tap(EIngredient::Lettuce);
+			PC->Kitchen()->Tap(EIngredient::Chips);
+			for (int32 J = 0; J < 120 && PC->Kitchen()->IsTossing(); ++J) PC->Kitchen()->Tick(0.05f);
+			for (int32 J = 0; J < 8; ++J) PC->Kitchen()->Tick(0.05f);
 			Next(30);
 		}
-		else if (K == 32) { Check(TEXT("cipsli_tabak"), S.Plate.HasChips() && S.Plate.Pieces() > 0, FString::Printf(TEXT("%d parca"), S.Plate.Pieces())); Shoot(TEXT("cipsli_tabak")); Next(4); }
+		else if (K == 32) { Check(TEXT("cipsli_tabak"), S.Plate.HasChips() && S.Plate.Pieces() > 0 && PC->Kitchen()->Level(EIngredient::Lettuce) == 2, FString::Printf(TEXT("%d parca, marul %d. basamak"), S.Plate.Pieces(), PC->Kitchen()->Level(EIngredient::Lettuce))); Shoot(TEXT("cipsli_tabak")); Next(4); }
 		else if (K == 33) { PC->Kitchen()->FinishPlate(); S.GrabDrink(EProduct::Gummies); S.GrabDrink(EProduct::Sushi); G->Flush(); PC->SetMode(EKofteMode::Play); Next(6); }
 		else if (K == 34) // elinde tepsiyle önden
 		{

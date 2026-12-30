@@ -209,7 +209,7 @@
    "slot": 0
   },
   {
-   "mesh": "SM_TrayLemon",
+   "mesh": "SM_TrayChips",
    "at": [
     -1.8,
     4.205,
@@ -220,7 +220,7 @@
    "slot": 1
   },
   {
-   "mesh": "SM_TrayParsley",
+   "mesh": "SM_TrayLemon",
    "at": [
     -1.6,
     4.205,
@@ -231,7 +231,7 @@
    "slot": 2
   },
   {
-   "mesh": "SM_TrayLettuce",
+   "mesh": "SM_TrayParsley",
    "at": [
     -1.4,
     4.205,
@@ -540,30 +540,10 @@
    "scale": 1.0
   },
   {
-   "mesh": "SM_BottlePomegranate",
-   "at": [
-    -0.61,
-    4.45,
-    1.04
-   ],
-   "yaw": 180,
-   "scale": 1.0
-  },
-  {
-   "mesh": "SM_BottleHot",
-   "at": [
-    -0.535,
-    4.45,
-    1.04
-   ],
-   "yaw": 180,
-   "scale": 1.0
-  },
-  {
    "mesh": "SM_PaperStack",
    "at": [
-    -0.4,
-    4.7,
+    -0.38,
+    4.76,
     1.04
    ],
    "yaw": 4,

@@ -62,7 +62,7 @@ def fill():
     cx, cy = sum(PLAN["counter"]["x"]) / 2, sum(PLAN["counter"]["y"]) / 2
     put("SM_Counter", cx, cy, F)
     put("SM_Vitrine", sum(PLAN["counter"]["vitrine_x"]) / 2, 4.205, CT)
-    slots = {1: ("SM_TrayLemon", None), 2: ("SM_TrayParsley", None), 3: ("SM_TrayLettuce", None), 4: ("SM_TrayKofte", None), 5: ("SM_TrayKofte", None), 6: ("SM_TrayPickle", None),
+    slots = {1: ("SM_TrayChips", None), 2: ("SM_TrayLemon", None), 3: ("SM_TrayParsley", None), 4: ("SM_TrayKofte", None), 5: ("SM_TrayKofte", None), 6: ("SM_TrayPickle", None),
              7: ("SM_TrayLettuce", None), 0: ("SM_TrayParsley", "upgrade:counter1"), 8: ("SM_TrayKofte", "upgrade:counter1"), 9: ("SM_TrayPickle", "upgrade:counter2")}
     for i, (n, t) in sorted(slots.items()):
         put(n, -2.0 + .20 * i, 4.205, TRAY_Z, 90 if i % 2 else -90, t, slot=i)
@@ -84,9 +84,8 @@ def fill():
     put("SM_Tongs", -1.475, 4.64, CT, 90)
     put("SM_Spatula", -.762, 4.62, CT, 90)
     put("SM_KnifeChef", -.700, 4.66, CT, 90)
-    put("SM_BottlePomegranate", -.610, 4.450, CT, 180)
-    put("SM_BottleHot", -.535, 4.450, CT, 180)
-    put("SM_PaperStack", -.400, 4.70, CT, 4)
+    # Nar ekşisi ve acı sos şişeleri burada değil: oyuncu eline aldığı için onları tezgâh sınıfı çizer (KofteKitchen, BottleHome)
+    put("SM_PaperStack", -.380, 4.76, CT, 4)
     put("SM_ScaleDigital", .02, 4.64, CT, 180)
     put("SM_ServingTray", .40, 4.66, CT)
     put("SM_GloveBox", -2.13, 4.74, CT, 180)

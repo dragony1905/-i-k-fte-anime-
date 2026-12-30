@@ -278,6 +278,26 @@ int32 SKofteBar::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateRect
 	return Layer + 3;
 }
 
+int32 SKofteDot::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateRect&, FSlateWindowElementList& Out, int32 Layer, const FWidgetStyle&, bool) const
+{
+	const FVector2f S = G.GetLocalSize();
+	const float D = FMath::Min(S.X, S.Y);
+	FLinearColor Faint = KofteUI::Colors().Text;
+	Faint.A = 0.18f;
+	if (Ring.Get()) // istenen basamak: dışta ince halka, içi oyuk
+	{
+		FLinearColor Hoop = KofteUI::Colors().Text;
+		Hoop.A = 0.92f;
+		DrawRound(Out, Layer, G, FVector2f::ZeroVector, FVector2f(D, D), Hoop, D * 0.5f);
+		FLinearColor Hole = KofteUI::Colors().Panel;
+		Hole.A = 1.0f;
+		DrawRound(Out, Layer + 1, G, FVector2f(1.8f, 1.8f), FVector2f(D - 3.6f, D - 3.6f), Hole, D * 0.5f);
+	}
+	const float In = 3.2f;
+	DrawRound(Out, Layer + 2, G, FVector2f(In, In), FVector2f(D - In * 2.0f, D - In * 2.0f), Filled.Get() ? Color.Get() : Faint, D * 0.5f);
+	return Layer + 3;
+}
+
 void SKofteRing::Draw(FSlateWindowElementList& Out, int32 Layer, const FGeometry& G, const FVector2f& C, float Radius, float V, float Thick)
 {
 	const FKoftePalette& P = KofteUI::Colors();

@@ -4,6 +4,11 @@
 #include "Player/KofteController.h"
 #include "UI/KofteStyle.h"
 #include "UI/SKofteHud.h"
+#include "Engine/GameViewportClient.h"
+#include "Engine/World.h"
+#include "Kismet/GameplayStatics.h"
+#include "Widgets/SCanvas.h"
+#include "Widgets/SViewport.h"
 #include "Widgets/Layout/SBox.h"
 #include "Widgets/SBoxPanel.h"
 #include "Widgets/SOverlay.h"
@@ -63,6 +68,7 @@ void SKofteCook::Construct(const FArguments&, AKofteController* InPC)
 	ChildSlot
 	[
 		SNew(SOverlay).Visibility(EVisibility::SelfHitTestInvisible)
+		+ SOverlay::Slot()[Labels()]
 		// sipariş ve ipucu
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Top).Padding(0, 24)
 		[
@@ -81,6 +87,13 @@ void SKofteCook::Construct(const FArguments&, AKofteController* InPC)
 							for (const FVisit& V : S->Visits) if (V.Id == Id) return FText::Format(INVTEXT("{0}: {1}"), KofteUE::Txt(S->Town.Residents[static_cast<size_t>(V.Resident)].Name), KofteUE::Txt(DescribeLine(*L)));
 							return FText();
 						}), 13.5f, 0, EKofteInk::Dim, 520)
+					]
+					+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 4, 0, 0)
+					[
+						SNew(SBox).Visibility_Lambda([this]() { const FGameSim* S = Sim(); return S && !OnPlate() && PC->Kitchen()->Board() == EKofteBoard::Wrap && S->Wrap.GramsOf(EIngredient::CigKofte) > 1.0f ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+						[
+							Ui::Text(TAttribute<FText>::CreateLambda([this]() { const FGameSim* S = Sim(); return S ? FText::Format(S->Wrap.FillRatio() > 1.12f ? INVTEXT("Yayılım %{0} · fazla dolu, sararken yırtılabilir") : INVTEXT("Yayılım %{0} · doluluk %{1}"), KofteUE::Num(FMath::RoundToInt(S->Wrap.Evenness() * 100.0f)), KofteUE::Num(FMath::RoundToInt(S->Wrap.FillRatio() * 100.0f))) : FText(); }), 12.5f, 0, EKofteInk::Dim)
+						]
 					], FMargin(22, 13))
 			]
 		]
@@ -99,7 +112,6 @@ void SKofteCook::Construct(const FArguments&, AKofteController* InPC)
 			]
 			+ SHorizontalBox::Slot().AutoWidth()[Ui::Button(Close, [this]() { if (PC.IsValid()) PC->Back(); })]
 		]
-		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Center).Padding(28, 0)[SNew(SBox).Visibility_Lambda([this]() { const EKofteBoard B = PC.IsValid() && PC->Kitchen() ? PC->Kitchen()->Board() : EKofteBoard::None; return B == EKofteBoard::Wrap || B == EKofteBoard::Plate ? EVisibility::SelfHitTestInvisible : EVisibility::Collapsed; })[Scale()]]
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0, 0, 0, 26)[SNew(SBox).Visibility(Show(EKofteBoard::Wrap))[WrapTools()]]
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0, 0, 0, 26)[SNew(SBox).Visibility(Show(EKofteBoard::Plate))[PlateTools()]]
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0, 0, 0, 26)[SNew(SBox).Visibility(Show(EKofteBoard::Knead))[KneadTools()]]
@@ -133,17 +145,15 @@ TSharedRef<SWidget> SKofteCook::WrapTools()
 	Ui::FButton Lay = Round("lavas", INVTEXT("Lavaş"), PC.Get());
 	Lay.bEnabled = StageIs({EWrapStage::Empty});
 	Row->AddSlot().AutoWidth().Padding(3, 0)[Ui::Button(Lay, [this]() { PC->Kitchen()->LayLavash(); })];
+	// Malzemeler burada değil: kabın kendisine dokunulur
 	struct FTool { EKofteTool Tool; const TCHAR* Icon; const TCHAR* Label; };
-	static const FTool Tools[] = {
-		{EKofteTool::Kofte, TEXT("kofte"), TEXT("Köfte")}, {EKofteTool::Spread, TEXT("yay"), TEXT("Yay")}, {EKofteTool::Lettuce, TEXT("marul"), TEXT("Marul")},
-		{EKofteTool::Parsley, TEXT("maydanoz"), TEXT("Maydanoz")}, {EKofteTool::Lemon, TEXT("limon"), TEXT("Limon")}, {EKofteTool::Pomegranate, TEXT("nar"), TEXT("Nar ekşisi")},
-		{EKofteTool::HotSauce, TEXT("aci"), TEXT("Acı sos")}, {EKofteTool::Pickle, TEXT("tursu"), TEXT("Turşu")}, {EKofteTool::Fold, TEXT("katla"), TEXT("Katla")}, {EKofteTool::Roll, TEXT("sar"), TEXT("Sar")}};
+	static const FTool Tools[] = {{EKofteTool::Spread, TEXT("yay"), TEXT("Yay")}, {EKofteTool::Fold, TEXT("katla"), TEXT("Katla")}, {EKofteTool::Roll, TEXT("sar"), TEXT("Sar")}};
 	for (const FTool& T : Tools)
 	{
 		Ui::FButton B = Round(T.Icon, FText::FromString(T.Label), PC.Get());
 		B.bActive = TAttribute<bool>::CreateLambda([this, X = T.Tool]() { return PC.IsValid() && PC->Kitchen()->Tool() == X; });
 		B.bEnabled = T.Tool == EKofteTool::Roll ? StageIs({EWrapStage::Lavash, EWrapStage::Rolling}) : StageIs({EWrapStage::Lavash});
-		Row->AddSlot().AutoWidth().Padding(3, 0)[Ui::Button(B, [this, X = T.Tool]() { PC->Kitchen()->SetTool(X); })];
+		Row->AddSlot().AutoWidth().Padding(3, 0)[Ui::Button(B, [this, X = T.Tool]() { PC->Kitchen()->Choose(X); })];
 	}
 	Ui::FButton Paper = Round("durum", INVTEXT("Kâğıda sar"), PC.Get()), Bag = Round("torba", INVTEXT("Paket yap"), PC.Get()), Bin = Round("cop", INVTEXT("Çöpe at"), PC.Get());
 	Paper.bEnabled = Bag.bEnabled = StageIs({EWrapStage::Rolled});
@@ -169,45 +179,94 @@ TSharedRef<SWidget> SKofteCook::WrapTools()
 		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Ui::Panel(Row, FMargin(12), 26)];
 }
 
-// Tartı: her malzemenin gramı ve siparişin istediği miktar
-TSharedRef<SWidget> SKofteCook::Scale()
+int32 SKofteCook::WantedLevel(EIngredient What) const
 {
-	const TSharedRef<SVerticalBox> List = SNew(SVerticalBox);
-	static const TCHAR* Icons[NumFillings] = {TEXT("kofte"), TEXT("marul"), TEXT("maydanoz"), TEXT("limon"), TEXT("nar"), TEXT("aci"), TEXT("tursu")};
-	for (size_t I = 0; I < NumFillings; ++I)
+	const FOrderLine* L = Wanted();
+	if (What == EIngredient::Chips) return L && L->Product == EProduct::ChipsPlate ? 1 : 0;
+	if (What == EIngredient::CigKofte) return 2;
+	const size_t I = Idx(What) - Idx(EIngredient::Lettuce);
+	return I < NumToppings ? static_cast<int32>(Idx(L ? L->Toppings[I] : EAmount::Normal)) : 0;
+}
+
+// Tahtadaki nokta -> ekran -> bu arayüz katmanı. Telefonda güvenli alan boşluğu olabildiği için oyun penceresinin yeri hesaba katılır
+FVector2D SKofteCook::SpotAt(EIngredient What) const
+{
+	const FVector2D Away(-4000, -4000);
+	const AKofteKitchen* K = PC.IsValid() ? PC->Kitchen() : nullptr;
+	const UGameViewportClient* View = K && K->GetWorld() ? K->GetWorld()->GetGameViewport() : nullptr;
+	if (!View || !Marks || !View->GetGameViewportWidget()) return Away;
+	for (const AKofteKitchen::FSpot& S : K->Spots())
 	{
-		const EIngredient W = FillingAt(I);
-		auto Target = [this, I]() -> float
-		{
-			const FOrderLine* L = Wanted();
-			const FProductInfo& P = Info(L ? L->Product : OnPlate() ? (Sim() && Sim()->Plate.HasChips() ? EProduct::ChipsPlate : EProduct::Portion) : EProduct::Durum);
-			if (I == 0) return P.KofteGrams;
-			return ToppingTarget(I - 1, L ? L->Toppings[I - 1] : EAmount::Normal, P.ToppingScale);
-		};
-		auto Now = [this, W]() { const FGameSim* S = Sim(); return !S ? 0.0f : OnPlate() ? S->Plate.GramsOf(W) : S->Wrap.GramsOf(W); };
-		List->AddSlot().AutoHeight().Padding(0, 4)
+		if (!S.bLabel || S.What != What) continue;
+		FVector2D Px;
+		if (!UGameplayStatics::ProjectWorldToScreen(PC.Get(), K->GetActorTransform().TransformPosition(S.LabelAt), Px)) return Away;
+		return FVector2D(Marks->GetCachedGeometry().AbsoluteToLocal(FVector2D(View->GetGameViewportWidget()->GetCachedGeometry().GetAbsolutePosition()) + Px));
+	}
+	return Away;
+}
+
+void SKofteCook::Tick(const FGeometry& G, const double Now, const float Dt)
+{
+	SCompoundWidget::Tick(G, Now, Dt);
+	// Miktar basamakları sıradaki siparişin ürününe göredir (mega dürümün "orta"sı daha çoktur)
+	if (!PC.IsValid() || !PC->Kitchen() || !Sim()) return;
+	const FOrderLine* L = Wanted();
+	PC->Kitchen()->Product = L ? L->Product : OnPlate() ? EProduct::Portion : EProduct::Durum;
+}
+
+// Her kabın önünde: adı, kaç dokunuş konduğu (dolu nokta), siparişin istediği (halka) ve gram
+TSharedRef<SWidget> SKofteCook::Labels()
+{
+	SAssignNew(Marks, SCanvas).Visibility(EVisibility::HitTestInvisible);
+	struct FMark { EIngredient What; const TCHAR* Label; int32 Dots; };
+	static const FMark Names[] = {{EIngredient::CigKofte, TEXT("Çiğ köfte"), 3}, {EIngredient::Lettuce, TEXT("Marul"), 3}, {EIngredient::Parsley, TEXT("Maydanoz"), 3}, {EIngredient::Lemon, TEXT("Limon"), 3},
+		{EIngredient::Pomegranate, TEXT("Nar ekşisi"), 3}, {EIngredient::HotSauce, TEXT("Acı sos"), 3}, {EIngredient::Pickle, TEXT("Turşu"), 3}, {EIngredient::Chips, TEXT("Mısır cipsi"), 1}, {EIngredient::Lavash, TEXT("Lavaş"), 0}, {EIngredient::Paper, TEXT("Kâğıt"), 0}};
+	const FVector2D Size(136, 58);
+	for (const FMark& N : Names)
+	{
+		const EIngredient W = N.What;
+		const TSharedRef<SHorizontalBox> Dots = SNew(SHorizontalBox);
+		for (int32 D = 1; D <= N.Dots; ++D)
+			Dots->AddSlot().AutoWidth().Padding(2.5f, 0)
+			[
+				SNew(SKofteDot).Filled_Lambda([this, W, D]() { return PC.IsValid() && PC->Kitchen() && PC->Kitchen()->Level(W) >= D; }).Ring_Lambda([this, W, D]() { return WantedLevel(W) >= D; })
+				.Color_Lambda([this, W]()
+				{
+					const FKoftePalette& P = Ui::Colors();
+					const int32 Has = PC.IsValid() && PC->Kitchen() ? PC->Kitchen()->Level(W) : 0, Want = WantedLevel(W);
+					return Has > Want ? P.Bad : Has == Want ? P.Good : P.Accent; // fazla: kırmızı, tam: yeşil, eksik: vurgu rengi
+				})
+			];
+		Marks->AddSlot().Position(TAttribute<FVector2D>::CreateLambda([this, W, Size]() { return SpotAt(W) - FVector2D(Size.X * 0.5, 0); })).Size(Size)
 		[
-			SNew(SHorizontalBox)
-			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 9, 0)[Ui::Picture(FName(Icons[I]), 20)]
-			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+			SNew(SBox).HAlign(HAlign_Center).VAlign(VAlign_Top).Visibility_Lambda([this, W]()
+			{
+				const EKofteBoard B = PC.IsValid() && PC->Kitchen() ? PC->Kitchen()->Board() : EKofteBoard::None;
+				const FGameSim* S = Sim();
+				if (!S || (B != EKofteBoard::Wrap && B != EKofteBoard::Plate)) return EVisibility::Collapsed;
+				const bool bPlate = B == EKofteBoard::Plate;
+				if (W == EIngredient::Lavash) return !bPlate && S->Wrap.Stage() == EWrapStage::Empty ? EVisibility::HitTestInvisible : EVisibility::Collapsed;
+				if (W == EIngredient::Paper) return !bPlate && S->Wrap.Stage() == EWrapStage::Rolled ? EVisibility::HitTestInvisible : EVisibility::Collapsed;
+				if (W == EIngredient::Chips) return bPlate ? EVisibility::HitTestInvisible : EVisibility::Collapsed;
+				return bPlate || S->Wrap.Stage() == EWrapStage::Lavash ? EVisibility::HitTestInvisible : EVisibility::Collapsed;
+			})
 			[
-				// Hedefin %80-%125 arası yeşil bölge; çubuk hedefin 1,6 katına kadar gösterir
-				SNew(SKofteBar).Width(130).Height(9).bNeedle(true)
-				.ZoneMin_Lambda([Target]() { return Target() > 0.0f ? 0.8f / 1.6f : 0.0f; }).ZoneMax_Lambda([Target]() { return Target() > 0.0f ? 1.25f / 1.6f : 0.04f; })
-				.Value_Lambda([Target, Now]() { const float T = Target(); return T > 0.0f ? Now() / (T * 1.6f) : FMath::Min(1.0f, Now() / 20.0f); })
-				.Color_Lambda([Target, Now]() { const float T = Target(), N = Now(); const FKoftePalette& P = Ui::Colors(); return T <= 0.0f ? (N > 1.5f ? P.Bad : P.Good) : N > T * 1.25f ? P.Bad : N >= T * 0.8f ? P.Good : P.Accent; })
-			]
-			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(10, 0, 0, 0)
-			[
-				SNew(SBox).MinDesiredWidth(74)[Ui::Text(TAttribute<FText>::CreateLambda([Target, Now]() { const float T = Target(); return T > 0.0f ? FText::Format(INVTEXT("{0} / {1}"), KofteUE::Num(FMath::RoundToInt(Now())), KofteUE::Num(FMath::RoundToInt(T))) : Now() > 0.5f ? KofteUE::Num(FMath::RoundToInt(Now())) : INVTEXT("istemiyor"); }), 12.5f, 1, EKofteInk::Dim)]
+				Ui::Panel(SNew(SVerticalBox)
+					+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Ui::Text(FText::FromString(N.Label), 12.5f, 1)]
+					+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 3, 0, 0)
+					[
+						SNew(SHorizontalBox).Visibility(N.Dots ? EVisibility::HitTestInvisible : EVisibility::Collapsed)
+						+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Dots]
+						+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(5, 0, 0, 0)
+						[
+							SNew(SBox).Visibility(W == EIngredient::Chips ? EVisibility::Collapsed : EVisibility::HitTestInvisible)
+							[Ui::Text(TAttribute<FText>::CreateLambda([this, W]() { return FText::Format(INVTEXT("{0} g"), KofteUE::Num(FMath::RoundToInt(PC.IsValid() && PC->Kitchen() ? PC->Kitchen()->Grams(W) : 0.0f))); }), 11, 0, EKofteInk::Dim)]
+						]
+					], FMargin(10, 6), 14)
 			]
 		];
 	}
-	List->AddSlot().AutoHeight().Padding(0, 8, 0, 0)
-	[
-		Ui::Text(TAttribute<FText>::CreateLambda([this]() { const FGameSim* S = Sim(); return S && OnPlate() ? FText::Format(INVTEXT("Sıkım %{0}"), KofteUE::Num(FMath::RoundToInt(S->Plate.GripMean() * 100.0f))) : S ? FText::Format(INVTEXT("Yayılım %{0} · doluluk %{1}"), KofteUE::Num(FMath::RoundToInt(S->Wrap.Evenness() * 100.0f)), KofteUE::Num(FMath::RoundToInt(S->Wrap.FillRatio() * 100.0f))) : FText(); }), 12, 0, EKofteInk::Dim)
-	];
-	return SNew(SBox).Visibility(EVisibility::HitTestInvisible)[Ui::Panel(List, FMargin(18, 14), 22)];
+	return Marks.ToSharedRef();
 }
 
 TSharedRef<SWidget> SKofteCook::PlateTools()
@@ -215,17 +274,8 @@ TSharedRef<SWidget> SKofteCook::PlateTools()
 	const TSharedRef<SHorizontalBox> Row = SNew(SHorizontalBox);
 	Ui::FButton Piece = Round("kofte", INVTEXT("Sık ve koy"), PC.Get());
 	Piece.bActive = TAttribute<bool>::CreateLambda([this]() { return PC.IsValid() && PC->Kitchen()->Tool() == EKofteTool::Piece; });
-	Row->AddSlot().AutoWidth().Padding(3, 0)[Ui::Button(Piece, [this]() { PC->Kitchen()->SetTool(EKofteTool::Piece); })];
-	struct FTop { EIngredient What; const TCHAR* Icon; const TCHAR* Label; };
-	static const FTop Tops[] = {{EIngredient::Lettuce, TEXT("marul"), TEXT("Marul")}, {EIngredient::Parsley, TEXT("maydanoz"), TEXT("Maydanoz")}, {EIngredient::Lemon, TEXT("limon"), TEXT("Limon")},
-		{EIngredient::Pomegranate, TEXT("nar"), TEXT("Nar ekşisi")}, {EIngredient::HotSauce, TEXT("aci"), TEXT("Acı sos")}, {EIngredient::Pickle, TEXT("tursu"), TEXT("Turşu")}, {EIngredient::Chips, TEXT("cips"), TEXT("Mısır cipsi")}};
+	Row->AddSlot().AutoWidth().Padding(3, 0)[Ui::Button(Piece, [this]() { PC->Kitchen()->Choose(EKofteTool::Piece); })];
 	const TAttribute<bool> bPlate = TAttribute<bool>::CreateLambda([this]() { const FGameSim* S = Sim(); return S && S->Plate.IsActive(); });
-	for (const FTop& T : Tops)
-	{
-		Ui::FButton B = Round(T.Icon, FText::FromString(T.Label), PC.Get());
-		B.bEnabled = bPlate;
-		Row->AddSlot().AutoWidth().Padding(3, 0)[Ui::Button(B, [this, W = T.What]() { PC->Kitchen()->AddPlateTopping(W); })];
-	}
 	Ui::FButton Done = Round("tamam", INVTEXT("Tabağı bitir"), PC.Get()), Bin = Round("cop", INVTEXT("Çöpe at"), PC.Get());
 	Done.Kind = EKofteBox::Good;
 	Done.bEnabled = TAttribute<bool>::CreateLambda([this]() { const FGameSim* S = Sim(); return S && S->Plate.Pieces() >= 3; });

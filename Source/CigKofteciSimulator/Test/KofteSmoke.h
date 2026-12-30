@@ -1,5 +1,6 @@
 #pragma once
 #include "Core/KofteTypes.h"
+#include "Cooking/KofteKitchen.h"
 #include "GameFramework/Actor.h"
 #include "Player/KofteInteraction.h"
 #include "KofteSmoke.generated.h"
@@ -35,6 +36,10 @@ private:
 	enum class ETry : uint8 { Drink, Order, Give, Pay, Count };
 	bool RunTry();                      // deneme sürüyorsa true
 	bool RunSide();                     // sabah: kediyi sev, komşuyla konuş, otur ve kalk, temizlik yap; sürüyorsa true
+	bool RunTaps();                     // yeni tezgâh: kaplara dokunma; sürüyorsa true
+	bool Click(AKofteKitchen::ESpot Kind, Kofte::EIngredient What);
+	int32 TapAge = 0;
+	double StockBefore = 0.0;
 	bool RunMove();                     // depar, konuşarak yürüme, banka oturma; sürüyorsa true
 	void Press(const FKey& Key, bool bDown);
 	void ShootFrom(const FVector& From, const FVector& At, float Fov, const TCHAR* Name);

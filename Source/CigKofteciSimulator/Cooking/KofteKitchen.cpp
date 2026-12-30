@@ -21,7 +21,7 @@ namespace
 {
 // Tahta uzayı: aktörün +X'i ileri (sarma yönü), +Y'si sağ. Çekirdekte x sağ, y ileri.
 FVector Local(const FVec3& P) { return FVector(P.Y, P.X, P.Z); }
-constexpr float LumpGrams = 15.0f, MixGrams = 900.0f, RollTravel = 24.0f;
+constexpr float MixGrams = 900.0f, RollTravel = 24.0f;
 constexpr float PieceGrams = 24.0f; // altı parça bir porsiyonun gramını tutturur
 
 EIngredient ToolIngredient(EKofteTool T)
@@ -37,6 +37,23 @@ EIngredient ToolIngredient(EKofteTool T)
 	default: return EIngredient::CigKofte;
 	}
 }
+EKofteTool ToolFor(EIngredient W)
+{
+	switch (W)
+	{
+	case EIngredient::Lettuce: return EKofteTool::Lettuce;
+	case EIngredient::Parsley: return EKofteTool::Parsley;
+	case EIngredient::Pickle: return EKofteTool::Pickle;
+	case EIngredient::Lemon: return EKofteTool::Lemon;
+	case EIngredient::Pomegranate: return EKofteTool::Pomegranate;
+	case EIngredient::HotSauce: return EKofteTool::HotSauce;
+	default: return EKofteTool::Kofte;
+	}
+}
+// Şişelerin tezgâhtaki yeri (tahta uzayı, cm): elde değilken burada durur
+const FVector BottleHome[2] = {FVector(9.0, -50.0, -2.8), FVector(9.0, -62.0, -2.8)};
+const EKofteTool BottleTool[2] = {EKofteTool::Pomegranate, EKofteTool::HotSauce};
+constexpr float ReachT = 0.17f, GrabT = 0.10f, CarryT = 0.19f, SweepT = 0.40f; // bir dokunuşun evreleri, sn
 constexpr int32 NumDrops = 9;
 // Tahtadaki parçaların boyu: modeller tepsideki tutamın boyundadır, dürüme doğranmışı girer
 float BitScale(EIngredient What) { return What == EIngredient::Lettuce ? 0.50f : What == EIngredient::Parsley ? 0.34f : What == EIngredient::Pickle ? 0.64f : 1.0f; }
@@ -78,7 +95,7 @@ void AKofteKitchen::BeginPlay()
 	Game = UKofteGameSubsystem::Get(this);
 	UKofteAssets* Assets = UKofteAssets::Get(this);
 	if (!Assets) return;
-	if (Game) Game->OnReset.AddWeakLambda(this, [this]() { Bits.Reset(); if (ChipRing) ChipRing->ClearInstances(); bDirty = true; });
+	if (Game) Game->OnReset.AddWeakLambda(this, [this]() { Bits.Reset(); Tosses.Reset(); Flying.Reset(); bAutoPour = false; if (ChipRing) ChipRing->ClearInstances(); bDirty = true; });
 	static const FName Mesh[NumFillings] = {FName("SM_KoftePiece"), FName("SM_LettuceShred"), FName("SM_ParsleySprig"), FName("SM_SauceDrop"), FName("SM_SauceDrop"), FName("SM_SauceDrop"), FName("SM_PickleSlices")};
 	for (size_t I = 0; I < NumFillings; ++I)
 	{
@@ -107,6 +124,18 @@ void AKofteKitchen::BeginPlay()
 	ChipRing->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	ChipRing->SetVisibility(false);
 	ChipRing->RegisterComponent();
+	for (int32 I = 0; I < 2; ++I)
+	{
+		Bottles[I] = NewObject<UStaticMeshComponent>(this);
+		Bottles[I]->SetStaticMesh(Assets->Mesh(I == 0 ? FName("SM_BottlePomegranate") : FName("SM_BottleHot")));
+		Bottles[I]->SetMobility(EComponentMobility::Movable);
+		Bottles[I]->SetupAttachment(RootComponent);
+		Bottles[I]->SetUsingAbsoluteLocation(true); // yoğurma tezgâhına geçince şişeler yerinde kalır
+		Bottles[I]->SetUsingAbsoluteRotation(true);
+		Bottles[I]->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		Bottles[I]->SetVisibility(false);
+		Bottles[I]->RegisterComponent();
+	}
 	// Sosların rengi malzemeden gelir
 	Pile(EIngredient::Lemon)->SetMaterial(0, Assets->Material("M_LemonJuice"));
 	Pile(EIngredient::Pomegranate)->SetMaterial(0, Assets->Material("M_SaucePomegranate"));
@@ -114,6 +143,195 @@ void AKofteKitchen::BeginPlay()
 	Plate->SetStaticMesh(Assets->Mesh("SM_PlateOval"));
 	Plate->SetRelativeRotation(FRotator(0, 90, 0)); // uzun kenarı sağa sola
 	Dough->SetStaticMesh(Assets->Mesh("SM_KofteMound"));
+}
+
+// Dokunulacak yerler dükkânın yerleşiminden okunur: sahnede hangi kap neredeyse orası
+void AKofteKitchen::FindSpots(const AKofteShop* Shop)
+{
+	SpotList.Reset();
+	const FKoftePoint* P = Shop->GetLayout().Point(TEXT("wrap"));
+	if (!P) return;
+	const FTransform Board(FRotator(0, KofteUE::ActorYaw(P->Yaw), 0), P->Target + FVector(0, 0, 0.18));
+	static const TMap<FName, EIngredient> Trays = {{"SM_TrayKofte", EIngredient::CigKofte}, {"SM_TrayLettuce", EIngredient::Lettuce}, {"SM_TrayParsley", EIngredient::Parsley},
+		{"SM_TrayLemon", EIngredient::Lemon}, {"SM_TrayPickle", EIngredient::Pickle}, {"SM_TrayChips", EIngredient::Chips}};
+	for (const FKofteItem& I : Shop->GetLayout().Items)
+	{
+		if (!I.Tag.IsEmpty() && !KofteTagVisible(I.Tag, Game->Sim().Shop)) continue;
+		const FVector At = Board.InverseTransformPosition(I.Transform.GetLocation());
+		if (FMath::Abs(At.Y) > 130.0 || FMath::Abs(At.X) > 70.0) continue;
+		if (const EIngredient* W = Trays.Find(I.Mesh)) SpotList.Add({ESpot::Tray, *W, At + FVector(0, 0, 9), FVector2D(17.0, 10.0), false, FVector::ZeroVector});
+		else if (I.Mesh == "SM_LavashStack") SpotList.Add({ESpot::Lavash, EIngredient::Lavash, At + FVector(0, 0, 4), FVector2D(17.0, 17.0), true, At + FVector(-19, 0, 0)});
+		else if (I.Mesh == "SM_PaperStack") SpotList.Add({ESpot::Paper, EIngredient::Paper, At + FVector(0, 0, 5), FVector2D(16.0, 16.0), true, At + FVector(-15, 0, 0)});
+	}
+	for (int32 I = 0; I < 2; ++I)
+	{
+		SpotList.Add({ESpot::Bottle, I == 0 ? EIngredient::Pomegranate : EIngredient::HotSauce, BottleHome[I] + FVector(0, 0, 10), FVector2D(6.5, 6.0), true, BottleHome[I] + FVector(-9, 0, 0)});
+		Bottles[I]->SetWorldLocationAndRotation(Board.TransformPosition(BottleHome[I]), FRotator(0, Board.Rotator().Yaw - 90.0, 0));
+		Bottles[I]->SetVisibility(true);
+	}
+	// Aynı malzemenin birden çok kabı varsa etiket tahtaya en yakınında (yan yanaysalar ortalarında) bir kez yazılır
+	for (int32 W = 0; W <= static_cast<int32>(Idx(EIngredient::Chips)); ++W)
+	{
+		FSpot* Best = nullptr;
+		for (FSpot& S : SpotList) if (S.Kind == ESpot::Tray && S.What == static_cast<EIngredient>(W) && (!Best || FMath::Abs(S.At.Y) < FMath::Abs(Best->At.Y) - 0.5)) Best = &S;
+		if (!Best) continue;
+		Best->bLabel = true;
+		Best->LabelAt = FVector(Best->At.X - 17.5, Best->At.Y, -2.0);
+		for (const FSpot& S : SpotList) if (&S != Best && S.What == Best->What && S.Kind == ESpot::Tray && FMath::Abs(S.At.Y - Best->At.Y) < 22.0) { Best->LabelAt.Y = (S.At.Y + Best->At.Y) * 0.5; break; }
+	}
+}
+
+const AKofteKitchen::FSpot* AKofteKitchen::SpotUnder(const FVector2D& S) const
+{
+	const APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	FVector From, Dir;
+	if ((BoardNow != EKofteBoard::Wrap && BoardNow != EKofteBoard::Plate) || !PC || !PC->DeprojectScreenPositionToWorld(static_cast<float>(S.X), static_cast<float>(S.Y), From, Dir)) return nullptr;
+	From = GetActorTransform().InverseTransformPosition(From);
+	Dir = GetActorTransform().InverseTransformVector(Dir);
+	if (Dir.Z > -0.05) return nullptr;
+	const FSpot* Best = nullptr;
+	double Near = 1.0; // 1: kabın tam kenarı
+	for (const FSpot& P : SpotList)
+	{
+		const FVector Hit = From + Dir * ((P.At.Z - From.Z) / Dir.Z);
+		double D = FMath::Max(FMath::Abs(Hit.X - P.At.X) / P.Half.X, FMath::Abs(Hit.Y - P.At.Y) / P.Half.Y);
+		if (P.Kind == ESpot::Bottle) // dik duran şişe: gövdesinin ve ağzının üstü de sayılır
+			for (const double Z : {-9.0, 9.0}) { const FVector H = From + Dir * ((P.At.Z + Z - From.Z) / Dir.Z); D = FMath::Min(D, FMath::Max(FMath::Abs(H.X - P.At.X) / P.Half.X, FMath::Abs(H.Y - P.At.Y) / P.Half.Y)); }
+		if (D < Near) { Near = D; Best = &P; }
+	}
+	return Best;
+}
+
+float AKofteKitchen::Grams(EIngredient What) const
+{
+	if (!Game || !Game->HasGame()) return 0.0f;
+	const FGameSim& S = Game->Sim();
+	return BoardNow == EKofteBoard::Plate ? S.Plate.GramsOf(What) : S.Wrap.GramsOf(What);
+}
+
+int32 AKofteKitchen::Level(EIngredient What) const
+{
+	for (int32 I = Tosses.Num() - 1; I >= 0; --I) if (Tosses[I].What == What) return Tosses[I].To;
+	if (What == EIngredient::Chips) return Game && Game->HasGame() && Game->Sim().Plate.HasChips() ? 1 : 0;
+	return PortionLevel(What, Grams(What), Product);
+}
+
+bool AKofteKitchen::Tap(EIngredient What)
+{
+	if (!Game || !Game->HasGame()) return false;
+	const FGameSim& S = Game->Sim();
+	UKofteAudio* Audio = UKofteAudio::Get(this);
+	auto Say = [&](const FText& Text) { Message = Text; MessageLeft = 2.4f; if (Audio) Audio->Play("S_UIError", 0.5f); return false; };
+	if (BoardNow == EKofteBoard::Wrap)
+	{
+		if (What == EIngredient::Chips) return Say(INVTEXT("Mısır cipsi yalnız tabağa konur"));
+		if (S.Wrap.Stage() == EWrapStage::Empty) return Say(INVTEXT("Önce lavaşa dokun, tahtaya serilsin"));
+		if (S.Wrap.Stage() != EWrapStage::Lavash) return Say(INVTEXT("Sarmaya başladın: artık malzeme eklenmez"));
+	}
+	else if (BoardNow == EKofteBoard::Plate) { if (!S.Plate.IsActive()) StartPlate(); }
+	else return false;
+	const int32 To = Level(What) + 1;
+	if (To > (What == EIngredient::Chips ? 1 : MaxPortion)) return Say(INVTEXT("Bu malzeme zaten en çok miktarda"));
+	if (S.Stock.Amount(What) <= 0.0f) { Report(ECookResult::NoStock); return false; }
+	if (Tosses.Num() >= 12) return false;
+	FToss T;
+	T.What = What;
+	T.To = To;
+	double Near = 1.0e9;
+	for (const FSpot& P : SpotList) if (P.What == What && FMath::Abs(P.At.Y) < Near) { Near = FMath::Abs(P.At.Y); T.From = P.At; }
+	if (Tosses.Num() == 0) { ToolBefore = ToolNow == EKofteTool::Fold || ToolNow == EKofteTool::Roll ? EKofteTool::Spread : ToolNow; PointerUp(); }
+	Tosses.Add(T);
+	if (Audio) Audio->Play("S_UIClick", 0.4f, 0.9f + 0.12f * To); // her basamakta bir ton yukarı
+	return true;
+}
+
+void AKofteKitchen::StepToss(float Dt)
+{
+	if (Tosses.Num() == 0) return;
+	FGameSim& S = Game->Sim();
+	FToss& T = Tosses[0];
+	if (!T.bReady)
+	{
+		T.bReady = true;
+		if (T.What == EIngredient::Chips) T.Drops.Add({FVec2(0, 0), 1.0f});
+		else for (const FPortionDrop& D : PortionDrops(T.What, PortionGrams(T.What, T.To, Product) - Grams(T.What), (TossSide++ % 2) != 0, S.Rng)) T.Drops.Add(D);
+		SetTool(ToolFor(T.What));
+	}
+	T.Age += Dt * (1.0f + 0.55f * static_cast<float>(FMath::Min(4, Tosses.Num() - 1))); // art arda dokunuşta el hızlanır
+	const float A = T.Age;
+	auto Row = [&T](float U) { const int32 N = T.Drops.Num(); if (N == 0) return FVector::ZeroVector; const FVec2 P0 = T.Drops[0].At, P1 = T.Drops[N - 1].At; return FVector(FMath::Lerp(P0.Y, P1.Y, U), FMath::Lerp(P0.X, P1.X, U), 0.0); };
+	FVector At = T.From;
+	bAutoPour = false;
+	if (A < ReachT) { At = FMath::Lerp(FVector(-4, 10, 0), T.From, static_cast<double>(FMath::SmoothStep(0.0f, 1.0f, A / ReachT))); TossLift = 9.0f; }
+	else if (A < ReachT + GrabT) { const float U = (A - ReachT) / GrabT; TossLift = 9.0f - 8.0f * FMath::Sin(U * PI); } // avuç kaba dalar
+	else if (A < ReachT + GrabT + CarryT) { const float U = (A - ReachT - GrabT) / CarryT; At = FMath::Lerp(T.From, Row(0.0f), static_cast<double>(FMath::SmoothStep(0.0f, 1.0f, U))); TossLift = 9.0f + 6.0f * FMath::Sin(U * PI); }
+	else
+	{
+		const float U = FMath::Clamp((A - ReachT - GrabT - CarryT) / SweepT, 0.0f, 1.0f);
+		At = Row(U);
+		TossLift = 8.0f;
+		bAutoPour = true;
+		const int32 Due = FMath::Min(T.Drops.Num(), FMath::FloorToInt(U * T.Drops.Num() + 0.999f));
+		for (; T.Done < Due; ++T.Done)
+		{
+			const FPortionDrop& D = T.Drops[T.Done];
+			Flying.Add({T.What, FVector(D.At.Y + FMath::FRandRange(-1.0f, 1.0f), D.At.X + FMath::FRandRange(-1.0f, 1.0f), IsPourable(T.What) ? 5.0f : 10.0f), FVector2f(D.At.X, D.At.Y), D.Grams, 0.0f, IsPourable(T.What) ? 0.05f : 0.15f, FMath::FRandRange(0.0f, 360.0f)});
+		}
+		if (T.What == EIngredient::Pomegranate || T.What == EIngredient::HotSauce) { if (UKofteAudio* Audio = UKofteAudio::Get(this)) Audio->Loop("S_SaucePour", 0.9f); }
+	}
+	World = GetActorTransform().TransformPosition(FVector(At.X, At.Y, 0.0));
+	Cm = LastCm = FVector2D(At.Y, At.X);
+	if (A < ReachT + GrabT + CarryT + SweepT) return;
+	if (UKofteAudio* Audio = UKofteAudio::Get(this)) Audio->Loop("S_SaucePour", 0.0f);
+	bAutoPour = false;
+	Tosses.RemoveAt(0);
+	if (Tosses.Num() == 0)
+	{
+		TossLift = 0.0f;
+		const bool bGoOn = bHeldBack;
+		SetTool(ToolBefore);
+		if (bGoOn) PointerDown(Screen_); // el işteyken tahtaya basılı tutulan parmak şimdi yaymaya başlar
+	}
+}
+
+// Avuçtan bırakılan parçalar düşer; yere değdikleri anda stoktan düşülüp benzetime yazılır
+void AKofteKitchen::StepFlying(float Dt)
+{
+	if (Flying.Num() == 0) return;
+	bBitsMoved = true;
+	for (int32 I = 0; I < Flying.Num();)
+	{
+		Flying[I].Age += Dt;
+		if (Flying[I].Age < Flying[I].Time) { ++I; continue; }
+		const FFlying F = Flying[I];
+		Flying.RemoveAt(I);
+		Land(F);
+	}
+}
+
+void AKofteKitchen::Land(const FFlying& F)
+{
+	FGameSim& S = Game->Sim();
+	UKofteAudio* Audio = UKofteAudio::Get(this);
+	if (BoardNow == EKofteBoard::Plate) { AddPlateTopping(F.What, F.Grams); return; }
+	if (F.What == EIngredient::CigKofte)
+	{
+		const ECookResult R = S.CookKofte(F.To.X, F.To.Y, F.Grams);
+		Report(R);
+		if (R != ECookResult::Ok) return;
+		bDirty = true;
+		if (Audio) Audio->PlayAny(TEXT("S_KofteSquish"), 3, 0.7f);
+		return;
+	}
+	Drop(F.What, FVector2D(F.To.X, F.To.Y), F.Grams, 1.0f, IsPourable(F.What));
+	if (Audio && SoundTimer <= 0.0f && !IsPourable(F.What)) { SoundTimer = 0.2f; Audio->Play(F.What == EIngredient::Lettuce ? "S_LettuceDrop" : F.What == EIngredient::Pickle ? "S_PickleDrop" : "S_ParsleySprinkle"); }
+	else if (Audio && SoundTimer <= 0.0f && F.What == EIngredient::Lemon) { SoundTimer = 0.9f; Audio->Play("S_LemonSqueeze"); }
+}
+
+// Eldeki şişe tezgâhtaki yerinden kalkar
+void AKofteKitchen::PlaceBottles()
+{
+	for (int32 I = 0; I < 2; ++I) if (Bottles[I] && SpotList.Num()) Bottles[I]->SetVisibility(!(ToolMesh->IsVisible() && ToolNow == BottleTool[I]));
 }
 
 UInstancedStaticMeshComponent* AKofteKitchen::Pile(EIngredient What) { return Piles[static_cast<int32>(Idx(What)) - 1]; }
@@ -124,10 +342,15 @@ void AKofteKitchen::Open(EKofteBoard InBoard, AKofteCharacter* Who, const AKofte
 	BoardNow = InBoard;
 	Chef = Who;
 	if (Who) Who->GetMesh()->SetCastShadow(false); // tezgâha güneş vurmaz: 62 bin üçgen gölge haritasına boşuna çizilmesin
-	bDown = bPouring = false;
+	bDown = bPouring = bHeldBack = false;
+	Tosses.Reset();
+	Flying.Reset();
+	TossLift = 0.0f;
+	bAutoPour = false;
 	PourTime = 0.0f;
 	bDirty = true;
 	Sync();
+	FindSpots(Shop);
 	const FKoftePoint* P = Shop->GetLayout().Point(InBoard == EKofteBoard::Knead ? TEXT("knead") : TEXT("wrap"));
 	if (P)
 	{
@@ -137,7 +360,7 @@ void AKofteKitchen::Open(EKofteBoard InBoard, AKofteCharacter* Who, const AKofte
 		const FVector Back = -FRotator(0, KofteUE::ActorYaw(P->Yaw), 0).Vector() * 45.5;
 		if (Who) Who->Work(FVector(P->Target.X + Back.X, P->Target.Y + Back.Y, P->Stand.Z), P->Yaw);
 	}
-	SetTool(InBoard == EKofteBoard::Knead ? EKofteTool::Knead : InBoard == EKofteBoard::Plate ? EKofteTool::Piece : EKofteTool::Kofte);
+	SetTool(InBoard == EKofteBoard::Knead ? EKofteTool::Knead : InBoard == EKofteBoard::Plate ? EKofteTool::Piece : EKofteTool::Spread);
 	if (APlayerController* PC = GetWorld()->GetFirstPlayerController()) PC->SetViewTargetWithBlend(this, 0.4f, VTBlend_Cubic);
 	if (InBoard == EKofteBoard::Knead && !Game->Sim().Batch.IsActive() && Game->Sim().KneadStart(MixGrams) != ECommand::Ok) { Message = INVTEXT("Yoğurmak için en az 200 g köfte harcı gerekir"); MessageLeft = 4.0f; }
 }
@@ -146,6 +369,11 @@ void AKofteKitchen::Close()
 {
 	if (BoardNow == EKofteBoard::None) return;
 	PointerUp();
+	for (const FFlying& F : TArray<FFlying>(Flying)) Land(F); // havadaki parça yarım kalmaz
+	Flying.Reset();
+	Tosses.Reset();
+	TossLift = 0.0f;
+	bAutoPour = bHeldBack = false;
 	bPouring = false;
 	BoardNow = EKofteBoard::None;
 	bDirty = true;
@@ -162,11 +390,12 @@ void AKofteKitchen::CalcCamera(float, FMinimalViewInfo& Out)
 	if (const UGameViewportClient* V = GetWorld()->GetGameViewport()) V->GetViewportSize(Size);
 	const float Aspect = static_cast<float>(Size.X / FMath::Max(1.0, Size.Y));
 	const bool bKnead = BoardNow == EKofteBoard::Knead;
-	const FVector Eye = GetActorTransform().TransformPosition(bKnead ? FVector(-34, 0, 60) : FVector(-25, 0, 62));
-	const FVector At = GetActorTransform().TransformPosition(bKnead ? FVector(3, 0, 2) : FVector(1.5, 0, 0));
+	const FVector Eye = GetActorTransform().TransformPosition(bKnead ? FVector(-34, 0, 60) : FVector(-32, 0, 76));
+	const FVector At = GetActorTransform().TransformPosition(bKnead ? FVector(3, 0, 2) : FVector(13, 0, 0));
 	Out.Location = Eye;
 	Out.Rotation = (At - Eye).Rotation();
-	constexpr float HalfV = 21.0f;
+	// Sarma ve tabakta bütün kaplar görünür: en dar ekranda bile yanlara 74 cm sığar
+	const float HalfV = bKnead ? 21.0f : FMath::Max(24.5f, FMath::RadiansToDegrees(FMath::Atan(74.0f / 88.0f / Aspect)));
 	Out.FOV = FMath::RadiansToDegrees(2.0f * FMath::Atan(FMath::Tan(FMath::DegreesToRadians(HalfV)) * Aspect));
 	Out.PostProcessBlendWeight = 0.0f;
 }
@@ -213,6 +442,19 @@ void AKofteKitchen::PointerDown(const FVector2D& S)
 	PourTime = 0.0f;
 	if (BoardNow == EKofteBoard::None || !ToBoard(S, Cm, World)) return;
 	Screen_ = S;
+	if (const FSpot* Spot = SpotUnder(S))
+	{
+		const bool bPress = BoardNow == EKofteBoard::Plate && Spot->What == EIngredient::CigKofte; // tabakta köfte avuçta sıkılır: basılı tutulur
+		if (!bPress)
+		{
+			if (Spot->Kind == ESpot::Lavash) { if (BoardNow == EKofteBoard::Wrap) { if (Game->Sim().Wrap.Stage() == EWrapStage::Empty) LayLavash(); } }
+			else if (Spot->Kind == ESpot::Paper) { if (BoardNow == EKofteBoard::Wrap && Game->Sim().Wrap.Stage() == EWrapStage::Rolled) Pack(EPackaging::Paper); }
+			else Tap(Spot->What);
+			return;
+		}
+	}
+	if (Tosses.Num()) { bHeldBack = true; return; } // el malzeme taşıyor: bitince parmak hâlâ basılıysa sürer
+	if (BoardNow == EKofteBoard::Wrap && Game->Sim().Wrap.Stage() == EWrapStage::Empty) { if (Cm.Size() < 24.0) LayLavash(); return; }
 	LastCm = StartCm = Cm;
 	bDown = true;
 	DropTimer = SoundTimer = 0.0f;
@@ -248,10 +490,11 @@ void AKofteKitchen::Season(float Dt)
 	}
 }
 
-void AKofteKitchen::PointerMove(const FVector2D& S) { Screen_ = S; ToBoard(S, Cm, World); }
+void AKofteKitchen::PointerMove(const FVector2D& S) { Screen_ = S; if (Tosses.Num() == 0) ToBoard(S, Cm, World); }
 
 void AKofteKitchen::PointerUp()
 {
+	bHeldBack = false;
 	if (!bDown) return;
 	bDown = false;
 	RollLead = RollPressure = 0.0f;
@@ -295,7 +538,7 @@ void AKofteKitchen::LayLavash()
 	Present(NAME_None);
 	LavashIn = 0.0f;
 	bDirty = true;
-	SetTool(EKofteTool::Kofte);
+	SetTool(EKofteTool::Spread);
 	if (UKofteAnimInstance* A = Chef ? Chef->Anim() : nullptr) A->Play("WrapLay", false, 0.12f, 1.9f, "WrapIdle");
 	if (UKofteAudio* A = UKofteAudio::Get(this)) A->Play("S_LavashPlace");
 }
@@ -371,7 +614,7 @@ void AKofteKitchen::Sync()
 	if (S.Plate.HasChips() && ChipRing->GetInstanceCount() == 0) BuildChipRing();
 }
 
-void AKofteKitchen::AddPlateTopping(EIngredient What)
+void AKofteKitchen::AddPlateTopping(EIngredient What, float Given)
 {
 	if (What == EIngredient::Chips) // paketiyle konur: tabağın çevresine dizilir
 	{
@@ -384,13 +627,14 @@ void AKofteKitchen::AddPlateTopping(EIngredient What)
 		if (AKofteParticles* Motes = AKofteParticles::Get(this)) Motes->Burst(EKofteMote::Speck, GetActorLocation() + FVector(0, 0, 4), 12, 9.0f, 0.8f);
 		return;
 	}
-	const float Amount = ToppingTarget(Idx(What) - Idx(EIngredient::Lettuce), EAmount::Light, Info(EProduct::Portion).ToppingScale);
+	const float Amount = Given > 0.0f ? Given : ToppingTarget(Idx(What) - Idx(EIngredient::Lettuce), EAmount::Light, Info(EProduct::Portion).ToppingScale);
 	const ECookResult R = Game->Sim().PlateTopping(What, Amount);
 	Report(R);
 	if (R != ECookResult::Ok) return;
 	const bool bSauce = What == EIngredient::Lemon || What == EIngredient::Pomegranate || What == EIngredient::HotSauce;
 	TArray<FBit> Pieces = Bits.FilterByPredicate([](const FBit& B) { return B.What == EIngredient::CigKofte; });
-	const int32 N = What == EIngredient::Pickle ? 2 : What == EIngredient::Lettuce ? 7 : 6;
+	const float Part = Given > 0.0f ? Given / FMath::Max(0.1f, ToppingTarget(Idx(What) - Idx(EIngredient::Lettuce), EAmount::Light, Info(EProduct::Portion).ToppingScale)) : 1.0f; // tutamın küçüğü az parça bırakır
+	const int32 N = FMath::Max(1, FMath::RoundToInt((What == EIngredient::Pickle ? 2.0f : What == EIngredient::Lettuce ? 7.0f : 6.0f) * Part));
 	const float Side = FMath::FRandRange(0.0f, UE_TWO_PI); // her tutam tabağın bir yanına düşer
 	for (int32 I = 0; I < N; ++I)
 	{
@@ -431,6 +675,11 @@ void AKofteKitchen::FinishKnead()
 
 void AKofteKitchen::Discard()
 {
+	Tosses.Reset();
+	Flying.Reset();
+	bAutoPour = false;
+	TossLift = 0.0f;
+	if (BoardNow != EKofteBoard::Knead) SetTool(BoardNow == EKofteBoard::Plate ? EKofteTool::Piece : EKofteTool::Spread);
 	Game->Sim().CookDiscard();
 	Bits.Reset();
 	bDirty = true;
@@ -480,17 +729,6 @@ void AKofteKitchen::Apply(float Dt)
 	{
 		switch (ToolNow)
 		{
-		case EKofteTool::Kofte:
-			// Dokununca bir avuç, sürükleyince aralıklı avuçlar
-			if (DropTimer <= 0.0f)
-			{
-				DropTimer = 0.26f;
-				const ECookResult R = S.CookKofte(X, Y, LumpGrams);
-				if (R == ECookResult::WrongStage) break;
-				Report(R);
-				if (R == ECookResult::Ok) { bDirty = true; if (Audio) Audio->PlayAny(TEXT("S_KofteSquish"), 3); }
-			}
-			break;
 		case EKofteTool::Spread:
 			if (Delta.SizeSquared() > 0.01)
 			{
@@ -499,12 +737,6 @@ void AKofteKitchen::Apply(float Dt)
 				Sound("S_KofteSpread", 0.5f);
 			}
 			break;
-		case EKofteTool::Lettuce: Drop(EIngredient::Lettuce, Cm, 26.0f, Dt, false); Sound("S_LettuceDrop", 0.28f); break;
-		case EKofteTool::Parsley: Drop(EIngredient::Parsley, Cm, 8.0f, Dt, false); Sound("S_ParsleySprinkle", 0.55f); break;
-		case EKofteTool::Pickle: Drop(EIngredient::Pickle, Cm, 20.0f, Dt, false); Sound("S_PickleDrop", 0.3f); break;
-		case EKofteTool::Lemon: Drop(EIngredient::Lemon, Cm, 9.0f, Dt, true); Sound("S_LemonSqueeze", 1.0f); break;
-		case EKofteTool::Pomegranate: Drop(EIngredient::Pomegranate, Cm, 11.0f, Dt, true); if (Audio) Audio->Loop("S_SaucePour", 1.0f); break;
-		case EKofteTool::HotSauce: Drop(EIngredient::HotSauce, Cm, 7.0f, Dt, true); if (Audio) Audio->Loop("S_SaucePour", 0.8f); break;
 		case EKofteTool::Fold:
 			if (S.Wrap.FoldSides(FoldStart + static_cast<float>(FMath::Abs(Cm.X - StartCm.X)) / 13.0f) == ECookResult::Ok) { bDirty = true; if (Speed > 4.0f) Sound("S_LavashPlace", 0.6f); }
 			break;
@@ -605,6 +837,19 @@ void AKofteKitchen::PlaceBits()
 			T[Idx(B.What) - 1].Add(FTransform(FRotator(bFlat ? 0 : (B.Yaw * 7.0f - FMath::FloorToFloat(B.Yaw * 7.0f / 24.0f) * 24.0f) - 12.0f, B.Yaw, 0), Local(P), FVector(Scale)));
 		}
 	}
+	for (const FFlying& F : Flying)
+	{
+		if (F.What == EIngredient::Chips || IsPourable(F.What)) continue; // sosun damlalarını şişe çizer
+		const float U = F.Age / F.Time;
+		const float Land0 = bPlate ? 2.0f : S.Wrap.HeightAt(F.To.X, F.To.Y);
+		const int32 N = F.What == EIngredient::CigKofte ? 1 : 4;
+		for (int32 K = 0; K < N; ++K)
+		{
+			const FVector Side = N == 1 ? FVector::ZeroVector : FVector(FMath::Sin(K * 2.4 + F.Yaw), FMath::Cos(K * 2.4 + F.Yaw), 0.0) * 1.6 + FVector(0, 0, K * 0.9);
+			const FVector P(FMath::Lerp(F.From.X, static_cast<double>(F.To.Y), static_cast<double>(U)) + Side.X, FMath::Lerp(F.From.Y, static_cast<double>(F.To.X), static_cast<double>(U)) + Side.Y, FMath::Lerp(F.From.Z + Side.Z, static_cast<double>(Land0), static_cast<double>(U * U)));
+			T[Idx(F.What) - 1].Add(FTransform(FRotator(40.0f * U * (K + 1), F.Yaw + 70.0f * U + 80.0f * K, 0), P, FVector(F.What == EIngredient::CigKofte ? 0.8f : BitScale(F.What))));
+		}
+	}
 	for (size_t I = 0; I < NumFillings; ++I)
 	{
 		UInstancedStaticMeshComponent* P = Piles[static_cast<int32>(I)];
@@ -647,12 +892,14 @@ void AKofteKitchen::PlaceTool(float Dt)
 {
 	const FGameSim& S = Game->Sim();
 	const AKofteController* PC = Cast<AKofteController>(GetWorld()->GetFirstPlayerController());
-	const bool bPress = bDown || bPouring, bHeld = bPress || !(PC && PC->bTouch); // parmak kalkınca eldeki de kaybolur; farede imleci izler
+	const bool bToss = Tosses.Num() > 0, bGrabbed = bToss && Tosses[0].Age > ReachT + GrabT * 0.5f;
+	const bool bPress = bToss ? bAutoPour : bDown || bPouring, bHeld = bToss ? bGrabbed : bPress || !(PC && PC->bTouch); // parmak kalkınca eldeki de kaybolur; farede imleci izler
 	const bool bDough = BoardNow == EKofteBoard::Knead && S.Batch.IsActive();
-	const bool bShow = bHeld && ToolMesh->GetStaticMesh() && ((bDough && ToolNow == EKofteTool::Water) || (BoardNow == EKofteBoard::Wrap && S.Wrap.Stage() == EWrapStage::Lavash));
+	const bool bShow = bHeld && ToolMesh->GetStaticMesh() && ((bDough && ToolNow == EKofteTool::Water) || bToss);
 	const bool bBottle = ToolNow == EKofteTool::Water || ToolNow == EKofteTool::Pomegranate || ToolNow == EKofteTool::HotSauce;
 	const FVector At = bPouring ? FVector(3, 0, 0) : GetActorTransform().InverseTransformPosition(World); // X ileri, Y sağ
 	const double Ground = bDough ? 9.0 : 0.8;
+	const FVector Lift(0, 0, bToss ? TossLift : 0.0f);
 	FVector Mouth = At + FVector(0, 0, Ground + 13.0); // şişe yoksa (isot) avuçtan serpilir
 	HandAt = FVector::ZeroVector;
 	ToolMesh->SetVisibility(bShow);
@@ -663,14 +910,14 @@ void AKofteKitchen::PlaceTool(float Dt)
 		const double Turn = FMath::DegreesToRadians(FMath::Lerp(22.0, 126.0, static_cast<double>(ToolTilt)));
 		const double Long = ToolMesh->GetStaticMesh()->GetBounds().BoxExtent.Z * 2.0 * ToolMesh->GetRelativeScale3D().Z;
 		const FVector Up = FVector(0.30, -0.954, 0.0) * FMath::Sin(Turn) + FVector(0, 0, FMath::Cos(Turn)); // dibinden ağzına
-		Mouth = At + FMath::Lerp(FVector(0, 2.5, 21.0), FVector(0, 0, 5.0), static_cast<double>(ToolTilt)) + FVector(0, 0, Ground);
+		Mouth = At + FMath::Lerp(FVector(0, 2.5, 21.0), FVector(0, 0, 5.0), static_cast<double>(ToolTilt)) + FVector(0, 0, Ground) + (bPress ? FVector::ZeroVector : Lift * 0.5);
 		ToolMesh->SetRelativeLocationAndRotation(Mouth - Up * Long, FRotationMatrix::MakeFromZX(Up, FVector::ForwardVector).Rotator());
 		HandAt = Mouth - Up * (Long * 0.62) + FVector(-1.0, 2.5, 0.0);
 	}
 	else
 	{
 		ToolMesh->SetRelativeRotation(FMath::RInterpTo(ToolMesh->GetRelativeRotation(), FRotator(bPress ? -20 : 0, 30, 0), Dt, 14.0f));
-		ToolMesh->SetRelativeLocation(At + FVector(1, 2, bPress ? 5 : 7));
+		ToolMesh->SetRelativeLocation(At + FVector(1, 2, bToss ? TossLift - 2.0f : bPress ? 5.0f : 7.0f));
 		Mouth = At + FVector(0, 0, 5.0);
 	}
 
@@ -696,10 +943,12 @@ void AKofteKitchen::Tick(float Dt)
 	Super::Tick(Dt);
 	if (!Game || !Game->HasGame()) return;
 	MessageLeft = FMath::Max(0.0f, MessageLeft - Dt);
-	if (BoardNow != EKofteBoard::None && bDown) { ToBoard(Screen_, Cm, World); Apply(Dt); }
+	if (BoardNow != EKofteBoard::None) { SoundTimer -= Tosses.Num() + Flying.Num() ? Dt : 0.0f; StepToss(Dt); StepFlying(Dt); }
+	if (BoardNow != EKofteBoard::None && bDown && Tosses.Num() == 0) { ToBoard(Screen_, Cm, World); Apply(Dt); }
 	if (bPouring && BoardNow == EKofteBoard::Knead && Game->Sim().Batch.IsActive()) { PourTime += Dt; SoundTimer -= Dt; Season(Dt); }
 	LastCm = Cm;
-	if (bDirty) { bDirty = false; Rebuild(); }
+	if (bDirty) { bDirty = bBitsMoved = false; Rebuild(); }
+	else if (bBitsMoved) { bBitsMoved = false; PlaceBits(); }
 
 	// serilen lavaş yumuşakça yerine oturur
 	if (LavashIn < 1.0f)
@@ -732,18 +981,20 @@ void AKofteKitchen::Tick(float Dt)
 	}
 
 	PlaceTool(Dt);
+	PlaceBottles();
 
 	// Elleri: sağ el parmağı izler, sararken iki el birlikte çalışır
 	if (UKofteAnimInstance* A = Chef && BoardNow != EKofteBoard::None ? Chef->Anim() : nullptr)
 	{
 		const bool bBoth = ToolNow == EKofteTool::Roll || ToolNow == EKofteTool::Fold || BoardNow == EKofteBoard::Knead;
 		const FVector Right = GetActorRightVector();
-		const float On = A->Action() == "WrapLay" ? 0.0f : bDown ? 1.0f : 0.35f;
-		const FVector Palm = World + FVector(0, 0, bDown ? 5.5 : 10.0);
+		const bool bToss = Tosses.Num() > 0;
+		const float On = bToss ? 1.0f : A->Action() == "WrapLay" ? 0.0f : bDown ? 1.0f : 0.35f;
+		const FVector Palm = World + FVector(0, 0, bToss ? TossLift + 1.5f : bDown ? 5.5f : 10.0f);
 		if (!HandAt.IsZero() && !bBoth) A->Reach(0, GetActorTransform().TransformPosition(HandAt), 1.0f); // sağ el şişeyi tutar
 		else A->Reach(0, Palm + Right * (bBoth ? 8.0 : 1.5), On);
 		A->Reach(1, Palm - Right * 8.0, bBoth ? On : 0.0f);
-		if (A->Action() != "WrapLay") A->Play("WrapIdle", true, 0.25f);
+		if (A->Action() != "WrapLay" || bToss) A->Play("WrapIdle", true, 0.25f);
 	}
 }
 
@@ -759,16 +1010,16 @@ FText AKofteKitchen::Hint() const
 		if (S.Batch.HeatC() > 34.0f) return INVTEXT("Hamur ısındı: biraz yavaşla");
 		return S.Batch.Development() < 0.95f ? INVTEXT("Dairesel hareketle yoğur") : INVTEXT("Kıvamı tam: bitir");
 	}
-	if (BoardNow == EKofteBoard::Plate) return S.Plate.Pieces() == 0 ? INVTEXT("Basılı tut, avucunda sık; yeşil bölgede bırak") : INVTEXT("Parça ekle, yeşilliğini koy, tabağı bitir");
+	if (BoardNow == EKofteBoard::Plate) return S.Plate.Pieces() == 0 ? INVTEXT("Basılı tut, avucunda sık; yeşil bölgede bırak") : INVTEXT("Parça ekle, kaplara dokunup garnitür koy, tabağı bitir");
 	switch (S.Wrap.Stage())
 	{
-	case EWrapStage::Empty: return INVTEXT("Lavaşı tahtaya ser");
+	case EWrapStage::Empty: return INVTEXT("Lavaşa ya da tahtaya dokun: lavaş serilsin");
 	case EWrapStage::Rolling: return INVTEXT("Yukarı doğru çekerek sar; yeşil bölge ideal sıkılık");
-	case EWrapStage::Rolled: return INVTEXT("Kâğıda ya da pakete sar");
+	case EWrapStage::Rolled: return INVTEXT("Kâğıda dokunup sar ya da paket yap");
 	case EWrapStage::Torn: return INVTEXT("Lavaş yırtıldı: çöpe at");
 	default: break;
 	}
-	if (S.Wrap.GramsOf(EIngredient::CigKofte) < 20.0f) return INVTEXT("Çiğ köfteyi parça parça lavaşa koy");
-	if (S.Wrap.Coverage() < 0.62f || S.Wrap.Evenness() < 0.55f) return INVTEXT("Köfteyi boyunca yay");
-	return INVTEXT("Yeşilliği ve sosu ekle, kenarları katla, sar");
+	if (S.Wrap.GramsOf(EIngredient::CigKofte) < 20.0f) return INVTEXT("Çiğ köfte kabına dokun: 1 az, 2 orta, 3 çok");
+	if (S.Wrap.Coverage() < 0.62f || S.Wrap.Evenness() < 0.55f) return INVTEXT("Parmağını lavaşta gezdir, köfteyi yay");
+	return INVTEXT("Kaplara dokunup malzeme ekle, sonra katla ve sar");
 }

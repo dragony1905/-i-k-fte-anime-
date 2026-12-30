@@ -115,8 +115,8 @@ const char* AmountNameTr(EAmount V)
 	{
 	case EAmount::None: return "yok";
 	case EAmount::Light: return "az";
-	case EAmount::Normal: return "normal";
-	default: return "bol";
+	case EAmount::Normal: return "orta";
+	default: return "çok";
 	}
 }
 

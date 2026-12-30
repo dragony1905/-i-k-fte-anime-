@@ -90,6 +90,16 @@ private:
 	EPackaging Packing = EPackaging::None;
 };
 
+// Tezgâhtaki kaba dokunarak ekleme: 1 dokunuş az, 2 orta, 3 çok. Basamak ayrıca tutulmaz, lavaştaki gramdan okunur:
+// dökülen ya da stokta yetmeyen eksik kalır, kayıttan dönünce de doğrudur.
+constexpr int32_t MaxPortion = 3;
+KOFTECORE_API bool IsPourable(EIngredient What); // sos: şişeden ya da limondan akar
+KOFTECORE_API float PortionGrams(EIngredient What, int32_t Level, EProduct Product); // basamağın toplam gramı
+KOFTECORE_API int32_t PortionLevel(EIngredient What, float Grams, EProduct Product);  // grama en yakın basamak, 0..3
+struct FPortionDrop { FVec2 At; float Grams = 0.0f; };
+// Elin lavaş boyunca bıraktığı tutamlar; Grams'ın tamamı dağıtılır. Side: bir sonraki dokunuş öteki uçtan başlar
+KOFTECORE_API std::vector<FPortionDrop> PortionDrops(EIngredient What, float Grams, bool bFromRight, FRng& Rng);
+
 // Porsiyon tabağı: avuçta sıkılan parçalar + garnitür.
 class KOFTECORE_API FPlateBuild
 {

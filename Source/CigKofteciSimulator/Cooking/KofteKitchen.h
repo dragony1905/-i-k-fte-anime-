@@ -34,6 +34,7 @@ public:
 	EKofteBoard Board() const { return BoardNow; }
 	EKofteTool Tool() const { return ToolNow; }
 	void SetTool(EKofteTool T);
+	void Choose(EKofteTool T) { if (Tosses.Num()) ToolBefore = T; else SetTool(T); } // el malzeme taşıyorsa iş bitince seçilir
 
 	void PointerDown(const FVector2D& Screen);
 	void PointerMove(const FVector2D& Screen);
@@ -42,10 +43,21 @@ public:
 	void Pour(EKofteTool T, bool bOn);                                    // yoğurma tahtasında su ya da isot düğmesi basılı tutuluyor
 	bool JustPoured() const { return PourTime > 0.3f; }                   // düğme tutuldu: bırakınca araç değişmez, yoğurmaya dönülür
 
+	// Kaba dokunma. Yerler dükkân yerleşimindeki gerçek kaplardan okunur; her dokunuş miktarı bir basamak artırır
+	enum class ESpot : uint8 { Tray, Bottle, Lavash, Paper };
+	struct FSpot { ESpot Kind; Kofte::EIngredient What; FVector At; FVector2D Half; bool bLabel; FVector LabelAt; }; // tahta uzayı: X ileri, Y sağ
+	const TArray<FSpot>& Spots() const { return SpotList; }
+	const FSpot* SpotUnder(const FVector2D& Screen) const;
+	FVector SpotWorld(const FSpot& S) const { return GetActorTransform().TransformPosition(S.At); }
+	bool Tap(Kofte::EIngredient What);                                    // malzemenin kabına bir dokunuş
+	int32 Level(Kofte::EIngredient What) const;                           // 0..3; yolda olan tutam da sayılır
+	float Grams(Kofte::EIngredient What) const;
+	bool IsTossing() const { return Tosses.Num() > 0; }
+	Kofte::EProduct Product = Kofte::EProduct::Durum;                     // miktarların hangi ürüne göre olduğu; arayüz siparişe göre yazar
 	void LayLavash();
 	void Pack(Kofte::EPackaging Type);
 	void StartPlate();
-	void AddPlateTopping(Kofte::EIngredient What);
+	void AddPlateTopping(Kofte::EIngredient What, float Amount = -1.0f);
 	void FinishPlate();
 	void FinishKnead();
 	void Discard();
@@ -59,6 +71,22 @@ public:
 
 private:
 	struct FBit { Kofte::EIngredient What; FVector2f At; float Height, Yaw, Scale; };
+	// Bir dokunuşun yolculuğu: el kaba gider, avuçlar, tahtanın üstüne taşır, bırakarak geçer
+	struct FToss { Kofte::EIngredient What; FVector From; int32 To = 1; float Age = 0.0f; TArray<Kofte::FPortionDrop> Drops; int32 Done = 0; bool bReady = false; };
+	struct FFlying { Kofte::EIngredient What; FVector From; FVector2f To; float Grams, Age, Time, Yaw; };
+	void FindSpots(const AKofteShop* Shop);
+	void StepToss(float Dt);
+	void StepFlying(float Dt);
+	void Land(const FFlying& F);
+	void PlaceBottles();
+	TArray<FSpot> SpotList;
+	TArray<FToss> Tosses;
+	TArray<FFlying> Flying;
+	EKofteTool ToolBefore = EKofteTool::Spread;
+	float TossLift = 0.0f;
+	int32 TossSide = 0;
+	bool bAutoPour = false, bBitsMoved = false, bHeldBack = false;
+	UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Bottles[2];
 	bool ToBoard(const FVector2D& Screen, FVector2D& OutCm, FVector& OutWorld) const; // OutCm: X sağ, Y ileri
 	void Apply(float Dt);
 	void Season(float Dt);

@@ -1,0 +1,21 @@
+{
+ "name": "SM_TrayChips",
+ "category": "Kitchen",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Kitchen/SM_TrayChips.fbx",
+ "glb": "RawAssets/Meshes/Kitchen/SM_TrayChips.glb",
+ "triangles": 4076,
+ "dimensions_m": [
+  0.3,
+  0.17,
+  0.128
+ ],
+ "materials": [
+  "M_MetalBrushed",
+  "M_Food"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "GN 1/3 tepsi, baharatlı mısır cipsi dolu"
+}

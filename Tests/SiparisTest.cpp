@@ -95,7 +95,7 @@ TEST(siparis, metin)
 {
 	const std::string T = DescribeLine(Line());
 	CHECK(T.find("Çiğ köfte dürüm") == 0);
-	CHECK(T.find("bol Nar ekşisi") != std::string::npos);
+	CHECK(T.find("çok Nar ekşisi") != std::string::npos);
 	CHECK(T.find("olmasın: Acı sos") != std::string::npos);
 	for (size_t R = 0; R < NumReasons; ++R) CHECK(ReasonTr(static_cast<EReason>(R))[0] != 0);
 }

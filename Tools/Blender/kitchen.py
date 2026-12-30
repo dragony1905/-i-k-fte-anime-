@@ -6,7 +6,7 @@ Tepsiler 0.30 (x) x 0.17 (y) x 0.10 m; vitrine yaw=90 ile dizilir. Kesme tahtas�
 import math
 import random
 
-from food import (CHAR, COB, CREAM, GOLD, KOF, PI, RED, RED_D, TAU, TURQ, Matrix, Part, Vector, arc, aspect, asset, beam, bez, cli, decal, gherkin, heap, heap_z,
+from food import (corn_chip, CHAR, COB, CREAM, GOLD, KOF, PI, RED, RED_D, TAU, TURQ, Matrix, Part, Vector, arc, aspect, asset, beam, bez, cli, decal, gherkin, heap, heap_z,
                   hexc, kofte_piece, leaf_strip, lemon_wedge, lettuce_leaf, loft, mixc, ns, oval, pan, parsley_card, pickle_slice, plate_oval, rrect, shade, shred_pile, sstep, uvr, wbox, wrap_label)
 import food
 
@@ -167,6 +167,17 @@ def _(m):
         lemon_wedge(m, .028, 64, (x + rs.uniform(-.004, .004), y, z), (rs.uniform(-26, 26), rs.uniform(-12, 12), 90 + rs.uniform(-34, 34)), n=8, k_=3, seed=i)
     for i, (x, y, a) in enumerate(((-.12, .052, 30), (.125, -.046, 200), (.118, .055, 150))):
         parsley_card(m, (x, y, .094), a, 25, .048, i)
+
+
+@kitchen("SM_TrayChips", "GN 1/3 tepsi, baharatlı mısır cipsi dolu", sharp=60)
+def _(m):
+    pan(m, W, D, H)
+    w, d = W - .030, D - .030
+    heap(m, w, d, .034, .058, "M_Food", "#D9893C", seed=17, nx=10, ny=6, rough=.40, edge=.72)
+    rs = random.Random(44)
+    for i in range(17):
+        x, y = -.108 + (i % 9) * .027 + rs.uniform(-.008, .008), (-.036 if i < 9 else .034) + rs.uniform(-.014, .014)
+        corn_chip(m, (x, y, heap_z(x, y, w, d, .036, .062, .72) + rs.uniform(.004, .016)), (rs.uniform(-34, 34), rs.uniform(-34, 34), rs.random() * 360), rs.uniform(.048, .058), i)
 
 
 @kitchen("SM_TrayPickle", "GN 1/3 tepsi, turşu dolu", sharp=50)

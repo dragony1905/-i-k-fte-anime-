@@ -76,6 +76,24 @@ private:
 	bool bNeedle = false;
 };
 
+// Miktar noktası: konduysa dolu, sipariş istiyorsa halkalı
+class SKofteDot : public SLeafWidget
+{
+public:
+	SLATE_BEGIN_ARGS(SKofteDot) : _Filled(false), _Ring(false), _Color(FLinearColor::White) {}
+		SLATE_ATTRIBUTE(bool, Filled)
+		SLATE_ATTRIBUTE(bool, Ring)
+		SLATE_ATTRIBUTE(FLinearColor, Color)
+	SLATE_END_ARGS()
+	void Construct(const FArguments& A) { Filled = A._Filled; Ring = A._Ring; Color = A._Color; }
+	virtual FVector2D ComputeDesiredSize(float) const override { return FVector2D(15, 15); }
+	virtual int32 OnPaint(const FPaintArgs& Args, const FGeometry& G, const FSlateRect& Clip, FSlateWindowElementList& Out, int32 Layer, const FWidgetStyle& Style, bool bEnabled) const override;
+
+private:
+	TAttribute<bool> Filled, Ring;
+	TAttribute<FLinearColor> Color;
+};
+
 // Sabır halkası
 class SKofteRing : public SLeafWidget
 {

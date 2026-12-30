@@ -394,15 +394,16 @@ void AKofteController::PlayerTick(float Dt)
 		if (bDrinkMenu && Hero() && FVector::Dist2D(Hero()->GetActorLocation(), DrinkFrom) > 120.0) SetDrinkMenu(false);
 	}
 
-	// Tezgâhta sayı tuşları araç seçer
+	// Tezgâhta 1-7 malzemenin kabına bir dokunuştur, 8 katla, 9 sar
 	if (ModeNow == EKofteMode::Cook)
 	{
 		static const FKey Digits[9] = {EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven, EKeys::Eight, EKeys::Nine};
-		static const EKofteTool Tools[9] = {EKofteTool::Kofte, EKofteTool::Spread, EKofteTool::Lettuce, EKofteTool::Parsley, EKofteTool::Lemon, EKofteTool::Pomegranate, EKofteTool::HotSauce, EKofteTool::Pickle, EKofteTool::Fold};
+		if (KitchenActor->Board() == EKofteBoard::Wrap || KitchenActor->Board() == EKofteBoard::Plate)
+			for (int32 I = KitchenActor->Board() == EKofteBoard::Plate ? 1 : 0; I < static_cast<int32>(Kofte::NumFillings); ++I) if (WasInputKeyJustPressed(Digits[I])) KitchenActor->Tap(Kofte::FillingAt(static_cast<size_t>(I)));
 		if (KitchenActor->Board() == EKofteBoard::Wrap)
 		{
-			for (int32 I = 0; I < 9; ++I) if (WasInputKeyJustPressed(Digits[I])) KitchenActor->SetTool(Tools[I]);
-			if (WasInputKeyJustPressed(EKeys::Zero)) KitchenActor->SetTool(EKofteTool::Roll);
+			if (WasInputKeyJustPressed(Digits[7])) KitchenActor->Choose(EKofteTool::Fold);
+			if (WasInputKeyJustPressed(Digits[8])) KitchenActor->Choose(EKofteTool::Roll);
 			if (WasInputKeyJustPressed(EKeys::L)) KitchenActor->LayLavash();
 		}
 	}
