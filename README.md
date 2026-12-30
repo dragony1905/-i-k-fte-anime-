@@ -25,7 +25,7 @@ serpiyor, limonu sıkıp dürümü sarıyorsun. Ne kadar koyduğun ve nasıl sar
 de, kasan da buna göre değişiyor.
 
 > [!NOTE]
-> **İndirme:** APK otomatik derlenen bir geliştirme sürümü (yaklaşık 237 MB; Android 9 ve üstü, 64 bit, Vulkan
+> **İndirme:** APK otomatik derlenen bir geliştirme sürümü (yaklaşık 232 MB; Android 9 ve üstü, 64 bit, Vulkan
 > destekleyen telefon). Android 14 sanal telefonda açılıp oynandı; gerçek bir telefonda kare hızı ve ısınma bilinmiyor.
 > Ayrıntılar [test raporunda](Docs/TEST_RAPORU.md).
 
@@ -34,6 +34,13 @@ tıkla, Mac ve Linux'ta `python3 sunucu.py` çalıştır; oyun Chrome ya da Edge
 
 **Son sürümde:**
 
+- Üç yeni ürün: cipsli çiğ köfte tabağı, jelibon ve suşi kutusu.
+- Mahallenin dışına çıkılamıyor, komşu dükkânların kapılarından içeri geçilemiyor.
+- Çiğ köftenin bulguru modelde görünüyor; buhar, uçuşan taç yaprağı, yağmur sıçraması ve sokakta dökülmüş yapraklar var.
+- Dükkânın içi ve gece caddesi önceden hesaplanmış, bir kez sekmiş ışıkla aydınlanıyor; gökyüzünün rengi güneşin açısından geliyor.
+- Çizim çağrısı gündüz caddesinde 1.213'ten 749'a, dükkânın içinde 1.252'den 572'ye indi
+  ([ölçümler](Docs/TEST_RAPORU.md#performans)).
+- Yağmur, rüzgâr ve dolap sesi dosyadan çalınmıyor, oyun sırasında üretiliyor.
 - Yeni ana karakter: proje sahibinin çizimi Blender'da baştan modellendi (yüz, tutam tutam saç, kıyafet, eller, 10 ifade).
 - HDRI ışığı: ortam ışığı ve yansımalar beş gerçek gökyüzünden geliyor, saate ve havaya göre değişiyor.
 - Gölge haritası telefonda ve tarayıcıda iki kademeli ve daha keskin; kişilerin ayağının altına temas gölgesi düşüyor.
@@ -71,6 +78,10 @@ Bu görüntüler oyunun kendisinden, Unreal Engine içinde çekildi.
     <td align="center" width="50%"><img src="Docs/Gorseller/ue_yagmur.jpg" alt="Yağmurlu bir sabah" width="100%"><br><sub>Yağmurlu bir sabah</sub></td>
   </tr>
   <tr>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_cipsli_tabak.jpg" alt="Cipsli çiğ köfte tabağı" width="100%"><br><sub>Cipsli çiğ köfte tabağı</sub></td>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_yeni_urunler.jpg" alt="Tepside jelibon ve suşi" width="100%"><br><sub>Tepside jelibon ve suşi</sub></td>
+  </tr>
+  <tr>
     <td align="center" width="50%"><img src="Docs/Gorseller/ue_kedi_araligi.jpg" alt="Kedi aralığı" width="100%"><br><sub>Kedi aralığı</sub></td>
     <td align="center" width="50%"><img src="Docs/Gorseller/ue_dokunmatik.jpg" alt="Dokunmatik kontroller" width="100%"><br><sub>Dokunmatik kontroller</sub></td>
   </tr>
@@ -81,7 +92,7 @@ Bu görüntüler oyunun kendisinden, Unreal Engine içinde çekildi.
 
 ## Neler var
 
-- **Tezgâh:** lavaş, çiğ köfte, marul, maydanoz, limon, nar ekşisi, acı sos, turşu; dürüm, mega dürüm ve porsiyon.
+- **Tezgâh:** lavaş, çiğ köfte, marul, maydanoz, limon, nar ekşisi, acı sos, turşu, mısır cipsi; dürüm, mega dürüm, porsiyon ve cipsli tabak.
   Parmağınla (ya da fareyle) yayar, serper, sıkar, katlar, sararsın.
 - **Müşteriler:** kendi zevki, sabrı ve bütçesi olan insanlar. Yanlış ya da kötü sarılmış sipariş puanı düşürür,
   memnun kalan müdavim olur.

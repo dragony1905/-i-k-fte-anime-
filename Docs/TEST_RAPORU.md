@@ -6,15 +6,15 @@ Son güncelleme: 30 Aralık 2026. Aşağıdaki her satır gerçekten çalıştı
 
 | Ne sınandı | Nerede | Sonuç |
 |---|---|---|
-| Oyun kuralları (çekirdek) | GitHub Actions: clang, gcc ve bellek/tanımsız davranış denetimi | **65 test, 262.979 denetim, 0 hata** (üçü de yeşil) |
+| Oyun kuralları (çekirdek) | GitHub Actions: clang, gcc ve bellek/tanımsız davranış denetimi | **75 test, 263.050 denetim, 0 hata** (üçü de yeşil) |
 | 30 günlük denge benzetimi | GitHub Actions ve sohbet makinesi | acemi, orta ve usta oyuncuda dükkân ayakta kalıyor (tablo altta) |
 | Varlık bütünlüğü | GitHub Actions | 206 model, 13 karakter, 38 animasyon, 383 doku, 87 ses; eksik ya da bozuk dosya yok |
 | Unreal 5.9 editörüne içe aktarma | GitHub Actions, gerçek editör | **856 varlık, 0 hata** |
-| Oyunun kendisi, telefon çizicisi | GitHub Actions, ekran kartsız (Mesa lavapipe) | **32 denetimin 32'si geçti**, 22 görüntüde bozuk piksel yok |
+| Oyunun kendisi, telefon çizicisi | GitHub Actions, ekran kartsız (Mesa lavapipe) | **47 denetimin 47'si geçti**, 24 görüntüde bozuk piksel yok |
 | Android paketi (yayındaki APK) | Android 14 sanal telefon, ARM çevirisiyle | açılıyor, dokunma çalışıyor; oyun kendi testinde tam bir iş gününü oynadı: **32 denetimin 32'si geçti** |
 | Tarayıcı paketi | Linux ve gerçek Windows (`BASLAT.bat`), Chrome | ikisinde de açılıyor; kısa testin 9 denetimi geçti, bozuk piksel yok |
 | Tarayıcıda elle oynama | Chrome; fare, klavye ve dokunma | dükkân açma, sipariş, içecek, sarma, paketleme, teslim ve ödeme döngüsü tamamlandı (+780 ¥, %79 memnuniyet); yoğurma, tedarikçiye sipariş ve fotoğraf modu denendi. Bulunan hatalar altta, hepsi düzeltildi |
-| Bilgisayar çizicisi (Lumen) | GitHub Actions, ekran kartsız | 9 denetimin 9'u geçti, 5 görüntü temiz. Nanite ve sanal gölge haritaları yazılımsal çizicide çalışmadığı için kapalıydı, onlar sınanmadı |
+| Bilgisayar çizicisi (Lumen) | GitHub Actions, ekran kartsız | 14 denetimin 14'ü geçti, 5 görüntü temiz. Nanite ve sanal gölge haritaları yazılımsal çizicide çalışmadığı için kapalıydı, onlar sınanmadı |
 
 Bu makinelerin hiçbirinde ekran kartı yok; görüntüler işlemciyle çizildi. Görüntünün doğruluğunu gösterirler, hızını
 göstermezler.
@@ -23,8 +23,19 @@ göstermezler.
 
 `-KofteSmoke` seçeneği gerçek oyunu açar ve bir günü oyuncunun komutlarıyla baştan sona oynar: dünya kurulur, yeni oyun
 başlar, dükkân açılır, müşteriler gelir, siparişler gerçek tezgâh sınıfında hazırlanıp teslim edilir, ödeme alınır, gün
-kapanır, ertesi sabah başlar. Son koşuda 20 müşteri geldi, 20.530 ¥ satış yapıldı. Aynı koşuda HDRI kapatılınca görüntünün
-ışığı %9,5, gölge haritası kapatılınca %15,1 değişti; kalite geri yükseltilince fark %4,4'e indi (sokaktan geçenler).
+kapanır, ertesi sabah başlar. Son koşuda 17 müşteri geldi, 19.580 ¥ satış yapıldı.
+
+Her teknik oyunun içinde tek tek kapatılıp görüntünün ışığının ne kadar değiştiği ölçüldü:
+
+| Kapatılan | Görüntünün ışığındaki değişim |
+|---|---|
+| Önceden hesaplanmış ışık | %18,1 |
+| Gölge haritası | %14,3 |
+| Yansımalar | %11,8 |
+| HDRI | %11,6 |
+| Kendinden ışıklı yüzeyler | %9,6 |
+| Atmosfer saçılması | %2,2 |
+| Normal haritaları | %1,0 |
 
 Yayındaki APK aynı testi Android 14 sanal telefonda da oynadı: 17 müşteri, 19.110 ¥ satış, 32 denetimin 32'si; çekilen
 fotoğraf telefonun galerisinde. Sanal telefon oyunu "Düşük" kalitede açıyor; test gölge haritasını denemek için "Orta"ya
@@ -35,7 +46,7 @@ geçti ve gölgeler geldi (görüntünün ışığı %14,9 değişti).
 | `hdri` | ortam ışığı gerçekten HDRI'den geliyor: kapatılınca görüntünün ışığı ölçülebilir biçimde değişiyor |
 | `golge_haritasi` | güneş gölge düşürüyor; kalite "Düşük"e alınıp geri yükseltilince gölgeler yerine geliyor |
 | `temas_golgesi` | kişilerin ve kedilerin altında temas gölgesi var |
-| `mahalle`, `dukkan`, `eksik_varlik` | 586 + 124 eşya yerinde, oyunun istediği hiçbir varlık eksik değil |
+| `mahalle`, `dukkan`, `eksik_varlik` | 586 + 128 eşya yerinde, oyunun istediği hiçbir varlık eksik değil |
 | `oyuncu`, `yeni_oyun`, `dukkan_acildi` | karakter doğuyor, oyun başlıyor, dükkân açılıyor |
 | `malzemeler` | oyundaki bütün malzemeler derli, hiçbiri damalı varsayılana düşmüyor |
 | `icecek_tusu`, `siparis_tusu`, `teslim_tusu`, `hesap_tusu` | ekranda doğru iş öneriliyor ve gerçek bir tuş basışı onu yapıyor |
@@ -47,8 +58,14 @@ geçti ve gölgeler geldi (görüntünün ışığı %14,9 değişti).
 | `gun_ozeti`, `yeni_sabah`, `kalabalik` | gün kapanıyor, sabah geliyor, sokakta insanlar var |
 | `kedi_tusu`, `sohbet_tusu`, `otur_tusu`, `temizlik_tusu` | kediyi sevme, komşuyla konuşma, oturup kalkma ve temizlik gerçek tuşla çalışıyor |
 | `susmayan_ses` | gün boyunca başlayan döngülü seslerden hiçbiri başıboş kalmıyor |
+| `harita_siniri` | 555 noktadan mahallenin dışına çıkılmaya çalışıldı, hepsi engellendi |
+| `komsu_kapilari` | komşu binaların kapılarından içeri girme 85 kez denendi, hiçbiri geçmedi |
+| `yeni_urunler`, `cipsli_tabak` | cipsli çiğ köfte hazırlanıyor, jelibon ve suşi dolaptan alınıyor |
+| `cizim_yuku`, `bolge_parcalari` | birleştirme ve örtme elemesi çizim yükünü azaltıyor |
+| `nesne_havuzu` | gün boyunca yeni kişi yaratılmıyor, havuzdakiler yeniden kullanılıyor |
+| `parcaciklar`, `sokak_serpintisi`, `uretilen_ses` | buhar, yaprak, sıçrama, kırıntı; 938 yordamsal parça; canlı üretilen ortam sesi |
 | `sinematik`, `fotograf_modu` | açılış sinematiği oynayıp geçilebiliyor, fotoğraf modu dosyaya görüntü yazıyor |
-| `gecersiz_piksel`, `ekran_goruntuleri` | hiçbir çekimde bozuk piksel yok, 22 görüntünün 22'si yazıldı |
+| `gecersiz_piksel`, `ekran_goruntuleri` | hiçbir çekimde bozuk piksel yok, 24 görüntünün 24'ü yazıldı |
 
 ### Unreal içinden görüntüler
 
@@ -60,16 +77,18 @@ geçti ve gölgeler geldi (görüntünün ışığı %14,9 değişti).
 
 ## Performans
 
-Ekran kartı olmayan bir makinede kare hızı ölçmek anlamsız; onun yerine karttan bağımsız sayılar ölçüldü. Opak
-yüzeylerin tek malzemede birleştirilmesiyle kare başına çizim çağrısı en ağır sahnede 2.370'ten 1.245'e indi; gölge
-haritasının ikinci kademesi bunu yaklaşık 1.500'e çıkardı.
+Ekran kartı olmayan bir makinede kare hızı ölçmek anlamsız; onun yerine karttan bağımsız sayılar ölçüldü. Duran eşyaların
+bölge bölge birleştirilmesi çizim çağrısını azalttı; ayrıntılı yiyecek modelleri ve birleşik parçalar ise üçgen sayısını artırdı.
 
-| Sahne (orta kalite, 1280×720) | Çizim çağrısı | Üçgen |
-|---|---|---|
-| Cadde, gündüz | 1.213 | 594 bin |
-| Cadde, yağmurlu (en ağır) | 1.505 | 1.150 bin |
-| Dükkânın içi | 1.252 | 379 bin |
-| Tezgâh, dürüm hazırlama | 717 | 502 bin |
+| Sahne (orta kalite, 1280×720) | Çizim çağrısı, önce | Şimdi | Üçgen, önce | Şimdi |
+|---|---|---|---|---|
+| Cadde, gündüz | 1.213 | **749** | 594 bin | 882 bin |
+| Cadde, yağmurlu (en ağır) | 1.505 | **1.030** | 1.150 bin | 1.568 bin |
+| Dükkânın içi | 1.252 | **572** | 379 bin | 777 bin |
+| Tezgâh, dürüm hazırlama | 717 | **395** | 502 bin | 858 bin |
+
+Örtme elemesi açıkken dükkânın içinde 733 yerine 592, gündüz caddesinde 891 yerine 826 çağrı var; gece caddesinde
+fark yok (882 ve 876).
 
 **Gerçek bir telefondaki kare hızı ölçülmedi.** Oyun kurallarının yükü önemsiz: öğle
 yoğunluğunda kare başına en kötü 0,006 ms (`performans` testleri, 2 çekirdekli bulut işlemcisi). Sanal telefonda ana
