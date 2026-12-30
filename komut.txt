@@ -354,3 +354,6 @@
 354 tap 1191 631
 355 wait 3
 356 shot 83_siparis2
+357 tap 1191 631
+358 wait 3
+359 shot 84_siparis3
