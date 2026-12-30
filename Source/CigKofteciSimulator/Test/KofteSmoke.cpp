@@ -257,7 +257,7 @@ void AKofteSmoke::Tap(const FKey& Key)
 	GetWorld()->GetFirstPlayerController()->InputKey(FInputKeyEventArgs::CreateSimulated(Key, IE_Pressed, 1.0f));
 }
 
-// Oyuncu işin başına konur, gövdesi yana, kamerası işe dönüktür. İstenen iş ilk sırada önerilmeli ve E tuşu onu yapmalı.
+// Oyuncu işin başına konur, gövdesi yana, kamerası işe dönüktür. İstenen iş önerilmeli ve tuşu onu yapmalı.
 bool AKofteSmoke::RunTry()
 {
 	AKofteController* PC = Cast<AKofteController>(GetWorld()->GetFirstPlayerController());
@@ -317,12 +317,17 @@ bool AKofteSmoke::RunTry()
 	}
 	else if (TryAge == 10)
 	{
-		const FKofteTarget* T = PC->Interaction()->Best();
-		bTryRight = T && T->Use == Want[K] && (TryVisit < 0 || T->Id == TryVisit);
-		TrySeen = T ? T->Title.ToString() + TEXT(" ") + T->Detail.ToString() : FString(TEXT("oneri yok"));
+		const TArray<FKofteTarget>& L = PC->Interaction()->Targets();
+		auto Right = [&](int32 I) { return L.IsValidIndex(I) && L[I].Use == Want[K] && (TryVisit < 0 || L[I].Id == TryVisit); };
+		// Kasada aynı anda iki müşteri varsa öteki önde önerilebilir; o zaman istenen iş ikinci düğmede (R) durmalı
+		const bool bOther = L.Num() > 1 && (L[0].Use == EKofteUse::TakeOrder || L[0].Use == EKofteUse::Pay || L[0].Use == EKofteUse::Deliver || L[0].Use == EKofteUse::Greet);
+		const int32 At = Right(0) ? 0 : bOther && Right(1) ? 1 : INDEX_NONE;
+		bTryRight = At != INDEX_NONE;
+		const FKofteTarget* T = bTryRight ? &L[At] : PC->Interaction()->Best();
+		TrySeen = T ? FString::Printf(TEXT("%d. oneri: %s %s"), At == 1 ? 2 : 1, *T->Title.ToString(), *T->Detail.ToString()) : FString(TEXT("oneri yok"));
 		if (!bTryRight && Who) TrySeen += FString::Printf(TEXT(" (musteri %.0f cm uzakta)"), FVector::Dist2D(Who->GetActorLocation(), Hero->GetActorLocation()));
 		TryTray = static_cast<int32>(S.Tray.size());
-		Tap(EKeys::E);
+		Tap(At == 1 ? EKeys::R : EKeys::E);
 	}
 	else if (TryAge == 15 && Trying == ETry::Drink)
 	{
@@ -333,7 +338,7 @@ bool AKofteSmoke::RunTry()
 	{
 		const int32 Now = static_cast<int32>(S.Tray.size());
 		const bool bDone = Trying == ETry::Drink ? Now == TryTray + 1 && !PC->DrinkMenu() : Trying == ETry::Give ? Now == TryTray - 1 : !V || V->State != (Trying == ETry::Pay ? EVisitState::WantsToPay : EVisitState::Ordering);
-		Check(Names[K], bTryRight && bDone, FString::Printf(TEXT("ilk oneri: %s%s"), *TrySeen, bDone ? TEXT("") : TEXT("; tus ise yaramadi")));
+		Check(Names[K], bTryRight && bDone, FString::Printf(TEXT("%s%s"), *TrySeen, bDone ? TEXT("") : TEXT("; tus ise yaramadi")));
 		if (Trying == ETry::Pay && bDone) ++Served;
 		bTried[K] = true;
 		Trying = ETry::Count;
