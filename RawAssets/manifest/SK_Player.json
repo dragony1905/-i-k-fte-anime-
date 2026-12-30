@@ -4,17 +4,19 @@
  "type": "skeletal",
  "fbx": "RawAssets/Characters/SK_Player.fbx",
  "glb": "RawAssets/Characters/SK_Player.glb",
- "triangles": 30532,
- "vertices": 15727,
+ "triangles": 58850,
+ "vertices": 34582,
  "bones": 57,
  "dimensions_m": [
-  0.884,
-  0.504,
-  1.677
+  0.88,
+  0.515,
+  1.691
  ],
  "materials": [
   "M_Player_Body",
-  "M_Player_Face"
+  "M_Player_Face",
+  "M_Player_Outfit",
+  "M_Player_Hair"
  ],
  "textures": [
   "RawAssets/Characters/Textures/T_Player_Body_BC.png",
@@ -40,7 +42,13 @@
   "RawAssets/Characters/Textures/T_Player_Face_Talk1_NoIris_BC.png",
   "RawAssets/Characters/Textures/T_Player_Face_Talk2_BC.png",
   "RawAssets/Characters/Textures/T_Player_Face_Talk2_NoIris_BC.png",
-  "RawAssets/Characters/Textures/T_Player_Iris_BC.png"
+  "RawAssets/Characters/Textures/T_Player_Hair_BC.png",
+  "RawAssets/Characters/Textures/T_Player_Hair_N.jpg",
+  "RawAssets/Characters/Textures/T_Player_Hair_ORM.jpg",
+  "RawAssets/Characters/Textures/T_Player_Iris_BC.png",
+  "RawAssets/Characters/Textures/T_Player_Outfit_BC.png",
+  "RawAssets/Characters/Textures/T_Player_Outfit_N.jpg",
+  "RawAssets/Characters/Textures/T_Player_Outfit_ORM.jpg"
  ],
  "face": {
   "slot": "M_Player_Face",
@@ -59,6 +67,6 @@
   "note": "NoIris dokusunun alfası göz açıklığıdır. renk = lerp(NoIris.rgb, Iris(uv - bakis).rgb * golge, Iris.a * NoIris.a); golge: V > 0.5083 ise #6A3636 ile 0.276 karışım (kapak gölgesi). Bakış sınırı: u +-0.018, v +-0.012. Göz ve ağız farklı ifadelerden alınabilir: V < 0.259 ağız, üstü göz/kaş."
  },
  "license": "Proje sahibinin kendi modeli",
- "source": "Tools/Blender/char_player.py + RawAssets/Characters/Source/CigkofteKizi.fbx",
- "note": "Tasarım proje sahibinindir; yalnız root kemiği eklendi, yüzeysiz 664 köşe silindi, N/ORM ve ifade dokuları türetildi."
+ "source": "Tools/Blender/char_player.py + hero_*.py (tasarım: proje sahibinin karakter paftası)",
+ "note": "Karakter tasarımı proje sahibinindir; ağ, dokular ve ifadeler bu proje için kodla üretildi. Paftadaki ayakkabının yan işareti tanınmış bir markayı andırdığı için yerine özgün dalga motifi kondu."
 }

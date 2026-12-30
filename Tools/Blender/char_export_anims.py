@@ -61,7 +61,7 @@ def check(rig, c, q, sol):
         pts = np.array(pts)
         lo = min(lo, pts[:, :, 2].min())
         for i in range(n):
-            t = (pts[i, :, 2] < .006) & (pts[i + 1, :, 2] < .006)
+            t = (pts[i, :, 2] < .002) & (pts[i + 1, :, 2] < .002)      # yere gerçekten değen köşeler (ayak kalkarken sayılmaz)
             if t.sum() > 6:
                 d = pts[i + 1, t, :2] - pts[i, t, :2] - np.array([0, v])
                 slip = max(slip, float(np.median(np.linalg.norm(d, axis=1))))

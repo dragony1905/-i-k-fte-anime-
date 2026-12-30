@@ -63,8 +63,8 @@
   },
   "SK_Player": {
    "scale": 1.0,
-   "height_m": 1.677,
-   "note": "Tasarım proje sahibinindir; yalnız root kemiği eklendi, yüzeysiz 664 köşe silindi, N/ORM ve ifade dokuları türetildi."
+   "height_m": 1.691,
+   "note": "Karakter tasarımı proje sahibinindir; ağ, dokular ve ifadeler bu proje için kodla üretildi. Paftadaki ayakkabının yan işareti tanınmış bir markayı andırdığı için yerine özgün dalga motifi kondu."
   }
  }
 }
