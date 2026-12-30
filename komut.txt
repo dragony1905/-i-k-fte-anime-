@@ -40,3 +40,6 @@
 40 shot 11_yeni_oyun
 41 wait 20
 42 shot 12_yeni_oyun_2
+43 tap 640 360
+44 wait 20
+45 shot 13_oyun_basi
