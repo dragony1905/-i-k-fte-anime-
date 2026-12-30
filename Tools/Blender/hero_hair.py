@@ -277,8 +277,7 @@ def nape():
     """Ensede kalan kısa teller: ikisi önden boynun yanında görünür."""
     out = []
     L_ = [([(.0300, .0460, 1.4330), (.0325, .0420, 1.4210), (.0365, .0385, 1.4120), (.0400, .0370, 1.4040)], .0030, 1), ([(-.0290, .0465, 1.4330), (-.0320, .0425, 1.4205), (-.0372, .0390, 1.4130), (-.0405, .0372, 1.4075)], .0030, 2),
-          ([(.0200, .0530, 1.4310), (.0215, .0490, 1.4190), (.0235, .0455, 1.4070), (.0270, .0450, 1.3950)], .0034, 3), ([(-.0180, .0540, 1.4310), (-.0190, .0500, 1.4180), (-.0205, .0465, 1.4050), (-.0175, .0460, 1.3920)], .0034, 4),
-          ([(.0060, .0580, 1.4290), (.0070, .0530, 1.4170), (.0050, .0490, 1.4050), (.0085, .0480, 1.3920)], .0036, 5), ([(-.0060, .0580, 1.4290), (-.0075, .0535, 1.4180), (-.0100, .0500, 1.4080), (-.0085, .0490, 1.3990)], .0032, 6)]
+          ([(.0130, .0560, 1.4320), (.0125, .0520, 1.4210), (.0100, .0480, 1.4100), (.0050, .0455, 1.4000)], .0052, 3), ([(-.0060, .0575, 1.4310), (-.0070, .0530, 1.4210), (-.0100, .0492, 1.4120), (-.0150, .0470, 1.4050)], .0046, 4)]
     for q, w, v in L_:
         out.append(lock("Ense", q, [w, w, w * .7, w * .12], [.0016, .0016, .0011, .0002], (0, 1, .2), strips(), n=7, var=v, thin=True))
     return out
@@ -324,7 +323,7 @@ def ponytail():
     fr = lambda t, K: unit(np.stack([np.interp(t, s, K[:, i]) for i in range(3)], -1))  # noqa: E731
     st = strips()
     # iç dolgu
-    core = sweep("KuyrukIc", ax[:43:3], lambda i, t: H.ring(max(.004, float(RAD(t * .70)) * .70 * (1 - ss((t - .55) / .45) * .92)), 10), st[3], up=(0, 1, .3), caps=False)
+    core = sweep("KuyrukIc", ax[:43:3], lambda i, t: H.ring(max(.004, float(RAD(t * .70)) * .58 * (1 - ss((t - .55) / .45) * .92)), 10), st[3], up=(0, 1, .3), caps=False)
     core.W = pony_w(core.V)
     core.chart = next((c for c in Chart.ALL if c.name == "sac_ic"), None) or Chart("sac_ic", "Hair", .03, .24, P.hair_core)
     out.append(core)
@@ -339,7 +338,7 @@ def ponytail():
         r = RAD(t) * r0
         d = a * np.cos(g)[:, None] + b * np.sin(g)[:, None]
         sd = -a * np.sin(g)[:, None] + b * np.cos(g)[:, None]
-        wv = (.25 + 1.25 * e) * wave
+        wv = (.10 + 1.30 * ss(e / .9)) * wave
         q = c + d * (r + wv * .8 * np.sin(e * 7.6 + wph + 1.3) * ss(e / .3))[:, None] + sd * (wv * np.sin(e * 7.6 + wph) * ss(e / .25))[:, None]
         # uç: artan eğrilikle kıvrılan yay
         t0 = unit(q[-1] - q[-3])
@@ -372,11 +371,11 @@ def ponytail():
            (160, .90, .0070, 1.16, .5, .013, 3.7, .150, 130, (1, .6, .2)), (215, .74, .0075, 1.18, .3, .013, 5.0, .165, 120, (1, -.5, 0)), (250, .42, .0070, 1.15, .6, .012, 2.0, .170, 85, (1, .6, 0)),
            (318, .86, .0070, 1.14, .2, .013, 4.2, .150, 125, (1, .5, .1))]
     for i, (a_, t1, w, r0, dr, wv, wp, lc, an, cd) in enumerate(INNER):
-        tail(deg(a_), t1, w, .0125, i, r0, dr, wv, wp, lc=lc, ang=an, cd=cd, hl=.24, n=18)
+        tail(deg(a_), t1, w, .0125, i, r0, dr, wv, wp, lc=lc, ang=an, cd=cd, hl=.24, n=20)
     for i, (a_, t1, w, r0, dr, wv, wp, lc, an, cd) in enumerate(OUTER):
-        tail(deg(a_), t1, w, .0110, i + 2, r0, dr, wv, wp, lc=lc, ang=an, cd=cd, hl=.26 + .03 * (i % 3), n=19)
+        tail(deg(a_), t1, w, .0110, i + 2, r0, dr, wv, wp, lc=lc, ang=an, cd=cd, hl=.26 + .03 * (i % 3), n=25)
     for i, (a_, t1, w, r0, dr, wv, wp, lc, an, cd) in enumerate(TEL):
-        tail(deg(a_), t1, w, .0046, i + 5, r0, dr, wv, wp, lc=lc, ang=an, cd=cd, n=18, name="KuyrukTel", hl=.3, thin=True)
+        tail(deg(a_), t1, w, .0046, i + 5, r0, dr, wv, wp, lc=lc, ang=an, cd=cd, n=24, name="KuyrukTel", hl=.3, thin=True)
     return out
 
 

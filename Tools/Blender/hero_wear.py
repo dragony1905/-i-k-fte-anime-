@@ -286,6 +286,10 @@ def sleeves():
     tmp, G.f = G.f, sleeve_f(L)
     g, n, T = G.sleeve(L, HOLES[L], te, cols, rows, blend=.10, elbow=False, over=.010)
     G.f = tmp
+    # koltuk altında ilk halka gövdenin içine uzanır: kol sallanınca aralık açılmaz
+    kapak = g[0] + 0
+    o_, n_ = HOLES[L]
+    g[0] = g[0] - n_ * (.020 * ss((1.222 - g[0][:, 2]) / .050))[:, None]
     # kol ağzı: tasarımdaki eğik kesim, düzleme oturt
     hc, hn = np.array([.239, CY, 1.0495]), unit(np.array([.544, 0, -.839]))
     ax = unit(np.array(SLEEVE_PTS[2]) - np.array(SLEEVE_PTS[1]))
@@ -334,7 +338,17 @@ def sleeves():
     lc = Chart("kol_ic", "Outfit", .20, .10, P.sleeve_in, k=.6)
     b = lining("KolIc_L", S, np.linspace(0, 1, 25), np.array([.42, .60, .80, .985]), lc, .0052, W=W)
     out.append(b)
-    out += [a.mirror("Kol_R"), b.mirror("KolIc_R")]
+    # kol evinin içini kapatan koyu yüz (aralıktan boşluk görünmesin)
+    q = kapak[::3] - n_ * .006
+    c = q[:-1].mean(0)
+    V = np.concatenate([[c], c + (q[:-1] - c) * .97])
+    m = len(V) - 1
+    N = np.tile(n_, (m + 1, 1))
+    F = H.face_out(V, [(0, 1 + i, 1 + (i + 1) % m) for i in range(m)], N)
+    d = Part("KolKapak_L", V, F, N, np.tile([.5, .5], (m + 1, 1)), next(k for k in Chart.ALL if k.name == "happi_ic"))
+    d.W = torso_w(V)
+    out.append(d)
+    out += [a.mirror("Kol_R"), b.mirror("KolIc_R"), d.mirror("KolKapak_R")]
     return out, S
 
 
@@ -407,6 +421,7 @@ def band():
     c = (O + I) / 2 - np.array([0, .005, 0])
     nr = nr * np.sign((nr * (c * [1, 1, 0] + [0, 0, .02])).sum(1))[:, None]
     nr = unit(nd.gaussian_filter1d(nr, 2.0, axis=0, mode="nearest"))
+    nr[0] = unit(nr[0] * [0, 1, 1])
     ch = Chart("yaka", "Outfit", .56, .040, P.band)
     prof = [(.03, -.004), (0.0, .0012), (.05, .0042), (.35, .0048), (.70, .0044), (.745, .0062), (.86, .0074), (.965, .0056), (1.0, .0012), (.985, -.003)]
     # belin altında sol/sağ aynı doku; ağırlık gövdeden
