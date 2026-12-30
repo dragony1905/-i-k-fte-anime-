@@ -23,12 +23,12 @@ göstermezler.
 
 `-KofteSmoke` seçeneği gerçek oyunu açar ve bir günü oyuncunun komutlarıyla baştan sona oynar: dünya kurulur, yeni oyun
 başlar, dükkân açılır, müşteriler gelir, siparişler gerçek tezgâh sınıfında hazırlanıp teslim edilir, ödeme alınır, gün
-kapanır, ertesi sabah başlar. Son koşuda 11 müşteri geldi, 11.910 ¥ satış yapıldı. Aynı koşuda HDRI kapatılınca görüntünün
-ışığı %10,4, gölge haritası kapatılınca %15,1 değişti; kalite geri yükseltilince fark %4,7'ye indi (sokaktan geçenler).
+kapanır, ertesi sabah başlar. Son koşuda 20 müşteri geldi, 20.530 ¥ satış yapıldı. Aynı koşuda HDRI kapatılınca görüntünün
+ışığı %9,5, gölge haritası kapatılınca %15,1 değişti; kalite geri yükseltilince fark %4,4'e indi (sokaktan geçenler).
 
-Yayındaki APK aynı testi Android 14 sanal telefonda da oynadı: 20 müşteri, 19.370 ¥ satış, 32 denetimin 32'si; çekilen
+Yayındaki APK aynı testi Android 14 sanal telefonda da oynadı: 17 müşteri, 19.110 ¥ satış, 32 denetimin 32'si; çekilen
 fotoğraf telefonun galerisinde. Sanal telefon oyunu "Düşük" kalitede açıyor; test gölge haritasını denemek için "Orta"ya
-geçti ve gölgeler geldi (görüntünün ışığı %14,5 değişti).
+geçti ve gölgeler geldi (görüntünün ışığı %14,9 değişti).
 
 | Denetim | Ne kanıtlıyor |
 |---|---|
@@ -145,9 +145,9 @@ dörtte üçünde 16 ve üstü. İlk müşteri en geç 49 oyun dakikasında, yan
 Oyundan kaynaklanmayan bir bulgu: Android öykünücüsünün SwiftShader çizicisi motorun renk tablosunu bozuk hesaplıyor ve
 sahneyi mor gösteriyor. Aynı APK, aynı sanal telefonda lavapipe çizicisiyle doğru renkte açılıyor.
 
-Bir başkası: sanal telefonda tabelalar bulanık görünüyor. Öykünücü, telefonların doğrudan okuduğu sıkıştırılmış dokuları
-(ASTC) açıyor; dokular dokuz kat yer kaplayınca motor onları küçültüyor. Aynı "Düşük" kalite öykünücü dışında çizildiğinde
-tabelalar okunuyor.
+Bir başkası: sanal telefonda bazı tabelalar bulanık görünüyor. En olası neden, öykünücünün telefonların doğrudan okuduğu
+sıkıştırılmış dokuları (ASTC) açması: dokular dokuz kat yer kaplayınca motor onları küçültüyor. Aynı "Düşük" kalite
+öykünücü dışında çizildiğinde tabelalar okunuyor; gerçek telefonda denenmedi.
 
 ## Sınanmayanlar ve bilinen eksikler
 
