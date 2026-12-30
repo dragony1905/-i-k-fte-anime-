@@ -1,0 +1,56 @@
+Mesa: 25.3.6
+Size:       656039201
+Compressed: 66716214
+lavapipe: D:\mesa\x64\lvp_icd.x86_64.json
+
+Name                 Length
+----                 ------
+vulkan-1.dll        1416664
+CigKofteciSimulator        
+Engine                     
+CigKofteci.exe       309760
+OKU-BENI.txt            485
+Yuksek goruntu.bat      104
+
+0.5 dk: bellek 1292 MB, islemci 69 sn, pencere 'Çiğ Köfteci Simulator  '
+bitti: 1.8 dk, kapandi: True, cikis kodu: 0
+
+FullName                                                                                                                                                  Length
+--------                                                                                                                                                  ------
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Config                                                                                       
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke                                                                                   
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Logs                                                                                         
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\SaveGames                                                                                    
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke.txt                                                                               6
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Config\CrashReportClient                                                                     
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Config\Windows                                                                               
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Config\CrashReportClient\UECC-Windows-0D76E25A4266CDF2EC3923AA7D7ECED6                       
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Config\CrashReportClient\UECC-Windows-0D76E25A4266CDF2EC3923AA7D7ECED6\CrashReportClient.ini 239
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Config\Windows\GameUserSettings.ini                                                          1605
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke\ana_menu.png                                                                      136316
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke\cadde_gece.png                                                                    762415
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke\cadde_gunduz.png                                                                  577134
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke\sonuc.json                                                                        955
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\SaveGames\CigKofteci_Kayit1.sav                                                              44913
+
+
+{"gecen":14,"kalan":0,"sure_sn":81,"denetimler":[
+{"ad":"mahalle","gecti":true,"ayrinti":"586 esya"},
+{"ad":"dukkan","gecti":true,"ayrinti":"128 esya"},
+{"ad":"eksik_varlik","gecti":true,"ayrinti":""},
+{"ad":"oyuncu","gecti":true,"ayrinti":""},
+{"ad":"bolge_parcalari","gecti":true,"ayrinti":"98 parca + 75 ayri cizim nesnesi"},
+{"ad":"yeni_urunler","gecti":true,"ayrinti":""},
+{"ad":"harita_siniri","gecti":true,"ayrinti":"555 noktadan disari cikma denendi, hepsi engellendi"},
+{"ad":"komsu_kapilari","gecti":true,"ayrinti":"85 deneme, hicbir komsu binanin kapisindan gecilemedi"},
+{"ad":"malzemeler","gecti":true,"ayrinti":"159 malzeme derli"},
+{"ad":"yeni_oyun","gecti":true,"ayrinti":""},
+{"ad":"susmayan_ses","gecti":true,"ayrinti":"ses aygiti yok, bakilamadi"},
+{"ad":"uretilen_ses","gecti":true,"ayrinti":"ses aygiti yok, bakilamadi"},
+{"ad":"gecersiz_piksel","gecti":true,"ayrinti":"0"},
+{"ad":"ekran_goruntuleri","gecti":true,"ayrinti":"3/3"}
+]}
+BOZUK  ana_menu               kırmızı/yeşil/mavi boş: %44 %49 %48
+BOZUK  cadde_gece             kırmızı/yeşil/mavi boş: %92 %4 %10
+BOZUK  cadde_gunduz           kırmızı/yeşil/mavi boş: %92 %83 %1
+RENK DENETİMİ: 3 görüntü, 3 bozuk: ana_menu, cadde_gece, cadde_gunduz
