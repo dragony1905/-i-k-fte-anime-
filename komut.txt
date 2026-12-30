@@ -314,3 +314,9 @@
 314 tap 704 572
 315 wait 10
 316 shot 73_gun2
+317 tap 700 575
+318 wait 3
+319 shot 74a
+320 hold 700 575 200
+321 wait 8
+322 shot 74b
