@@ -151,3 +151,19 @@
 151 tap 704 607
 152 wait 6
 153 shot 32_tezgah
+154 tap 190 655
+155 wait 2
+156 tap 640 400
+157 wait 3
+158 shot 33_lavas
+159 tap 258 655
+160 wait 1
+161 tap 480 400
+162 wait 1
+163 tap 580 400
+164 wait 1
+165 tap 680 400
+166 wait 1
+167 tap 780 400
+168 wait 2
+169 shot 34_kofte
