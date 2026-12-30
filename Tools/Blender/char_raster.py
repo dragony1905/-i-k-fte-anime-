@@ -234,7 +234,8 @@ class Shot:
 
 def label(img, text, scale=0.42, color=(30, 30, 40)):
     img = img.copy()
-    cv2.putText(img, text, (5, 14), cv2.FONT_HERSHEY_SIMPLEX, scale, (255, 255, 255), 3, cv2.LINE_AA)
+    for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1), (-1, -1), (1, 1), (-1, 1), (1, -1)):       # beyaz kontur (kalın yazının harf aralığı farklı)
+        cv2.putText(img, text, (5 + dx, 14 + dy), cv2.FONT_HERSHEY_SIMPLEX, scale, (255, 255, 255), 1, cv2.LINE_AA)
     cv2.putText(img, text, (5, 14), cv2.FONT_HERSHEY_SIMPLEX, scale, color, 1, cv2.LINE_AA)
     return img
 

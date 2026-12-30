@@ -52,11 +52,20 @@ harita bunları kullanır: `BP_OyunModu`, `BP_Oyuncu`, `BP_Kumanda`, `BP_Gokyuzu
 - **Sade modeller (LOD):** her model için %50, %22 ve %8 üçgenli üç sürüm, malzemeler birleşmeden önce üretilir.
 - **PBR:** dokulu yüzeylerin renk, normal ve ORM (gölge, pürüzlülük, metal) dokusu var; dokusuz olanların pürüzlülük ve
   metal değeri malzemenin kendisinde (`RawAssets/materials.json`).
-  Dışarıda gökyüzü küpü yansır. Telefon ve tarayıcı çizicisinde içeride yansıtılacak ortam bulunmadığından dükkânın
+  Dışarıda HDRI küpü yansır. Telefon ve tarayıcı çizicisinde içeride yansıtılacak ortam bulunmadığından dükkânın
   odası gölgelendiricide çözümsel ortam olarak kurulur (`ReflectCode`): yansıma ışını oda kutusuna çarptırılır
   (lambri, sıva, zemin, tavan, gündüz camlar), yedi lamba pürüzlülüğe göre yayılan parlama verir, sonuç ortam
   BRDF'iyle çarpılır. Metalin yayınık ışığı sıfıra yakındır. Lumen açıkken yansıma
   bölümü çalışmaz; oda ışığı yalnızca %60 dolgu olarak kalır.
+- **HDRI ışığı:** `Tools/Isik/hdri_hazirla.py`, `RawAssets/Hdri/` içindeki beş gerçek gökyüzünü (Poly Haven, CC0) tek dokuda
+  toplar (`T_Hdri`, 512×1280, 16 bit ışıma): gece, alacakaranlık, akşam, gündüz, kapalı hava. Güneş yuvarlağı bastırılır (onu yönlü
+  ışık verir), ufkun altına caddenin zemini konur, ortalama aydınlatma 1'e getirilir. `M_Sky` bunu yalnızca gökyüzü ışığının
+  çekiminde gösterir (`View.RenderingReflectionCaptureMask`): ortam ışığı ve yansıma küpü HDRI'den gelir, ekrandaki gökyüzü çizim
+  kalır. Cam da aynı dokuyu doğrudan okur. Ağırlıklar, yön ve renk tonu `KofteSky.cpp` içinde saate ve havaya göre hesaplanır.
+  `kofte.Hdri 0` eski, çizimden gelen ışığa döner.
+- **Gölge haritası:** güneş (gece ay) kademeli gölge haritası kullanır; kademe ve çözünürlük kalite düzeyine bağlıdır
+  (`[ShadowQuality@n]`). Harita yalnızca yönlü ışığı bildiği için `KofteContact`, ayakların, gövdenin ve kedilerin altına tek çizim
+  çağrısıyla yumuşak temas gölgesi düşürür.
 - **Cadde yansıması:** vitrin camı, su birikintisi, ıslak asfalt ve araba boyası karşı kaldırımı yansıtır (`StreetCode`).
   Caddenin iki yüzü `Tools/Isik/cephe.py` ile gündüz ve gece hâliyle tek dokuya çizilir (`T_StreetMirror`, 92 m × 11,5 m);
   yansıma ışını cephe düzlemine çarptırılıp o noktadaki renk, pürüzlülüğe göre bulanıklaşan katmandan okunur. Cam,
@@ -73,9 +82,11 @@ harita bunları kullanır: `BP_OyunModu`, `BP_Oyuncu`, `BP_Kumanda`, `BP_Gokyuzu
 | Çizici | mobil ileri gölgeleme | ertelenmiş, Lumen, sanal gölge |
 | Geometri | sade modeller (LOD) | Nanite |
 | Gece ışığı | önceden hesaplanmış 3B ışık hacmi | gerçek lambalar, Lumen |
+| Güneş gölgesi | 1-3 kademe; orta kalitede telefonda 2 × 1536, tarayıcıda 2 × 2048, 39 m | sanal gölge haritası; kapalıysa 3-4 × 2048 |
+| Ortam ışığı, yansıma | HDRI, gökyüzünün rengi değiştikçe çekilir | HDRI, sürekli çekilir; Lumen |
 | Işık sayısı, kalabalık | `kofte.MaxLights`, `kofte.MaxPeople` düşürülür | tam |
 
-Değerler `Config/DefaultScalability.ini` ve `Config/DefaultDeviceProfiles.ini` içinde.
+Değerler `Config/DefaultScalability.ini`, `Config/Android/AndroidScalability.ini` ve `Config/DefaultDeviceProfiles.ini` içinde.
 
 ## Derleme hattı (GitHub Actions, ücretsiz makineler)
 

@@ -152,10 +152,17 @@ def faces():
     arm, ob = PL.build(C)
     K.light("studio")
     cam(-10, 1, 1.7, (0, 0, 1.445), 132)
+    li = bpy.data.lights.new("_dolgu", "AREA")               # perçemin gölgesi gözleri karartmasın: kameranın yanından yumuşak dolgu
+    li.size, li.energy, li.color = 1.6, 42, (1, .96, .93)
+    lo = bpy.data.objects.new("_dolgu", li)
+    bpy.context.scene.collection.objects.link(lo)
+    lo.location = (-.35, -2.2, 1.35)
+    lo.rotation_euler = (Vector((0, 0, 1.45)) - lo.location).to_track_quat("-Z", "Y").to_euler()
     face = ob.data.materials[1]
-    todo = [(e, tx("T_Player_Face_BC.png" if e == "Default" else f"T_Player_Face_{e}_BC.png")) for e in ("Default", "Neutral", "Smile", "HappyClosed", "Blink", "Surprised", "Sad", "Angry", "Talk1", "Talk2")]
+    todo = [(t, tx("T_Player_Face_BC.png" if e == "Default" else f"T_Player_Face_{e}_BC.png")) for e, t in
+            (("Default", "Neşeli"), ("Neutral", "Sakin"), ("Smile", "Gülümseme"), ("HappyClosed", "Mutlu"), ("Blink", "Göz kırpma"), ("Surprised", "Şaşkın"), ("Sad", "Üzgün"), ("Angry", "Kızgın"), ("Talk1", "Konuşma 1"), ("Talk2", "Konuşma 2"))]
     ni, ir = F.load(tx("T_Player_Face_Neutral_NoIris_BC.png")), F.load(tx("T_Player_Iris_BC.png"))
-    for n, g in (("Bakis sol", (.018, 0)), ("Bakis sag", (-.018, 0)), ("Bakis yukari", (0, .010)), ("Bakis asagi", (0, -.012)), ("Goz: Neutral + Agiz: Talk1", None)):
+    for n, g in (("Bakış: sol", (.018, 0)), ("Bakış: sağ", (-.018, 0)), ("Bakış: yukarı", (0, .010)), ("Bakış: aşağı", (0, -.012)), ("Sakin göz, konuşan ağız", None)):
         p = f"/tmp/char/_g{len(todo)}.png"
         im = F.compose(ni, ir, g or (0, 0))
         if g is None:         # göz ve ağız farklı ifadelerden

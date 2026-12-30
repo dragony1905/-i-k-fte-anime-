@@ -34,11 +34,13 @@ tıkla, Mac ve Linux'ta `python3 sunucu.py` çalıştır; oyun Chrome ya da Edge
 
 **Son sürümde:**
 
+- Yeni ana karakter: proje sahibinin çizimi Blender'da baştan modellendi (yüz, tutam tutam saç, kıyafet, eller, 10 ifade).
+- HDRI ışığı: ortam ışığı ve yansımalar beş gerçek gökyüzünden geliyor, saate ve havaya göre değişiyor.
+- Gölge haritası telefonda ve tarayıcıda iki kademeli ve daha keskin; kişilerin ayağının altına temas gölgesi düşüyor.
 - Dükkândaki çelik, çini ve cam odayı; vitrin camları ve su birikintileri karşı kaldırımı yansıtıyor (PBR).
 - Sos şişesi parmağın altında, damlayarak akıyor; yoğururken su ve isot düğmesi basılı tutulunca dökülüyor.
 - Telefonda parmak kıpırdamadan basılı dururken sosun kesilmesi düzeltildi.
 - Bilgisayarda dolaptan içecek seçilebiliyor, ikinci seçenek `R` tuşunda.
-- Yeni oyun kapının tam karşısında başlıyor, ilk müşteri daha çabuk geliyor.
 - Çekilen fotoğraf telefonda galeriye, bilgisayarda indirilenlere gidiyor.
 
 ## Oyundan görüntüler
@@ -88,6 +90,8 @@ Bu görüntüler oyunun kendisinden, Unreal Engine içinde çekildi.
 - **Malzemeler (PBR):** 36 doku takımının her birinde renk, normal ve gölge/pürüzlülük/metal haritası. Dükkânın
   içindeki çelik, çini ve cam odayı ve lambaları; vitrin camları ve yağmurda biriken sular karşı kaldırımı yansıtıyor,
   telefonda ve tarayıcıda da.
+- **Işık ve gölge:** beş HDRI (gece, alacakaranlık, akşam, gündüz, kapalı hava) güneşin yönüne dönüp birbirine karışıyor;
+  güneş ve ay kademeli gölge haritasıyla gölge düşürüyor, gece lambalarının ışığı önceden hesaplı.
 - **Karakter:** yürüme, koşma, zıplama, taşıma, oturma, servis, telefon; bakış, göz kırpma, yüz ifadeleri.
   Birinci ya da üçüncü şahıs kamera.
 - **Arayüz:** 6 tema (Akşam, Açık cam, Siyah, Beyaz, Sakura, Matcha); dokunmatik, klavye, fare ve oyun kolu.
