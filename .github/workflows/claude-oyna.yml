@@ -1,0 +1,25 @@
+# Uzaktan oynama (geçici, ayrı dal): APK'yı öykünücüde açar ve claude/uzaktan-oyna-komut dalındaki komutlarla oynatır.
+# Ekran görüntüleri claude/uzaktan-oyna-sonuc dalına yazılır. Ana dala alınmayacak.
+name: Uzaktan oyna
+on:
+  push:
+    branches: [claude/uzaktan-oyna]
+    paths: [".github/workflows/claude-oyna.yml", "Tools/UE/ci/uzaktan_oyna.sh"]
+permissions: { contents: write }
+concurrency: { group: claude-oyna, cancel-in-progress: true }
+jobs:
+  oyna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v5
+        with: { lfs: false }
+      - name: APK
+        run: mkdir -p /tmp/apk && gh release download gelisim -p '*.apk' -D /tmp/apk && ls -la /tmp/apk
+      - name: KVM izni
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - name: Oyna
+        run: bash Tools/UE/ci/uzaktan_oyna.sh "$(find /tmp/apk -name '*.apk' | head -1)"
