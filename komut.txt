@@ -188,3 +188,18 @@
 188 swipe 480 380 800 380 1500
 189 wait 2
 190 shot 38_marul
+191 tap 551 655
+192 wait 1
+193 hold 640 400 700
+194 wait 1
+195 tap 635 655
+196 wait 1
+197 hold 600 400 700
+198 wait 2
+199 shot 39_sos
+200 tap 866 655
+201 wait 3
+202 shot 40_katla
+203 tap 924 655
+204 wait 3
+205 shot 41_sar
