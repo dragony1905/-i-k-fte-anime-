@@ -6,7 +6,7 @@
 # Hız gerçek telefonu temsil etmez. Ortam: IST=işlemci türü (arm64-v8a, x86_64), TEST=kisa|tam
 set -uo pipefail
 APK=$1; CIK=$2; shift 2; IST=${IST:-arm64-v8a}; IMAJLAR=("$@")
-[ $# -gt 0 ] || for i in ${IMAJ:-34:google_apis_playstore 35:google_apis_playstore 31:google_apis 33:google_apis_playstore 36:google_apis_playstore}; do IMAJLAR+=("system-images;android-${i%%:*};${i#*:};x86_64"); done
+[ $# -gt 0 ] || for i in ${IMAJ:-34:google_apis_playstore 33:google_apis_playstore 36:google_apis_playstore}; do IMAJLAR+=("system-images;android-${i%%:*};${i#*:};x86_64"); done
  P=com.dragony1905.cigkofteci; mkdir -p "$CIK"
 SDK=${ANDROID_HOME:-/usr/local/lib/android/sdk}; T=$(ls -d "$SDK"/cmdline-tools/*/bin | tail -1)
 adb() { timeout "${SINIR:-60}" "$SDK/platform-tools/adb" "$@"; }                # hiçbir adb çağrısı sonsuza kadar beklemesin
@@ -19,6 +19,9 @@ sudo apt-get update -q > /dev/null 2>&1; for k in libpulse0 libnss3 libxkbfile1 
 for f in "$SDK"/emulator/emulator "$SDK"/emulator/qemu/linux-x86_64/qemu-system-x86_64 "$SDK"/emulator/qemu/linux-x86_64/qemu-system-x86_64-headless; do LD_LIBRARY_PATH="$SDK/emulator/lib64:$SDK/emulator/lib64/qt/lib" ldd "$f" 2>/dev/null | grep "not found" | sed "s|^|$(basename "$f"): |"; done
 mkdir -p ~/.android; printf 'Vulkan = on\nGLDirectMem = on\nGLESDynamicVersion = on\n' > ~/.android/advancedFeatures.ini
 printf 'y\n%.0s' {1..60} | timeout 600 "$T/sdkmanager" "platform-tools" "emulator" > /dev/null 2>&1; ls -la /dev/kvm; "$SDK/emulator/emulator" -version | head -1
+# Android 15 (35) denenmez: öykünücünün ARM çevirisi Google'ın kare zamanlama kitaplığında (Swappy) çöküyor; gerçek telefonda çeviri yok. 31'in sürücüsü eski.
+# Anahtar öykünücüden önce hazır olmazsa Android bağlantıyı "unauthorized" diye geri çevirir
+[ -f ~/.android/adbkey ] || "$SDK/platform-tools/adb" keygen ~/.android/adbkey; export ADB_VENDOR_KEYS="$HOME/.android/adbkey"; adb start-server > /dev/null 2>&1
 baslat() {
   nohup "$SDK/emulator/emulator" -avd kofte -no-window -no-audio -no-boot-anim -no-snapshot -gpu "$1" -accel on -memory 6144 -cores 4 -camera-back none -camera-front none ${EK:-} > "$CIK/oykunucu.log" 2>&1 &
   E=$!; for i in $(seq 1 110); do
