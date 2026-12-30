@@ -52,3 +52,12 @@
 52 swipe 166 553 166 460 3000
 53 wait 2
 54 shot 15b
+55 swipe 900 400 600 400 800
+56 wait 2
+57 shot 16a
+58 swipe 166 553 166 460 3000
+59 wait 2
+60 shot 16b
+61 swipe 900 400 1200 400 800
+62 wait 2
+63 shot 16c
