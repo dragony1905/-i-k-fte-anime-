@@ -139,7 +139,7 @@ void UKofteInteraction::Scan()
 			const FVector& At = P.Stand;
 			if (P.Kind == TEXT("wrap")) Add(EKofteUse::Wrap, 0, At, Reach, bServing ? 1.6 : 0.7, INVTEXT("Tezgâha geç"), INVTEXT("Dürüm ya da porsiyon hazırla"), "durum");
 			else if (P.Kind == TEXT("knead")) Add(EKofteUse::Knead, 0, At, Reach, 0.95, INVTEXT("Köfte yoğur"), FText::Format(INVTEXT("Harç: {0} g"), KofteUE::Num(FMath::RoundToInt(S.Stock.Amount(EIngredient::KofteMix)))), "yogur");
-			else if (P.Kind == TEXT("tea")) Add(EKofteUse::TeaPot, 0, At, Reach, 0.95, INVTEXT("Çay doldur"), FText::GetEmpty(), "cay");
+			else if (P.Kind == TEXT("tea")) Add(EKofteUse::TeaPot, 0, At, Reach, 0.95, INVTEXT("Çay doldur"), S.Stock.Amount(EIngredient::Tea) >= 1.0f ? FText::Format(INVTEXT("{0} bardaklık çay var"), KofteUE::Num(FMath::FloorToInt(S.Stock.Amount(EIngredient::Tea)))) : INVTEXT("Çay kalmadı, telefondan sipariş ver"), "cay");
 			else if (P.Id == TEXT("fridge_drink")) Add(EKofteUse::Drinks, 0, At, Reach, 0.8, INVTEXT("İçecek al"), FText::GetEmpty(), "dolap");
 			else if (P.Kind == TEXT("storage") || P.Id == TEXT("fridge_food")) Add(EKofteUse::Storage, 0, At, Reach, 1.05, INVTEXT("Depoya bak"), FText::GetEmpty(), "paket");
 			else if (P.Kind == TEXT("computer")) Add(EKofteUse::Office, 0, At, Reach, 0.9, INVTEXT("İşletme ekranı"), FText::GetEmpty(), "gosterge");
