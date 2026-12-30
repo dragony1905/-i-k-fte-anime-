@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  actions: write # bitince .exe hattını başlatır
 concurrency:
   group: ue5-windows
   cancel-in-progress: true
@@ -46,3 +47,12 @@ jobs:
         with:
           path: C:/tmp/parca/hedef-${{ matrix.parca }}.tar
           key: "ue59-win-${{ env.SURUM }}-${{ matrix.parca }}"
+
+  # Parçalar hazırsa oyunu bağlayan, paketleyen ve deneyen hat kendiliğinden başlar
+  zincir:
+    needs: derle
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run ue5-exe.yml -R "$GITHUB_REPOSITORY" --ref main -f asama=hepsi
+        env: { GH_TOKEN: "${{ github.token }}" }

@@ -69,24 +69,13 @@ jobs:
         with:
           path: /tmp/ddc.tar.zst
           key: "ddc-win-x"
-          restore-keys: |
-            ddc-win-
-            ddc-e1-
+          restore-keys: ddc-e1-
       - name: Pişir, birleştir, yayına koy
         timeout-minutes: 255
         run: mkdir -p /tmp/kanit; Tools/UE/ci/ddc.sh ac; set -o pipefail; bash Tools/UE/ci/win_icerik.sh 2>&1 | tee /tmp/kanit/cikti.txt
       - name: Günlük
         if: always()
         run: for f in /tmp/uat.log /tmp/aktarim.txt /tmp/pak.log; do [ -f $f ] && tail -c 300000 $f > /tmp/kanit/$(basename $f); done; Tools/UE/ci/kanit_yolla.sh kanit-exe-paket /tmp/kanit "exe paketi"
-      # Yalnızca iş yarıda kalırsa: sonraki deneme gölgelendiricileri baştan derlemesin
-      - name: Gölgelendirici önbelleğini paketle
-        if: failure() || cancelled()
-        run: Tools/UE/ci/ddc.sh paketle
-      - name: Gölgelendirici önbelleğini sakla
-        if: failure() || cancelled()
-        continue-on-error: true
-        uses: actions/cache/save@v4
-        with: { path: /tmp/ddc.tar.zst, key: "ddc-win-${{ github.run_id }}-${{ github.run_attempt }}" }
 
   dene:
     needs: [bagla, icerik]

@@ -3,7 +3,10 @@ name: Önbellek durumu
 on:
   workflow_dispatch:
   push: { branches: [main], paths: [".github/workflows/onbellek.yml"] }
-permissions: { contents: write, actions: read }
+  # Büyük işler bitince: eski gölgelendirici önbellekleri motor parçalarını 10 GB sınırının dışına itmesin
+  workflow_run: { workflows: ["UE5 Android", "UE5 Web", "UE5 canlı", "UE5 Windows exe", "UE5 Windows"], types: [completed] }
+permissions: { contents: write, actions: write }
+concurrency: { group: onbellek }
 jobs:
   liste:
     runs-on: ubuntu-latest
@@ -11,6 +14,16 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: |
-          mkdir -p /tmp/o; gh api "repos/$GITHUB_REPOSITORY/actions/cache/usage" | tee /tmp/o/toplam.json
+          mkdir -p /tmp/o
+          # Yalnızca bu hatların ürettiği, yeniden üretilebilen yedekler silinir: aynı türden en yenisi kalır, motor parçalarına dokunulmaz
+          gh cache list -L 100 --sort created_at --order desc --json id,key -q '.[] | "\(.id) \(.key)"' | python3 -c '
+          import re, sys
+          son = set()
+          for l in sys.stdin:
+              i, k = l.split(" ", 1); k = k.strip(); m = re.match(r"(ddc-[a-z0-9]+|win-exe|ue59-e1-birlesik)-\d", k)
+              if not m: continue
+              if m[1] in son or m[1] == "ddc-win": print(i, k)
+              son.add(m[1])' | while read -r i k; do echo "siliniyor: $k"; gh cache delete "$i" || true; done
+          gh api "repos/$GITHUB_REPOSITORY/actions/cache/usage" | tee /tmp/o/toplam.json
           gh cache list -L 100 --json key,sizeInBytes,lastAccessedAt -q '.[] | "\(.sizeInBytes/1048576|floor) MB \(.lastAccessedAt) \(.key)"' | tee /tmp/o/liste.txt
           Tools/UE/ci/kanit_yolla.sh kanit-onbellek /tmp/o "önbellek"
