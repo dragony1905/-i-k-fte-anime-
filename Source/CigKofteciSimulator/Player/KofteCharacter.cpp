@@ -54,13 +54,13 @@ AKofteCharacter::AKofteCharacter()
 	Camera->SetFieldOfView(68.0f);
 
 	Tray = CreateDefaultSubobject<UStaticMeshComponent>("Tray");
-	Tray->SetupAttachment(GetMesh(), "Chest");
+	Tray->SetupAttachment(GetMesh()); // model BeginPlay'de gelir, tepsi ve el o zaman kemiklere bağlanır
 	// animations.json -> sockets.tray (kemik uzayı; Unreal'da Y ters)
 	Tray->SetRelativeLocationAndRotation(FVector(0.0, 5.12, 33.91), FRotationMatrix::MakeFromZX(FVector(0.0, -0.9998, 0.0182), FVector(1, 0, 0)).Rotator());
 	Tray->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	Tray->SetVisibility(false);
 	HandProp = CreateDefaultSubobject<UStaticMeshComponent>("HandProp");
-	HandProp->SetupAttachment(GetMesh(), "RightHand");
+	HandProp->SetupAttachment(GetMesh());
 	HandProp->SetRelativeLocation(FVector(1.49, -7.88, -3.6)); // sockets.phone_r
 	HandProp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	HandProp->SetVisibility(false);
@@ -74,6 +74,8 @@ void AKofteCharacter::BeginPlay()
 	if (UKofteAssets* Assets = UKofteAssets::Get(this))
 	{
 		GetMesh()->SetSkeletalMeshAsset(Assets->Character("SK_Player"));
+		Tray->AttachToComponent(GetMesh(), FAttachmentTransformRules::KeepRelativeTransform, "Chest");
+		HandProp->AttachToComponent(GetMesh(), FAttachmentTransformRules::KeepRelativeTransform, "RightHand");
 		Tray->SetStaticMesh(Assets->Mesh("SM_ServingTray"));
 	}
 	FaceRig.Init(GetMesh(), TEXT("Player"));

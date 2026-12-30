@@ -46,7 +46,7 @@ AKoftePerson::AKoftePerson()
 	Body->SetGenerateOverlapEvents(false);
 
 	Hand = CreateDefaultSubobject<UStaticMeshComponent>("Hand");
-	Hand->SetupAttachment(Body, "RightHand");
+	Hand->SetupAttachment(Body); // model gelince ele bağlanır (Become)
 	Hand->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	Hand->SetVisibility(false);
 	Umbrella = CreateDefaultSubobject<UStaticMeshComponent>("Umbrella");
@@ -67,6 +67,7 @@ void AKoftePerson::Become(int32 InKey, FName CharacterMesh)
 	{
 		Body->EmptyOverrideMaterials(); // önceki kişinin yüzü ve kumaşı kalmasın
 		Body->SetSkeletalMeshAsset(Mesh);
+		Hand->AttachToComponent(Body, FAttachmentTransformRules::KeepRelativeTransform, "RightHand");
 		FString Short = CharacterMesh.ToString();
 		Short.RemoveFromStart(TEXT("SK_"));
 		Face_.Init(Body, Mesh && Mesh->GetFName() == "SK_Player" ? TEXT("Player") : Short);

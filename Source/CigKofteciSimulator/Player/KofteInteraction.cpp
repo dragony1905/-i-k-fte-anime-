@@ -200,7 +200,9 @@ void UKofteInteraction::TickComponent(float Dt, ELevelTick Type, FActorComponent
 	// Temizlik: basılı tutulan süre kadar emek
 	AKofteController* PC = Owner();
 	const FKofteTarget* T = Best();
-	if (bHold && PC && T && T->Use == EKofteUse::Clean && PC->Game() && PC->Game()->HasGame())
+	const bool bCleaning = bHold && PC && T && T->Use == EKofteUse::Clean && PC->Game() && PC->Game()->HasGame();
+	if (UKofteAudio* A = UKofteAudio::Get(this)) A->Loop("S_SinkWater", bCleaning ? 0.6f : 0.0f); // su, elin işte olduğu sürece akar
+	if (bCleaning)
 	{
 		Clean01 += Dt / 1.4f;
 		if (AKofteCharacter* Hero = PC->Hero()) Hero->Gesture("WrapSpread");
@@ -208,7 +210,6 @@ void UKofteInteraction::TickComponent(float Dt, ELevelTick Type, FActorComponent
 		{
 			Clean01 = 0.0f;
 			PC->Game()->Sim().Clean(1.0f);
-			if (UKofteAudio* A = UKofteAudio::Get(this)) A->Play("S_SinkWater", 0.6f);
 		}
 	}
 	else Clean01 = 0.0f;

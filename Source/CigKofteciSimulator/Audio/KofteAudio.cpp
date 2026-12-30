@@ -11,6 +11,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "Sound/SoundAttenuation.h"
 #include "Sound/SoundWave.h"
+#include "TimerManager.h"
 
 UKofteAudio* UKofteAudio::Get(const UObject* Context)
 {
@@ -68,16 +69,29 @@ float UKofteAudio::Volume(FName Sound) const
 void UKofteAudio::Play(FName Sound, float V, float Pitch)
 {
 	UKofteAssets* Assets = UKofteAssets::Get(this);
-	if (USoundWave* W = Assets ? Assets->Sound(Sound) : nullptr) UGameplayStatics::PlaySound2D(this, W, V * Volume(Sound), Pitch);
+	USoundWave* W = Assets ? Assets->Sound(Sound) : nullptr;
+	if (!W) return;
+	if (W->bLooping) HushLater(UGameplayStatics::SpawnSound2D(this, W, V * Volume(Sound), Pitch), W);
+	else UGameplayStatics::PlaySound2D(this, W, V * Volume(Sound), Pitch);
 }
 
 void UKofteAudio::PlayAt(FName Sound, const FVector& At, float V, bool bFar)
 {
 	UKofteAssets* Assets = UKofteAssets::Get(this);
-	if (USoundWave* W = Assets ? Assets->Sound(Sound) : nullptr)
-	{
-		UGameplayStatics::PlaySoundAtLocation(this, W, At, FRotator::ZeroRotator, V * Volume(Sound), FMath::FRandRange(0.95f, 1.05f), 0.0f, bFar ? Far : Near);
-	}
+	USoundWave* W = Assets ? Assets->Sound(Sound) : nullptr;
+	if (!W) return;
+	const float Pitch = FMath::FRandRange(0.95f, 1.05f);
+	if (W->bLooping) HushLater(UGameplayStatics::SpawnSoundAtLocation(this, W, At, FRotator::ZeroRotator, V * Volume(Sound), Pitch, 0.0f, bFar ? Far : Near), W);
+	else UGameplayStatics::PlaySoundAtLocation(this, W, At, FRotator::ZeroRotator, V * Volume(Sound), Pitch, 0.0f, bFar ? Far : Near);
+}
+
+// Döngü olarak kaydedilmiş bir ses (mırıltı, telefon zili) tek sefer istenirse kendi uzunluğu kadar çalınıp söndürülür; kendi hâline bırakılsa hiç susmaz
+void UKofteAudio::HushLater(UAudioComponent* Player, const USoundWave* W) const
+{
+	if (!Player) return;
+	constexpr float Fade = 0.4f;
+	FTimerHandle Handle;
+	GetWorld()->GetTimerManager().SetTimer(Handle, FTimerDelegate::CreateWeakLambda(Player, [Player] { Player->FadeOut(Fade, 0.0f); }), FMath::Max(0.5f, W->Duration - Fade), false);
 }
 
 void UKofteAudio::PlayAny(const TCHAR* Prefix, int32 Count, float V) { Play(FName(*FString::Printf(TEXT("%s%d"), Prefix, FMath::RandRange(1, Count))), V, FMath::FRandRange(0.94f, 1.06f)); }
@@ -174,7 +188,11 @@ void UKofteAudio::Tick(float Dt)
 			PlayAny(TEXT("S_Thunder"), 2, FMath::FRandRange(0.45f, 1.0f) * Out);
 		}
 	}
-	else if (!bMenu) MusicLevel = 0.0f;
+	else
+	{
+		if (!bMenu) MusicLevel = 0.0f;
+		for (TPair<FName, FLoop>& L : Loops) if (!MusicNames.Contains(L.Key)) L.Value.Target = 0.0f; // ana menüye dönünce dükkânın, yağmurun ve sokağın sesi arkada kalmaz
+	}
 	if (Song != Want)
 	{
 		if (!Song.IsNone()) Loop(Song, 0.0f);

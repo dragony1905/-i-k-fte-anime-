@@ -5,6 +5,7 @@
 
 class UAudioComponent;
 class USoundAttenuation;
+class USoundWave;
 
 // Sesin tek kapısı: kısa sesler, konumlu sesler, ortam katmanları ve sahneye göre değişen müzik.
 // Hangi sesin ne kadar çalınacağı Data/audio.json içindedir.
@@ -34,6 +35,7 @@ private:
 	void OnEvent(const Kofte::FEvent& E);
 	float Gain(FName Sound) const { const float* G = Gains.Find(Sound); return G ? *G : 0.7f; }
 	float Volume(FName Sound) const;
+	void HushLater(UAudioComponent* Player, const USoundWave* W) const;
 	void Voice(int32 VisitId, const TCHAR* Mood);
 
 	UPROPERTY(Transient) TMap<FName, TObjectPtr<UAudioComponent>> Players; // toplayıcıya karşı

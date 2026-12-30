@@ -13,7 +13,11 @@
 #include "World/KofteShop.h"
 #include "World/KofteSky.h"
 #include "World/KofteStreet.h"
+#include "ActiveSound.h"
+#include "AudioDevice.h"
+#include "AudioThread.h"
 #include "Camera/PlayerCameraManager.h"
+#include "Sound/SoundBase.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/SceneCaptureComponent2D.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -58,6 +62,25 @@ const FShot Shots[] = {
 	{TEXT("yagmur"), 16.5f, 0.95f, 0.8f, {-12.0f, 0.2f, 1.7f}, {4.0f, 4.0f, 1.8f}, 60.0f},
 	{TEXT("kedi_araligi"), 11.0f, 0.3f, 0.0f, {9.0f, 8.0f, 1.6f}, {9.0f, 30.0f, 2.2f}, 60.0f},
 	{TEXT("kus_bakisi"), 14.0f, 0.3f, 0.0f, {-34.0f, -30.0f, 26.0f}, {0.0f, 10.0f, 0.0f}, 55.0f}};
+
+// Ses bileşeni olmadan çalan döngülü ses durdurulamaz, oyun kapanana kadar sürer. Dönen değer böyle kalan seslerin adı.
+FString StuckLoops(UWorld* World, int32& Active)
+{
+	FAudioDeviceHandle Handle = World->GetAudioDevice();
+	FAudioDevice* Device = Handle.GetAudioDevice();
+	FString Names;
+	Active = -1;
+	if (!Device) return Names;
+	FAudioThread::RunCommandOnAudioThread([Device, &Names, &Active]
+	{
+		Active = Device->GetActiveSounds().Num();
+		for (const FActiveSound* A : Device->GetActiveSounds()) if (A && A->IsLooping() && A->GetAudioComponentID() == 0) Names += A->GetSound()->GetName() + TEXT(" ");
+	});
+	FAudioCommandFence Fence;
+	Fence.BeginFence();
+	Fence.Wait();
+	return Names;
+}
 } // namespace
 
 AKofteSmoke::AKofteSmoke() { PrimaryActorTick.bCanEverTick = true; }
@@ -715,6 +738,9 @@ void AKofteSmoke::Finish()
 {
 	int32 Written = 0;
 	for (const FString& P : Shots) Written += IFileManager::Get().FileSize(*P) > 10000 ? 1 : 0;
+	int32 Active = 0;
+	const FString Stuck = StuckLoops(GetWorld(), Active);
+	Check(TEXT("susmayan_ses"), Stuck.IsEmpty(), !Stuck.IsEmpty() ? Stuck : Active < 0 ? FString(TEXT("ses aygiti yok, bakilamadi")) : FString::Printf(TEXT("yok (%d ses etkin)"), Active));
 	Check(TEXT("gecersiz_piksel"), BadPixels == 0, FString::FromInt(BadPixels));
 	Check(TEXT("ekran_goruntuleri"), Written == Shots.Num(), FString::Printf(TEXT("%d/%d"), Written, Shots.Num()));
 	const FString Json = FString::Printf(TEXT("{\"gecen\":%d,\"kalan\":%d,\"sure_sn\":%.0f,\"denetimler\":[\n%s\n]}\n"), Passed, Failed, GetWorld()->GetRealTimeSeconds() - Began, *Report);
