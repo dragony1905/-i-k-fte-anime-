@@ -1,2 +1,5 @@
 1 wait 45
 2 shot 01_acilis
+3 tap 300 523
+4 wait 4
+5 shot 02_ayarlar
