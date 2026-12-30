@@ -6,3 +6,26 @@
 6 tap 526 446
 7 wait 15
 8 shot 03_bekle
+9 tap 772 164
+10 wait 3
+11 shot 04_tema_siyah
+12 tap 843 164
+13 wait 3
+14 shot 05_tema_beyaz
+15 tap 919 164
+16 wait 3
+17 shot 06_tema_sakura
+18 tap 1003 504
+19 wait 2
+20 tap 1003 463
+21 wait 3
+22 shot 07_dugmeler
+23 swipe 908 422 1000 422 600
+24 wait 3
+25 shot 08_arayuz_buyuk
+26 swipe 1000 422 908 422 600
+27 tap 607 164
+28 tap 1003 504
+29 tap 1003 463
+30 wait 3
+31 shot 09_geri
