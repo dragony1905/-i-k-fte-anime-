@@ -246,6 +246,7 @@ void AKofteCrowd::Tick(float Dt)
 	if (!Game || !Game->HasGame()) return;
 	const Kofte::FGameSim& S = Game->Sim();
 	Budget = FMath::Max(8, CVarCrowd.GetValueOnGameThread());
+	if (Pool.Num() < Budget) Warm(); // kalite yükseltildi: havuz o anda büyür, sokakta yürürken değil
 	const APlayerCameraManager* Cam = UGameplayStatics::GetPlayerCameraManager(this, 0);
 	const FVector Eye = Cam ? Cam->GetCameraLocation() : FVector::ZeroVector;
 
