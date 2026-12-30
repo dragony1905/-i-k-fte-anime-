@@ -54,13 +54,20 @@ def opfs_al(s):
 
 with sync_playwright() as p:
     hazir = sys.platform == "win32" or os.path.exists("/opt/google/chrome")
-    t = p.chromium.launch(channel="chrome" if hazir else None, executable_path=None if hazir else "/usr/bin/google-chrome", headless=True, args=BAYRAK)
+    adres = A.adres or f"http://localhost:{A.kapi}/"
+    for deneme in range(1, 6):  # makinedeki ilk açılışta tarayıcının çizim süreci yetişmeyebiliyor: WebGPU hazır olana kadar yeniden açılır
+        t = p.chromium.launch(channel="chrome" if hazir else None, executable_path=None if hazir else "/usr/bin/google-chrome", headless=True, args=BAYRAK)
+        o = t.new_context().new_page(); o.goto(adres.rstrip("/") + "/favicon.png", timeout=120000)
+        var = o.evaluate("async () => { for (let i = 0; i < 10; i++) { if (navigator.gpu && await navigator.gpu.requestAdapter()) return true; await new Promise((r) => setTimeout(r, 1000)); } return false; }")
+        o.close()
+        if var or deneme == 5: yaz("tarayıcı açıldı, WebGPU", "hazır" if var else "yok", f"({deneme}. deneme)"); break
+        t.close()
     s = t.new_context(viewport=dict(width=960, height=540), locale="tr-TR").new_page()
     # Shipping sayfası bağlantıdan yalnızca güvenli seçenek alır; test seçenekleri sayfa betiği yoluyla verilir
     secenek = ([] if A.akis == "menu" else ["-KofteSmoke"]) + (["-KofteKisa"] if A.akis == "kisa" else []) + A.ek.split()
     if secenek: s.add_init_script(f"window.ueExtraArgs = {json.dumps(secenek)};")
     s.on("console", lambda m: yaz("konsol", m.type, m.text)); s.on("pageerror", lambda e: (hata.append(str(e)), yaz("SAYFA HATASI", e))); s.on("crash", lambda: (hata.append("çöktü"), yaz("SEKME ÇÖKTÜ")))
-    s.goto(A.adres or f"http://localhost:{A.kapi}/", wait_until="domcontentloaded", timeout=120000)
+    s.goto(adres, wait_until="domcontentloaded", timeout=120000)
     yaz("gpu", s.evaluate("""async () => { if (!navigator.gpu) return 'navigator.gpu yok'; const a = await navigator.gpu.requestAdapter(); if (!a) return 'bağdaştırıcı yok'; const i = a.info || {}; return JSON.stringify({vendor: i.vendor, arch: i.architecture, desc: i.description, bc: a.features.has('texture-compression-bc'), astc: a.features.has('texture-compression-astc'), ornek: a.limits.maxSampledTexturesPerShaderStage, izole: crossOriginIsolated, cpu: navigator.hardwareConcurrency, bellek: navigator.deviceMemory}) }"""))
     n = 0; adim = 0; durdu = False; sonuc = False; acildi = 0.0
     while time.time() - bas < A.sure and "çöktü" not in hata and not durdu:

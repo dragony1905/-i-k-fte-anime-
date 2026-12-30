@@ -46,6 +46,7 @@ struct FButton
 	TAttribute<bool> bEnabled = true;
 	TWeakObjectPtr<const UObject> Context;
 	bool bColumn = false;               // ikon üstte, yazı altta
+	TFunction<void(bool)> OnHold;       // basılı tutulan düğme: basınca true, bırakınca false (tıklamadan önce)
 };
 TSharedRef<SWidget> Button(const FButton& B, TFunction<void()> OnClick);
 } // namespace KofteUI

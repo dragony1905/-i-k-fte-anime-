@@ -253,7 +253,9 @@ TSharedRef<SWidget> SKofteCook::KneadTools()
 	{
 		Ui::FButton B = Round(T.Icon, FText::FromString(T.Label), PC.Get());
 		B.bActive = TAttribute<bool>::CreateLambda([this, X = T.Tool]() { return PC.IsValid() && PC->Kitchen()->Tool() == X; });
-		Row->AddSlot().AutoWidth().Padding(3, 0)[Ui::Button(B, [this, X = T.Tool]() { PC->Kitchen()->SetTool(X); })];
+		// Su ve isot düğmenin kendisine basılı tutunca da dökülür; kısa dokunuş aracı seçer
+		if (T.Tool != EKofteTool::Knead) B.OnHold = [this, X = T.Tool](bool bOn) { if (PC.IsValid()) PC->Kitchen()->Pour(X, bOn); };
+		Row->AddSlot().AutoWidth().Padding(3, 0)[Ui::Button(B, [this, X = T.Tool]() { if (!PC->Kitchen()->JustPoured()) PC->Kitchen()->SetTool(X); })];
 	}
 	Ui::FButton Done = Round("tamam", INVTEXT("Bitir"), PC.Get());
 	Done.Kind = EKofteBox::Good;

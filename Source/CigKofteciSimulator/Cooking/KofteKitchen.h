@@ -39,6 +39,8 @@ public:
 	void PointerMove(const FVector2D& Screen);
 	void PointerUp();
 	bool IsPressed() const { return bDown; }
+	void Pour(EKofteTool T, bool bOn);                                    // yoğurma tahtasında su ya da isot düğmesi basılı tutuluyor
+	bool JustPoured() const { return PourTime > 0.3f; }                   // düğme tutuldu: bırakınca araç değişmez, yoğurmaya dönülür
 
 	void LayLavash();
 	void Pack(Kofte::EPackaging Type);
@@ -59,6 +61,8 @@ private:
 	struct FBit { Kofte::EIngredient What; FVector2f At; float Height, Yaw, Scale; };
 	bool ToBoard(const FVector2D& Screen, FVector2D& OutCm, FVector& OutWorld) const; // OutCm: X sağ, Y ileri
 	void Apply(float Dt);
+	void Season(float Dt);
+	void PlaceTool(float Dt);
 	void Drop(Kofte::EIngredient What, const FVector2D& At, float Rate, float Dt, bool bLiquid);
 	void Rebuild();
 	void PlaceBits();
@@ -75,6 +79,7 @@ private:
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Dough;
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Done;
 	UPROPERTY(Transient) TArray<TObjectPtr<UInstancedStaticMeshComponent>> Piles;
+	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Drops; // şişenin ağzından düşen damlalar
 	UPROPERTY(Transient) TObjectPtr<UKofteGameSubsystem> Game;
 	UPROPERTY(Transient) TObjectPtr<AKofteCharacter> Chef;
 
@@ -82,11 +87,13 @@ private:
 	EKofteTool ToolNow = EKofteTool::Kofte;
 	TArray<FBit> Bits;
 	Kofte::FMeshBuffers Buffers;
-	bool bDown = false, bDirty = true, bLavashMade = false;
+	bool bDown = false, bDirty = true, bLavashMade = false, bPouring = false;
 	FVector2D Screen_ = FVector2D::ZeroVector, Cm = FVector2D::ZeroVector, LastCm = FVector2D::ZeroVector, StartCm = FVector2D::ZeroVector;
 	FVector World = FVector::ZeroVector;
 	float DropTimer = 0.0f, SoundTimer = 0.0f, GripNow = 0.0f, RollPressure = 0.0f, RollLead = 0.0f, FoldStart = 0.0f, LavashIn = 0.0f, DoughSpin = 0.0f, DoughSquash = 0.0f, BitDebt = 0.0f;
 	double LastTouched = 0.0;
+	float PourTime = 0.0f, ToolTilt = 0.0f; // 0 şişe elde dik, 1 ağzı aşağıda
+	FVector HandAt = FVector::ZeroVector;   // sağ elin tuttuğu yer (tahtaya göre); sıfırsa el imleci izler
 	float DoneAge = -1.0f;
 	FRotator DoneTurn = FRotator::ZeroRotator;
 	FVector DoneAt = FVector::ZeroVector;
