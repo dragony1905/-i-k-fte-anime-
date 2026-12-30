@@ -99,7 +99,7 @@ private:
 	EKofteMode ModeNow = EKofteMode::Menu, ModeBefore = EKofteMode::Menu;
 	TArray<FKofteToast> Toasts;
 	FVector2D TouchAxis = FVector2D::ZeroVector;
-	bool bFast = false, bDrinkMenu = false;
+	bool bFast = false, bDrinkMenu = false, bWalkOnly = false;
 	FVector DrinkFrom = FVector::ZeroVector;
 	int32 HideFrames = 0;
 	FString PhotoFile;                   // diske yazılması beklenen fotoğraf

@@ -778,6 +778,74 @@
    "root_motion": false
   },
   {
+   "name": "WalkBrisk",
+   "file": "RawAssets/Animations/A_WalkBrisk.fbx",
+   "frames": 22,
+   "fps": 30,
+   "duration_s": 0.733,
+   "loop": true,
+   "root_motion": false,
+   "root_speed_m_s": 1.95,
+   "notes": "tempolu yürüme; yürüme ile koşma arasında",
+   "events": {
+    "foot_l": [
+     1
+    ],
+    "foot_r": [
+     12
+    ]
+   },
+   "start_pose": "Idle",
+   "check": {
+    "sole_min_mm": -2.2,
+    "slip_mm_per_frame": 0.19
+   }
+  },
+  {
+   "name": "Sprint",
+   "file": "RawAssets/Animations/A_Sprint.fbx",
+   "frames": 14,
+   "fps": 30,
+   "duration_s": 0.467,
+   "loop": true,
+   "root_motion": false,
+   "root_speed_m_s": 6.6,
+   "notes": "tam hızla koşma; hız root_speed_m_s",
+   "events": {
+    "foot_l": [
+     1
+    ],
+    "foot_r": [
+     8
+    ]
+   },
+   "start_pose": "Idle",
+   "check": {
+    "sole_min_mm": -0.5,
+    "slip_mm_per_frame": 0.04
+   }
+  },
+  {
+   "name": "PetCat",
+   "file": "RawAssets/Animations/A_PetCat.fbx",
+   "frames": 120,
+   "fps": 30,
+   "duration_s": 4.0,
+   "loop": false,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "çömelir, sağ eliyle önündeki kediyi üç kez okşar, kalkar; el 26-94. kareler arasında kedinin sırtında",
+   "events": {
+    "hand_on": 26,
+    "hand_off": 94
+   },
+   "start_pose": "Idle",
+   "check": {
+    "sole_min_mm": -0.5,
+    "slip_mm_per_frame": 1.8
+   }
+  },
+  {
    "name": "Cat_Idle",
    "file": "RawAssets/Animations/A_Cat_Idle.fbx",
    "frames": 120,

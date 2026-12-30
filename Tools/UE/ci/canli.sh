@@ -4,10 +4,11 @@
 # KOMUT: çalıştırılacak betik; DAL: sonuç dalı; IZLE: yalnızca bu dosya değişince yeniden çalış (boş: her gönderimde)
 set -uo pipefail
 KOMUT=${KOMUT:-Tools/UE/ci/canli_komut.sh}; DAL=${DAL:-kanit}; IZLE=${IZLE:-}
+IZLENEN=${GITHUB_REF_NAME:-main}   # kaynak dal: iş hangi dalda başlatıldıysa o
 cd "$GITHUB_WORKSPACE"; SON=""; BOS=$(date +%s); BITIS=$(( $(date +%s) + ${CANLI_SURE:-15000} ))
 gonder() { Tools/UE/ci/kanit_yolla.sh "$DAL" Saved/Kanit "$1"; }
 while [ "$(date +%s)" -lt "$BITIS" ]; do
-  git fetch -q origin main; YENI=$(git rev-parse origin/main)
+  git fetch -q origin "$IZLENEN"; YENI=$(git rev-parse FETCH_HEAD)
   if [ -n "$IZLE" ] && [ -n "$SON" ] && [ "$YENI" != "$SON" ] && [ "$(git rev-parse "$YENI:$IZLE")" = "$(git rev-parse "$SON:$IZLE")" ]; then
     if [ $(( $(date +%s) - BOS )) -gt "${BEKLE:-1500}" ]; then echo "yeni istek yok"; break; fi; sleep 20; continue
   fi

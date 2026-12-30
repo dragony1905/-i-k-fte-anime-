@@ -59,6 +59,12 @@ for ad in sorted(set(re.findall(r'"(SK_[A-Za-z0-9]+)"', kod))): ok(ad in karakte
 sesler = {s["name"]: s for s in js("Content/Data/audio.json")["sounds"]}
 for ad in sorted(set(re.findall(r'"(S_[A-Z][A-Za-z0-9]+)"', kod))): ok(ad in sesler or ad + "1" in sesler, f"kodda geçen ses yok: {ad}")
 for ad, s in sesler.items(): ok(os.path.exists(s["file"]), f"{ad}: {s['file']} yok")
+import re as _re
+_kod = open("Source/KofteCore/Private/Neighborhood.cpp", encoding="utf-8").read()
+_yer = [(float(x), float(y)) for x, y in _re.findall(r'\{"bank_\d", \{([\d.]+)f, ([\d.]+)f\}', _kod)]
+_bank = [i["at"] for i in js("Content/Data/neighborhood_layout.json")["instances"] if i["mesh"] == "SM_BenchPark"]
+ok(len(_yer) == 4, "bank oturma yerleri koddan okunamadı")
+for x, y in _yer: ok(any(abs(abs(x - b[0]) - .36) < .02 and abs(b[1] - .40 - y) < .02 for b in _bank), f"oturma yeri hiçbir bankla örtüşmüyor: {x}, {y}")
 klip = {c["name"]: c for c in js("Content/Data/animations.json")["clips"]}
 for ad in klip: ok("A_" + ad in animasyon, f"animasyon dosyası yok: {ad}")
 for ad in animasyon: ok(ad[2:] in klip, f"animations.json içinde yok: {ad}")

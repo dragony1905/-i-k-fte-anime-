@@ -12,6 +12,7 @@ struct FKofteSample
 	double Time = 0.0;
 	float Weight = 0.0f;
 	bool bLoop = true;
+	bool bAction = false;     // jest, oturma, çalışma: yürüyüş katmanının üstüne biner
 };
 
 // Pozu iş parçacığında hesaplar: klipleri karıştırır, başı hedefe çevirir, eli tezgâhtaki noktaya uzatır, saçı savurur.
@@ -26,7 +27,9 @@ struct FKofteAnimProxy : public FAnimInstanceProxy
 	FVector2f Look = FVector2f::ZeroVector;           // derece: sağa/sola, yukarı/aşağı
 	FVector HandTarget[2] = {FVector::ZeroVector, FVector::ZeroVector}; // 0 sağ, 1 sol (bileşen uzayı)
 	float HandWeight[2] = {0.0f, 0.0f};
-	FVector2f Sway = FVector2f::ZeroVector;           // saçın geride kalması (derece)
+	static constexpr int32 HairBones = 5;
+	FVector2f Sway[HairBones] = {};                   // saçın her halkasının geride kalması (derece)
+	float ActionWeight = 0.0f, Legs = 0.0f;           // eylemin ağırlığı; yürürken bacakların ne kadarı yürüyüşte kalsın
 
 protected:
 	virtual bool Evaluate(FPoseContext& Output) override;
@@ -54,6 +57,8 @@ public:
 	void ClearLook() { bLook = false; }
 	void Reach(int32 Hand, const FVector& World, float Weight) { ReachWorld[Hand] = World; ReachWeight[Hand] = Weight; }
 	void SetCrowdPhase(float Seconds) { IdleTime = Seconds; }
+	float MotionSpeed() const { return SmoothSpeed; }
+	float LegWeight() const { return LegsNow; } // test: jest sırasında bacaklar yürüyüşte mi
 	int32 Steps() const { return StepCount; } // yere basan ayak sayısı (ses için)
 
 protected:
@@ -63,14 +68,14 @@ protected:
 private:
 	struct FAction { FName Name, Then; double Time = 0.0; float Rate = 1.0f, Weight = 0.0f, Target = 1.0f, Blend = 5.0f; bool bLoop = false; };
 	UAnimSequence* Find(FName Clip);
-	void Add(TArray<FKofteSample, TInlineAllocator<10>>& Out, FName Clip, double Time, float Weight, bool bLoop);
+	void Add(TArray<FKofteSample, TInlineAllocator<10>>& Out, FName Clip, double Time, float Weight, bool bLoop, bool bAction = false);
 
 	UPROPERTY(Transient) TMap<FName, TObjectPtr<UAnimSequence>> Clips; // toplayıcıya karşı tutulur
 	TArray<FAction, TInlineAllocator<4>> Actions;
-	float Speed = 0.0f, SmoothSpeed = 0.0f, CarryBlend = 0.0f, AirBlend = 0.0f, IdleTime = 0.0f, Phase = 0.0f;
+	float Speed = 0.0f, SmoothSpeed = 0.0f, CarryBlend = 0.0f, AirBlend = 0.0f, IdleTime = 0.0f, Phase = 0.0f, LegsNow = 0.0f;
 	int32 StepCount = 0;
 	bool bAir = false, bCarry = false, bLook = false;
-	FVector LookTarget = FVector::ZeroVector, ReachWorld[2] = {FVector::ZeroVector, FVector::ZeroVector}, LastPos = FVector::ZeroVector, SwayVel = FVector::ZeroVector;
-	FVector2f LookNow = FVector2f::ZeroVector, SwayNow = FVector2f::ZeroVector;
+	FVector LookTarget = FVector::ZeroVector, ReachWorld[2] = {FVector::ZeroVector, FVector::ZeroVector}, LastPos = FVector::ZeroVector, LastVel = FVector::ZeroVector;
+	FVector2f LookNow = FVector2f::ZeroVector, SwayNow[FKofteAnimProxy::HairBones] = {}, SwayVel[FKofteAnimProxy::HairBones] = {};
 	float ReachWeight[2] = {0.0f, 0.0f}, ReachNow[2] = {0.0f, 0.0f}, LastYaw = 0.0f;
 };

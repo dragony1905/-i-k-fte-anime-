@@ -105,6 +105,8 @@ struct FCat
 	template <class Ar> void Serialize(Ar& A) { A & Body & State & Coat & AtNode & Timer; }
 };
 
+struct FBenchSeat { const char* Node; FVec2 At; float Yaw; };
+
 struct FTrain
 {
 	bool bVisible = false;
@@ -125,6 +127,10 @@ public:
 		std::vector<int32_t>& OutHungry, std::vector<int32_t>& OutAtDoor, bool& bOutTrainArriving);
 	void SendTo(FResident& R, int32_t Node, EActivity What, float StayMinutes, const FGameClock& Clock);
 	void SendToPlayerShop(FResident& R, int32_t Group, const FGameClock& Clock);
+	static const std::vector<FBenchSeat>& BenchSeats();
+	static const FBenchSeat* SeatAt(FVec2 Pos);
+	bool IsSeatTaken(const FBenchSeat& S, int32_t But = -1) const;
+	void HoldCat(size_t Index, float Seconds); // sevilirken yerinden kalkıp gitmesin
 	void LeaveShop(FResident& R, const FGameClock& Clock); // dükkândan çıkınca rutine döner
 	int32_t VisibleCount() const;
 

@@ -67,7 +67,7 @@ void UKofteInteraction::Scan()
 	AKofteController* PC = Owner();
 	AKofteCharacter* Hero = PC ? PC->Hero() : nullptr;
 	UKofteGameSubsystem* Game = PC ? PC->Game() : nullptr;
-	if (!Hero || !Game || !Game->HasGame() || PC->Mode() != EKofteMode::Play || Hero->Stance() != EKofteStance::Free) return;
+	if (!Hero || !Game || !Game->HasGame() || PC->Mode() != EKofteMode::Play || Hero->Stance() != EKofteStance::Free || Hero->IsPetting()) return;
 	FGameSim& S = Game->Sim();
 	const FVector Me = Hero->GetActorLocation();
 	const FVector Look = FRotator(0, PC->GetControlRotation().Yaw, 0).Vector();
@@ -185,7 +185,22 @@ void UKofteInteraction::Scan()
 		{
 			const FVector At = I.Transform.GetLocation();
 			if (FVector::DistSquared2D(At, Me) > 22500.0) continue;
-			if (I.Mesh == "SM_BenchWood" || I.Mesh == "SM_BenchPark" || I.Mesh == "SM_StationBench") Add(EKofteUse::Sit, -1, At, 120.0, 1.2, INVTEXT("Otur"), FText::GetEmpty(), "koltuk", 0, static_cast<float>(-I.Transform.Rotator().Yaw));
+			if (I.Mesh == "SM_BenchWood" || I.Mesh == "SM_BenchPark" || I.Mesh == "SM_StationBench")
+			{
+				// İki kişilik: yakın olan boş yer. Komşu oturuyorsa öteki yer, ikisi de doluysa öneri yok
+				const FVector Along = I.Transform.GetRotation().RotateVector(FVector::ForwardVector) * 36.0 * I.Transform.GetScale3D().X, Fore = I.Transform.GetRotation().RotateVector(FVector::RightVector);
+				FVector Best = FVector::ZeroVector;
+				double Near = 1.0e9;
+				for (const double Side : {-1.0, 1.0})
+				{
+					const FVector Spot = At + Along * Side + Fore * 3.0;
+					bool bTaken = false;
+					if (Crowd) for (const AKoftePerson* P : Crowd->People()) bTaken |= P && P->Key >= 0 && FVector::Dist2D(P->GetActorLocation(), Spot + Fore * 37.0) < 45.0;
+					const double D = FVector::DistSquared2D(Spot, Me);
+					if (!bTaken && D < Near) { Near = D; Best = Spot; }
+				}
+				if (Near < 1.0e9) Add(EKofteUse::Sit, -1, Best, 120.0, 1.2, INVTEXT("Otur"), FText::GetEmpty(), "koltuk", 0, static_cast<float>(-I.Transform.Rotator().Yaw));
+			}
 			else if (I.Mesh == "SM_OfferBox") Add(EKofteUse::Shrine, 0, At, 150.0, 0.7, INVTEXT("Dua et"), INVTEXT("Küçük tapınak"), "tapinak");
 		}
 	}
@@ -284,9 +299,14 @@ void UKofteInteraction::Perform(const FKofteTarget& T)
 		break;
 	}
 	case EKofteUse::Cat:
-		Hero->Gesture("Interact");
-		Hero->Emote(EKofteFace::HappyClosed, 3.0f);
-		if (AKofteCrowd* Crowd = First<AKofteCrowd>(GetWorld())) Crowd->PetCat(T.Id);
+		if (Hero->IsPetting()) break;
+		Hero->Emote(EKofteFace::HappyClosed, 4.0f);
+		if (AKofteCrowd* Crowd = First<AKofteCrowd>(GetWorld()))
+		{
+			Crowd->PetCat(T.Id, static_cast<float>((T.At - Hero->GetActorLocation()).Rotation().Yaw));
+			S.Town.HoldCat(static_cast<size_t>(T.Id), 5.0f);
+		}
+		Hero->PetCat(T.At);
 		if (Audio) { Audio->PlayAnyAt(TEXT("S_CatMeow"), 3, T.At); Audio->PlayAt("S_CatPurr", T.At); }
 		break;
 	case EKofteUse::Shrine:

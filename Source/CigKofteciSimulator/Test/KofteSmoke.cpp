@@ -4,6 +4,7 @@
 #include "Core/KofteGameSubsystem.h"
 #include "Core/KofteUserSettings.h"
 #include "Cooking/KofteKitchen.h"
+#include "People/KofteAnimInstance.h"
 #include "People/KofteCrowd.h"
 #include "People/KoftePerson.h"
 #include "Player/KofteCharacter.h"
@@ -441,6 +442,143 @@ bool AKofteSmoke::Serve()
 	return false;
 }
 
+void AKofteSmoke::Press(const FKey& Key, bool bDown)
+{
+	GetWorld()->GetFirstPlayerController()->InputKey(FInputKeyEventArgs::CreateSimulated(Key, bDown ? IE_Pressed : IE_Released, bDown ? 1.0f : 0.0f));
+}
+
+void AKofteSmoke::ShootFrom(const FVector& From, const FVector& At, float Fov, const TCHAR* Name)
+{
+	AKofteDirector* Director = FindOne<AKofteDirector>(GetWorld());
+	if (!Director) return;
+	Director->Shot(From, At, Fov);
+	GetWorld()->GetFirstPlayerController()->SetViewTarget(Director);
+	Shoot(Name);
+}
+
+// Hareket: gerçek tuşlarla depar, konuşarak yürüme, parktaki banka oturup kalkma, bankta oturan komşular
+bool AKofteSmoke::RunMove()
+{
+	AKofteController* PC = Cast<AKofteController>(GetWorld()->GetFirstPlayerController());
+	AKofteCharacter* Hero = PC ? PC->Hero() : nullptr;
+	AKofteCrowd* Crowd = FindOne<AKofteCrowd>(GetWorld());
+	AKofteDirector* Director = FindOne<AKofteDirector>(GetWorld());
+	UKofteAnimInstance* A = Hero ? Hero->Anim() : nullptr;
+	FGameSim& S = UKofteGameSubsystem::Get(this)->Sim();
+	if (Move > 5 || !A || !Crowd || !Director) return false;
+	const double Now = GetWorld()->GetTimeSeconds();
+	const double Pace = Hero->GetVelocity().Size2D();
+	auto Go = [&]() { ++Move; MoveAge = 0; };
+	auto Put = [&](FVec2 P, float Yaw) { Hero->StopGlide(); Hero->SetActorLocationAndRotation(KofteUE::ToUE(P, 0.86), FRotator(0, Yaw, 0), false, nullptr, ETeleportType::ResetPhysics); PC->SetControlRotation(FRotator(-10, Yaw, 0)); };
+	if (++MoveAge == 1) MoveBegan = Now;
+	const double Age = Now - MoveBegan;
+	if (Move == 0) // yolun ortasında hızlanma
+	{
+		if (MoveAge == 1) { Put({-30.0f, 0.0f}, 0.0f); TopPace = 0.0; return true; }
+		if (MoveAge == 4) { Press(EKeys::LeftShift, true); Press(EKeys::W, true); }
+		TopPace = FMath::Max(TopPace, Pace);
+		if (Pace > 660.0 || Age > 6.0)
+		{
+			const FVector At = Hero->GetActorLocation() + Hero->GetVelocity() * GetWorld()->GetDeltaSeconds();
+			ShootFrom(At + FVector(70, -330, 20), At + FVector(0, 0, 5), 46.0f, TEXT("depar"));
+			Go();
+		}
+		return true;
+	}
+	if (Move == 1) // aynı hızla arkadan, sonra koşuya düşer
+	{
+		if (MoveAge == 2) PC->SetViewTarget(Hero);
+		TopPace = FMath::Max(TopPace, Pace);
+		if (Age < 0.5) return true;
+		Check(TEXT("depar_hizi"), TopPace > 645.0 && TopPace < 755.0, FString::Printf(TEXT("%.0f cm/sn"), TopPace));
+		Press(EKeys::LeftShift, false);
+		Hero->Gesture("Talk1");
+		LegLeast = 1.0;
+		Go();
+		return true;
+	}
+	if (Move == 2) // konuşurken bacaklar yürümeyi sürdürür
+	{
+		const bool bTalking = A->Action() == FName("Talk1") && A->IsActing();
+		if (Age > 0.45 && bTalking) { LegLeast = FMath::Min(LegLeast, static_cast<double>(A->LegWeight())); ++TalkFrames; }
+		if (Age < 1.0) return true;
+		Check(TEXT("konusurken_yurur"), TalkFrames > 0 && LegLeast > 0.9 && Pace > 300.0, FString::Printf(TEXT("%d karede bacaklarin en az yuzde %.0f kadari yuruyuste, hiz %.0f cm/sn"), TalkFrames, LegLeast * 100.0, Pace));
+		const FVector At = Hero->GetActorLocation() + Hero->GetVelocity() * GetWorld()->GetDeltaSeconds();
+		ShootFrom(At + FVector(150, -270, 25), At + FVector(0, 0, 5), 46.0f, TEXT("konusarak_kosma"));
+		Press(EKeys::W, false);
+		Go();
+		return true;
+	}
+	if (Move == 3) // parktaki bank: otur
+	{
+		if (MoveAge == 1) PC->SetViewTarget(Hero);
+		if (MoveAge < 14) { Put({18.36f, 25.0f}, -90.0f); return true; }
+		if (MoveAge == 14)
+		{
+			StoodAt = Hero->GetActorLocation();
+			const TArray<FKofteTarget>& L = PC->Interaction()->Targets();
+			TrySeen = L.Num() ? L[0].Title.ToString() : FString(TEXT("oneri yok"));
+			Tap(EKeys::E);
+			return true;
+		}
+		if (Age < 3.4) return true;
+		const FBenchSeat* On = FNeighborhood::SeatAt(KofteUE::FromUE(Hero->GetActorLocation()));
+		const double Hip = Hero->GetMesh()->GetSocketLocation("Hips").Z - Hero->GetMesh()->GetComponentLocation().Z;
+		Check(TEXT("banka_oturur"), Hero->Stance() == EKofteStance::Seated && On, FString::Printf(TEXT("%s; %s, kalca yerden %.0f cm"), *TrySeen, On ? TEXT("oturagin yerinde") : TEXT("oturaktan kaymis"), Hip));
+		const FVector At = Hero->GetActorLocation() - FVector(0, 0, 20);
+		ShootFrom(At + FVector(210, 190, 35), At, 46.0f, TEXT("bankta_oyuncu"));
+		Go();
+		return true;
+	}
+	if (Move == 4) // kalk: önünde durduğu boş yere dönmeli, çarpışması açık ve hiçbir şeyin içinde değil
+	{
+		if (MoveAge == 2) { PC->SetViewTarget(Hero); Tap(EKeys::W); }
+		if (Age < 3.0) return true;
+		FCollisionQueryParams Q;
+		Q.AddIgnoredActor(Hero);
+		const FVector At = Hero->GetActorLocation();
+		const bool bStuck = GetWorld()->OverlapBlockingTestByChannel(At + FVector(0, 0, 4), FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(20.0f, 78.0f), Q);
+		Check(TEXT("banktan_kalkar"), Hero->Stance() == EKofteStance::Free && !bStuck && Hero->GetCapsuleComponent()->GetCollisionEnabled() == ECollisionEnabled::QueryAndPhysics, FString::Printf(TEXT("oturmadan onceki yere %.0f cm, %s"), FVector::Dist2D(At, StoodAt), bStuck ? TEXT("bir seyin icinde") : TEXT("onu bos")));
+		// İki komşu öteki banka yürüsün
+		const FNavGraph& G = FNavGraph::Get();
+		const int32 Bench = G.Find("bank_2");
+		Sitters.Reset();
+		for (FResident& R : S.Town.Residents)
+		{
+			if (Sitters.Num() == 2) break;
+			if (R.State != EAgentState::Hidden || R.bGoingToPlayer) continue;
+			R.Doing = EActivity::Park;
+			R.GoalNode = Bench;
+			R.State = EAgentState::Walking;
+			R.Timer = 400.0f;
+			R.Body.Pos = G.Node(Bench).At + FVec2(Sitters.Num() ? 2.2f : -2.2f, -1.0f);
+			R.Body.Go({G.Node(Bench).At});
+			Sitters.Add(R.Id);
+		}
+		Put({24.0f, 23.4f}, -45.0f); // yakınında durur: uzaktaki komşu sade çizilir
+		Go();
+		return true;
+	}
+	if (Age < 7.0) return true;
+	int32 Good = 0;
+	FString Seen;
+	for (const int32 Id : Sitters)
+	{
+		const FResident& R = S.Town.Residents[static_cast<size_t>(Id)];
+		const AKoftePerson* P = Crowd->Find(Id);
+		if (!P) { Seen += TEXT("gorunmuyor; "); continue; }
+		const USkeletalMeshComponent* Body = P->FindComponentByClass<USkeletalMeshComponent>();
+		const double Hip = Body ? Body->GetSocketLocation("Hips").Z - P->GetActorLocation().Z : 0.0, Off = FVector::Dist2D(P->GetActorLocation(), KofteUE::ToUE(R.Body.Pos));
+		const bool bGood = R.State == EAgentState::Sitting && FNeighborhood::SeatAt(R.Body.Pos) && Off < 6.0 && Hip > 38.0 && Hip < 72.0;
+		Good += bGood ? 1 : 0;
+		Seen += FString::Printf(TEXT("durum %d, yerinden %.0f cm, kalca %.0f cm; "), static_cast<int32>(R.State), Off, Hip);
+	}
+	Check(TEXT("komsular_bankta"), Good == 2, Seen);
+	ShootFrom(KofteUE::ToUE(FVec2(28.9f, 23.6f), 1.55), KofteUE::ToUE(FVec2(26.84f, 26.1f), 0.75), 50.0f, TEXT("bankta_komsular"));
+	Go();
+	return true;
+}
+
 void AKofteSmoke::Tap(const FKey& Key)
 {
 	Held = Key;
@@ -556,7 +694,8 @@ bool AKofteSmoke::RunSide()
 	if (SideAge == 1)
 	{
 		SideId = -1;
-		bSat = bRising = false;
+		bSat = bRising = bPetted = bPetShot = false;
+		PetNear = 1.0e9;
 		if (Use == EKofteUse::Clean) S.Shop.Cleanliness = 0.5f;
 	}
 	if (SideAge <= 12)
@@ -605,7 +744,25 @@ bool AKofteSmoke::RunSide()
 	bool bDone = false;
 	switch (Use)
 	{
-	case EKofteUse::Cat: bDone = Crowd->CatJoy(SideId) > 0.0f; break;
+	case EKofteUse::Cat:
+	{
+		// El gerçekten kedinin sırtına değiyor mu: okşama boyunca avuçla sırt arasındaki en kısa uzaklık
+		const double Age = Hero->Anim() ? Hero->Anim()->ActionTime() : 0.0;
+		if (Hero->IsPetting()) { bPetted = true; PetNear = FMath::Min(PetNear, FVector::Dist(Hero->PalmLocation(), Crowd->CatBack(SideId))); }
+		if (Hero->IsPetting() && !bPetShot && Age > 1.4)
+		{
+			bPetShot = true;
+			const FVector Mid = Crowd->CatBack(SideId), Beside = Hero->GetActorRightVector() * 150.0 + Hero->GetActorForwardVector() * 45.0;
+			ShootFrom(Mid + Beside + FVector(0, 0, 45), Mid + FVector(0, 0, 14) - Hero->GetActorForwardVector() * 18.0, 52.0f, TEXT("kedi_sevme"));
+		}
+		if (bPetted && !Hero->IsPetting())
+		{
+			bDone = Crowd->CatJoy(SideId) > 0.0f;
+			PC->SetViewTarget(Hero);
+			Check(TEXT("kediye_dokunur"), PetNear < 9.0, FString::Printf(TEXT("avuc sirta en yakin %.1f cm"), PetNear));
+		}
+		break;
+	}
 	case EKofteUse::Talk: bDone = PC->GetToasts().ContainsByPredicate([](const FKofteToast& T) { return T.Icon == "sohbet"; }); break;
 	case EKofteUse::Sit:
 		if (!bSat && Hero->Stance() == EKofteStance::Seated) { bSat = true; SideBegan = Now; }
@@ -813,7 +970,9 @@ void AKofteSmoke::Tick(float Dt)
 		}
 		else if (K == 17)
 		{
-			if (RunSide()) return;
+			if (RunSide() || RunMove()) return;
+			Director->Release();
+			PC->SetViewTarget(PC->GetPawn());
 			if (AKofteCharacter* Hero = PC->Hero()) Hero->SetActorTransform(AKofteGameMode::HomeTransform(), false, nullptr, ETeleportType::ResetPhysics);
 			Next(10);
 		}

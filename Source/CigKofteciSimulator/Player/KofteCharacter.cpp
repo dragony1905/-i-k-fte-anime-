@@ -31,8 +31,8 @@ AKofteCharacter::AKofteCharacter()
 
 	UCharacterMovementComponent* Move = GetCharacterMovement();
 	Move->MaxWalkSpeed = 170.0f;
-	Move->MaxAcceleration = 1300.0f;
-	Move->BrakingDecelerationWalking = 1100.0f;
+	Move->MaxAcceleration = 1500.0f;
+	Move->BrakingDecelerationWalking = 1300.0f;
 	Move->GroundFriction = 7.0f;
 	Move->JumpZVelocity = 365.0f;
 	Move->GravityScale = 1.15f;
@@ -81,6 +81,7 @@ void AKofteCharacter::BeginPlay()
 		Tray->SetStaticMesh(Assets->Mesh("SM_ServingTray"));
 	}
 	FaceRig.Init(GetMesh(), TEXT("Player"));
+	for (int32 I = 0; I < GetMesh()->GetNumMaterials(); ++I) if (GetMesh()->GetMaterialSlotNames().IsValidIndex(I) && GetMesh()->GetMaterialSlotNames()[I].ToString().Contains(TEXT("Outfit"))) Cloth = GetMesh()->CreateDynamicMaterialInstance(I);
 	SetFirstPerson(UKofteUserSettings::Get()->bFirstPerson);
 }
 
@@ -88,7 +89,7 @@ void AKofteCharacter::MoveInput(FVector2D Axis)
 {
 	if (Axis.IsNearlyZero(0.05)) return;
 	if (StanceNow == EKofteStance::Seated) { if (StandLock <= 0.0f) Stand(); return; }
-	if (StanceNow != EKofteStance::Free || StandLock > 0.0f || !Controller) return;
+	if (StanceNow != EKofteStance::Free || StandLock > 0.0f || GlideLeft > 0.0f || PetLeft > 0.0f || !Controller) return;
 	const FRotator Yaw(0, Controller->GetControlRotation().Yaw, 0);
 	AddMovementInput(Yaw.RotateVector(FVector::ForwardVector), Axis.Y);
 	AddMovementInput(Yaw.RotateVector(FVector::RightVector), Axis.X);
@@ -106,7 +107,7 @@ void AKofteCharacter::LookInput(FVector2D Degrees)
 void AKofteCharacter::TryJump()
 {
 	if (StanceNow == EKofteStance::Seated) { Stand(); return; }
-	if (StanceNow == EKofteStance::Free && StandLock <= 0.0f && !Tray->IsVisible()) Jump();
+	if (StanceNow == EKofteStance::Free && StandLock <= 0.0f && GlideLeft <= 0.0f && PetLeft <= 0.0f && !Tray->IsVisible()) Jump();
 }
 
 void AKofteCharacter::Landed(const FHitResult& Hit)
@@ -134,10 +135,63 @@ void AKofteCharacter::Sit(const FVector& Seat, float SeatPlanYaw)
 	GetCharacterMovement()->StopMovementImmediately();
 	GetCharacterMovement()->DisableMovement();
 	GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-	SetActorLocationAndRotation(Seat + Facing.Vector() * 37.0 + FVector(0, 0, HalfHeight), Facing);
+	SatFrom = GetActorLocation(); // kalkınca buraya döner: masayla sandalyenin arasında sıkışmaz
+	Glide(Seat + Facing.Vector() * 37.0 + FVector(0, 0, HalfHeight), 0.35f, static_cast<float>(Facing.Yaw));
 	StanceNow = EKofteStance::Seated;
-	StandLock = 1.2f;
+	StandLock = 1.6f;
 	if (UKofteAnimInstance* A = Anim()) A->Play("SitDown", false, 0.2f, 1.0f, "SitIdle");
+}
+
+void AKofteCharacter::Glide(const FVector& To, float Seconds, float Yaw)
+{
+	GetCharacterMovement()->StopMovementImmediately();
+	GetCharacterMovement()->DisableMovement();
+	GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	GlideFrom = GetActorLocation();
+	GlideTo = To;
+	GlideYawFrom = static_cast<float>(GetActorRotation().Yaw);
+	GlideYaw = Yaw;
+	GlideTime = GlideLeft = Seconds;
+}
+
+void AKofteCharacter::StopGlide()
+{
+	GlideLeft = PetLeft = 0.0f;
+	GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+	GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+}
+
+void AKofteCharacter::PetCat(const FVector& Cat)
+{
+	if (StanceNow != EKofteStance::Free || PetLeft > 0.0f || GetCharacterMovement()->IsFalling()) return;
+	const FVector Way = (Cat - GetActorLocation()).GetSafeNormal2D();
+	if (Way.IsNearlyZero()) return;
+	// PetCat klibinde sağ el, kökün 38 cm önünde ve 11 cm sağındaki 28 cm yükseklikte gezer: kök ona göre yerleşir
+	const FVector Right(-Way.Y, Way.X, 0.0);
+	FVector To = Cat - Way * 38.0 - Right * 11.0;
+	To.Z = GetActorLocation().Z;
+	SatFrom = GetActorLocation();
+	Glide(To, 0.35f, static_cast<float>(Way.Rotation().Yaw));
+	PetLeft = 4.15f;
+	if (UKofteAnimInstance* A = Anim()) A->Play("PetCat", false, 0.25f);
+}
+
+FVector AKofteCharacter::PalmLocation() const { return GetMesh()->GetSocketTransform("RightHand").TransformPosition(FVector(2.0, -7.5, -2.0)); }
+
+// Etek, önlük, kol ağzı ve kısa ceketin ucu: hızın tersine savrulur, durunca salınarak yerine oturur (gölgelendirici uygular: KofteMaterials, ClothCode)
+void AKofteCharacter::UpdateCloth(float Dt)
+{
+	if (!Cloth || Dt <= KINDA_SMALL_NUMBER) return;
+	const float H = FMath::Min(Dt, 0.033f);
+	const FTransform& Frame = GetMesh()->GetComponentTransform();
+	const FVector At = GetActorLocation(), World = ((At - BodyAt) / Dt).GetClampedToMaxSize(900.0), Vel = Frame.InverseTransformVectorNoScale(World), Acc = Frame.InverseTransformVectorNoScale((World - BodyVel) / Dt).GetClampedToMaxSize(2600.0);
+	BodyVel = FMath::Lerp(BodyVel, World, 0.5);
+	BodyAt = At;
+	const FVector Goal = (-Vel * 0.0125 - Acc * 0.0022).GetClampedToMaxSize(9.5);
+	ClothVel += ((Goal - ClothNow) * 95.0 - ClothVel * 8.0) * H;
+	ClothNow += ClothVel * H;
+	const float Pace01 = FMath::Clamp(static_cast<float>(World.Size2D()) / 680.0f, 0.0f, 1.0f);
+	Cloth->SetVectorParameterValue("Cloth", FLinearColor(static_cast<float>(ClothNow.X), static_cast<float>(ClothNow.Y), static_cast<float>(ClothNow.Z), 0.12f + 1.5f * Pace01));
 }
 
 void AKofteCharacter::ShowHead(bool bShow)
@@ -152,10 +206,20 @@ void AKofteCharacter::Stand()
 	if (StanceNow == EKofteStance::Free) return;
 	const bool bSeated = StanceNow == EKofteStance::Seated;
 	StanceNow = EKofteStance::Free;
-	StandLock = bSeated ? 1.1f : 0.15f;
+	StandLock = bSeated ? 1.6f : 0.15f;
 	ShowHead(!bFirst);
-	GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
-	GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+	if (!bSeated)
+	{
+		GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+		GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+	}
+	else
+	{
+		// Önce ayağa kalkar, sonra oturmadan önceki boş yere iki adımda çıkar; çarpışma ancak orada açılır
+		const FVector Way = SatFrom - GetActorLocation();
+		Glide(SatFrom, 0.75f, Way.Size2D() > 15.0 ? static_cast<float>(Way.Rotation().Yaw) : static_cast<float>(GetActorRotation().Yaw));
+		GlideLeft += 0.8f; // kalkma klibi sürerken bekler
+	}
 	if (UKofteAnimInstance* A = Anim())
 	{
 		bSeated ? A->Play("StandUp", false, 0.12f) : A->StopAction(0.25f);
@@ -166,6 +230,7 @@ void AKofteCharacter::Stand()
 
 void AKofteCharacter::Work(const FVector& Root, float WorkPlanYaw)
 {
+	StopGlide();
 	GetCharacterMovement()->StopMovementImmediately();
 	GetCharacterMovement()->DisableMovement();
 	SetActorLocationAndRotation(FVector(Root.X, Root.Y, Root.Z + HalfHeight), FRotator(0, KofteUE::ActorYaw(WorkPlanYaw), 0));
@@ -239,7 +304,7 @@ void AKofteCharacter::Tick(float Dt)
 	// Son güvenlik: görünmez duvarları bir şekilde aşan ya da haritadan düşen oyuncu, bastığı son sağlam yere döner
 	if (AKofteStreet::InPlay(GetActorLocation()))
 	{
-		if ((SafeIn -= Dt) <= 0.0f && StanceNow == EKofteStance::Free && !GetCharacterMovement()->IsFalling()) { SafeIn = 0.5f; Safe = GetActorLocation(); }
+		if ((SafeIn -= Dt) <= 0.0f && StanceNow == EKofteStance::Free && GlideLeft <= 0.0f && PetLeft <= 0.0f && !GetCharacterMovement()->IsFalling()) { SafeIn = 0.5f; Safe = GetActorLocation(); }
 	}
 	else
 	{
@@ -248,6 +313,29 @@ void AKofteCharacter::Tick(float Dt)
 		++Rescued;
 	}
 	StandLock = FMath::Max(0.0f, StandLock - Dt);
+	float GlideSpeed = 0.0f;
+	if (GlideLeft > 0.0f)
+	{
+		GlideLeft = FMath::Max(0.0f, GlideLeft - Dt);
+		const float U = FMath::Clamp(1.0f - GlideLeft / GlideTime, 0.0f, 1.0f), Ease = FMath::SmoothStep(0.0f, 1.0f, U);
+		if (U > 0.0f)
+		{
+			const FVector Was = GetActorLocation();
+			SetActorLocationAndRotation(FMath::Lerp(GlideFrom, GlideTo, static_cast<double>(Ease)), FRotator(0, GlideYawFrom + FMath::FindDeltaAngleDegrees(GlideYawFrom, GlideYaw) * FMath::Min(1.0f, U * 2.5f), 0));
+			GlideSpeed = static_cast<float>(FVector::Dist2D(Was, GetActorLocation())) / FMath::Max(Dt, 0.001f) / 100.0f; // ayaklar gerçekten adım atar
+		}
+		if (GlideLeft <= 0.0f && StanceNow == EKofteStance::Free && PetLeft <= 0.0f)
+		{
+			GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+			GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+		}
+	}
+	if (PetLeft > 0.0f && (PetLeft -= Dt) <= 0.0f)
+	{
+		PetLeft = 0.0f;
+		GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+		GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+	}
 	bool bShopNow = false;
 	for (TActorIterator<AKofteShop> It(GetWorld()); It; ++It) bShopNow = It->IsInside(GetActorLocation());
 	bInsideShop = bShopNow;
@@ -256,15 +344,21 @@ void AKofteCharacter::Tick(float Dt)
 
 	if ((TrayTimer -= Dt) <= 0.0f) { TrayTimer = 0.1f; UpdateTray(); }
 	const bool bCarry = Tray->IsVisible();
-	const float Speed2D = static_cast<float>(GetVelocity().Size2D()) / 100.0f;
-	GetCharacterMovement()->MaxWalkSpeed = bCarry ? (bRun ? CarryRunSpeed : CarryWalkSpeed) : bRun ? RunSpeed : WalkSpeed;
+	const float Speed2D = FMath::Max(GlideSpeed, static_cast<float>(GetVelocity().Size2D()) / 100.0f);
+	// Dükkânın içi dar: orada yürünür, depar düğmesi yalnızca koşturur. Hız bir anda değil, ivmeyle değişir
+	const float WantPace = bCarry ? (bSprint || (bRun && !bInsideShop) ? CarryRunSpeed : CarryWalkSpeed) : bInsideShop ? (bSprint ? 340.0f : IndoorSpeed) : bSprint ? SprintSpeed : bRun ? RunSpeed : WalkSpeed;
+	Pace = FMath::FInterpConstantTo(Pace, WantPace, Dt, WantPace > Pace ? 700.0f : 1100.0f);
+	GetCharacterMovement()->MaxWalkSpeed = Pace;
 
 	// kamera: içeride yaklaşır, koşarken hafif açılır
 	if (!bFirst)
 	{
-		const float Goal = (bInsideShop ? FMath::Min(ArmWanted, IndoorCameraDistance) : ArmWanted) + (Speed2D > 2.6f ? 25.0f : 0.0f);
+		const float Goal = (bInsideShop ? FMath::Min(ArmWanted, IndoorCameraDistance) : ArmWanted) + 25.0f * FMath::Clamp((Speed2D - 2.2f) / 2.0f, 0.0f, 1.0f) + 30.0f * FMath::Clamp((Speed2D - 4.6f) / 2.0f, 0.0f, 1.0f);
 		Arm->TargetArmLength = FMath::FInterpTo(Arm->TargetArmLength, Goal, Dt, 4.0f);
 	}
+	// Deparda görüş açısı genişler: hız hissi
+	Camera->SetFieldOfView(FMath::FInterpTo(Camera->FieldOfView, (bFirst ? 82.0f : 68.0f) + 9.0f * FMath::Clamp((Speed2D - 4.5f) / 2.1f, 0.0f, 1.0f), Dt, 5.0f));
+	UpdateCloth(Dt);
 	ShowHead(!bFirst && StanceNow != EKofteStance::Working); // birinci şahısta ve tezgâhta kendi kafası görünmez
 	// Dar yerde kamera duvara dayanıp ensesine girerse karakter kendi oyuncusuna görünmez olur: ekranı saçı kapatmaz, tezgâhın önü görünür
 	const double Near = FVector::Dist(Camera->GetComponentLocation(), GetActorLocation() + FVector(0, 0, EyeHeight - HalfHeight));
@@ -283,7 +377,9 @@ void AKofteCharacter::Tick(float Dt)
 		// uzun süre durursa çevresine bakınır
 		IdleFor = Speed2D > 0.1f || StanceNow != EKofteStance::Free || bCarry ? 0.0f : IdleFor + Dt;
 		if (IdleFor > 9.0f) { IdleFor = -6.0f; A->Play("IdleLook", false, 0.35f); }
-		if (Speed2D > 0.4f && A->IsActing() && StanceNow == EKofteStance::Free && StandLock <= 0.0f && A->ActionTime() > 0.35f) A->StopAction(0.2f);
+		// Konuşma ve el sallama yürürken de sürer (bacaklar yürüyüşte kalır); bütün gövdeyi isteyen işler yürüyünce biter
+		static const TSet<FName> OnTheMove = {FName("Talk1"), FName("Talk2"), FName("Wave"), FName("Cheer")};
+		if (Speed2D > 0.4f && A->IsActing() && StanceNow == EKofteStance::Free && PetLeft <= 0.0f && GlideLeft <= 0.0f && StandLock <= 0.0f && A->ActionTime() > 0.35f && !OnTheMove.Contains(A->Action())) A->StopAction(0.2f);
 
 		if (A->Steps() != LastSteps)
 		{

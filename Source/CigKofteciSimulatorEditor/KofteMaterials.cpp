@@ -24,6 +24,8 @@
 #include "Materials/MaterialExpressionVertexColor.h"
 #include "Materials/MaterialExpressionVertexNormalWS.h"
 #include "Materials/MaterialExpressionWorldPosition.h"
+#include "Materials/MaterialExpressionTransform.h"
+#include "Materials/MaterialExpressionPreSkinnedPosition.h"
 #include "Materials/MaterialInstanceConstant.h"
 #include "Materials/MaterialParameterCollection.h"
 #include "Misc/FileHelper.h"
@@ -511,7 +513,7 @@ return c * veil_;)"), CMOT_Float3, {{"Hdri", G.Object(TEXT("Hdri"), TEXT("T_Hdri
 }
 
 // Karakterler: yumuşak dolgu ışığı ve kenar parlaması ile çizgi film gölgesi; yüzde ifade + göz bebeği
-UMaterial* FKofteMaterials::Skin(const TCHAR* Name, bool bFace)
+UMaterial* FKofteMaterials::Skin(const TCHAR* Name, bool bFace, bool bCloth)
 {
 	UMaterial* M = NewMaterial(Name, Made);
 	FGraph G{M, Params};
@@ -564,6 +566,27 @@ c = lerp(saturate(h_), c, ten_);
 	G.To(E, TEXT("Ao"), MP_AmbientOcclusion);
 	if (bFace) G.To(G.Scalar(TEXT("Rough"), 0.62f), TEXT(""), MP_Roughness);
 	G.To(G.Scalar(TEXT("Spec"), bFace ? 0.35f : 0.42f), TEXT(""), MP_Specular);
+	if (bCloth)
+	{
+		// Ana karakterin kıyafeti: etek (75-89 cm), ceketin ucu (88-103 cm) ve kol ağızları serbesttir. Savrulma AKofteCharacter::UpdateCloth'tan
+		// gelir (bileşen uzayı, cm; W dalgalanma). Kumaş bedenden dışarı açılır, içeri doğru neredeyse hiç itilmez: bacağın içinden geçmez
+		auto* Flow = G.Hlsl(TEXT("Kumaş"), TEXT(R"(
+float skirt = saturate((89.0 - P.z) / 13.0);
+float side = saturate((abs(P.x) - 21.0) / 8.0) * saturate((112.0 - P.z) / 10.0);
+float hem = 0.35 * saturate((103.0 - P.z) / 10.0) * step(88.0, P.z) * (1.0 - saturate((abs(P.x) - 18.0) / 4.0));
+float m = max(skirt * skirt * 0.6 + skirt * 0.4, max(side * 0.75, hem));
+float2 r = normalize(P.xy + float2(0.001, 0.002));
+float push = dot(Cloth.xy, r);
+float open = push > 0.0 ? 1.0 : 0.10;
+float wave = sin(T * 10.5 + atan2(r.y, r.x) * 4.0 + P.z * 0.30) * Cloth.w;
+return float3(Cloth.xy * open + r * (max(wave, -0.25) + Cloth.w * 0.35), max(push, 0.0) * 0.30 + Cloth.z * 0.6) * m;)"),
+			CMOT_Float3, {{"P", G.Node<UMaterialExpressionPreSkinnedPosition>()}, {"Cloth", G.Vector(TEXT("Cloth"), FLinearColor(0, 0, 0, 0)), 5}, {"T", G.Node<UMaterialExpressionTime>()}});
+		auto* ToWorld = G.Node<UMaterialExpressionTransform>();
+		ToWorld->TransformSourceType = TRANSFORMSOURCE_Local;
+		ToWorld->TransformType = TRANSFORM_World;
+		ToWorld->Input.Connect(0, Flow);
+		G.To(ToWorld, TEXT(""), MP_WorldPositionOffset);
+	}
 	Finish(M);
 	return M;
 }
@@ -797,7 +820,7 @@ UMaterialInterface* FKofteMaterials::Character(const FString& Slot)
 	FString Short = Slot; // M_Cust_OfficeMan_Body -> Cust_OfficeMan_Body
 	Short.RemoveFromStart(TEXT("M_"));
 	const bool bFace = Short.EndsWith(TEXT("_Face"));
-	UMaterialInstanceConstant* I = NewInstance(Slot, bFace ? Masters[TEXT("Face")] : Masters[TEXT("Skin")], Made);
+	UMaterialInstanceConstant* I = NewInstance(Slot, bFace ? Masters[TEXT("Face")] : Short == TEXT("Player_Outfit") ? Masters[TEXT("Cloth")] : Masters[TEXT("Skin")], Made);
 	const bool bHero = Short.StartsWith(TEXT("Player_")), bHair = Short.Contains(TEXT("Hair"));
 	if (bHair) ULib::SetMaterialInstanceScalarParameterValue(I, "Spec", 0.06f); // gökyüzü tepede gri leke gibi yansımasın; saçın parıltısı dokuda çizili
 	if (bHair) ULib::SetMaterialInstanceScalarParameterValue(I, "DarkFill", 2.2f); // gölgede koyu saç simsiyah kalmasın; açık saç etkilenmez
@@ -912,6 +935,7 @@ void FKofteMaterials::BuildAll(const FString& RawDir, bool bArrays, bool bVolume
 	Masters.Add(TEXT("M_Master_Glass"), Surface(TEXT("M_Master_Glass"), 3));
 	Masters.Add(TEXT("Skin"), Skin(TEXT("M_Master_Character"), false));
 	Masters.Add(TEXT("Face"), Skin(TEXT("M_Master_Face"), true));
+	Masters.Add(TEXT("Cloth"), Skin(TEXT("M_Master_Cloth"), false, true));
 	UMaterial* SkyMaster = Sky();
 	UMaterial* RainMaster = Rain();
 	UMaterialInstanceConstant* SkyI = NewInstance(TEXT("M_Sky"), SkyMaster, Made);

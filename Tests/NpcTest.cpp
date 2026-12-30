@@ -115,3 +115,38 @@ TEST(npc, yagmurda_sokak_tenha)
 	const double Dry = Count(false), Wet = Count(true);
 	CHECK_MSG(Wet < Dry * 0.8, "kuru %.0f, yağmur %.0f", Dry, Wet);
 }
+
+// Oturan her komşu gerçekten bir bankın boş yerinde oturur: havada ya da üst üste oturan olmaz
+TEST(npc, banka_oturur)
+{
+	int Sat = 0;
+	for (uint64_t Seed : {3u, 8u, 21u})
+	{
+		FGameSim G(Seed);
+		G.Clock.Day = 2;
+		while (G.Clock.Hour() < 21.0f)
+		{
+			G.Tick(0.5f);
+			std::vector<FVec2> At;
+			for (const FResident& R : G.Town.Residents)
+			{
+				if (R.State != EAgentState::Sitting) continue;
+				++Sat;
+				CHECK(FNeighborhood::SeatAt(R.Body.Pos) != nullptr);
+				for (const FVec2& O : At) CHECK((O - R.Body.Pos).Len() > 0.5f);
+				At.push_back(R.Body.Pos);
+			}
+		}
+	}
+	CHECK_MSG(Sat > 100, "oturan görülmedi (%d)", Sat);
+}
+TEST(npc, sevilen_kedi_bekler)
+{
+	FGameSim G(5);
+	G.Town.Cats[0].State = ECatState::Walk;
+	G.Town.Cats[0].Body.Go({G.Town.Cats[0].Body.Pos + FVec2(6.0f, 0.0f)});
+	G.Town.HoldCat(0, 5.0f);
+	const FVec2 At = G.Town.Cats[0].Body.Pos;
+	for (int I = 0; I < 40; ++I) G.Tick(0.1f);
+	CHECK((G.Town.Cats[0].Body.Pos - At).Len() < 0.01f);
+}

@@ -9,42 +9,76 @@
 
 namespace
 {
-const FName BoneNeck("Neck"), BoneHead("Head"), Hair[3] = {FName("Ponytail1"), FName("Ponytail2"), FName("Ponytail3")};
+const FName BoneNeck("Neck"), BoneHead("Head"), Hair[FKofteAnimProxy::HairBones] = {FName("Ponytail1"), FName("Ponytail2"), FName("Ponytail3"), FName("Ponytail4"), FName("Ponytail5")};
+// Bunların üstündeki her kemik (omurga, kollar, baş) jesti yürürken de oynar
+const FName LegBones[10] = {FName("root"), FName("Hips"), FName("LeftUpperLeg"), FName("LeftLowerLeg"), FName("LeftFoot"), FName("LeftToes"), FName("RightUpperLeg"), FName("RightLowerLeg"), FName("RightFoot"), FName("RightToes")};
 const FName Arm[2][3] = {{FName("RightUpperArm"), FName("RightLowerArm"), FName("RightHand")}, {FName("LeftUpperArm"), FName("LeftLowerArm"), FName("LeftHand")}};
-constexpr float WalkSpeed = 1.15f, RunSpeed = 3.4f; // kliplerin hızı (animations.json: root_speed_m_s)
-constexpr float WalkCycle = 26.0f / 30.0f, RunCycle = 20.0f / 30.0f;
+// Yürüyüş basamakları: klibin hızı (animations.json: root_speed_m_s) ve bir döngüsünün süresi. Aradaki hızlar iki komşu klibi karıştırır
+struct FGait { FName Clip; float Speed, Cycle; };
+const FGait Gaits[4] = {{FName("Walk"), 1.15f, 26.0f / 30.0f}, {FName("WalkBrisk"), 1.95f, 22.0f / 30.0f}, {FName("Run"), 3.4f, 20.0f / 30.0f}, {FName("Sprint"), 6.6f, 14.0f / 30.0f}};
 
 float Damp(float Now, float Target, float Rate, float Dt) { return FMath::Lerp(Target, Now, FMath::Exp(-Rate * Dt)); }
 } // namespace
 
 bool FKofteAnimProxy::Evaluate(FPoseContext& Output)
 {
-	float Total = 0.0f;
-	for (const FKofteSample& S : Samples)
+	auto Mix = [this](bool bAction, FPoseContext& Into)
 	{
-		if (!S.Seq || S.Weight <= 0.001f) continue;
-		const FAnimExtractContext Extract(S.Time, false, FDeltaTimeRecord(), S.bLoop);
-		if (Total <= 0.0f)
+		float Total = 0.0f;
+		for (const FKofteSample& S : Samples)
 		{
-			FAnimationPoseData Data(Output);
-			S.Seq->GetAnimationPose(Data, Extract);
+			if (!S.Seq || S.Weight <= 0.001f || S.bAction != bAction) continue;
+			const FAnimExtractContext Extract(S.Time, false, FDeltaTimeRecord(), S.bLoop);
+			if (Total <= 0.0f)
+			{
+				FAnimationPoseData Data(Into);
+				S.Seq->GetAnimationPose(Data, Extract);
+			}
+			else
+			{
+				FPoseContext Other(Into);
+				FAnimationPoseData OtherData(Other), Data(Into);
+				S.Seq->GetAnimationPose(OtherData, Extract);
+				FAnimationRuntime::BlendTwoPosesTogetherInPlace(Data, OtherData, Total / (Total + S.Weight));
+			}
+			Total += S.Weight;
 		}
-		else
+		return Total;
+	};
+	const float Ground = Mix(false, Output);
+	if (Ground <= 0.0f)
+	{
+		if (Mix(true, Output) <= 0.0f)
 		{
-			FPoseContext Other(Output);
-			FAnimationPoseData OtherData(Other), Data(Output);
-			S.Seq->GetAnimationPose(OtherData, Extract);
-			FAnimationRuntime::BlendTwoPosesTogetherInPlace(Data, OtherData, Total / (Total + S.Weight));
+			Output.ResetToRefPose();
+			return true;
 		}
-		Total += S.Weight;
 	}
-	if (Total <= 0.0f)
+	else if (ActionWeight > 0.001f)
 	{
-		Output.ResetToRefPose();
-		return true;
+		// Jest gövdeye tam, yürürken bacaklara hiç uygulanmaz: konuşurken ya da el sallarken adımlar sürer
+		FPoseContext Act(Output);
+		if (Mix(true, Act) > 0.0f)
+		{
+			const FBoneContainer& Bones = Output.Pose.GetBoneContainer();
+			TArray<float> Weight;
+			Weight.Init(ActionWeight, Output.Pose.GetNumBones());
+			if (Legs > 0.001f)
+				for (const FName& Name : LegBones)
+				{
+					const int32 I = Bones.GetPoseBoneIndexForBoneName(Name);
+					if (I == INDEX_NONE) continue;
+					const FCompactPoseBoneIndex C = Bones.MakeCompactPoseIndex(FMeshPoseBoneIndex(I));
+					if (C.IsValid()) Weight[C.GetInt()] = ActionWeight * (1.0f - Legs);
+				}
+			FPoseContext Mixed(Output);
+			FAnimationPoseData Walk(Output), Top(Act), Out(Mixed);
+			FAnimationRuntime::BlendTwoPosesTogetherPerBone(Walk, Top, Weight, Out);
+			Output.Pose = Mixed.Pose;
+		}
 	}
 
-	const bool bLookOn = !Look.IsNearlyZero(0.2f), bSway = !Sway.IsNearlyZero(0.2f);
+	const bool bLookOn = !Look.IsNearlyZero(0.2f), bSway = !Sway[0].IsNearlyZero(0.15f) || !Sway[HairBones - 1].IsNearlyZero(0.15f);
 	if (!bLookOn && !bSway && HandWeight[0] <= 0.01f && HandWeight[1] <= 0.01f) return true;
 
 	const FBoneContainer& Bones = Output.Pose.GetBoneContainer();
@@ -72,7 +106,7 @@ bool FKofteAnimProxy::Evaluate(FPoseContext& Output)
 	}
 	if (bSway)
 	{
-		for (int32 I = 0; I < 3; ++I) Rotate(Index(Hair[I]), Turn(Sway.X * (0.35f + 0.2f * I), Sway.Y * (0.35f + 0.2f * I)));
+		for (int32 I = 0; I < HairBones; ++I) Rotate(Index(Hair[I]), Turn(Sway[I].X, Sway[I].Y)); // açılar birikir: uç, kökten çok savrulur
 	}
 	for (int32 H = 0; H < 2; ++H)
 	{
@@ -132,12 +166,12 @@ void UKofteAnimInstance::StopAction(float Blend)
 	}
 }
 
-void UKofteAnimInstance::Add(TArray<FKofteSample, TInlineAllocator<10>>& Out, FName Clip, double Time, float Weight, bool bLoop)
+void UKofteAnimInstance::Add(TArray<FKofteSample, TInlineAllocator<10>>& Out, FName Clip, double Time, float Weight, bool bLoop, bool bAction)
 {
 	const UAnimSequence* Seq = Weight > 0.001f ? Find(Clip) : nullptr;
 	if (!Seq) return;
 	const double Length = FMath::Max(static_cast<double>(Seq->GetPlayLength()), 0.01);
-	Out.Add({Seq, bLoop ? FMath::Fmod(FMath::Max(Time, 0.0), Length) : FMath::Clamp(Time, 0.0, Length), Weight, bLoop});
+	Out.Add({Seq, bLoop ? FMath::Fmod(FMath::Max(Time, 0.0), Length) : FMath::Clamp(Time, 0.0, Length), Weight, bLoop, bAction});
 }
 
 void UKofteAnimInstance::NativeUpdateAnimation(float Dt)
@@ -152,10 +186,13 @@ void UKofteAnimInstance::NativeUpdateAnimation(float Dt)
 	SmoothSpeed = Damp(SmoothSpeed, Speed, 10.0f, Dt);
 	CarryBlend = Damp(CarryBlend, bCarry ? 1.0f : 0.0f, 8.0f, Dt);
 	AirBlend = Damp(AirBlend, bAir ? 1.0f : 0.0f, bAir ? 14.0f : 18.0f, Dt);
-	const float Move = FMath::Clamp(SmoothSpeed / (WalkSpeed * 0.55f), 0.0f, 1.0f);
-	const float Run = FMath::Clamp((SmoothSpeed - 1.75f) / (RunSpeed * 0.85f - 1.75f), 0.0f, 1.0f) * (1.0f - 0.8f * CarryBlend);
-	const float CyclesWalk = SmoothSpeed / WalkSpeed / WalkCycle, CyclesRun = SmoothSpeed / RunSpeed / RunCycle;
-	const float NextPhase = Phase + FMath::Lerp(CyclesWalk, CyclesRun, Run) * Dt;
+	const float Move = FMath::Clamp(SmoothSpeed / (Gaits[0].Speed * 0.55f), 0.0f, 1.0f);
+	int32 G = 0;
+	while (G < 2 && SmoothSpeed > Gaits[G + 1].Speed) ++G;
+	const float Upper = FMath::Clamp((SmoothSpeed - Gaits[G].Speed) / (Gaits[G + 1].Speed - Gaits[G].Speed), 0.0f, 1.0f);
+	// Ayak yere kaymadan bassın: döngü hızı = gidilen yol / karışımın bir döngüde aldığı yol
+	const float StrideFree = FMath::Lerp(Gaits[G].Speed * Gaits[G].Cycle, Gaits[G + 1].Speed * Gaits[G + 1].Cycle, Upper), StrideCarry = Gaits[0].Speed * Gaits[0].Cycle;
+	const float NextPhase = Phase + SmoothSpeed / FMath::Lerp(StrideFree, StrideCarry, CarryBlend) * Dt;
 	if (SmoothSpeed > 0.3f && !bAir) StepCount += FMath::FloorToInt(NextPhase * 2.0f - 0.08f) - FMath::FloorToInt(Phase * 2.0f - 0.08f);
 	Phase = FMath::Frac(NextPhase);
 	IdleTime += Dt;
@@ -187,13 +224,20 @@ void UKofteAnimInstance::NativeUpdateAnimation(float Dt)
 		ActionWeight.Add(W);
 		Base -= W;
 	}
-	Add(Proxy.Samples, "Idle", IdleTime, Base * (1.0f - Move) * (1.0f - CarryBlend) * (1.0f - AirBlend), true);
-	Add(Proxy.Samples, "CarryIdle", IdleTime, Base * (1.0f - Move) * CarryBlend * (1.0f - AirBlend), true);
-	Add(Proxy.Samples, "Walk", Phase * WalkCycle, Base * Move * (1.0f - Run) * (1.0f - CarryBlend) * (1.0f - AirBlend), true);
-	Add(Proxy.Samples, "CarryWalk", Phase * WalkCycle, Base * Move * (1.0f - Run) * CarryBlend * (1.0f - AirBlend), true);
-	Add(Proxy.Samples, "Run", Phase * RunCycle, Base * Move * Run * (1.0f - AirBlend), true);
-	Add(Proxy.Samples, "JumpLoop", IdleTime, Base * AirBlend, true);
-	for (int32 I = Actions.Num() - 1, K = 0; I >= 0 && K < ActionWeight.Num(); --I, ++K) Add(Proxy.Samples, Actions[I].Name, Actions[I].Time, ActionWeight[K], Actions[I].bLoop);
+	Proxy.ActionWeight = 1.0f - Base;
+	LegsNow = Proxy.ActionWeight > 0.001f ? Move * (1.0f - AirBlend) : 0.0f;
+	Proxy.Legs = LegsNow;
+	if (Base > 0.001f || LegsNow > 0.001f) // eylem bütün gövdeyi kaplıyorsa yürüyüş klipleri hiç okunmaz
+	{
+		const float Free = (1.0f - CarryBlend) * (1.0f - AirBlend), Carry = CarryBlend * (1.0f - AirBlend);
+		Add(Proxy.Samples, "Idle", IdleTime, (1.0f - Move) * Free, true);
+		Add(Proxy.Samples, "CarryIdle", IdleTime, (1.0f - Move) * Carry, true);
+		Add(Proxy.Samples, Gaits[G].Clip, Phase * Gaits[G].Cycle, Move * (1.0f - Upper) * Free, true);
+		Add(Proxy.Samples, Gaits[G + 1].Clip, Phase * Gaits[G + 1].Cycle, Move * Upper * Free, true);
+		Add(Proxy.Samples, "CarryWalk", Phase * Gaits[0].Cycle, Move * Carry, true);
+		Add(Proxy.Samples, "JumpLoop", IdleTime, AirBlend, true);
+	}
+	for (int32 I = Actions.Num() - 1, K = 0; I >= 0 && K < ActionWeight.Num(); --I, ++K) Add(Proxy.Samples, Actions[I].Name, Actions[I].Time, ActionWeight[K], Actions[I].bLoop, true);
 	Actions.RemoveAll([](const FAction& A) { return A.Target <= 0.0f && A.Weight <= 0.0f; });
 
 	// --- bakış: hedef yönü bileşen uzayında (model +Y'ye bakar)
@@ -217,19 +261,31 @@ void UKofteAnimInstance::NativeUpdateAnimation(float Dt)
 		Proxy.HandTarget[H] = Mesh->GetComponentTransform().InverseTransformPosition(ReachWorld[H]);
 	}
 
-	// --- saç: hızlanınca ve dönünce geride kalır
+	// --- saç: beş halkalı yay zinciri. Hızlanma, dönüş ve adım sarsıntısı kökten girer, her halka bir öncekini gecikmeyle izler
 	const FVector Pos = Mesh->GetComponentLocation();
 	const float Yaw = static_cast<float>(Mesh->GetComponentRotation().Yaw);
 	if (Dt > KINDA_SMALL_NUMBER)
 	{
-		const FVector Vel = Mesh->GetComponentTransform().InverseTransformVectorNoScale((Pos - LastPos) / Dt).GetClampedToMaxSize(600.0);
-		const float TurnRate = FMath::Clamp(FMath::FindDeltaAngleDegrees(LastYaw, Yaw) / Dt, -360.0f, 360.0f);
-		const FVector2f Target(FMath::Clamp(-TurnRate * 0.07f + static_cast<float>(Vel.X) * 0.05f, -26.0f, 26.0f), FMath::Clamp(-static_cast<float>(Vel.Y) * 0.055f - static_cast<float>(Vel.Z) * 0.05f, -30.0f, 24.0f));
-		// yay: hafif salınımla yerine oturur
-		SwayVel += (FVector(Target.X - SwayNow.X, Target.Y - SwayNow.Y, 0.0) * 90.0 - SwayVel * 11.0) * FMath::Min(Dt, 0.033f);
-		SwayNow += FVector2f(static_cast<float>(SwayVel.X), static_cast<float>(SwayVel.Y)) * FMath::Min(Dt, 0.033f);
+		const float H = FMath::Min(Dt, 0.033f);
+		const FTransform& Frame = Mesh->GetComponentTransform();
+		const FVector World = ((Pos - LastPos) / Dt).GetClampedToMaxSize(900.0);
+		const FVector Vel = Frame.InverseTransformVectorNoScale(World), Acc = Frame.InverseTransformVectorNoScale((World - LastVel) / Dt).GetClampedToMaxSize(2600.0);
+		LastVel = FMath::Lerp(LastVel, World, 0.5);
+		const float TurnRate = FMath::Clamp(FMath::FindDeltaAngleDegrees(LastYaw, Yaw) / Dt, -540.0f, 540.0f);
+		const float Step = SmoothSpeed > 0.4f && !bAir ? FMath::Min(SmoothSpeed, 6.6f) : 0.0f;
+		FVector2f Pull(FMath::Clamp(-TurnRate * 0.055f + static_cast<float>(Vel.X) * 0.03f + static_cast<float>(Acc.X) * 0.006f + Step * 0.9f * FMath::Sin(UE_TWO_PI * Phase), -30.0f, 30.0f),
+			FMath::Clamp(-static_cast<float>(Vel.Y) * 0.036f - static_cast<float>(Acc.Y) * 0.008f - static_cast<float>(Vel.Z) * 0.05f + Step * 0.8f * FMath::Sin(2.0f * UE_TWO_PI * Phase), -34.0f, 26.0f));
+		for (int32 I = 0; I < FKofteAnimProxy::HairBones; ++I)
+		{
+			const float Stiff = 120.0f - 16.0f * I, Drag = 11.0f - 1.3f * I; // uca doğru gevşer: durunca birkaç kez salınıp söner
+			const FVector2f Goal = Pull * (I == 0 ? 0.42f : 0.40f);
+			SwayVel[I] += ((Goal - SwayNow[I]) * Stiff - SwayVel[I] * Drag) * H;
+			SwayNow[I] += SwayVel[I] * H;
+			SwayNow[I] = FVector2f(FMath::Clamp(SwayNow[I].X, -22.0f, 22.0f), FMath::Clamp(SwayNow[I].Y, -22.0f, 18.0f));
+			Pull = FMath::Lerp(Pull, SwayNow[I] / 0.41f, 0.65f); // sonraki halka bunu izler
+		}
 	}
-	Proxy.Sway = SwayNow;
+	for (int32 I = 0; I < FKofteAnimProxy::HairBones; ++I) Proxy.Sway[I] = SwayNow[I];
 	LastPos = Pos;
 	LastYaw = Yaw;
 }

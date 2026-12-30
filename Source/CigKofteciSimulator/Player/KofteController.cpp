@@ -76,6 +76,7 @@ void AKofteController::SetupInputComponent()
 	UInputAction* Phone = Button(TEXT("Phone"), {EKeys::Tab, EKeys::T, EKeys::Gamepad_Special_Left});
 	UInputAction* View = Button(TEXT("View"), {EKeys::V, EKeys::Gamepad_RightThumbstick});
 	UInputAction* BackKey = Button(TEXT("Back"), {EKeys::Escape, EKeys::P, EKeys::Android_Back, EKeys::Gamepad_Special_Right, EKeys::Gamepad_FaceButton_Right});
+	UInputAction* Walk = Button(TEXT("Walk"), {EKeys::C});
 	UInputAction* Fast = Button(TEXT("Fast"), {EKeys::Z, EKeys::Gamepad_RightShoulder});
 
 	In->BindAction(Move, ETriggerEvent::Triggered, this, &AKofteController::OnMove);
@@ -92,6 +93,7 @@ void AKofteController::SetupInputComponent()
 	In->BindAction(View, ETriggerEvent::Started, this, &AKofteController::ToggleCamera);
 	In->BindAction(BackKey, ETriggerEvent::Started, this, &AKofteController::Back);
 	In->BindActionValueLambda(Fast, ETriggerEvent::Started, [this](const FInputActionValue&) { bFast = true; });
+	In->BindActionValueLambda(Walk, ETriggerEvent::Started, [this](const FInputActionValue&) { bWalkOnly = !bWalkOnly; });
 	In->BindActionValueLambda(Fast, ETriggerEvent::Completed, [this](const FInputActionValue&) { bFast = false; });
 	if (UEnhancedInputLocalPlayerSubsystem* Sub = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer())) Sub->AddMappingContext(Keys, 0);
 }
@@ -197,6 +199,7 @@ void AKofteController::GoHome()
 	if (AKofteCharacter* H = Hero())
 	{
 		H->Stand(); // otururken ana menüye dönülmüş olabilir
+		H->StopGlide();
 		H->SetActorTransform(T, false, nullptr, ETeleportType::ResetPhysics);
 	}
 	SetControlRotation(FRotator(3.0, T.Rotator().Yaw, 0));
@@ -337,7 +340,7 @@ void AKofteController::TouchLook(FVector2D Pixels)
 	ModeNow == EKofteMode::Photo ? Director->PhotoLook(Turn) : Hero()->LookInput(Turn);
 }
 void AKofteController::OnJump() { if (ModeNow == EKofteMode::Cine) SkipCine(); else if (ModeNow == EKofteMode::Photo) TakePhoto(); else if (ModeNow == EKofteMode::Play && Hero()) Hero()->TryJump(); }
-void AKofteController::OnRun(const FInputActionValue& V) { if (Hero()) Hero()->SetRunning(V.Get<bool>()); }
+void AKofteController::OnRun(const FInputActionValue& V) { if (Hero()) Hero()->SetSprint(V.Get<bool>()); }
 void AKofteController::OnUse() { Interact->SetHold(true); if (ModeNow == EKofteMode::Play) Interact->Use(0); }
 void AKofteController::OnUseEnd() { Interact->SetHold(false); }
 void AKofteController::OnPhone() { if (ModeNow == EKofteMode::Play) OpenPhone(PhoneTab); else if (ModeNow == EKofteMode::Phone) SetMode(EKofteMode::Play); }
@@ -365,6 +368,7 @@ void AKofteController::PlayerTick(float Dt)
 		else if (PhotoWait > 30.0f) { Notify(INVTEXT("Fotoğraf kaydedilemedi"), "kamera", 3); PhotoFile.Reset(); }
 		PhotoSize = Size;
 	}
+	if (Hero() && !bTouch) Hero()->SetRunning(!bWalkOnly); // klavyede normal gidiş koşu; C yürümeye geçirir
 	if (ModeNow == EKofteMode::Play && !TouchAxis.IsNearlyZero(0.05) && Hero())
 	{
 		Hero()->SetRunning(TouchAxis.Size() > 0.92);

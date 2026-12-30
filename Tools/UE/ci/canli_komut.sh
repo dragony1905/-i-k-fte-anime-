@@ -19,6 +19,7 @@ if [ "$OZET" != "$(cat /tmp/aktarim_ozet 2>/dev/null)" ]; then
 fi
 # MOBIL=1 telefon çizicisi (tam gün), MASAUSTU=1 bilgisayar çizicisi (SM6, Lumen; işlemciyle çok yavaş, yalnızca iki görüntü; lavapipe bindless desteklemediği için yalnızca burada kapalı)
 MOBIL=1; MASAUSTU=0; ZIP=1; DUSUK=0
+[ "${GITHUB_REF_NAME:-main}" = main ] || ZIP=0   # yan dal sınanır ama yayına konmaz
 # DUSUK=1 "Düşük" kalitede doku netliği: doku akışı açık, bir kez oyunun ayarıyla, bir kez motorun ilk değeriyle (Boost 0,3)
 if [ "$DUSUK" = 1 ]; then
   CVAR=r.TextureStreaming=1 Tools/UE/ci/oyun_dene.sh dusuk 0 1500 -FeatureLevelES31 -KofteKisa; echo "düşük rc=$?"

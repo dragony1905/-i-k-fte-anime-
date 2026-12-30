@@ -122,6 +122,8 @@ def main():
         rec = dict(name=nm, file=C.rel(f), frames=n, fps=30, duration_s=round(n / 30, 3), loop=loop, root_motion=False, root_speed_m_s=round(c.speed, 3), notes=note)
         if c.events:
             rec["events"] = c.events
+        if nm in ("WalkBrisk", "Sprint"):
+            rec["events"] = dict(foot_l=[1], foot_r=[n // 2 + 1])
         if nm in ("Walk", "CarryWalk"):
             rec["events"] = dict(foot_l=[1], foot_r=[14])
         if nm == "Run":
@@ -136,6 +138,12 @@ def main():
                        bones=len(arm.data.bones), triangles=0, materials=[], skeleton="SK_Player", license=C.LIC_OWN,
                        source="Tools/Blender/char_export_anims.py (char_anim.py, char_clips.py)", note=note)
     print("sorunlu klipler:", bad or "yok")
+    if do_x and only:                # yalnız seçilen klipler: öteki kayıtlar olduğu gibi kalır
+        pth = os.path.join(C.DATA, "animations.json")
+        data = json.load(open(pth, encoding="utf-8"))
+        names = {c["name"] for c in clips}
+        data["clips"] = [c for c in data["clips"] if c["name"] not in names and not c["name"].startswith("Cat_")] + clips + [c for c in data["clips"] if c["name"].startswith("Cat_")]
+        json.dump(data, open(pth, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if do_x and not only:
         data = dict(
             version=1, units="metre, derece, 30 kare/sn; her dosya 0..frames karelerini içerir (döngülerde son kare = ilk kare)",

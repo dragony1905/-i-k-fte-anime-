@@ -30,7 +30,7 @@ struct FKofteMaterials
 
 private:
 	UMaterial* Surface(const TCHAR* Name, int32 Kind);    // 0 opak, 1 yaprak, 2 ışıklı, 3 cam, 4 birleşik opak
-	UMaterial* Skin(const TCHAR* Name, bool bFace);
+	UMaterial* Skin(const TCHAR* Name, bool bFace, bool bCloth = false);
 	UMaterial* Sky();
 	UMaterial* Rain();
 	UMaterial* Mote();

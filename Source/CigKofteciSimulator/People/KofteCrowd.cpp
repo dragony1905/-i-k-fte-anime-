@@ -290,7 +290,8 @@ void AKofteCrowd::Tick(float Dt)
 	{
 		FTrack& T = Tracks[C.Key];
 		FVector2D Want = FVector2D::ZeroVector;
-		if (T.Speed > 0.15f)
+		const bool bToSeat = C.Key < StaffKey && S.Town.Residents[static_cast<size_t>(C.Key)].Doing == Kofte::EActivity::Park && S.Town.Residents[static_cast<size_t>(C.Key)].Body.Path.size() == 1; // banka geçerken yana itilmez
+		if (T.Speed > 0.15f && !bToSeat)
 		{
 			const FVector2D P(FMath::Lerp(T.Prev, T.Cur, static_cast<double>(Alpha)));
 			auto Avoid = [&Want, &P, &T](const FVector2D& Other, double Room, double Share)
@@ -326,7 +327,7 @@ void AKofteCrowd::Tick(float Dt)
 			const Kofte::FVisit* const* V = Visiting.Find(C.Key);
 			Mesh = FName(UTF8_TO_TCHAR(Kofte::Info(R.Type).Mesh));
 			A = Describe(R, V ? *V : nullptr, T);
-			if (!V) T.GroundZ = Ground(T, T.Cur, Dt);
+			if (!V) T.GroundZ = Ground(T, R.State == Kofte::EAgentState::Sitting ? T.Cur + FRotator(0, T.CurYaw, 0).Vector() * 22.0 : T.Cur, Dt); // oturanın zemini önünden ölçülür: bank ölçülürse üstüne çıkardı
 		}
 		AKoftePerson* P = Acquire(C.Key, Mesh);
 		if (!P) continue;
@@ -360,6 +361,8 @@ void AKofteCrowd::TickCats(float Dt)
 		Cats.Add(C);
 		CatAct.Add(255);
 		CatHappy.Add(0.0f);
+		CatTurn.Add(0.0f);
+		CatTurnGoal.Add(0.0f);
 	}
 	for (int32 I = 0; I < Cats.Num() && I < CatTracks.Num(); ++I)
 	{
@@ -367,8 +370,11 @@ void AKofteCrowd::TickCats(float Dt)
 		FVector Pos = FMath::Lerp(T.Prev, T.Cur, static_cast<double>(Game->Alpha()));
 		Pos.Z = Ground(T, T.Cur, Dt);
 		const float Yaw = T.PrevYaw + FMath::FindDeltaAngleDegrees(T.PrevYaw, T.CurYaw) * Game->Alpha();
-		Cats[I]->SetWorldLocationAndRotation(Pos, FRotator(0, Yaw - 90.0f, 0));
 		CatHappy[I] = FMath::Max(0.0f, CatHappy[I] - Dt);
+		CatTurn[I] = FMath::FInterpTo(CatTurn[I], CatHappy[I] > 0.0f ? CatTurnGoal[I] : 0.0f, Dt, 7.0f);
+		// Okşanırken ele doğru yaslanır ve hafifçe sürtünür
+		const float Glad = FMath::Clamp(CatHappy[I] * 2.0f, 0.0f, 1.0f) * FMath::Clamp((4.2f - CatHappy[I]) - 0.8f, 0.0f, 1.0f), Beat = static_cast<float>(GetWorld()->GetTimeSeconds());
+		Cats[I]->SetWorldLocationAndRotation(Pos, FRotator(2.5f * Glad * FMath::Sin(Beat * 4.2f), Yaw + CatTurn[I] - 90.0f + 4.0f * Glad * FMath::Sin(Beat * 2.1f), 3.0f * Glad * FMath::Sin(Beat * 3.1f)));
 		const Kofte::ECatState State = Game->Sim().Town.Cats[static_cast<size_t>(I)].State;
 		const uint8 Act = CatHappy[I] > 0.0f ? 9 : static_cast<uint8>(State);
 		if (Act == CatAct[I]) continue;
@@ -380,7 +386,7 @@ void AKofteCrowd::TickCats(float Dt)
 			const FString Name = FString::Printf(TEXT("T_Cat_%s%s_BC"), Coat[Game->Sim().Town.Cats[static_cast<size_t>(I)].Coat % 3], State == Kofte::ECatState::Sleep || Act == 9 ? TEXT("_Sleep") : TEXT(""));
 			if (UTexture2D* Coating = Assets->Texture(FName(*Name))) Fur->SetTextureParameterValue("BC", Coating);
 		}
-		const FName Clip = Act == 9 ? "Cat_Sit" : State == Kofte::ECatState::Walk ? "Cat_Walk" : State == Kofte::ECatState::Sleep ? "Cat_Sleep" : State == Kofte::ECatState::Groom ? "Cat_Groom" : "Cat_Sit";
+		const FName Clip = Act == 9 ? "Cat_Idle" : State == Kofte::ECatState::Walk ? "Cat_Walk" : State == Kofte::ECatState::Sleep ? "Cat_Sleep" : State == Kofte::ECatState::Groom ? "Cat_Groom" : "Cat_Sit";
 		if (UAnimSequence* Seq = Assets->Clip(Clip)) Cats[I]->PlayAnimation(Seq, true);
 		else if (UAnimSequence* Idle = Assets->Clip("Cat_Idle")) Cats[I]->PlayAnimation(Idle, true);
 	}
@@ -398,7 +404,15 @@ int32 AKofteCrowd::NearestCat(const FVector& From, float MaxCm, FVector& OutPos)
 	return Best;
 }
 
-void AKofteCrowd::PetCat(int32 Index) { if (CatHappy.IsValidIndex(Index)) CatHappy[Index] = 3.5f; }
+void AKofteCrowd::PetCat(int32 Index, float HeroYaw)
+{
+	if (!CatHappy.IsValidIndex(Index) || !Cats.IsValidIndex(Index)) return;
+	CatHappy[Index] = 4.2f;
+	// Başı oyuncunun soluna gelecek biçimde yan durur: el, boynundan kuyruğuna doğru gider
+	CatTurnGoal[Index] = FMath::FindDeltaAngleDegrees(CatTracks[Index].CurYaw, HeroYaw - 90.0f);
+}
+
+FVector AKofteCrowd::CatBack(int32 Index) const { return Cats.IsValidIndex(Index) && Cats[Index] ? Cats[Index]->GetSocketLocation("Spine") + FVector(0, 0, 5.5) : FVector::ZeroVector; }
 
 void AKofteCrowd::OnEvent(const Kofte::FEvent& E)
 {

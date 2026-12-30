@@ -35,6 +35,14 @@ private:
 	enum class ETry : uint8 { Drink, Order, Give, Pay, Count };
 	bool RunTry();                      // deneme sürüyorsa true
 	bool RunSide();                     // sabah: kediyi sev, komşuyla konuş, otur ve kalk, temizlik yap; sürüyorsa true
+	bool RunMove();                     // depar, konuşarak yürüme, banka oturma; sürüyorsa true
+	void Press(const FKey& Key, bool bDown);
+	void ShootFrom(const FVector& From, const FVector& At, float Fov, const TCHAR* Name);
+	int32 Move = 0, MoveAge = 0, TalkFrames = 0;
+	double MoveBegan = 0.0, TopPace = 0.0, LegLeast = 1.0, PetNear = 1.0e9;
+	FVector StoodAt = FVector::ZeroVector;
+	TArray<int32> Sitters;
+	bool bPetted = false, bPetShot = false;
 	void Tap(const FKey& Key);          // basar, iki kare sonra bırakır
 	int32 Step = 0, Passed = 0, Failed = 0, Served = 0, Wait = 0;
 	bool ShotServe = false, bShort = false, bBrief = false; // bBrief: yavaş aygıtta iki çekim + tam gün, kısa beklemeler

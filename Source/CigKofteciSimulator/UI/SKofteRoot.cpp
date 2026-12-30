@@ -26,9 +26,10 @@ void SKofteRoot::Construct(const FArguments&, AKofteController* InPC)
 {
 	PC = InPC;
 	auto Show = [this](TArray<EKofteMode> Modes) { return TAttribute<EVisibility>::CreateLambda([this, Modes]() { return PC.IsValid() && Modes.Contains(PC->Mode()) ? EVisibility::SelfHitTestInvisible : EVisibility::Collapsed; }); };
-	auto Pad = [this](FName Icon, TFunction<void()> Do, float Size = 24.0f)
+	auto Pad = [this](FName Icon, TFunction<void()> Do, float Size = 24.0f, TFunction<void(bool)> Hold = nullptr)
 	{
 		Ui::FButton B;
+		B.OnHold = MoveTemp(Hold);
 		B.IconName = Icon;
 		B.Size = Size;
 		B.Kind = EKofteBox::Panel;
@@ -59,6 +60,7 @@ void SKofteRoot::Construct(const FArguments&, AKofteController* InPC)
 						[
 							SNew(SHorizontalBox)
 							+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Bottom).Padding(0, 0, 14, 0)[Pad("goz", [this]() { PC->ToggleCamera(); }, 28)]
+							+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Bottom).Padding(0, 0, 14, 0)[Pad("ayak", []() {}, 34, [this](bool bOn) { if (PC->Hero()) PC->Hero()->SetSprint(bOn); })] // basılı tutunca depar
 							+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Bottom)[Pad("yukari", [this]() { if (PC->Hero()) PC->Hero()->TryJump(); }, 42)]
 						]
 					]
@@ -71,7 +73,7 @@ void SKofteRoot::Construct(const FArguments&, AKofteController* InPC)
 					+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom).Padding(28, 22)
 					[
 						SNew(SBox).Visibility_Lambda([this]() { return PC.IsValid() && !PC->bTouch && PC->Mode() == EKofteMode::Play && UKofteUserSettings::Get()->bShowHints ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
-						[Ui::Panel(Ui::Text(INVTEXT("WASD yürü · Shift koş · Boşluk zıpla · E kullan · R öteki seçenek · Tab telefon · V kamera"), 12.5f, 0, EKofteInk::Dim), FMargin(16, 9), 16)]
+						[Ui::Panel(Ui::Text(INVTEXT("WASD koş · C yürü · Shift depar · Boşluk zıpla · E kullan · R öteki seçenek · Tab telefon · V kamera"), 12.5f, 0, EKofteInk::Dim), FMargin(16, 9), 16)]
 					]
 					+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Top).Padding(0, 118, 0, 0)[SAssignNew(Toasts, SVerticalBox)]
 				]

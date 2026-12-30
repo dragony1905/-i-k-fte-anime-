@@ -27,7 +27,8 @@ public:
 	const TArray<TObjectPtr<USkeletalMeshComponent>>& CatBodies() const { return Cats; }
 	int32 NearestCat(const FVector& From, float MaxCm, FVector& OutPos) const;
 	float CatJoy(int32 I) const { return CatHappy.IsValidIndex(I) ? CatHappy[I] : 0.0f; } // sevilince bir süre mutlu
-	void PetCat(int32 Index);
+	void PetCat(int32 Index, float HeroYaw);
+	FVector CatBack(int32 Index) const; // kedinin sırtının üstü (test)
 	static constexpr int32 StaffKey = 1000;
 	int32 LateSpawns() const { return Late; }     // havuz dolduktan sonra yaratılan kişi: sıfır olmalı
 	int32 PoolReuse() const { return Reused; }    // modeli değişmeden yeniden kullanılan
@@ -53,6 +54,7 @@ private:
 	TArray<FTrack> CatTracks;
 	TArray<uint8> CatAct;
 	TArray<float> CatHappy;
+	TArray<float> CatTurn, CatTurnGoal; // sevilirken oyuncuya yan döner (derece, yalnızca görüntü)
 	int32 Budget = 40, Late = 0, Reused = 0, Changed = 0;
 	bool bWarm = false;
 };

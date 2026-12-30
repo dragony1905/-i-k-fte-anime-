@@ -367,13 +367,46 @@ void FNeighborhood::LeaveShop(FResident& R, const FGameClock& Clock)
 		SendTo(R, R.WorkNode >= 0 && Clock.Hour() < 16.0f && !Clock.IsWeekend() ? R.WorkNode : R.Home, R.WorkNode >= 0 && Clock.Hour() < 16.0f ? EActivity::Work : EActivity::Home, 120.0f, Clock);
 }
 
+// Parktaki iki bankın ikişer yeri. Konum, oturanın ayaklarının yeridir (oturağın 37 cm önü); yön 0: güneye bakar.
+// Yerleşim dosyasındaki SM_BenchPark ile aynı kalmalı: Tools/Kontrol/varlik_denetle.py karşılaştırır
+const std::vector<FBenchSeat>& FNeighborhood::BenchSeats()
+{
+	static const std::vector<FBenchSeat> S = {{"bank_1", {17.64f, 25.55f}, 0.0f}, {"bank_1", {18.36f, 25.55f}, 0.0f}, {"bank_2", {26.48f, 26.03f}, 0.0f}, {"bank_2", {27.20f, 26.03f}, 0.0f}};
+	return S;
+}
+
+const FBenchSeat* FNeighborhood::SeatAt(FVec2 Pos)
+{
+	for (const FBenchSeat& S : BenchSeats()) if ((S.At - Pos).Len() < 0.08f) return &S;
+	return nullptr;
+}
+
+bool FNeighborhood::IsSeatTaken(const FBenchSeat& S, int32_t But) const
+{
+	for (const FResident& O : Residents)
+	{
+		if (O.Id == But || O.State == EAgentState::Hidden || O.State == EAgentState::InShop) continue;
+		if ((O.Body.Pos - S.At).Len() < 0.3f) return true;
+		if (O.Doing == EActivity::Park && !O.Body.Path.empty() && (O.Body.Path.back() - S.At).Len() < 0.1f) return true;
+	}
+	return false;
+}
+
 void FNeighborhood::Arrive(FResident& R, const FGameClock& Clock)
 {
 	(void)Clock;
 	R.AtNode = R.GoalNode;
 	switch (R.Doing)
 	{
-	case EActivity::Park: R.State = EAgentState::Sitting; break;
+	case EActivity::Park:
+	{
+		if (const FBenchSeat* On = SeatAt(R.Body.Pos); On && !IsSeatTaken(*On, R.Id)) { R.State = EAgentState::Sitting; R.Body.Pos = On->At; R.Body.Yaw = On->Yaw; break; }
+		const FNavGraph& G = FNavGraph::Get();
+		for (const FBenchSeat& S : BenchSeats())
+			if (G.Find(S.Node) == R.AtNode && !IsSeatTaken(S, R.Id)) { R.State = EAgentState::Walking; R.Body.Go({S.At}); return; } // son iki adım: boş yere geçer, sonra oturur
+		R.State = EAgentState::Standing; // iki yer de dolu: ayakta durur, havaya oturmaz
+		break;
+	}
 	case EActivity::Play:
 	case EActivity::Shrine:
 	case EActivity::Vending:
@@ -436,6 +469,15 @@ void FNeighborhood::Update(float Dt, const FGameClock& Clock, float FootTraffic,
 		C.State = ECatState::Walk;
 		C.Body.Go(std::move(Pts));
 	}
+}
+
+void FNeighborhood::HoldCat(size_t Index, float Seconds)
+{
+	if (Index >= Cats.size()) return;
+	FCat& C = Cats[Index];
+	C.State = ECatState::Sit;
+	C.Timer = std::max(C.Timer, Seconds);
+	C.Body.Stop();
 }
 
 void FNeighborhood::UpdateChats(float Dt, FRng& Rng)

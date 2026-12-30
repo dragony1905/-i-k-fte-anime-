@@ -139,6 +139,45 @@ def run(c, r):
     gait(c, r, RUN)
 
 
+BRISK = dict(WALK, v=1.95, duty=0.55, heel=42, toe=16, off=0.50, kick=22, lift=0.040, carry=0.040, bob=0.017, lean=5.0, drop=3.4, twist=10.0, nod=1.0, ctw=8.0, head=1.5,
+             arm=28, elb=24, elbk=20, wrik=9, ab=13.5, abk=1.2)
+SPRINT = dict(RUN, v=6.60, duty=0.215, cy=0.065, heel=52, off=0.36, kick=66, lift=0.13, carry=0.17, sway=0.006, hy=-0.035, bob=0.026, lean=26.0, drop=2.0, twist=14.0, nod=1.5, ctw=14.0, head=12.0,
+              arm0=-10, arm=50, elb=84, elbk=16, shr=4.5, curl=mixcurl("grip", "fist", .75))
+
+
+@clip("WalkBrisk", 22, True, "tempolu yürüme; yürüme ile koşma arasında")
+def walk_brisk(c, r):
+    gait(c, r, BRISK)
+
+
+@clip("Sprint", 14, True, "tam hızla koşma; hız root_speed_m_s")
+def sprint(c, r):
+    gait(c, r, SPRINT)
+
+
+@clip("PetCat", 120, False, "çömelir, sağ eliyle önündeki kediyi üç kez okşar, kalkar; el 26-94. kareler arasında kedinin sırtında")
+def pet_cat(c, r):
+    b, H = r.base, r.H
+    dn = (0.0, 0.115, -0.540)
+    c.k("hip", [(0, b["hip"]), (10, (0, .060, -.170)), (24, dn), (96, dn), (110, (0, .055, -.160)), (120, b["hip"])])
+    c.k("hipr", [(0, b["hipr"]), (12, (14, 0, 0)), (24, (24, 0, -6)), (96, (24, 0, -6)), (110, (14, 0, 0)), (120, b["hipr"])])
+    c.k("chr", [(0, b["chr"]), (12, (18, 0, 0)), (26, (44, 0, 12)), (48, (47, 0, 14)), (72, (45, 0, 11)), (94, (44, 0, 12)), (108, (16, 0, 0)), (120, b["chr"])], .5)
+    c.k("hdr", [(0, b["hdr"]), (12, (14, 0, 0)), (28, (-16, 5, -4)), (58, (-14, -5, -2)), (90, (-16, 4, -4)), (108, (8, 0, 0)), (120, b["hdr"])])
+    # sol ayak önde ve düz, sağ topuk kalkık: yarım çömelme
+    c.k("ftL", [(0, b["ftL"]), (4, b["ftL"]), (9, (.010, -.060, .035, 14, 0, 6, 0)), (14, (.014, -.110, 0, 0, 0, 7, 0)), (104, (.014, -.110, 0, 0, 0, 7, 0)), (109, (.010, -.060, .030, 12, 0, 6, 0)), (115, b["ftL"]), (120, b["ftL"])])
+    c.k("ftR", [(0, b["ftR"]), (9, (0, .006, 0, 8, 0, -5, 0)), (25, (-.004, .025, 0, 42, 0, -5, 0)), (96, (-.004, .025, 0, 42, 0, -5, 0)), (110, (0, .010, 0, 10, 0, -5, 0)), (118, b["ftR"]), (120, b["ftR"])])
+    # sol el dizde, sağ el kedinin sırtında baştan kuyruğa gider
+    knee = H("Left", (.125, -.262, .440), (-.10, -.92, -.35), (-.05, .30, -.95), "palm", (.85, .30, -.20), 0, "soft")
+    c.hand("Left", [(0, r.relaxL), (14, H("Left", (.190, -.120, .600), (-.05, -.70, -.70), (-.30, .20, -.93), "palm", (.80, .45, -.10), 0, "soft")), (25, knee), (96, knee), (108, H("Left", (.200, -.070, .640), (-.05, -.55, -.80), (-.40, .10, -.90), "palm", (.80, .50, -.10), 0, "soft")), (120, r.relaxL)])
+
+    def over(x, y, z=.285):
+        return H("Right", (x, y, z), (.30, -.90, -.10), (.02, -.08, -.99), "palm", (-.75, .45, .20), 0, "soft")
+    a0, a1, up = over(-.07, -.410, .300), over(-.16, -.345, .292), over(-.11, -.385, .335)
+    c.hand("Right", [(0, r.relaxR), (13, H("Right", (-.170, -.280, .560), (.05, -.85, -.50), (.20, -.30, -.90), "palm", (-.80, .40, .10), 0, "soft")), (26, a0), (42, a1), (49, up), (54, a0), (68, a1), (74, up), (79, a0), (94, a1), (106, H("Right", (-.190, -.200, .610), (.02, -.75, -.62), (.35, -.20, -.90), "palm", (-.80, .45, .05), 0, "soft")), (120, r.relaxR)])
+    c.breathe()
+    c.events = dict(hand_on=26, hand_off=94)
+
+
 # ------------------------------------------------------------------ zıplama
 AIR_L = (0.0, -0.10, 0.10, 22, 0, 4, 8)      # havada: sol bacak öne kıvrık, sağ bacak geride
 AIR_R = (0.0, 0.10, 0.045, 34, 0, -4, 14)

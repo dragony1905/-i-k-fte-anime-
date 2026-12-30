@@ -27,7 +27,9 @@ public:
 
 	void MoveInput(FVector2D Axis);
 	void LookInput(FVector2D Degrees);
-	void SetRunning(bool bInRun) { bRun = bInRun; }
+	void SetRunning(bool bInRun) { bRun = bInRun; }     // yürüme ya da koşma
+	void SetSprint(bool bInSprint) { bSprint = bInSprint; } // basılı tutulduğu sürece depar
+	bool IsSprinting() const { return bSprint && StanceNow == EKofteStance::Free; }
 	void TryJump();
 	void Zoom(float Steps) { ArmWanted = FMath::Clamp(ArmWanted + Steps * 30.0f, 130.0f, 420.0f); }
 
@@ -37,6 +39,10 @@ public:
 	void Stand();
 	void Work(const FVector& Root, float PlanYaw);  // tezgâh başına geç
 	void UsePhone(bool bOn);
+	void StopGlide();                               // yarım kalan yer değiştirmeyi bırakır, çarpışmayı açar
+	void PetCat(const FVector& Cat);                // kedinin yanına çömelip sırtını okşar; kedi oyuncuya yan durur
+	bool IsPetting() const { return PetLeft > 0.0f; }
+	FVector PalmLocation() const;                   // sağ avuç (test: el kediye değiyor mu)
 	EKofteStance Stance() const { return StanceNow; }
 
 	void Gesture(FName Clip) ;                       // Interact, Serve, Bow, Wave, CashRegister...
@@ -48,8 +54,10 @@ public:
 	UCameraComponent* GetCamera() const { return Camera; }
 
 	// Blueprint'te (BP_Oyuncu) derlemeden değiştirilebilen ayarlar, cm ve sn
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Kofte") float WalkSpeed = 175.0f;
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Kofte") float RunSpeed = 420.0f;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Kofte") float WalkSpeed = 215.0f;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Kofte") float RunSpeed = 430.0f;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Kofte") float SprintSpeed = 680.0f;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Kofte") float IndoorSpeed = 215.0f;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Kofte") float CarryWalkSpeed = 165.0f;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Kofte") float CarryRunSpeed = 235.0f;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Kofte") float IndoorCameraDistance = 205.0f;
@@ -67,7 +75,13 @@ private:
 	UPROPERTY(Transient) FKofteFaceRig FaceRig;
 	void ShowHead(bool bShow);
 	EKofteStance StanceNow = EKofteStance::Free;
-	bool bFirst = false, bRun = false, bHeadHidden = false;
+	void Glide(const FVector& To, float Seconds, float Yaw); // çarpışma kapalıyken yumuşakça yerine geçer
+	void UpdateCloth(float Dt);
+	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> Cloth;
+	FVector ClothNow = FVector::ZeroVector, ClothVel = FVector::ZeroVector, BodyVel = FVector::ZeroVector, BodyAt = FVector::ZeroVector;
+	FVector GlideFrom = FVector::ZeroVector, GlideTo = FVector::ZeroVector, SatFrom = FVector::ZeroVector;
+	float GlideLeft = 0.0f, GlideTime = 0.0f, GlideYawFrom = 0.0f, GlideYaw = 0.0f, PetLeft = 0.0f, Pace = 215.0f;
+	bool bFirst = false, bRun = false, bSprint = false, bHeadHidden = false;
 	float ArmWanted = 270.0f, LookLeft = 0.0f, TrayTimer = 0.0f, StandLock = 0.0f, IdleFor = 0.0f;
 	int32 LastSteps = 0;
 	uint32 TrayHash = 0;
