@@ -23,12 +23,15 @@
 #include "HAL/FileManager.h"
 #include "HAL/PlatformMisc.h"
 #include "Kismet/GameplayStatics.h"
+#include "MaterialShared.h"
+#include "Materials/MaterialInterface.h"
 #include "Misc/CommandLine.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Parse.h"
 #include "Misc/Paths.h"
 #include "RHIStats.h"
 #include "TextureResource.h"
+#include "UObject/UObjectIterator.h"
 #include "UnrealClient.h"
 #if WITH_EDITOR
 #include "AssetCompilingManager.h"
@@ -357,7 +360,22 @@ void AKofteSmoke::Tick(float Dt)
 		PC->SetMode(EKofteMode::Menu);
 		Next(40);
 	}
-	else if (Step == 1) { Shoot(TEXT("ana_menu")); Next(4); }
+	else if (Step == 1)
+	{
+		Shoot(TEXT("ana_menu"));
+		// Derlenemeyen malzeme oyunu durdurmaz, sessizce damalı varsayılana düşer
+		TArray<FString> Broken;
+		int32 Seen = 0;
+		for (TObjectIterator<UMaterialInterface> It; It; ++It)
+		{
+			if (!It->GetPathName().StartsWith(TEXT("/Game/Kofte/"))) continue;
+			const FMaterialResource* R = It->GetMaterialResource(GMaxRHIShaderPlatform);
+			++Seen;
+			if (!R || !R->GetGameThreadShaderMap()) Broken.Add(It->GetName());
+		}
+		Check(TEXT("malzemeler"), Seen > 10 && Broken.Num() == 0, Broken.Num() ? FString::Printf(TEXT("derlenmeyen %d: %s"), Broken.Num(), *FString::Join(Broken, TEXT(", ")).Left(300)) : FString::FromInt(Seen) + TEXT(" malzeme derli"));
+		Next(4);
+	}
 	else if (Step == 2)
 	{
 		PC->StartNew(false);

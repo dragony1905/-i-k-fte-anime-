@@ -47,5 +47,6 @@ namespace KofteImport
 {
 UPackage* NewPackage(const TCHAR* Folder, const FString& Name);
 class UTexture2D* Texture(const FString& Name);           // /Game/Kofte/Textures altından
+void Problem(const FString& Text);                        // aktarım hatalı sayılır, sonuç yayına çıkmaz
 inline const TCHAR* Merged(bool bTwoSided) { return bTwoSided ? TEXT("M_Birlesik_Iki") : TEXT("M_Birlesik"); }
 }

@@ -46,11 +46,19 @@ struct FGraph
 
 	template <class T> T* Node() { return Cast<T>(ULib::CreateMaterialExpression(M, T::StaticClass(), -1200, 90 * Row++)); }
 
+	// Dokusu eksik malzeme derlenmez ve oyunda damalı varsayılana düşer: aktarım burada durur
+	static UTexture2D* Load(const TCHAR* Default)
+	{
+		UTexture2D* T = KofteImport::Texture(Default);
+		if (!T) KofteImport::Problem(FString::Printf(TEXT("Malzemenin istediği doku yok: %s"), Default));
+		return T;
+	}
+
 	UMaterialExpressionTextureSampleParameter2D* Tex(const TCHAR* Name, const TCHAR* Default, UMaterialExpression* Uv = nullptr)
 	{
 		auto* E = Node<UMaterialExpressionTextureSampleParameter2D>();
 		E->ParameterName = Name;
-		E->Texture = KofteImport::Texture(Default);
+		E->Texture = Load(Default);
 		E->AutoSetSampleType(); // örnekleyici türü dokunun sıkıştırmasına uyar
 		if (Uv) E->Coordinates.Connect(0, Uv);
 		return E;
@@ -59,7 +67,7 @@ struct FGraph
 	{
 		auto* E = Node<UMaterialExpressionTextureObjectParameter>();
 		E->ParameterName = Name;
-		E->Texture = KofteImport::Texture(Default);
+		E->Texture = Load(Default);
 		E->AutoSetSampleType();
 		return E;
 	}
@@ -406,7 +414,7 @@ float ro_ = 0.05;
 float3 f0_ = float3(0.04, 0.04, 0.04);
 )") + FString(ReflectCode) + StreetCode + TEXT(R"(
 float veil_ = saturate(Opacity + f * 0.55 * rin_);              // camın kendi rengi
-Glow = refl_ * 0.55 + far_col_ * 1.7;                           // dışarıda camın iki yüzü de yansıtır
+Glow = min(refl_ * 0.55, 0.30) + far_col_ * 1.7;                // lamba camda bembeyaz bir top gibi durmasın; dışarıda camın iki yüzü de yansıtır
 Spec = SpecK * (1.0 - hide_);
 Alpha = saturate(1.0 - (1.0 - veil_) * (1.0 - brdf_.g));
 return c * veil_;)"), CMOT_Float3, {{"Zenith", G.World(TEXT("Zenith"))}, {"Night", G.World(TEXT("Night"))}, {"Expo", G.World(TEXT("Expo"))}, {"Vol", G.World(TEXT("Vol"))}, {"SunDr", G.World(TEXT("SunDir"))}, {"SpecK", G.Scalar(TEXT("Specular"), 0.8f)}, {"Mirror", G.Object(TEXT("Mirror"), TEXT("T_StreetMirror"))}, {"BC", Bc}, {"VC", Vc}, {"Base", Base}, {"UseVc", UseVc}, {"WP", Wp}, {"Cam", G.Node<UMaterialExpressionCameraPositionWS>()}, {"WN", G.Node<UMaterialExpressionVertexNormalWS>()}, {"Opacity", G.Scalar(TEXT("Opacity"), 0.16f)}, {"Room", G.World(TEXT("Room"))}, {"Horizon", G.World(TEXT("Horizon"))}, {"SunCol", G.World(TEXT("SunColor"))}},

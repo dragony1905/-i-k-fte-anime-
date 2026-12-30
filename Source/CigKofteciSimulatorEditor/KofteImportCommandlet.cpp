@@ -62,6 +62,8 @@ int32 Errors = 0, Saved = 0;
 // -Yalniz=malzeme,dizi,hacim,model,T_Ad,SM_Ad,karakter,ses,harita: yalnızca sayılanlar yenilenir (geliştirirken dakikalar kazandırır)
 TSet<FString> Only;
 bool Want(const TCHAR* Group, const FString& Name = FString()) { return Only.Num() == 0 || Only.Contains(Group) || (!Name.IsEmpty() && Only.Contains(Name)); }
+// Kısmi aktarımda da yeni eklenen dosya atlanmaz: hiç aktarılmamış doku ya da model her zaman alınır
+bool Fresh(const TCHAR* Folder, const FString& Name) { return !FPackageName::DoesPackageExist(FString::Printf(TEXT("/Game/Kofte/%s/%s"), Folder, *Name)); }
 
 void Fail(const FString& Text) { ++Errors; UE_LOG(LogKofteImport, Error, TEXT("%s"), *Text); }
 
@@ -120,7 +122,7 @@ void Textures(const FString& Raw)
 	for (const FString& File : List)
 	{
 		const FString Name = FPaths::GetBaseFilename(File);
-		if (!Name.StartsWith(TEXT("T_")) || !Want(TEXT("doku"), Name)) continue;
+		if (!Name.StartsWith(TEXT("T_")) || !(Want(TEXT("doku"), Name) || Fresh(TEXT("Textures"), Name))) continue;
 		UTextureFactory* F = NewObject<UTextureFactory>();
 		F->SuppressImportOverwriteDialog();
 		UTexture2D* T = Import<UTexture2D>(F, TEXT("Textures"), Name, File);
@@ -265,7 +267,7 @@ void Meshes(const FString& Raw, FKofteMaterials& Mats)
 	for (const FString& File : List)
 	{
 		const FString Name = FPaths::GetBaseFilename(File);
-		if (!Want(TEXT("model"), Name)) continue;
+		if (!(Want(TEXT("model"), Name) || Fresh(TEXT("Meshes"), Name))) continue;
 		UFbxFactory* F = Fbx(FBXIT_StaticMesh, nullptr);
 		UFbxStaticMeshImportData* D = F->ImportUI->StaticMeshImportData;
 		D->bCombineMeshes = true;
@@ -460,6 +462,8 @@ void Map()
 	UE_LOG(LogKofteImport, Display, TEXT("Harita: /Game/Kofte/Maps/Mahalle"));
 }
 } // namespace
+
+void KofteImport::Problem(const FString& Text) { Fail(Text); }
 
 UKofteImportCommandlet::UKofteImportCommandlet()
 {
