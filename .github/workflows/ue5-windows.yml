@@ -1,0 +1,48 @@
+name: UE5 Windows
+
+# Oyunun Windows sürümünün motor parçalarını (Win64, Shipping) 8 ücretsiz Windows makinesinde derler; çıktılar yalnızca Actions önbelleğine gider. (deneme 1)
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/ue5-windows.yml']
+
+permissions:
+  contents: read
+concurrency:
+  group: ue5-windows
+  cancel-in-progress: true
+env:
+  SURUM: p1
+  PYTHONUTF8: '1'
+
+jobs:
+  derle:
+    runs-on: windows-2022
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        parca: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v5
+      - name: Önbellekte var mı
+        id: var
+        uses: actions/cache/restore@v4
+        with:
+          path: C:/tmp/parca/hedef-${{ matrix.parca }}.tar
+          key: "ue59-win-${{ env.SURUM }}-${{ matrix.parca }}"
+          lookup-only: true
+      - name: Unreal'ı hazırla
+        if: steps.var.outputs.cache-hit != 'true'
+        run: python Tools/UE/ci/win.py hazirla
+      - name: Derle
+        if: steps.var.outputs.cache-hit != 'true'
+        run: |
+          mkdir C:/tmp/parca -Force
+          python Tools/UE/ci/win.py parca ${{ matrix.parca }} 8 C:/tmp/parca/hedef-${{ matrix.parca }}.tar
+      - name: Önbelleğe koy
+        if: steps.var.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: C:/tmp/parca/hedef-${{ matrix.parca }}.tar
+          key: "ue59-win-${{ env.SURUM }}-${{ matrix.parca }}"

@@ -5,8 +5,9 @@ for f in glob.glob(UE + "/Engine/**/*.[Bb]uild.cs", recursive=True):
     ad = os.path.basename(f)[:-9]; gercek[ad.lower()] = ad
     m = re.search(r'ShortName\s*=\s*"([^"]+)"', open(f, encoding="utf-8-sig", errors="replace").read())
     if m: kisa[m[1].lower()].add(ad)
-son = set()
-for l in open("/tmp/ubt_eksik.txt") if os.path.exists("/tmp/ubt_eksik.txt") else []:
+son, L = set(), os.environ.get("KOFTE_EKSIK", "/tmp/ubt_eksik.txt")
+for l in open(L) if os.path.exists(L) else []:
+    l = l.replace("\\", "/")
     if ".Project." in l or ".o" not in l: continue
     m = re.search(r"/(?:Development|Shipping)/(\w+)/(?:(\w+)/)?", l)
     for ad in filter(None, (m and m[1], m and m[2])):

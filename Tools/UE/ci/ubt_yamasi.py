@@ -14,9 +14,9 @@ YARD = YARD_YER + f'''\t\t// KOFTE CI: başka makinede derlenmiş motor modülü
 \t\tprivate static bool KofteMotorCiktisi(LinkedAction A)
 \t\t{{
 \t\t\treturn {ORT} == "1" && A.ActionType == ActionType.Compile && A.ProducedItems.Any()
-\t\t\t\t&& A.ProducedItems.All(x => x.Location.FullName.Contains("/Intermediate/Build/", StringComparison.Ordinal)
-\t\t\t\t\t&& !x.Location.FullName.Contains("/KofteCore/", StringComparison.Ordinal)
-\t\t\t\t\t&& !System.Text.RegularExpressions.Regex.IsMatch(x.Location.FullName, "/(Development|Shipping)/(CigKofteciSimulator|CigKofteciSimulatorEditor)/"));
+\t\t\t\t&& A.ProducedItems.All(x => x.Location.FullName.Replace('\\\\', '/').Contains("/Intermediate/Build/", StringComparison.Ordinal)
+\t\t\t\t\t&& !x.Location.FullName.Replace('\\\\', '/').Contains("/KofteCore/", StringComparison.Ordinal)
+\t\t\t\t\t&& !System.Text.RegularExpressions.Regex.IsMatch(x.Location.FullName.Replace('\\\\', '/'), "/(Development|Shipping)/(CigKofteciSimulator|CigKofteciSimulatorEditor)/"));
 \t\t}}
 
 '''
@@ -30,7 +30,7 @@ d = '''\t\t\tif (KofteMotorCiktisi(RootAction))
 \t\t\t\tstring Eksik = String.Join(" ", RootAction.ProducedItems.Where(x => !x.Exists || x.Length == 0).Select(x => x.Location.FullName));
 \t\t\t\tlock (OutdatedActionDictionary)
 \t\t\t\t{
-\t\t\t\t\tFile.AppendAllText("/tmp/ubt_eksik.txt", Eksik + "\\n");
+\t\t\t\t\tFile.AppendAllText(System.Environment.GetEnvironmentVariable("KOFTE_EKSIK") ?? "/tmp/ubt_eksik.txt", Eksik + "\\n");
 \t\t\t\t}
 \t\t\t}
 

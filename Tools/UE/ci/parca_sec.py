@@ -1,7 +1,7 @@
 """Derleme eylemlerini N makineye dengeli böler ve i. makinenin modüllerini "A+B+C" olarak yazar.
 Girdi: UnrealBuildTool -WriteOutdatedActions çıktısı. Her makine aynı listeyi üretir, bu yüzden ayrı bir plan işi gerekmez."""
 import collections, glob, json, os, re, sys
-d = json.load(open(sys.argv[1], encoding="utf-8-sig"))
+d = json.loads(open(sys.argv[1], encoding="utf-8-sig").read().replace("\\\\", "/"))
 i, n = int(sys.argv[2]), int(sys.argv[3])
 AGIR = {"Engine": 1.5, "UnrealEd": 1.6, "Renderer": 1.8, "Chaos": 1.2, "CoreUObject": 1.2}
 yuk = collections.Counter()
