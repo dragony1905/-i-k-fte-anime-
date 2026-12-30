@@ -467,13 +467,13 @@ def shirt():
     clip = lambda Q: (VNECK(Q[..., 2]) - np.abs(Q[..., 0])) * np.where(Q[..., 2] > 1.3045, 1, 0) - 1e-5  # noqa: E731
     out.append(sheet("Gomlek", S, un, vn, ch, W=W, clip=clip))
     # düğme
-    c, n = front(SHIRT, np.array([0.0]), np.array([1.2935]))
+    c, n = front(SHIRT, np.array([0.0]), np.array([1.2835]))
     b = button(c[0] + n[0] * .0014, n[0], .0052, .0024)
     b.W = W(b.V)
     out.append(b)
     # yaka yaprağı: katlama çizgisi F, dış kenar E
     Fp = [(0, .0420, 1.3800), (.0205, .0375, 1.3805), (.0345, .0170, 1.3810), (.0360, -.0070, 1.3770), (.0305, -.0265, 1.3630), (.0225, -.0390, 1.3450), (.0140, -.0480, 1.3265)]
-    Ep = [(0, .0560, 1.3500), (.0290, .0500, 1.3490), (.0480, .0240, 1.3470), (.0545, -.0060, 1.3410), (.0545, -.0280, 1.3270), (.0520, -.0420, 1.3130), (.0485, -.0530, 1.2985)]
+    Ep = [(0, .0560, 1.3500), (.0290, .0500, 1.3490), (.0480, .0240, 1.3470), (.0545, -.0060, 1.3410), (.0545, -.0280, 1.3230), (.0525, -.0430, 1.3060), (.0495, -.0560, 1.2885)]
     F_, E_ = curve(Fp, 40), curve(Ep, 40)
     t = np.linspace(0, 1, 12)[:, None, None]
     g = F_[None] * (1 - t) + E_[None] * t
@@ -489,8 +489,8 @@ def shirt():
     W2 = lambda V, *_: collar_w(V)  # noqa: E731
     leaf = sheet("GYaka_L", S2, un, vn, ch2, W=W2, hem={"v1": (.0020, .010), "u1": (.0020, .006)})
     # yakanın iç yüzü (ense içi)
-    I0 = curve([(0, .0380, 1.3780), (.0190, .0335, 1.3785), (.0310, .0150, 1.3790), (.0325, -.0070, 1.3750), (.0275, -.0250, 1.3610), (.0200, -.0370, 1.3430), (.0120, -.0465, 1.3245)], 24)
-    I1 = I0 * [.97, .97, 1] + [0, 0, -.045]
+    I0 = curve([(0, .0410, 1.3796), (.0199, .0365, 1.3801), (.0336, .0165, 1.3806), (.0351, -.0070, 1.3766), (.0297, -.0259, 1.3626), (.0218, -.0382, 1.3446), (.0134, -.0472, 1.3261)], 24)      # katlama çizgisine bitişik: arada boşluk kalmaz
+    I1 = I0 * [.93, .93, 1] + [0, 0, -.045]
     dn = -unit(I0 * [1, 1, 0])
     lc = Chart("gomlek_ic", "Outfit", .10, .03, P.flat("#CFC6CC", .85), k=.5)
     ic = strip("GYakaIc_L", I0, I1, dn, [(-.06, -.0012), (0, .0008), (.4, .0004), (1, 0)], lc, W2)
@@ -546,7 +546,9 @@ def bib():
     uu = np.linspace(-1, 1, 49)
     X = uu[None, :] * BIB_X(zz)[:, None]
     Z = zz[:, None] - .0035 * (uu[None, :] ** 2) * ss((zz[:, None] - 1.24) / .04)
-    g, _ = front(APR, X, Z)
+    q = H.unlift(np.stack(np.broadcast_arrays(X, 0 * Z, Z), -1))
+    g, _ = front(APR, q[..., 0], q[..., 2])
+    g[..., 2] = Z
     # göğüsten kuşağa asılı kumaş: içbükeyliği azalt
     y = g[..., 1]
     k = np.exp(-((zz - 1.142) / .026) ** 2)
@@ -566,7 +568,7 @@ def bib():
     S.disp = stroke_field(st, (.185, .205))
     ch = Chart("onluk_ust", "Outfit", .195, .205, P.bib)
     ch.info = dict(L=S.lengths(u0=.5), S=S)
-    W = lambda V, *_: torso_w(V, limb_mix=False, clav=.25)  # noqa: E731
+    W = lambda V, *_: rigid_torso(V)  # noqa: E731
     a = sheet("OnlukUst", S, np.linspace(0, 1, 25), np.linspace(0, 1, 18), ch, W=W, hem={"v1": (.0034, .020), "u0": (.0034, .016), "u1": (.0034, .016)})
     return [a], S
 
@@ -642,18 +644,19 @@ def rivets(Sb):
 
 
 def rigid_torso(V):
-    return torso_w(V, limb_mix=False, clav=.25)
+    """Yükseltilmiş konumdaki önlük parçaları: ağırlık, altındaki kumaşınkiyle aynı kalsın."""
+    return torso_w(H.unlift(V), limb_mix=False, clav=.25)
 
 
 def straps(Sb):
     """Önlük askısı: göğüs köşesinden ense altına, yaka şeridinin üstünde."""
-    zz = np.linspace(1.272, 1.322, 8)
-    cx = np.interp(zz, [1.272, 1.322], [.0790, .0640])
+    zz = np.linspace(1.262, 1.322, 9)
+    cx = np.interp(zz, [1.262, 1.322], [.0790, .0640])
     f = HAPPI.grow(.0075)
     a, n = front(f, cx, zz)
     pt = np.concatenate([a, [(.0590, -.0130, 1.3460), (.0535, .0090, 1.3560), (.0430, .0330, 1.3560), (.0230, .0520, 1.3520), (0, .0590, 1.3500)]])
     nr = np.concatenate([n, unit(np.array([(.75, -.35, .55), (.85, .10, .5), (.70, .55, .45), (.35, .85, .4), (0, .92, .38)]))])
-    q = curve(pt, 26)
+    q = curve(H.lift(pt), 26)
     k = np.linspace(0, len(pt) - 1, 26)
     up = np.stack([np.interp(k, np.arange(len(pt)), nr[:, i]) for i in range(3)], 1)
     ch = Chart("aski", "Outfit", .05, .16, P.strap)
@@ -792,6 +795,6 @@ def skirt():
 
 def build():
     """Bütün kıyafet parçaları."""
-    out = happi()[0] + sleeves()[0] + band() + shirt()
+    out = [H.lift_part(p) for p in happi()[0] + sleeves()[0] + band() + shirt()]
     b, S = bib()
     return out + b + rivets(S) + straps(S) + lower()[0] + belt() + skirt()

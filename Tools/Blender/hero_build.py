@@ -20,7 +20,7 @@ import numpy as np  # noqa: E402
 
 TEX = os.environ.get("HERO_DOKU", C.TEXC)          # denemelerde başka klasöre yazılabilir
 SIZE = dict(Body=2048, Outfit=2048, Hair=2048)
-BG = dict(Body="#F3C6AE", Outfit="#7A1A20", Hair="#4A2A22")
+BG = dict(Body="#F4C2B0", Outfit="#7A1A20", Hair="#4A2A22")
 # birden çok yerde kullanılan alanlar: tek bir yerin gölgesi hepsine basılmasın
 SHARED = ("etek", "etek_ic", "dugme", "percin", "sac0", "sac1", "sac2", "sac3", "sac4", "sac5", "sac6", "sac7", "sac_ic", "fiyonk", "kurdele", "aski")
 _P = {}

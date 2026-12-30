@@ -120,6 +120,45 @@ class Part:
         return self
 
 
+# ------------------------------------------------------------------ omuz ve yaka yükseltmesi
+# Paftanın ön görünüşünde yaka ve omuz çizgisi, paylaşılan iskeletin omuzundan ~2-3 cm yukarıdadır. İskelet ve ağırlıklar
+# değişmez; yalnız kumaş ve göğüs üstü ten yükselir (boyun kısalır).
+_LIFT = pch([(1.190, 0.0), (1.225, .0035), (1.262, .0140), (1.300, .0265), (1.325, .0310), (1.340, .0290), (1.3715, .0180), (1.385, .0175), (1.460, .0175)])
+
+
+def lift_f(x, z):
+    return _LIFT(z) * (1 - ss((np.abs(x) - .118) / .094))
+
+
+def lift(V):
+    V = np.array(V, float)
+    V[..., 2] += lift_f(V[..., 0], V[..., 2])
+    return V
+
+
+def unlift(V):
+    """Yükseltilmiş noktadan özgün noktaya."""
+    V = np.array(V, float)
+    x, z1 = V[..., 0], V[..., 2].copy()
+    z = z1.copy()
+    for _ in range(24):
+        z = z1 - lift_f(x, z)
+    V[..., 2] = z
+    return V
+
+
+def lift_part(p):
+    """Parçayı yükseltir; normaller eğilmeye göre düzeltilir, ağırlıklar aynı kalır."""
+    x, z = p.V[:, 0], p.V[:, 2]
+    e = 1e-4
+    fx = (lift_f(x + e, z) - lift_f(x - e, z)) / (2 * e)
+    fz = (lift_f(x, z + e) - lift_f(x, z - e)) / (2 * e)
+    n = p.N[:, 2] / (1 + fz)
+    p.N = unit(np.stack([p.N[:, 0] - fx * n, p.N[:, 1], n], 1))
+    p.V = lift(p.V)
+    return p
+
+
 MIRROR = np.array([BI[n.replace("Left", "#").replace("Right", "Left").replace("#", "Right")] for n in NAMES])
 
 

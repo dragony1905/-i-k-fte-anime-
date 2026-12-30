@@ -35,8 +35,8 @@ def rgb(h):
     return np.array([int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)])
 
 
-COL = dict(skin="#F3C6AE", skin_sh="#D8917C", lash="#2A1517", lash_red="#7C3A33", crease="#A8604F", white="#FBF6F6", white_sh="#CFC2CE",
-           ring="#2E1514", iris0="#40252A", iris1="#6A3A2A", iris2="#A8683C", iris3="#E0A163", pupil="#210D0E", brow="#4A2A27",
+COL = dict(skin="#F4C2B0", skin_sh="#D98C7B", lash="#2A1517", lash_red="#7C3A33", crease="#A8604F", white="#FBF6F6", white_sh="#CFC2CE",
+           ring="#2E1514", iris0="#38201F", iris1="#6C382C", iris2="#AC6A50", iris3="#E2A07E", pupil="#210D0E", brow="#3B1E1D",
            blush="#EA8377", nose="#B9604F", mouth_dark="#451016", mouth_in="#B4474B", tongue="#E27C7B", tongue_hi="#F0A09B", mouth_line="#5E2022",
            lip="#E79C8C", teeth="#FFFDFB")
 
@@ -48,8 +48,8 @@ SPIKES = [((9.6, 15.6), (13.0, 19.0), 1.7), ((14.8, 13.4), (18.8, 16.6), 1.8), (
 CREASE = [(-13.4, 14.4), (-9.8, 17.4), (-4.4, 19.6), (2.6, 20.4), (9.0, 19.4), (14.0, 17.0)]
 LOWER = [(17.4, -5.4), (12.9, -9.3), (6.2, -12.0), (-1.1, -12.6), (-7.4, -11.0)]
 LOWSPK = [((15.2, -7.4), (17.2, -8.9)), ((11.4, -10.1), (12.9, -11.9)), ((7.2, -11.9), (8.0, -13.6))]
-BROW_T = [(-16.6, 31.6), (-14.6, 33.5), (-10.6, 35.2), (-3.4, 36.1), (3.8, 35.6), (12.3, 33.3), (20.2, 29.2), (25.6, 24.8)]
-BROW_B = [(25.6, 24.8), (20.2, 28.0), (12.3, 31.6), (3.8, 33.3), (-3.4, 33.2), (-10.6, 31.9), (-15.4, 30.4), (-16.6, 31.6)]
+BROW_T = [(-17.0, 30.9), (-15.0, 33.4), (-10.8, 35.4), (-3.4, 36.4), (3.8, 35.9), (12.3, 33.5), (20.2, 29.3), (25.6, 24.8)]
+BROW_B = [(25.6, 24.8), (20.2, 27.6), (12.3, 30.8), (3.8, 32.2), (-3.4, 31.9), (-10.6, 30.6), (-15.6, 29.6), (-17.0, 30.9)]
 
 EXPR = {
     "Default": dict(mouth="open"),
@@ -188,8 +188,8 @@ class Face:
         over(im, np.exp(-((x / 9.0) ** 2 + ((z - 1420.5) / 2.6) ** 2)), c["skin_sh"], .16)
         # allık
         for s in (1, -1):
-            g = np.exp(-((np.abs(s * x - 49.5) / 16.5) ** 2.3 + (np.abs(z - 1467.0) / 10.5) ** 2.3) * 1.1)
-            over(im, g, c["blush"], .56 * blush)
+            g = np.exp(-((np.abs(s * x - 43.0) / 18.5) ** 2.2 + (np.abs(z - 1467.0) / 11.5) ** 2.2) * 1.1)
+            over(im, g, c["blush"], .62 * blush)
         # burun: gölge, parıltı, delik çizgisi
         over(im, np.exp(-(((x - 0) / 4.6) ** 2 + ((z - 1460.5) / 2.4) ** 2)), c["skin_sh"], .30)
         over(im, np.exp(-(((x + .0) / 5.5) ** 2 + ((z - 1470) / 9.0) ** 2)), "#FBDCC8", .35)
@@ -214,7 +214,7 @@ class Face:
         aa = 1.2 / (PXM / 1000 * rx)
         A = np.clip((1 - r) / aa + .5, 0, 1)
         t = np.clip(.5 - .5 * dz / .92, 0, 1)            # 0 üst, 1 alt
-        stops = [(0, c["iris0"]), (.34, "#54302B"), (.56, c["iris1"]), (.76, c["iris2"]), (.93, c["iris3"]), (1, "#CF8E55")]
+        stops = [(0, c["iris0"]), (.34, "#4E2824"), (.56, c["iris1"]), (.76, c["iris2"]), (.93, c["iris3"]), (1, "#CC8767")]
         T_ = np.array([s for s, _ in stops])
         K = np.array([rgb(h) for _, h in stops])
         col = np.stack([np.interp(t, T_, K[:, i]) for i in range(3)], 2).astype(np.float32)
@@ -222,13 +222,13 @@ class Face:
         # ışınsal lifler
         fib = .5 + .5 * np.sin(ang * 26 + 1.3 * np.sin(ang * 9 + side))
         ring = np.exp(-((r - .66) / .20) ** 2)
-        over(col, fib * ring * np.clip(t * 1.6 - .5, 0, 1), "#F2BE82", .30)
+        over(col, fib * ring * np.clip(t * 1.6 - .5, 0, 1), "#F2BD9A", .30)
         over(col, (1 - fib) * ring * np.clip(t * 1.4 - .2, 0, 1), "#5A2D1E", .28)
         # altta hilal ışık
         cres = np.clip((np.sqrt((dx * 1.02) ** 2 + ((dz + .10) * 1.02) ** 2) - .60) / .12, 0, 1) * np.clip((-dz - .22) / .35, 0, 1) * np.clip((.90 - r) / .08, 0, 1)
-        over(col, cv2.GaussianBlur(cres.astype(np.float32), (0, 0), 5), "#F6C48A", .62)
+        over(col, cv2.GaussianBlur(cres.astype(np.float32), (0, 0), 5), "#F7C8A6", .60)
         # göz bebeği
-        pr = np.sqrt((dx / .345) ** 2 + ((dz - .03) / .43) ** 2)
+        pr = np.sqrt((dx / .285) ** 2 + ((dz - .02) / .37) ** 2)
         over(col, np.clip((1.22 - pr) / .30, 0, 1), "#4A211C", .85)
         over(col, np.clip((1.0 - pr) / .07 + .5, 0, 1), c["pupil"], 1.0)
         # dış halka

@@ -8,7 +8,7 @@ import numpy as np
 ss = H.ss
 
 # tasarım paftasından renkler (ışıksız taban rengi, sRGB)
-C = dict(skin="#F3C6AE", skin_sh="#D8917C", skin_lit="#FBDCC8", blush="#EB8E82", nail="#F2B3A6",
+C = dict(skin="#F4C2B0", skin_sh="#D98C7B", skin_lit="#FBDACA", blush="#EB8E82", nail="#F2B3A6",
          red="#C5212C", red_sh="#8A1420", red_hi="#DC3B40", red_in="#7A121B",
          gold="#E0AC6A", gold_sh="#AE7A42", gold_hi="#F5D49A",
          black="#2B272A", black_sh="#171416", black_hi="#443D40",
@@ -269,7 +269,7 @@ def happi(p):
     Pg = S.base(ug[None, :], vg[:, None])[0].astype(np.float32)
     Pw = H.cv2.remap(Pg, (p.u * 419).astype(np.float32), (np.clip(v, 0, 1) * 379).astype(np.float32), H.cv2.INTER_CUBIC)
     XB = np.where(Pw[..., 1] > 0, -Pw[..., 0], 1.0)           # arkadan bakınca sağa doğru
-    YB = np.where(Pw[..., 1] > 0, Pw[..., 2], 0.0)
+    YB = np.where(Pw[..., 1] > 0, Pw[..., 2] + H.lift_f(Pw[..., 0], Pw[..., 2]), 0.0)     # yükseltilmiş kumaştaki gerçek yer: amblem esnemesin
     XB, YB = np.clip(XB, -.13, .13), np.clip(YB, 1.05, 1.34)
     ey = 1.1975
     Rx, Ry = .0850, .0895
@@ -589,11 +589,14 @@ def neck(p):
     z = 1.240 + .200 * p.v
     p.fill(C["skin"], .60)
     x = np.sin(th) * .0300
-    f = np.cos(th) > 0
+    f = ss((np.cos(th) + .30) / .75)                        # gölge boynun yanında yumuşakça söner
     zb = 1.3830 + .72 * np.abs(x)
+    zu = z
+    z = H.lift(np.stack([x, 0 * x, z], -1))[..., 2]              # çene gölgesi yükseltilmiş boyundaki yerine göre
     p.over(ss((z - zb) / .0022 + .5) * f * .86, C["skin_sh"])
     p.over(ss((z - zb - .010) / .03) * f * .30, "#B86B5C")
-    p.over(ss((z - 1.365) / .05) * ~f * .42, C["skin_sh"])
+    p.over(ss((z - 1.378) / .05) * (1 - f) * .42, C["skin_sh"])
+    z = zu
     p.over(np.exp(-((np.abs(th) - 1.45) / .35) ** 2) * .20, C["skin_sh"])
     for s in (1, -1):
         zc = 1.3030 + .012 * ss((s * th - .20) / 1.0)
@@ -678,15 +681,15 @@ def hair(i):
         z = _zigzag(p, 200 + i, t, .42, .055, .085, 13)
         z2 = _zigzag(p, 300 + i, t, .43, .020, .045, 13)
         fade = ss(np.minimum(p.u, 1 - p.u) / .10)
-        p.over(z * fade * .58, C["hair_hi"], rough=.36)
-        p.over(z2 * fade * .42, C["hair_lit"], rough=.32)
+        p.over(z * fade * .50, C["hair_hi"], rough=.38)
+        p.over(z2 * fade * .28, C["hair_lit"], rough=.35)
         z3 = _zigzag(p, 400 + i, t, .73, .018, .060, 9)
         p.over(z3 * fade * .26, C["hair_hi"], rough=.40)
         # kenar: çizilmiş kontur hissi + ince kenar ışığı
         ed = np.minimum(p.u, 1 - p.u)
         p.over(ss((.055 - ed) / .055) * .80, C["hair_sh"])
         p.over(np.exp(-((ed - .085) / .020) ** 2) * ss((t - .12) / .2) * .24, C["hair_hi"])
-        p.hgt += .00016 * np.clip(s2, -1.5, 1.5) + .00022 * np.clip(s1, -1.5, 1.5)
+        p.hgt += .00008 * np.clip(s2, -1.5, 1.5) + .00016 * np.clip(s1, -1.5, 1.5)
     return f
 
 

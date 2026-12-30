@@ -4,8 +4,8 @@
  "type": "skeletal",
  "fbx": "RawAssets/Characters/SK_Player.fbx",
  "glb": "RawAssets/Characters/SK_Player.glb",
- "triangles": 61130,
- "vertices": 35842,
+ "triangles": 62390,
+ "vertices": 36541,
  "bones": 57,
  "dimensions_m": [
   0.88,
