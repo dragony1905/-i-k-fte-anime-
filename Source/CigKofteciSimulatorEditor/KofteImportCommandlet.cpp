@@ -374,9 +374,9 @@ void Chunk(const KofteBatch::FChunk& C, const FKofteLayout& L, FKofteMaterials& 
 				if (!Kept) continue;
 				for (const FPolygonGroupID G : Drop)
 				{
-					const TArray<FTriangleID> Tris(D.GetPolygonGroupTriangles(G));
-					D.DeleteTriangles(Tris);
-					if (D.PolygonGroups().IsValid(G)) D.DeletePolygonGroup(G);
+					const TArray<FPolygonID> Polygons(D.GetPolygonGroupPolygonIDs(G));
+					if (Polygons.Num()) D.DeletePolygons(Polygons); // boşalan grubu da siler
+					else D.DeletePolygonGroup(G);
 				}
 				FElementIDRemappings Remap;
 				D.Compact(Remap);
