@@ -271,35 +271,35 @@ bool AKofteSmoke::RunTry()
 
 	if (Trying == ETry::Count)
 	{
-		FVector Goal = FVector::ZeroVector, Stand = FVector::ZeroVector;
-		bool bBeside = false;
-		auto Begin = [&](ETry T, int32 Visit, const TCHAR* Point)
-		{
-			const FKoftePoint* P = Shop->GetLayout().Point(Point);
-			if (!P) return;
-			Trying = T;
-			TryVisit = Visit;
-			TryAge = 0;
-			Stand = P->Stand;
-			const AKoftePerson* Who = Visit >= 0 && S.FindVisit(Visit) ? Crowd->Find(S.FindVisit(Visit)->Resident) : nullptr;
-			Goal = Who ? Who->GetActorLocation() : P->Target;
-			bBeside = T == ETry::Give && Who && FVector::Dist2D(Goal, Stand) > 200.0; // masada oturanın yanına gidilir
-		};
-		if (!Tried(ETry::Drink)) Begin(ETry::Drink, -1, TEXT("fridge_drink"));
+		auto Begin = [&](ETry T, int32 Visit) { Trying = T; TryVisit = Visit; TryAge = 0; };
+		if (!Tried(ETry::Drink)) Begin(ETry::Drink, -1);
 		for (const FVisit& V : S.Visits)
 		{
 			if (Trying != ETry::Count) break;
-			if (V.State == EVisitState::Ordering && !Tried(ETry::Order)) Begin(ETry::Order, V.Id, TEXT("register"));
-			else if (V.State == EVisitState::WantsToPay && !V.Body.IsMoving() && !Tried(ETry::Pay)) Begin(ETry::Pay, V.Id, TEXT("register"));
+			if (V.State == EVisitState::Ordering && !Tried(ETry::Order)) Begin(ETry::Order, V.Id);
+			else if (V.State == EVisitState::WantsToPay && !V.Body.IsMoving() && !Tried(ETry::Pay)) Begin(ETry::Pay, V.Id);
 			else if (V.State == EVisitState::Waiting && !V.Body.IsMoving() && !Tried(ETry::Give))
 			{
 				bool bReady = false;
 				for (const FOrderLine& L : V.Order.Lines) for (const FPreparedItem& I : S.Tray) bReady |= !L.bDelivered && Info(L.Product).Kind != EItemKind::Drink && ItemMatches(L, I);
-				if (bReady) Begin(ETry::Give, V.Id, TEXT("wrap"));
+				if (bReady) Begin(ETry::Give, V.Id);
 			}
 		}
 		if (Trying == ETry::Count) return false;
 		PC->SetMode(EKofteMode::Play);
+		return true;
+	}
+
+	const int32 K = static_cast<int32>(Trying);
+	const FVisit* V = S.FindVisit(TryVisit);
+	const AKoftePerson* Who = V ? Crowd->Find(V->Resident) : nullptr;
+	++TryAge;
+	if (TryAge == 4) // hızlı sarılan günden sonra ekrandaki müşteri birkaç kare içinde asıl yerine gelir; oyuncu ondan sonra konur
+	{
+		const FKoftePoint* P = Shop->GetLayout().Point(Trying == ETry::Drink ? TEXT("fridge_drink") : Trying == ETry::Give ? TEXT("wrap") : TEXT("register"));
+		if (!P) return true;
+		const FVector Stand = P->Stand, Goal = Who ? Who->GetActorLocation() : P->Target;
+		const bool bBeside = Trying == ETry::Give && Who && FVector::Dist2D(Goal, Stand) > 200.0; // masada oturanın yanına gidilir
 		// Karakter masaya ya da sandalyeye denk gelirse motor onu uzağa itiyor: çevrede boş bir yer aranır
 		const double Z = Hero->GetActorLocation().Z;
 		const float Back = static_cast<float>((Stand - Goal).Rotation().Yaw);
@@ -313,28 +313,22 @@ bool AKofteSmoke::RunTry()
 			if (bFree && FVector::Dist2D(Hero->GetActorLocation(), At) < 40.0) break;
 			if (!bBeside) { Hero->SetActorLocationAndRotation(FVector(At.X, At.Y, Z), FRotator(0, To + 100.0f, 0), false, nullptr, ETeleportType::TeleportPhysics); break; }
 		}
-		return true;
 	}
-
-	const int32 K = static_cast<int32>(Trying);
-	const FVisit* V = S.FindVisit(TryVisit);
-	++TryAge;
-	if (TryAge == 6)
+	else if (TryAge == 10)
 	{
 		const FKofteTarget* T = PC->Interaction()->Best();
 		bTryRight = T && T->Use == Want[K] && (TryVisit < 0 || T->Id == TryVisit);
-		const AKoftePerson* Who = V ? Crowd->Find(V->Resident) : nullptr;
 		TrySeen = T ? T->Title.ToString() + TEXT(" ") + T->Detail.ToString() : FString(TEXT("oneri yok"));
 		if (!bTryRight && Who) TrySeen += FString::Printf(TEXT(" (musteri %.0f cm uzakta)"), FVector::Dist2D(Who->GetActorLocation(), Hero->GetActorLocation()));
 		TryTray = static_cast<int32>(S.Tray.size());
 		Tap(EKeys::E);
 	}
-	else if (TryAge == 11 && Trying == ETry::Drink)
+	else if (TryAge == 15 && Trying == ETry::Drink)
 	{
 		bTryRight &= PC->DrinkMenu() && (PC->bTouch || PC->bShowMouseCursor); // dolap açıkken fare serbest kalmalı
 		Tap(EKeys::One);
 	}
-	else if (TryAge >= 16)
+	else if (TryAge >= 20)
 	{
 		const int32 Now = static_cast<int32>(S.Tray.size());
 		const bool bDone = Trying == ETry::Drink ? Now == TryTray + 1 && !PC->DrinkMenu() : Trying == ETry::Give ? Now == TryTray - 1 : !V || V->State != (Trying == ETry::Pay ? EVisitState::WantsToPay : EVisitState::Ordering);

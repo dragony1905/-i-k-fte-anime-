@@ -557,7 +557,7 @@ UMaterial* FKofteMaterials::Rain()
 	// Dükkânın içine yağmaz (dükkân kutusu: x ±4.4 m, y -5.7..-14.4 m, 3.3 m altı)
 	auto* A = G.Hlsl(TEXT("Damla"), TEXT(R"(
 float inside = step(abs(WP.x), 445.0) * step(WP.y, -570.0) * step(-1445.0, WP.y) * step(WP.z, 335.0);
-float fade = smoothstep(60.0, 220.0, length(WP - Cam));
+float fade = smoothstep(180.0, 560.0, length(WP - Cam)); // yakındaki çizgi ekranda sopa gibi kalın görünür
 Alpha = saturate(Rain * 1.3) * 0.30 * fade * (1.0 - inside) * step(R, 0.25 + Rain * 0.9);
 return lerp(Horizon.rgb, float3(1,1,1), 0.25) * 0.9;)"), CMOT_Float3,
 		{{"WP", Wp}, {"Cam", G.Node<UMaterialExpressionCameraPositionWS>()}, {"R", R}, {"Rain", G.World(TEXT("Rain"))}, {"Horizon", G.World(TEXT("Horizon"))}}, {{"Alpha", CMOT_Float1}});

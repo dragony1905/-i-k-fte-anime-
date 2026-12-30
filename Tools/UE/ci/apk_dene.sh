@@ -76,4 +76,4 @@ not "test $(( $(date +%s) - BAS )) sn sürdü"; adb logcat -d > "$CIK/logcat_tes
 adb shell "find /sdcard/Android/data/$P -name 'KofteSmoke*' -o -name '*.sav' 2>/dev/null" | head; SINIR=300 adb pull "$Y" "$CIK/" 2>&1 | tail -1; cat "$CIK/KofteSmoke/sonuc.json" 2>/dev/null
 not "galeri:"; adb shell "ls -la '/sdcard/Pictures/Cig Kofteci'" 2>&1 | tail -4   # test fotoğraf da çeker; oyuncu onu galeride bulmalı
 adb shell dumpsys meminfo $P 2>/dev/null | head -20; adb emu kill > /dev/null 2>&1; ls -la "$CIK"
-[ -f "$CIK/KofteSmoke/sonuc.json" ]
+grep -q '"kalan":0,' "$CIK/KofteSmoke/sonuc.json" 2>/dev/null   # tek denetim bile kalırsa çalıştırma kırmızı olur
