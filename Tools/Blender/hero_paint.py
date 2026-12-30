@@ -548,16 +548,20 @@ def bow(p):
     weave(p, .00006, 3, True)
 
 
+PLEAT_U = (.07, .93)
+
+
 def pleat(p):
     """Pile yüzü: lacivert; kat kenarı koyu, uçta hafif açık."""
     v = p.v                                        # 1 bel, 0 etek ucu
+    u = (p.u - PLEAT_U[0]) / (PLEAT_U[1] - PLEAT_U[0])   # kenarda pay: uzakta yan parçanın kırmızısı pile çizgisine karışmasın
     p.fill(C["navy"], .84)
     mottle(p, .04, 31, 4)
     p.over(ss((v - .40) / .55) * .62, C["navy_sh"])
     p.over(ss((.34 - v) / .34) * .55, C["navy_hi"])
-    p.over(ss((.10 - p.u) / .10) * .50, C["navy_sh"])
-    p.over(np.exp(-((p.u - .955) / .030) ** 2) * .38, C["navy_hi"])
-    p.over(ss((p.u - .982) / .015) * .6, C["navy_sh"])
+    p.over(ss((.10 - u) / .10) * .50, C["navy_sh"])
+    p.over(np.exp(-((u - .955) / .030) ** 2) * .38, C["navy_hi"])
+    p.over(ss((u - .982) / .015) * .6, C["navy_sh"])
     line(p, np.exp(-((v - .055) / .0030) ** 2), C["navy_sh"], .5)
     p.over(ss((.022 - v) / .010) * .5, C["navy_sh"])
     weave(p, .00005, 3, True)

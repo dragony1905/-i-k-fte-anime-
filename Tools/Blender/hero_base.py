@@ -733,10 +733,10 @@ def bleed(img, mask, it=24):
 class Atlas:
     """Bir malzemenin dokuları."""
 
-    def __init__(self, tex, size=2048):
+    def __init__(self, tex, size=2048, pad=6):
         self.tex, self.size = tex, size
         self.charts = [c for c in Chart.ALL if c.tex == tex]
-        self.ppm = fit(self.charts, size)
+        self.ppm = fit(self.charts, size, pad)
 
     def uv(self, ch, uv):
         x, y, w, h = ch.rect

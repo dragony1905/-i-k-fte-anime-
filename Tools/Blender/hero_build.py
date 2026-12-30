@@ -47,7 +47,7 @@ _A = {}
 def atlas(tex):
     if tex not in _A:
         parts()
-        _A[tex] = H.Atlas(tex, SIZE[tex])
+        _A[tex] = H.Atlas(tex, SIZE[tex], 12 if tex == "Outfit" else 6)      # kıyafette zıt renkli parçalar yan yana: uzak katmanlarda karışmasın
     return _A[tex]
 
 

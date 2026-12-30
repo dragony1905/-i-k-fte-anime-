@@ -762,7 +762,7 @@ def skirt():
         S = Surf(G_, us, rows)
         if S.base(np.array([.5]), np.array([.5]))[3][0] @ np.array([math.sin(fa[2]), -math.cos(fa[2]), 0]) < 0:
             S.sg = -1.0
-        out.append(sheet("Etek", S, np.linspace(0, 1, 4), rows, och, W=W, hem={"v1": (.0022, .020)}, vr=(1.0, .02)))
+        out.append(sheet("Etek", S, np.linspace(0, 1, 4), rows, och, W=W, hem={"v1": (.0022, .020)}, vr=(1.0, .02), ur=P.PLEAT_U))
         # kat: yüzün kalkık kenarından içeri, sonraki yüzün altına
         fb = ang(a + np.array([F0, F0 + .006, 1.0 + .05]))
         V, N = np.zeros((nr, 3, 3)), np.zeros((nr, 3, 3))
