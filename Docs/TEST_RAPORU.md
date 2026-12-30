@@ -1,36 +1,49 @@
 # Test raporu
 
-Son güncelleme: 27 Aralık 2026. Aşağıdaki her satır gerçekten çalıştırıldı; çalıştırılmayanlar en alttaki listede.
+Son güncelleme: 30 Aralık 2026. Aşağıdaki her satır gerçekten çalıştırıldı; çalıştırılmayanlar en alttaki listede.
 
 ## Özet
 
 | Ne sınandı | Nerede | Sonuç |
 |---|---|---|
-| Oyun kuralları (çekirdek) | GitHub Actions: clang, gcc ve bellek/tanımsız davranış denetimi | **64 test, 262.850 denetim, 0 hata** |
+| Oyun kuralları (çekirdek) | GitHub Actions: clang, gcc ve bellek/tanımsız davranış denetimi | **65 test, 262.979 denetim, 0 hata** (üçü de yeşil) |
 | 30 günlük denge benzetimi | GitHub Actions ve sohbet makinesi | acemi, orta ve usta oyuncuda dükkân ayakta kalıyor (tablo altta) |
-| Varlık bütünlüğü | GitHub Actions | 206 model, 13 karakter, 38 animasyon, 376 doku, 87 ses; eksik ya da bozuk dosya yok |
-| Unreal 5.9 editörüne içe aktarma | GitHub Actions, gerçek editör | **844 varlık, 0 hata** (9 dakika) |
-| Oyunun kendisi, telefon çizicisi | GitHub Actions, ekran kartsız (Mesa lavapipe) | **17 denetim geçti, 0 kaldı** |
-| Android paketi | @ANDROID@ |
-| Tarayıcı paketi | @WEB@ |
-| Bilgisayar çizicisi (Lumen, Nanite) | @PC@ |
+| Varlık bütünlüğü | GitHub Actions | 206 model, 13 karakter, 38 animasyon, 377 doku, 87 ses; eksik ya da bozuk dosya yok |
+| Unreal 5.9 editörüne içe aktarma | GitHub Actions, gerçek editör | **845 varlık, 0 hata** |
+| Oyunun kendisi, telefon çizicisi | GitHub Actions, ekran kartsız (Mesa lavapipe) | **28 denetimin 28'i geçti**, 22 görüntüde bozuk piksel yok |
+| Android paketi (yayındaki APK) | Android 14 sanal telefon, ARM çevirisiyle | açılıyor, dokunma çalışıyor; oyun kendi testinde tam bir iş gününü oynadı: 28 denetimin 27'si geçti (ayrıntı altta) |
+| Tarayıcı paketi | Linux ve gerçek Windows (`BASLAT.bat`), Chrome | ikisinde de açılıyor; kısa testin 8 denetimi geçti, bozuk piksel yok |
+| Tarayıcıda elle oynama | Chrome; fare, klavye ve dokunma | dükkân açma, sipariş, içecek, sarma, paketleme, teslim ve ödeme döngüsü tamamlandı (+780 ¥, %79 memnuniyet); yoğurma, tedarikçiye sipariş ve fotoğraf modu denendi. Bulunan hatalar altta, hepsi düzeltildi |
+| Bilgisayar çizicisi (Lumen) | GitHub Actions, ekran kartsız | 8 denetimin 8'i geçti, 5 görüntü temiz. Nanite ve sanal gölge haritaları yazılımsal çizicide çalışmadığı için kapalıydı, onlar sınanmadı |
+
+Bu makinelerin hiçbirinde ekran kartı yok; görüntüler işlemciyle çizildi. Görüntünün doğruluğunu gösterirler, hızını
+göstermezler.
 
 ## Oyun içi otomatik test
 
 `-KofteSmoke` seçeneği gerçek oyunu açar ve bir günü oyuncunun komutlarıyla baştan sona oynar: dünya kurulur, yeni oyun
 başlar, dükkân açılır, müşteriler gelir, siparişler gerçek tezgâh sınıfında hazırlanıp teslim edilir, ödeme alınır, gün
-kapanır, ertesi sabah başlar. Son çalıştırmada 17 müşteriye servis yapıldı, 19.860 yen satış oldu.
+kapanır, ertesi sabah başlar. Son koşuda 15 müşteri geldi, 16.520 ¥ satış yapıldı; test 262 saniye sürdü.
+
+Yayındaki APK aynı testi Android 14 sanal telefonda da oynadı: 17 müşteri, 15.970 ¥ satış, çekilen fotoğraf galeride.
+Geçmeyen tek denetim `hesap_tusu`: o anda kasada iki müşteri vardı, oyun önce ötekini önerdi, istenen iş ikinci düğmede
+kaldı; test yalnızca ilk düğmeye bakıyordu. Testin beklentisi düzeltildi.
 
 | Denetim | Ne kanıtlıyor |
 |---|---|
 | `mahalle`, `dukkan`, `eksik_varlik` | 586 + 124 eşya yerinde, oyunun istediği hiçbir varlık eksik değil |
 | `oyuncu`, `yeni_oyun`, `dukkan_acildi` | karakter doğuyor, oyun başlıyor, dükkân açılıyor |
+| `malzemeler` | oyundaki bütün malzemeler derli, hiçbiri damalı varsayılana düşmüyor |
+| `icecek_tusu`, `siparis_tusu`, `teslim_tusu`, `hesap_tusu` | ekranda doğru iş öneriliyor ve gerçek bir tuş basışı onu yapıyor |
 | `musteri_servisi`, `satis` | en az 6 müşteri sipariş, teslim ve ödeme döngüsünü bitiriyor |
 | `tezgah_dokunma` | ekrana dokunmak doğru noktaya malzeme bırakıyor |
+| `sos_basili` | parmak kıpırdamadan basılı dururken sos akmaya devam ediyor |
+| `su_dugmesi` | yoğururken su düğmesi basılı tutulunca su akıyor, bırakınca yoğurmaya dönülüyor |
 | `kayit_yukleme` | kaydedip yükleyince oyunun durumu birebir aynı (durum özeti eşit) |
 | `gun_ozeti`, `yeni_sabah`, `kalabalik` | gün kapanıyor, sabah geliyor, sokakta insanlar var |
+| `kedi_tusu`, `sohbet_tusu`, `otur_tusu`, `temizlik_tusu` | kediyi sevme, komşuyla konuşma, oturup kalkma ve temizlik gerçek tuşla çalışıyor |
 | `sinematik`, `fotograf_modu` | açılış sinematiği oynayıp geçilebiliyor, fotoğraf modu dosyaya görüntü yazıyor |
-| `gecersiz_piksel`, `ekran_goruntuleri` | hiçbir çekimde bozuk piksel yok, 20 görüntünün 20'si yazıldı |
+| `gecersiz_piksel`, `ekran_goruntuleri` | hiçbir çekimde bozuk piksel yok, 22 görüntünün 22'si yazıldı |
 
 ### Unreal içinden görüntüler
 
@@ -43,18 +56,18 @@ kapanır, ertesi sabah başlar. Son çalıştırmada 17 müşteriye servis yapı
 ## Performans
 
 Ekran kartı olmayan bir makinede kare hızı ölçmek anlamsız; onun yerine karttan bağımsız sayılar ölçüldü. Opak
-yüzeylerin tek malzemede birleştirilmesiyle kare başına çizim çağrısı en ağır sahnede 2.370'ten 1.275'e indi.
+yüzeylerin tek malzemede birleştirilmesiyle kare başına çizim çağrısı en ağır sahnede 2.370'ten 1.245'e indi.
 
 | Sahne (orta kalite, 1280×720) | Çizim çağrısı | Üçgen |
 |---|---|---|
-| Cadde, gündüz | 1.080 | 507 bin |
-| Cadde, yağmurlu (en ağır) | 1.275 | 859 bin |
-| Dükkânın içi | 1.065 | 343 bin |
-| Tezgâh, dürüm hazırlama | 608 | 328 bin |
-| Oyuncunun arkası, dokunmatik düzen | 563 | 322 bin |
+| Cadde, gündüz | 1.056 | 445 bin |
+| Cadde, yağmurlu (en ağır) | 1.245 | 815 bin |
+| Dükkânın içi | 1.052 | 285 bin |
+| Tezgâh, dürüm hazırlama | 614 | 360 bin |
 
 **Gerçek bir telefondaki kare hızı ölçülmedi.** Oyun kurallarının yükü önemsiz: öğle
-yoğunluğunda kare başına en kötü 0,006 ms (`performans` testleri, 2 çekirdekli bulut işlemcisi).
+yoğunluğunda kare başına en kötü 0,006 ms (`performans` testleri, 2 çekirdekli bulut işlemcisi). Sanal telefonda ana
+menü açıkken bellek kullanımı yaklaşık 820 MB ölçüldü.
 
 ## Denge benzetimi (30 gün)
 
@@ -62,18 +75,51 @@ yoğunluğunda kare başına en kötü 0,006 ms (`performans` testleri, 2 çekir
 
 | Beceri | 30. gün kasası | İtibar | Seviye | Müdavim | Servis | Kızgın ayrılan |
 |---|---|---|---|---|---|---|
-| Acemi (0,25) | 22.502 ¥ | 3,10 | 7 | 15 | 385 | 141 |
-| Ortalama (0,55) | 50.862 ¥ | 3,58 | 8 | 31 | 502 | 105 |
-| İyi (0,80) | 72.323 ¥ | 3,90 | 9 | 52 | 635 | 44 |
-| Usta (1,00) | 99.230 ¥ | 4,16 | 10 | 58 | 756 | 14 |
+| Acemi (0,25) | 34.191 ¥ | 3,04 | 7 | 20 | 388 | 132 |
+| Ortalama (0,55) | 46.201 ¥ | 3,46 | 8 | 28 | 482 | 112 |
+| İyi (0,80) | 74.976 ¥ | 3,85 | 9 | 52 | 641 | 46 |
+| Usta (1,00) | 94.676 ¥ | 4,17 | 10 | 57 | 750 | 13 |
 
 İyi servis daha çok müdavim, daha yüksek itibar ve daha dolu kasa getiriyor; kötü servis dükkânı batırmıyor ama
 büyütmüyor.
+
+İlk günün kalabalığı mahallenin rastgele kuruluşuna bağlı: 200 farklı mahallede ilk gün 7 ile 23 arasında müşteri geldi,
+dörtte üçünde 16 ve üstü. İlk müşteri en geç 49 oyun dakikasında, yani yaklaşık yarım dakikada kapıda.
 
 ## Testlerin yakaladığı ve düzeltilen hatalar
 
 | Hata | Nasıl yakalandı | Çözüm |
 |---|---|---|
+| APK, tanımadığı ekran kartlarında açılmadan kapanıyordu | sanal telefon | Vulkan her destekleyen telefonda kullanılıyor, tek ekran kartı doğrudan seçiliyor |
+| Telefonda parmak basılı dururken şişe ekranın köşesine kaçıyor, sos akmayı kesiyordu | sanal telefonun kendi görüntüsü | arayüzün ürettiği sahte imleç olayı artık sayılmıyor |
+| Çentikli ve uzun ekranlarda yanda siyah şerit kalıyordu | sanal telefon | oyun ekranın tamamını kullanıyor, düğmeler güvenli alanda |
+| Dükkânın içindeki metal ve çini mat görünüyordu | oyun içi görüntü | odayı ve lambaları pürüzlülüğe göre yansıtan malzeme (PBR) |
+| Yeni oyun dükkâna sırtı dönük başlıyordu | elle oynama | karakter ve kamera kapıya bakıyor |
+| Bilgisayarda ve tarayıcıda dolaptan içecek seçilemiyordu: fare kamerada kilitliydi, içecekli siparişler tamamlanamıyordu | elle oynama | dolap açılınca fare serbest kalıyor, 1–4 tuşları da seçiyor |
+| Kasada bekleyen müşteri varken karakterin gövdesi yana dönükse "Siparişi al" çıkmıyordu; ikinci öneri klavyeyle seçilemiyordu | elle oynama | kameranın baktığı yön de sayılıyor, bekleyen müşteri ilk sırada, ikinci öneri `R` tuşunda |
+| Hazırlanan ürün önce yanlış müşteriye öneriliyordu | elle oynama | siparişine en çok uyan müşteri önce geliyor |
+| Porsiyon tabağı ters duruyor, köfteler kenardan taşıyor, hedef miktar yazmıyordu | elle oynama | tabak düz, köfteler yan yana, gramlar ve "6 parça" hedefi ekranda |
+| Yoğururken "Su (basılı tut)" düğmesine basılı tutunca su akmıyordu; yalnızca hamurun üstünde basılı tutmak çalışıyordu | elle oynama | düğmenin kendisi de döküyor |
+| Sos şişesinin ağzı, sosun döküldüğü noktadan yaklaşık 20 cm uzaktaydı | elle oynama | ağzı imlecin tam üstünde, şişe sağ elde, damlalar ağzından düşüyor |
+| Çöp kovası kasanın arkasındaki yolu daraltıyor, kameranın görmediği yerde oyuncuyu durduruyordu | elle oynama | kova köşeye alındı |
+| Yeni oyun kapının yanında başlıyor, düz yürüyen oyuncu cama çarpıyordu | elle oynama | kapının tam karşısında başlıyor |
+| Unreal editöründe tepsiye ilk ürün konunca oyun çöküyordu (modülün dışarı açmadığı bir işlev) | gerçek tuşla yapılan test | işlev dışarı açıldı; aynı türden eksik her commit'te aranıyor |
+| Yeni eklenen dokunun aktarımı atlanmış, bütün yüzeyler damalı çıkmıştı | oyun içi görüntü | yeni dosya her zaman aktarılıyor, eksik doku aktarımı durduruyor, test derlenmeyen malzemeyi yakalıyor |
+| Çekilen fotoğraf oyuncunun ulaşamayacağı bir klasörde kalıyordu | sanal telefon denemesi hazırlanırken | telefonda galeriye, tarayıcıda indirilenlere gidiyor |
+| Bilgisayar çizicisinde gece sokağı gündüz gibi aydınlık, kapalı dükkânın içi kapkaraydı | ekran kartsız Lumen denemesi | sokak lambaları kısıldı, dükkâna dolgu ışığı eklendi |
+| Kameranın dibindeki yağmur çizgileri sopa gibi kalın görünüyordu | oyun içi görüntü | yakındakiler silikleşiyor |
+| Denge testi gcc'de kalıyordu | GitHub Actions | sanal işletmeci her derleyicide aynı sonucu veriyor, ölçüm 12 mahallenin ortalaması |
+| Vitrin camları ve su birikintileri yalnızca gökyüzünü yansıtıyordu | oyun içi görüntü | karşı kaldırım önceden çizilmiş şeritten, kutu izdüşümüyle yansıyor (PBR) |
+| İlk gün dükkânı açan oyuncu saatlerce müşteri beklemek zorunda kalabiliyordu | elle oynama | ilk gün yakındaki bir komşu merak edip uğruyor; yoldayken hedefi değişen sakin artık çıktığı yere geri dönmüyor |
+| Kameranın içinden geçen yaya ekranı kapatıyordu | elle oynama | o an çizilmiyor |
+| Kapıdaki perde kamerayı kapatıyordu | elle oynama | araya girince perde çekiliyor |
+| Tezgâhın arkasında kamera karakterin ensesine giriyordu | elle oynama | sıkışınca karakter gizleniyor |
+| Lavaş, tahtayla iç içe çizgili görünüyordu | elle oynama | lavaş tahtanın biraz üstünde duruyor |
+| Eklenen turşu ve sos yeşilliğin altında kalıyordu; sararken yeşillik dışarı taşıyordu | elle oynama | parçalar gerçek boyda, sonradan eklenen üstte, ruloya giren gizli |
+| Sarılan dürüm hiç görünmeden tepsiye gidiyordu | elle oynama | önce tahtada beliriyor, sonra tepsiye kayıyor |
+| Telefon sayfaları ilk karede üst üste ve mor görünüyordu | elle oynama | yeni sayfa aynı karede ölçülüyor |
+| Küçük ekranda artı ve eksi simgeleri kayboluyordu | elle oynama | simgeler küçültülmüş katmanlarıyla yükleniyor |
+| Gece görüntüsü tarayıcıda fazla aydınlıktı | tarayıcı testi | test, gökyüzü ışığının oturmasını bekliyor |
 | Dükkân zemini yola karışıp titriyordu | oyun içi görüntü | iki zeminin çakıştığı şerit kaldırıldı |
 | Görüntünün büyük bölümü siyah ve renksiz çıkıyordu | oyun içi görüntü, geçersiz piksel denetimi | yazılımsal sürücüde geçici bellek paylaşımı hatası; testte o özellik kapatıldı |
 | Uzak modellerde yol çizgileri ve oluklar bozuldu | oyun içi görüntü | sade modeller malzemeler birleşmeden önce üretiliyor |
@@ -81,10 +127,17 @@ büyütmüyor.
 | Oyun yalnızca editörde derleniyordu, Android'de değil | Android derlemesi | hata düzeltildi, yerel denetime paketlenmiş oyun kipi eklendi |
 | Gece sokak lambaları yeri aydınlatmıyordu | oyun içi gece görüntüsü | lamba ışığı ve gölgesi önceden hesaplanıp 3B dokudan okunuyor |
 
+Oyundan kaynaklanmayan bir bulgu: Android öykünücüsünün SwiftShader çizicisi motorun renk tablosunu bozuk hesaplıyor ve
+sahneyi mor gösteriyor. Aynı APK, aynı sanal telefonda lavapipe çizicisiyle doğru renkte açılıyor.
+
 ## Sınanmayanlar ve bilinen eksikler
 
 - **Gerçek telefonda deneme yapılmadı:** kare hızı, ısınma, farklı ekran oranları ve ses gecikmesi bilinmiyor.
+- **Gerçek ekran kartlı bilgisayarda deneme yapılmadı:** tarayıcı sürümünün akıcılığı bilinmiyor.
 - **iOS sürümü yok:** Mac ve yıllık ücretli Apple geliştirici hesabı ister. Kod ve ayarlar iOS'u gözetiyor ama derlenmedi.
-- **Windows `.exe` paketi yok.**
+- **Windows `.exe` paketi yok:** Windows'ta tarayıcı sürümü oynanıyor.
 - **Blueprint sınıfları gerçek ama grafiksiz:** yedi sınıf C++'tan türüyor ve oyunda kullanılıyor; görsel betik içermiyorlar.
+- **APK deneme anahtarıyla imzalı:** mağazaya konacak sürüm kalıcı bir anahtar ister.
+- Tarayıcı paketinde motorun kendi bütünlük denetiminin bir maddesi geçmiyor: kapak görseli (`splash.jpg`) çevrimdışı
+  dosya listesinde yok. Oyunu etkilemiyor.
 - Ses dosyaları dalga biçimi ölçümleriyle denetlendi; kulakla dinlenip karıştırma ayarı yapılmadı.

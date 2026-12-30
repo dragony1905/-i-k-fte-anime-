@@ -1,6 +1,6 @@
 # Aşamalar
 
-Planın 14 aşamasının durumu. "Tamam" yazan her satır çalıştırılıp denetlendi; eksikler ayrıca belirtildi. (27 Aralık 2026)
+Planın 14 aşamasının durumu. "Tamam" yazan her satır çalıştırılıp denetlendi; eksikler ayrıca belirtildi. (30 Aralık 2026)
 
 | # | Aşama | Durum | Kanıt |
 |---|---|---|---|
@@ -13,8 +13,8 @@ Planın 14 aşamasının durumu. "Tamam" yazan her satır çalıştırılıp den
 | 7 | Müşteri sistemi | Tamam | kişilik, sabır, bütçe, müdavimlik, yorum; 8 müşteri testi |
 | 8 | Ekonomi ve işletme | Tamam | kira, faturalar, stok, tedarikçi, personel, kampanya, rakip, şube; 8 ekonomi testi, 30 günlük benzetim |
 | 9 | NPC ve mahalle yaşamı | Tamam | günlük rutinleri olan sakinler, kediler, tren; 5 NPC testi |
-| 10 | Görsellik ve animasyon | Tamam | 38 animasyon, yüz ifadeleri, hava, gece ışığı; oyun içi görüntüler |
+| 10 | Görsellik ve animasyon | Tamam | PBR malzemeler ve oda yansıması, 38 animasyon, yüz ifadeleri, hava, gece ışığı; oyun içi görüntüler |
 | 11 | Ses ve atmosfer | Tamam, ayar bekliyor | 87 özgün ses; kulakla karıştırma ayarı yapılmadı |
-| 12 | Optimizasyon | Kısmen | çizim çağrısı yarıya indi; gerçek telefonda kare hızı ölçülmedi |
-| 13 | Test ve hata düzeltme | Sürüyor | [TEST_RAPORU.md](TEST_RAPORU.md), [Issues](https://github.com/dragony1905/-i-k-fte-anime-/issues) |
-| 14 | Proje teslimi | Sürüyor | APK, tarayıcı paketi ve proje ZIP'i: [sürümler](https://github.com/dragony1905/-i-k-fte-anime-/releases/tag/gelisim) |
+| 12 | Optimizasyon | Kısmen | çizim çağrısı yarıya indi, birleşik malzeme, sade modeller; gerçek telefonda kare hızı ölçülmedi |
+| 13 | Test ve hata düzeltme | Tamam, cihaz denemesi bekliyor | [TEST_RAPORU.md](TEST_RAPORU.md), [Issues](https://github.com/dragony1905/-i-k-fte-anime-/issues) |
+| 14 | Proje teslimi | Tamam; iOS ve Windows `.exe` yok | APK, tarayıcı paketi ve Unreal proje ZIP'i: [sürümler](https://github.com/dragony1905/-i-k-fte-anime-/releases/tag/gelisim) |

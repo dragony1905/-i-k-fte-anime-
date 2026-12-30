@@ -50,6 +50,17 @@ harita bunları kullanır: `BP_OyunModu`, `BP_Oyuncu`, `BP_Kumanda`, `BP_Gokyuzu
 `RawAssets/materials.json` içindeki 61 örnek. `Content/Kofte/` üretilen klasördür, git'e girmez.
 
 - **Sade modeller (LOD):** her model için %50, %22 ve %8 üçgenli üç sürüm, malzemeler birleşmeden önce üretilir.
+- **PBR:** dokulu yüzeylerin renk, normal ve ORM (gölge, pürüzlülük, metal) dokusu var; dokusuz olanların pürüzlülük ve
+  metal değeri malzemenin kendisinde (`RawAssets/materials.json`).
+  Dışarıda gökyüzü küpü yansır. Telefon ve tarayıcı çizicisinde içeride yansıtılacak ortam bulunmadığından dükkânın
+  odası gölgelendiricide çözümsel ortam olarak kurulur (`ReflectCode`): yansıma ışını oda kutusuna çarptırılır
+  (lambri, sıva, zemin, tavan, gündüz camlar), yedi lamba pürüzlülüğe göre yayılan parlama verir, sonuç ortam
+  BRDF'iyle çarpılır. Metalin yayınık ışığı sıfıra yakındır. Lumen açıkken yansıma
+  bölümü çalışmaz; oda ışığı yalnızca %60 dolgu olarak kalır.
+- **Cadde yansıması:** vitrin camı, su birikintisi, ıslak asfalt ve araba boyası karşı kaldırımı yansıtır (`StreetCode`).
+  Caddenin iki yüzü `Tools/Isik/cephe.py` ile gündüz ve gece hâliyle tek dokuya çizilir (`T_StreetMirror`, 92 m × 11,5 m);
+  yansıma ışını cephe düzlemine çarptırılıp o noktadaki renk, pürüzlülüğe göre bulanıklaşan katmandan okunur. Cam,
+  önceden çarpılmış saydamlıkla çizilir: yansıma arkadaki görüntüye eklenir, saydamlıkla sönmez.
 - **Birleşik yüzey:** opak malzemeler tek malzemede toplanır (`M_Birlesik`). Dokular üç doku dizisinde
   (`TA_Yuzey_BC/N/ORM`), renk ve yüzey ayarları köşe verisinde durur. Toplam yüzey sayısı 1.169'dan 515'e indi.
 - **Hazır ışık hacmi:** telefonda ve tarayıcıda gece lambaları için gerçek ışık çizilmez. `Tools/Isik/isik_hacmi.py`

@@ -25,8 +25,9 @@ serpiyor, limonu sıkıp dürümü sarıyorsun. Ne kadar koyduğun ve nasıl sar
 de, kasan da buna göre değişiyor.
 
 > [!NOTE]
-> **İndirme:** APK otomatik derlenen bir geliştirme sürümü (Android, arm64, yaklaşık 220 MB). Henüz gerçek bir
-> telefonda denenmedi; kare hızı ve ısınma bilinmiyor. Ayrıntılar [test raporunda](Docs/TEST_RAPORU.md).
+> **İndirme:** APK otomatik derlenen bir geliştirme sürümü (Android, arm64, yaklaşık 220 MB). Android 14 sanal
+> telefonda açılıp oynandı; gerçek bir telefonda kare hızı ve ısınma bilinmiyor. Ayrıntılar
+> [test raporunda](Docs/TEST_RAPORU.md).
 
 **Bilgisayarda, kurulumsuz:** tarayıcı sürümünün ZIP'ini bir klasöre çıkar. Windows'ta `BASLAT.bat` dosyasına çift
 tıkla, Mac ve Linux'ta `python3 sunucu.py` çalıştır; oyun Chrome ya da Edge'de açılır.
@@ -46,11 +47,15 @@ Bu görüntüler oyunun kendisinden, Unreal Engine içinde çekildi.
   </tr>
   <tr>
     <td align="center" width="50%"><img src="Docs/Gorseller/ue_servis.jpg" alt="Tezgâhın arkası: müşteriler sırada" width="100%"><br><sub>Tezgâhın arkası: müşteriler sırada</sub></td>
-    <td align="center" width="50%"><img src="Docs/Gorseller/ue_tezgah.jpg" alt="Dürüm hazırlama: köfteyi parmağınla yay" width="100%"><br><sub>Dürüm hazırlama: köfteyi parmağınla yay</sub></td>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_tezgah.jpg" alt="Dürüm hazırlama: sosu istediğin yere sık" width="100%"><br><sub>Dürüm hazırlama: sosu istediğin yere sık</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_yogurma.jpg" alt="Bakır tepside çiğ köfte yoğurma" width="100%"><br><sub>Bakır tepside çiğ köfte yoğurma</sub></td>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_gun_ozeti.jpg" alt="Gün sonu hesabı" width="100%"><br><sub>Gün sonu hesabı</sub></td>
   </tr>
   <tr>
     <td align="center" width="50%"><img src="Docs/Gorseller/ue_telefon.jpg" alt="Oyun içi telefon: menü ve fiyatlar" width="100%"><br><sub>Oyun içi telefon: menü ve fiyatlar</sub></td>
-    <td align="center" width="50%"><img src="Docs/Gorseller/ue_yagmur.jpg" alt="Yağmurlu bir sabah, komşuyla sohbet" width="100%"><br><sub>Yağmurlu bir sabah, komşuyla sohbet</sub></td>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_yagmur.jpg" alt="Yağmurlu bir sabah" width="100%"><br><sub>Yağmurlu bir sabah</sub></td>
   </tr>
   <tr>
     <td align="center" width="50%"><img src="Docs/Gorseller/ue_kedi_araligi.jpg" alt="Kedi aralığı" width="100%"><br><sub>Kedi aralığı</sub></td>
@@ -71,6 +76,9 @@ Bu görüntüler oyunun kendisinden, Unreal Engine içinde çekildi.
   yorumlar, gelir gider defteri. Hepsi oyunun içindeki telefonda.
 - **Yaşayan mahalle:** 104 farklı modelle kurulmuş cadde, istasyon, park, tapınak ve arka sokaklar; gece gündüz,
   güneşli, bulutlu ve yağmurlu hava; komşular, geçen tren ve üç mahalle kedisi.
+- **Malzemeler (PBR):** 36 doku takımının her birinde renk, normal ve gölge/pürüzlülük/metal haritası. Dükkânın
+  içindeki çelik, çini ve cam odayı ve lambaları; vitrin camları ve yağmurda biriken sular karşı kaldırımı yansıtıyor,
+  telefonda ve tarayıcıda da.
 - **Karakter:** yürüme, koşma, zıplama, taşıma, oturma, servis, telefon; bakış, göz kırpma, yüz ifadeleri.
   Birinci ya da üçüncü şahıs kamera.
 - **Arayüz:** 6 tema (Akşam, Açık cam, Siyah, Beyaz, Sakura, Matcha); dokunmatik, klavye, fare ve oyun kolu.
@@ -154,11 +162,18 @@ Bu görüntüler oyunun kendisinden, Unreal Engine içinde çekildi.
 | Yürü / koş | `W A S D` / `Shift` | sol taraftaki çubuk |
 | Bak | fare | sağ tarafta sürükle |
 | Etkileşim | `E` | ekrandaki düğme |
+| Öteki seçenek | `R` | ekrandaki ikinci düğme |
+| Dolaptan içecek | `1` `2` `3` `4` ya da fare | ekrandaki düğmeler |
 | Zıpla | `Boşluk` | ekrandaki düğme |
 | Telefon | `Tab` | telefon simgesi |
 | Kamera | `V` | kamera simgesi |
+| Zamanı hızlandır (dükkân boşken) | `Z` basılı | Hızlandır düğmesi |
+| Mola, kayıt, fotoğraf modu | `P` ya da `Esc` | menü simgesi |
 
 ## Projeyi açmak
+
+En kolayı hazır paket: [CigKofteciSimulator-UE5-proje.zip](https://github.com/dragony1905/-i-k-fte-anime-/releases/download/gelisim/CigKofteciSimulator-UE5-proje.zip)
+içinde bütün Unreal varlıkları var, içe aktarma gerekmez. Depodan açmak için:
 
 1. Unreal Engine 5.9'u kur, `CigKofteciSimulator.uproject` dosyasını aç (C++ modülleri derlenir).
 2. Ham varlıkları bir kez içe aktar:
