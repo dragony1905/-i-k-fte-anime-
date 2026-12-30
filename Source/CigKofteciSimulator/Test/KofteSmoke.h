@@ -42,6 +42,8 @@ private:
 	double MoveBegan = 0.0, TopPace = 0.0, LegLeast = 1.0, PetNear = 1.0e9;
 	FVector StoodAt = FVector::ZeroVector;
 	TArray<int32> Sitters;
+	TArray<FString> CamBad;
+	int32 CamTried = 0;
 	bool bPetted = false, bPetShot = false;
 	void Tap(const FKey& Key);          // basar, iki kare sonra bırakır
 	int32 Step = 0, Passed = 0, Failed = 0, Served = 0, Wait = 0;

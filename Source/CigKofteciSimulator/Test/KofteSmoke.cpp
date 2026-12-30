@@ -23,11 +23,13 @@
 #include "ActiveSound.h"
 #include "AudioDevice.h"
 #include "AudioThread.h"
+#include "Camera/CameraComponent.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Sound/SoundBase.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/SceneCaptureComponent2D.h"
 #include "Components/SkeletalMeshComponent.h"
+#include "Engine/OverlapResult.h"
 #include "Engine/SkeletalMesh.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/TextureRenderTarget2D.h"
@@ -465,7 +467,7 @@ bool AKofteSmoke::RunMove()
 	AKofteDirector* Director = FindOne<AKofteDirector>(GetWorld());
 	UKofteAnimInstance* A = Hero ? Hero->Anim() : nullptr;
 	FGameSim& S = UKofteGameSubsystem::Get(this)->Sim();
-	if (Move > 5 || !A || !Crowd || !Director) return false;
+	if (Move > 6 || !A || !Crowd || !Director) return false;
 	const double Now = GetWorld()->GetTimeSeconds();
 	const double Pace = Hero->GetVelocity().Size2D();
 	auto Go = [&]() { ++Move; MoveAge = 0; };
@@ -557,6 +559,38 @@ bool AKofteSmoke::RunMove()
 		}
 		Put({24.0f, 23.4f}, -45.0f); // yakınında durur: uzaktaki komşu sade çizilir
 		Go();
+		return true;
+	}
+	if (Move == 6) // kamera: dar yerlerde her yöne bakarken duvarın içine girmemeli
+	{
+		static const FVec2 Spots[] = {{0.0f, 8.2f}, {-3.6f, 9.6f}, {2.6f, 6.6f}, {0.1f, 5.6f}, {7.9f, 12.0f}, {-4.6f, 4.9f}, {11.8f, -4.9f}};
+		constexpr int32 Turns = 8, Hold = 4;
+		const int32 K = (MoveAge - 1) / Hold, Spot = K / Turns;
+		if (MoveAge == 1) { PC->SetViewTarget(Hero); CamBad.Reset(); CamTried = 0; }
+		if (Spot >= static_cast<int32>(UE_ARRAY_COUNT(Spots)))
+		{
+			Check(TEXT("kamera_duvarda_degil"), CamBad.Num() == 0, FString::Printf(TEXT("%d bakis denendi%s%s"), CamTried, CamBad.Num() ? TEXT("; iceride: ") : TEXT(""), *FString::Join(CamBad, TEXT(", ")).Left(300)));
+			Go();
+			return true;
+		}
+		const int32 Turn = K % Turns;
+		if ((MoveAge - 1) % Hold == 0)
+		{
+			if (Turn == 0) Put(Spots[Spot], 0.0f);
+			PC->SetControlRotation(FRotator(-12, 45.0 * Turn, 0));
+		}
+		else if ((MoveAge - 1) % Hold == Hold - 1)
+		{
+			++CamTried;
+			FCollisionQueryParams Q;
+			Q.AddIgnoredActor(Hero);
+			const FVector Eye0 = Hero->GetCamera()->GetComponentLocation(), Head = Hero->GetActorLocation() + FVector(0, 0, 60);
+			TArray<FOverlapResult> In;
+			const bool bIn = GetWorld()->OverlapMultiByObjectType(In, Eye0, FQuat::Identity, FCollisionObjectQueryParams(ECC_WorldStatic), FCollisionShape::MakeSphere(4.0f), Q);
+			FHitResult Between;
+			const bool bBehind = GetWorld()->LineTraceSingleByChannel(Between, Head, Eye0, ECC_Camera, Q);
+			if (bIn || bBehind) CamBad.Add(FString::Printf(TEXT("%.1f,%.1f yon %d (%s)"), Spots[Spot].X, Spots[Spot].Y, 45 * Turn, bIn ? TEXT("icinde") : TEXT("arkasinda")));
+		}
 		return true;
 	}
 	if (Age < 7.0) return true;
