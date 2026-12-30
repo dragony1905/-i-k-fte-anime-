@@ -9,6 +9,7 @@
 #include "Materials/Material.h"
 #include "Materials/MaterialExpressionCollectionParameter.h"
 #include "Materials/MaterialExpressionCustom.h"
+#include "Materials/MaterialExpressionPerInstanceCustomData.h"
 #include "Materials/MaterialExpressionPerInstanceRandom.h"
 #include "Materials/MaterialExpressionPixelNormalWS.h"
 #include "Materials/MaterialExpressionCameraPositionWS.h"
@@ -222,6 +223,24 @@ if (slick_ > 0.01)
 }
 )");
 
+// Gerçek HDRI (Tools/Isik/hdri_hazirla.py): alt alta beş gökyüzü (gece, alacakaranlık, akşam, gündüz, kapalı hava). Güneşin yönüne döndürülür;
+// ağırlıkları ve renk tonu saate ve havaya göre World/KofteSky.cpp verir. Girdi: hd_ yön. Çıktı: hdri_ ışıma, hw_ 0..1 (0: HDRI kapalı).
+const TCHAR* HdriCode = TEXT(R"(
+float hw_ = saturate(dot(HdriW, float4(1.0, 1.0, 1.0, 1.0)) + HdriTint.w);
+float3 hdri_ = 0.0;
+BRANCH
+if (hw_ > 0.001)
+{
+	float2 huv_ = float2(frac((atan2(hd_.y, hd_.x) - atan2(SunDr.y, SunDr.x)) * 0.1591549 + 0.5), clamp(acos(clamp(hd_.z, -1.0, 1.0)) * 0.3183099, 0.003, 0.997) * 0.2);
+	hdri_ += HdriW.x * Hdri.SampleLevel(HdriSampler, huv_, 0.0).rgb;
+	hdri_ += HdriW.y * Hdri.SampleLevel(HdriSampler, huv_ + float2(0.0, 0.2), 0.0).rgb;
+	hdri_ += HdriW.z * Hdri.SampleLevel(HdriSampler, huv_ + float2(0.0, 0.4), 0.0).rgb;
+	hdri_ += HdriW.w * Hdri.SampleLevel(HdriSampler, huv_ + float2(0.0, 0.6), 0.0).rgb;
+	hdri_ += HdriTint.w * Hdri.SampleLevel(HdriSampler, huv_ + float2(0.0, 0.8), 0.0).rgb;
+	hdri_ = min(hdri_, 24.0) * HdriTint.rgb;
+}
+)");
+
 TArray<FIn> RoomInputs(FGraph& G, UVolumeTexture* Sky, UVolumeTexture* Lamp, UMaterialExpression* Wp, UMaterialExpression* Normal)
 {
 	auto* Uvw = G.Hlsl(TEXT("Hacim"), TEXT("return (WP + VN * 24.0 - float3(-4600.0, -4400.0, 0.0)) / float3(9200.0, 6100.0, 800.0);"), CMOT_Float3, {{"WP", Wp}, {"VN", G.Node<UMaterialExpressionVertexNormalWS>()}});
@@ -412,17 +431,17 @@ float rin_ = saturate(-max(max(abs(rp_.x) - 440.0, abs(rp_.y + 1000.0) - 420.0),
 nw_ = normalize(nw_ + float3(sin(WP.z * 0.021 + WP.x * 0.013), sin(WP.z * 0.017 + WP.y * 0.011), sin(WP.x * 0.017 + WP.z * 0.009)) * (0.006 * (1.0 - rin_))); // pencere camının hafif dalgası
 float ro_ = 0.05;
 float3 f0_ = float3(0.04, 0.04, 0.04);
-)") + FString(ReflectCode) + StreetCode + TEXT(R"(
+)") + FString(ReflectCode) + StreetCode + TEXT("float3 hd_ = ray_;") + HdriCode + TEXT(R"(
 float veil_ = saturate(Opacity + f * 0.55 * rin_);              // camın kendi rengi
 // Dışarıda cam, gökyüzünü ve karşı kaldırımı yansıtır. Dükkânın içi oyunda gerçekte olduğundan aydınlık; yansıma da o oranda güçlü tutulur ki
 // karşıdan bakınca camın orada olduğu görülsün. Güneş camda parlar.
 float gain_ = lerp(4.4, 1.5, saturate(brdf_.g * 3.0));
-float3 above_ = lerp(Horizon.rgb, Zenith.rgb, pow(saturate(ray_.z), 0.52)) * saturate(slick_ - hide_) * brdf_;
+float3 above_ = lerp(lerp(Horizon.rgb, Zenith.rgb, pow(saturate(ray_.z), 0.52)), hdri_, hw_) * saturate(slick_ - hide_) * brdf_;
 float3 spark_ = SunCol.rgb * (pow(saturate(dot(ray_, SunDr.xyz)), 700.0) * 5.0 * slick_ * (1.0 - 0.9 * SunDr.a));
 Glow = min(refl_ * 0.55, 0.30) + (far_col_ + above_) * gain_ + spark_;  // lamba camda bembeyaz bir top gibi durmasın
 Spec = SpecK * (1.0 - slick_);
 Alpha = saturate(1.0 - (1.0 - veil_) * (1.0 - saturate(brdf_.g * lerp(1.0, gain_, slick_))));
-return c * veil_;)"), CMOT_Float3, {{"Zenith", G.World(TEXT("Zenith"))}, {"Night", G.World(TEXT("Night"))}, {"Expo", G.World(TEXT("Expo"))}, {"Vol", G.World(TEXT("Vol"))}, {"SunDr", G.World(TEXT("SunDir"))}, {"SpecK", G.Scalar(TEXT("Specular"), 0.8f)}, {"Mirror", G.Object(TEXT("Mirror"), TEXT("T_StreetMirror"))}, {"BC", Bc}, {"VC", Vc}, {"Base", Base}, {"UseVc", UseVc}, {"WP", Wp}, {"Cam", G.Node<UMaterialExpressionCameraPositionWS>()}, {"WN", G.Node<UMaterialExpressionVertexNormalWS>()}, {"Opacity", G.Scalar(TEXT("Opacity"), 0.16f)}, {"Room", G.World(TEXT("Room"))}, {"Horizon", G.World(TEXT("Horizon"))}, {"SunCol", G.World(TEXT("SunColor"))}},
+return c * veil_;)"), CMOT_Float3, {{"Hdri", G.Object(TEXT("Hdri"), TEXT("T_Hdri"))}, {"HdriW", G.World(TEXT("HdriW"))}, {"HdriTint", G.World(TEXT("HdriTint"))}, {"Zenith", G.World(TEXT("Zenith"))}, {"Night", G.World(TEXT("Night"))}, {"Expo", G.World(TEXT("Expo"))}, {"Vol", G.World(TEXT("Vol"))}, {"SunDr", G.World(TEXT("SunDir"))}, {"SpecK", G.Scalar(TEXT("Specular"), 0.8f)}, {"Mirror", G.Object(TEXT("Mirror"), TEXT("T_StreetMirror"))}, {"BC", Bc}, {"VC", Vc}, {"Base", Base}, {"UseVc", UseVc}, {"WP", Wp}, {"Cam", G.Node<UMaterialExpressionCameraPositionWS>()}, {"WN", G.Node<UMaterialExpressionVertexNormalWS>()}, {"Opacity", G.Scalar(TEXT("Opacity"), 0.16f)}, {"Room", G.World(TEXT("Room"))}, {"Horizon", G.World(TEXT("Horizon"))}, {"SunCol", G.World(TEXT("SunColor"))}},
 			{{"Alpha", CMOT_Float1}, {"Glow", CMOT_Float3}, {"Spec", CMOT_Float1}});
 		G.To(E, TEXT("Glow"), MP_EmissiveColor);
 		G.To(E, TEXT("return"), MP_BaseColor);
@@ -447,7 +466,7 @@ c *= Tone.rgb;
 float amb_ = dot(Horizon.rgb, 0.3333);
 float3 v = normalize(Cam - WP);
 float rim = pow(1.0 - saturate(dot(v, WN)), 3.2);
-Glow = c * (float3(1.0, 0.90, 0.80) * amb_ * 0.20 * sky_ + fill_ * 0.9 + 0.012) + (Horizon.rgb * 0.10 * sky_ + fill_ * 0.18 + SunC.rgb * 0.10 * saturate(dot(WN, SunD.xyz) + 0.35) * sky_) * rim;
+Glow = c * (float3(1.0, 0.90, 0.80) * amb_ * 0.30 * lerp(sky_, 1.0, 0.25 * (1.0 - rin_)) + fill_ * 0.9 + 0.012) + (Horizon.rgb * 0.10 * sky_ + fill_ * 0.18 + SunC.rgb * 0.10 * saturate(dot(WN, SunD.xyz) + 0.35) * sky_) * rim;
 Ao = sky_;
 return c;)");
 	UMaterialExpression* Pn = G.Node<UMaterialExpressionPixelNormalWS>();
@@ -533,8 +552,16 @@ a *= smoothstep(-0.02, 0.05, d.z) * lerp(0.94, 1.0, Cloud);
 sky = lerp(sky, cloud, a);
 float grey = saturate(Cloud * 1.6 - 0.85);
 sky = lerp(sky, lerp(CloudShade.rgb, CloudLit.rgb, 0.45 + 0.35 * up), grey * 0.75);
+// Gökyüzü ışığının (yansıma küpü ve ortam ışığı) çekiminde çizim yerine gerçek HDRI görünür; ekranda gökyüzü çizim kalır
+BRANCH
+if (View.RenderingReflectionCaptureMask > 0.0)
+{
+	float3 hd_ = d;
+	)") + FString(HdriCode) + TEXT(R"(
+	sky = lerp(sky, hdri_, hw_);
+}
 return max(sky, 0.0);)"), CMOT_Float3,
-		{{"WP", Wp}, {"Cam", Cam}, {"T", T}, {"C", Clouds}, {"Zenith", G.World(TEXT("Zenith"))}, {"Horizon", G.World(TEXT("Horizon"))}, {"SunDir", G.World(TEXT("SunDir")), 0}, {"SunColor", G.World(TEXT("SunColor"))},
+		{{"Hdri", G.Object(TEXT("Hdri"), TEXT("T_Hdri"))}, {"HdriW", G.World(TEXT("HdriW"))}, {"HdriTint", G.World(TEXT("HdriTint"))}, {"SunDr", G.World(TEXT("SunDir"))}, {"WP", Wp}, {"Cam", Cam}, {"T", T}, {"C", Clouds}, {"Zenith", G.World(TEXT("Zenith"))}, {"Horizon", G.World(TEXT("Horizon"))}, {"SunDir", G.World(TEXT("SunDir")), 0}, {"SunColor", G.World(TEXT("SunColor"))},
 			{"CloudLit", G.World(TEXT("CloudLit"))}, {"CloudShade", G.World(TEXT("CloudShade"))}, {"Cloud", G.World(TEXT("Cloud"))}, {"Night", G.World(TEXT("Night"))}});
 	G.To(E, TEXT("return"), MP_EmissiveColor);
 	Finish(M);
@@ -563,6 +590,28 @@ return lerp(Horizon.rgb, float3(1,1,1), 0.25) * 0.9;)"), CMOT_Float3,
 		{{"WP", Wp}, {"Cam", G.Node<UMaterialExpressionCameraPositionWS>()}, {"R", R}, {"Rain", G.World(TEXT("Rain"))}, {"Horizon", G.World(TEXT("Horizon"))}}, {{"Alpha", CMOT_Float1}});
 	G.To(A, TEXT("return"), MP_EmissiveColor);
 	G.To(A, TEXT("Alpha"), MP_Opacity);
+	Finish(M);
+	return M;
+}
+
+// Temas gölgesi (World/KofteContact.cpp): kenarı yumuşak koyu elips; koyuluğu örnek verisinden gelir
+UMaterial* FKofteMaterials::Contact()
+{
+	UMaterial* M = NewMaterial(TEXT("M_Contact"), Made);
+	FGraph G{M, Params};
+	M->SetShadingModel(MSM_Unlit);
+	M->BlendMode = BLEND_Translucent;
+	M->bUseTranslucencyVertexFog = false;
+	ULib::SetBaseMaterialUsage(M, MATUSAGE_InstancedStaticMeshes, true);
+	auto* K = G.Node<UMaterialExpressionPerInstanceCustomData>();
+	K->DataIndex = 0;
+	K->ConstDefaultValue = 0.0f;
+	auto* E = G.Hlsl(TEXT("Leke"), TEXT(R"(
+float s = saturate(1.0 - length(Uv * 2.0 - 1.0));
+Alpha = s * s * (3.0 - 2.0 * s) * K;
+return float3(0.020, 0.012, 0.014) * Expo;)"), CMOT_Float3, {{"Uv", G.Node<UMaterialExpressionTextureCoordinate>()}, {"K", K}, {"Expo", G.World(TEXT("Expo"))}}, {{"Alpha", CMOT_Float1}});
+	G.To(E, TEXT("return"), MP_EmissiveColor);
+	G.To(E, TEXT("Alpha"), MP_Opacity);
 	Finish(M);
 	return M;
 }
@@ -633,6 +682,7 @@ UMaterialInterface* FKofteMaterials::Character(const FString& Slot)
 	Short.RemoveFromStart(TEXT("M_"));
 	const bool bFace = Short.EndsWith(TEXT("_Face"));
 	UMaterialInstanceConstant* I = NewInstance(Slot, bFace ? Masters[TEXT("Face")] : Masters[TEXT("Skin")], Made);
+	if (Short.StartsWith(TEXT("Player_"))) ULib::SetMaterialInstanceVectorParameterValue(I, "Tone", FLinearColor(0.93f, 0.90f, 0.89f)); // ana karakterin renkleri tasarımından ölçüldü
 	auto Set = [I](const TCHAR* Param, const FString& Tex) { if (UTexture2D* T = KofteImport::Texture(Tex)) { ULib::SetMaterialInstanceTextureParameterValue(I, Param, T); return true; } return false; };
 	if (bFace)
 	{
@@ -717,6 +767,7 @@ void FKofteMaterials::BuildAll(const FString& RawDir, bool bArrays, bool bVolume
 	S(TEXT("Night"), 0); S(TEXT("Wetness"), 0); S(TEXT("Puddle"), 0); S(TEXT("Rain"), 0); S(TEXT("Wind"), 0.25f); S(TEXT("Cloud"), 0.35f); S(TEXT("Expo"), 1.0f); S(TEXT("Vol"), 1.0f); S(TEXT("LampOn"), 0.0f);
 	V(TEXT("Zenith"), FLinearColor(0.075f, 0.235f, 0.62f)); V(TEXT("Horizon"), FLinearColor(0.47f, 0.70f, 0.93f)); V(TEXT("SunDir"), FLinearColor(0.4f, 0.5f, 0.77f, 0)); V(TEXT("SunColor"), FLinearColor(1, 0.95f, 0.85f));
 	V(TEXT("Room"), FLinearColor(0.5f, 0.42f, 0.34f, 1.0f));
+	V(TEXT("HdriW"), FLinearColor(0, 0, 0, 1)); V(TEXT("HdriTint"), FLinearColor(0.55f, 0.58f, 0.62f, 0)); // gece, alacakaranlık, akşam, gündüz; renk tonu + kapalı hava
 	V(TEXT("CloudLit"), FLinearColor::White); V(TEXT("CloudShade"), FLinearColor(0.5f, 0.6f, 0.78f));
 	Params->PostEditChange();
 	Made.Add(Params);
@@ -740,6 +791,7 @@ void FKofteMaterials::BuildAll(const FString& RawDir, bool bArrays, bool bVolume
 	if (UTexture2D* C = KofteImport::Texture(TEXT("T_CloudPanorama"))) ULib::SetMaterialInstanceTextureParameterValue(SkyI, "Clouds", C);
 	Instances.Add(TEXT("M_Sky"), SkyI);
 	Instances.Add(TEXT("M_Rain"), NewInstance(TEXT("M_Rain"), RainMaster, Made));
+	Instances.Add(TEXT("M_Contact"), NewInstance(TEXT("M_Contact"), Contact(), Made));
 	for (const bool bTwo : {false, true})
 	{
 		UMaterialInstanceConstant* I = NewInstance(KofteImport::Merged(bTwo), Masters[TEXT("M_Master_Merged")], Made);

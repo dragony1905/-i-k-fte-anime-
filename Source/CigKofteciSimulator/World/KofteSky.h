@@ -25,6 +25,9 @@ public:
 	// Ana menüde ya da çekimlerde saat ve hava elle verilir
 	void Freeze(float Hour, float Cloud, float Rain) { bFrozen = true; FrozenHour = Hour; FrozenCloud = Cloud; FrozenRain = Rain; CaptureIn = 0.0f; }
 	void Unfreeze() { bFrozen = false; }
+	void Refresh() { CaptureIn = 0.0f; CaptureAge = 1000.0f; Captures = FMath::Min(Captures, 2); } // gökyüzü ışığını (HDRI) hemen yeniden çek
+	int32 Cascades() const;             // güneşin gölge haritası: kademe sayısı ve kalite çarpanından önceki uzaklığı (cm)
+	float ShadowDistance() const;
 	// Saat bir anda değişince gökyüzü ışığının yerine oturması için gereken kare (sürekli çekim yüzleri kareler arasında böler)
 	int32 SettleFrames() const;
 	// Sahnede o an görünen güneş yüksekliği (derece); lambalar buna göre yanar

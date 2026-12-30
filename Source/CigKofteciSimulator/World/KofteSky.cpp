@@ -21,6 +21,8 @@
 static TAutoConsoleVariable<int32> CVarRain(TEXT("kofte.RainDrops"), 2400, TEXT("Yağmur çizgisi sayısı"), ECVF_Scalability);
 static TAutoConsoleVariable<int32> CVarSkyCapture(TEXT("kofte.RealTimeSky"), 1, TEXT("Gökyüzü ışığı sürekli yenilensin mi (0: aralıklı çekim)"), ECVF_Scalability);
 
+static TAutoConsoleVariable<int32> CVarHdri(TEXT("kofte.Hdri"), 1, TEXT("Gökyüzü ışığı ve yansımalar gerçek HDRI'den gelsin (0: çizilmiş gökyüzünden)"));
+
 float AKofteSky::AltitudeNow = 45.0f;
 
 AKofteSky::AKofteSky()
@@ -32,7 +34,9 @@ AKofteSky::AKofteSky()
 	Sun->SetMobility(EComponentMobility::Movable);
 	Sun->LightSourceAngle = 1.2f;           // yumuşak, çizgi film gölgesi
 	Sun->DynamicShadowDistanceMovableLight = 6500.0f;
-	Sun->DynamicShadowCascades = 3;
+	Sun->DynamicShadowCascades = 4;         // üst sınır; kaçının çizileceğini kalite düzeyi seçer (Config/DefaultScalability.ini, [ShadowQuality@n])
+	Sun->CascadeDistributionExponent = 2.6f;
+	Sun->CascadeTransitionFraction = 0.12f;
 	Sun->bAtmosphereSunLight = false;
 	SkyLight = CreateDefaultSubobject<USkyLightComponent>("SkyLight");
 	SkyLight->SetupAttachment(RootComponent);
@@ -100,6 +104,9 @@ void AKofteSky::BeginPlay()
 	P.MotionBlurAmount = 0.15f;
 }
 
+int32 AKofteSky::Cascades() const { return Sun->DynamicShadowCascades; }
+float AKofteSky::ShadowDistance() const { return Sun->DynamicShadowDistanceMovableLight; }
+
 int32 AKofteSky::SettleFrames() const { return SkyLight->IsRealTimeCaptureEnabled() ? 60 : 24; }
 
 void AKofteSky::Tick(float Dt)
@@ -159,6 +166,15 @@ void AKofteSky::Tick(float Dt)
 	const FLinearColor CloudShade = FMath::Lerp(FMath::Lerp(Keys[K].Shade, Keys[K + 1].Shade, U), Overcast * 0.8f, Grey * 0.7f);
 	const float Ev = FMath::Lerp(Keys[K].Ev, Keys[K + 1].Ev, U) + ExposureShift;
 
+	// --- HDRI: beş gerçek gökyüzü (Tools/Isik/hdri_hazirla.py) saate ve havaya göre karışır. Ortam ışığı ile yansımalar buradan gelir, ekrandaki
+	// gökyüzü çizim kalır. HDRI'lerin ortalaması 1'dir: parlaklığı ve tonun çoğunu oyunun o saatteki gökyüzü rengi verir, pozlama değişmez
+	const float HdriOn = CVarHdri.GetValueOnGameThread() ? 1.0f : 0.0f, Overcast01 = HdriOn * FMath::SmoothStep(0.45f, 0.90f, Grey), Clear01 = HdriOn - Overcast01;
+	const float Dusk01 = FMath::SmoothStep(-11.0f, -7.0f, S.AltitudeDeg), Gold01 = FMath::SmoothStep(-4.0f, 1.5f, S.AltitudeDeg), Day01 = FMath::SmoothStep(9.0f, 20.0f, S.AltitudeDeg);
+	const FLinearColor HdriW(Clear01 * (1.0f - Dusk01), Clear01 * Dusk01 * (1.0f - Gold01), Clear01 * Gold01 * (1.0f - Day01), Clear01 * Day01);
+	const FLinearColor SkyMean = Horizon * 0.66f + Zenith * 0.34f;
+	FLinearColor HdriTint = FMath::Lerp(FLinearColor::White * SkyMean.GetLuminance(), SkyMean, 0.6f) * 1.08f;
+	HdriTint.A = Overcast01;
+
 	// --- dükkânın içi: tavan gökyüzünü keser, lambalar sıcak dolgu ışığı verir (Lumen açıkken çoğunu Lumen hesaplar)
 	const AKofteShop* Shop = nullptr;
 	for (TActorIterator<AKofteShop> It(GetWorld()); It; ++It) Shop = *It;
@@ -210,6 +226,8 @@ void AKofteSky::Tick(float Dt)
 		M->SetVectorParameterValue("Room", Room);
 		M->SetVectorParameterValue("Zenith", Zenith);
 		M->SetVectorParameterValue("Horizon", Horizon);
+		M->SetVectorParameterValue("HdriW", HdriW);
+		M->SetVectorParameterValue("HdriTint", HdriTint);
 		M->SetVectorParameterValue("CloudLit", CloudLit);
 		M->SetVectorParameterValue("CloudShade", CloudShade);
 		M->SetVectorParameterValue("SunDir", FLinearColor(static_cast<float>(ToSun.X), static_cast<float>(ToSun.Y), static_cast<float>(ToSun.Z), bMoon ? 1.0f : 0.0f));

@@ -8,6 +8,7 @@
 #include "People/KoftePerson.h"
 #include "Player/KofteCharacter.h"
 #include "Player/KofteController.h"
+#include "World/KofteContact.h"
 #include "World/KofteDirector.h"
 #include "World/KofteShop.h"
 #include "World/KofteSky.h"
@@ -134,6 +135,7 @@ void AKofteSmoke::Probe(const TCHAR* Name)
 	FIntPoint First(-1, -1);
 	double Sum = 0;
 	float Top = 0;
+	Cells.Init(0.0f, 96 * 54);
 	for (int32 I = 0; I < W * H; ++I)
 	{
 		const float C[3] = {Px[I].R.GetFloat(), Px[I].G.GetFloat(), Px[I].B.GetFloat()};
@@ -146,6 +148,7 @@ void AKofteSmoke::Probe(const TCHAR* Name)
 		}
 		const float L = 0.2126f * C[0] + 0.7152f * C[1] + 0.0722f * C[2];
 		Sum += L;
+		Cells[I / W / 10 * 96 + I % W / 10] += L * 0.01f;
 		Top = FMath::Max(Top, L);
 	}
 	BadPixels += Bad + Huge;
@@ -174,6 +177,50 @@ void AKofteSmoke::Probe(const TCHAR* Name)
 	}
 	Hits.Sort([](const TPair<double, FString>& A, const TPair<double, FString>& B) { return A.Key < B.Key; });
 	for (int32 I = 0; I < FMath::Min(8, Hits.Num()); ++I) UE_LOG(LogKofte, Display, TEXT("OLCUM %s aday %.0f cm %s"), Name, Hits[I].Key, *Hits[I].Value);
+}
+
+bool AKofteSmoke::RunLight()
+{
+	AKofteSky* Sky = FindOne<AKofteSky>(GetWorld());
+	AKofteDirector* Director = FindOne<AKofteDirector>(GetWorld());
+	IConsoleVariable* Hdri = IConsoleManager::Get().FindConsoleVariable(TEXT("kofte.Hdri"));
+	IConsoleVariable* Shadow = IConsoleManager::Get().FindConsoleVariable(TEXT("r.ShadowQuality"));
+	if (Light > 3 || bShort || !Hdri || !Shadow) return false;
+	static int32 ShadowBefore = 0;
+	// Işığın hangi kısmı değişti: hücrelerin mutlak farkı / toplam parlaklık
+	auto Change = [this]()
+	{
+		double Diff = 0, All = 0;
+		for (int32 I = 0; I < FMath::Min(Cells.Num(), CellsOn.Num()); ++I) { Diff += FMath::Abs(Cells[I] - CellsOn[I]); All += CellsOn[I]; }
+		return All > 0 ? 100.0 * Diff / All : 0.0;
+	};
+	auto Num = [](const TCHAR* Name) { const IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(Name); return V ? V->GetFloat() : -1.0f; };
+	if (Light == 0)
+	{
+		const FShot& X = ::Shots[0];
+		Sky->Freeze(X.Hour, X.Cloud, X.Rain);
+		Director->Shot(KofteUE::ToUE(X.From), KofteUE::ToUE(X.At), X.Fov);
+		ShadowBefore = Shadow->GetInt();
+	}
+	else if (Light == 1) { Settle(); Probe(TEXT("isik_acik")); CellsOn = Cells; Hdri->Set(0, ECVF_SetByCode); Sky->Refresh(); }
+	else if (Light == 2)
+	{
+		Probe(TEXT("hdri_kapali"));
+		Check(TEXT("hdri"), Change() > 2.0, FString::Printf(TEXT("HDRI kapaninca goruntunun isigi yuzde %.1f degisti"), Change()));
+		Hdri->Set(1, ECVF_SetByCode);
+		Shadow->SetWithCurrentPriority(0);
+		Sky->Refresh();
+	}
+	else
+	{
+		Probe(TEXT("golge_kapali"));
+		const float Cascades = FMath::Min(Num(TEXT("r.Shadow.CSM.MaxCascades")), static_cast<float>(Sky->Cascades())), Far = Sky->ShadowDistance() * Num(TEXT("r.Shadow.DistanceScale")) * 0.01f;
+		Check(TEXT("golge_haritasi"), Change() > 2.0, FString::Printf(TEXT("%.0f kademe x %.0f, %.0f m; kapaninca goruntunun isigi yuzde %.1f degisti"), Cascades, Num(TEXT("r.Shadow.MaxCSMResolution")), Far, Change()));
+		Shadow->SetWithCurrentPriority(ShadowBefore);
+	}
+	++Light;
+	Wait = Light < 4 ? Sky->SettleFrames() : 4;
+	return true;
 }
 
 void AKofteSmoke::Shoot(const TCHAR* Name)
@@ -491,6 +538,7 @@ void AKofteSmoke::Tick(float Dt)
 		const int32 K = Step - 3 - static_cast<int32>(UE_ARRAY_COUNT(::Shots)) * 2;
 		FGameSim& S = G->Sim();
 		if (bShort) { Finish(); return; }
+		if (K == 0 && RunLight()) return;
 		if (K == 0) { Director->Release(); Sky->Unfreeze(); PC->SetViewTarget(PC->GetPawn()); G->Speed = 1.0f; Shoot(TEXT("oyuncu_arkadan")); Next(4); }
 		else if (K == 1) // sabah hazırlığı: malzeme siparişi ve açılış
 		{
@@ -592,6 +640,8 @@ void AKofteSmoke::Tick(float Dt)
 			int32 Alive = 0;
 			for (const AKoftePerson* P : Crowd->People()) Alive += P && P->Key >= 0 ? 1 : 0;
 			Check(TEXT("kalabalik"), Crowd->People().Num() > 3, FString::Printf(TEXT("%d aktor, %d etkin"), Crowd->People().Num(), Alive));
+			const AKofteContact* Contact = FindOne<AKofteContact>(GetWorld());
+			Check(TEXT("temas_golgesi"), Contact && Contact->Visible() >= 3, FString::Printf(TEXT("%d leke"), Contact ? Contact->Visible() : 0));
 			Next(10);
 		}
 		else if (K == 17)

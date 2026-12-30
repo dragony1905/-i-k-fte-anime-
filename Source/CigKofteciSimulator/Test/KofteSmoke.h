@@ -27,6 +27,7 @@ private:
 	void Settle();
 	void Probe(const TCHAR* Name); // görüntüde geçersiz (NaN/sonsuz) piksel var mı, varsa hangi nesnede
 	void Shoot(const TCHAR* Name);
+	bool RunLight();                    // HDRI ve gölge haritası gerçekten çiziliyor mu: aynı kare açık/kapalı ölçülür; sürüyorsa true
 	void Finish();
 	int32 CountPhotos() const;
 	bool Serve(); // bekleyen müşterinin ürününü gerçek tezgâh sınıfıyla hazırlar
@@ -48,7 +49,8 @@ private:
 	double Began = 0.0, StepBegan = 0.0;
 	FString Report;
 	TArray<FString> Shots;
-	int32 BadPixels = 0, PhotosBefore = 0;
+	int32 BadPixels = 0, PhotosBefore = 0, Light = 0;
+	TArray<float> Cells, CellsOn;       // son ölçülen karenin 96 x 54 parlaklık ızgarası; ikisi de açıkkenki
 	UPROPERTY(Transient) TObjectPtr<USceneCaptureComponent2D> Eye;
 	UPROPERTY(Transient) TObjectPtr<UTextureRenderTarget2D> EyeTarget;
 };

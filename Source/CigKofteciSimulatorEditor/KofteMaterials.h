@@ -32,6 +32,7 @@ private:
 	UMaterial* Skin(const TCHAR* Name, bool bFace);
 	UMaterial* Sky();
 	UMaterial* Rain();
+	UMaterial* Contact();                                 // ayak altındaki temas gölgesi
 	void BuildArrays(const FString& RawDir);
 	UVolumeTexture* Volume(const FString& RawDir, const TCHAR* Name, bool bSRGB, bool bRebuild);
 	TSharedPtr<FJsonObject> Root;

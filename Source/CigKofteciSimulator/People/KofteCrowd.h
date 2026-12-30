@@ -24,6 +24,7 @@ public:
 	AKoftePerson* Find(int32 Key) const;
 	AKoftePerson* FindVisitor(int32 VisitId) const;
 	const TArray<TObjectPtr<AKoftePerson>>& People() const { return Pool; }
+	const TArray<TObjectPtr<USkeletalMeshComponent>>& CatBodies() const { return Cats; }
 	int32 NearestCat(const FVector& From, float MaxCm, FVector& OutPos) const;
 	float CatJoy(int32 I) const { return CatHappy.IsValidIndex(I) ? CatHappy[I] : 0.0f; } // sevilince bir süre mutlu
 	void PetCat(int32 Index);

@@ -118,7 +118,7 @@ TSharedPtr<FJsonObject> Json(const FString& File)
 void Textures(const FString& Raw)
 {
 	TArray<FString> List;
-	for (const TCHAR* Dir : {TEXT("Textures"), TEXT("Characters/Textures")}) for (const TCHAR* Ext : {TEXT("*.jpg"), TEXT("*.png")}) List.Append(Files(Raw / Dir, Ext));
+	for (const TCHAR* Dir : {TEXT("Textures"), TEXT("Characters/Textures")}) for (const TCHAR* Ext : {TEXT("*.jpg"), TEXT("*.png"), TEXT("*.exr")}) List.Append(Files(Raw / Dir, Ext));
 	for (const FString& File : List)
 	{
 		const FString Name = FPaths::GetBaseFilename(File);
@@ -130,6 +130,7 @@ void Textures(const FString& Raw)
 		T->PreEditChange(nullptr);
 		if (Name.EndsWith(TEXT("_N"))) { T->SRGB = false; T->CompressionSettings = TC_Normalmap; T->LODGroup = TEXTUREGROUP_WorldNormalMap; T->bFlipGreenChannel = true; } // dokular OpenGL yönünde (Y+)
 		else if (Name.EndsWith(TEXT("_ORM"))) { T->SRGB = false; T->CompressionSettings = TC_Masks; T->LODGroup = TEXTUREGROUP_WorldSpecular; }
+		else if (Name == TEXT("T_Hdri")) { T->SRGB = false; T->CompressionSettings = TC_HDR; T->LODGroup = TEXTUREGROUP_Skybox; T->MipGenSettings = TMGS_NoMipmaps; T->NeverStream = true; T->AddressY = TA_Clamp; } // ışıma: 0..60, 16 bit
 		else if (Name == TEXT("T_CloudPanorama")) { T->SRGB = false; T->CompressionSettings = TC_Default; T->LODGroup = TEXTUREGROUP_Skybox; T->AddressY = TA_Clamp; }
 		else { T->SRGB = true; T->CompressionSettings = TC_Default; T->LODGroup = File.Contains(TEXT("Characters")) ? TEXTUREGROUP_Character : TEXTUREGROUP_World; }
 		if (Name.Contains(TEXT("_Face_")) || Name.Contains(TEXT("_Iris_"))) T->AddressX = T->AddressY = TA_Clamp;

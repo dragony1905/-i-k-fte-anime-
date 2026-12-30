@@ -43,6 +43,7 @@ public:
 	int32 Key = -1;
 	EKofteAct Current = EKofteAct::Stand;
 	FVector HeadLocation() const;
+	const USkeletalMeshComponent* BodyMesh() const { return Body; }
 	float HeightCm = 165.0f;
 	uint32 LastUsedFrame = 0;
 
