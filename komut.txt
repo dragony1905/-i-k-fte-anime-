@@ -259,3 +259,31 @@
 259 tap 296 262
 260 wait 3
 261 shot 58_kampanya
+262 tap 296 84
+263 wait 2
+264 tap 550 156
+265 wait 2
+266 tap 524 638
+267 wait 3
+268 shot 59_anadolu
+269 tap 1106 638
+270 wait 3
+271 shot 60_anadolu_siparis
+272 tap 296 306
+273 wait 3
+274 shot 61_personel
+275 tap 296 350
+276 wait 3
+277 shot 62_sube
+278 tap 296 394
+279 wait 3
+280 shot 63_yorumlar
+281 tap 296 438
+282 wait 3
+283 shot 64_defter
+284 tap 296 484
+285 wait 3
+286 shot 65_gorevler
+287 tap 296 528
+288 wait 3
+289 shot 66_mahalle
