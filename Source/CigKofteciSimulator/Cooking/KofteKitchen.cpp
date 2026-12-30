@@ -192,7 +192,7 @@ void AKofteKitchen::SetTool(EKofteTool T)
 	ToolMesh->SetRelativeScale3D(FVector(T == EKofteTool::Lettuce ? 0.36 : T == EKofteTool::Pickle ? 0.6 : T == EKofteTool::Water ? 1.3 : 1.0)); // avuçtaki tutam: tahtayı kapatmaz
 	ToolTilt = 0.0f;
 	const FName Liquid = T == EKofteTool::Water ? FName("M_Glass") : T == EKofteTool::Lemon ? FName("M_LemonJuice") : T == EKofteTool::Pomegranate ? FName("M_SaucePomegranate") : FName("M_SauceHot");
-	if (Drops && Assets) Drops->SetMaterial(0, Assets->Material(Liquid));
+	if (Drops && Assets) { Drops->SetVisibility(false); Drops->SetMaterial(0, Assets->Material(Liquid)); }
 	if (!Game || !Game->HasGame()) return;
 	RollLead = 0.0f;
 }

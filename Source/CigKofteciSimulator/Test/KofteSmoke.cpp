@@ -472,16 +472,16 @@ void AKofteSmoke::Tick(float Dt)
 			PC->Kitchen()->Pour(EKofteTool::Water, true);
 			Next(12);
 		}
-		else if (K == 9)
+		else if (K == 9) { Shoot(TEXT("yogurma")); Next(4); }
+		else if (K == 10)
 		{
-			Shoot(TEXT("yogurma"));
 			PC->Kitchen()->Pour(EKofteTool::Water, false);
 			Check(TEXT("su_dugmesi"), S.Batch.Moisture() > 0.02f && PC->Kitchen()->Tool() == EKofteTool::Knead, FString::Printf(TEXT("nem %.2f"), S.Batch.Moisture()));
 			Next(4);
 		}
-		else if (K == 10) { PC->Kitchen()->Discard(); PC->OpenPhone(1); Next(30); }
-		else if (K == 11) { Shoot(TEXT("telefon")); Next(4); }
-		else if (K == 12)
+		else if (K == 11) { PC->Kitchen()->Discard(); PC->OpenPhone(1); Next(30); }
+		else if (K == 12) { Shoot(TEXT("telefon")); Next(4); }
+		else if (K == 13)
 		{
 			PC->SetMode(EKofteMode::Play);
 			const uint64 A = S.StateHash();
@@ -489,14 +489,14 @@ void AKofteSmoke::Tick(float Dt)
 			Check(TEXT("kayit_yukleme"), bSaved && bLoaded && G->Sim().StateHash() == A);
 			Next(4);
 		}
-		else if (K == 13)
+		else if (K == 14)
 		{
 			PC->EndDay();
 			Check(TEXT("gun_ozeti"), PC->Mode() == EKofteMode::Summary && !G->Sim().History.empty());
 			Next(30);
 		}
-		else if (K == 14) { Shoot(TEXT("gun_ozeti")); Next(4); }
-		else if (K == 15)
+		else if (K == 15) { Shoot(TEXT("gun_ozeti")); Next(4); }
+		else if (K == 16)
 		{
 			PC->NextMorning();
 			Check(TEXT("yeni_sabah"), PC->Mode() == EKofteMode::Play && G->Sim().Clock.Day == 2);
@@ -506,7 +506,7 @@ void AKofteSmoke::Tick(float Dt)
 			Check(TEXT("kalabalik"), Crowd->People().Num() > 3, FString::Printf(TEXT("%d aktor, %d etkin"), Crowd->People().Num(), Alive));
 			Next(10);
 		}
-		else if (K == 16) // yakın plan: yüz, saç, kumaş
+		else if (K == 17) // yakın plan: yüz, saç, kumaş
 		{
 			Sky->Freeze(10.2f, 0.3f, 0.0f);
 			const APawn* Me = PC->GetPawn();
@@ -515,8 +515,8 @@ void AKofteSmoke::Tick(float Dt)
 			PC->SetViewTarget(Director);
 			Next(30);
 		}
-		else if (K == 17) { Shoot(TEXT("oyuncu_yakin")); Next(4); }
-		else if (K == 18) // telefonda görünecek dokunmatik düzen
+		else if (K == 18) { Shoot(TEXT("oyuncu_yakin")); Next(4); }
+		else if (K == 19) // telefonda görünecek dokunmatik düzen
 		{
 			Director->Release();
 			Sky->Unfreeze();
@@ -524,28 +524,28 @@ void AKofteSmoke::Tick(float Dt)
 			PC->bTouch = true;
 			Next(24);
 		}
-		else if (K == 19) { Shoot(TEXT("dokunmatik")); Next(4); }
-		else if (K == 20) { PC->OpenKitchen(EKofteBoard::Wrap); PC->Kitchen()->LayLavash(); Next(24); }
-		else if (K == 21) { Shoot(TEXT("dokunmatik_tezgah")); Next(4); }
-		else if (K == 22) { PC->Kitchen()->Discard(); PC->SetMode(EKofteMode::Play); PC->SetMode(EKofteMode::Cine); Next(50); } // açılış sinematiği
-		else if (K == 23) { Shoot(TEXT("sinematik")); Next(4); }
-		else if (K == 24)
+		else if (K == 20) { Shoot(TEXT("dokunmatik")); Next(4); }
+		else if (K == 21) { PC->OpenKitchen(EKofteBoard::Wrap); PC->Kitchen()->LayLavash(); Next(24); }
+		else if (K == 22) { Shoot(TEXT("dokunmatik_tezgah")); Next(4); }
+		else if (K == 23) { PC->Kitchen()->Discard(); PC->SetMode(EKofteMode::Play); PC->SetMode(EKofteMode::Cine); Next(50); } // açılış sinematiği
+		else if (K == 24) { Shoot(TEXT("sinematik")); Next(4); }
+		else if (K == 25)
 		{
 			const bool bCine = PC->Mode() == EKofteMode::Cine;
 			PC->SkipCine();
 			Check(TEXT("sinematik"), bCine && PC->Mode() == EKofteMode::Play && PC->GetViewTarget() == PC->GetPawn());
 			Next(20);
 		}
-		else if (K == 25) // fotoğraf modu: serbest kamera gezer, arayüzsüz görüntü diske yazılır
+		else if (K == 26) // fotoğraf modu: serbest kamera gezer, arayüzsüz görüntü diske yazılır
 		{
 			PC->OpenPhoto();
 			for (int32 I = 0; I < 20; ++I) Director->PhotoMove(FVector2D(0.6, -0.4), 0.05f);
 			Director->PhotoLook(FVector2D(-16.0, 4.0));
 			Next(20);
 		}
-		else if (K == 26) { Shoot(TEXT("fotograf_modu")); PhotosBefore = CountPhotos(); Next(4); }
-		else if (K == 27) { PC->TakePhoto(); Next(30); }
-		else if (K == 28)
+		else if (K == 27) { Shoot(TEXT("fotograf_modu")); PhotosBefore = CountPhotos(); Next(4); }
+		else if (K == 28) { PC->TakePhoto(); Next(30); }
+		else if (K == 29)
 		{
 			const int32 After = CountPhotos();
 			Check(TEXT("fotograf_modu"), PC->Mode() == EKofteMode::Photo && After == PhotosBefore + 1, FString::Printf(TEXT("%d dosya"), After));
