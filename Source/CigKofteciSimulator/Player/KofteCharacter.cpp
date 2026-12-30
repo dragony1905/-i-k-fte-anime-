@@ -169,7 +169,7 @@ void AKofteCharacter::PetCat(const FVector& Cat)
 	// PetCat klibinde sağ el, kökün 38 cm önünde ve 11 cm sağındaki 28 cm yükseklikte gezer: kök ona göre yerleşir
 	const FVector Right(-Way.Y, Way.X, 0.0);
 	FVector To = Cat - Way * 38.0 - Right * 11.0;
-	To.Z = GetActorLocation().Z;
+	To.Z = FMath::Clamp(Cat.Z - 25.0 + HalfHeight, GetActorLocation().Z - 40.0, GetActorLocation().Z + 25.0); // kedinin bastığı zemin (NearestCat 25 cm yukarısını verir): kaldırım kenarında da el sırtına değer
 	SatFrom = GetActorLocation();
 	Glide(To, 0.35f, static_cast<float>(Way.Rotation().Yaw));
 	PetLeft = 4.15f;
