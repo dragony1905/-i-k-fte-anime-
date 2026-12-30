@@ -25,12 +25,21 @@ serpiyor, limonu sıkıp dürümü sarıyorsun. Ne kadar koyduğun ve nasıl sar
 de, kasan da buna göre değişiyor.
 
 > [!NOTE]
-> **İndirme:** APK otomatik derlenen bir geliştirme sürümü (Android, arm64, yaklaşık 220 MB). Android 14 sanal
-> telefonda açılıp oynandı; gerçek bir telefonda kare hızı ve ısınma bilinmiyor. Ayrıntılar
-> [test raporunda](Docs/TEST_RAPORU.md).
+> **İndirme:** APK otomatik derlenen bir geliştirme sürümü (yaklaşık 220 MB; Android 9 ve üstü, 64 bit, Vulkan
+> destekleyen telefon). Android 14 sanal telefonda açılıp oynandı; gerçek bir telefonda kare hızı ve ısınma bilinmiyor.
+> Ayrıntılar [test raporunda](Docs/TEST_RAPORU.md).
 
 **Bilgisayarda, kurulumsuz:** tarayıcı sürümünün ZIP'ini bir klasöre çıkar. Windows'ta `BASLAT.bat` dosyasına çift
 tıkla, Mac ve Linux'ta `python3 sunucu.py` çalıştır; oyun Chrome ya da Edge'de açılır.
+
+**Son sürümde:**
+
+- Dükkândaki çelik, çini ve cam odayı; vitrin camları ve su birikintileri karşı kaldırımı yansıtıyor (PBR).
+- Sos şişesi parmağın altında, damlayarak akıyor; yoğururken su ve isot düğmesi basılı tutulunca dökülüyor.
+- Telefonda parmak kıpırdamadan basılı dururken sosun kesilmesi düzeltildi.
+- Bilgisayarda dolaptan içecek seçilebiliyor, ikinci seçenek `R` tuşunda.
+- Yeni oyun kapının tam karşısında başlıyor, ilk müşteri daha çabuk geliyor.
+- Çekilen fotoğraf telefonda galeriye, bilgisayarda indirilenlere gidiyor.
 
 ## Oyundan görüntüler
 
