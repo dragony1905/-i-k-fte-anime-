@@ -506,6 +506,7 @@ c = lerp(saturate(h_), c, ten_);
 	G.To(E, TEXT("Glow"), MP_EmissiveColor);
 	G.To(E, TEXT("Ao"), MP_AmbientOcclusion);
 	if (bFace) G.To(G.Scalar(TEXT("Rough"), 0.62f), TEXT(""), MP_Roughness);
+	G.To(G.Scalar(TEXT("Spec"), bFace ? 0.35f : 0.42f), TEXT(""), MP_Specular);
 	Finish(M);
 	return M;
 }
@@ -682,6 +683,7 @@ UMaterialInterface* FKofteMaterials::Character(const FString& Slot)
 	Short.RemoveFromStart(TEXT("M_"));
 	const bool bFace = Short.EndsWith(TEXT("_Face"));
 	UMaterialInstanceConstant* I = NewInstance(Slot, bFace ? Masters[TEXT("Face")] : Masters[TEXT("Skin")], Made);
+	if (Short.Contains(TEXT("Hair"))) ULib::SetMaterialInstanceScalarParameterValue(I, "Spec", 0.20f); // gökyüzü saçın üstünde gri leke gibi parlamasın
 	if (Short.StartsWith(TEXT("Player_"))) ULib::SetMaterialInstanceVectorParameterValue(I, "Tone", FLinearColor(0.93f, 0.90f, 0.89f)); // ana karakterin renkleri tasarımından ölçüldü
 	auto Set = [I](const TCHAR* Param, const FString& Tex) { if (UTexture2D* T = KofteImport::Texture(Tex)) { ULib::SetMaterialInstanceTextureParameterValue(I, Param, T); return true; } return false; };
 	if (bFace)

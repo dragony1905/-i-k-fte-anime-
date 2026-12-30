@@ -661,7 +661,7 @@ def hair(i):
     def f(p):
         t = 1 - p.v
         rng = np.random.default_rng(100 + i)
-        p.fill(C["hair"], .46)
+        p.fill(C["hair"], .55)
         # kök koyu, orta sıcak, uç biraz koyu-kızıl
         p.over(ss((.24 - t) / .24) * .62, C["hair_sh"])
         p.over(np.exp(-((t - .56) / .20) ** 2) * .34, "#724236")
@@ -681,10 +681,10 @@ def hair(i):
         z = _zigzag(p, 200 + i, t, .42, .055, .085, 13)
         z2 = _zigzag(p, 300 + i, t, .43, .020, .045, 13)
         fade = ss(np.minimum(p.u, 1 - p.u) / .10)
-        p.over(z * fade * .50, C["hair_hi"], rough=.38)
-        p.over(z2 * fade * .28, C["hair_lit"], rough=.35)
+        p.over(z * fade * .50, C["hair_hi"], rough=.47)
+        p.over(z2 * fade * .28, C["hair_lit"], rough=.44)
         z3 = _zigzag(p, 400 + i, t, .73, .018, .060, 9)
-        p.over(z3 * fade * .26, C["hair_hi"], rough=.40)
+        p.over(z3 * fade * .26, C["hair_hi"], rough=.48)
         # kenar: çizilmiş kontur hissi + ince kenar ışığı
         ed = np.minimum(p.u, 1 - p.u)
         p.over(ss((.055 - ed) / .055) * .80, C["hair_sh"])
@@ -696,7 +696,7 @@ def hair(i):
 def cap(p):
     """Kep: v=0 saç çizgisi, v=1 toka. Teller tokaya akar."""
     v = p.v
-    p.fill(C["hair"], .46)
+    p.fill(C["hair"], .55)
     s1, s2 = _streak(p, 9, 60, .006), _streak(p, 10, 380, .003)
     p.col = p.col * (1 + .100 * np.clip(s1, -1.6, 1.6) + .035 * np.clip(s2, -1.6, 1.6))[..., None]
     rng = np.random.default_rng(3)
@@ -714,8 +714,8 @@ def cap(p):
     kay = .06 * H.gnoise(p.u, p.v * 0 + .5, 78, 9, 2, 2, True)
     z = _zigzag(p, 21, v + kay, .50, .060, .120, 46)
     z2 = _zigzag(p, 22, v + kay, .51, .018, .060, 46)
-    p.over(H.cv2.GaussianBlur((z * br * guc).astype(np.float32), (0, 0), 1.2) * .46, C["hair_hi"], rough=.37)
-    p.over(z2 * br * guc * .34, C["hair_lit"], rough=.34)
+    p.over(H.cv2.GaussianBlur((z * br * guc).astype(np.float32), (0, 0), 1.2) * .46, C["hair_hi"], rough=.47)
+    p.over(z2 * br * guc * .34, C["hair_lit"], rough=.44)
     p.over(ss((.12 - v) / .12) * .50, C["hair_sh"])
     p.over(ss((v - .86) / .14) * .62, C["hair_sh"])
     p.hgt += .00014 * np.clip(s2, -1.5, 1.5)
