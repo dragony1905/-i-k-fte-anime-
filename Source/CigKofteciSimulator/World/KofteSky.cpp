@@ -167,12 +167,12 @@ void AKofteSky::Tick(float Dt)
 	const bool bLamps = Shop && Shop->LightsOn();
 	FLinearColor Room = FMath::Lerp(FLinearColor(0.020f, 0.026f, 0.050f), FLinearColor(0.30f, 0.29f, 0.27f), S.Daylight * (1.0f - 0.45f * Grey));
 	if (bLamps) Room += FLinearColor(0.46f, 0.335f, 0.21f) * (FMath::Lerp(1.15f, 0.9f, S.Daylight) * ShopLampStrength * (bLumen ? 0.25f : 1.0f)); // bilgisayarda lambalar gerçek
-	Room *= FMath::Pow(2.0f, -Ev); // pozlama gece açılır, içerisi hep aynı parlaklıkta görünsün
+	Room *= FMath::Pow(2.0f, -Ev) * (bLumen ? 1.6f : 1.0f); // pozlama gece açılır, içerisi hep aynı parlaklıkta görünsün
 	Room.A = bLumen ? 0.6f : 1.0f; // Lumen'de yalnızca dolgu: kapalı dükkân camdan bakınca kapkara durmasın
 
 	// Hacim gölgeleri koyulaştırır, açık yerler aynı kalsın. Lumen gökyüzünü evlerin arasında gerçekte olduğu kadar kısar; sabit pozlamalı
 	// çizgi film görünümünde gölgedeki cepheler siyaha düşüyordu, telefondaki aydınlığa denk gelecek kadar güçlendirilir
-	SkyLight->SetIntensity(bLumen ? FMath::Lerp(1.15f, 2.2f, FMath::SmoothStep(0.0f, 0.35f, S.Daylight)) : FMath::Lerp(1.50f, 1.3f, S.Daylight));
+	SkyLight->SetIntensity(bLumen ? FMath::Lerp(0.75f, 2.2f, FMath::SmoothStep(0.0f, 0.35f, S.Daylight)) : FMath::Lerp(1.50f, 1.3f, S.Daylight));
 	SkyLight->SetLightColor(FLinearColor(1.0f, 0.90f, 0.78f)); // gölgeler masmavi olmasın
 	// Telefonda her çekim ekran kartını bir an bekletir: yalnızca gökyüzünün rengi gözle görülür değişince yenile.
 	// Açılıştaki ilk çekimlerde gölgelendiriciler daha hazır olmayabilir; onlar koşulsuz tekrarlanır.
