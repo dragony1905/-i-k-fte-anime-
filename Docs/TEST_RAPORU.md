@@ -11,7 +11,7 @@ Son güncelleme: 30 Aralık 2026. Aşağıdaki her satır gerçekten çalıştı
 | Varlık bütünlüğü | GitHub Actions | 206 model, 13 karakter, 38 animasyon, 377 doku, 87 ses; eksik ya da bozuk dosya yok |
 | Unreal 5.9 editörüne içe aktarma | GitHub Actions, gerçek editör | **845 varlık, 0 hata** |
 | Oyunun kendisi, telefon çizicisi | GitHub Actions, ekran kartsız (Mesa lavapipe) | **28 denetimin 28'i geçti**, 22 görüntüde bozuk piksel yok |
-| Android paketi (yayındaki APK) | Android 14 sanal telefon, ARM çevirisiyle | açılıyor, dokunma çalışıyor; oyun kendi testinde tam bir iş gününü oynadı: 28 denetimin 27'si geçti (ayrıntı altta) |
+| Android paketi (yayındaki APK) | Android 14 sanal telefon, ARM çevirisiyle | açılıyor, dokunma çalışıyor; oyun kendi testinde tam bir iş gününü oynadı: **28 denetimin 28'i geçti** |
 | Tarayıcı paketi | Linux ve gerçek Windows (`BASLAT.bat`), Chrome | ikisinde de açılıyor; kısa testin 8 denetimi geçti, bozuk piksel yok |
 | Tarayıcıda elle oynama | Chrome; fare, klavye ve dokunma | dükkân açma, sipariş, içecek, sarma, paketleme, teslim ve ödeme döngüsü tamamlandı (+780 ¥, %79 memnuniyet); yoğurma, tedarikçiye sipariş ve fotoğraf modu denendi. Bulunan hatalar altta, hepsi düzeltildi |
 | Bilgisayar çizicisi (Lumen) | GitHub Actions, ekran kartsız | 8 denetimin 8'i geçti, 5 görüntü temiz. Nanite ve sanal gölge haritaları yazılımsal çizicide çalışmadığı için kapalıydı, onlar sınanmadı |
@@ -25,9 +25,9 @@ göstermezler.
 başlar, dükkân açılır, müşteriler gelir, siparişler gerçek tezgâh sınıfında hazırlanıp teslim edilir, ödeme alınır, gün
 kapanır, ertesi sabah başlar. Son koşuda 15 müşteri geldi, 16.520 ¥ satış yapıldı; test 262 saniye sürdü.
 
-Yayındaki APK aynı testi Android 14 sanal telefonda da oynadı: 17 müşteri, 15.970 ¥ satış, çekilen fotoğraf galeride.
-Geçmeyen tek denetim `hesap_tusu`: o anda kasada iki müşteri vardı, oyun önce ötekini önerdi, istenen iş ikinci düğmede
-kaldı; test yalnızca ilk düğmeye bakıyordu. Testin beklentisi düzeltildi.
+Yayındaki APK aynı testi Android 14 sanal telefonda da oynadı: 17 müşteri, 17.070 ¥ satış, 28 denetimin 28'i; çekilen
+fotoğraf telefonun galerisinde. Bir önceki APK'da `hesap_tusu` geçmemişti: kasada aynı anda iki müşteri vardı, oyun önce
+ötekini önerdi ve istenen iş ikinci düğmede kaldı. Hata oyunda değil testin beklentisindeydi, test düzeltildi.
 
 | Denetim | Ne kanıtlıyor |
 |---|---|
