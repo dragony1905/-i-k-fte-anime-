@@ -247,9 +247,9 @@ bool AKofteSmoke::RunLight()
 	}
 	else
 	{
-		Probe(TEXT("golge_geri"));
+		Probe(TEXT("golge_geri")); // birkaç puan fark sokaktan geçenlerdendir; gölgeler gelmezse fark, kapalıykenkiyle aynı kalır
 		const float Cascades = FMath::Min(Num(TEXT("r.Shadow.CSM.MaxCascades")), static_cast<float>(Sky->Cascades())), Far = Sky->ShadowDistance() * Num(TEXT("r.Shadow.DistanceScale")) * 0.01f;
-		Check(TEXT("golge_haritasi"), Without > 2.0 && Change() < 3.0, FString::Printf(TEXT("%.0f kademe x %.0f, %.0f m; kapaninca goruntunun isigi yuzde %.1f, kalite geri yukseltilince yuzde %.1f farkli"), Cascades, Num(TEXT("r.Shadow.MaxCSMResolution")), Far, Without, Change()));
+		Check(TEXT("golge_haritasi"), Without > 2.0 && Change() < Without * 0.5, FString::Printf(TEXT("%.0f kademe x %.0f, %.0f m; kapaninca goruntunun isigi yuzde %.1f, kalite geri yukseltilince yuzde %.1f farkli"), Cascades, Num(TEXT("r.Shadow.MaxCSMResolution")), Far, Without, Change()));
 		if (QualityBefore < 1) Settings->ApplyQuality(FMath::Max(QualityBefore, 0));
 	}
 	++Light;

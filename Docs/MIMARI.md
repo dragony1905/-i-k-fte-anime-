@@ -65,7 +65,9 @@ harita bunları kullanır: `BP_OyunModu`, `BP_Oyuncu`, `BP_Kumanda`, `BP_Gokyuzu
   `kofte.Hdri 0` eski, çizimden gelen ışığa döner.
 - **Gölge haritası:** güneş (gece ay) kademeli gölge haritası kullanır; kademe ve çözünürlük kalite düzeyine bağlıdır
   (`[ShadowQuality@n]`). Harita yalnızca yönlü ışığı bildiği için `KofteContact`, ayakların, gövdenin ve kedilerin altına tek çizim
-  çağrısıyla yumuşak temas gölgesi düşürür.
+  çağrısıyla yumuşak temas gölgesi düşürür. Kamera 8,5 metrenin üstüne çıkınca harita 2,5 kat uzağa uzanır (`RoofReach`).
+  Motor, `r.ShadowQuality` sıfırken duran eşyaların gölge komutunu üretmez ve sonucu saklar; bu yüzden kalite "Düşük"ten
+  yükselince `ApplyQuality` çizim komutlarını yeniden ürettirir.
 - **Cadde yansıması:** vitrin camı, su birikintisi, ıslak asfalt ve araba boyası karşı kaldırımı yansıtır (`StreetCode`).
   Caddenin iki yüzü `Tools/Isik/cephe.py` ile gündüz ve gece hâliyle tek dokuya çizilir (`T_StreetMirror`, 92 m × 11,5 m);
   yansıma ışını cephe düzlemine çarptırılıp o noktadaki renk, pürüzlülüğe göre bulanıklaşan katmandan okunur. Cam,

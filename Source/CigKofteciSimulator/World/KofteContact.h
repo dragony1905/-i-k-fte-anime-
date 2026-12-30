@@ -28,5 +28,6 @@ private:
 	TArray<float> Darkness;
 	FVector Eye = FVector::ZeroVector;
 	float Open = 1.0f; // güneş altında leke hafifler: orada asıl gölgeyi gölge haritası verir
+	bool bNoMap = false;
 	int32 Shown = 0;
 };

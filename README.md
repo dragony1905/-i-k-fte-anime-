@@ -38,6 +38,7 @@ tıkla, Mac ve Linux'ta `python3 sunucu.py` çalıştır; oyun Chrome ya da Edge
 - HDRI ışığı: ortam ışığı ve yansımalar beş gerçek gökyüzünden geliyor, saate ve havaya göre değişiyor.
 - Gölge haritası telefonda ve tarayıcıda iki kademeli ve daha keskin; kişilerin ayağının altına temas gölgesi düşüyor.
   Kamera çatıların üstüne çıkınca gölgeler de uzağa uzanıyor, kalite "Düşük"ten yükseltilince hemen geliyor.
+- "Düşük" kalitede tabela yazıları ve kenarlar artık bulanık değil.
 - Temizlikteki su, kedinin mırıltısı ve telefon zili artık susuyor; önceden bir kez başlayınca oyun kapanana kadar sürüyordu.
 - Dükkândaki çelik, çini ve cam odayı; vitrin camları ve su birikintileri karşı kaldırımı yansıtıyor (PBR).
 - Sos şişesi parmağın altında, damlayarak akıyor; yoğururken su ve isot düğmesi basılı tutulunca dökülüyor.

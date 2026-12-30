@@ -12,6 +12,7 @@
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "HAL/IConsoleManager.h"
 #include "Kismet/GameplayStatics.h"
 #include "Materials/MaterialInterface.h"
 #include "UObject/ConstructorHelpers.h"
@@ -57,7 +58,7 @@ void AKofteContact::Person(const USkeletalMeshComponent* Body, double GroundZ, f
 	const float K = bShop ? 1.0f : Open;
 	// Gövde: ayakta geniş ve soluk; otururken kalça sandalyenin üstündedir, leke yere daha dağınık düşer
 	const double High = Hips.Z - GroundZ;
-	Spot(FVector(Hips.X, Hips.Y, GroundZ + 0.9), Yaw, 66.0, 78.0, 0.40f * K * static_cast<float>(FMath::Clamp(1.9 - High / 100.0, 0.0, 1.0)));
+	Spot(FVector(Hips.X, Hips.Y, GroundZ + 0.9), Yaw, 66.0, 78.0, (bNoMap ? 0.62f : 0.40f) * K * static_cast<float>(FMath::Clamp(1.9 - High / 100.0, 0.0, 1.0)));
 	static const FName Feet[2][2] = {{"LeftFoot", "LeftToes"}, {"RightFoot", "RightToes"}};
 	for (const FName (&F)[2] : Feet)
 	{
@@ -76,7 +77,9 @@ void AKofteContact::Tick(float Dt)
 	Darkness.Reset();
 	const APlayerCameraManager* Cam = UGameplayStatics::GetPlayerCameraManager(this, 0);
 	Eye = Cam ? Cam->GetCameraLocation() : FVector::ZeroVector;
-	Open = FMath::Lerp(0.90f, 0.62f, FMath::SmoothStep(2.0f, 14.0f, AKofteSky::SunAltitude()));
+	static const IConsoleVariable* Map = IConsoleManager::Get().FindConsoleVariable(TEXT("r.ShadowQuality"));
+	bNoMap = Map && Map->GetInt() == 0; // telefonda "Düşük" kalite: gölge haritası yok, yere basma duygusunu yalnızca leke verir
+	Open = bNoMap ? 1.0f : FMath::Lerp(0.90f, 0.62f, FMath::SmoothStep(2.0f, 14.0f, AKofteSky::SunAltitude()));
 	if (const AKofteCharacter* Me = Cast<AKofteCharacter>(UGameplayStatics::GetPlayerPawn(this, 0)); Me && !Me->IsHidden())
 	{
 		const UCharacterMovementComponent* Move = Me->GetCharacterMovement();
