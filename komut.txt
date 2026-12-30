@@ -1,0 +1,2 @@
+1 wait 45
+2 shot 01_acilis
