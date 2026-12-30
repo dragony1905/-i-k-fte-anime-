@@ -308,3 +308,6 @@
 308 key 4
 309 wait 3
 310 shot 71b
+311 tap 603 540
+312 wait 8
+313 shot 72_gun_sonu
