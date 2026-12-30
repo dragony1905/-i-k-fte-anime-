@@ -21,13 +21,13 @@ boyuta göre. Şehri büyütmeden önce haritanın bölgelere ayrılıp uzaktaki
 | 2 | Ekonomi ve stok | ilk gün açılmadan bitebiliyor, malzeme satıştan önce bozuluyordu | tamam: ilk gün oyuncuyu bekler, kira 2. gün başlar, raf ömürleri uzadı, 20.000 yene kadar veresiye var |
 | 3 | Sipariş alma | bas-bırak çalışan düğme, öneri değişince dokunuşu kaçırıyordu | tamam: dokunuş anında çalışır, çift basış yok sayılır; gerçek telefonda denenmedi |
 | **2** | **Karakter ve fizik** | | |
-| 4 | Saç ve kıyafet | saçta kemik salınımı var, kıyafet sabit | yapılacak |
-| 5 | Sprint | yürüme ve koşma var, sprint yok | yapılacak |
-| 6 | Ayak kayması | konuşurken yürüyünce bacaklar duruyor | yapılacak |
-| 7 | Kıyafet çakışması | denetim aracı var, kol ve omuz yeniden bakılacak | yapılacak |
-| 8 | Oturma ve kalkma | sandalye ve bank var; çıkış noktası ve bank hizası eksik | yapılacak |
-| 9 | Kedi sevme | hareket genel, el kediye değmiyor | yapılacak |
-| 10 | Çarpışma | harita sınırı ve komşu kapıları kapalı | kısmen; masa, sandalye ve kamera bakılacak |
+| 4 | Saç ve kıyafet | saçta kemik salınımı vardı, kıyafet sabitti | tamam: saç beş halkalı yay, etek, önlük ve kol ağzı hıza ve dönüşe göre savrulup sönümlenir |
+| 5 | Sprint | yürüme ve koşma vardı, sprint yoktu | tamam: yürüme 215, koşma 430, depar 680 cm/sn; Shift ya da telefonda basılı düğme. Düğme gerçek telefonda denenmedi |
+| 6 | Ayak kayması | konuşurken yürüyünce bacaklar duruyordu | tamam: jest yalnız üst gövdeyi oynatır, dört adım klibi hıza göre eşlenir |
+| 7 | Kıyafet çakışması | yürürken eller eteğe 6 cm kadar giriyordu | büyük ölçüde: duruş ve yürüyüşte en çok 1 cm; tempolu yürüyüş, selam ve oturuşun bir iki karesinde 3 cm kalıyor |
+| 8 | Oturma ve kalkma | komşular banktan 40-65 cm uzakta, havada oturuyordu | tamam: herkes gerçek oturağa oturur, kalkınca oturmadan önceki boş yere döner |
+| 9 | Kedi sevme | hareket geneldi, el kediye değmiyordu | tamam: çömelip sırtını okşar (avuç en yakın 2,3 cm), kedi gözünü kapatıp sürtünür |
+| 10 | Çarpışma | harita sınırı ve komşu kapıları kapalıydı | tamam: çarpışma kutuları modellerle karşılaştırıldı, kamera 56 bakışta duvara girmedi. Dükkânın kendi kapısı bilerek çarpışmasız |
 | **3** | **Yeni hazırlama tezgâhı** | malzeme alttaki düğmelerden seçiliyor | yapılacak: kaba dokun, 1/2/3 dokunuş az/orta/çok |
 | **4** | **İnsanlar ve dükkânlar** | | |
 | 11 | Yoğunluk ve doğma | kişiler kapı ve harita ucundan çıkıyor | denetlenecek |
@@ -50,6 +50,18 @@ boyuta göre. Şehri büyütmeden önce haritanın bölgelere ayrılıp uzaktaki
   oyuncunun ilk gün kaybı sıfır.
 - **Performans:** çizim yükü değişmedi (gündüz caddesi yaklaşık 730-740 çağrı).
 - **Eksik kalan:** gerçek telefonda dokunma denemesi. Saklama koşulu olarak yalnız dolap yükseltmesi ve gece etkili.
+
+## 2. aşamanın sonucu (31 Aralık 2026)
+
+- **Değişen dosyalar:** `KofteAnimInstance`, `KofteCrowd` (kişiler); `KofteCharacter`, `KofteController`, `KofteInteraction` (oyuncu);
+  `KofteMaterials` (kumaş); `Neighborhood` (bank yerleri, konuşulan komşunun durması); `char_clips.py` ve bütün insan klipleri; `KofteSmoke` (testler).
+- **Derleme:** Unreal editöründe ve telefon çizicisinde temiz.
+- **Testler:** çekirdekte 84 testin 84'ü; oyunun içinde 56 denetimin 56'sı; 31 görüntüde bozuk renk yok.
+- **Yolda kalan ve düzeltilen denetimler:** iki komşunun aynı yere oturması, elin kedinin 29 cm üstünde kalması, yürüyen komşuyla
+  konuşulamaması, el ve eteğin iç içe geçmesi.
+- **Performans:** gündüz caddesi 784, gece 876, dükkân içi 567 çizim çağrısı; 1. aşamayla aynı düzeyde.
+- **Eksik kalan:** gerçek telefonda deneme (depar düğmesi, kumaş). Kumaş, bez benzetimi değil gölgelendiricide yay hesabıdır:
+  telefonda ucuzdur ama kumaş bacağa çarpıp kıvrılmaz. Yalnızca oyuncunun kıyafeti savrulur, komşularınki sabittir.
 
 ## Kurallar
 

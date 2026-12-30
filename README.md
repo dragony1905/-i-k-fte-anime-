@@ -113,7 +113,7 @@ Bu görüntüler oyunun kendisinden, Unreal Engine içinde çekildi.
   telefonda ve tarayıcıda da.
 - **Işık ve gölge:** beş HDRI (gece, alacakaranlık, akşam, gündüz, kapalı hava) güneşin yönüne dönüp birbirine karışıyor;
   güneş ve ay kademeli gölge haritasıyla gölge düşürüyor, gece lambalarının ışığı önceden hesaplı.
-- **Karakter:** yürüme, koşma, zıplama, taşıma, oturma, servis, telefon; bakış, göz kırpma, yüz ifadeleri.
+- **Karakter:** yürüme, koşma, depar, zıplama, taşıma, banka ve sandalyeye oturma, kedi sevme, servis, telefon; hıza göre savrulan saç ve kıyafet; bakış, göz kırpma, yüz ifadeleri.
   Birinci ya da üçüncü şahıs kamera.
 - **Arayüz:** 6 tema (Akşam, Açık cam, Siyah, Beyaz, Sakura, Matcha); dokunmatik, klavye, fare ve oyun kolu.
 
@@ -196,7 +196,8 @@ animasyon; Blender 5.3 ile kaydedildi, dokuları `RawAssets/Characters/Textures`
 
 | | Klavye ve fare | Dokunmatik |
 |---|---|---|
-| Yürü / koş | `W A S D` / `Shift` | sol taraftaki çubuk |
+| Koş / yürü | `W A S D` / `C` ile değişir | sol taraftaki çubuk: az itince yürür, sonuna kadar koşar |
+| Depar | `Shift` basılı | depar düğmesi basılı |
 | Bak | fare | sağ tarafta sürükle |
 | Etkileşim | `E` | ekrandaki düğme |
 | Öteki seçenek | `R` | ekrandaki ikinci düğme |
