@@ -148,3 +148,6 @@
 148 swipe 166 553 140 480 1800
 149 wait 2
 150 shot 31a
+151 tap 704 607
+152 wait 6
+153 shot 32_tezgah
