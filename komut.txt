@@ -112,3 +112,9 @@
 112 swipe 166 553 166 470 2000
 113 wait 2
 114 shot 24b
+115 tap 704 344
+116 wait 2
+117 shot 25_kaydet
+118 tap 704 274
+119 wait 2
+120 shot 25b
