@@ -12,7 +12,7 @@ namespace
 const FName BoneNeck("Neck"), BoneHead("Head"), Hair[3] = {FName("Ponytail1"), FName("Ponytail2"), FName("Ponytail3")};
 const FName Arm[2][3] = {{FName("RightUpperArm"), FName("RightLowerArm"), FName("RightHand")}, {FName("LeftUpperArm"), FName("LeftLowerArm"), FName("LeftHand")}};
 constexpr float WalkSpeed = 1.15f, RunSpeed = 3.4f; // kliplerin hızı (animations.json: root_speed_m_s)
-constexpr float WalkLength = 26.0f / 30.0f, RunLength = 20.0f / 30.0f;
+constexpr float WalkCycle = 26.0f / 30.0f, RunCycle = 20.0f / 30.0f;
 
 float Damp(float Now, float Target, float Rate, float Dt) { return FMath::Lerp(Target, Now, FMath::Exp(-Rate * Dt)); }
 } // namespace
@@ -154,7 +154,7 @@ void UKofteAnimInstance::NativeUpdateAnimation(float Dt)
 	AirBlend = Damp(AirBlend, bAir ? 1.0f : 0.0f, bAir ? 14.0f : 18.0f, Dt);
 	const float Move = FMath::Clamp(SmoothSpeed / (WalkSpeed * 0.55f), 0.0f, 1.0f);
 	const float Run = FMath::Clamp((SmoothSpeed - 1.75f) / (RunSpeed * 0.85f - 1.75f), 0.0f, 1.0f) * (1.0f - 0.8f * CarryBlend);
-	const float CyclesWalk = SmoothSpeed / WalkSpeed / WalkLength, CyclesRun = SmoothSpeed / RunSpeed / RunLength;
+	const float CyclesWalk = SmoothSpeed / WalkSpeed / WalkCycle, CyclesRun = SmoothSpeed / RunSpeed / RunCycle;
 	const float NextPhase = Phase + FMath::Lerp(CyclesWalk, CyclesRun, Run) * Dt;
 	if (SmoothSpeed > 0.3f && !bAir) StepCount += FMath::FloorToInt(NextPhase * 2.0f - 0.08f) - FMath::FloorToInt(Phase * 2.0f - 0.08f);
 	Phase = FMath::Frac(NextPhase);
@@ -189,9 +189,9 @@ void UKofteAnimInstance::NativeUpdateAnimation(float Dt)
 	}
 	Add(Proxy.Samples, "Idle", IdleTime, Base * (1.0f - Move) * (1.0f - CarryBlend) * (1.0f - AirBlend), true);
 	Add(Proxy.Samples, "CarryIdle", IdleTime, Base * (1.0f - Move) * CarryBlend * (1.0f - AirBlend), true);
-	Add(Proxy.Samples, "Walk", Phase * WalkLength, Base * Move * (1.0f - Run) * (1.0f - CarryBlend) * (1.0f - AirBlend), true);
-	Add(Proxy.Samples, "CarryWalk", Phase * WalkLength, Base * Move * (1.0f - Run) * CarryBlend * (1.0f - AirBlend), true);
-	Add(Proxy.Samples, "Run", Phase * RunLength, Base * Move * Run * (1.0f - AirBlend), true);
+	Add(Proxy.Samples, "Walk", Phase * WalkCycle, Base * Move * (1.0f - Run) * (1.0f - CarryBlend) * (1.0f - AirBlend), true);
+	Add(Proxy.Samples, "CarryWalk", Phase * WalkCycle, Base * Move * (1.0f - Run) * CarryBlend * (1.0f - AirBlend), true);
+	Add(Proxy.Samples, "Run", Phase * RunCycle, Base * Move * Run * (1.0f - AirBlend), true);
 	Add(Proxy.Samples, "JumpLoop", IdleTime, Base * AirBlend, true);
 	for (int32 I = Actions.Num() - 1, K = 0; I >= 0 && K < ActionWeight.Num(); --I, ++K) Add(Proxy.Samples, Actions[I].Name, Actions[I].Time, ActionWeight[K], Actions[I].bLoop);
 	Actions.RemoveAll([](const FAction& A) { return A.Target <= 0.0f && A.Weight <= 0.0f; });

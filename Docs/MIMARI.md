@@ -75,7 +75,32 @@ harita bunları kullanır: `BP_OyunModu`, `BP_Oyuncu`, `BP_Kumanda`, `BP_Gokyuzu
 - **Birleşik yüzey:** opak malzemeler tek malzemede toplanır (`M_Birlesik`). Dokular üç doku dizisinde
   (`TA_Yuzey_BC/N/ORM`), renk ve yüzey ayarları köşe verisinde durur. Toplam yüzey sayısı 1.169'dan 515'e indi.
 - **Hazır ışık hacmi:** telefonda ve tarayıcıda gece lambaları için gerçek ışık çizilmez. `Tools/Isik/isik_hacmi.py`
-  gökyüzü açıklığını (`V_Sky`) ve lamba ışığını gölgesiyle (`V_Lamp`) 256×176×16 hücrelik iki 3B dokuya önceden hesaplar.
+  gökyüzü açıklığını (`V_Sky`) ve lamba ışığını gölgesiyle (`V_Lamp`) 368×244×20 hücrelik iki 3B dokuya önceden hesaplar.
+
+## Çizim yükü, ışık ve üretim teknikleri
+
+| Teknik | Oyunda nasıl yapılıyor | Nerede |
+|---|---|---|
+| Çizim çağrısı birleştirme | Az tekrarlanan duran eşyalar 12 metrelik karelerde tek modelde birleşir (`SM_Parca_*`); çok tekrarlananlar örneklenerek çizilir | `World/KofteBatch.h`, içe aktarma komutu |
+| Görüş alanı elemesi | Her parçanın ve 48 metrelik örnek grubunun kendi sınır kutusu var; kameranın görmediği parça çizilmez | `World/KofteSet.cpp` |
+| Örtme elemesi | Binaların arkasında kalanları motor eler; test açık ve kapalı hâlini ayrı ayrı ölçer | `Test/KofteSmoke.cpp` |
+| Önceden hesaplı ışık | Gökyüzü açıklığı ve lamba ışığı, bir sekmesiyle 368×244×20 hücrede; dükkânın içi ayrıca 10 cm'lik hücrelerde (`V_Sky`, `V_Lamp`, `V_Dukkan`) | `Tools/Isik/isik_hacmi.py` |
+| Nesne havuzu | Sokaktaki kişiler açılışta bir kez yaratılır, gidenin yerine başka modelle yeniden kullanılır | `KofteCrowd::Warm` |
+| Köşe verisi küçültme | Yüzey ayarları köşeden çıkıp tabloya taşındı: köşe başına 40 yerine 28 bayt | `KofteImportCommandlet.cpp`, `KofteMaterials.cpp` |
+| Şerit doku (trim sheet) | Pervaz, kiriş ve saçak kenarları tek şerit dokusunu paylaşır | `Tools/Textures/trim.py`, `Tools/Blender/env_kit.py` |
+| Kullanılmayanı ayıklama | Paket yalnızca `Kokler` listesinden ulaşılan varlıkları alır | `Core/KofteRoots.h`, `Config/DefaultGame.ini` |
+| Ses üretimi | Yağmur, rüzgâr, dolap uğultusu, oda sesi ve akan su oyun çalışırken hesaplanır; ses dosyaları yok | `Kofte/Synth`, `Audio/KofteSynth` |
+| Yordamsal üretim | Yaprak, ot ve çakıl aynı tohumdan her seferinde aynı yere dağılır | `KofteStreet::BuildLitter`, `Kofte/Scatter` |
+| Atmosfer saçılması | Gökyüzünün ve uzaklık pusunun rengi güneşin yüksekliğinden hesaplanır | `Kofte/Atmosphere`, `World/KofteSky.cpp` |
+| Parçacıklar | Buhar, taç yaprağı, yağmur sıçraması ve kırıntı, tür başına tek çizimle | `World/KofteParticles` |
+| Cila katmanı (clear coat) | Araba boyası, seramik ve cilalı ahşapta ikinci parlak katman | `RawAssets/materials.json` (`coat`) |
+| ACES film eğrisi | Eğrinin değerleri açıkça ayarlı, motorun varsayılanına bırakılmadı | `World/KofteSky.cpp` |
+
+Her birini tek başına kapatıp farkı görmek için: `kofte.Bake`, `kofte.Scattering`, `kofte.NormalMap`, `kofte.Emissive`,
+`kofte.Reflection`, `kofte.Hdri`, `kofte.Particles`, `kofte.Litter` (0 ya da 1).
+
+**Harita sınırı:** mahallenin çevresinde görünmez duvarlar var; oyuncu yine de dışarı çıkar ya da düşerse son güvenli
+yerine döner. Komşu binaların kapı boşlukları çarpışma kutusuyla kapalı; `Tools/Kontrol/kapi_denetle.py` bunu her modelde denetler.
 
 ## Kalite düzeyleri
 
@@ -100,6 +125,7 @@ Değerler `Config/DefaultScalability.ini`, `Config/Android/AndroidScalability.in
 | `ue5-canli.yml` | Aynı işi hazır bekleyen tek makinede, her gönderimde yeniden yapar; sonuç `kanit` dalında |
 | `ue5-android.yml` | Oyunun Android sürümünü 8 makineye bölerek derler, APK'yı "gelisim" sürümüne koyar |
 | `ue5-web.yml` | Tarayıcı sürümünü (WebAssembly + WebGPU) 8 makineye bölerek derler, ZIP'i aynı sürüme koyar |
+| `ue5-windows.yml`, `ue5-exe.yml` | Motorun Windows sürümünü gerçek Windows makinelerinde derler, `.exe`yi birleştirir, paketler ve Windows'ta açıp dener |
 | `ue5-apk-dene.yml` | APK'yı Android öykünücüsüne kurar, açar, oyunun kendi testini oynatır; sonuç `kanit-apk` dalında |
 | `ue5-web-dene.yml` | Tarayıcı paketini gerçek Chrome'da açar ve oynatır; sonuç `kanit-webdene` dalında |
 

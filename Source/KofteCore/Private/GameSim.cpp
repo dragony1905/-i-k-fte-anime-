@@ -1138,7 +1138,8 @@ template <class Ar> void FGameSim::SerializeAll(Ar& A)
 	A & Rng & Clock & Weather & Town & Stock & Shop & Reputation & Wrap & Plate & Batch & Tray & Visits & Deliveries & Staff & Candidates & Branches & Reviews & Rivals;
 	std::vector<uint8_t> Done(QuestDone.begin(), QuestDone.end());
 	A & Done;
-	QuestDone.assign(Done.begin(), Done.end());
+	QuestDone.assign(Done.size(), false);
+	for (size_t I = 0; I < Done.size(); ++I) QuestDone[I] = Done[I] != 0;
 	QuestDone.resize(static_cast<size_t>(NumQuests()), false); // yeni sürümde görev eklenirse
 	A & Today & History & Stats & Cash;
 	A & PhaseV & Accumulator & OpenedHour & OpenHours & NextVisitId & NextGroupId & CookMass & CookFresh & CookQuality & CookCost & bLampState;
