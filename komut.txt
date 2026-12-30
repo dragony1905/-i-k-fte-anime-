@@ -167,3 +167,9 @@
 167 tap 780 400
 168 wait 2
 169 shot 34_kofte
+170 hold 560 380 800
+171 wait 2
+172 shot 35a
+173 swipe 560 70 600 380 900
+174 wait 2
+175 shot 35b
