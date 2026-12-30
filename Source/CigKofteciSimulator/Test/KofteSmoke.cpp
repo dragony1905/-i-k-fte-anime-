@@ -272,6 +272,7 @@ bool AKofteSmoke::RunTry()
 	if (Trying == ETry::Count)
 	{
 		FVector Goal = FVector::ZeroVector, Stand = FVector::ZeroVector;
+		bool bBeside = false;
 		auto Begin = [&](ETry T, int32 Visit, const TCHAR* Point)
 		{
 			const FKoftePoint* P = Shop->GetLayout().Point(Point);
@@ -282,7 +283,7 @@ bool AKofteSmoke::RunTry()
 			Stand = P->Stand;
 			const AKoftePerson* Who = Visit >= 0 && S.FindVisit(Visit) ? Crowd->Find(S.FindVisit(Visit)->Resident) : nullptr;
 			Goal = Who ? Who->GetActorLocation() : P->Target;
-			if (T == ETry::Give && Who && FVector::Dist2D(Goal, Stand) > 200.0) Stand = Goal + (P->Stand - Goal).GetSafeNormal2D() * 95.0; // masada oturana yanına gidilir
+			bBeside = T == ETry::Give && Who && FVector::Dist2D(Goal, Stand) > 200.0; // masada oturanın yanına gidilir
 		};
 		if (!Tried(ETry::Drink)) Begin(ETry::Drink, -1, TEXT("fridge_drink"));
 		for (const FVisit& V : S.Visits)
@@ -299,9 +300,19 @@ bool AKofteSmoke::RunTry()
 		}
 		if (Trying == ETry::Count) return false;
 		PC->SetMode(EKofteMode::Play);
-		const float To = static_cast<float>((Goal - Stand).Rotation().Yaw);
-		Hero->SetActorLocationAndRotation(FVector(Stand.X, Stand.Y, Hero->GetActorLocation().Z), FRotator(0, To + 100.0f, 0), false, nullptr, ETeleportType::TeleportPhysics);
-		PC->SetControlRotation(FRotator(-8, To, 0));
+		// Karakter masaya ya da sandalyeye denk gelirse motor onu uzağa itiyor: çevrede boş bir yer aranır
+		const double Z = Hero->GetActorLocation().Z;
+		const float Back = static_cast<float>((Stand - Goal).Rotation().Yaw);
+		for (int32 I = 0; I < 13; ++I)
+		{
+			const float Turn = 28.0f * static_cast<float>((I + 1) / 2) * (I % 2 ? -1.0f : 1.0f);
+			const FVector At = bBeside ? Goal + FRotator(0, Back + Turn, 0).Vector() * 125.0 : Stand;
+			const float To = static_cast<float>((Goal - At).Rotation().Yaw);
+			const bool bFree = Hero->TeleportTo(FVector(At.X, At.Y, Z), FRotator(0, To + 100.0f, 0));
+			PC->SetControlRotation(FRotator(-8, To, 0));
+			if (bFree && FVector::Dist2D(Hero->GetActorLocation(), At) < 40.0) break;
+			if (!bBeside) { Hero->SetActorLocationAndRotation(FVector(At.X, At.Y, Z), FRotator(0, To + 100.0f, 0), false, nullptr, ETeleportType::TeleportPhysics); break; }
+		}
 		return true;
 	}
 
@@ -312,7 +323,9 @@ bool AKofteSmoke::RunTry()
 	{
 		const FKofteTarget* T = PC->Interaction()->Best();
 		bTryRight = T && T->Use == Want[K] && (TryVisit < 0 || T->Id == TryVisit);
+		const AKoftePerson* Who = V ? Crowd->Find(V->Resident) : nullptr;
 		TrySeen = T ? T->Title.ToString() + TEXT(" ") + T->Detail.ToString() : FString(TEXT("oneri yok"));
+		if (!bTryRight && Who) TrySeen += FString::Printf(TEXT(" (musteri %.0f cm uzakta)"), FVector::Dist2D(Who->GetActorLocation(), Hero->GetActorLocation()));
 		TryTray = static_cast<int32>(S.Tray.size());
 		Tap(EKeys::E);
 	}

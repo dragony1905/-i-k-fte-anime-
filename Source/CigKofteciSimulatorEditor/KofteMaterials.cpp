@@ -201,8 +201,8 @@ if (slick_ > 0.01)
 {
 	float turn_ = abs(ray_.y) < 0.002 ? 0.002 : ray_.y;
 	float side_ = turn_ > 0.0 ? 1.0 : -1.0;                     // +1 güney yüzü, -1 dükkânın olduğu kuzey yüzü
-	float wall_ = max((side_ * 580.0 - WP.y) / turn_, 0.0);
-	float road_ = ray_.z < -0.001 ? WP.z / -ray_.z : 100000.0;
+	float wall_ = clamp((side_ * 580.0 - WP.y) / turn_, 0.0, 500000.0);
+	float road_ = ray_.z < -0.001 ? max(WP.z, 0.0) / -ray_.z : 1000000.0; // yukarı giden ışın yola hiç çarpmaz
 	float trip_ = min(wall_, road_);
 	float2 at_ = float2(WP.x + ray_.x * trip_, WP.z + ray_.z * trip_);
 	float cone_ = ro_ * 0.55 * trip_ + 0.0018 * (length(Cam - WP) + trip_); // pürüzlülük ve uzaklık bulanıklaştırır (cm)
@@ -414,9 +414,14 @@ float ro_ = 0.05;
 float3 f0_ = float3(0.04, 0.04, 0.04);
 )") + FString(ReflectCode) + StreetCode + TEXT(R"(
 float veil_ = saturate(Opacity + f * 0.55 * rin_);              // camın kendi rengi
-Glow = min(refl_ * 0.55, 0.30) + far_col_ * 1.7;                // lamba camda bembeyaz bir top gibi durmasın; dışarıda camın iki yüzü de yansıtır
-Spec = SpecK * (1.0 - hide_);
-Alpha = saturate(1.0 - (1.0 - veil_) * (1.0 - brdf_.g));
+// Dışarıda cam, gökyüzünü ve karşı kaldırımı yansıtır. Dükkânın içi oyunda gerçekte olduğundan aydınlık; yansıma da o oranda güçlü tutulur ki
+// karşıdan bakınca camın orada olduğu görülsün. Güneş camda parlar.
+float gain_ = lerp(4.4, 1.5, saturate(brdf_.g * 3.0));
+float3 above_ = lerp(Horizon.rgb, Zenith.rgb, pow(saturate(ray_.z), 0.52)) * saturate(slick_ - hide_) * brdf_;
+float3 spark_ = SunCol.rgb * (pow(saturate(dot(ray_, SunDr.xyz)), 700.0) * 5.0 * slick_ * (1.0 - 0.9 * SunDr.a));
+Glow = min(refl_ * 0.55, 0.30) + (far_col_ + above_) * gain_ + spark_;  // lamba camda bembeyaz bir top gibi durmasın
+Spec = SpecK * (1.0 - slick_);
+Alpha = saturate(1.0 - (1.0 - veil_) * (1.0 - saturate(brdf_.g * lerp(1.0, gain_, slick_))));
 return c * veil_;)"), CMOT_Float3, {{"Zenith", G.World(TEXT("Zenith"))}, {"Night", G.World(TEXT("Night"))}, {"Expo", G.World(TEXT("Expo"))}, {"Vol", G.World(TEXT("Vol"))}, {"SunDr", G.World(TEXT("SunDir"))}, {"SpecK", G.Scalar(TEXT("Specular"), 0.8f)}, {"Mirror", G.Object(TEXT("Mirror"), TEXT("T_StreetMirror"))}, {"BC", Bc}, {"VC", Vc}, {"Base", Base}, {"UseVc", UseVc}, {"WP", Wp}, {"Cam", G.Node<UMaterialExpressionCameraPositionWS>()}, {"WN", G.Node<UMaterialExpressionVertexNormalWS>()}, {"Opacity", G.Scalar(TEXT("Opacity"), 0.16f)}, {"Room", G.World(TEXT("Room"))}, {"Horizon", G.World(TEXT("Horizon"))}, {"SunCol", G.World(TEXT("SunColor"))}},
 			{{"Alpha", CMOT_Float1}, {"Glow", CMOT_Float3}, {"Spec", CMOT_Float1}});
 		G.To(E, TEXT("Glow"), MP_EmissiveColor);
