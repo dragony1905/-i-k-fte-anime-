@@ -43,3 +43,6 @@
 43 tap 640 360
 44 wait 20
 45 shot 13_oyun_basi
+46 swipe 166 553 166 460 4000
+47 wait 3
+48 shot 14_yuru
