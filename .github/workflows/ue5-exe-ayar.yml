@@ -1,0 +1,34 @@
+name: Windows görüntü ayarları
+# Yayındaki .exe'yi aynı anda farklı motor ayarlarıyla açar: görüntüyü bozan ayarı ayırmak için.
+on:
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: exe-ayar, cancel-in-progress: true }
+jobs:
+  dene:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { ad: taban, ayar: "", mesa: "" }
+          - { ad: gecicibellek, ayar: "r.RDG.TransientAllocator=0", mesa: "" }
+          - { ad: psoonhazirlik, ayar: "r.PSOPrecaching=0", mesa: "" }
+          - { ad: bloom, ayar: "r.BloomQuality=0", mesa: "" }
+          - { ad: gokyuzu, ayar: "r.SkyLightingQuality=0", mesa: "" }
+          - { ad: eszaman, ayar: "r.OneFrameThreadLag=0;r.RHICmdBypass=0;r.RHIThread.Enable=0", mesa: "" }
+          - { ad: linuxgibi, ayar: "r.PSOPrecaching=0;r.TextureStreaming=0;r.OneFrameThreadLag=0;r.RDG.TransientAllocator=0", mesa: "" }
+          - { ad: eskimesa, ayar: "", mesa: "25." }
+    env: { GH_TOKEN: "${{ github.token }}", TEST: "kisa", AYAR: "${{ matrix.ayar }}", MESA: "${{ matrix.mesa }}" }
+    steps:
+      - uses: actions/checkout@v5
+      - name: Aç
+        shell: pwsh
+        run: ./Tools/UE/ci/exe_dene.ps1 2>&1 | Tee-Object D:\exe_cikti.txt; exit $LASTEXITCODE
+      - name: Sonucu dala koy
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p /d/kanit; cp /d/exe_cikti.txt /d/kanit/ || true; cd /d/kanit; git init -q; git checkout -q -b x; git add -A
+          git -c user.name=kofte-ci -c user.email=noreply@github.com commit -q -m "ayar ${{ matrix.ad }}"; git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" x:kanit-ayar-${{ matrix.ad }}

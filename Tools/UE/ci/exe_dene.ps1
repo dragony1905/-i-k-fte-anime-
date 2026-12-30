@@ -8,7 +8,8 @@ if (-not (Test-Path D:\indir\CigKofteci-Windows.zip)) { "paket indirilemedi"; ex
 Expand-Archive D:\indir\CigKofteci-Windows.zip D:\oyun -Force
 $E = 'D:\oyun\CigKofteci\CigKofteci.exe'; if (-not (Test-Path $E)) { "CigKofteci.exe pakette yok"; exit 1 }
 
-gh release download -R pal1000/mesa-dist-win -p 'mesa3d-*-release-msvc.7z' -D D:\mesa --clobber
+$surum = @(); if ($env:MESA) { $surum = @(gh release list -R pal1000/mesa-dist-win -L 60 --json tagName --jq '.[].tagName' | Where-Object { $_.StartsWith($env:MESA) } | Select-Object -First 1); "Mesa: $surum" }
+gh release download @surum -R pal1000/mesa-dist-win -p 'mesa3d-*-release-msvc.7z' -D D:\mesa --clobber
 $arsiv = Get-ChildItem 'D:\mesa\*.7z' | Select-Object -First 1; if (-not $arsiv) { "Mesa indirilemedi"; exit 1 }
 7z x -y '-oD:\mesa' $arsiv.FullName | Select-Object -Last 2
 $icd = Get-ChildItem D:\mesa -Recurse -Filter 'lvp_icd.x86_64.json' | Select-Object -First 1 -ExpandProperty FullName
@@ -43,6 +44,10 @@ function Olaylar { # çökme ve eksik DLL ayrıntısı
 
 $S = "$env:LOCALAPPDATA\CigKofteciSimulator\Saved"; New-Item -ItemType Directory -Force $S | Out-Null
 Set-Content "$S\KofteSmoke.txt" "$env:TEST" -Encoding ascii
+if ($env:AYAR) { # denenecek motor ayarları: "r.X=0;r.Y=1"
+  New-Item -ItemType Directory -Force "$S\Config\Windows" | Out-Null
+  Set-Content "$S\Config\Windows\Engine.ini" (@('[SystemSettings]') + $env:AYAR.Split(';')) -Encoding ascii; Get-Content "$S\Config\Windows\Engine.ini"
+}
 $secenek = '-windowed -ResX=960 -ResY=540 -nosound -AllowCPUDevices -AllowSoftwareRendering'
 $basla = Get-Date; $p = Start-Process $E -ArgumentList "$secenek -unattended" -PassThru; $null = $p.Handle
 $son = $basla.AddMinutes(80); $n = 0; $sonuc = "$S\KofteSmoke\sonuc.json"; $cpu = 0; $bos = 0
@@ -72,5 +77,11 @@ Copy-Item "$S\KofteSmoke\*" $K -Recurse -Force -ErrorAction SilentlyContinue
 foreach ($d in 'Logs', 'Crashes') { if (Test-Path "$S\$d") { Copy-Item "$S\$d" $K -Recurse -Force -ErrorAction SilentlyContinue } }
 Get-ChildItem $K -Recurse -File | Where-Object Length -gt 40MB | Remove-Item -Force   # bellek dökümü dala konmaz
 Get-ChildItem $S -Recurse | Select-Object -First 40 FullName, Length | Format-Table -AutoSize | Out-String -Width 220
-if (Test-Path "$K\sonuc.json") { Get-Content "$K\sonuc.json" -Encoding utf8; exit 0 }
+if (Test-Path "$K\sonuc.json") {
+  Get-Content "$K\sonuc.json" -Encoding utf8
+  # Oyunun kendi testi renkleri görmez: sahnenin gerçekten renkli çizildiği görüntülerden denetlenir
+  $env:PYTHONUTF8 = '1'; pip install -q numpy pillow; python Tools/Kontrol/renk_denetle.py $K ekran hata; $renk = $LASTEXITCODE
+  if ((Get-Content "$K\sonuc.json" -Raw) -notmatch '"kalan":\s*0\b') { "oyunun testinde kalan denetim var"; exit 1 }
+  exit $renk
+}
 "sonuc.json yok"; exit 1
