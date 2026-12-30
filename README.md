@@ -37,6 +37,8 @@ tıkla, Mac ve Linux'ta `python3 sunucu.py` çalıştır; oyun Chrome ya da Edge
 - Yeni ana karakter: proje sahibinin çizimi Blender'da baştan modellendi (yüz, tutam tutam saç, kıyafet, eller, 10 ifade).
 - HDRI ışığı: ortam ışığı ve yansımalar beş gerçek gökyüzünden geliyor, saate ve havaya göre değişiyor.
 - Gölge haritası telefonda ve tarayıcıda iki kademeli ve daha keskin; kişilerin ayağının altına temas gölgesi düşüyor.
+  Kamera çatıların üstüne çıkınca gölgeler de uzağa uzanıyor, kalite "Düşük"ten yükseltilince hemen geliyor.
+- Temizlikteki su, kedinin mırıltısı ve telefon zili artık susuyor; önceden bir kez başlayınca oyun kapanana kadar sürüyordu.
 - Dükkândaki çelik, çini ve cam odayı; vitrin camları ve su birikintileri karşı kaldırımı yansıtıyor (PBR).
 - Sos şişesi parmağın altında, damlayarak akıyor; yoğururken su ve isot düğmesi basılı tutulunca dökülüyor.
 - Telefonda parmak kıpırdamadan basılı dururken sosun kesilmesi düzeltildi.

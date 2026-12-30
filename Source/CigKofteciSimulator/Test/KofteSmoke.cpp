@@ -209,8 +209,9 @@ bool AKofteSmoke::RunLight()
 	IConsoleVariable* Hdri = IConsoleManager::Get().FindConsoleVariable(TEXT("kofte.Hdri"));
 	IConsoleVariable* Shadow = IConsoleManager::Get().FindConsoleVariable(TEXT("r.ShadowQuality"));
 	if (Light > 4 || bShort || !Hdri || !Shadow) return false;
-	static int32 ShadowBefore = 0;
+	static int32 QualityBefore = 0;
 	static double Without = 0.0;
+	UKofteUserSettings* Settings = UKofteUserSettings::Get();
 	// Işığın hangi kısmı değişti: hücrelerin mutlak farkı / toplam parlaklık
 	auto Change = [this]()
 	{
@@ -224,7 +225,8 @@ bool AKofteSmoke::RunLight()
 		const FShot& X = ::Shots[0];
 		Sky->Freeze(X.Hour, X.Cloud, X.Rain);
 		Director->Shot(KofteUE::ToUE(X.From), KofteUE::ToUE(X.At), X.Fov);
-		ShadowBefore = Shadow->GetInt();
+		QualityBefore = Settings->Quality;
+		if (QualityBefore < 1) Settings->ApplyQuality(1); // "Düşük" gölgesizdir
 	}
 	else if (Light == 1) { Settle(); Probe(TEXT("isik_acik")); CellsOn = Cells; Hdri->Set(0, ECVF_SetByCode); Sky->Refresh(); }
 	else if (Light == 2)
@@ -235,12 +237,20 @@ bool AKofteSmoke::RunLight()
 		Shadow->SetWithCurrentPriority(0);
 		Sky->Refresh();
 	}
-	else if (Light == 3) { Probe(TEXT("golge_kapali")); Without = Change(); Shadow->SetWithCurrentPriority(ShadowBefore); }
-	else // gölgeler geri geldi mi: sonraki çekimler gölgesiz kalmasın
+	else if (Light == 3) // oyuncunun yapacağı gibi: "Düşük"e geçip geri dönünce gölgeler yerine gelmeli
+	{
+		Probe(TEXT("golge_kapali"));
+		Without = Change();
+		const int32 Level = Settings->Quality;
+		Settings->ApplyQuality(0);
+		Settings->ApplyQuality(Level);
+	}
+	else
 	{
 		Probe(TEXT("golge_geri"));
 		const float Cascades = FMath::Min(Num(TEXT("r.Shadow.CSM.MaxCascades")), static_cast<float>(Sky->Cascades())), Far = Sky->ShadowDistance() * Num(TEXT("r.Shadow.DistanceScale")) * 0.01f;
-		Check(TEXT("golge_haritasi"), Without > 2.0 && Change() < 3.0, FString::Printf(TEXT("%.0f kademe x %.0f, %.0f m; kapaninca goruntunun isigi yuzde %.1f, geri acilinca yuzde %.1f farkli"), Cascades, Num(TEXT("r.Shadow.MaxCSMResolution")), Far, Without, Change()));
+		Check(TEXT("golge_haritasi"), Without > 2.0 && Change() < 3.0, FString::Printf(TEXT("%.0f kademe x %.0f, %.0f m; kapaninca goruntunun isigi yuzde %.1f, kalite geri yukseltilince yuzde %.1f farkli"), Cascades, Num(TEXT("r.Shadow.MaxCSMResolution")), Far, Without, Change()));
+		if (QualityBefore < 1) Settings->ApplyQuality(FMath::Max(QualityBefore, 0));
 	}
 	++Light;
 	Wait = Light < 5 ? Sky->SettleFrames() : 4;

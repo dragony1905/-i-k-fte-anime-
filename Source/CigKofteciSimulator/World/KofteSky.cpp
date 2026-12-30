@@ -24,6 +24,7 @@ static TAutoConsoleVariable<int32> CVarSkyCapture(TEXT("kofte.RealTimeSky"), 1, 
 static TAutoConsoleVariable<int32> CVarHdri(TEXT("kofte.Hdri"), 1, TEXT("Gökyüzü ışığı ve yansımalar gerçek HDRI'den gelsin (0: çizilmiş gökyüzünden)"));
 
 float AKofteSky::AltitudeNow = 45.0f;
+static constexpr float StreetReach = 6500.0f, RoofReach = 16000.0f; // gölge haritasının uzandığı mesafe (cm, kalite çarpanından önce)
 
 AKofteSky::AKofteSky()
 {
@@ -33,7 +34,7 @@ AKofteSky::AKofteSky()
 	Sun->SetupAttachment(RootComponent);
 	Sun->SetMobility(EComponentMobility::Movable);
 	Sun->LightSourceAngle = 1.2f;           // yumuşak, çizgi film gölgesi
-	Sun->DynamicShadowDistanceMovableLight = 6500.0f;
+	Sun->DynamicShadowDistanceMovableLight = StreetReach;
 	Sun->DynamicShadowCascades = 4;         // üst sınır; kaçının çizileceğini kalite düzeyi seçer (Config/DefaultScalability.ini, [ShadowQuality@n])
 	Sun->CascadeDistributionExponent = 2.6f;
 	Sun->CascadeTransitionFraction = 0.12f;
@@ -145,7 +146,8 @@ void AKofteSky::Tick(float Dt)
 	const float SunUp = FMath::SmoothStep(-2.0f, 9.0f, S.AltitudeDeg), MoonUp = FMath::SmoothStep(4.0f, 10.0f, -S.AltitudeDeg);
 	const FLinearColor SunTint(S.R, S.G, S.B);
 	Sun->SetLightColor(bMoon ? FLinearColor(0.42f, 0.56f, 1.0f) : SunTint);
-	Sun->SetIntensity(bMoon ? MoonStrength * MoonUp * (1.0f - 0.7f * Grey) : SunStrength * SunUp * (1.0f - 0.82f * Grey));
+	// Işık tam sıfıra inmez: telefonda motor, sönen ve yanan güneş için bütün çizim komutlarını baştan üretir, alacakaranlıkta takılma olurdu
+	Sun->SetIntensity(FMath::Max(0.02f, bMoon ? MoonStrength * MoonUp * (1.0f - 0.7f * Grey) : SunStrength * SunUp * (1.0f - 0.82f * Grey)));
 
 	// --- gökyüzü renkleri: güneş yüksekliğine göre beş anahtar (gece, mor alacakaranlık, gün batımı, altın saat, gündüz)
 	struct FKey { float Alt; FLinearColor Zenith, Horizon, Lit, Shade; float Ev; };
@@ -238,6 +240,9 @@ void AKofteSky::Tick(float Dt)
 	const APlayerCameraManager* Cam = UGameplayStatics::GetPlayerCameraManager(this, 0);
 	const FVector Eye = Cam ? Cam->GetCameraLocation() : FVector::ZeroVector;
 	Dome->SetWorldLocation(FVector(Eye.X, Eye.Y, 0.0));
+	// Kamera çatıların üstüne çıkınca (sinematik, fotoğraf modu) gölge haritası da daha uzağa uzanır; aradaki boşluk gidip gelmeyi önler
+	const bool bHigh = Eye.Z > (bReachHigh ? 650.0 : 850.0);
+	if (bHigh != bReachHigh) { bReachHigh = bHigh; Sun->SetDynamicShadowDistanceMovableLight(bHigh ? RoofReach : StreetReach); }
 	const bool bRaining = Rain > 0.03f;
 	if (RainDrops->IsVisible() != bRaining) RainDrops->SetVisibility(bRaining);
 	if (bRaining) RainDrops->SetWorldLocation(FVector(FMath::GridSnap(Eye.X, 300.0), FMath::GridSnap(Eye.Y, 300.0), Eye.Z));

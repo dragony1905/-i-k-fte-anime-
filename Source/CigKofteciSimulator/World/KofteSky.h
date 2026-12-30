@@ -48,7 +48,7 @@ private:
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UPostProcessComponent> Post;
 	UPROPERTY(Transient) TObjectPtr<UMaterialParameterCollection> Params;
 	static float AltitudeNow;
-	bool bFrozen = true;
+	bool bFrozen = true, bReachHigh = false;
 	float FrozenHour = 17.2f, FrozenCloud = 0.35f, FrozenRain = 0.0f, CaptureIn = 0.0f, CaptureAge = 0.0f, Flash = 0.0f;
 	int32 Captures = 0;
 	FLinearColor Captured = FLinearColor(-1.0f, -1.0f, -1.0f); // son çekimdeki gökyüzü
