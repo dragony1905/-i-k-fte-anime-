@@ -302,12 +302,15 @@ void UKofteInteraction::Perform(const FKofteTarget& T)
 	case EKofteUse::Cat:
 		if (Hero->IsPetting()) break;
 		Hero->Emote(EKofteFace::HappyClosed, 4.0f);
-		if (AKofteCrowd* Crowd = First<AKofteCrowd>(GetWorld()))
+		if (static_cast<size_t>(T.Id) < S.Town.Cats.size())
 		{
-			Crowd->PetCat(T.Id, static_cast<float>((T.At - Hero->GetActorLocation()).Rotation().Yaw));
+			// Kedi, öneri göründüğünden beri yürümüş olabilir: önce durdurulur, sonra durduğu yere uzanılır
 			S.Town.HoldCat(static_cast<size_t>(T.Id), 5.0f);
+			FVector At = KofteUE::ToUE(S.Town.Cats[static_cast<size_t>(T.Id)].Body.Pos);
+			At.Z = T.At.Z;
+			if (AKofteCrowd* Crowd = First<AKofteCrowd>(GetWorld())) Crowd->PetCat(T.Id, static_cast<float>((At - Hero->GetActorLocation()).Rotation().Yaw));
+			Hero->PetCat(At);
 		}
-		Hero->PetCat(T.At);
 		if (Audio) { Audio->PlayAnyAt(TEXT("S_CatMeow"), 3, T.At); Audio->PlayAt("S_CatPurr", T.At); }
 		break;
 	case EKofteUse::Shrine:
