@@ -23,7 +23,7 @@ göstermezler.
 
 `-KofteSmoke` seçeneği gerçek oyunu açar ve bir günü oyuncunun komutlarıyla baştan sona oynar: dünya kurulur, yeni oyun
 başlar, dükkân açılır, müşteriler gelir, siparişler gerçek tezgâh sınıfında hazırlanıp teslim edilir, ödeme alınır, gün
-kapanır, ertesi sabah başlar. Son koşuda 15 müşteri geldi, 16.520 ¥ satış yapıldı; test 262 saniye sürdü.
+kapanır, ertesi sabah başlar. Son koşuda 11 müşteri geldi, 12.190 ¥ satış yapıldı; test 254 saniye sürdü.
 
 Yayındaki APK aynı testi Android 14 sanal telefonda da oynadı: 17 müşteri, 17.070 ¥ satış, 28 denetimin 28'i; çekilen
 fotoğraf telefonun galerisinde. Bir önceki APK'da `hesap_tusu` geçmemişti: kasada aynı anda iki müşteri vardı, oyun önce
