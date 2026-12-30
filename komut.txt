@@ -322,3 +322,10 @@
 322 shot 74b
 323 wait 90
 324 shot 75_sabah8
+325 tap 704 607
+326 wait 2
+327 shot 76_acildi
+328 swipe 166 553 166 470 3500
+329 swipe 166 553 245 553 2800
+330 wait 1
+331 shot 77a
