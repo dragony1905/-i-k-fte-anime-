@@ -103,6 +103,8 @@ void AKofteSmoke::BeginPlay()
 	FFileHelper::LoadFileToString(File, *(Folder() / TEXT("KofteSmoke.txt")), FFileHelper::EHashOptions::None, FILEREAD_Silent);
 	bShort = FParse::Param(FCommandLine::Get(), TEXT("KofteKisa")) || File.Contains(TEXT("kisa"));
 	bBrief = FParse::Param(FCommandLine::Get(), TEXT("KofteGun")) || File.Contains(TEXT("gun"));
+	// "havuz": öykünücü ASTC dokuları açtığı için belleği dokuz kat harcar; gerçek telefondaki doku netliği görülsün diye havuz büyütülür
+	if (File.Contains(TEXT("havuz"))) if (IConsoleVariable* Pool = IConsoleManager::Get().FindConsoleVariable(TEXT("r.Streaming.PoolSize"))) Pool->Set(2200, ECVF_SetByCode);
 	if (File.Contains(TEXT("yarim"))) if (IConsoleVariable* Scale = IConsoleManager::Get().FindConsoleVariable(TEXT("r.ScreenPercentage"))) Scale->Set(50.0f, ECVF_SetByCode);
 }
 

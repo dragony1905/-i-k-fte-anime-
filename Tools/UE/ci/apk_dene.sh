@@ -68,7 +68,7 @@ adb shell input tap ${DUGME:-300 467}; sleep 45; bekle_de; sleep 45; cek dokunus
 # 3) oyunun kendi testi: tam bir iş günü. Çizimi işlemci yaptığı için kare saniyeler sürüyor, 3B sahne yarı çözünürlükte
 # Oyunun Saved klasörü dışarıya kapalı; test dosyası ve sonuçlar uygulamanın paylaşılan klasöründe (AKofteSmoke::Folder)
 adb shell am force-stop $P; S=/sdcard/Android/data/$P/files
-echo "${TEST:-gun yarim}" > /tmp/KofteSmoke.txt; adb shell mkdir -p $S; adb push /tmp/KofteSmoke.txt $S/KofteSmoke.txt 2>&1 | tail -1; adb shell "chmod 666 $S/KofteSmoke.txt; ls -la $S"  # dosyayı kabuk yazar, oyun okur
+echo "${TEST:-gun yarim havuz}" > /tmp/KofteSmoke.txt; adb shell mkdir -p $S; adb push /tmp/KofteSmoke.txt $S/KofteSmoke.txt 2>&1 | tail -1; adb shell "chmod 666 $S/KofteSmoke.txt; ls -la $S"  # dosyayı kabuk yazar, oyun okur
 adb logcat -c; ac > /dev/null; BAS=$(date +%s); n=0
 Y=$S/KofteSmoke
 while [ $(( $(date +%s) - BAS )) -lt "${SURE:-4300}" ]; do

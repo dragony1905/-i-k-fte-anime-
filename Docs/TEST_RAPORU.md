@@ -8,9 +8,9 @@ Son güncelleme: 30 Aralık 2026. Aşağıdaki her satır gerçekten çalıştı
 |---|---|---|
 | Oyun kuralları (çekirdek) | GitHub Actions: clang, gcc ve bellek/tanımsız davranış denetimi | **65 test, 262.979 denetim, 0 hata** (üçü de yeşil) |
 | 30 günlük denge benzetimi | GitHub Actions ve sohbet makinesi | acemi, orta ve usta oyuncuda dükkân ayakta kalıyor (tablo altta) |
-| Varlık bütünlüğü | GitHub Actions | 206 model, 13 karakter, 38 animasyon, 377 doku, 87 ses; eksik ya da bozuk dosya yok |
-| Unreal 5.9 editörüne içe aktarma | GitHub Actions, gerçek editör | **845 varlık, 0 hata** |
-| Oyunun kendisi, telefon çizicisi | GitHub Actions, ekran kartsız (Mesa lavapipe) | **28 denetimin 28'i geçti**, 22 görüntüde bozuk piksel yok |
+| Varlık bütünlüğü | GitHub Actions | 206 model, 13 karakter, 38 animasyon, 383 doku, 87 ses; eksik ya da bozuk dosya yok |
+| Unreal 5.9 editörüne içe aktarma | GitHub Actions, gerçek editör | **856 varlık, 0 hata** |
+| Oyunun kendisi, telefon çizicisi | GitHub Actions, ekran kartsız (Mesa lavapipe) | **32 denetimin 32'si geçti**, 22 görüntüde bozuk piksel yok |
 | Android paketi (yayındaki APK) | Android 14 sanal telefon, ARM çevirisiyle | açılıyor, dokunma çalışıyor; oyun kendi testinde tam bir iş gününü oynadı: **28 denetimin 28'i geçti** |
 | Tarayıcı paketi | Linux ve gerçek Windows (`BASLAT.bat`), Chrome | ikisinde de açılıyor; kısa testin 8 denetimi geçti, bozuk piksel yok |
 | Tarayıcıda elle oynama | Chrome; fare, klavye ve dokunma | dükkân açma, sipariş, içecek, sarma, paketleme, teslim ve ödeme döngüsü tamamlandı (+780 ¥, %79 memnuniyet); yoğurma, tedarikçiye sipariş ve fotoğraf modu denendi. Bulunan hatalar altta, hepsi düzeltildi |
@@ -23,7 +23,8 @@ göstermezler.
 
 `-KofteSmoke` seçeneği gerçek oyunu açar ve bir günü oyuncunun komutlarıyla baştan sona oynar: dünya kurulur, yeni oyun
 başlar, dükkân açılır, müşteriler gelir, siparişler gerçek tezgâh sınıfında hazırlanıp teslim edilir, ödeme alınır, gün
-kapanır, ertesi sabah başlar. Son koşuda 11 müşteri geldi, 12.190 ¥ satış yapıldı; test 254 saniye sürdü.
+kapanır, ertesi sabah başlar. Son koşuda 11 müşteri geldi, 11.910 ¥ satış yapıldı. Aynı koşuda HDRI kapatılınca görüntünün
+ışığı %10,4, gölge haritası kapatılınca %15,1 değişti; kalite geri yükseltilince fark %4,7'ye indi (sokaktan geçenler).
 
 Yayındaki APK aynı testi Android 14 sanal telefonda da oynadı: 17 müşteri, 17.070 ¥ satış, 28 denetimin 28'i; çekilen
 fotoğraf telefonun galerisinde. Bir önceki APK'da `hesap_tusu` geçmemişti: kasada aynı anda iki müşteri vardı, oyun önce
@@ -31,6 +32,9 @@ fotoğraf telefonun galerisinde. Bir önceki APK'da `hesap_tusu` geçmemişti: k
 
 | Denetim | Ne kanıtlıyor |
 |---|---|
+| `hdri` | ortam ışığı gerçekten HDRI'den geliyor: kapatılınca görüntünün ışığı ölçülebilir biçimde değişiyor |
+| `golge_haritasi` | güneş gölge düşürüyor; kalite "Düşük"e alınıp geri yükseltilince gölgeler yerine geliyor |
+| `temas_golgesi` | kişilerin ve kedilerin altında temas gölgesi var |
 | `mahalle`, `dukkan`, `eksik_varlik` | 586 + 124 eşya yerinde, oyunun istediği hiçbir varlık eksik değil |
 | `oyuncu`, `yeni_oyun`, `dukkan_acildi` | karakter doğuyor, oyun başlıyor, dükkân açılıyor |
 | `malzemeler` | oyundaki bütün malzemeler derli, hiçbiri damalı varsayılana düşmüyor |
@@ -42,6 +46,7 @@ fotoğraf telefonun galerisinde. Bir önceki APK'da `hesap_tusu` geçmemişti: k
 | `kayit_yukleme` | kaydedip yükleyince oyunun durumu birebir aynı (durum özeti eşit) |
 | `gun_ozeti`, `yeni_sabah`, `kalabalik` | gün kapanıyor, sabah geliyor, sokakta insanlar var |
 | `kedi_tusu`, `sohbet_tusu`, `otur_tusu`, `temizlik_tusu` | kediyi sevme, komşuyla konuşma, oturup kalkma ve temizlik gerçek tuşla çalışıyor |
+| `susmayan_ses` | gün boyunca başlayan döngülü seslerden hiçbiri başıboş kalmıyor |
 | `sinematik`, `fotograf_modu` | açılış sinematiği oynayıp geçilebiliyor, fotoğraf modu dosyaya görüntü yazıyor |
 | `gecersiz_piksel`, `ekran_goruntuleri` | hiçbir çekimde bozuk piksel yok, 22 görüntünün 22'si yazıldı |
 
@@ -56,14 +61,15 @@ fotoğraf telefonun galerisinde. Bir önceki APK'da `hesap_tusu` geçmemişti: k
 ## Performans
 
 Ekran kartı olmayan bir makinede kare hızı ölçmek anlamsız; onun yerine karttan bağımsız sayılar ölçüldü. Opak
-yüzeylerin tek malzemede birleştirilmesiyle kare başına çizim çağrısı en ağır sahnede 2.370'ten 1.245'e indi.
+yüzeylerin tek malzemede birleştirilmesiyle kare başına çizim çağrısı en ağır sahnede 2.370'ten 1.245'e indi; gölge
+haritasının ikinci kademesi bunu yaklaşık 1.500'e çıkardı.
 
 | Sahne (orta kalite, 1280×720) | Çizim çağrısı | Üçgen |
 |---|---|---|
-| Cadde, gündüz | 1.056 | 445 bin |
-| Cadde, yağmurlu (en ağır) | 1.245 | 815 bin |
-| Dükkânın içi | 1.052 | 285 bin |
-| Tezgâh, dürüm hazırlama | 614 | 360 bin |
+| Cadde, gündüz | 1.213 | 594 bin |
+| Cadde, yağmurlu (en ağır) | 1.505 | 1.150 bin |
+| Dükkânın içi | 1.252 | 379 bin |
+| Tezgâh, dürüm hazırlama | 717 | 502 bin |
 
 **Gerçek bir telefondaki kare hızı ölçülmedi.** Oyun kurallarının yükü önemsiz: öğle
 yoğunluğunda kare başına en kötü 0,006 ms (`performans` testleri, 2 çekirdekli bulut işlemcisi). Sanal telefonda ana
@@ -90,6 +96,14 @@ dörtte üçünde 16 ve üstü. İlk müşteri en geç 49 oyun dakikasında, yan
 
 | Hata | Nasıl yakalandı | Çözüm |
 |---|---|---|
+| Temizlikteki su, kedinin mırıltısı ve telefon zili bir kez başlayınca oyun kapanana kadar sürüyordu | test günlüğündeki motor uyarısı | su yalnızca el işteyken akıyor, öbürleri kendi uzunluğu kadar çalıp sönüyor; test başıboş döngü arıyor |
+| Oyundan ana menüye dönünce dükkânın, yağmurun ve sokağın sesi arkada kalıyordu | kod incelemesi | menüde yalnızca müzik çalıyor |
+| Kalite "Düşük"ten yükseltilince binalar gölgesiz kalıyordu | gölge testi | motorun sakladığı çizim komutları yeniden üretiliyor |
+| Alacakaranlıkta güneş tam sönünce motor bütün çizim komutlarını baştan üretiyordu (telefonda takılma yapabilirdi) | kod incelemesi | ışık görünmeyecek kadar kısık kalıyor, sıfıra inmiyor |
+| Sinematikte ve kuş bakışında gölge yoktu | oyun içi görüntü | kamera yükselince gölge haritası 2,5 kat uzağa uzanıyor |
+| Zıplarken karakterin ayak ucu yerde kayıyordu (kare başına 9,9 mm) | animasyon denetimi | klip düzeltildi, kayma 0,7 mm |
+| Gölge haritası için yazılan bir ayar motorun bu sürümünde yoktu, etkisizdi | motor kaynağı | kademe ve çözünürlük kalite düzeylerine taşındı |
+| Komşuyla konuşma testi, seçtiği kişi yürüyüp uzaklaşınca kalıyordu | oyun içi test | test duran bir komşu seçiyor; oyunda hata yoktu |
 | APK, tanımadığı ekran kartlarında açılmadan kapanıyordu | sanal telefon | Vulkan her destekleyen telefonda kullanılıyor, tek ekran kartı doğrudan seçiliyor |
 | Telefonda parmak basılı dururken şişe ekranın köşesine kaçıyor, sos akmayı kesiyordu | sanal telefonun kendi görüntüsü | arayüzün ürettiği sahte imleç olayı artık sayılmıyor |
 | Çentikli ve uzun ekranlarda yanda siyah şerit kalıyordu | sanal telefon | oyun ekranın tamamını kullanıyor, düğmeler güvenli alanda |
@@ -129,6 +143,10 @@ dörtte üçünde 16 ve üstü. İlk müşteri en geç 49 oyun dakikasında, yan
 
 Oyundan kaynaklanmayan bir bulgu: Android öykünücüsünün SwiftShader çizicisi motorun renk tablosunu bozuk hesaplıyor ve
 sahneyi mor gösteriyor. Aynı APK, aynı sanal telefonda lavapipe çizicisiyle doğru renkte açılıyor.
+
+Bir başkası: sanal telefonda tabelalar bulanık görünüyor. Öykünücü, telefonların doğrudan okuduğu sıkıştırılmış dokuları
+(ASTC) açıyor; dokular dokuz kat yer kaplayınca motor onları küçültüyor. Aynı "Düşük" kalite öykünücü dışında çizildiğinde
+tabelalar okunuyor.
 
 ## Sınanmayanlar ve bilinen eksikler
 
