@@ -18,7 +18,7 @@ def setup(rig):
     """BASE ve sık kullanılan el anahtarları."""
     H = rig.H
     R = {}
-    R["relax"] = H("Right", (-0.236, -0.034, 0.872), (-0.10, -0.20, -0.97), (0.93, 0.28, -0.12), "wrist", (-0.50, 0.90, -0.10), 1.0, "relax")
+    R["relax"] = H("Right", (-0.272, -0.040, 0.880), (-0.10, -0.20, -0.97), (0.93, 0.28, -0.12), "wrist", (-0.50, 0.90, -0.10), 1.0, "relax")
     rig.K = R
     L = rig.mirror(R["relax"])
     L.v[0:3] += (0.004, 0.012, 0.0)
@@ -123,10 +123,10 @@ def gait(c, r, A):
 
 WALK = dict(v=1.15, duty=0.61, cy=0.024, narrow=0.042, heel=36, toe=18, off=0.56, land=0.20, kick=14, kt=0.55, lift=0.030, liftp=0.8, carry=0.030, whip=0.45, yaw=5,
             sway=0.016, swayp=-0.62, hy=0.0, bob=0.013, bobp=None, low=0.0, lean=2.5, drop=3.0, twist=7.0, nod=0.8, ctw=5.5, head=0.5,
-            arm0=1, arm=19, elb=9, elbk=13, wri=9, wrik=8, ab=12.5, abk=.8, tw=16, pro=10, shr=0.0, curl="relax")
+            arm0=1, arm=19, elb=9, elbk=13, wri=9, wrik=8, ab=23, abk=.8, tw=16, pro=10, shr=0.0, curl="relax")
 RUN = dict(v=3.40, duty=0.30, cy=0.050, narrow=0.060, heel=46, toe=4, off=0.40, land=0.25, kick=52, kt=0.75, lift=0.10, liftp=0.62, carry=0.13, whip=0.35, yaw=1,
            sway=0.008, swayp=-0.62, hy=-0.02, bob=0.024, bobp=2.05, low=0.0, lean=12.0, drop=2.4, twist=11.0, nod=1.2, ctw=11.0, head=4.0,
-           arm0=-12, arm=36, elb=76, elbk=22, wri=4, wrik=6, ab=15, abk=2.0, tw=10, pro=18, shr=3.0, curl=mixcurl("grip", "fist", .45))
+           arm0=-12, arm=36, elb=76, elbk=22, wri=4, wrik=6, ab=23, abk=2.0, tw=10, pro=18, shr=3.0, curl=mixcurl("grip", "fist", .45))
 
 
 @clip("Walk", 26, True, "yerinde yürüme; hız root_speed_m_s")
@@ -140,9 +140,9 @@ def run(c, r):
 
 
 BRISK = dict(WALK, v=1.95, duty=0.55, heel=42, toe=16, off=0.50, kick=22, lift=0.040, carry=0.040, bob=0.017, lean=5.0, drop=3.4, twist=10.0, nod=1.0, ctw=8.0, head=1.5,
-             arm=28, elb=24, elbk=20, wrik=9, ab=13.5, abk=1.2)
+             arm=28, elb=24, elbk=20, wrik=9, ab=25, abk=1.2)
 SPRINT = dict(RUN, v=6.60, duty=0.215, cy=0.065, heel=52, off=0.36, kick=66, lift=0.13, carry=0.17, sway=0.006, hy=-0.035, bob=0.026, lean=26.0, drop=2.0, twist=14.0, nod=1.5, ctw=14.0, head=12.0,
-              arm0=-10, arm=50, elb=84, elbk=16, shr=4.5, curl=mixcurl("grip", "fist", .75))
+              arm0=-10, arm=50, elb=84, elbk=16, ab=24, shr=4.5, curl=mixcurl("grip", "fist", .75))
 
 
 @clip("WalkBrisk", 22, True, "tempolu yürüme; yürüme ile koşma arasında")

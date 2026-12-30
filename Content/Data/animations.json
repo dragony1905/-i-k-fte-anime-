@@ -112,14 +112,14 @@
    "fps": 30,
    "duration_s": 5.0,
    "loop": true,
+   "root_motion": false,
    "root_speed_m_s": 0.0,
    "notes": "nefes, ağırlık aktarma",
    "start_pose": "Idle",
    "check": {
     "sole_min_mm": -0.0,
     "slip_mm_per_frame": 0.0
-   },
-   "root_motion": false
+   }
   },
   {
    "name": "IdleLook",
@@ -128,14 +128,14 @@
    "fps": 30,
    "duration_s": 6.0,
    "loop": true,
+   "root_motion": false,
    "root_speed_m_s": 0.0,
    "notes": "çevresine bakınır; Idle ile aynı karede başlar/biter",
    "start_pose": "Idle",
    "check": {
-    "sole_min_mm": -0.0,
-    "slip_mm_per_frame": 2.2
-   },
-   "root_motion": false
+    "sole_min_mm": -0.4,
+    "slip_mm_per_frame": 1.9
+   }
   },
   {
    "name": "Walk",
@@ -144,6 +144,7 @@
    "fps": 30,
    "duration_s": 0.867,
    "loop": true,
+   "root_motion": false,
    "root_speed_m_s": 1.15,
    "notes": "yerinde yürüme; hız root_speed_m_s",
    "events": {
@@ -156,10 +157,9 @@
    },
    "start_pose": "Idle",
    "check": {
-    "sole_min_mm": -1.9,
-    "slip_mm_per_frame": 1.38
-   },
-   "root_motion": false
+    "sole_min_mm": -2.9,
+    "slip_mm_per_frame": 0.17
+   }
   },
   {
    "name": "Run",
@@ -168,6 +168,7 @@
    "fps": 30,
    "duration_s": 0.667,
    "loop": true,
+   "root_motion": false,
    "root_speed_m_s": 3.4,
    "notes": "yerinde koşma; hız root_speed_m_s",
    "events": {
@@ -180,602 +181,9 @@
    },
    "start_pose": "Idle",
    "check": {
-    "sole_min_mm": -0.4,
-    "slip_mm_per_frame": 1.62
-   },
-   "root_motion": false
-  },
-  {
-   "name": "JumpStart",
-   "file": "RawAssets/Animations/A_JumpStart.fbx",
-   "frames": 14,
-   "fps": 30,
-   "duration_s": 0.467,
-   "loop": false,
-   "root_speed_m_s": 0.0,
-   "notes": "çöküş ve sıçrama; son kare = JumpLoop ilk karesi, yerden kopuş 10. karede",
-   "start_pose": "Idle",
-   "check": {
-    "sole_min_mm": -0.9,
-    "slip_mm_per_frame": 0.7
-   },
-   "root_motion": false
-  },
-  {
-   "name": "JumpLoop",
-   "file": "RawAssets/Animations/A_JumpLoop.fbx",
-   "frames": 24,
-   "fps": 30,
-   "duration_s": 0.8,
-   "loop": true,
-   "root_speed_m_s": 0.0,
-   "notes": "havada kalma döngüsü",
-   "start_pose": "Idle",
-   "check": {
-    "sole_min_mm": 24.1,
-    "slip_mm_per_frame": 0.0
-   },
-   "root_motion": false
-  },
-  {
-   "name": "JumpLand",
-   "file": "RawAssets/Animations/A_JumpLand.fbx",
-   "frames": 22,
-   "fps": 30,
-   "duration_s": 0.733,
-   "loop": false,
-   "root_speed_m_s": 0.0,
-   "notes": "inişte çöküş ve toparlanma; ilk kare = JumpLoop, 2. karede temas",
-   "start_pose": "Idle",
-   "check": {
-    "sole_min_mm": -0.0,
-    "slip_mm_per_frame": 0.16
-   },
-   "root_motion": false
-  },
-  {
-   "name": "CarryIdle",
-   "file": "RawAssets/Animations/A_CarryIdle.fbx",
-   "frames": 120,
-   "fps": 30,
-   "duration_s": 4.0,
-   "loop": true,
-   "root_speed_m_s": 0.0,
-   "notes": "iki elle tepsi (göğüs hizası)",
-   "start_pose": "Idle",
-   "props": [
-    "tray"
-   ],
-   "check": {
-    "sole_min_mm": -0.0,
-    "slip_mm_per_frame": 0.0
-   },
-   "root_motion": false
-  },
-  {
-   "name": "CarryWalk",
-   "file": "RawAssets/Animations/A_CarryWalk.fbx",
-   "frames": 26,
-   "fps": 30,
-   "duration_s": 0.867,
-   "loop": true,
-   "root_speed_m_s": 1.15,
-   "notes": "tepsiyle yürüme; bacaklar Walk ile aynı",
-   "events": {
-    "foot_l": [
-     1
-    ],
-    "foot_r": [
-     14
-    ]
-   },
-   "start_pose": "Idle",
-   "props": [
-    "tray"
-   ],
-   "check": {
-    "sole_min_mm": -1.9,
-    "slip_mm_per_frame": 1.38
-   },
-   "root_motion": false
-  },
-  {
-   "name": "Interact",
-   "file": "RawAssets/Animations/A_Interact.fbx",
-   "frames": 40,
-   "fps": 30,
-   "duration_s": 1.333,
-   "loop": false,
-   "root_speed_m_s": 0.0,
-   "notes": "sağ elle öne uzanıp dokunma",
-   "events": {
-    "contact": 16
-   },
-   "start_pose": "Idle",
-   "check": {
-    "sole_min_mm": -0.0,
-    "slip_mm_per_frame": 0.0
-   },
-   "root_motion": false
-  },
-  {
-   "name": "WrapIdle",
-   "file": "RawAssets/Animations/A_WrapIdle.fbx",
-   "frames": 120,
-   "fps": 30,
-   "duration_s": 4.0,
-   "loop": true,
-   "root_speed_m_s": 0.0,
-   "notes": "tezgâh başında bekleme (Wrap kliplerinin ortak başlangıç pozu)",
-   "start_pose": "Work",
-   "props": [],
-   "check": {
-    "sole_min_mm": -0.0,
-    "slip_mm_per_frame": 0.0
-   },
-   "root_motion": false
-  },
-  {
-   "name": "WrapLay",
-   "file": "RawAssets/Animations/A_WrapLay.fbx",
-   "frames": 66,
-   "fps": 30,
-   "duration_s": 2.2,
-   "loop": false,
-   "root_speed_m_s": 0.0,
-   "notes": "soldan lavaşı alıp tahtaya serer, avuçla düzeltir",
-   "events": {
-    "grab": 16,
-    "place": 43
-   },
-   "start_pose": "Work",
-   "props": [
-    "lavash"
-   ],
-   "check": {
-    "sole_min_mm": -0.0,
-    "slip_mm_per_frame": 0.0
-   },
-   "root_motion": false
-  },
-  {
-   "name": "WrapSpread",
-   "file": "RawAssets/Animations/A_WrapSpread.fbx",
-   "frames": 48,
-   "fps": 30,
-   "duration_s": 1.6,
-   "loop": true,
-   "root_speed_m_s": 0.0,
-   "notes": "köfteyi avuç ve parmakla bastırarak yayar",
-   "start_pose": "Idle",
-   "props": [
-    "lavash_on",
-    "kofte"
-   ],
-   "check": {
-    "sole_min_mm": -0.0,
-    "slip_mm_per_frame": 0.0
-   },
-   "root_motion": false
-  },
-  {
-   "name": "WrapSprinkle",
-   "file": "RawAssets/Animations/A_WrapSprinkle.fbx",
-   "frames": 40,
-   "fps": 30,
-   "duration_s": 1.333,
-   "loop": true,
-   "root_speed_m_s": 0.0,
-   "notes": "parmak ucuyla yeşillik/baharat serper",
-   "start_pose": "Idle",
-   "props": [
-    "lavash_on",
-    "kofte"
-   ],
-   "check": {
-    "sole_min_mm": -0.0,
-    "slip_mm_per_frame": 0.0
-   },
-   "root_motion": false
-  },
-  {
-   "name": "WrapPour",
-   "file": "RawAssets/Animations/A_WrapPour.fbx",
-   "frames": 80,
-   "fps": 30,
-   "duration_s": 2.667,
-   "loop": false,
-   "root_speed_m_s": 0.0,
-   "notes": "sağdaki şişeyi alıp dürüm boyunca sos gezdirir",
-   "events": {
-    "grab": 17,
-    "pour_start": 32,
-    "pour_end": 57,
-    "release": 70
-   },
-   "start_pose": "Work",
-   "props": [
-    "lavash_on",
-    "kofte",
-    "bottle"
-   ],
-   "check": {
-    "sole_min_mm": -0.0,
-    "slip_mm_per_frame": 0.0
-   },
-   "root_motion": false
-  },
-  {
-   "name": "WrapRoll",
-   "file": "RawAssets/Animations/A_WrapRoll.fbx",
-   "frames": 72,
-   "fps": 30,
-   "duration_s": 2.4,
-   "loop": false,
-   "root_speed_m_s": 0.0,
-   "notes": "yakın kenarı katlar, iki elle sıkıca sarar",
-   "events": {
-    "fold": 21,
-    "roll": [
-     38,
-     52
-    ],
-    "done": 60
-   },
-   "start_pose": "Work",
-   "props": [
-    "lavash_on"
-   ],
-   "check": {
-    "sole_min_mm": -0.0,
-    "slip_mm_per_frame": 0.0
-   },
-   "root_motion": false
-  },
-  {
-   "name": "Knead",
-   "file": "RawAssets/Animations/A_Knead.fbx",
-   "frames": 44,
-   "fps": 30,
-   "duration_s": 1.467,
-   "loop": true,
-   "root_speed_m_s": 0.0,
-   "notes": "iki elle ağırlık vererek yoğurma",
-   "start_pose": "Idle",
-   "props": [
-    "dough"
-   ],
-   "check": {
-    "sole_min_mm": -0.0,
-    "slip_mm_per_frame": 0.0
-   },
-   "root_motion": false
-  },
-  {
-   "name": "Serve",
-   "file": "RawAssets/Animations/A_Serve.fbx",
-   "frames": 66,
-   "fps": 30,
-   "duration_s": 2.2,
-   "loop": false,
-   "root_speed_m_s": 0.0,
-   "notes": "dürümü tezgâhtan alıp iki elle, hafif selamla uzatır",
-   "events": {
-    "grab": 13,
-    "give": 36,
-    "release": 46
-   },
-   "start_pose": "Idle",
-   "props": [
-    "wrap"
-   ],
-   "check": {
-    "sole_min_mm": -0.0,
-    "slip_mm_per_frame": 0.0
-   },
-   "root_motion": false
-  },
-  {
-   "name": "CashRegister",
-   "file": "RawAssets/Animations/A_CashRegister.fbx",
-   "frames": 84,
-   "fps": 30,
-   "duration_s": 2.8,
-   "loop": false,
-   "root_speed_m_s": 0.0,
-   "notes": "tuşlara basar, ekrana bakar, çekmeceden para üstü verir",
-   "events": {
-    "press": [
-     13,
-     22,
-     31,
-     40,
-     49
-    ],
-    "drawer": 52,
-    "give": 71
-   },
-   "start_pose": "Idle",
-   "props": [
-    "register"
-   ],
-   "check": {
-    "sole_min_mm": -0.0,
-    "slip_mm_per_frame": 0.0
-   },
-   "root_motion": false
-  },
-  {
-   "name": "SitDown",
-   "file": "RawAssets/Animations/A_SitDown.fbx",
-   "frames": 48,
-   "fps": 30,
-   "duration_s": 1.6,
-   "loop": false,
-   "root_speed_m_s": 0.0,
-   "notes": "arkasına kısa bakıp sandalyeye oturur; son kare = SitIdle ilk karesi",
-   "events": {
-    "seat_contact": 30
-   },
-   "start_pose": "Idle",
-   "props": [
-    "chair"
-   ],
-   "check": {
-    "sole_min_mm": -0.0,
-    "slip_mm_per_frame": 0.0
-   },
-   "root_motion": false
-  },
-  {
-   "name": "SitIdle",
-   "file": "RawAssets/Animations/A_SitIdle.fbx",
-   "frames": 150,
-   "fps": 30,
-   "duration_s": 5.0,
-   "loop": true,
-   "root_speed_m_s": 0.0,
-   "notes": "sandalyede oturur, çevresine bakınır",
-   "start_pose": "Sit",
-   "props": [
-    "chair"
-   ],
-   "check": {
-    "sole_min_mm": -1.3,
-    "slip_mm_per_frame": 0.06
-   },
-   "root_motion": false
-  },
-  {
-   "name": "SitEat",
-   "file": "RawAssets/Animations/A_SitEat.fbx",
-   "frames": 160,
-   "fps": 30,
-   "duration_s": 5.333,
-   "loop": true,
-   "root_speed_m_s": 0.0,
-   "notes": "sağ elindeki dürümden ısırır, çiğner, keyifle bakınır",
-   "events": {
-    "bite": [
-     40
-    ]
-   },
-   "start_pose": "Sit",
-   "props": [
-    "chair",
-    "wrap"
-   ],
-   "check": {
-    "sole_min_mm": -0.0,
-    "slip_mm_per_frame": 0.0
-   },
-   "root_motion": false
-  },
-  {
-   "name": "StandUp",
-   "file": "RawAssets/Animations/A_StandUp.fbx",
-   "frames": 42,
-   "fps": 30,
-   "duration_s": 1.4,
-   "loop": false,
-   "root_speed_m_s": 0.0,
-   "notes": "öne eğilip dizden güç alarak kalkar; ilk kare SitIdle, son kare Idle",
-   "events": {
-    "leave_seat": 15
-   },
-   "start_pose": "Sit",
-   "props": [
-    "chair"
-   ],
-   "check": {
-    "sole_min_mm": -0.0,
-    "slip_mm_per_frame": 0.0
-   },
-   "root_motion": false
-  },
-  {
-   "name": "PhoneIdle",
-   "file": "RawAssets/Animations/A_PhoneIdle.fbx",
-   "frames": 150,
-   "fps": 30,
-   "duration_s": 5.0,
-   "loop": true,
-   "root_speed_m_s": 0.0,
-   "notes": "telefonuna bakar, başparmağıyla kaydırır",
-   "start_pose": "Idle",
-   "props": [
-    "phone"
-   ],
-   "check": {
-    "sole_min_mm": -0.0,
-    "slip_mm_per_frame": 0.0
-   },
-   "root_motion": false
-  },
-  {
-   "name": "Talk1",
-   "file": "RawAssets/Animations/A_Talk1.fbx",
-   "frames": 120,
-   "fps": 30,
-   "duration_s": 4.0,
-   "loop": true,
-   "root_speed_m_s": 0.0,
-   "notes": "sakin anlatım: sağ el avuç yukarı jest, baş onaylar",
-   "start_pose": "Idle",
-   "check": {
-    "sole_min_mm": -0.0,
-    "slip_mm_per_frame": 0.0
-   },
-   "root_motion": false
-  },
-  {
-   "name": "Talk2",
-   "file": "RawAssets/Animations/A_Talk2.fbx",
-   "frames": 120,
-   "fps": 30,
-   "duration_s": 4.0,
-   "loop": true,
-   "root_speed_m_s": 0.0,
-   "notes": "heyecanlı anlatım: iki elle jest, parmakla sayma",
-   "start_pose": "Idle",
-   "check": {
-    "sole_min_mm": -0.0,
-    "slip_mm_per_frame": 0.0
-   },
-   "root_motion": false
-  },
-  {
-   "name": "Wave",
-   "file": "RawAssets/Animations/A_Wave.fbx",
-   "frames": 66,
-   "fps": 30,
-   "duration_s": 2.2,
-   "loop": false,
-   "root_speed_m_s": 0.0,
-   "notes": "el sallama",
-   "start_pose": "Idle",
-   "check": {
-    "sole_min_mm": -0.0,
-    "slip_mm_per_frame": 0.0
-   },
-   "root_motion": false
-  },
-  {
-   "name": "Bow",
-   "file": "RawAssets/Animations/A_Bow.fbx",
-   "frames": 60,
-   "fps": 30,
-   "duration_s": 2.0,
-   "loop": false,
-   "root_speed_m_s": 0.0,
-   "notes": "Japon selamı (30 derece): eller önde, sırt düz",
-   "events": {
-    "deepest": 30
-   },
-   "start_pose": "Idle",
-   "check": {
-    "sole_min_mm": -0.0,
-    "slip_mm_per_frame": 0.51
-   },
-   "root_motion": false
-  },
-  {
-   "name": "LookMenu",
-   "file": "RawAssets/Animations/A_LookMenu.fbx",
-   "frames": 150,
-   "fps": 30,
-   "duration_s": 5.0,
-   "loop": true,
-   "root_speed_m_s": 0.0,
-   "notes": "menüye bakar: çene yukarıda, el çenede, düşünür",
-   "start_pose": "Idle",
-   "check": {
-    "sole_min_mm": -0.0,
-    "slip_mm_per_frame": 0.0
-   },
-   "root_motion": false
-  },
-  {
-   "name": "WaitImpatient",
-   "file": "RawAssets/Animations/A_WaitImpatient.fbx",
-   "frames": 120,
-   "fps": 30,
-   "duration_s": 4.0,
-   "loop": true,
-   "root_speed_m_s": 0.0,
-   "notes": "eli belinde ayak vurur, saatine bakar",
-   "events": {
-    "tap": [
-     11,
-     26,
-     41,
-     56,
-     71,
-     86,
-     101,
-     116
-    ]
-   },
-   "start_pose": "Idle",
-   "check": {
-    "sole_min_mm": -1.6,
-    "slip_mm_per_frame": 0.09
-   },
-   "root_motion": false
-  },
-  {
-   "name": "Happy",
-   "file": "RawAssets/Animations/A_Happy.fbx",
-   "frames": 54,
-   "fps": 30,
-   "duration_s": 1.8,
-   "loop": false,
-   "root_speed_m_s": 0.0,
-   "notes": "yumruklar göğüste, iki küçük sevinç zıplayışı",
-   "start_pose": "Idle",
-   "check": {
-    "sole_min_mm": -0.0,
-    "slip_mm_per_frame": 0.0
-   },
-   "root_motion": false
-  },
-  {
-   "name": "Angry",
-   "file": "RawAssets/Animations/A_Angry.fbx",
-   "frames": 78,
-   "fps": 30,
-   "duration_s": 2.6,
-   "loop": false,
-   "root_speed_m_s": 0.0,
-   "notes": "yumruklarını sıkar, ayağını yere vurur, başını çevirir",
-   "events": {
-    "stomp": [
-     15,
-     36
-    ]
-   },
-   "start_pose": "Idle",
-   "check": {
-    "sole_min_mm": -0.0,
-    "slip_mm_per_frame": 0.59
-   },
-   "root_motion": false
-  },
-  {
-   "name": "Cheer",
-   "file": "RawAssets/Animations/A_Cheer.fbx",
-   "frames": 84,
-   "fps": 30,
-   "duration_s": 2.8,
-   "loop": false,
-   "root_speed_m_s": 0.0,
-   "notes": "iki kolu havaya kaldırıp zıplar, sallanır",
-   "start_pose": "Idle",
-   "check": {
-    "sole_min_mm": -0.0,
-    "slip_mm_per_frame": 0.0
-   },
-   "root_motion": false
+    "sole_min_mm": -0.5,
+    "slip_mm_per_frame": 0.24
+   }
   },
   {
    "name": "WalkBrisk",
@@ -843,6 +251,598 @@
    "check": {
     "sole_min_mm": -0.5,
     "slip_mm_per_frame": 1.8
+   }
+  },
+  {
+   "name": "JumpStart",
+   "file": "RawAssets/Animations/A_JumpStart.fbx",
+   "frames": 14,
+   "fps": 30,
+   "duration_s": 0.467,
+   "loop": false,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "çöküş ve sıçrama; son kare = JumpLoop ilk karesi, yerden kopuş 10. karede",
+   "start_pose": "Idle",
+   "check": {
+    "sole_min_mm": -0.9,
+    "slip_mm_per_frame": 0.7
+   }
+  },
+  {
+   "name": "JumpLoop",
+   "file": "RawAssets/Animations/A_JumpLoop.fbx",
+   "frames": 24,
+   "fps": 30,
+   "duration_s": 0.8,
+   "loop": true,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "havada kalma döngüsü",
+   "start_pose": "Idle",
+   "check": {
+    "sole_min_mm": 19.3,
+    "slip_mm_per_frame": 0.0
+   }
+  },
+  {
+   "name": "JumpLand",
+   "file": "RawAssets/Animations/A_JumpLand.fbx",
+   "frames": 22,
+   "fps": 30,
+   "duration_s": 0.733,
+   "loop": false,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "inişte çöküş ve toparlanma; ilk kare = JumpLoop, 2. karede temas",
+   "start_pose": "Idle",
+   "check": {
+    "sole_min_mm": -0.4,
+    "slip_mm_per_frame": 0.34
+   }
+  },
+  {
+   "name": "CarryIdle",
+   "file": "RawAssets/Animations/A_CarryIdle.fbx",
+   "frames": 120,
+   "fps": 30,
+   "duration_s": 4.0,
+   "loop": true,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "iki elle tepsi (göğüs hizası)",
+   "start_pose": "Idle",
+   "props": [
+    "tray"
+   ],
+   "check": {
+    "sole_min_mm": -0.0,
+    "slip_mm_per_frame": 0.0
+   }
+  },
+  {
+   "name": "CarryWalk",
+   "file": "RawAssets/Animations/A_CarryWalk.fbx",
+   "frames": 26,
+   "fps": 30,
+   "duration_s": 0.867,
+   "loop": true,
+   "root_motion": false,
+   "root_speed_m_s": 1.15,
+   "notes": "tepsiyle yürüme; bacaklar Walk ile aynı",
+   "events": {
+    "foot_l": [
+     1
+    ],
+    "foot_r": [
+     14
+    ]
+   },
+   "start_pose": "Idle",
+   "props": [
+    "tray"
+   ],
+   "check": {
+    "sole_min_mm": -2.9,
+    "slip_mm_per_frame": 0.17
+   }
+  },
+  {
+   "name": "Interact",
+   "file": "RawAssets/Animations/A_Interact.fbx",
+   "frames": 40,
+   "fps": 30,
+   "duration_s": 1.333,
+   "loop": false,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "sağ elle öne uzanıp dokunma",
+   "events": {
+    "contact": 16
+   },
+   "start_pose": "Idle",
+   "check": {
+    "sole_min_mm": -0.0,
+    "slip_mm_per_frame": 0.0
+   }
+  },
+  {
+   "name": "WrapIdle",
+   "file": "RawAssets/Animations/A_WrapIdle.fbx",
+   "frames": 120,
+   "fps": 30,
+   "duration_s": 4.0,
+   "loop": true,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "tezgâh başında bekleme (Wrap kliplerinin ortak başlangıç pozu)",
+   "start_pose": "Work",
+   "props": [],
+   "check": {
+    "sole_min_mm": -0.0,
+    "slip_mm_per_frame": 0.0
+   }
+  },
+  {
+   "name": "WrapLay",
+   "file": "RawAssets/Animations/A_WrapLay.fbx",
+   "frames": 66,
+   "fps": 30,
+   "duration_s": 2.2,
+   "loop": false,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "soldan lavaşı alıp tahtaya serer, avuçla düzeltir",
+   "events": {
+    "grab": 16,
+    "place": 43
+   },
+   "start_pose": "Work",
+   "props": [
+    "lavash"
+   ],
+   "check": {
+    "sole_min_mm": -0.0,
+    "slip_mm_per_frame": 0.0
+   }
+  },
+  {
+   "name": "WrapSpread",
+   "file": "RawAssets/Animations/A_WrapSpread.fbx",
+   "frames": 48,
+   "fps": 30,
+   "duration_s": 1.6,
+   "loop": true,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "köfteyi avuç ve parmakla bastırarak yayar",
+   "start_pose": "Idle",
+   "props": [
+    "lavash_on",
+    "kofte"
+   ],
+   "check": {
+    "sole_min_mm": -0.0,
+    "slip_mm_per_frame": 0.0
+   }
+  },
+  {
+   "name": "WrapSprinkle",
+   "file": "RawAssets/Animations/A_WrapSprinkle.fbx",
+   "frames": 40,
+   "fps": 30,
+   "duration_s": 1.333,
+   "loop": true,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "parmak ucuyla yeşillik/baharat serper",
+   "start_pose": "Idle",
+   "props": [
+    "lavash_on",
+    "kofte"
+   ],
+   "check": {
+    "sole_min_mm": -0.0,
+    "slip_mm_per_frame": 0.0
+   }
+  },
+  {
+   "name": "WrapPour",
+   "file": "RawAssets/Animations/A_WrapPour.fbx",
+   "frames": 80,
+   "fps": 30,
+   "duration_s": 2.667,
+   "loop": false,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "sağdaki şişeyi alıp dürüm boyunca sos gezdirir",
+   "events": {
+    "grab": 17,
+    "pour_start": 32,
+    "pour_end": 57,
+    "release": 70
+   },
+   "start_pose": "Work",
+   "props": [
+    "lavash_on",
+    "kofte",
+    "bottle"
+   ],
+   "check": {
+    "sole_min_mm": -0.0,
+    "slip_mm_per_frame": 0.0
+   }
+  },
+  {
+   "name": "WrapRoll",
+   "file": "RawAssets/Animations/A_WrapRoll.fbx",
+   "frames": 72,
+   "fps": 30,
+   "duration_s": 2.4,
+   "loop": false,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "yakın kenarı katlar, iki elle sıkıca sarar",
+   "events": {
+    "fold": 21,
+    "roll": [
+     38,
+     52
+    ],
+    "done": 60
+   },
+   "start_pose": "Work",
+   "props": [
+    "lavash_on"
+   ],
+   "check": {
+    "sole_min_mm": -0.0,
+    "slip_mm_per_frame": 0.0
+   }
+  },
+  {
+   "name": "Knead",
+   "file": "RawAssets/Animations/A_Knead.fbx",
+   "frames": 44,
+   "fps": 30,
+   "duration_s": 1.467,
+   "loop": true,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "iki elle ağırlık vererek yoğurma",
+   "start_pose": "Idle",
+   "props": [
+    "dough"
+   ],
+   "check": {
+    "sole_min_mm": -0.0,
+    "slip_mm_per_frame": 0.0
+   }
+  },
+  {
+   "name": "Serve",
+   "file": "RawAssets/Animations/A_Serve.fbx",
+   "frames": 66,
+   "fps": 30,
+   "duration_s": 2.2,
+   "loop": false,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "dürümü tezgâhtan alıp iki elle, hafif selamla uzatır",
+   "events": {
+    "grab": 13,
+    "give": 36,
+    "release": 46
+   },
+   "start_pose": "Idle",
+   "props": [
+    "wrap"
+   ],
+   "check": {
+    "sole_min_mm": -0.0,
+    "slip_mm_per_frame": 0.0
+   }
+  },
+  {
+   "name": "CashRegister",
+   "file": "RawAssets/Animations/A_CashRegister.fbx",
+   "frames": 84,
+   "fps": 30,
+   "duration_s": 2.8,
+   "loop": false,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "tuşlara basar, ekrana bakar, çekmeceden para üstü verir",
+   "events": {
+    "press": [
+     13,
+     22,
+     31,
+     40,
+     49
+    ],
+    "drawer": 52,
+    "give": 71
+   },
+   "start_pose": "Idle",
+   "props": [
+    "register"
+   ],
+   "check": {
+    "sole_min_mm": -0.0,
+    "slip_mm_per_frame": 0.0
+   }
+  },
+  {
+   "name": "SitDown",
+   "file": "RawAssets/Animations/A_SitDown.fbx",
+   "frames": 48,
+   "fps": 30,
+   "duration_s": 1.6,
+   "loop": false,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "arkasına kısa bakıp sandalyeye oturur; son kare = SitIdle ilk karesi",
+   "events": {
+    "seat_contact": 30
+   },
+   "start_pose": "Idle",
+   "props": [
+    "chair"
+   ],
+   "check": {
+    "sole_min_mm": -0.0,
+    "slip_mm_per_frame": 0.0
+   }
+  },
+  {
+   "name": "SitIdle",
+   "file": "RawAssets/Animations/A_SitIdle.fbx",
+   "frames": 150,
+   "fps": 30,
+   "duration_s": 5.0,
+   "loop": true,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "sandalyede oturur, çevresine bakınır",
+   "start_pose": "Sit",
+   "props": [
+    "chair"
+   ],
+   "check": {
+    "sole_min_mm": -1.3,
+    "slip_mm_per_frame": 0.05
+   }
+  },
+  {
+   "name": "SitEat",
+   "file": "RawAssets/Animations/A_SitEat.fbx",
+   "frames": 160,
+   "fps": 30,
+   "duration_s": 5.333,
+   "loop": true,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "sağ elindeki dürümden ısırır, çiğner, keyifle bakınır",
+   "events": {
+    "bite": [
+     40
+    ]
+   },
+   "start_pose": "Sit",
+   "props": [
+    "chair",
+    "wrap"
+   ],
+   "check": {
+    "sole_min_mm": -0.0,
+    "slip_mm_per_frame": 0.0
+   }
+  },
+  {
+   "name": "StandUp",
+   "file": "RawAssets/Animations/A_StandUp.fbx",
+   "frames": 42,
+   "fps": 30,
+   "duration_s": 1.4,
+   "loop": false,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "öne eğilip dizden güç alarak kalkar; ilk kare SitIdle, son kare Idle",
+   "events": {
+    "leave_seat": 15
+   },
+   "start_pose": "Sit",
+   "props": [
+    "chair"
+   ],
+   "check": {
+    "sole_min_mm": -0.0,
+    "slip_mm_per_frame": 0.0
+   }
+  },
+  {
+   "name": "PhoneIdle",
+   "file": "RawAssets/Animations/A_PhoneIdle.fbx",
+   "frames": 150,
+   "fps": 30,
+   "duration_s": 5.0,
+   "loop": true,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "telefonuna bakar, başparmağıyla kaydırır",
+   "start_pose": "Idle",
+   "props": [
+    "phone"
+   ],
+   "check": {
+    "sole_min_mm": -0.0,
+    "slip_mm_per_frame": 0.0
+   }
+  },
+  {
+   "name": "Talk1",
+   "file": "RawAssets/Animations/A_Talk1.fbx",
+   "frames": 120,
+   "fps": 30,
+   "duration_s": 4.0,
+   "loop": true,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "sakin anlatım: sağ el avuç yukarı jest, baş onaylar",
+   "start_pose": "Idle",
+   "check": {
+    "sole_min_mm": -0.0,
+    "slip_mm_per_frame": 0.0
+   }
+  },
+  {
+   "name": "Talk2",
+   "file": "RawAssets/Animations/A_Talk2.fbx",
+   "frames": 120,
+   "fps": 30,
+   "duration_s": 4.0,
+   "loop": true,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "heyecanlı anlatım: iki elle jest, parmakla sayma",
+   "start_pose": "Idle",
+   "check": {
+    "sole_min_mm": -0.0,
+    "slip_mm_per_frame": 0.0
+   }
+  },
+  {
+   "name": "Wave",
+   "file": "RawAssets/Animations/A_Wave.fbx",
+   "frames": 66,
+   "fps": 30,
+   "duration_s": 2.2,
+   "loop": false,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "el sallama",
+   "start_pose": "Idle",
+   "check": {
+    "sole_min_mm": -0.0,
+    "slip_mm_per_frame": 0.0
+   }
+  },
+  {
+   "name": "Bow",
+   "file": "RawAssets/Animations/A_Bow.fbx",
+   "frames": 60,
+   "fps": 30,
+   "duration_s": 2.0,
+   "loop": false,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "Japon selamı (30 derece): eller önde, sırt düz",
+   "events": {
+    "deepest": 30
+   },
+   "start_pose": "Idle",
+   "check": {
+    "sole_min_mm": -0.0,
+    "slip_mm_per_frame": 0.0
+   }
+  },
+  {
+   "name": "LookMenu",
+   "file": "RawAssets/Animations/A_LookMenu.fbx",
+   "frames": 150,
+   "fps": 30,
+   "duration_s": 5.0,
+   "loop": true,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "menüye bakar: çene yukarıda, el çenede, düşünür",
+   "start_pose": "Idle",
+   "check": {
+    "sole_min_mm": -0.0,
+    "slip_mm_per_frame": 0.0
+   }
+  },
+  {
+   "name": "WaitImpatient",
+   "file": "RawAssets/Animations/A_WaitImpatient.fbx",
+   "frames": 120,
+   "fps": 30,
+   "duration_s": 4.0,
+   "loop": true,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "eli belinde ayak vurur, saatine bakar",
+   "events": {
+    "tap": [
+     11,
+     26,
+     41,
+     56,
+     71,
+     86,
+     101,
+     116
+    ]
+   },
+   "start_pose": "Idle",
+   "check": {
+    "sole_min_mm": -1.9,
+    "slip_mm_per_frame": 0.08
+   }
+  },
+  {
+   "name": "Happy",
+   "file": "RawAssets/Animations/A_Happy.fbx",
+   "frames": 54,
+   "fps": 30,
+   "duration_s": 1.8,
+   "loop": false,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "yumruklar göğüste, iki küçük sevinç zıplayışı",
+   "start_pose": "Idle",
+   "check": {
+    "sole_min_mm": -0.5,
+    "slip_mm_per_frame": 0.0
+   }
+  },
+  {
+   "name": "Angry",
+   "file": "RawAssets/Animations/A_Angry.fbx",
+   "frames": 78,
+   "fps": 30,
+   "duration_s": 2.6,
+   "loop": false,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "yumruklarını sıkar, ayağını yere vurur, başını çevirir",
+   "events": {
+    "stomp": [
+     15,
+     36
+    ]
+   },
+   "start_pose": "Idle",
+   "check": {
+    "sole_min_mm": -0.0,
+    "slip_mm_per_frame": 0.0
+   }
+  },
+  {
+   "name": "Cheer",
+   "file": "RawAssets/Animations/A_Cheer.fbx",
+   "frames": 84,
+   "fps": 30,
+   "duration_s": 2.8,
+   "loop": false,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "iki kolu havaya kaldırıp zıplar, sallanır",
+   "start_pose": "Idle",
+   "check": {
+    "sole_min_mm": -0.5,
+    "slip_mm_per_frame": 0.0
    }
   },
   {
