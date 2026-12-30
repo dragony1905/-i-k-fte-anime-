@@ -82,3 +82,9 @@
 82 tap 1082 651
 83 wait 3
 84 shot 19c
+85 swipe 800 300 1000 300 600
+86 wait 2
+87 shot 20a
+88 swipe 166 553 166 470 1500
+89 wait 2
+90 shot 20b
