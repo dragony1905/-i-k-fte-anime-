@@ -38,6 +38,8 @@ for _ in $(seq 1 8); do
 "$UE/Engine/Build/BatchFiles/RunUAT.sh" BuildCookRun -project="$PR" -platform=Linux -clientconfig=Shipping -skipbuild -nocompileeditor -cook -stage -pak -iostore -package -archive -archivedirectory=/tmp/lin \
   -unattended -utf8output -nodebuginfo -nocrashreporter -AdditionalCookerOptions="-unattended -nopause -nosplash -nullrhi -DDC=KofteCI" > /tmp/uat.log 2>&1 && rc=0 || rc=$?
 [ "$rc" = 0 ] && break
+# Editör bazen açılışın ilk saniyelerinde düşüyor (günlük bile açılmadan, sinyal 11): aynı komut yeniden denenir
+if grep -q "CommonUnixCrashHandler: Signal=11" /tmp/uat.log && ! grep -q "Packages Cooked" /tmp/uat.log; then echo "editör açılırken düştü, yeniden deneniyor"; sleep 5; continue; fi
 mapfile -t YOK < <(grep -oE "(Could not copy the file \"|Could not find (a part of the path|file) '|does not exist: ?'?|Unable to find '?|No such file or directory: ?'?|missing file:? ?'?)/ue/[^\"']+" /tmp/uat.log | grep -oE "/ue/.*" | sort -u | head -20); G=0
 for y in "${YOK[@]}"; do [ -e "$y" ] && continue; s=$(python3 $B/bagimlilik_getir.py "$UE" "$y"); case "$s" in "0 dosya"*) s=$(python3 $B/bagimlilik_getir.py "$UE" "$(dirname "$y")");; esac; echo "$y -> $s"; case "$s" in "0 dosya"*) ;; *) G=1;; esac; done
 [ "$G" = 1 ] || break
