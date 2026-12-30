@@ -51,7 +51,9 @@ P="$K/CigKofteciSimulator/Content/Paks"; for f in "$P/global.utoc" "$K/Engine/Co
 # Linux sahnelemesi Windows ayarlarını almaz. Ayrı bir .pak olmaz: yanında .utoc bulunmayan .pak dosyasını Shipping oyun yüklemiyor
 # (IPlatformFilePak.cpp, MountFailsOnMissingUToc). Bu yüzden ayarlar ana .pak dosyasının içine eklenir; .utoc/.ucas (içerik) değişmez.
 UP="$UE/Engine/Binaries/Linux/UnrealPak"; PAK=$(ls "$P"/CigKofteciSimulator-*.pak "$P"/pakchunk0-*.pak 2>/dev/null | head -1); [ -f "$PAK" ] || { echo "ana .pak yok"; ls -la "$P"; exit 1; }; rm -rf /tmp/ic /tmp/yeni.pak
-"$UP" "$PAK" /tmp/ic -Extract -ExtractToMountPoint > /tmp/pak.log 2>&1 || { tail -30 /tmp/pak.log; exit 1; }
+# UnrealPak açarken klasörle dosya adını "\\" ile birleştirir (Linux'ta geçersiz yol): aradığı ada bağlantı konur
+mkdir -p /tmp/pk; ln -sf "$PAK" /tmp/pk/ana.pak; ln -sf "$PAK" '/tmp/pk\ana.pak'; ls -la /tmp/pk*
+"$UP" /tmp/pk/ana.pak /tmp/ic -Extract -ExtractToMountPoint > /tmp/pak.log 2>&1 || { tail -30 /tmp/pak.log; exit 1; }
 [ -f /tmp/ic/CigKofteciSimulator/Config/DefaultEngine.ini ] || { echo "ana paket beklenen yere açılmadı"; find /tmp/ic -type f | head -20; tail -20 /tmp/pak.log; exit 1; }
 (cd "$UE" && cp --parents Engine/Config/Windows/*.ini Engine/Config/VulkanPC/*.ini /tmp/ic/) && cp --parents Config/Windows/*.ini /tmp/ic/CigKofteciSimulator/ || exit 1
 (cd /tmp/ic && find . -type f -printf '"/tmp/ic/%P" "../../../%P"\n') > /tmp/ic.txt; wc -l /tmp/ic.txt
