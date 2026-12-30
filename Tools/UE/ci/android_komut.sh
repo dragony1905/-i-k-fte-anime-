@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Android paketleme makinesinin işi (.github/workflows/ue5-android.yml, "Canlı paketleme"). Bu dosya değişince yeniden çalışır. istek: 15
+# Android paketleme makinesinin işi (.github/workflows/ue5-android.yml, "Canlı paketleme"). Bu dosya değişince yeniden çalışır. istek: 16
 set -uo pipefail
 export GITHUB_OUTPUT=/tmp/cikti.env
 Tools/UE/ci/oyun_bagla.sh || exit 1
