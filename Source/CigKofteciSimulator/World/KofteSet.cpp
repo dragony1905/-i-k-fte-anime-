@@ -173,8 +173,10 @@ void AKofteSet::UpdateLamps()
 		Lights[I]->SetWorldLocation(L.Pos);
 		Lights[I]->SetLightColor(L.Color);
 		Lights[I]->SetAttenuationRadius(L.Radius);
-		// Yarıçapın yarısında okunaklı bir aydınlık: güç yarıçapın karesiyle artar (cd)
-		Lights[I]->SetIntensity(Picks[I].Level * FMath::Square(L.Radius / 100.0f) * 0.55f);
+		// Yarıçapın yarısında okunaklı bir aydınlık: güç yarıçapın karesiyle artar (cd). Gece pozlaması üç kat açıldığı için
+		// dışarıdaki lambalar kısıktır; daha güçlüsü sokağı gündüz gibi gösteriyordu
+		const float Gain = L.Type == TEXT("street") ? 0.19f : L.Type == TEXT("interior") ? 0.45f : 0.27f;
+		Lights[I]->SetIntensity(Picks[I].Level * FMath::Square(L.Radius / 100.0f) * Gain);
 	}
 }
 

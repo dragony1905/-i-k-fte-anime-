@@ -358,7 +358,7 @@ void AKofteSmoke::Tick(float Dt)
 		Check(TEXT("eksik_varlik"), Assets && Assets->Missing().Num() == 0, Assets ? FString::Join(Assets->Missing(), TEXT(", ")).Left(900) : TEXT("?"));
 		Check(TEXT("oyuncu"), PC->Hero() != nullptr);
 		PC->SetMode(EKofteMode::Menu);
-		Next(40);
+		Next(GMaxRHIFeatureLevel >= ERHIFeatureLevel::SM5 ? 150 : 40); // Lumen ilk karelerde sahneyi daha toplamamıştır
 	}
 	else if (Step == 1)
 	{
@@ -386,7 +386,8 @@ void AKofteSmoke::Tick(float Dt)
 	{
 		const int32 K = (Step - 3) / 2;
 		const FShot& X = ::Shots[K];
-		if ((bShort || bBrief) && K % 5 != 0) { ++Step; return; } // yalnızca gündüz ve gece caddesi (ağır çizici ve yavaş aygıt denemeleri için)
+		const bool bIndoorAndRain = GMaxRHIFeatureLevel >= ERHIFeatureLevel::SM5 && (K == 2 || K == 6); // bilgisayar çizicisinde dükkânın içi ve yağmur da görülsün
+		if ((bShort || bBrief) && K % 5 != 0 && !bIndoorAndRain) { ++Step; return; } // yalnızca gündüz ve gece caddesi (ağır çizici ve yavaş aygıt denemeleri için)
 		if ((Step - 3) % 2 == 0)
 		{
 			Sky->Freeze(X.Hour, X.Cloud, X.Rain);
