@@ -223,3 +223,21 @@
 223 tap 1167 55
 224 wait 4
 225 shot 46_telefon
+226 tap 895 318
+227 wait 3
+228 shot 47_oner
+229 tap 1192 318
+230 wait 3
+231 shot 48_siparis
+232 tap 795 64
+233 wait 3
+234 shot 49_menu
+235 tap 795 86
+236 wait 3
+237 shot 50_yukseltme
+238 tap 795 108
+239 wait 3
+240 shot 51_dekor
+241 tap 795 130
+242 wait 3
+243 shot 52_kampanya
