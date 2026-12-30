@@ -684,7 +684,7 @@ UMaterialInterface* FKofteMaterials::Character(const FString& Slot)
 	const bool bFace = Short.EndsWith(TEXT("_Face"));
 	UMaterialInstanceConstant* I = NewInstance(Slot, bFace ? Masters[TEXT("Face")] : Masters[TEXT("Skin")], Made);
 	const bool bHero = Short.StartsWith(TEXT("Player_")), bHair = Short.Contains(TEXT("Hair"));
-	if (bHair) ULib::SetMaterialInstanceScalarParameterValue(I, "Spec", 0.20f); // gökyüzü saçın üstünde gri leke gibi parlamasın
+	if (bHair) ULib::SetMaterialInstanceScalarParameterValue(I, "Spec", 0.06f); // gökyüzü tepede gri leke gibi yansımasın; saçın parıltısı dokuda çizili
 	if (bHair) ULib::SetMaterialInstanceScalarParameterValue(I, "DarkFill", 2.2f); // gölgede koyu saç simsiyah kalmasın; açık saç etkilenmez
 	else if (bHero) ULib::SetMaterialInstanceScalarParameterValue(I, "Fill", 1.5f);
 	if (bHero) ULib::SetMaterialInstanceVectorParameterValue(I, "Tone", FLinearColor(0.93f, 0.90f, 0.89f)); // ana karakterin renkleri tasarımından ölçüldü
