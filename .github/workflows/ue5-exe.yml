@@ -12,7 +12,7 @@ permissions:
   contents: write
   actions: write
 concurrency:
-  group: ue5-exe
+  group: ue5-exe-${{ inputs.asama == 'bagla' && 'bagla' || 'paket' }} # bağlama sürerken paketleme ayrıca denenebilir
   cancel-in-progress: true
 env:
   SURUM: p1

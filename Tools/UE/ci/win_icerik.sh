@@ -50,7 +50,7 @@ cp -r win_cikti/dosya/* "$K"/ || exit 1
 P="$K/CigKofteciSimulator/Content/Paks"; for f in "$P/global.utoc" "$K/Engine/Config/StagedBuild_CigKofteciSimulator.ini"; do [ -f "$f" ] || { echo "eksik: $f"; find "$K" -type f | head -60; exit 1; }; done
 # Linux sahnelemesi Windows ayarlarını almaz. Ayrı bir .pak olmaz: yanında .utoc bulunmayan .pak dosyasını Shipping oyun yüklemiyor
 # (IPlatformFilePak.cpp, MountFailsOnMissingUToc). Bu yüzden ayarlar ana .pak dosyasının içine eklenir; .utoc/.ucas (içerik) değişmez.
-UP="$UE/Engine/Binaries/Linux/UnrealPak"; PAK=$(ls "$P"/pakchunk0-*.pak | head -1); rm -rf /tmp/ic /tmp/yeni.pak
+UP="$UE/Engine/Binaries/Linux/UnrealPak"; PAK=$(ls "$P"/CigKofteciSimulator-*.pak "$P"/pakchunk0-*.pak 2>/dev/null | head -1); [ -f "$PAK" ] || { echo "ana .pak yok"; ls -la "$P"; exit 1; }; rm -rf /tmp/ic /tmp/yeni.pak
 "$UP" "$PAK" /tmp/ic -Extract -ExtractToMountPoint > /tmp/pak.log 2>&1 || { tail -30 /tmp/pak.log; exit 1; }
 [ -f /tmp/ic/CigKofteciSimulator/Config/DefaultEngine.ini ] || { echo "ana paket beklenen yere açılmadı"; find /tmp/ic -type f | head -20; tail -20 /tmp/pak.log; exit 1; }
 (cd "$UE" && cp --parents Engine/Config/Windows/*.ini Engine/Config/VulkanPC/*.ini /tmp/ic/) && cp --parents Config/Windows/*.ini /tmp/ic/CigKofteciSimulator/ || exit 1
