@@ -539,7 +539,13 @@ void AKofteSmoke::Tick(float Dt)
 			PC->Kitchen()->PointerDown(FVector2D(W * 0.46, H * 0.44));
 			Next(12);
 		}
-		else if (K == 7) { Shoot(TEXT("sos")); Next(4); }
+		else if (K == 7)
+		{
+			// Basılı tutulan parmak kıpırdamadan durunca da dökmeye devam etmeli
+			Check(TEXT("sos_basili"), S.Wrap.GramsOf(EIngredient::HotSauce) > 3.0f, FString::Printf(TEXT("%.1f g"), S.Wrap.GramsOf(EIngredient::HotSauce)));
+			Shoot(TEXT("sos"));
+			Next(4);
+		}
 		else if (K == 8) // yoğurma: su, düğmenin kendisine basılı tutunca akar
 		{
 			PC->Kitchen()->PointerUp();

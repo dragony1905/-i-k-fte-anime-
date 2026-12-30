@@ -202,6 +202,10 @@ FReply SKofteTouch::OnMouseButtonDown(const FGeometry& G, const FPointerEvent& E
 }
 FReply SKofteTouch::OnMouseMove(const FGeometry& G, const FPointerEvent& E)
 {
+	// Slate, arayüz değişince imlecin eski yerini bildiren sahte bir olay üretir. Telefonda bu, basılı tutulan parmağın altındaki
+	// şişeyi ekranın köşesine götürüyordu: dokunma kipinde yalnızca düğmesi basılı gerçek bir farenin hareketi sayılır.
+	if (E.GetCursorDelta().IsNearlyZero() || LookFinger >= 0) return FReply::Unhandled();
+	if (PC.IsValid() && PC->bTouch && !E.IsMouseButtonDown(EKeys::LeftMouseButton)) return FReply::Unhandled();
 	if (bDrag && PC.IsValid())
 	{
 		const FVector2D Now = Pixels(G, E);
