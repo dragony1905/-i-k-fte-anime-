@@ -203,3 +203,14 @@
 203 tap 924 655
 204 wait 3
 205 shot 41_sar
+206 tap 866 655
+207 wait 1
+208 swipe 490 400 590 400 700
+209 swipe 790 400 690 400 700
+210 wait 2
+211 shot 42_katla
+212 tap 924 655
+213 wait 1
+214 swipe 640 540 640 260 2500
+215 wait 3
+216 shot 43_sar
