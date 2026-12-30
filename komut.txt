@@ -241,3 +241,21 @@
 241 tap 795 130
 242 wait 3
 243 shot 52_kampanya
+244 tap 524 638
+245 wait 3
+246 shot 53_oner
+247 tap 1106 638
+248 wait 3
+249 shot 54_siparis
+250 tap 296 128
+251 wait 3
+252 shot 55_menu
+253 tap 296 174
+254 wait 3
+255 shot 56_yukseltme
+256 tap 296 218
+257 wait 3
+258 shot 57_dekor
+259 tap 296 262
+260 wait 3
+261 shot 58_kampanya
