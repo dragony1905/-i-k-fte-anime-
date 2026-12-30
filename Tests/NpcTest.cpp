@@ -150,3 +150,24 @@ TEST(npc, sevilen_kedi_bekler)
 	for (int I = 0; I < 40; ++I) G.Tick(0.1f);
 	CHECK((G.Town.Cats[0].Body.Pos - At).Len() < 0.01f);
 }
+TEST(npc, konusulan_durur_sonra_yurur)
+{
+	FGameSim G(4);
+	G.Clock.Day = 2;
+	int32_t Id = -1;
+	for (int I = 0; I < 40000 && Id < 0; ++I)
+	{
+		G.Tick(0.1f);
+		for (const FResident& R : G.Town.Residents) if (R.State == EAgentState::Walking && !R.bGoingToPlayer && R.Body.Path.size() > 3 && R.Body.At < 1) { Id = R.Id; break; }
+	}
+	CHECK(Id >= 0);
+	if (Id < 0) return;
+	const FResident& R = G.Town.Residents[static_cast<size_t>(Id)];
+	const FVec2 At = R.Body.Pos;
+	G.Town.HoldTalk(Id, At + FVec2(1.0f, 0.0f), 3.0f);
+	for (int I = 0; I < 25; ++I) G.Tick(0.1f);
+	CHECK((R.Body.Pos - At).Len() < 0.01f);
+	CHECK(std::abs(std::remainder(R.Body.Yaw - 90.0f, 360.0f)) < 5.0f); // doğudaki oyuncuya dönük
+	for (int I = 0; I < 30; ++I) G.Tick(0.1f);
+	CHECK((R.Body.Pos - At).Len() > 0.5f);
+}

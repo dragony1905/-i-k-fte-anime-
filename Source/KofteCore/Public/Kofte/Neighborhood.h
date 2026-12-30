@@ -82,6 +82,7 @@ struct FResident
 	float Timer = 0.0f;       // sn (gerçek)
 	float ChatCooldown = 0.0f;
 	int32_t Partner = -1;
+	FVec2 TalkTo;             // Partner yokken (oyuncuyla sohbet) dönülen yer; kaydedilmez
 	bool bGoingToPlayer = false;
 	int32_t GroupId = 0;
 	std::vector<FPlanItem> Plan;
@@ -127,6 +128,7 @@ public:
 		std::vector<int32_t>& OutHungry, std::vector<int32_t>& OutAtDoor, bool& bOutTrainArriving);
 	void SendTo(FResident& R, int32_t Node, EActivity What, float StayMinutes, const FGameClock& Clock);
 	void SendToPlayerShop(FResident& R, int32_t Group, const FGameClock& Clock);
+	void HoldTalk(int32_t Id, FVec2 Player, float Seconds); // oyuncu konuşunca yürüyen komşu durur, ona döner, sonra yoluna devam eder
 	static const std::vector<FBenchSeat>& BenchSeats();
 	static const FBenchSeat* SeatAt(FVec2 Pos);
 	bool IsSeatTaken(const FBenchSeat& S, int32_t But = -1) const;

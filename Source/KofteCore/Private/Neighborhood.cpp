@@ -480,14 +480,25 @@ void FNeighborhood::HoldCat(size_t Index, float Seconds)
 	C.Body.Stop();
 }
 
+void FNeighborhood::HoldTalk(int32_t Id, FVec2 Player, float Seconds)
+{
+	if (Id < 0 || Id >= static_cast<int32_t>(Residents.size())) return;
+	FResident& R = Residents[static_cast<size_t>(Id)];
+	if (R.State == EAgentState::Chatting) { if (R.Partner < 0) { R.TalkTo = Player; R.Timer = std::max(R.Timer, Seconds); } return; }
+	if (R.State != EAgentState::Walking || R.bGoingToPlayer) return; // duran ve oturan zaten yerinde
+	R.State = EAgentState::Chatting;
+	R.Partner = -1;
+	R.TalkTo = Player;
+	R.Timer = Seconds;
+}
+
 void FNeighborhood::UpdateChats(float Dt, FRng& Rng)
 {
 	for (FResident& R : Residents)
 	{
 		if (R.State != EAgentState::Chatting) continue;
 		R.Timer -= Dt;
-		FResident& O = Residents[static_cast<size_t>(R.Partner)];
-		R.Body.Face(O.Body.Pos, Dt);
+		R.Body.Face(R.Partner >= 0 ? Residents[static_cast<size_t>(R.Partner)].Body.Pos : R.TalkTo, Dt);
 		if (R.Timer <= 0.0f)
 		{
 			R.State = EAgentState::Walking; // kaldığı yoldan devam

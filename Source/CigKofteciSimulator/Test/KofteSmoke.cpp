@@ -714,6 +714,7 @@ bool AKofteSmoke::RunSide()
 				const double Cost = FVector::Dist2D(P->GetActorLocation(), Hero->GetActorLocation()) + (R.Body.IsMoving() ? 1.0e6 : 0.0);
 				if (R.State != EAgentState::InShop && Cost < Best) { Best = Cost; SideId = P->Key; }
 			}
+			S.Town.HoldTalk(SideId, KofteUE::FromUE(Hero->GetActorLocation()), 2.0f); // yavaş makinede bir kare bir saniyeyi bulur: yanına varana dek beklesin
 			if (const AKoftePerson* P = SideId >= 0 ? Crowd->Find(SideId) : nullptr) { Goal = P->GetActorLocation(); Z = Goal.Z + 4.0; }
 			Gap = 110.0;
 		}

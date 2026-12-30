@@ -195,7 +195,8 @@ FKofteActing AKofteCrowd::Describe(const Kofte::FResident& R, const Kofte::FVisi
 		{
 			A.Act = (static_cast<int32>(GetWorld()->GetTimeSeconds() / 4.0) + R.Id) % 2 ? EKofteAct::Talk : EKofteAct::Listen;
 			A.Face = EKofteFace::Smile;
-			if (const FTrack* P = Tracks.Find(R.Partner)) { A.bLook = true; A.LookAt = P->Cur + FVector(0, 0, 145); }
+			if (R.Partner < 0) { A.Act = EKofteAct::Listen; A.bLook = true; A.LookAt = Player; }
+			else if (const FTrack* P = Tracks.Find(R.Partner)) { A.bLook = true; A.LookAt = P->Cur + FVector(0, 0, 145); }
 			return A;
 		}
 		if (R.State == EAgentState::Sitting && !bRain) A.Act = EKofteAct::Sit;

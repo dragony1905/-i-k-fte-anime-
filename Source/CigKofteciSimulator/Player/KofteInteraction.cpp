@@ -294,6 +294,7 @@ void UKofteInteraction::Perform(const FKofteTarget& T)
 		const FResident& R = S.Town.Residents[static_cast<size_t>(T.Id)];
 		Hero->Gesture("Talk1");
 		Hero->Speak(1.2f);
+		S.Town.HoldTalk(T.Id, KofteUE::FromUE(Hero->GetActorLocation()), 4.0f);
 		if (AKofteCrowd* Crowd = First<AKofteCrowd>(GetWorld())) if (AKoftePerson* P = Crowd->Find(T.Id)) { P->Speak(2.4f); P->Emote(R.Affinity < 38.0f ? EKofteFace::Sad : EKofteFace::Smile, 3.0f); }
 		PC->Notify(FText::Format(INVTEXT("{0}: “{1}”"), KofteUE::Txt(R.Name), Small(R)), "sohbet");
 		break;
