@@ -8,7 +8,7 @@ Son güncelleme: 30 Aralık 2026. Aşağıdaki her satır gerçekten çalıştı
 |---|---|---|
 | Oyun kuralları (çekirdek) | GitHub Actions: clang, gcc ve bellek/tanımsız davranış denetimi | **75 test, 263.050 denetim, 0 hata** (üçü de yeşil) |
 | 30 günlük denge benzetimi | GitHub Actions ve sohbet makinesi | acemi, orta ve usta oyuncuda dükkân ayakta kalıyor (tablo altta) |
-| Varlık bütünlüğü | GitHub Actions | 206 model, 13 karakter, 38 animasyon, 383 doku, 87 ses; eksik ya da bozuk dosya yok |
+| Varlık bütünlüğü | GitHub Actions | 211 model, 13 karakter, 38 animasyon, 387 doku, 81 ses; eksik ya da bozuk dosya yok |
 | Unreal 5.9 editörüne içe aktarma | GitHub Actions, gerçek editör | **856 varlık, 0 hata** |
 | Oyunun kendisi, telefon çizicisi | GitHub Actions, ekran kartsız (Mesa lavapipe) | **47 denetimin 47'si geçti**, 24 görüntüde bozuk piksel yok |
 | Android paketi (yayındaki APK) | Android 14 sanal telefon, ARM çevirisiyle | açılıyor, dokunma çalışıyor; oyun kendi testinde tam bir iş gününü oynadı: **32 denetimin 32'si geçti** |
