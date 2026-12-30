@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FGenericCrashContext>
+<RuntimeProperties>
+<CrashVersion>3</CrashVersion>
+<ExecutionGuid>3B9D6B554FC4D1380BDAF9B2F55ED150</ExecutionGuid>
+<CrashGUID>UECC-Windows-BE1B6EF3417694621562C78E7BEB1191_0000</CrashGUID>
+<IsEnsure>false</IsEnsure>
+<IsStall>false</IsStall>
+<IsAssert>true</IsAssert>
+<CrashType>Assert</CrashType>
+<ErrorMessage>LowLevelFatalError [File:C:\ue\Engine\Source\Runtime\Core\Private\HAL\ConsoleManager.cpp] [Line: 3324] 
+Console object named &apos;r.RHIThread.Enable&apos; can&apos;t be replaced with the new one of different type!
+
+
+</ErrorMessage>
+<CrashReporterMessage></CrashReporterMessage>
+<CrashReporterMessage>Attended</CrashReporterMessage>
+<ProcessId>9068</ProcessId>
+<SecondsSinceStart>0</SecondsSinceStart>
+<IsInternalBuild>false</IsInternalBuild>
+<IsPerforceBuild>false</IsPerforceBuild>
+<IsWithDebugInfo>false</IsWithDebugInfo>
+<IsSourceDistribution>false</IsSourceDistribution>
+<GameName>UE-CigKofteciSimulator</GameName>
+<ExecutableName>CigKofteciSimulator-Win64-Shipping</ExecutableName>
+<BuildConfiguration>Shipping</BuildConfiguration>
+<GameSessionID></GameSessionID>
+<PlatformName>Windows</PlatformName>
+<PlatformFullName>Windows</PlatformFullName>
+<PlatformNameIni>Windows</PlatformNameIni>
+<EngineMode>Game</EngineMode>
+<EngineModeEx>Unset</EngineModeEx>
+<DeploymentName></DeploymentName>
+<EngineVersion>5.9.0-0+UE5</EngineVersion>
+<EngineCompatibleVersion>5.9.0-0+UE5</EngineCompatibleVersion>
+<CommandLine> CigKofteciSimulator -windowed -ResX=960 -ResY=540 -nosound -AllowCPUDevices -AllowSoftwareRendering</CommandLine>
+<LanguageLCID>1033</LanguageLCID>
+<AppDefaultLocale>en-US</AppDefaultLocale>
+<BuildVersion>UE5-CL-0</BuildVersion>
+<Symbols>UE5-CL-0-Win64-Shipping</Symbols>
+<IsUERelease>true</IsUERelease>
+<IsRequestingExit>false</IsRequestingExit>
+<UserName></UserName>
+<BaseDir>D:/oyun/CigKofteci/CigKofteciSimulator/Binaries/Win64/</BaseDir>
+<RootDir>D:/oyun/CigKofteci/</RootDir>
+<MachineId>C34B3F314EFBD310CBC0FD8A19C85727</MachineId>
+<LoginId>c34b3f314efbd310cbc0fd8a19c85727</LoginId>
+<EpicAccountId></EpicAccountId>
+<SourceContext></SourceContext>
+<UserDescription></UserDescription>
+<UserActivityHint></UserActivityHint>
+<CrashDumpMode>0</CrashDumpMode>
+<GameStateName></GameStateName>
+<Misc.NumberOfCores>2</Misc.NumberOfCores>
+<Misc.NumberOfCoresIncludingHyperthreads>4</Misc.NumberOfCoresIncludingHyperthreads>
+<Misc.Is64bitOperatingSystem>1</Misc.Is64bitOperatingSystem>
+<Misc.CPUVendor>AuthenticAMD</Misc.CPUVendor>
+<Misc.CPUBrand>AMD EPYC 9V74 80-Core Processor                </Misc.CPUBrand>
+<Misc.CPUModelID>102673</Misc.CPUModelID>
+<Misc.CPUMicrocodeRevision>4294967295</Misc.CPUMicrocodeRevision>
+<Misc.PrimaryGPUBrand>Microsoft Hyper-V Video</Misc.PrimaryGPUBrand>
+<Misc.OSVersionMajor>Windows Server 2022 (24H2) [10.0.26100.34034]</Misc.OSVersionMajor>
+<Misc.OSVersionMinor></Misc.OSVersionMinor>
+<Misc.AnticheatProvider></Misc.AnticheatProvider>
+<MemoryStats.TotalPhysical>17174360064</MemoryStats.TotalPhysical>
+<MemoryStats.TotalVirtual>20261367808</MemoryStats.TotalVirtual>
+<MemoryStats.PageSize>4096</MemoryStats.PageSize>
+<MemoryStats.TotalPhysicalGB>16</MemoryStats.TotalPhysicalGB>
+<MemoryStats.AvailablePhysical>14178263040</MemoryStats.AvailablePhysical>
+<MemoryStats.AvailableVirtual>17481232384</MemoryStats.AvailableVirtual>
+<MemoryStats.UsedPhysical>67747840</MemoryStats.UsedPhysical>
+<MemoryStats.PeakUsedPhysical>67747840</MemoryStats.PeakUsedPhysical>
+<MemoryStats.UsedVirtual>53354496</MemoryStats.UsedVirtual>
+<MemoryStats.PeakUsedVirtual>53354496</MemoryStats.PeakUsedVirtual>
+<MemoryStats.bIsOOM>0</MemoryStats.bIsOOM>
+<MemoryStats.OOMAllocationSize>0</MemoryStats.OOMAllocationSize>
+<MemoryStats.OOMAllocationAlignment>0</MemoryStats.OOMAllocationAlignment>
+<NumMinidumpFramesToIgnore>4</NumMinidumpFramesToIgnore>
+<CallStack></CallStack>
+<PCallStack>
+
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 10535ee         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 106934d         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 1069279         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11556a3         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 2b8449e         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 116fb60         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 114500d         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 114c14a         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 114be7a         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 2b833af         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 2b821b1         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 4167d42         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 4161f97         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 41621aa         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 4164c33         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 416af14         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 48aae7e         
+                           KERNEL32 0x00007ff85d1a0000 + 2dd37           
+</PCallStack>
+<PCallStackHash>FDE68CF9693BDEA2F1A46C4EEF766077BCE0388F</PCallStackHash>
+<Threads><Thread><CallStack>                              ntdll 0x00007ff85e500000 + 162304          
+                         KERNELBASE 0x00007ff85bb40000 + 2d01f           
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11ec8ff         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 48bcdde         
+                       VCRUNTIME140 0x00007ff836320000 + f47f            
+                              ntdll 0x00007ff85e500000 + 1669bf          
+                              ntdll 0x00007ff85e500000 + 12a37           
+                              ntdll 0x00007ff85e500000 + b071            
+                         KERNELBASE 0x00007ff85bb40000 + c7d9a           
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11eea47         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 119a578         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 1123a3b         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 10535ee         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 106934d         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 1069279         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11556a3         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 2b8449e         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 116fb60         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 114500d         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 114c14a         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 114be7a         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 2b833af         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 2b821b1         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 4167d42         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 4161f97         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 41621aa         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 4164c33         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 416af14         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 48aae7e         
+                           KERNEL32 0x00007ff85d1a0000 + 2dd37           
+</CallStack>
+<IsCrashed>true</IsCrashed>
+<Registers></Registers>
+<ThreadID>4588</ThreadID>
+<ThreadName>GameThread</ThreadName>
+</Thread>
+<Thread><CallStack>                              ntdll 0x00007ff85e500000 + 162304          
+                         KERNELBASE 0x00007ff85bb40000 + 2d01f           
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11f1085         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 109c4ee         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11f3727         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11f2f7f         
+                           KERNEL32 0x00007ff85d1a0000 + 2dd37           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>7668</ThreadID>
+<ThreadName>BackgroundThreadPool #0</ThreadName>
+</Thread>
+<Thread><CallStack>                              ntdll 0x00007ff85e500000 + 162304          
+                         KERNELBASE 0x00007ff85bb40000 + 2d01f           
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11f1085         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 109c4ee         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11f3727         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11f2f7f         
+                           KERNEL32 0x00007ff85d1a0000 + 2dd37           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>8340</ThreadID>
+<ThreadName>BackgroundThreadPool #1</ThreadName>
+</Thread>
+<Thread><CallStack>                              ntdll 0x00007ff85e500000 + 162904          
+                              ntdll 0x00007ff85e500000 + d0fd4           
+                         KERNELBASE 0x00007ff85bb40000 + 38d61           
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 109c657         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11f3727         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11f2f7f         
+                           KERNEL32 0x00007ff85d1a0000 + 2dd37           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>2952</ThreadID>
+<ThreadName>FHeartBeatThread</ThreadName>
+</Thread>
+<Thread><CallStack>                              ntdll 0x00007ff85e500000 + 162304          
+                         KERNELBASE 0x00007ff85bb40000 + 2d01f           
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11f1085         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 100fde3         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 1020920         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 100c24a         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 109c6e4         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11f3727         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11f2f7f         
+                           KERNEL32 0x00007ff85d1a0000 + 2dd37           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>8376</ThreadID>
+<ThreadName>Foreground Worker #0</ThreadName>
+</Thread>
+<Thread><CallStack>                              ntdll 0x00007ff85e500000 + 162304          
+                         KERNELBASE 0x00007ff85bb40000 + 2d01f           
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11f1085         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 100fde3         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 1020920         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 100c24a         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 109c6e4         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11f3727         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11f2f7f         
+                           KERNEL32 0x00007ff85d1a0000 + 2dd37           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>8492</ThreadID>
+<ThreadName>Background Worker #0</ThreadName>
+</Thread>
+<Thread><CallStack>                              ntdll 0x00007ff85e500000 + 162304          
+                         KERNELBASE 0x00007ff85bb40000 + 2d01f           
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11f1085         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 101253b         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 101c2ec         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 100c243         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 109c6e4         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11f3727         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11f2f7f         
+                           KERNEL32 0x00007ff85d1a0000 + 2dd37           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>8692</ThreadID>
+<ThreadName>Foreground Worker (Standby #0)</ThreadName>
+</Thread>
+<Thread><CallStack>                              ntdll 0x00007ff85e500000 + 165ed4          
+                              ntdll 0x00007ff85e500000 + 35303           
+                         KERNELBASE 0x00007ff85bb40000 + dfe28           
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 112afd9         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 101fbf5         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11a4717         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 109c6e4         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11f3727         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11f2f7f         
+                           KERNEL32 0x00007ff85d1a0000 + 2dd37           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>8688</ThreadID>
+<ThreadName>OutputDeviceRedirector</ThreadName>
+</Thread>
+<Thread><CallStack>                              ntdll 0x00007ff85e500000 + 162304          
+                         KERNELBASE 0x00007ff85bb40000 + 2d01f           
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11f1085         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 109c4ee         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11f3727         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11f2f7f         
+                           KERNEL32 0x00007ff85d1a0000 + 2dd37           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>9144</ThreadID>
+<ThreadName>IOThreadPool #0</ThreadName>
+</Thread>
+<Thread><CallStack>                              ntdll 0x00007ff85e500000 + 162304          
+                         KERNELBASE 0x00007ff85bb40000 + 2d01f           
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11f1085         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 109c4ee         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11f3727         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11f2f7f         
+                           KERNEL32 0x00007ff85d1a0000 + 2dd37           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>9128</ThreadID>
+<ThreadName>IOThreadPool #1</ThreadName>
+</Thread>
+<Thread><CallStack>                              ntdll 0x00007ff85e500000 + 162304          
+                         KERNELBASE 0x00007ff85bb40000 + 2d01f           
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11f1085         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 109c4ee         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11f3727         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11f2f7f         
+                           KERNEL32 0x00007ff85d1a0000 + 2dd37           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>9148</ThreadID>
+<ThreadName>IOThreadPool #2</ThreadName>
+</Thread>
+<Thread><CallStack>                              ntdll 0x00007ff85e500000 + 162304          
+                         KERNELBASE 0x00007ff85bb40000 + 2d01f           
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11f1085         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 109c4ee         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11f3727         
+ CigKofteciSimulator-Win64-Shipping 0x00007ff719a30000 + 11f2f7f         
+                           KERNEL32 0x00007ff85d1a0000 + 2dd37           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>2376</ThreadID>
+<ThreadName>IOThreadPool #3</ThreadName>
+</Thread>
+</Threads>
+</RuntimeProperties>
+<PlatformProperties>
+<PlatformIsRunningWindows>1</PlatformIsRunningWindows>
+<PlatformIsRunningWine>false</PlatformIsRunningWine>
+<PlatformSupportsWindows11>false</PlatformSupportsWindows11>
+<IsRunningOnBattery>false</IsRunningOnBattery>
+<IsUsingBatterySaver>false</IsUsingBatterySaver>
+<HostArchitecture>x64</HostArchitecture>
+<IsDeviceHandheld>false</IsDeviceHandheld>
+<PlatformCallbackResult>0</PlatformCallbackResult>
+<CrashTrigger>0</CrashTrigger>
+</PlatformProperties>
+<EngineData>
+</EngineData>
+<GameData>
+</GameData>
+</FGenericCrashContext>

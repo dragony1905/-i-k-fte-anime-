@@ -1,0 +1,48 @@
+Size:       611229999
+Compressed: 66311245
+lavapipe: D:\mesa\x64\lvp_icd.x86_64.json
+
+Name                 Length
+----                 ------
+vulkan-1.dll        1416664
+CigKofteciSimulator        
+Engine                     
+CigKofteci.exe       309760
+OKU-BENI.txt            485
+Yuksek goruntu.bat      104
+
+[SystemSettings]
+r.OneFrameThreadLag=0
+r.RHICmdBypass=0
+r.RHIThread.Enable=0
+bitti: 0.5 dk, kapandi: True, cikis kodu: 3
+hata penceresini gormek icin yeniden aciliyor
+CigKofteci: ''
+CigKofteciSimulator-Win64-Shipping: 'The UE-CigKofteciSimulator Game has crashed and will close'
+CigKofteci: ''
+CigKofteciSimulator-Win64-Shipping: 'The UE-CigKofteciSimulator Game has crashed and will close'
+
+FullName                                                                                                                                                  Length
+--------                                                                                                                                                  ------
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Config                                                                                       
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Crashes                                                                                      
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Logs                                                                                         
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke.txt                                                                               6
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Config\CrashReportClient                                                                     
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Config\Windows                                                                               
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Config\CrashReportClient\UECC-Windows-2C8BA8624F2C2E785D81719DA067824B                       
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Config\CrashReportClient\UECC-Windows-BE1B6EF3417694621562C78E7BEB1191                       
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Config\CrashReportClient\UECC-Windows-2C8BA8624F2C2E785D81719DA067824B\CrashReportClient.ini 239
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Config\CrashReportClient\UECC-Windows-BE1B6EF3417694621562C78E7BEB1191\CrashReportClient.ini 239
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Config\Windows\Engine.ini                                                                    81
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Crashes\UECC-Windows-2C8BA8624F2C2E785D81719DA067824B_0000                                   
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Crashes\UECC-Windows-BE1B6EF3417694621562C78E7BEB1191_0000                                   
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Crashes\UECC-Windows-2C8BA8624F2C2E785D81719DA067824B_0000\CrashContext.runtime-xml          16887
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Crashes\UECC-Windows-2C8BA8624F2C2E785D81719DA067824B_0000\CrashReportClient.ini             239
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Crashes\UECC-Windows-2C8BA8624F2C2E785D81719DA067824B_0000\UEMinidump.dmp                    288242
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Crashes\UECC-Windows-BE1B6EF3417694621562C78E7BEB1191_0000\CrashContext.runtime-xml          16873
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Crashes\UECC-Windows-BE1B6EF3417694621562C78E7BEB1191_0000\CrashReportClient.ini             239
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Crashes\UECC-Windows-BE1B6EF3417694621562C78E7BEB1191_0000\UEMinidump.dmp                    291443
+
+
+sonuc.json yok
