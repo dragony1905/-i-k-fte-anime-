@@ -1,6 +1,6 @@
 name: UE5 Windows
 
-# Oyunun Windows sürümünün motor parçalarını (Win64, Shipping) 8 ücretsiz Windows makinesinde derler; çıktılar yalnızca Actions önbelleğine gider. (deneme 1)
+# Oyunun Windows sürümünün motor parçalarını (Win64, Shipping) 8 ücretsiz Windows makinesinde derler; çıktılar yalnızca Actions önbelleğine gider. (deneme 2)
 on:
   workflow_dispatch:
   push:

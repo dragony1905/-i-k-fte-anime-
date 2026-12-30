@@ -36,7 +36,7 @@ def ubt(args, log):                                                    # süzgec
     for _ in range(14):
         rc = run([dn[-1] if dn else "dotnet", UE + "/Engine/Binaries/DotNET/UnrealBuildTool/UnrealBuildTool.dll", *args], log, ok=False, cwd=UE + "/Engine/Source")
         if not rc: return
-        m = re.search(r"(?:Could not find (?:a part of the path|file)|does not exist:|Unable to find|cannot open (?:input )?file|Cannot open include file:) '?([Cc]:[\\/]ue[\\/][^'\r\n]+)", open(log, encoding="utf-8", errors="replace").read())
+        m = re.search(r"(?:Source file|Could not find (?:a part of the path|file)|does not exist:|Unable to find|cannot open (?:input )?file|Cannot open include file:) '?([Cc]:[\\/]ue[\\/][^'\r\n]+)", open(log, encoding="utf-8", errors="replace").read())
         if not m: tail(log, 60); sys.exit(rc)
         y = m[1].replace("\\", "/").rstrip(".,;: ")
         while True:
@@ -69,7 +69,7 @@ def hazirla():
     run(["git", "config", "--global", "core.longpaths", "true"]); run(["git", "config", "--global", "core.autocrlf", "false"])
     run(["git", "-c", "advice.detachedHead=false", "clone", "-q", "--depth", "1", "--branch", "5.9.0-release", "--filter=blob:none", "--no-checkout", "https://github.com/UnrealEngine/UnrealEngine.git", UE])
     run(["git", "sparse-checkout", "init", "--no-cone"], cwd=UE); shutil.copy(CI + "/kaynak_suzgeci.txt", UE + "/.git/info/sparse-checkout"); run(["git", "checkout", "-q"], cwd=UE)
-    al = {"Win64", "win-x64", "Windows", "VS2022"}
+    al = {"Win64", "win-x64", "Windows", "VS2015", "VS2017", "VS2019", "VS2022"}
     har = [x.strip() for x in open(CI + "/bagimlilik_haric.txt", encoding="utf-8") if x.strip() and not x.startswith("#") and x.strip() not in al] + ["Linux", "linux-x64", "Linux_x64", "x86_64-unknown-linux-gnu", "Wasm"]
     gd = glob.glob(UE + "/Engine/Binaries/DotNET/GitDependencies/win-x64/GitDependencies.exe")[0]
     run([gd, "--force", "--no-cache", "--threads=24", *("--exclude=" + h for h in har)], T + "/dep.log", cwd=UE); tail(T + "/dep.log", 1)
