@@ -348,3 +348,6 @@
 348 swipe 1050 350 700 350 700
 349 wait 1
 350 shot 81a
+351 tap 630 607
+352 wait 3
+353 shot 82_siparis
