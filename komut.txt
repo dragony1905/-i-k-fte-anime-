@@ -373,3 +373,7 @@
 373 swipe 166 553 166 470 2200
 374 wait 1
 375 shot 87b
+376 logcat
+377 wait 1
+378 shot 99_son
+379 bitti
