@@ -200,7 +200,10 @@ void AKofteSky::Tick(float Dt)
 	Zenith.A = Horizon.A = 1.0f;
 	const FLinearColor CloudLit = FMath::Lerp(FMath::Lerp(Keys[K].Lit, Keys[K + 1].Lit, U), Overcast * 1.5f, Grey * 0.7f);
 	const FLinearColor CloudShade = FMath::Lerp(FMath::Lerp(Keys[K].Shade, Keys[K + 1].Shade, U), Overcast * 0.8f, Grey * 0.7f);
-	const float Ev = FMath::Lerp(Keys[K].Ev, Keys[K + 1].Ev, U) + ExposureShift;
+	static const IConsoleVariable* Gi = IConsoleManager::Get().FindConsoleVariable(TEXT("r.Lumen.DiffuseIndirect.Allow"));
+	const bool bMobile = GetWorld()->GetFeatureLevel() < ERHIFeatureLevel::SM5, bLumen = !bMobile && Gi && Gi->GetInt() != 0;
+	// Lumen gerçek lambaların ışığını caddede sektirir: aynı pozlamada gece gündüz gibi aydınlanıyordu
+	const float Ev = FMath::Lerp(Keys[K].Ev, Keys[K + 1].Ev, U) + ExposureShift - (bLumen ? 0.75f * (1.0f - FMath::SmoothStep(-10.0f, 0.0f, S.AltitudeDeg)) : 0.0f);
 
 	// --- HDRI: beş gerçek gökyüzü (Tools/Isik/hdri_hazirla.py) saate ve havaya göre karışır. Ortam ışığı ile yansımalar buradan gelir, ekrandaki
 	// gökyüzü çizim kalır. HDRI'lerin ortalaması 1'dir: parlaklığı ve tonun çoğunu oyunun o saatteki gökyüzü rengi verir, pozlama değişmez
@@ -214,8 +217,6 @@ void AKofteSky::Tick(float Dt)
 	// --- dükkânın içi: tavan gökyüzünü keser, lambalar sıcak dolgu ışığı verir (Lumen açıkken çoğunu Lumen hesaplar)
 	const AKofteShop* Shop = nullptr;
 	for (TActorIterator<AKofteShop> It(GetWorld()); It; ++It) Shop = *It;
-	static const IConsoleVariable* Gi = IConsoleManager::Get().FindConsoleVariable(TEXT("r.Lumen.DiffuseIndirect.Allow"));
-	const bool bMobile = GetWorld()->GetFeatureLevel() < ERHIFeatureLevel::SM5, bLumen = !bMobile && Gi && Gi->GetInt() != 0;
 	const bool bLamps = Shop && Shop->LightsOn();
 	FLinearColor Room = FMath::Lerp(FLinearColor(0.020f, 0.026f, 0.050f), FLinearColor(0.30f, 0.29f, 0.27f), S.Daylight * (1.0f - 0.45f * Grey));
 	if (bLamps) Room += FLinearColor(0.46f, 0.335f, 0.21f) * (FMath::Lerp(1.15f, 0.9f, S.Daylight) * ShopLampStrength * (bLumen ? 0.25f : 1.0f)); // bilgisayarda lambalar gerçek
