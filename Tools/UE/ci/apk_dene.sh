@@ -74,5 +74,6 @@ while [ $(( $(date +%s) - BAS )) -lt "${SURE:-4300}" ]; do
 done
 not "test $(( $(date +%s) - BAS )) sn sürdü"; adb logcat -d > "$CIK/logcat_test.txt"; ozet "$CIK/logcat_test.txt" 40
 adb shell "find /sdcard/Android/data/$P -name 'KofteSmoke*' -o -name '*.sav' 2>/dev/null" | head; SINIR=300 adb pull "$Y" "$CIK/" 2>&1 | tail -1; cat "$CIK/KofteSmoke/sonuc.json" 2>/dev/null
+not "galeri:"; adb shell "ls -la '/sdcard/Pictures/Cig Kofteci'" 2>&1 | tail -4   # test fotoğraf da çeker; oyuncu onu galeride bulmalı
 adb shell dumpsys meminfo $P 2>/dev/null | head -20; adb emu kill > /dev/null 2>&1; ls -la "$CIK"
 [ -f "$CIK/KofteSmoke/sonuc.json" ]
