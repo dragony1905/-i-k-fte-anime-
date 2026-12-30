@@ -170,7 +170,9 @@ void AKofteSky::Tick(float Dt)
 	Room *= FMath::Pow(2.0f, -Ev); // pozlama gece açılır, içerisi hep aynı parlaklıkta görünsün
 	Room.A = bLumen ? 0.0f : 1.0f;
 
-	SkyLight->SetIntensity(FMath::Lerp(1.15f, 1.0f, S.Daylight) * (bLumen ? 1.0f : 1.3f)); // hacim gölgeleri koyulaştırır, açık yerler aynı kalsın
+	// Hacim gölgeleri koyulaştırır, açık yerler aynı kalsın. Lumen gökyüzünü evlerin arasında gerçekte olduğu kadar kısar; sabit pozlamalı
+	// çizgi film görünümünde gölgedeki cepheler siyaha düşüyordu, telefondaki aydınlığa denk gelecek kadar güçlendirilir
+	SkyLight->SetIntensity(bLumen ? FMath::Lerp(2.8f, 2.0f, S.Daylight) : FMath::Lerp(1.50f, 1.3f, S.Daylight));
 	SkyLight->SetLightColor(FLinearColor(1.0f, 0.90f, 0.78f)); // gölgeler masmavi olmasın
 	// Telefonda her çekim ekran kartını bir an bekletir: yalnızca gökyüzünün rengi gözle görülür değişince yenile.
 	// Açılıştaki ilk çekimlerde gölgelendiriciler daha hazır olmayabilir; onlar koşulsuz tekrarlanır.
