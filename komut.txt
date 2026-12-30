@@ -302,3 +302,9 @@
 302 swipe 166 553 85 553 4500
 303 wait 2
 304 shot 70a
+305 tap 806 537
+306 wait 4
+307 shot 71_isletme
+308 key 4
+309 wait 3
+310 shot 71b
