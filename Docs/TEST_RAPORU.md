@@ -11,10 +11,10 @@ Son güncelleme: 30 Aralık 2026. Aşağıdaki her satır gerçekten çalıştı
 | Varlık bütünlüğü | GitHub Actions | 206 model, 13 karakter, 38 animasyon, 383 doku, 87 ses; eksik ya da bozuk dosya yok |
 | Unreal 5.9 editörüne içe aktarma | GitHub Actions, gerçek editör | **856 varlık, 0 hata** |
 | Oyunun kendisi, telefon çizicisi | GitHub Actions, ekran kartsız (Mesa lavapipe) | **32 denetimin 32'si geçti**, 22 görüntüde bozuk piksel yok |
-| Android paketi (yayındaki APK) | Android 14 sanal telefon, ARM çevirisiyle | açılıyor, dokunma çalışıyor; oyun kendi testinde tam bir iş gününü oynadı: **28 denetimin 28'i geçti** |
-| Tarayıcı paketi | Linux ve gerçek Windows (`BASLAT.bat`), Chrome | ikisinde de açılıyor; kısa testin 8 denetimi geçti, bozuk piksel yok |
+| Android paketi (yayındaki APK) | Android 14 sanal telefon, ARM çevirisiyle | açılıyor, dokunma çalışıyor; oyun kendi testinde tam bir iş gününü oynadı: **32 denetimin 32'si geçti** |
+| Tarayıcı paketi | Linux ve gerçek Windows (`BASLAT.bat`), Chrome | ikisinde de açılıyor; kısa testin 9 denetimi geçti, bozuk piksel yok |
 | Tarayıcıda elle oynama | Chrome; fare, klavye ve dokunma | dükkân açma, sipariş, içecek, sarma, paketleme, teslim ve ödeme döngüsü tamamlandı (+780 ¥, %79 memnuniyet); yoğurma, tedarikçiye sipariş ve fotoğraf modu denendi. Bulunan hatalar altta, hepsi düzeltildi |
-| Bilgisayar çizicisi (Lumen) | GitHub Actions, ekran kartsız | 8 denetimin 8'i geçti, 5 görüntü temiz. Nanite ve sanal gölge haritaları yazılımsal çizicide çalışmadığı için kapalıydı, onlar sınanmadı |
+| Bilgisayar çizicisi (Lumen) | GitHub Actions, ekran kartsız | 9 denetimin 9'u geçti, 5 görüntü temiz. Nanite ve sanal gölge haritaları yazılımsal çizicide çalışmadığı için kapalıydı, onlar sınanmadı |
 
 Bu makinelerin hiçbirinde ekran kartı yok; görüntüler işlemciyle çizildi. Görüntünün doğruluğunu gösterirler, hızını
 göstermezler.
@@ -26,9 +26,9 @@ başlar, dükkân açılır, müşteriler gelir, siparişler gerçek tezgâh sı
 kapanır, ertesi sabah başlar. Son koşuda 11 müşteri geldi, 11.910 ¥ satış yapıldı. Aynı koşuda HDRI kapatılınca görüntünün
 ışığı %10,4, gölge haritası kapatılınca %15,1 değişti; kalite geri yükseltilince fark %4,7'ye indi (sokaktan geçenler).
 
-Yayındaki APK aynı testi Android 14 sanal telefonda da oynadı: 17 müşteri, 17.070 ¥ satış, 28 denetimin 28'i; çekilen
-fotoğraf telefonun galerisinde. Bir önceki APK'da `hesap_tusu` geçmemişti: kasada aynı anda iki müşteri vardı, oyun önce
-ötekini önerdi ve istenen iş ikinci düğmede kaldı. Hata oyunda değil testin beklentisindeydi, test düzeltildi.
+Yayındaki APK aynı testi Android 14 sanal telefonda da oynadı: 20 müşteri, 19.370 ¥ satış, 32 denetimin 32'si; çekilen
+fotoğraf telefonun galerisinde. Sanal telefon oyunu "Düşük" kalitede açıyor; test gölge haritasını denemek için "Orta"ya
+geçti ve gölgeler geldi (görüntünün ışığı %14,5 değişti).
 
 | Denetim | Ne kanıtlıyor |
 |---|---|

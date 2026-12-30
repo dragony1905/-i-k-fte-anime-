@@ -25,7 +25,7 @@ serpiyor, limonu sıkıp dürümü sarıyorsun. Ne kadar koyduğun ve nasıl sar
 de, kasan da buna göre değişiyor.
 
 > [!NOTE]
-> **İndirme:** APK otomatik derlenen bir geliştirme sürümü (yaklaşık 220 MB; Android 9 ve üstü, 64 bit, Vulkan
+> **İndirme:** APK otomatik derlenen bir geliştirme sürümü (yaklaşık 237 MB; Android 9 ve üstü, 64 bit, Vulkan
 > destekleyen telefon). Android 14 sanal telefonda açılıp oynandı; gerçek bir telefonda kare hızı ve ısınma bilinmiyor.
 > Ayrıntılar [test raporunda](Docs/TEST_RAPORU.md).
 
