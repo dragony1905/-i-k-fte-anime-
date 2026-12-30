@@ -195,8 +195,8 @@ void AKofteSky::Tick(float Dt)
 	// Elle seçilmiş renkler parlaklığı (ve sabit pozlamayı) belirler; ton saçılma hesabından gelir. Gece ve kapalı havada hesap devreden çıkar
 	const FLinearColor AirLow = (Lin(Air->Radiance(1, 0.0f)) + Lin(Air->Radiance(1, 0.7f)) + Lin(Air->Radiance(1, -0.7f))) * (1.0f / 3.0f), AirTop = Lin(Air->Radiance(3, FMath::Sin(FMath::DegreesToRadians(FMath::Max(S.AltitudeDeg, 0.0f)))));
 	const float AirLum = (AirLow * 0.66f + AirTop * 0.34f).GetLuminance(), Match = AirLum > 1.0e-7f ? (Horizon * 0.66f + Zenith * 0.34f).GetLuminance() / AirLum : 0.0f;
-	Zenith = FMath::Lerp(Zenith, AirTop * Match, 0.7f * Phys);
-	Horizon = FMath::Lerp(Horizon, AirLow * Match, 0.7f * Phys);
+	Zenith = FMath::Lerp(Zenith, AirTop * Match, 0.6f * Phys);
+	Horizon = FMath::Lerp(Horizon, AirLow * Match, 0.6f * Phys);
 	Zenith.A = Horizon.A = 1.0f;
 	const FLinearColor CloudLit = FMath::Lerp(FMath::Lerp(Keys[K].Lit, Keys[K + 1].Lit, U), Overcast * 1.5f, Grey * 0.7f);
 	const FLinearColor CloudShade = FMath::Lerp(FMath::Lerp(Keys[K].Shade, Keys[K + 1].Shade, U), Overcast * 0.8f, Grey * 0.7f);

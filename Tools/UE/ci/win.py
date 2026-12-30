@@ -110,7 +110,7 @@ def bagla(yer):
     for f in sorted(glob.glob(yer + "/*.tar")):
         with tarfile.open(f) as t:
             for x in t:
-                if x.name.startswith("pch-"): pch |= set(t.extractfile(x).read().decode().split("\n")); continue
+                if x.name.startswith("pch-"): pch |= set(t.extractfile(x).read().decode().split()); continue
                 p = x.name[4:]; p = p[0] + ":" + p[1:]; os.makedirs(os.path.dirname(p), exist_ok=True); open(p, "wb").write(t.extractfile(x).read()); os.utime(p, (T0 + 86400 * (3 if p.endswith(".obj") else 1),) * 2)
         os.remove(f)
     def sahte():
@@ -135,6 +135,15 @@ def bagla(yer):
     for x in [y["Path"] for y in R["BuildProducts"]] + [y["Path"] for y in R["RuntimeDependencies"]]:
         if not x.lower().endswith((".exe", ".dll")) or "ShaderConductor" in x or not os.path.exists(ac(x)): continue
         h = C + "/dosya/" + x.replace("$(EngineDir)", "Engine").replace("$(ProjectDir)", "CigKofteciSimulator"); os.makedirs(os.path.dirname(h), exist_ok=True); shutil.copy(ac(x), h); say(x, os.path.getsize(h) >> 10, "KB")
+
+    # Microsoft'un dağıtılabilir C++ kitaplıkları: kurulum istemeden çalışsın
+    for d in glob.glob("C:/Program Files/Microsoft Visual Studio/2022/*/VC/Redist/MSVC/*/x64/Microsoft.VC14*.CRT")[-1:]:
+        for f in glob.glob(d + "/*.dll"): shutil.copy(f, C + "/dosya/CigKofteciSimulator/Binaries/Win64/")
+    # Başlatıcı (Tools/Windows/baslat.c)
+    vc = glob.glob("C:/Program Files/Microsoft Visual Studio/2022/*/VC/Auxiliary/Build/vcvars64.bat")[0]
+    open(T + "/b.rc", "w").write(f'1 ICON "{W}/Build/Windows/Application.ico"\n'); shutil.copy(W + "/Tools/Windows/baslat.c", T + "/baslat.c")
+    open(T + "/b.bat", "w").write(f'call "{vc}"\r\ncd /d C:\\tmp\r\nrc /nologo b.rc\r\ncl /nologo /utf-8 /O1 /MT baslat.c b.res /Fe:CigKofteci.exe /link /SUBSYSTEM:WINDOWS user32.lib\r\n')
+    run(["cmd", "/c", "C:\\tmp\\b.bat"]); shutil.copy(T + "/CigKofteci.exe", C + "/dosya/CigKofteci.exe")
 
 
 dict(hazirla=hazirla, parca=parca, bagla=bagla)[sys.argv[1]](*sys.argv[2:])

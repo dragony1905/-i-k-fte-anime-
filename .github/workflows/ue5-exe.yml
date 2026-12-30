@@ -48,3 +48,45 @@ jobs:
       # Bağlanmış oyun (motor kaynağı ya da nesne dosyası değil); içerik makinesi önbellekten alır
       - uses: actions/cache/save@v4
         with: { path: win_cikti, key: "win-exe-${{ github.run_id }}", enableCrossOsArchive: true }
+
+  icerik:
+    needs: bagla
+    if: inputs.asama == 'hepsi'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env: { UE: /ue, KOFTE_GECMISSIZ: '1', MOTOR: e1, GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/cache/restore@v4
+        with: { path: win_cikti, key: "win-exe-${{ github.run_id }}", fail-on-cache-miss: true, enableCrossOsArchive: true }
+      - name: Bağlanmış editör
+        uses: actions/cache/restore@v4
+        with: { path: /tmp/birlesik.tar.zst, key: "ue59-${{ env.MOTOR }}-birlesik-x", restore-keys: "ue59-${{ env.MOTOR }}-birlesik-" }
+      - name: Unreal'ı hazırla
+        run: Tools/UE/ci/hazirla.sh
+      - name: Gölgelendirici önbelleği
+        uses: actions/cache/restore@v4
+        with: { path: /tmp/ddc.tar.zst, key: "ddc-e1-x", restore-keys: "ddc-e1-" }
+      - name: Pişir, birleştir, yayına koy
+        run: mkdir -p /tmp/kanit; Tools/UE/ci/ddc.sh ac; set -o pipefail; bash Tools/UE/ci/win_icerik.sh 2>&1 | tee /tmp/kanit/cikti.txt
+      - name: Günlük
+        if: always()
+        run: for f in /tmp/uat.log /tmp/aktarim.txt /tmp/pak.log; do [ -f $f ] && tail -c 300000 $f > /tmp/kanit/$(basename $f); done; Tools/UE/ci/kanit_yolla.sh kanit-exe-paket /tmp/kanit "exe paketi"
+
+  dene:
+    needs: [bagla, icerik]
+    if: always() && (inputs.asama == 'dene' || needs.icerik.result == 'success')
+    runs-on: windows-latest
+    timeout-minutes: 100
+    env: { GH_TOKEN: "${{ github.token }}", TEST: "gun yarim" }
+    steps:
+      - uses: actions/checkout@v5
+      - name: Aç ve oynat
+        shell: powershell
+        run: Tools/UE/ci/exe_dene.ps1 2>&1 | Tee-Object D:\exe_cikti.txt
+      - name: Sonucu dala koy
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p /d/kanit; cp /d/exe_cikti.txt /d/kanit/ || true; cd /d/kanit; git init -q; git checkout -q -b kanit-exe; git add -A
+          git -c user.name=kofte-ci -c user.email=noreply@github.com commit -q -m "exe denemesi $(date -u +%F_%H%M)"; git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" kanit-exe

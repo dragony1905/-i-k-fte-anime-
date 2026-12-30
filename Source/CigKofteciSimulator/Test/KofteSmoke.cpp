@@ -310,8 +310,8 @@ bool AKofteSmoke::RunParts()
 // Çizim yükü: örtme elemesi (occlusion) açık ve kapalıyken aynı görüntünün çizim çağrısı
 bool AKofteSmoke::RunLoad()
 {
-	static const TCHAR* Names[3] = {TEXT("cadde"), TEXT("dukkan ici"), TEXT("cadde gece")};
-	static const int32 ShotOf[3] = {0, 2, 5};
+	static const TCHAR* Names[3] = {TEXT("cadde gece"), TEXT("dukkan ici"), TEXT("cadde")};
+	static const int32 ShotOf[3] = {5, 2, 0}; // sonuncusu gündüz: ardından gelen çekim gündüz gökyüzüyle başlar
 	AKofteSky* Sky = FindOne<AKofteSky>(GetWorld());
 	AKofteDirector* Director = FindOne<AKofteDirector>(GetWorld());
 	IConsoleVariable* Occ = IConsoleManager::Get().FindConsoleVariable(TEXT("r.AllowOcclusionQueries"));
@@ -356,7 +356,9 @@ void AKofteSmoke::CheckWalls()
 		FString Use, Facing;
 		O->TryGetStringField(TEXT("use"), Use);
 		O->TryGetStringField(TEXT("facing"), Facing);
-		if (Use == TEXT("SHOP") || Use == TEXT("station") || !O->TryGetArrayField(TEXT("door"), Door) || Door->Num() < 2) continue;
+		double Floors = 0.0;
+		O->TryGetNumberField(TEXT("floors"), Floors);
+		if (Floors < 1.0 || Use == TEXT("SHOP") || Use == TEXT("station") || !O->TryGetArrayField(TEXT("door"), Door) || Door->Num() < 2) continue;
 		const FVec2 At(static_cast<float>((*Door)[0]->AsNumber()), static_cast<float>((*Door)[1]->AsNumber())), In = Facing == TEXT("S") ? FVec2(0, 1) : Facing == TEXT("N") ? FVec2(0, -1) : Facing == TEXT("E") ? FVec2(-1, 0) : FVec2(1, 0);
 		const FVec2 Along(In.Y, In.X);
 		for (float S = -0.5f; S <= 0.51f; S += 0.25f) { ++Tried; if (!Blocked(At + Along * S - In * 1.0f, At + Along * S + In * 2.6f, 1.15)) Open.Add(O->GetStringField(TEXT("name_tr"))); }
@@ -858,6 +860,37 @@ void AKofteSmoke::Tick(float Dt)
 			PC->Back();
 			Next(4);
 		}
+		else if (K == 31) // porsiyon tahtası: parçalar sıkılıp konur, çevresine mısır cipsi dizilir
+		{
+			if (bBrief) { Finish(); return; }
+			for (const EIngredient W : {EIngredient::CigKofte, EIngredient::Lettuce, EIngredient::Chips}) S.Stock.Add(W, 300.0f, 1.0f, 1.0f, 0.0f);
+			int32 W = 0, H = 0;
+			PC->GetViewportSize(W, H);
+			PC->OpenKitchen(EKofteBoard::Plate);
+			PC->Kitchen()->Discard();
+			PC->Kitchen()->StartPlate();
+			PC->Kitchen()->AddPlateTopping(EIngredient::Lettuce);
+			for (int32 I = 0; I < 5; ++I)
+			{
+				PC->Kitchen()->PointerDown(FVector2D(W * (0.43 + 0.035 * I), H * (0.47 + 0.02 * (I % 2))));
+				for (int32 J = 0; J < 9; ++J) PC->Kitchen()->Tick(0.05f);
+				PC->Kitchen()->PointerUp();
+			}
+			PC->Kitchen()->AddPlateTopping(EIngredient::Chips);
+			Next(30);
+		}
+		else if (K == 32) { Check(TEXT("cipsli_tabak"), S.Plate.HasChips() && S.Plate.Pieces() > 0, FString::Printf(TEXT("%d parca"), S.Plate.Pieces())); Shoot(TEXT("cipsli_tabak")); Next(4); }
+		else if (K == 33) { PC->Kitchen()->FinishPlate(); S.GrabDrink(EProduct::Gummies); S.GrabDrink(EProduct::Sushi); G->Flush(); PC->SetMode(EKofteMode::Play); Next(6); }
+		else if (K == 34) // elinde tepsiyle önden
+		{
+			Sky->Freeze(10.2f, 0.3f, 0.0f);
+			const APawn* Me = PC->GetPawn();
+			const FVector Chest = Me->GetActorLocation() + FVector(0, 0, 22), Front = Me->GetActorForwardVector();
+			Director->Shot(Chest + Front * 92.0 + FVector(0, 0, 62), Chest + Front * 26.0, 44.0f);
+			PC->SetViewTarget(Director);
+			Next(24);
+		}
+		else if (K == 35) { Shoot(TEXT("yeni_urunler")); Next(4); }
 		else Finish();
 	}
 }

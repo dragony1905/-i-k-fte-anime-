@@ -331,7 +331,9 @@ void AddCollision(UBodySetup* To, const UBodySetup* From, const FTransform& T)
 // o uzaklıkta zaten çizilmeyecek kadar küçük olanlar (kaşık, saksı) katılmaz.
 void Chunk(const KofteBatch::FChunk& C, const FKofteLayout& L, FKofteMaterials& Mats, int64& Triangles, int32& Made)
 {
-	static const double Steps[4] = {0.0, 1500.0, 3000.0, 5600.0}; // bölgenin kenarından uzaklık (cm)
+	const bool bShop = C.Name.EndsWith(TEXT("Dukkan"));
+	static const double Steps[4] = {0.0, 600.0, 1500.0, 3400.0};       // bölgenin kenarına bu kadar uzaktan sonra o basamak çizilir (cm)
+	const double Detail[4] = {bShop ? 130.0 : 330.0, 800.0, 1800.0, 3800.0}; // o basamakta eşyaların görüldüğü uzaklık: her eşyanın sade modeli buna göre seçilir
 	static const double ItemScreen[3] = {0.45, 0.20, 0.075};      // AddLods ile aynı
 	FBox Box(ForceInit);
 	TArray<UStaticMesh*> Source;
@@ -357,10 +359,10 @@ void Chunk(const KofteBatch::FChunk& C, const FKofteLayout& L, FKofteMaterials& 
 			{
 				const FTransform& T = L.Items[C.Items[K]].Transform;
 				UStaticMesh* M = Source[K];
-				const double R = M->GetBounds().SphereRadius * T.GetScale3D().X, Far = Steps[Lod];
+				const double R = M->GetBounds().SphereRadius * T.GetScale3D().X, Far = Detail[Lod];
 				if ((R < 25.0 && Far > 2500.0) || (R < 80.0 && Far > 5500.0)) continue;
 				int32 Use = 0;
-				while (Use + 1 < M->GetNumSourceModels() && Use < 3 && Far > 0.0 && 1.66 * R / Far < ItemScreen[Use]) ++Use;
+				while (Use + 1 < M->GetNumSourceModels() && Use < 3 && 1.66 * R / Far < ItemScreen[Use]) ++Use;
 				while (Use > 0 && !M->GetMeshDescription(Use)) --Use;
 				FMeshDescription D = *M->GetMeshDescription(Use);
 				TArray<FPolygonGroupID> Drop;
