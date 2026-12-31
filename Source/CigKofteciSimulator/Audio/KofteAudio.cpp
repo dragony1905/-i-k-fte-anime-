@@ -35,6 +35,7 @@ void UKofteAudio::OnWorldBeginPlay(UWorld& World)
 				const FName Name(*O->GetStringField(TEXT("name")));
 				Gains.Add(Name, static_cast<float>(O->GetNumberField(TEXT("gain"))));
 				if (O->GetStringField(TEXT("category")) == TEXT("music")) MusicNames.Add(Name);
+				if (O->GetStringField(TEXT("category")).StartsWith(TEXT("amb"))) AmbientNames.Add(Name);
 			}
 		}
 	}
@@ -66,7 +67,7 @@ void UKofteAudio::Deinitialize()
 float UKofteAudio::Volume(FName Sound) const
 {
 	const UKofteUserSettings* S = UKofteUserSettings::Get();
-	return Gain(Sound) * S->MasterVolume * (MusicNames.Contains(Sound) ? S->MusicVolume : S->SfxVolume);
+	return Gain(Sound) * S->MasterVolume * (MusicNames.Contains(Sound) ? S->MusicVolume : AmbientNames.Contains(Sound) ? S->AmbientVolume : S->SfxVolume);
 }
 
 void UKofteAudio::Play(FName Sound, float V, float Pitch)
@@ -213,7 +214,7 @@ void UKofteAudio::Tick(float Dt)
 	if (Ambience && AmbiencePlayer)
 	{
 		const UKofteUserSettings* Set = UKofteUserSettings::Get();
-		Ambience->Set(Made, Set->MasterVolume * Set->SfxVolume);
+		Ambience->Set(Made, Set->MasterVolume * Set->AmbientVolume);
 		if (!AmbiencePlayer->IsPlaying()) AmbiencePlayer->Play();
 	}
 

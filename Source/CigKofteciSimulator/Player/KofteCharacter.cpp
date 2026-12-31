@@ -58,7 +58,7 @@ AKofteCharacter::AKofteCharacter()
 	Arm->CameraLagSpeed = 14.0f;
 	Camera = CreateDefaultSubobject<UCameraComponent>("Camera");
 	Camera->SetupAttachment(Arm, USpringArmComponent::SocketName);
-	Camera->SetFieldOfView(68.0f);
+	Camera->SetFieldOfView(UKofteUserSettings::Get()->ViewAngle);
 
 	Tray = CreateDefaultSubobject<UStaticMeshComponent>("Tray");
 	Tray->SetupAttachment(GetMesh()); // model BeginPlay'de gelir, tepsi ve el o zaman kemiklere bağlanır
@@ -134,7 +134,7 @@ void AKofteCharacter::SetFirstPerson(bool bInFirst)
 	Arm->bDoCollisionTest = !bFirst;
 	Arm->bEnableCameraLag = !bFirst;
 	if (bFirst) Arm->TargetArmLength = 0.0f;
-	Camera->SetFieldOfView(bFirst ? 82.0f : 68.0f);
+	Camera->SetFieldOfView(UKofteUserSettings::Get()->ViewAngle + (bFirst ? 14.0f : 0.0f));
 	GetCharacterMovement()->bOrientRotationToMovement = !bFirst;
 	bUseControllerRotationYaw = bFirst;
 }
@@ -429,7 +429,7 @@ void AKofteCharacter::Tick(float Dt)
 	}
 	else if (RideArm > 0.0f) Arm->TargetOffset = FVector(0, 0, RideEye - HalfHeight);
 	// Deparda görüş açısı genişler: hız hissi
-	Camera->SetFieldOfView(FMath::FInterpTo(Camera->FieldOfView, (bFirst ? 82.0f : 68.0f) + 9.0f * FMath::Clamp((Speed2D - 4.5f) / 2.1f, 0.0f, 1.0f), Dt, 5.0f));
+	Camera->SetFieldOfView(FMath::FInterpTo(Camera->FieldOfView, (UKofteUserSettings::Get()->ViewAngle + (bFirst ? 14.0f : 0.0f)) + 9.0f * FMath::Clamp((Speed2D - 4.5f) / 2.1f, 0.0f, 1.0f), Dt, 5.0f));
 	UpdateCloth(Dt);
 	ShowHead(!bFirst && StanceNow != EKofteStance::Working); // birinci şahısta ve tezgâhta kendi kafası görünmez
 	// Dar yerde kamera duvara dayanıp ensesine girerse karakter kendi oyuncusuna görünmez olur: ekranı saçı kapatmaz, tezgâhın önü görünür

@@ -2,6 +2,7 @@
 #include "World/KofteFootball.h"
 #include "World/KofteVehicles.h"
 #include "World/KoftePlayground.h"
+#include "Core/KofteUserSettings.h"
 #include "Core/KofteGameSubsystem.h"
 #include "People/KofteCrowd.h"
 #include "People/KoftePerson.h"
@@ -261,7 +262,7 @@ TSharedRef<SWidget> SKofteHud::Bottom()
 						SNew(SHorizontalBox)
 						+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 10, 0)
 						[
-							SNew(SBox).Visibility(KeyHint)[Ui::Panel(Ui::Text(INVTEXT("E"), 17, 2, EKofteInk::Accent), FMargin(14, 8), 14)]
+							SNew(SBox).Visibility(KeyHint)[Ui::Panel(Ui::Text(TAttribute<FText>::CreateLambda([]() { return UKofteUserSettings::Get()->KeyText("Use"); }), 17, 2, EKofteInk::Accent), FMargin(14, 8), 14)]
 						]
 						+ SHorizontalBox::Slot().AutoWidth()[Ui::Button(Use, [this]() { if (PC.IsValid()) PC->Interaction()->Use(0); })]
 					]
@@ -308,7 +309,7 @@ TSharedRef<SWidget> SKofteHud::Bottom()
 				SNew(SBox).Visibility_Lambda([Target]() { return Target(1) ? EVisibility::Visible : EVisibility::Collapsed; })
 				[
 					SNew(SHorizontalBox)
-					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 8, 0)[SNew(SBox).Visibility(KeyHint)[Ui::Panel(Ui::Text(INVTEXT("R"), 13, 2, EKofteInk::Accent), FMargin(11, 6), 12)]]
+					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 8, 0)[SNew(SBox).Visibility(KeyHint)[Ui::Panel(Ui::Text(TAttribute<FText>::CreateLambda([]() { return UKofteUserSettings::Get()->KeyText("UseOther"); }), 13, 2, EKofteInk::Accent), FMargin(11, 6), 12)]]
 					+ SHorizontalBox::Slot().AutoWidth()[Ui::Button(Other, [this]() { if (PC.IsValid()) PC->Interaction()->Use(1); })]
 				]
 			]

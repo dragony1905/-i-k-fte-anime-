@@ -2,6 +2,7 @@
 #include "Kofte/Atmosphere.h"
 #include "World/KofteInterior.h"
 #include "World/KofteShop.h"
+#include "Core/KofteUserSettings.h"
 #include "Core/KofteAssets.h"
 #include "Core/KofteGameSubsystem.h"
 #include "Camera/PlayerCameraManager.h"
@@ -205,7 +206,7 @@ void AKofteSky::Tick(float Dt)
 	static const IConsoleVariable* Gi = IConsoleManager::Get().FindConsoleVariable(TEXT("r.Lumen.DiffuseIndirect.Allow"));
 	const bool bMobile = GetWorld()->GetFeatureLevel() < ERHIFeatureLevel::SM5, bLumen = !bMobile && Gi && Gi->GetInt() != 0;
 	// Lumen gerçek lambaların ışığını caddede sektirir: aynı pozlamada gece gündüz gibi aydınlanıyordu
-	const float Ev = FMath::Lerp(Keys[K].Ev, Keys[K + 1].Ev, U) + ExposureShift - (bLumen ? 0.75f * (1.0f - FMath::SmoothStep(-10.0f, 0.0f, S.AltitudeDeg)) : 0.0f);
+	const float Ev = FMath::Lerp(Keys[K].Ev, Keys[K + 1].Ev, U) + ExposureShift + UKofteUserSettings::Get()->Brightness - (bLumen ? 0.75f * (1.0f - FMath::SmoothStep(-10.0f, 0.0f, S.AltitudeDeg)) : 0.0f);
 
 	// --- HDRI: beş gerçek gökyüzü (Tools/Isik/hdri_hazirla.py) saate ve havaya göre karışır. Ortam ışığı ile yansımalar buradan gelir, ekrandaki
 	// gökyüzü çizim kalır. HDRI'lerin ortalaması 1'dir: parlaklığı ve tonun çoğunu oyunun o saatteki gökyüzü rengi verir, pozlama değişmez

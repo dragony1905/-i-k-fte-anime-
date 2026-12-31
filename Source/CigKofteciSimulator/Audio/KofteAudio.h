@@ -50,7 +50,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<USoundAttenuation> Far;
 	TMap<FName, FLoop> Loops;
 	TMap<FName, float> Gains;
-	TSet<FName> MusicNames;
+	TSet<FName> MusicNames, AmbientNames;
 	FName Song;
 	float Sink = 0.0f, Inside = 0.0f, ThunderIn = 20.0f;
 	bool bMenu = true;

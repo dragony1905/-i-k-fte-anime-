@@ -30,7 +30,7 @@ PY
 I="$UE/Engine/Config/Linux/DataDrivenPlatformInfo.ini"
 grep -q Freezing_ "$I" || sed -i '0,/^\[DataDrivenPlatformInfo\]/s//&\nFreezing_b32Bit=false\nFreezing_MaxFieldAlignment32=4\nFreezing_MaxFieldAlignment64=8\nFreezing_bAlignBases=true/' "$I"
 grep -q '^Freezing_bAlignBases=true' "$I" || { echo "bellek düzeni ayarı yazılamadı"; exit 1; }
-mkdir -p Config/Linux; printf '[/Script/LinuxTargetPlatform.LinuxTargetSettings]\n!TargetedRHIs=ClearArray\n+TargetedRHIs=SF_VULKAN_ES31\n+TargetedRHIs=SF_VULKAN_SM6\n' > Config/Linux/LinuxEngine.ini
+mkdir -p Config/Linux; printf '[/Script/LinuxTargetPlatform.LinuxTargetSettings]\n!TargetedRHIs=ClearArray\n+TargetedRHIs=SF_VULKAN_ES31\n+TargetedRHIs=SF_VULKAN_SM6\nRayTracingMode=Inline\n\n[/Script/Engine.RendererSettings]\nr.RayTracing=True\n' > Config/Linux/LinuxEngine.ini
 # Çizim ayarları pişirirken de Windows'unki olsun: .exe, kendi ayarlarının istediği her gölgelendiriciyi pakette arar
 tr -d '\r' < "$UE/Engine/Config/Windows/BaseWindowsEngine.ini" | awk '/^\[/{y = /^\[(SystemSettings|\/Script\/Engine\.RendererSettings|ShaderPlatformConfig VULKAN_SM[56])\]/} y' >> Config/Linux/LinuxEngine.ini; cat Config/Linux/LinuxEngine.ini
 B=Tools/UE/ci; rm -rf /tmp/lin

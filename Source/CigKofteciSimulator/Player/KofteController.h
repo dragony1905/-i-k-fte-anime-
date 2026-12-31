@@ -85,6 +85,8 @@ public:
 	// dokunmatik
 	void TouchMove(FVector2D Axis) { TouchAxis = Axis; }
 	void TouchLook(FVector2D Pixels);
+	void MapKeys();                         // tuş ataması değişince yeniden kurulur
+	int32 SettingsTab = 0;                  // 0 görüntü, 1 ses, 2 kumanda, 3 oyun
 	bool bShowSettings = false;             // ayar paneli menü dışından da açılabilsin (test çekimi)
 	void SetFast(bool bInFast) { bFast = bInFast; }
 	// Zaman yönetimi tek yerde: hangi ekranda dünya döner, saat işler, müşteri sabrı tükenir

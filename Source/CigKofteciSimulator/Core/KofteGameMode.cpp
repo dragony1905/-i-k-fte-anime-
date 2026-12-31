@@ -76,6 +76,7 @@ void AKofteGameMode::StartPlay()
 		Settings->ApplyQuality(2);
 #endif
 	}
+	Settings->ApplyRayTracing();
 	int32 Forced = -1; // -KofteKalite=0..3 (otomatik testler ve sorun giderme)
 	if (FParse::Value(FCommandLine::Get(), TEXT("KofteKalite="), Forced)) Settings->ApplyQuality(Forced);
 	Super::StartPlay();

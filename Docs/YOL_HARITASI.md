@@ -35,8 +35,8 @@ boyuta göre. Şehri büyütmeden önce haritanın bölgelere ayrılıp uzaktaki
 | 13 | Başka dükkânlar | dışarıdan görünüyor, girilmiyordu | tamam: market, fırın, çiçekçi, ramenci, elektrikçi, çamaşırhane; 22 ürün, saatler, çalışanlar, çiğ köfte satışı |
 | **5** | **Şehir** | park, küçük tapınak, istasyon, market, kafe var | yapılacak: bölge altyapısı, meydan ve cami, parklar, okul, hastane, sahalar, gizli bar ve rulet, fare yarışı, müzisyenler |
 | **6** | **Ulaşım** | trafikte duran araçlar, geçen tren | yapılacak: trafik, otomobil, bisiklet, ev, tren yolculuğu, sahil |
-| **7** | **Görüntü** | bulut, HDRI, saçılma var; üç sıra uzak dağ, yaprak kartlarını koruyan sade modeller ve üst üste binen kaplamaların düzeltmesi yazıldı (`Tools/Kontrol/cakisan_yuzey.py` bütün şehri tarar), oyunda görülmedi | yapılacak: Windows'ta güçlü kartlar için ray tracing ve DLSS (birlikte; önce NVIDIA eklentisinin UE 5.9 ve Vulkan desteği ile lisansı denetlenecek) |
-| **8** | **Ayarlar** | tema, kalite, ses, hassasiyet, arayüz boyutu | kısmen: panel ekrana sığmayınca kaydırılıyor (tamam); FPS sınırı, V-Sync, tuş atama ve öbürleri yapılacak |
+| **7** | **Görüntü** | bulut, HDRI, saçılma var; üç sıra uzak dağ, yaprak kartlarını koruyan sade modeller ve üst üste binen kaplamaların düzeltmesi yazıldı (`Tools/Kontrol/cakisan_yuzey.py` bütün şehri tarar), oyunda görülmedi | ray tracing (Lumen, sorgu ışınları) Windows paketine eklendi, gerçek kartta denenmedi. DLSS: motorda yok, NVIDIA eklentisi NVIDIA'nın sitesinden lisans kabulüyle iniyor ve herkese açık depoya konamaz; kullanıcı kararı bekliyor |
+| **8** | **Ayarlar** | tema, kalite, ses, hassasiyet, arayüz boyutu | dört sayfa yazıldı: grafik başlıkları, çizim çözünürlüğü, FPS sınırı, V-Sync, pencere, parlaklık, görüş açısı; dört ses; hassasiyet, tuş atama, dokunmatik düzeni; alt yazı, ilk ayarlara dönüş. Derleme denetiminden geçti, oyunda denenmedi |
 | **9** | **Çay ve tabelalar** | çay stoğu ve müşteriye ikram var | yapılacak: oyuncunun içmesi, canlı fiyat tabelası, AÇIK/KAPALI tabelası |
 | **10** | **Performans ve son test** | çizim yükü ve oyun içi test her gönderimde | sürekli |
 

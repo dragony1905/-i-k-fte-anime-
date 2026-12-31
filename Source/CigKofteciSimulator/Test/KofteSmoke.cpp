@@ -2109,7 +2109,27 @@ void AKofteSmoke::Tick(float Dt)
 		else if (K == 37) { Shoot(TEXT("ayarlar_buyuk")); Next(4); }
 		else if (K == 38) { UKofteUserSettings::Get()->UiScale = 1.0f; Next(10); }
 		else if (K == 39) { Shoot(TEXT("ayarlar")); Next(4); }
-		else if (K == 40) { PC->bShowSettings = false; Next(2); }
+		else if (K == 40) { PC->SettingsTab = 2; Next(8); }
+		else if (K == 41) { Shoot(TEXT("ayarlar_kumanda")); Next(4); }
+		else if (K == 42) { PC->SettingsTab = 3; Next(8); }
+		else if (K == 43) { Shoot(TEXT("ayarlar_oyun")); Next(4); }
+		else if (K == 44) // tuş ataması ve FPS sınırı gerçekten uygulanıyor mu; sonunda eski hâline döner
+		{
+			UKofteUserSettings* Set = UKofteUserSettings::Get();
+			const TMap<FName, FKey> Before = Set->Binds;
+			const float Limit = Set->GetFrameRateLimit();
+			Set->Binds.Reset();
+			const bool bSwap = Set->SetKey("Use", EKeys::R) && Set->KeyOf("Use") == EKeys::R && Set->KeyOf("UseOther") == EKeys::E, bRefuse = !Set->SetKey("Use", EKeys::Escape) && !Set->SetKey("Use", EKeys::One);
+			PC->MapKeys();
+			Check(TEXT("tus_atama"), bSwap && bRefuse, FString::Printf(TEXT("kullan %s, öteki %s"), *Set->KeyText("Use").ToString(), *Set->KeyText("UseOther").ToString()));
+			Set->Binds = Before;
+			PC->MapKeys();
+			Set->SetFpsLimit(45);
+			Check(TEXT("fps_siniri"), FMath::IsNearlyEqual(GEngine->GetMaxFPS(), 45.0f, 0.5f) || !UKofteUserSettings::CanFps(45), FString::Printf(TEXT("istenen 45, motor %.0f"), GEngine->GetMaxFPS()));
+			Set->SetFpsLimit(FMath::RoundToInt(Limit));
+			Next(4);
+		}
+		else if (K == 45) { PC->bShowSettings = false; PC->SettingsTab = 0; Next(2); }
 		else Finish();
 	}
 }

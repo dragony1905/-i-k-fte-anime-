@@ -57,32 +57,11 @@ void AKofteController::SetupInputComponent()
 	if (!In) { UE_LOG(LogKofte, Error, TEXT("Enhanced Input bileşeni yok (DefaultInput.ini)")); return; }
 	Keys = NewObject<UInputMappingContext>(this, "Keys");
 
-	UInputAction* Move = Action(TEXT("Move"), 2);
-	auto Axis = [this, Move](FKey Key, bool bVertical, bool bNegative)
-	{
-		FEnhancedActionKeyMapping& M = Keys->MapKey(Move, Key);
-		if (bVertical) { UInputModifierSwizzleAxis* S = NewObject<UInputModifierSwizzleAxis>(this); S->Order = EInputAxisSwizzle::YXZ; M.Modifiers.Add(S); }
-		if (bNegative) M.Modifiers.Add(NewObject<UInputModifierNegate>(this));
-	};
-	Axis(EKeys::W, true, false); Axis(EKeys::S, true, true); Axis(EKeys::D, false, false); Axis(EKeys::A, false, true);
-	Axis(EKeys::Up, true, false); Axis(EKeys::Down, true, true); Axis(EKeys::Right, false, false); Axis(EKeys::Left, false, true);
-	Keys->MapKey(Move, EKeys::Gamepad_Left2D).Modifiers.Add(NewObject<UInputModifierDeadZone>(this));
-	UInputAction* Look = Action(TEXT("Look"), 2);
-	Keys->MapKey(Look, EKeys::Mouse2D);
-	UInputAction* Stick = Action(TEXT("Stick"), 2);
-	Keys->MapKey(Stick, EKeys::Gamepad_Right2D).Modifiers.Add(NewObject<UInputModifierDeadZone>(this));
-	UInputAction* Zoom = Action(TEXT("Zoom"), 1);
-	Keys->MapKey(Zoom, EKeys::MouseWheelAxis);
-	auto Button = [this](const TCHAR* Name, TArray<FKey> List) { UInputAction* A = Action(Name, 0); for (const FKey& K : List) Keys->MapKey(A, K); return A; };
-	UInputAction* Jump = Button(TEXT("Jump"), {EKeys::SpaceBar, EKeys::Gamepad_FaceButton_Bottom});
-	UInputAction* Run = Button(TEXT("Run"), {EKeys::LeftShift, EKeys::Gamepad_LeftThumbstick});
-	UInputAction* Use = Button(TEXT("Use"), {EKeys::E, EKeys::Gamepad_FaceButton_Left});
-	UInputAction* Other = Button(TEXT("UseOther"), {EKeys::R, EKeys::Gamepad_FaceButton_Top});
-	UInputAction* Phone = Button(TEXT("Phone"), {EKeys::Tab, EKeys::T, EKeys::Gamepad_Special_Left});
-	UInputAction* View = Button(TEXT("View"), {EKeys::V, EKeys::Gamepad_RightThumbstick});
-	UInputAction* BackKey = Button(TEXT("Back"), {EKeys::Escape, EKeys::P, EKeys::Android_Back, EKeys::Gamepad_Special_Right, EKeys::Gamepad_FaceButton_Right});
-	UInputAction* Walk = Button(TEXT("Walk"), {EKeys::C});
-	UInputAction* Fast = Button(TEXT("Fast"), {EKeys::Z, EKeys::Gamepad_RightShoulder});
+	UInputAction *Move = Action(TEXT("Move"), 2), *Look = Action(TEXT("Look"), 2), *Stick = Action(TEXT("Stick"), 2), *Zoom = Action(TEXT("Zoom"), 1);
+	auto Button = [this](const TCHAR* Name) { return Action(Name, 0); };
+	UInputAction *Jump = Button(TEXT("Jump")), *Run = Button(TEXT("Run")), *Use = Button(TEXT("Use")), *Other = Button(TEXT("UseOther")), *Phone = Button(TEXT("Phone"));
+	UInputAction *View = Button(TEXT("View")), *BackKey = Button(TEXT("Back")), *Walk = Button(TEXT("Walk")), *Fast = Button(TEXT("Fast"));
+	MapKeys();
 
 	In->BindAction(Move, ETriggerEvent::Triggered, this, &AKofteController::OnMove);
 	In->BindAction(Look, ETriggerEvent::Triggered, this, &AKofteController::OnLook);
@@ -101,6 +80,43 @@ void AKofteController::SetupInputComponent()
 	In->BindActionValueLambda(Walk, ETriggerEvent::Started, [this](const FInputActionValue&) { bWalkOnly = !bWalkOnly; });
 	In->BindActionValueLambda(Fast, ETriggerEvent::Completed, [this](const FInputActionValue&) { bFast = false; });
 	if (UEnhancedInputLocalPlayerSubsystem* Sub = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer())) Sub->AddMappingContext(Keys, 0);
+}
+
+// Tuşlar ayarlardan okunur; oyun kolu ve fare sabittir. Yedek tuşlar (oklar, T, P) oyuncu onları başka işe vermediyse çalışır
+void AKofteController::MapKeys()
+{
+	if (!Keys) return;
+	const UKofteUserSettings* S = UKofteUserSettings::Get();
+	Keys->UnmapAll();
+	TSet<FKey> Taken;
+	for (const FKofteBind& B : UKofteUserSettings::AllBinds()) Taken.Add(S->KeyOf(B.Id));
+	UInputAction* Move = Actions.FindChecked("Move");
+	auto Axis = [this, Move](const FKey& Key, bool bVertical, bool bNegative)
+	{
+		FEnhancedActionKeyMapping& M = Keys->MapKey(Move, Key);
+		if (bVertical) { UInputModifierSwizzleAxis* Swap = NewObject<UInputModifierSwizzleAxis>(this); Swap->Order = EInputAxisSwizzle::YXZ; M.Modifiers.Add(Swap); }
+		if (bNegative) M.Modifiers.Add(NewObject<UInputModifierNegate>(this));
+	};
+	Axis(S->KeyOf("Forward"), true, false); Axis(S->KeyOf("Backward"), true, true); Axis(S->KeyOf("Right"), false, false); Axis(S->KeyOf("Left"), false, true);
+	if (!Taken.Contains(EKeys::Up)) Axis(EKeys::Up, true, false);
+	if (!Taken.Contains(EKeys::Down)) Axis(EKeys::Down, true, true);
+	if (!Taken.Contains(EKeys::Right)) Axis(EKeys::Right, false, false);
+	if (!Taken.Contains(EKeys::Left)) Axis(EKeys::Left, false, true);
+	Keys->MapKey(Move, EKeys::Gamepad_Left2D).Modifiers.Add(NewObject<UInputModifierDeadZone>(this));
+	Keys->MapKey(Actions.FindChecked("Look"), EKeys::Mouse2D);
+	Keys->MapKey(Actions.FindChecked("Stick"), EKeys::Gamepad_Right2D).Modifiers.Add(NewObject<UInputModifierDeadZone>(this));
+	Keys->MapKey(Actions.FindChecked("Zoom"), EKeys::MouseWheelAxis);
+	for (const TCHAR* Id : {TEXT("Jump"), TEXT("Run"), TEXT("Use"), TEXT("UseOther"), TEXT("Phone"), TEXT("View"), TEXT("Walk"), TEXT("Fast")}) Keys->MapKey(Actions.FindChecked(Id), S->KeyOf(Id));
+	auto Extra = [this, &Taken](const TCHAR* Id, std::initializer_list<FKey> List) { for (const FKey& K : List) if (!Taken.Contains(K)) Keys->MapKey(Actions.FindChecked(Id), K); };
+	Extra(TEXT("Jump"), {EKeys::Gamepad_FaceButton_Bottom});
+	Extra(TEXT("Run"), {EKeys::Gamepad_LeftThumbstick});
+	Extra(TEXT("Use"), {EKeys::Gamepad_FaceButton_Left});
+	Extra(TEXT("UseOther"), {EKeys::Gamepad_FaceButton_Top});
+	Extra(TEXT("Phone"), {EKeys::T, EKeys::Gamepad_Special_Left});
+	Extra(TEXT("View"), {EKeys::Gamepad_RightThumbstick});
+	Extra(TEXT("Back"), {EKeys::Escape, EKeys::P, EKeys::Android_Back, EKeys::Gamepad_Special_Right, EKeys::Gamepad_FaceButton_Right});
+	Extra(TEXT("Fast"), {EKeys::Gamepad_RightShoulder});
+	if (UEnhancedInputLocalPlayerSubsystem* Sub = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer())) Sub->RequestRebuildControlMappings();
 }
 
 void AKofteController::BeginPlay()
@@ -347,7 +363,7 @@ void AKofteController::OnStick(const FInputActionValue& V)
 {
 	if ((ModeNow != EKofteMode::Play && ModeNow != EKofteMode::Photo) || !Hero()) return;
 	const UKofteUserSettings* S = UKofteUserSettings::Get();
-	const FVector2D D = V.Get<FVector2D>() * (150.0 * S->LookSpeed * GetWorld()->GetDeltaSeconds());
+	const FVector2D D = V.Get<FVector2D>() * (150.0 * S->StickSpeed * GetWorld()->GetDeltaSeconds());
 	const FVector2D Turn(D.X, S->bInvertY ? -D.Y : D.Y);
 	ModeNow == EKofteMode::Photo ? Director->PhotoLook(Turn) : Hero()->LookInput(Turn);
 }
@@ -355,7 +371,7 @@ void AKofteController::TouchLook(FVector2D Pixels)
 {
 	if ((ModeNow != EKofteMode::Play && ModeNow != EKofteMode::Photo) || !Hero()) return;
 	const UKofteUserSettings* S = UKofteUserSettings::Get();
-	const FVector2D Turn = FVector2D(Pixels.X, S->bInvertY ? Pixels.Y : -Pixels.Y) * (0.16 * S->LookSpeed);
+	const FVector2D Turn = FVector2D(Pixels.X, S->bInvertY ? Pixels.Y : -Pixels.Y) * (0.16 * S->StickSpeed);
 	ModeNow == EKofteMode::Photo ? Director->PhotoLook(Turn) : Hero()->LookInput(Turn);
 }
 void AKofteController::OnJump() { if (ModeNow == EKofteMode::Cine) SkipCine(); else if (ModeNow == EKofteMode::Photo) TakePhoto(); else if (ModeNow == EKofteMode::Play && Hero()) Hero()->TryJump(); }

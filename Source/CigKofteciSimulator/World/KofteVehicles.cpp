@@ -1,5 +1,6 @@
 #include "World/KofteVehicles.h"
 #include "Audio/KofteAudio.h"
+#include "Core/KofteUserSettings.h"
 #include "Core/KofteAssets.h"
 #include "Core/KofteGameSubsystem.h"
 #include "People/KofteAnimInstance.h"
@@ -252,7 +253,7 @@ void AKofteVehicles::Move(FRide& R, float Dt)
 	const float Gas = Hero->TakeRideInput(), Turn = Hero->TakeRideTurn();
 	BrakeFor = FMath::Max(0.0f, BrakeFor - Dt);
 	const FVec2 Ahead = R.Body.Pos + R.Body.Heading() * (R.Body.Speed * 1.2f);
-	const bool bHold = BrakeFor > 0.0f || (PC && (PC->IsInputKeyDown(EKeys::SpaceBar) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Bottom))) || PersonAhead(R) || !AKofteCity::ReadyAt(this, KofteUE::ToUE(Ahead)); // önündeki bölge daha kurulmadıysa bekler
+	const bool bHold = BrakeFor > 0.0f || (PC && (PC->IsInputKeyDown(UKofteUserSettings::Get()->KeyOf("Jump")) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Bottom))) || PersonAhead(R) || !AKofteCity::ReadyAt(this, KofteUE::ToUE(Ahead)); // önündeki bölge daha kurulmadıysa bekler
 	const FVec2 Was = R.Body.Pos;
 	const float WasYaw = R.Body.Yaw;
 	R.Body.Step(Dt, Gas, Turn, bHold, FRoadMap::Get().OnRoad(R.Body.Pos, 0.6f) ? 1.0f : R.Body.Kind == ERide::Car ? 0.6f : 0.8f);

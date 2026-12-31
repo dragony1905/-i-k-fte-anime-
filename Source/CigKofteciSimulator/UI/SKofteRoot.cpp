@@ -42,6 +42,19 @@ void SKofteRoot::Construct(const FArguments&, AKofteController* InPC)
 		B.Context = PC.Get();
 		return Ui::Button(B, MoveTemp(Do));
 	};
+	auto Buttons = [this, Pad](bool bLeft)
+	{
+		return SNew(SBox).Visibility_Lambda([this, bLeft]() { return PC.IsValid() && PC->bTouch && PC->Mode() == EKofteMode::Play && UKofteUserSettings::Get()->bLeftHanded == bLeft ? EVisibility::SelfHitTestInvisible : EVisibility::Collapsed; })
+		[
+			SNew(SDPIScaler).DPIScale_Lambda([]() { return FMath::Clamp(UKofteUserSettings::Get()->TouchSize, 0.75f, 1.5f); })
+			[
+				SNew(SHorizontalBox)
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Bottom).Padding(0, 0, 14, 0)[Pad("goz", [this]() { PC->ToggleCamera(); }, 28)]
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Bottom).Padding(0, 0, 14, 0)[Pad("ayak", []() {}, 34, [this](bool bOn) { if (PC->Hero()) PC->Hero()->SetSprint(bOn); })] // basılı tutunca depar
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Bottom)[Pad("yukari", [this]() { if (PC->Hero()) PC->Hero()->TryJump(); }, 42)]
+			]
+		];
+	};
 	ChildSlot
 	[
 		SNew(SDPIScaler).DPIScale_Lambda([this]() { return Scale; })
@@ -57,17 +70,9 @@ void SKofteRoot::Construct(const FArguments&, AKofteController* InPC)
 				[
 					SNew(SOverlay).Visibility(EVisibility::SelfHitTestInvisible)
 					+ SOverlay::Slot()[SNew(SBox).Visibility(Show({EKofteMode::Play}))[SNew(SKofteHud, InPC)]]
-					// dokunmatik düğmeler
-					+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom).Padding(34, 34)
-					[
-						SNew(SBox).Visibility_Lambda([this]() { return PC.IsValid() && PC->bTouch && PC->Mode() == EKofteMode::Play ? EVisibility::SelfHitTestInvisible : EVisibility::Collapsed; })
-						[
-							SNew(SHorizontalBox)
-							+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Bottom).Padding(0, 0, 14, 0)[Pad("goz", [this]() { PC->ToggleCamera(); }, 28)]
-							+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Bottom).Padding(0, 0, 14, 0)[Pad("ayak", []() {}, 34, [this](bool bOn) { if (PC->Hero()) PC->Hero()->SetSprint(bOn); })] // basılı tutunca depar
-							+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Bottom)[Pad("yukari", [this]() { if (PC->Hero()) PC->Hero()->TryJump(); }, 42)]
-						]
-					]
+					// dokunmatik düğmeler: solaklar için aynısı solda
+					+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom).Padding(34, 34)[Buttons(false)]
+					+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Bottom).Padding(34, 34)[Buttons(true)]
 					+ SOverlay::Slot()[SNew(SBox).Visibility(Show({EKofteMode::Cook}))[SNew(SKofteCook, InPC)]]
 					+ SOverlay::Slot()[SNew(SBox).Visibility(Show({EKofteMode::Talk}))[SNew(SKofteTalk, InPC)]]
 					+ SOverlay::Slot()[SNew(SBox).Visibility(Show({EKofteMode::Casino}))[Casino()]]
@@ -79,7 +84,12 @@ void SKofteRoot::Construct(const FArguments&, AKofteController* InPC)
 					+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom).Padding(28, 22)
 					[
 						SNew(SBox).Visibility_Lambda([this]() { return PC.IsValid() && !PC->bTouch && PC->Mode() == EKofteMode::Play && UKofteUserSettings::Get()->bShowHints ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
-						[Ui::Panel(Ui::Text(INVTEXT("WASD koş · C yürü · Shift depar · Boşluk zıpla · E kullan · R öteki seçenek · Tab telefon · V kamera"), 12.5f, 0, EKofteInk::Dim), FMargin(16, 9), 16)]
+						[Ui::Panel(Ui::Text(TAttribute<FText>::CreateLambda([]()
+						{
+							const UKofteUserSettings* S = UKofteUserSettings::Get();
+							return FText::FromString(FString::Printf(TEXT("%s%s%s%s koş · %s yürü · %s depar · %s zıpla · %s kullan · %s öteki seçenek · %s telefon · %s kamera"), *S->KeyText("Forward").ToString(), *S->KeyText("Left").ToString(), *S->KeyText("Backward").ToString(), *S->KeyText("Right").ToString(),
+								*S->KeyText("Walk").ToString(), *S->KeyText("Run").ToString(), *S->KeyText("Jump").ToString(), *S->KeyText("Use").ToString(), *S->KeyText("UseOther").ToString(), *S->KeyText("Phone").ToString(), *S->KeyText("View").ToString()));
+						}), 12.5f, 0, EKofteInk::Dim), FMargin(16, 9), 16)]
 					]
 					+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Top).Padding(0, 118, 0, 0)[SAssignNew(Toasts, SVerticalBox)]
 				]
@@ -119,7 +129,7 @@ TSharedRef<SWidget> SKofteRoot::Cine()
 	return SNew(SOverlay).Visibility(EVisibility::HitTestInvisible)
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(40, 0, 40, 34)
 		[
-			SNew(STextBlock).Text_Lambda([this]() { return PC.IsValid() && PC->GetDirector() ? PC->GetDirector()->Caption() : FText::GetEmpty(); })
+			SNew(STextBlock).Text_Lambda([this]() { return PC.IsValid() && PC->GetDirector() && UKofteUserSettings::Get()->bSubtitles ? PC->GetDirector()->Caption() : FText::GetEmpty(); })
 				.Font(Ui::Font(27, 1)).ColorAndOpacity(FLinearColor(1.0f, 0.96f, 0.90f)).ShadowOffset(FVector2D(0, 2)).ShadowColorAndOpacity(FLinearColor(0, 0, 0, 0.8f)).Justification(ETextJustify::Center)
 		]
 		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Top).Padding(0, 30, 36, 0)
@@ -274,7 +284,8 @@ FReply SKofteTouch::OnTouchStarted(const FGeometry& G, const FPointerEvent& E)
 		return FReply::Handled().CaptureMouse(SharedThis(this));
 	}
 	const FVector2f L = FVector2f(G.AbsoluteToLocal(E.GetScreenSpacePosition()));
-	if (L.X < G.GetLocalSize().X * 0.42f && StickFinger < 0) { StickFinger = Finger; StickAt = StickNow = L; }
+	const bool bStickSide = UKofteUserSettings::Get()->bLeftHanded ? L.X > G.GetLocalSize().X * 0.58f : L.X < G.GetLocalSize().X * 0.42f;
+	if (bStickSide && StickFinger < 0) { StickFinger = Finger; StickAt = StickNow = L; }
 	else if (LookFinger < 0) { LookFinger = Finger; LookLast = Pixels(G, E); }
 	return FReply::Handled().CaptureMouse(SharedThis(this));
 }
@@ -317,7 +328,7 @@ int32 SKofteTouch::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateRe
 	if (!PC.IsValid() || !PC->bTouch || PC->HideUi() || (PC->Mode() != EKofteMode::Play && PC->Mode() != EKofteMode::Photo)) return Layer;
 	// Buğulu cam halka ve topuz: basılıyken belirginleşir, koşu sınırında vurgu rengine döner
 	const bool bHeld = StickFinger >= 0;
-	const FVector2f Home = bHeld ? StickAt : FVector2f(180.0f, static_cast<float>(G.GetLocalSize().Y) - 180.0f), At = bHeld ? StickNow : Home;
+	const FVector2f Home = bHeld ? StickAt : FVector2f(UKofteUserSettings::Get()->bLeftHanded ? static_cast<float>(G.GetLocalSize().X) - 180.0f : 180.0f, static_cast<float>(G.GetLocalSize().Y) - 180.0f), At = bHeld ? StickNow : Home;
 	const FKoftePalette& P = KofteUI::Colors();
 	auto Disc = [&](const FVector2f& C, float R, const FLinearColor& Fill, const FLinearColor& Line, float Width, int32 L)
 	{
