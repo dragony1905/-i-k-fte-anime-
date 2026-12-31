@@ -1,0 +1,24 @@
+{
+ "name": "SM_RamenStove",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_RamenStove.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_RamenStove.glb",
+ "triangles": 1288,
+ "dimensions_m": [
+  2.2,
+  0.727,
+  1.41
+ ],
+ "materials": [
+  "M_MetalBrushed",
+  "M_Plastic",
+  "M_Rubber",
+  "M_FoodWet",
+  "M_Chrome"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "ramen ocağı 2.2x0.7x1.0 ve üç tencere"
+}

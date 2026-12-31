@@ -150,6 +150,25 @@ sky_ = lerp(sky_, 0.45 * sky_ + 0.55 * saturate(0.10 + 0.62 * VShop.a * VShop.a)
 float3 fill_ = Room.rgb * bake_ * in_ * (0.80 + 0.20 * RN.z) + (VLamp.rgb * LampOn + VLamp.a * VLamp.a * float3(1.0, 0.92, 0.80) * ((1.0 - LampOn) * Vol)) * (1.20 * edge_ * (1.0 - raw_) * (0.72 + 0.28 * RN.z));
 // Güneşli zeminden seken ışık: gölgedeki duvarlar sıcak kalır (SunDr.a = 1 iken ay)
 fill_ += SunCol.rgb * (0.12 * VSky.a * edge_ * Vol * (1.0 - raw_) * (1.0 - 0.96 * SunDr.a) * (0.65 - 0.35 * RN.z));
+// Komşu dükkânların odası (World/KofteInterior, haritanın 200 m güneyinde; o an yalnızca biri kurulu): dört tavan lambası burada hesaplanır
+BRANCH
+if (WP.y > 15000.0)
+{
+	float3 at_ = WP - float3(0.0, 20000.0, 0.0);
+	float3 off_ = at_ + RN * 26.0;
+	float lit_ = 0.0;
+	for (int sl_ = 0; sl_ < 4; ++sl_)
+	{
+		float3 to_ = (float3(sl_ % 2 ? 160.0 : -160.0, sl_ > 1 ? -375.0 : -135.0, 266.0) - at_) * 0.01;
+		float d2_ = max(dot(to_, to_), 0.12);
+		lit_ += saturate(dot(RN, to_) / sqrt(d2_) * 0.62 + 0.38) / (0.75 + d2_);
+	}
+	float near_ = min(min(320.0 - abs(off_.x), min(-off_.y, 520.0 + off_.y)), min(off_.z, 275.0 - off_.z)); // köşeler ve eşya altları loş
+	float dark_ = 0.70 + 0.30 * saturate(near_ / 26.0);
+	fill_ = Store.rgb * ((0.40 + 1.30 * lit_) * dark_ * Store.a);
+	sky_ = lerp(sky_, 0.14, saturate(Store.a * 4.0 - 3.0));
+	raw_ = 1.0; // içeride ıslaklık ve kar olmaz
+}
 )");
 
 // Fiziksel tabanlı yansıma. Telefon ve tarayıcı çizicisinde içeride yansıtılacak ortam yoktur (yalnızca gökyüzü küpü), metal ve çini mat kalır.
@@ -193,6 +212,7 @@ if (rin_ > 0.01)
 	}
 	refl_ = (env_ + dot(Room.rgb, 0.3333) * float3(1.10, 1.0, 0.86) * min(glint_ * 0.72, 18.0)) * brdf_ * rin_;
 }
+if (WP.y > 15000.0) refl_ += Store.rgb * lerp(float3(0.26, 0.21, 0.16), float3(1.05, 1.02, 0.96), smoothstep(-0.30, 0.85, ray_.z)) * brdf_ * saturate(Store.a * 4.0 - 3.0); // komşu dükkânın odası
 )");
 
 // Caddedeki parlak yüzeyler (vitrin camı, su birikintisi, ıslak asfalt, araba boyası) karşı kaldırımı yansıtır. Telefon ve tarayıcı çizicisinin
@@ -259,7 +279,7 @@ TArray<FIn> RoomInputs(FGraph& G, UVolumeTexture* Sky, UVolumeTexture* Lamp, UVo
 		E->Coordinates.Connect(0, At);
 		return E;
 	};
-	return {{"WP", Wp}, {"RN", Normal}, {"Room", G.World(TEXT("Room"))}, {"VSky", Volume(TEXT("VolSky"), Sky, Uvw), 5}, {"VLamp", Volume(TEXT("VolLamp"), Lamp, Uvw), 5}, {"VShop", Volume(TEXT("VolShop"), Shop, UvwShop), 5}, {"Vol", G.World(TEXT("Vol"))}, {"LampOn", G.World(TEXT("LampOn"))}, {"SunCol", G.World(TEXT("SunColor"))}, {"SunDr", G.World(TEXT("SunDir"))}};
+	return {{"WP", Wp}, {"RN", Normal}, {"Room", G.World(TEXT("Room"))}, {"Store", G.World(TEXT("Store"))}, {"VSky", Volume(TEXT("VolSky"), Sky, Uvw), 5}, {"VLamp", Volume(TEXT("VolLamp"), Lamp, Uvw), 5}, {"VShop", Volume(TEXT("VolShop"), Shop, UvwShop), 5}, {"Vol", G.World(TEXT("Vol"))}, {"LampOn", G.World(TEXT("LampOn"))}, {"SunCol", G.World(TEXT("SunColor"))}, {"SunDr", G.World(TEXT("SunDir"))}};
 }
 
 UMaterial* NewMaterial(const TCHAR* Name, TArray<UObject*>& Made)
@@ -500,7 +520,7 @@ float3 spark_ = SunCol.rgb * (pow(saturate(dot(ray_, SunDr.xyz)), 700.0) * 5.0 *
 Glow = min(refl_ * 0.55, 0.30) + (far_col_ + above_) * gain_ + spark_;  // lamba camda bembeyaz bir top gibi durmasın
 Spec = SpecK * (1.0 - slick_);
 Alpha = saturate(1.0 - (1.0 - veil_) * (1.0 - saturate(brdf_.g * lerp(1.0, gain_, slick_))));
-return c * veil_;)"), CMOT_Float3, {{"Hdri", G.Object(TEXT("Hdri"), TEXT("T_Hdri"))}, {"HdriW", G.World(TEXT("HdriW"))}, {"HdriTint", G.World(TEXT("HdriTint"))}, {"Zenith", G.World(TEXT("Zenith"))}, {"Night", G.World(TEXT("Night"))}, {"Expo", G.World(TEXT("Expo"))}, {"Vol", G.World(TEXT("Vol"))}, {"SunDr", G.World(TEXT("SunDir"))}, {"SpecK", G.Scalar(TEXT("Specular"), 0.8f)}, {"Mirror", G.Object(TEXT("Mirror"), TEXT("T_StreetMirror"))}, {"BC", Bc}, {"VC", Vc}, {"Base", Base}, {"UseVc", UseVc}, {"WP", Wp}, {"Cam", G.Node<UMaterialExpressionCameraPositionWS>()}, {"WN", G.Node<UMaterialExpressionVertexNormalWS>()}, {"Opacity", G.Scalar(TEXT("Opacity"), 0.16f)}, {"Room", G.World(TEXT("Room"))}, {"Horizon", G.World(TEXT("Horizon"))}, {"SunCol", G.World(TEXT("SunColor"))}},
+return c * veil_;)"), CMOT_Float3, {{"Hdri", G.Object(TEXT("Hdri"), TEXT("T_Hdri"))}, {"HdriW", G.World(TEXT("HdriW"))}, {"HdriTint", G.World(TEXT("HdriTint"))}, {"Zenith", G.World(TEXT("Zenith"))}, {"Night", G.World(TEXT("Night"))}, {"Expo", G.World(TEXT("Expo"))}, {"Vol", G.World(TEXT("Vol"))}, {"SunDr", G.World(TEXT("SunDir"))}, {"SpecK", G.Scalar(TEXT("Specular"), 0.8f)}, {"Mirror", G.Object(TEXT("Mirror"), TEXT("T_StreetMirror"))}, {"BC", Bc}, {"VC", Vc}, {"Base", Base}, {"UseVc", UseVc}, {"WP", Wp}, {"Cam", G.Node<UMaterialExpressionCameraPositionWS>()}, {"WN", G.Node<UMaterialExpressionVertexNormalWS>()}, {"Opacity", G.Scalar(TEXT("Opacity"), 0.16f)}, {"Room", G.World(TEXT("Room"))}, {"Store", G.World(TEXT("Store"))}, {"Horizon", G.World(TEXT("Horizon"))}, {"SunCol", G.World(TEXT("SunColor"))}},
 			{{"Alpha", CMOT_Float1}, {"Glow", CMOT_Float3}, {"Spec", CMOT_Float1}});
 		G.To(E, TEXT("Glow"), MP_EmissiveColor);
 		G.To(E, TEXT("return"), MP_BaseColor);
@@ -916,6 +936,7 @@ void FKofteMaterials::BuildAll(const FString& RawDir, bool bArrays, bool bVolume
 	V(TEXT("Zenith"), FLinearColor(0.075f, 0.235f, 0.62f)); V(TEXT("Horizon"), FLinearColor(0.47f, 0.70f, 0.93f)); V(TEXT("SunDir"), FLinearColor(0.4f, 0.5f, 0.77f, 0)); V(TEXT("SunColor"), FLinearColor(1, 0.95f, 0.85f));
 	for (int32 I = 0; I < 4; ++I) { V(*FString::Printf(TEXT("Air%d"), I), FLinearColor(0, 0, 0, 0)); V(*FString::Printf(TEXT("Haze%d"), I), FLinearColor(0, 0, 0, 1)); } // hava saçılması, dört bakış yüksekliği
 	V(TEXT("Room"), FLinearColor(0.5f, 0.42f, 0.34f, 1.0f));
+	V(TEXT("Store"), FLinearColor(0.6f, 0.58f, 0.54f, 1.0f));
 	V(TEXT("HdriW"), FLinearColor(0, 0, 0, 1)); V(TEXT("HdriTint"), FLinearColor(0.55f, 0.58f, 0.62f, 0)); // gece, alacakaranlık, akşam, gündüz; renk tonu + kapalı hava
 	V(TEXT("CloudLit"), FLinearColor::White); V(TEXT("CloudShade"), FLinearColor(0.5f, 0.6f, 0.78f));
 	Params->PostEditChange();

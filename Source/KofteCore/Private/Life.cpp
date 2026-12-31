@@ -22,22 +22,22 @@ constexpr FGoodInfo Goods[NumGoods] = {
 	{"tursu", "Turşu, 400 g", "Hemen depoya girer", ShopId::Market, KindId::Stock, 520, WareId::Pickle, 400.0f, "SM_GummyJar", "tursu"},
 	{"ayran", "Ayran, 4 adet", "Soğuk raftan", ShopId::Market, KindId::Stock, 640, WareId::Ayran, 4.0f, "SM_AyranCup", "ayran"},
 	{"su", "Su, 6 şişe", "Soğuk raftan", ShopId::Market, KindId::Stock, 480, WareId::Water, 6.0f, "SM_WaterBottle", "su"},
-	{"mama", "Kedi maması", "Sokak kedisine verilir", ShopId::Market, KindId::Gift, 260, WareId::Lavash, 1.0f, "SM_GummyBag", "kedi"},
-	{"cikolata", "Çikolata", "Küçük bir hediye", ShopId::Market, KindId::Gift, 380, WareId::Lavash, 1.0f, "SM_GummyBag", "kalp"},
+	{"mama", "Kedi maması", "Sokak kedisine verilir", ShopId::Market, KindId::Gift, 260, WareId::Lavash, 1.0f, "SM_CatFood", "kedi"},
+	{"cikolata", "Çikolata", "Küçük bir hediye", ShopId::Market, KindId::Gift, 380, WareId::Lavash, 1.0f, "SM_ChocoBox", "kalp"},
 	{"lavas", "Taze lavaş, 10 adet", "Fırından yeni çıktı: en iyi kalite", ShopId::Bakery, KindId::Stock, 1150, WareId::Lavash, 10.0f, "SM_LavashStack", "lavas"},
-	{"melonpan", "Melonpan", "Şekerli çıtır ekmek; öğrenciler bayılır", ShopId::Bakery, KindId::Gift, 240, WareId::Lavash, 1.0f, "SM_KofteMound", "ekmek"},
-	{"simit", "Simit", "Fırıncı tarifini senden öğrendi", ShopId::Bakery, KindId::Food, 260, WareId::Lavash, 90.0f, "SM_LavashFlat", "ekmek"},
-	{"buket", "Çiçek buketi", "Gönül alır", ShopId::Flower, KindId::Gift, 1400, WareId::Lavash, 1.0f, "SM_FlowerBucketA", "cicek"},
-	{"papatya", "Bir demet papatya", "Selam verirken güzel durur", ShopId::Flower, KindId::Gift, 520, WareId::Lavash, 1.0f, "SM_FlowerBucketB", "cicek"},
+	{"melonpan", "Melonpan", "Şekerli çıtır ekmek; öğrenciler bayılır", ShopId::Bakery, KindId::Gift, 240, WareId::Lavash, 1.0f, "SM_Melonpan", "ekmek"},
+	{"simit", "Simit", "Fırıncı tarifini senden öğrendi", ShopId::Bakery, KindId::Food, 260, WareId::Lavash, 90.0f, "SM_SimitStack", "ekmek"},
+	{"buket", "Çiçek buketi", "Gönül alır", ShopId::Flower, KindId::Gift, 1400, WareId::Lavash, 1.0f, "SM_Bouquet", "cicek"},
+	{"papatya", "Bir demet papatya", "Selam verirken güzel durur", ShopId::Flower, KindId::Gift, 520, WareId::Lavash, 1.0f, "SM_DaisyBunch", "cicek"},
 	{"vitrin_cicek", "Vitrin çiçekleri", "Dükkânının havasını üç gün güzelleştirir", ShopId::Flower, KindId::Service, 1800, WareId::Lavash, 3.0f, "SM_FlowerStand", "cicek"},
-	{"ramen", "Bir kâse ramen", "Karnın doyar: dört saat elin daha çabuk", ShopId::Ramen, KindId::Food, 880, WareId::Lavash, 240.0f, "SM_PlateOval", "sicaklik"},
+	{"ramen", "Bir kâse ramen", "Karnın doyar: dört saat elin daha çabuk", ShopId::Ramen, KindId::Food, 880, WareId::Lavash, 240.0f, "SM_RamenBowl", "sicaklik"},
 	{"ramen_paket", "Paket ramen", "Sevdiğin birine götür", ShopId::Ramen, KindId::Gift, 950, WareId::Lavash, 1.0f, "SM_TakeawayBag", "torba"},
 	{"mozaik", "Mozaik lamba", "Dükkânına asılır", ShopId::Electric, KindId::Decor, 17100, WareId::Lavash, static_cast<float>(EDecor::MosaicLamp), "SM_MosaicLamp", "elektrik"},
 	{"fenerler", "Kâğıt fenerler", "Dükkânına asılır", ShopId::Electric, KindId::Decor, 8100, WareId::Lavash, static_cast<float>(EDecor::Lanterns), "SM_ShopLantern", "elektrik"},
 	{"sans_kedisi", "Şans kedisi", "Tezgâha konur", ShopId::Electric, KindId::Decor, 5400, WareId::Lavash, static_cast<float>(EDecor::LuckyCat), "SM_LuckyCat", "kedi"},
-	{"el_feneri", "El feneri", "Dedeler pek sever", ShopId::Electric, KindId::Gift, 900, WareId::Lavash, 1.0f, "SM_RadioOld", "elektrik"},
+	{"el_feneri", "El feneri", "Dedeler pek sever", ShopId::Electric, KindId::Gift, 900, WareId::Lavash, 1.0f, "SM_Flashlight", "elektrik"},
 	{"onluk", "Önlüğünü yıkat", "Tertemiz önlük: dükkân temizliği artar", ShopId::Laundry, KindId::Service, 400, WareId::Lavash, 0.25f, "SM_KilimWall", "supur"},
-	{"ortu", "Örtüleri yıkat", "Masa örtüleri ve perdeler: temizlik çok artar", ShopId::Laundry, KindId::Service, 900, WareId::Lavash, 0.55f, "SM_BoxCardboard", "supur"},
+	{"ortu", "Örtüleri yıkat", "Masa örtüleri ve perdeler: temizlik çok artar", ShopId::Laundry, KindId::Service, 900, WareId::Lavash, 0.55f, "SM_LaundryFold", "supur"},
 };
 
 bool IsYoung(EArchetype T) { return T == EArchetype::StudentGirl || T == EArchetype::StudentBoy || T == EArchetype::Musician || T == EArchetype::Athlete; }
@@ -453,6 +453,15 @@ int32_t FGameSim::Clerk(EStore V) const
 	for (const FResident& R : Town.Residents)
 		if (R.WorkNode == Node && R.State == EAgentState::Hidden && R.Doing == EActivity::Work && R.AtNode == Node) return R.Id;
 	return -1;
+}
+
+std::vector<int32_t> FGameSim::Shoppers(EStore V) const
+{
+	std::vector<int32_t> Out;
+	const int32_t Node = FNavGraph::Get().Find(Info(V).Node);
+	for (const FResident& R : Town.Residents)
+		if (R.State == EAgentState::Hidden && R.AtNode == Node && (R.Doing == EActivity::Market || R.Doing == EActivity::Laundry || R.Doing == EActivity::Flower || R.Doing == EActivity::Bakery)) Out.push_back(R.Id);
+	return Out;
 }
 
 FYen FGameSim::GoodPrice(EGood G) const

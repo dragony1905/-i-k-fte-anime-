@@ -6,7 +6,7 @@
 class AKofteController;
 
 UENUM()
-enum class EKofteUse : uint8 { None, Greet, TakeOrder, Deliver, OfferTea, Pay, OpenShop, CloseShop, Wrap, Knead, Drinks, TeaPot, Storage, Office, Supplier, Sleep, Clean, Trash, Sit, Talk, Cat, Shrine };
+enum class EKofteUse : uint8 { None, Greet, TakeOrder, Deliver, OfferTea, Pay, OpenShop, CloseShop, Wrap, Knead, Drinks, TeaPot, Storage, Office, Supplier, Sleep, Clean, Trash, Sit, Talk, Cat, Shrine, Feed, EnterStore, LeaveStore, Buy, Sell };
 
 struct FKofteTarget
 {
@@ -36,6 +36,9 @@ public:
 
 private:
 	void Scan();
+	void ScanStore(const class AKofteInterior& In);
+	void Offer(EKofteUse Use, int32 Id, const FVector& At, double Radius, double Bias, const FText& Title, const FText& Detail, FName Icon, int32 Extra = 0, float Yaw = 0.0f);
+	void Rank();
 	void Perform(const FKofteTarget& T);
 	AKofteController* Owner() const;
 	TArray<FKofteTarget> Found;

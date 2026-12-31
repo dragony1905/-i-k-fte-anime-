@@ -1,0 +1,23 @@
+{
+ "name": "SM_FlowerBench",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_FlowerBench.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_FlowerBench.glb",
+ "triangles": 804,
+ "dimensions_m": [
+  1.6,
+  0.6,
+  0.871
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_Paper",
+  "M_Fabric",
+  "M_Ceramic"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "çiçekçi çalışma masası 1.6x0.6x0.8: kâğıt ruloları, kurdele, makas"
+}

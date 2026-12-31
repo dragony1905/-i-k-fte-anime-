@@ -2,6 +2,7 @@
 #include "Core/KofteAssets.h"
 #include "Core/KofteGameSubsystem.h"
 #include "People/KoftePerson.h"
+#include "Player/KofteController.h"
 #include "Animation/AnimSequence.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -199,8 +200,13 @@ FKofteActing AKofteCrowd::Describe(const Kofte::FResident& R, const Kofte::FVisi
 			else if (const FTrack* P = Tracks.Find(R.Partner)) { A.bLook = true; A.LookAt = P->Cur + FVector(0, 0, 145); }
 			return A;
 		}
-		if (R.State == EAgentState::Sitting && !bRain) A.Act = EKofteAct::Sit;
+		if (R.State == EAgentState::Sitting) A.Act = EKofteAct::Sit;
 		else if (R.State == EAgentState::Standing) A.Act = R.Doing == EActivity::Vending || R.Id % 3 == 0 ? EKofteAct::Phone : EKofteAct::Listen;
+	}
+	if (const AKofteController* Me = Cast<AKofteController>(PC); Me && Me->Mode() == EKofteMode::Talk && Me->Chat().Id == R.Id) // konuşulan komşu işini bırakır
+	{
+		if (A.Act != EKofteAct::Sit) A.Act = EKofteAct::Listen;
+		A.bLook = true;
 	}
 	// Yakındaki oyuncuya göz ucuyla bakar; müdavimler gülümser
 	const double Near = FVector::Dist2D(Player, T.Cur);
@@ -328,7 +334,8 @@ void AKofteCrowd::Tick(float Dt)
 			const Kofte::FVisit* const* V = Visiting.Find(C.Key);
 			Mesh = FName(UTF8_TO_TCHAR(Kofte::Info(R.Type).Mesh));
 			A = Describe(R, V ? *V : nullptr, T);
-			if (!V) T.GroundZ = Ground(T, R.State == Kofte::EAgentState::Sitting ? T.Cur + FRotator(0, T.CurYaw, 0).Vector() * 22.0 : T.Cur, Dt); // oturanın zemini önünden ölçülür: bank ölçülürse üstüne çıkardı
+			if (!V && Kofte::FNeighborhood::InDoorway(R.Body.Pos)) { if (T.GroundZ == 0.0f) T.GroundZ = static_cast<float>(ShopFloor * 100.0); } // eşiğin gerisi binanın içi: ölçüm çatıya ya da duvara çarpardı
+			else if (!V) T.GroundZ = Ground(T, R.State == Kofte::EAgentState::Sitting ? T.Cur + FRotator(0, T.CurYaw, 0).Vector() * 22.0 : T.Cur, Dt); // oturanın zemini önünden ölçülür: bank ölçülürse üstüne çıkardı
 		}
 		AKoftePerson* P = Acquire(C.Key, Mesh);
 		if (!P) continue;

@@ -8,6 +8,7 @@
 #include "UI/SKofteHud.h"
 #include "UI/SKofteMenu.h"
 #include "UI/SKoftePhone.h"
+#include "UI/SKofteTalk.h"
 #include "World/KofteDirector.h"
 #include "Brushes/SlateRoundedBoxBrush.h"
 #include "Engine/World.h"
@@ -65,6 +66,7 @@ void SKofteRoot::Construct(const FArguments&, AKofteController* InPC)
 						]
 					]
 					+ SOverlay::Slot()[SNew(SBox).Visibility(Show({EKofteMode::Cook}))[SNew(SKofteCook, InPC)]]
+					+ SOverlay::Slot()[SNew(SBox).Visibility(Show({EKofteMode::Talk}))[SNew(SKofteTalk, InPC)]]
 					+ SOverlay::Slot()[SNew(SBox).Visibility(Show({EKofteMode::Phone}))[SNew(SKoftePhone, InPC)]]
 					+ SOverlay::Slot()[SNew(SBox).Visibility(Show({EKofteMode::Menu, EKofteMode::Pause, EKofteMode::Summary}))[SNew(SKofteMenu, InPC)]]
 					+ SOverlay::Slot()[SNew(SBox).Visibility(Show({EKofteMode::Cine}))[Cine()]]
@@ -135,6 +137,7 @@ int32 SKofteRoot::OnPaint(const FPaintArgs& Args, const FGeometry& G, const FSla
 		const FSlateBrush* White = FCoreStyle::Get().GetBrush("WhiteBrush");
 		const FVector2f S = FVector2f(G.GetLocalSize());
 		auto Fill = [&](FVector2f At, FVector2f Size, float Alpha) { FSlateDrawElement::MakeBox(Out, Layer, G.ToPaintGeometry(Size, FSlateLayoutTransform(At)), White, ESlateDrawEffect::None, FLinearColor(0.0f, 0.0f, 0.0f, Alpha)); };
+		if (PC->Veil() > 0.003f) { Fill(FVector2f::ZeroVector, S, FMath::SmoothStep(0.0f, 1.0f, PC->Veil())); ++Layer; }
 		if (M == EKofteMode::Menu || M == EKofteMode::Cine || M == EKofteMode::Summary)
 		{
 			if (const float Dark = PC->GetDirector()->Fade(); Dark > 0.003f) { Fill(FVector2f::ZeroVector, S, Dark); ++Layer; }

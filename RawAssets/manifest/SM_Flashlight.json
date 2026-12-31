@@ -1,0 +1,24 @@
+{
+ "name": "SM_Flashlight",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_Flashlight.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_Flashlight.glb",
+ "triangles": 432,
+ "dimensions_m": [
+  0.2,
+  0.1,
+  0.109
+ ],
+ "materials": [
+  "M_Paper",
+  "M_MetalPainted",
+  "M_Chrome",
+  "M_Emissive",
+  "M_Rubber"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "el feneri, kutusunun üstünde"
+}

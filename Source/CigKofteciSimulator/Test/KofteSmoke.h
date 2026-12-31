@@ -43,6 +43,12 @@ private:
 	bool RunMove();                     // depar, konuşarak yürüme, banka oturma; sürüyorsa true
 	void Press(const FKey& Key, bool bDown);
 	void ShootFrom(const FVector& From, const FVector& At, float Fov, const TCHAR* Name);
+	bool RunLife();                     // sohbet, dostluk, hediye, rica; altı komşu dükkâna giriş, alışveriş, satış, çıkış; sürüyorsa true
+	int32 Life = 0, LifeAge = 0, LifeStore = 0, LifeId = -1;
+	double LifeBegan = 0.0;
+	int64 CashBefore = 0;
+	TArray<FString> LifeBad;
+	FString LifeSeen;
 	int32 Move = 0, MoveAge = 0, TalkFrames = 0;
 	double MoveBegan = 0.0, TopPace = 0.0, LegLeast = 1.0, PetNear = 1.0e9;
 	FVector StoodAt = FVector::ZeroVector;

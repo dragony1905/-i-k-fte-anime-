@@ -5,6 +5,7 @@
 #include "People/KoftePerson.h"
 #include "Player/KofteCharacter.h"
 #include "Player/KofteController.h"
+#include "World/KofteInterior.h"
 #include "World/KofteShop.h"
 #include "World/KofteStreet.h"
 #include "Engine/World.h"
@@ -36,29 +37,6 @@ int32 MatchTray(const FGameSim& S, const FVisit& V, float& Fit)
 	}
 	return Best;
 }
-
-FText Small(const FResident& R)
-{
-	// Komşu sohbeti: gerçek tercihlerinden ve dükkânla ilişkisinden üretilir, bu yüzden dinlemek işe yarar
-	const char* Product = Info(R.Favorite).NameTr;
-	int32 Most = -1, Least = -1;
-	for (int32 I = 0; I < static_cast<int32>(NumToppings); ++I)
-	{
-		if (R.Taste[static_cast<size_t>(I)] == EAmount::Extra) Most = I;
-		if (R.Taste[static_cast<size_t>(I)] == EAmount::None) Least = I;
-	}
-	TArray<FString> Lines;
-	if (R.Visits == 0) Lines.Add(TEXT("Yeni açılan dükkân sizin mi? Çiğ köfteyi hiç denemedim, bir ara uğrarım."));
-	if (R.Visits == 0 && R.Awareness < 0.3f) Lines.Add(TEXT("Sokakta güzel bir baharat kokusu var. Sizden mi geliyor?"));
-	if (R.Visits > 0 && R.Affinity > 72.0f) Lines.Add(FString::Printf(TEXT("%s hâlâ aklımda. Yakında yine geleceğim."), *KofteUE::Str(Product)));
-	if (R.Visits > 0 && R.Affinity < 38.0f) Lines.Add(TEXT("Geçen sefer pek memnun kalmadım. Bir şans daha verebilirim."));
-	if (Most >= 0) Lines.Add(FString::Printf(TEXT("Ben %s bol severim, aklınızda olsun."), *KofteUE::Str(Info(ToppingAt(static_cast<size_t>(Most))).NameTr).ToLower()));
-	if (Least >= 0) Lines.Add(FString::Printf(TEXT("Dürümümde %s istemem."), *KofteUE::Str(Info(ToppingAt(static_cast<size_t>(Least))).NameTr).ToLower()));
-	if (R.P.PriceSense > 0.65f) Lines.Add(TEXT("Fiyatlar makul olursa bizim sınıf komple gelir."));
-	if (R.P.Patience < 0.4f) Lines.Add(TEXT("Öğle aram kısa. Hızlı servis benim için çok önemli."));
-	if (Lines.Num() == 0) Lines.Add(TEXT("Bugün hava yürüyüş için güzel."));
-	return FText::FromString(Lines[FMath::RandRange(0, Lines.Num() - 1)]);
-}
 } // namespace
 
 void UKofteInteraction::Scan()
@@ -70,34 +48,13 @@ void UKofteInteraction::Scan()
 	if (!Hero || !Game || !Game->HasGame() || PC->Mode() != EKofteMode::Play || Hero->Stance() != EKofteStance::Free || Hero->IsPetting()) return;
 	FGameSim& S = Game->Sim();
 	const FVector Me = Hero->GetActorLocation();
-	const FVector Look = FRotator(0, PC->GetControlRotation().Yaw, 0).Vector();
-	const FVector Body = FRotator(0, Hero->GetActorRotation().Yaw, 0).Vector();
-	const bool bEyes = Hero->IsFirstPerson();
 	const AKofteCrowd* Crowd = First<AKofteCrowd>(GetWorld());
 	const AKofteShop* Shop = First<AKofteShop>(GetWorld());
 	const AKofteStreet* Street = First<AKofteStreet>(GetWorld());
 
-	auto Add = [&](EKofteUse Use, int32 Id, const FVector& At, double Radius, double Bias, const FText& Title, const FText& Detail, FName Icon, int32 Extra = 0, float Yaw = 0.0f)
-	{
-		const double D = FVector::Dist2D(Me, At);
-		if (D > Radius) return;
-		// Gövde yana dönükken bile ekranda görünen şey kullanılabilsin: gövdenin ve kameranın yönünden uygun olanı sayılır
-		const FVector To = (At - Me).GetSafeNormal2D();
-		const double Seen = FVector::DotProduct(To, Look);
-		const double Dot = bEyes ? Seen : FMath::Max(FVector::DotProduct(To, Body), Seen * 0.85);
-		if (Dot < -0.35 && D > 90.0) return; // arkasında kalan uzak şeyler önerilmez
-		FKofteTarget T;
-		T.Use = Use;
-		T.Id = Id;
-		T.Extra = Extra;
-		T.At = At;
-		T.Yaw = Yaw;
-		T.Title = Title;
-		T.Detail = Detail;
-		T.Icon = Icon;
-		T.Score = (D + 40.0) * (1.45 - 0.75 * Dot) * Bias;
-		Found.Add(T);
-	};
+	if (PC->Passing()) return;
+	if (const AKofteInterior* In = AKofteInterior::Get(this); In && In->Inside()) { ScanStore(*In); Rank(); return; }
+	auto Add = [this](EKofteUse Use, int32 Id, const FVector& At, double Radius, double Bias, const FText& Title, const FText& Detail, FName Icon, int32 Extra = 0, float Yaw = 0.0f) { Offer(Use, Id, At, Radius, Bias, Title, Detail, Icon, Extra, Yaw); };
 
 	// --- müşteriler
 	const bool bAtCounter = Shop && Shop->GetLayout().Point(TEXT("register")) && FVector::Dist2D(Me, Shop->GetLayout().Point(TEXT("register"))->Stand) < 170.0;
@@ -178,6 +135,7 @@ void UKofteInteraction::Scan()
 		FVector CatAt;
 		const int32 Cat = Crowd->NearestCat(Me, 130.0f, CatAt);
 		if (Cat >= 0) Add(EKofteUse::Cat, Cat, CatAt, 130.0, 0.8, INVTEXT("Kediyi sev"), FText::GetEmpty(), "kedi");
+		if (Cat >= 0 && S.Life.Bag[Idx(EGood::CatFood)] > 0) Add(EKofteUse::Feed, Cat, CatAt, 130.0, 1.1, INVTEXT("Mama ver"), FText::Format(INVTEXT("Çantanda {0} kutu var"), KofteUE::Num(S.Life.Bag[Idx(EGood::CatFood)])), "kedi");
 	}
 	if (Street)
 	{
@@ -204,8 +162,73 @@ void UKofteInteraction::Scan()
 			else if (I.Mesh == "SM_OfferBox") Add(EKofteUse::Shrine, 0, At, 150.0, 0.7, INVTEXT("Dua et"), INVTEXT("Küçük tapınak"), "tapinak");
 		}
 	}
+	// --- komşu dükkânların kapıları
+	for (size_t I = 0; I < NumStores; ++I)
+	{
+		const EStore V = static_cast<EStore>(I);
+		FVector At;
+		float Yaw = 0.0f;
+		if (!AKofteInterior::Door(V, At, Yaw)) continue;
+		const FText Sign = FText::Format(INVTEXT("{0} · {1}"), KofteUE::Txt(Info(V).NameTr), AKofteInterior::Hours(V));
+		if (S.IsStoreOpen(V)) Add(EKofteUse::EnterStore, static_cast<int32>(I), At + FRotator(0, Yaw, 0).Vector() * 40.0, 175.0, 0.85, INVTEXT("İçeri gir"), Sign, "kapi_acik");
+		else Add(EKofteUse::EnterStore, static_cast<int32>(I), At + FRotator(0, Yaw, 0).Vector() * 40.0, 150.0, 1.5, INVTEXT("Kapalı"), Sign, "kapi_kapali");
+	}
+	Rank();
+}
+
+void UKofteInteraction::Rank()
+{
 	Found.Sort([](const FKofteTarget& A, const FKofteTarget& B) { return A.Score < B.Score; });
 	if (Found.Num() > 3) Found.SetNum(3);
+}
+
+void UKofteInteraction::Offer(EKofteUse Use, int32 Id, const FVector& At, double Radius, double Bias, const FText& Title, const FText& Detail, FName Icon, int32 Extra, float Yaw)
+{
+	const AKofteController* PC = Owner();
+	const AKofteCharacter* Hero = PC->Hero();
+	const FVector Me = Hero->GetActorLocation();
+	const double D = FVector::Dist2D(Me, At);
+	if (D > Radius) return;
+	// Gövde yana dönükken bile ekranda görünen şey kullanılabilsin: gövdenin ve kameranın yönünden uygun olanı sayılır
+	const FVector To = (At - Me).GetSafeNormal2D();
+	const double Seen = FVector::DotProduct(To, FRotator(0, PC->GetControlRotation().Yaw, 0).Vector());
+	const double Dot = Hero->IsFirstPerson() ? Seen : FMath::Max(FVector::DotProduct(To, FRotator(0, Hero->GetActorRotation().Yaw, 0).Vector()), Seen * 0.85);
+	if (Dot < -0.35 && D > 90.0) return; // arkasında kalan uzak şeyler önerilmez
+	FKofteTarget T;
+	T.Use = Use;
+	T.Id = Id;
+	T.Extra = Extra;
+	T.At = At;
+	T.Yaw = Yaw;
+	T.Title = Title;
+	T.Detail = Detail;
+	T.Icon = Icon;
+	T.Score = (D + 40.0) * (1.45 - 0.75 * Dot) * Bias;
+	Found.Add(T);
+}
+
+// Komşu dükkânın içi: raftaki ürünler, tezgâhtaki çalışan, içerideki komşular ve kapı
+void UKofteInteraction::ScanStore(const AKofteInterior& In)
+{
+	const FGameSim& S = Owner()->Game()->Sim();
+	const EStore V = In.Store();
+	for (const AKofteInterior::FSpot& P : In.Spots())
+	{
+		const FGoodInfo& G = Info(P.Good);
+		Offer(EKofteUse::Buy, static_cast<int32>(Idx(P.Good)), P.At, 135.0, 0.9, FText::Format(INVTEXT("{0} · {1}"), KofteUE::Txt(G.NameTr), KofteUE::YenText(S.GoodPrice(P.Good))), KofteUE::Txt(G.DescTr), FName(UTF8_TO_TCHAR(G.Icon)));
+	}
+	const FText Who = In.ClerkId() >= 0 ? KofteUE::Txt(S.Town.Residents[static_cast<size_t>(In.ClerkId())].Name) : KofteUE::Txt(Info(V).NameTr);
+	const int32 Left = Info(V).BuysPerDay - S.Life.SoldToday[Idx(V)];
+	for (size_t T = 0; T < S.Tray.size() && Left > 0; ++T)
+	{
+		const FYen Pay = S.OfferFor(V, S.Tray[T]);
+		if (Pay <= 0) continue;
+		Offer(EKofteUse::Sell, static_cast<int32>(Idx(V)), In.ClerkAt(), 215.0, 0.55, FText::Format(INVTEXT("Çiğ köfte sat · +{0}"), KofteUE::YenText(Pay)), FText::Format(INVTEXT("{0} bugün {1} tane daha alır"), Who, KofteUE::Num(Left)), "para", static_cast<int32>(T));
+		break;
+	}
+	if (In.ClerkId() >= 0) Offer(EKofteUse::Talk, In.ClerkId(), In.ClerkAt(), 215.0, 1.0, INVTEXT("Konuş"), Who, "sohbet");
+	for (const int32 Id : S.Shoppers(V)) if (const AKoftePerson* P = In.Find(Id)) Offer(EKofteUse::Talk, Id, P->GetActorLocation(), 170.0, 1.05, INVTEXT("Konuş"), KofteUE::Txt(S.Town.Residents[static_cast<size_t>(Id)].Name), "sohbet");
+	Offer(EKofteUse::LeaveStore, 0, In.ExitAt(), 150.0, 1.1, INVTEXT("Dışarı çık"), KofteUE::Txt(Info(V).NameTr), "kapi_acik");
 }
 
 void UKofteInteraction::TickComponent(float Dt, ELevelTick Type, FActorComponentTickFunction* Function)
@@ -289,16 +312,46 @@ void UKofteInteraction::Perform(const FKofteTarget& T)
 	case EKofteUse::Trash: S.TrashTray(0); if (Audio) Audio->Play("S_PaperWrap", 0.7f, 0.8f); break;
 	case EKofteUse::Sleep: PC->EndDay(); break;
 	case EKofteUse::Sit: Hero->Sit(FVector(T.At.X, T.At.Y, Hero->GetActorLocation().Z - 82.0), T.Yaw); break;
-	case EKofteUse::Talk:
+	case EKofteUse::Talk: PC->StartTalk(T.Id); break;
+	case EKofteUse::EnterStore: PC->EnterStore(static_cast<EStore>(T.Id)); break;
+	case EKofteUse::LeaveStore: PC->LeaveStore(); break;
+	case EKofteUse::Buy:
 	{
-		const FResident& R = S.Town.Residents[static_cast<size_t>(T.Id)];
-		Hero->Gesture("Talk1");
-		Hero->Speak(1.2f);
-		S.Town.HoldTalk(T.Id, KofteUE::FromUE(Hero->GetActorLocation()), 4.0f);
-		if (AKofteCrowd* Crowd = First<AKofteCrowd>(GetWorld())) if (AKoftePerson* P = Crowd->Find(T.Id)) { P->Speak(2.4f); P->Emote(R.Affinity < 38.0f ? EKofteFace::Sad : EKofteFace::Smile, 3.0f); }
-		PC->Notify(FText::Format(INVTEXT("{0}: “{1}”"), KofteUE::Txt(R.Name), Small(R)), "sohbet");
+		const EGood G = static_cast<EGood>(T.Id);
+		const FGoodInfo& W = Info(G);
+		const FYen Price = S.GoodPrice(G);
+		const ECommand C = S.Buy(G);
+		if (C == ECommand::Invalid) PC->Notify(W.Kind == EGoodKind::Decor ? INVTEXT("Bundan dükkânında zaten var") : G == EGood::ShopFlowers ? INVTEXT("Vitrindeki çiçekler daha taze") : INVTEXT("Dükkân zaten tertemiz"), "bilgi", 2);
+		else if (C == ECommand::TrayFull) PC->Notify(INVTEXT("Çantanda bundan yeterince var"), "canta", 2);
+		else if (PC->ReportCommand(C))
+		{
+			Hero->Gesture("Interact");
+			const FText Where = W.Kind == EGoodKind::Stock ? INVTEXT("dükkânın deposuna gönderildi") : W.Kind == EGoodKind::Gift ? INVTEXT("çantana kondu") : W.Kind == EGoodKind::Food ? INVTEXT("afiyet olsun, elin çabuklaştı") : W.Kind == EGoodKind::Decor ? INVTEXT("dükkânına yerleştirildi") : INVTEXT("hazır");
+			PC->Notify(FText::Format(INVTEXT("{0}: {1} · −{2}"), KofteUE::Txt(W.NameTr), Where, KofteUE::YenText(Price)), FName(UTF8_TO_TCHAR(W.Icon)), 1);
+			if (Audio) { Audio->Play("S_RegisterDing", 0.6f); if (W.Kind == EGoodKind::Food) Audio->Play("S_Eat1"); }
+			if (const AKofteInterior* In = AKofteInterior::Get(this)) if (AKoftePerson* P = In->Clerk()) { P->Speak(1.2f); P->Emote(EKofteFace::HappyClosed, 2.0f); P->OneShot("Bow"); }
+		}
 		break;
 	}
+	case EKofteUse::Sell:
+	{
+		FYen Got = 0;
+		if (!PC->ReportCommand(S.SellTo(static_cast<EStore>(T.Id), static_cast<size_t>(T.Extra), &Got))) break;
+		Hero->Gesture("Serve");
+		Hero->Emote(EKofteFace::HappyClosed, 1.8f);
+		PC->Notify(FText::Format(INVTEXT("{0} çiğ köfteni aldı · +{1}"), KofteUE::Txt(Info(static_cast<EStore>(T.Id)).NameTr), KofteUE::YenText(Got)), "para", 1);
+		if (Audio) Audio->Play("S_Coins");
+		if (const AKofteInterior* In = AKofteInterior::Get(this)) if (AKoftePerson* P = In->Clerk()) { P->Speak(1.4f); P->Emote(EKofteFace::HappyClosed, 2.5f); P->OneShot("Happy"); }
+		break;
+	}
+	case EKofteUse::Feed:
+		if (!S.FeedCat(T.Id)) break;
+		Hero->Gesture("Interact");
+		Hero->Emote(EKofteFace::HappyClosed, 3.0f);
+		if (AKofteCrowd* Crowd = First<AKofteCrowd>(GetWorld())) Crowd->PetCat(T.Id, static_cast<float>((T.At - Hero->GetActorLocation()).Rotation().Yaw));
+		PC->Notify(INVTEXT("Kedi mamasını yiyor, keyfi yerinde"), "kedi", 1);
+		if (Audio) { Audio->PlayAnyAt(TEXT("S_CatMeow"), 3, T.At); Audio->PlayAt("S_CatPurr", T.At); }
+		break;
 	case EKofteUse::Cat:
 		if (Hero->IsPetting()) break;
 		Hero->Emote(EKofteFace::HappyClosed, 4.0f);
@@ -310,6 +363,7 @@ void UKofteInteraction::Perform(const FKofteTarget& T)
 			At.Z = T.At.Z;
 			if (AKofteCrowd* Crowd = First<AKofteCrowd>(GetWorld())) Crowd->PetCat(T.Id, static_cast<float>((At - Hero->GetActorLocation()).Rotation().Yaw));
 			Hero->PetCat(At);
+			S.PetCat(T.Id);
 		}
 		if (Audio) { Audio->PlayAnyAt(TEXT("S_CatMeow"), 3, T.At); Audio->PlayAt("S_CatPurr", T.At); }
 		break;

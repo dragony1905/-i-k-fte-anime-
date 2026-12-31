@@ -130,6 +130,21 @@ TSharedRef<SWidget> SKofteHud::TopLeft()
 					], FMargin(16, 12), 20)
 			]
 		]
+		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Left).Padding(0, 12, 0, 0) // komşu ricaları
+		[
+			SNew(SBox).Visibility_Lambda([this]() { const FGameSim* S = Sim(); return S && !S->Life.Favors.empty() ? EVisibility::HitTestInvisible : EVisibility::Collapsed; }).MaxDesiredWidth(370)
+			[
+				Ui::Panel(SNew(SHorizontalBox)
+					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Top).Padding(0, 2, 12, 0)[Ui::Picture(FName("kalp"), 20, EKofteInk::Accent)]
+					+ SHorizontalBox::Slot().FillWidth(1)[Ui::Text(TAttribute<FText>::CreateLambda([this]()
+					{
+						const FGameSim* S = Sim();
+						FString All;
+						if (S) for (const FFavor& F : S->Life.Favors) All += (All.IsEmpty() ? TEXT("") : TEXT("\n")) + KofteUE::Str(S->FavorText(F)) + (F.LastDay <= S->Clock.Day ? TEXT(" (bugün)") : TEXT(""));
+						return FText::FromString(All);
+					}), 12.5f, 0, EKofteInk::Text, 296)], FMargin(16, 11), 20)
+			]
+		]
 		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Left).Padding(0, 12, 0, 0)[Tickets.ToSharedRef()];
 }
 

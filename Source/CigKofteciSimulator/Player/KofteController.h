@@ -6,6 +6,7 @@
 
 class AKofteCharacter;
 class AKofteDirector;
+class AKoftePerson;
 class SKofteRoot;
 class UInputAction;
 class UInputMappingContext;
@@ -14,9 +15,22 @@ class UKofteGameSubsystem;
 struct FInputActionValue;
 
 UENUM()
-enum class EKofteMode : uint8 { Menu, Play, Cook, Phone, Pause, Summary, Cine, Photo };
+enum class EKofteMode : uint8 { Menu, Play, Cook, Phone, Pause, Summary, Cine, Photo, Talk };
 
 struct FKofteToast { FText Text; FName Icon; int32 Tone = 0; double Until = 0.0; }; // Tone: 0 bilgi, 1 iyi, 2 uyarı, 3 kötü
+
+// Süren konuşma. Turn her değişimde artar: ekran yalnızca o zaman yeniden kurulur
+struct FKofteChat
+{
+	int32 Id = -1, Turn = 0;
+	FText Line;
+	Kofte::EMood Mood = Kofte::EMood::Neutral;
+	float Gain = 0.0f;                     // son sözün dostluğa kattığı
+	bool bGifts = false;                   // hediye seçiliyor
+	TArray<Kofte::ETalk> Options;
+	TArray<Kofte::EGood> Gifts;
+	double EndsAt = 0.0;                   // sıfır değilse o anda kendiliğinden biter
+};
 
 // Oyuncunun girdisi, ekran modu ve bildirimleri. Klavye/fare, oyun kolu ve dokunmatik aynı eylemlere bağlanır.
 UCLASS()
@@ -45,6 +59,18 @@ public:
 	void OpenPhone(int32 Tab = 0);
 	void ToggleCamera();
 	void Back();                         // Esc / geri tuşu: bir üst ekrana döner
+
+	// Komşuyla konuşma
+	bool StartTalk(int32 Resident);
+	void TalkPick(int32 Choice);
+	const FKofteChat& Chat() const { return ChatNow; }
+	AKoftePerson* Person(int32 Resident) const; // sokakta ya da girilen dükkânda görünen gövdesi
+
+	// Komşu dükkâna giriş ve çıkış: ekran kararır, oda kurulur, aydınlanır
+	bool EnterStore(Kofte::EStore S);
+	void LeaveStore();
+	bool Passing() const { return PassStep != 0; }
+	float Veil() const { return VeilNow; }
 
 	void Notify(const FText& Text, FName Icon = "bilgi", int32 Tone = 0);
 	const TArray<FKofteToast>& GetToasts() const { return Toasts; }
@@ -86,6 +112,11 @@ private:
 	void OnZoom(const FInputActionValue& V);
 	void OnEvent(const Kofte::FEvent& E);
 	void Welcome();
+	void Pass(TFunction<void()> Do);
+	void TickPass(float Dt);
+	void TickTalk(float Dt);
+	void Say(const Kofte::FTalkReply& R, Kofte::ETalk What);
+	void ListOptions();
 	void GoHome();
 	void FreePointer(bool bFree);        // true: imleç görünür ve düğmelere basılabilir; false: fare kamerayı çevirir
 	UInputAction* Action(const TCHAR* Name, int32 Axes);
@@ -104,5 +135,9 @@ private:
 	int32 HideFrames = 0;
 	FString PhotoFile;                   // diske yazılması beklenen fotoğraf
 	int64 PhotoSize = -1;
+	FKofteChat ChatNow;
+	TFunction<void()> PassDo;
+	int32 PassStep = 0;                  // 0 yok, 1 kararıyor, 2 karanlık, 3 aydınlanıyor
+	float VeilNow = 0.0f;
 	float PhotoWait = 0.0f;
 };

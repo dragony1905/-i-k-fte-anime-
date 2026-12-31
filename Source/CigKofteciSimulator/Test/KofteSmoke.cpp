@@ -11,6 +11,7 @@
 #include "Player/KofteController.h"
 #include "World/KofteContact.h"
 #include "World/KofteDirector.h"
+#include "World/KofteInterior.h"
 #include "World/KofteParticles.h"
 #include "Audio/KofteAudio.h"
 #include "Audio/KofteSynth.h"
@@ -622,7 +623,10 @@ bool AKofteSmoke::RunMove()
 		const FVector At = Hero->GetActorLocation();
 		const bool bStuck = GetWorld()->OverlapBlockingTestByChannel(At + FVector(0, 0, 4), FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(20.0f, 78.0f), Q);
 		Check(TEXT("banktan_kalkar"), Hero->Stance() == EKofteStance::Free && !bStuck && Hero->GetCapsuleComponent()->GetCollisionEnabled() == ECollisionEnabled::QueryAndPhysics, FString::Printf(TEXT("oturmadan onceki yere %.0f cm, %s"), FVector::Dist2D(At, StoodAt), bStuck ? TEXT("bir seyin icinde") : TEXT("onu bos")));
-		// İki komşu öteki banka yürüsün
+		// İki komşu öteki banka yürüsün; yağmurda herkes evine kaçar, deneme kuru havada yapılır
+		S.Weather.Rain = 0.0f;
+		S.Weather.State = EWeather::Sunny;
+		S.Weather.HoursLeft = 6.0f;
 		const FNavGraph& G = FNavGraph::Get();
 		const int32 Bench = G.Find("bank_2");
 		Sitters.Reset();
@@ -910,7 +914,7 @@ bool AKofteSmoke::RunSide()
 		}
 		break;
 	}
-	case EKofteUse::Talk: bDone = PC->GetToasts().ContainsByPredicate([](const FKofteToast& T) { return T.Icon == "sohbet"; }); break;
+	case EKofteUse::Talk: bDone = PC->Mode() == EKofteMode::Talk && PC->Chat().Options.Num() >= 3; if (bDone) PC->Back(); break;
 	case EKofteUse::Sit:
 		if (!bSat && Hero->Stance() == EKofteStance::Seated) { bSat = true; SideBegan = Now; }
 		if (bSat && !bRising && Now - SideBegan > 1.6) { bRising = true; Tap(EKeys::W); } // yürümek isteyince kalkar
@@ -927,6 +931,214 @@ bool AKofteSmoke::RunSide()
 		SideTried.Reset();
 	}
 	return true;
+}
+
+// Mahalle yaşamı: konuşma ekranı gerçek tuşlarla kullanılır, komşu dükkânların hepsine girilip çıkılır
+bool AKofteSmoke::RunLife()
+{
+	AKofteController* PC = Cast<AKofteController>(GetWorld()->GetFirstPlayerController());
+	AKofteCharacter* Hero = PC ? PC->Hero() : nullptr;
+	AKofteInterior* In = AKofteInterior::Get(this);
+	const AKofteCrowd* Crowd = FindOne<AKofteCrowd>(GetWorld());
+	UKofteGameSubsystem* G = UKofteGameSubsystem::Get(this);
+	FGameSim& S = G->Sim();
+	if (Life > 11 || !Hero || !In || !Crowd) return false;
+	const double Now = GetWorld()->GetTimeSeconds();
+	auto Go = [&](int32 To) { Life = To; LifeAge = 0; };
+	auto Put = [&](const FVector& At, float Yaw) { Hero->StopGlide(); Hero->SetActorLocationAndRotation(At, FRotator(0, Yaw, 0), false, nullptr, ETeleportType::ResetPhysics); PC->SetControlRotation(FRotator(-10, Yaw, 0)); };
+	auto Offered = [&](EKofteUse Use) { return PC->Interaction()->Targets().IndexOfByPredicate([Use](const FKofteTarget& T) { return T.Use == Use; }); };
+	auto Pick = [&](ETalk T) { const int32 I = PC->Chat().Options.IndexOfByKey(T); if (I != INDEX_NONE) PC->TalkPick(I); return I != INDEX_NONE; };
+	if (++LifeAge == 1) LifeBegan = Now;
+	const double Age = Now - LifeBegan;
+	if (Life == 0) // kuru, aydınlık bir öğle öncesi; yanında duran bir komşu
+	{
+		if (LifeAge == 1)
+		{
+			PC->SetMode(EKofteMode::Play);
+			PC->SetViewTarget(Hero);
+			S.SetTimeFlow(1.0f, 1.0f);
+			for (int32 I = 0; I < 40000 && S.Clock.Hour() < 10.5f; ++I) { S.Tick(0.1f); S.Weather.Rain = 0.0f; }
+			G->Flush();
+			LifeId = -1;
+			Put(KofteUE::ToUE(FVec2(-1.5f, 4.1f), 0.98), 180.0f);
+			return true;
+		}
+		if (LifeId < 0)
+		{
+			for (FResident& R : S.Town.Residents)
+			{
+				if (R.State != EAgentState::Hidden || R.bGoingToPlayer || R.P.Chatty < 0.4f || R.Doing == EActivity::Work) continue;
+				LifeId = R.Id;
+				R.State = EAgentState::Standing;
+				R.Doing = EActivity::Stroll;
+				R.GoalNode = R.AtNode = FNavGraph::Get().Find("kapi_dukkan");
+				R.Timer = 900.0f;
+				R.Body.Stop();
+				R.Body.Pos = FVec2(-2.9f, 4.1f);
+				R.Body.Yaw = 90.0f;
+				break;
+			}
+			return true;
+		}
+		if (LifeAge < 14) return true;
+		const bool bOpen = PC->StartTalk(LifeId);
+		LifeSeen = FString::Printf(TEXT("%s: "), LifeId >= 0 ? *KofteUE::Str(S.Town.Residents[static_cast<size_t>(LifeId)].Name) : TEXT("kimse"));
+		if (!bOpen || PC->Mode() != EKofteMode::Talk) { Check(TEXT("sohbet_dostluk"), false, LifeSeen + TEXT("konusma acilmadi")); Go(3); return true; }
+		HeldMinute = S.Clock.Minute;
+		Go(1);
+		return true;
+	}
+	if (Life == 1) // selam (sayı tuşuyla), sohbet, soru, hediye, rica
+	{
+		if (LifeAge == 6) { const int32 I = PC->Chat().Options.IndexOfByKey(ETalk::Greet); if (I != INDEX_NONE) Tap(I == 0 ? EKeys::One : I == 1 ? EKeys::Two : EKeys::Three); }
+		if (LifeAge == 12) LifeSeen += FString::Printf(TEXT("selamdan sonra dostluk %.1f; "), S.Love(LifeId));
+		if (LifeAge == 24) { Shoot(TEXT("sohbet")); return true; }
+		if (LifeAge == 28) { Pick(ETalk::Chat); if (PC->Chat().EndsAt > 0.0) { LifeSeen += TEXT("sohbet kisa kesildi; "); } }
+		if (LifeAge == 32) { Pick(ETalk::Ask); LifeSeen += FString::Printf(TEXT("cevap '%s'; "), *PC->Chat().Line.ToString().Left(60)); S.Life.Bag[Idx(EGood::Daisy)] = 1; S.Life.Bag[Idx(EGood::Chocolate)] = 1; }
+		if (LifeAge == 34) { Pick(ETalk::Ask); }
+		if (LifeAge == 36) { LifeSeen += FString::Printf(TEXT("hediye oncesi %.1f; "), S.Love(LifeId)); Pick(ETalk::Gift); }
+		if (LifeAge == 46) { Shoot(TEXT("hediye_secimi")); return true; }
+		if (LifeAge == 50) PC->TalkPick(0);
+		if (LifeAge == 56) Pick(ETalk::OfferHelp);
+		if (LifeAge < 62) return true;
+		const float Love = S.Love(LifeId);
+		const int32 Left = S.Life.Bag[Idx(EGood::Daisy)] + S.Life.Bag[Idx(EGood::Chocolate)];
+		LifeSeen += FString::Printf(TEXT("sonunda %.1f (%s), %d rica, cantada %d hediye kaldi"), Love, *KofteUE::Str(BondTr(S.Bond(LifeId))), static_cast<int32>(S.Life.Favors.size()), Left);
+		Check(TEXT("sohbet_dostluk"), Love >= 10.0f && Left == 1 && S.Life.Favors.size() == 1, LifeSeen);
+		Check(TEXT("sohbette_saat_durur"), FMath::Abs(S.Clock.Minute - HeldMinute) < 0.6, FString::Printf(TEXT("%.2f dakika"), S.Clock.Minute - HeldMinute));
+		Pick(ETalk::Bye);
+		Go(2);
+		return true;
+	}
+	if (Life == 2) // vedalaşınca kendiliğinden kapanır
+	{
+		if (PC->Mode() == EKofteMode::Talk && Age < 8.0) return true;
+		Check(TEXT("sohbet_biter"), PC->Mode() == EKofteMode::Play, FString::Printf(TEXT("%.1f sn"), Age));
+		if (PC->Mode() != EKofteMode::Play) PC->SetMode(EKofteMode::Play);
+		Go(3);
+		return true;
+	}
+	FVector Door;
+	float Way = 0.0f;
+	if (Life == 3) // ramenci 11'de açılır: kapalıyken girilmez
+	{
+		AKofteInterior::Door(EStore::Ramen, Door, Way);
+		if (LifeAge < 12) { Put(FVector(Door.X, Door.Y, 98.0), Way); return true; }
+		if (LifeAge == 12) { TrySeen = PC->Interaction()->Best() ? PC->Interaction()->Best()->Title.ToString() + TEXT(" · ") + PC->Interaction()->Best()->Detail.ToString() : TEXT("oneri yok"); if (Offered(EKofteUse::EnterStore) == 0) Tap(EKeys::E); return true; }
+		if (LifeAge < 24) return true;
+		Check(TEXT("kapali_dukkan"), !S.IsStoreOpen(EStore::Ramen) && !In->Inside() && !PC->Passing() && TrySeen.Contains(TEXT("Kapal")), TrySeen);
+		S.Clock.Minute = 11.3 * 60.0;
+		LifeStore = 0;
+		LifeBad.Reset();
+		LifeSeen.Reset();
+		Go(4);
+		return true;
+	}
+	const EStore V = static_cast<EStore>(FMath::Min(LifeStore, static_cast<int32>(NumStores) - 1));
+	const FString Id = KofteUE::Str(Info(V).Id);
+	if (Life == 4) // kapının önünden tuşla içeri
+	{
+		if (LifeStore >= (bBrief ? 1 : static_cast<int32>(NumStores)))
+		{
+			Check(TEXT("dukkanlara_girilir"), LifeBad.Num() == 0, LifeBad.Num() ? FString::Join(LifeBad, TEXT("; ")) : LifeSeen);
+			Go(12);
+			return false;
+		}
+		if (!AKofteInterior::Door(V, Door, Way)) { LifeBad.Add(Id + TEXT(" kapisi yok")); ++LifeStore; Go(4); return true; }
+		if (LifeAge < 12) { Put(FVector(Door.X, Door.Y, 98.0), Way); return true; }
+		if (LifeAge == 12)
+		{
+			const int32 I = Offered(EKofteUse::EnterStore);
+			if (I != 0 && I != 1) { LifeBad.Add(Id + TEXT(" icin giris onerilmedi")); ++LifeStore; Go(4); return true; }
+			Tap(I == 0 ? EKeys::E : EKeys::R);
+			return true;
+		}
+		if ((!In->Inside() || PC->Passing()) && Age < 12.0) return true;
+		if (!In->Inside()) { LifeBad.Add(Id + TEXT(" kapisindan girilemedi")); ++LifeStore; Go(4); return true; }
+		Go(5);
+		return true;
+	}
+	if (Life == 5) // içerisi: oda, çalışan, ayakların yere basması
+	{
+		if (LifeAge < 26) return true;
+		const AKoftePerson* Who = In->Clerk();
+		const double Feet = Hero->GetActorLocation().Z - 82.0;
+		FCollisionQueryParams Q;
+		Q.AddIgnoredActor(Hero);
+		const bool bStuck = GetWorld()->OverlapBlockingTestByChannel(Hero->GetActorLocation() + FVector(0, 0, 4), FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(20.0f, 78.0f), Q);
+		if (!Who || Who->IsHidden() || FMath::Abs(Feet) > 6.0 || bStuck || In->Spots().Num() < 2 || !Hero->bInsideShop) LifeBad.Add(FString::Printf(TEXT("%s: calisan %d, ayak %.0f cm, %s, %d urun"), *Id, Who && !Who->IsHidden() ? 1 : 0, Feet, bStuck ? TEXT("sikismis") : TEXT("serbest"), In->Spots().Num()));
+		LifeSeen += FString::Printf(TEXT("%s: %d esya, %d urun, calisan %s, %d musteri; "), *Id, In->Pieces(), In->Spots().Num(), In->ClerkId() >= 0 ? TEXT("komsu") : TEXT("kendi"), In->Shoppers());
+		const FVector Mid = In->ExitAt();
+		ShootFrom(Mid + FVector(0, -18, 92), Mid + FVector(0, -360, -6), 88.0f, *FString::Printf(TEXT("ic_%s"), *Id));
+		Go(LifeStore == 0 ? 6 : 8);
+		return true;
+	}
+	if (Life == 6) // market: rafın önünden tuşla satın alma
+	{
+		if (LifeAge == 1) { PC->SetViewTarget(Hero); }
+		const FVector At = In->Spots()[1].At;
+		if (LifeAge < 12) { Put(FVector(At.X + 72.0, At.Y, 84.0), 180.0f); return true; }
+		if (LifeAge == 12)
+		{
+			const FKofteTarget* T = PC->Interaction()->Best();
+			TrySeen = T ? T->Title.ToString() : TEXT("oneri yok");
+			CashBefore = S.Cash;
+			StockBefore = S.Stock.Amount(EIngredient::Lettuce) + S.Stock.Amount(EIngredient::Parsley);
+			if (T && T->Use == EKofteUse::Buy) Tap(EKeys::E);
+			return true;
+		}
+		if (LifeAge == 20) { Shoot(TEXT("market_alisveris")); return true; }
+		if (LifeAge < 24) return true;
+		const double Got = S.Stock.Amount(EIngredient::Lettuce) + S.Stock.Amount(EIngredient::Parsley) - StockBefore;
+		Check(TEXT("satin_alma"), Got > 90.0 && S.Cash < CashBefore, FString::Printf(TEXT("%s; depoya %.0f g girdi, kasadan %lld yen cikti"), *TrySeen.Replace(TEXT("\u00A5"), TEXT("yen")), Got, static_cast<long long>(CashBefore - S.Cash)));
+		FPreparedItem Roll;
+		Roll.Kind = EItemKind::Wrap;
+		Roll.Grams[0] = 90.0f;
+		Roll.Evenness = Roll.Integrity = Roll.Freshness = 0.9f;
+		S.Tray.clear();
+		S.Tray.push_back(Roll);
+		Go(7);
+		return true;
+	}
+	if (Life == 7) // tezgâhtaki çalışana çiğ köfte satma, sonra onunla konuşma
+	{
+		if (LifeAge < 12) { Put(FVector(In->ClerkAt().X - 165.0, In->ClerkAt().Y, 84.0), 0.0f); return true; }
+		if (LifeAge == 12)
+		{
+			const FKofteTarget* T = PC->Interaction()->Best();
+			TrySeen = T ? T->Title.ToString() : TEXT("oneri yok");
+			CashBefore = S.Cash;
+			if (T && T->Use == EKofteUse::Sell) Tap(EKeys::E);
+			return true;
+		}
+		if (LifeAge == 20) { Shoot(TEXT("market_satis")); return true; }
+		if (LifeAge < 24) return true;
+		Check(TEXT("dukkana_satis"), S.Tray.empty() && S.Cash > CashBefore, FString::Printf(TEXT("%s; kasaya %lld yen girdi"), *TrySeen.Replace(TEXT("\u00A5"), TEXT("yen")), static_cast<long long>(S.Cash - CashBefore)));
+		S.Tray.clear();
+		Go(8);
+		return true;
+	}
+	if (Life == 8) // kapıdan sokağa
+	{
+		if (LifeAge == 1) PC->SetViewTarget(Hero);
+		if (LifeAge < 12) { Put(FVector(In->ExitAt().X, In->ExitAt().Y - 75.0, 84.0), 90.0f); return true; }
+		if (LifeAge == 12)
+		{
+			const int32 I = Offered(EKofteUse::LeaveStore);
+			if (I == 0 || I == 1) Tap(I == 0 ? EKeys::E : EKeys::R);
+			else { LifeBad.Add(Id + TEXT(": cikis onerilmedi")); In->Leave(Hero); }
+			return true;
+		}
+		if ((In->Inside() || PC->Passing()) && Age < 12.0) return true;
+		if (LifeAge < 30) return true;
+		AKofteInterior::Door(V, Door, Way);
+		const double Off = FVector::Dist2D(Hero->GetActorLocation(), Door);
+		if (In->Inside() || !AKofteStreet::InPlay(Hero->GetActorLocation()) || Off > 90.0) LifeBad.Add(FString::Printf(TEXT("%s: cikinca kapidan %.0f cm uzakta"), *Id, Off));
+		++LifeStore;
+		Go(4);
+		return true;
+	}
+	return false;
 }
 
 void AKofteSmoke::Tick(float Dt)
@@ -1037,14 +1249,19 @@ void AKofteSmoke::Tick(float Dt)
 		}
 		else if (K == 4) { if (RunTaps()) return; Next(6); }
 		else if (K == 5) { Shoot(TEXT("tezgah")); Next(4); }
-		else if (K == 6) { Click(AKofteKitchen::ESpot::Bottle, EIngredient::HotSauce); TapAge = 0; Next(1); }
+		else if (K == 6) // tezgâhın kendi saati elle ilerletilir: yavaş aygıtta bütün hareket tek kareye sığıyordu
+		{
+			AKofteKitchen* Desk = PC->Kitchen();
+			Click(AKofteKitchen::ESpot::Bottle, EIngredient::HotSauce);
+			Desk->SetActorTickEnabled(false);
+			for (int32 I = 0; I < 400 && Desk->IsTossing() && S.Wrap.GramsOf(EIngredient::HotSauce) <= 0.0f; ++I) Desk->Tick(0.02f);
+			TapAge = 1000;
+			Next(1);
+		}
 		else if (K == 7) // şişe eldeyken: ağzı lavaşın üstünde, damlalar düşüyor
 		{
 			AKofteKitchen* Desk = PC->Kitchen();
-			if (Desk->IsActorTickEnabled() && Desk->IsTossing() && S.Wrap.GramsOf(EIngredient::HotSauce) <= 0.0f && ++TapAge < 200) return;
-			// Bu makinede bir kare 0,3 sn sürer: an dondurulur ki el, hedefine yetişmiş hâliyle ölçülsün
-			if (Desk->IsActorTickEnabled()) { Desk->SetActorTickEnabled(false); TapAge = 1000; return; }
-			if (++TapAge < 1008) return;
+			if (++TapAge < 1008) return; // an donmuş dururken el, hedefine yetişir
 			const double Off = FVector::Dist(PC->Hero()->GetMesh()->GetSocketTransform("RightHand").TransformPosition(FVector(2.81, -6.21, -2.92)), Desk->BottleGrip());
 			Check(TEXT("sise_elde"), !Desk->BottleGrip().IsZero() && Off < 2.5, FString::Printf(TEXT("avucun ici ile sise arasi %.1f cm"), Off));
 			Shoot(TEXT("sos"));
@@ -1103,7 +1320,7 @@ void AKofteSmoke::Tick(float Dt)
 		}
 		else if (K == 17)
 		{
-			if (RunSide() || RunMove()) return;
+			if (RunSide() || RunMove() || RunLife()) return;
 			Director->Release();
 			PC->SetViewTarget(PC->GetPawn());
 			PC->SetControlRotation(AKofteGameMode::HomeTransform().Rotator());

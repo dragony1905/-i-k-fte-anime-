@@ -1,0 +1,22 @@
+{
+ "name": "SM_BreadShelf",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_BreadShelf.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_BreadShelf.glb",
+ "triangles": 7602,
+ "dimensions_m": [
+  1.8,
+  0.52,
+  1.59
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_WoodCounter",
+  "M_Lavash"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "fırın rafı 1.8x0.52x1.55: üç eğik sepet, ekmekler"
+}

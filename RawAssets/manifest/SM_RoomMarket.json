@@ -1,0 +1,27 @@
+{
+ "name": "SM_RoomMarket",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_RoomMarket.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_RoomMarket.glb",
+ "triangles": 1472,
+ "dimensions_m": [
+  6.64,
+  5.45,
+  2.97
+ ],
+ "materials": [
+  "M_TileFloor",
+  "M_Plaster",
+  "M_MetalPainted",
+  "M_Plastic",
+  "M_WoodDark",
+  "M_PaperGlow",
+  "M_Chrome",
+  "M_Emissive"
+ ],
+ "collisions": 6,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "Machi Mart'ın içi"
+}

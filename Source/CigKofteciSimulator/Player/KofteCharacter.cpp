@@ -5,6 +5,7 @@
 #include "Core/KofteGameSubsystem.h"
 #include "Core/KofteUserSettings.h"
 #include "People/KofteAnimInstance.h"
+#include "World/KofteInterior.h"
 #include "World/KofteShop.h"
 #include "World/KofteStreet.h"
 #include "Camera/CameraComponent.h"
@@ -302,7 +303,7 @@ void AKofteCharacter::Tick(float Dt)
 {
 	Super::Tick(Dt);
 	// Son güvenlik: görünmez duvarları bir şekilde aşan ya da haritadan düşen oyuncu, bastığı son sağlam yere döner
-	if (AKofteStreet::InPlay(GetActorLocation()))
+	if (AKofteStreet::InPlay(GetActorLocation()) || AKofteInterior::Contains(GetActorLocation()))
 	{
 		if ((SafeIn -= Dt) <= 0.0f && StanceNow == EKofteStance::Free && GlideLeft <= 0.0f && PetLeft <= 0.0f && !GetCharacterMovement()->IsFalling()) { SafeIn = 0.5f; Safe = GetActorLocation(); }
 	}
@@ -337,7 +338,7 @@ void AKofteCharacter::Tick(float Dt)
 		GetCharacterMovement()->SetMovementMode(MOVE_Walking);
 	}
 	bool bShopNow = false;
-	for (TActorIterator<AKofteShop> It(GetWorld()); It; ++It) bShopNow = It->IsInside(GetActorLocation());
+	for (TActorIterator<AKofteShop> It(GetWorld()); It; ++It) bShopNow = It->IsInside(GetActorLocation()) || AKofteInterior::Contains(GetActorLocation());
 	bInsideShop = bShopNow;
 	UKofteAudio* Audio = UKofteAudio::Get(this);
 	if (Audio) Audio->bInside = bInsideShop;

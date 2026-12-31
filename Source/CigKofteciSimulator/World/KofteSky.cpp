@@ -1,5 +1,6 @@
 #include "World/KofteSky.h"
 #include "Kofte/Atmosphere.h"
+#include "World/KofteInterior.h"
 #include "World/KofteShop.h"
 #include "Core/KofteAssets.h"
 #include "Core/KofteGameSubsystem.h"
@@ -264,6 +265,12 @@ void AKofteSky::Tick(float Dt)
 		M->SetScalarParameterValue("Vol", bLumen || !CVarBake.GetValueOnGameThread() ? 0.0f : 1.0f);    // önceden hesaplanmış gökyüzü açıklığı
 		M->SetScalarParameterValue("LampOn", bMobile ? FMath::Clamp((4.0f - S.AltitudeDeg) / 6.0f, 0.0f, 1.0f) : 0.0f); // telefonda gerçek lamba yerine hacim
 		M->SetVectorParameterValue("Room", Room);
+		if (const AKofteInterior* In = AKofteInterior::Get(this); In && In->Inside()) // komşu dükkân: lambaları hep yanar, pozlama değişse de aynı parlaklıkta görünür
+		{
+			FLinearColor Store = In->Glow() * (0.74f * FMath::Pow(2.0f, -Ev) * (bLumen ? 0.35f : 1.0f));
+			Store.A = Room.A;
+			M->SetVectorParameterValue("Store", Store);
+		}
 		M->SetVectorParameterValue("Zenith", Zenith);
 		M->SetVectorParameterValue("Horizon", Horizon);
 		M->SetVectorParameterValue("HdriW", HdriW);
@@ -290,7 +297,7 @@ void AKofteSky::Tick(float Dt)
 	// Kamera çatıların üstüne çıkınca (sinematik, fotoğraf modu) gölge haritası da daha uzağa uzanır; aradaki boşluk gidip gelmeyi önler
 	const bool bHigh = Eye.Z > (bReachHigh ? 650.0 : 850.0);
 	if (bHigh != bReachHigh) { bReachHigh = bHigh; Sun->SetDynamicShadowDistanceMovableLight(bHigh ? RoofReach : StreetReach); }
-	const bool bRaining = Rain > 0.03f;
+	const bool bRaining = Rain > 0.03f && !AKofteInterior::Contains(Eye);
 	if (RainDrops->IsVisible() != bRaining) RainDrops->SetVisibility(bRaining);
 	if (bRaining) RainDrops->SetWorldLocation(FVector(FMath::GridSnap(Eye.X, 300.0), FMath::GridSnap(Eye.Y, 300.0), Eye.Z));
 }

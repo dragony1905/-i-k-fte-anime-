@@ -1,0 +1,21 @@
+{
+ "name": "SM_ChocoBox",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_ChocoBox.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_ChocoBox.glb",
+ "triangles": 1630,
+ "dimensions_m": [
+  0.2,
+  0.198,
+  0.143
+ ],
+ "materials": [
+  "M_Paper",
+  "M_FoodWet"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "açık çikolata kutusu"
+}

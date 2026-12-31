@@ -1,0 +1,22 @@
+{
+ "name": "SM_CatFood",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_CatFood.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_CatFood.glb",
+ "triangles": 1020,
+ "dimensions_m": [
+  0.192,
+  0.107,
+  0.122
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Chrome",
+  "M_Plastic"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "kedi maması kutuları"
+}

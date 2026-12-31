@@ -1,0 +1,23 @@
+{
+ "name": "SM_RamenBar",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_RamenBar.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_RamenBar.glb",
+ "triangles": 1512,
+ "dimensions_m": [
+  3.86,
+  0.587,
+  1.279
+ ],
+ "materials": [
+  "M_WoodDark",
+  "M_WoodWarm",
+  "M_Ceramic",
+  "M_Chrome"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "ramen barı 3.8x0.56x1.06; üstünde çubukluk ve baharat; -Y müşteri tarafı"
+}

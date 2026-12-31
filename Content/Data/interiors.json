@@ -1,0 +1,1334 @@
+{
+ "surum": 1,
+ "birim": "metre; oda yerel koordinatı, y 0 kapı",
+ "size": [
+  6.4,
+  5.2,
+  2.75
+ ],
+ "enter": [
+  0,
+  1.0
+ ],
+ "rooms": {
+  "market": {
+   "shell": "SM_RoomMarket",
+   "light": [
+    1.02,
+    1.06,
+    1.05
+   ],
+   "items": [
+    {
+     "mesh": "SM_StoreCounter",
+     "at": [
+      2.15,
+      1.75,
+      0.0
+     ],
+     "yaw": -90,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_Register",
+     "at": [
+      2.12,
+      2.2,
+      0.95
+     ],
+     "yaw": 90,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_VegStand",
+     "at": [
+      -2.86,
+      1.8,
+      0.0
+     ],
+     "yaw": 90,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_DrinkFridge",
+     "at": [
+      -1.45,
+      4.86,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_DrinkFridge",
+     "at": [
+      -0.7,
+      4.86,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_Gondola",
+     "at": [
+      -1.05,
+      2.7,
+      0.0
+     ],
+     "yaw": 90,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_Gondola",
+     "at": [
+      0.55,
+      2.95,
+      0.0
+     ],
+     "yaw": 90,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_CrateBeer",
+     "at": [
+      0.95,
+      4.9,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_CrateBeer",
+     "at": [
+      0.95,
+      4.9,
+      0.315
+     ],
+     "yaw": 6,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_BoxCardboard",
+     "at": [
+      2.75,
+      4.75,
+      0.0
+     ],
+     "yaw": 12,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_WallClock",
+     "at": [
+      0.6,
+      5.17,
+      2.05
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_PotPlantA",
+     "at": [
+      2.8,
+      0.45,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_UmbrellaStand",
+     "at": [
+      1.35,
+      0.35,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    }
+   ],
+   "goods": [
+    {
+     "good": "marul",
+     "at": [
+      -2.86,
+      1.09,
+      0.8
+     ],
+     "yaw": 0,
+     "show": false,
+     "scale": 1.0
+    },
+    {
+     "good": "maydanoz",
+     "at": [
+      -2.86,
+      1.56,
+      0.8
+     ],
+     "yaw": 0,
+     "show": false,
+     "scale": 1.0
+    },
+    {
+     "good": "limon",
+     "at": [
+      -2.86,
+      2.04,
+      0.8
+     ],
+     "yaw": 0,
+     "show": false,
+     "scale": 1.0
+    },
+    {
+     "good": "tursu",
+     "at": [
+      -2.86,
+      2.51,
+      0.8
+     ],
+     "yaw": 0,
+     "show": false,
+     "scale": 1.0
+    },
+    {
+     "good": "su",
+     "at": [
+      -1.45,
+      4.7,
+      1.0
+     ],
+     "yaw": 0,
+     "show": false,
+     "scale": 1.0
+    },
+    {
+     "good": "ayran",
+     "at": [
+      -0.7,
+      4.7,
+      1.0
+     ],
+     "yaw": 0,
+     "show": false,
+     "scale": 1.0
+    },
+    {
+     "good": "mama",
+     "at": [
+      2.02,
+      1.12,
+      0.95
+     ],
+     "yaw": -90,
+     "show": true,
+     "scale": 1.0
+    },
+    {
+     "good": "cikolata",
+     "at": [
+      2.02,
+      1.45,
+      0.95
+     ],
+     "yaw": -90,
+     "show": true,
+     "scale": 1.0
+    }
+   ],
+   "clerk": {
+    "at": [
+     2.8,
+     1.8
+    ],
+    "yaw": -90
+   },
+   "guests": [
+    {
+     "at": [
+      -0.05,
+      3.35
+     ],
+     "yaw": 90
+    },
+    {
+     "at": [
+      -1.85,
+      3.35
+     ],
+     "yaw": 60
+    },
+    {
+     "at": [
+      1.35,
+      3.6
+     ],
+     "yaw": -90
+    }
+   ]
+  },
+  "firin": {
+   "shell": "SM_RoomBakery",
+   "light": [
+    1.12,
+    1.0,
+    0.84
+   ],
+   "items": [
+    {
+     "mesh": "SM_StoreCounter",
+     "at": [
+      0,
+      3.8,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_StoreCounter",
+     "at": [
+      2.85,
+      4.15,
+      0.0
+     ],
+     "yaw": -90,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_Register",
+     "at": [
+      -0.55,
+      3.82,
+      0.95
+     ],
+     "yaw": 180,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_BreadShelf",
+     "at": [
+      -2.92,
+      2.55,
+      0.0
+     ],
+     "yaw": 90,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_BreadShelf",
+     "at": [
+      2.92,
+      1.9,
+      0.0
+     ],
+     "yaw": -90,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_HoodVent",
+     "at": [
+      -1.9,
+      4.88,
+      2.72
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_FridgeUpright",
+     "at": [
+      -2.75,
+      4.82,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_Table2",
+     "at": [
+      -0.05,
+      2.05,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_WallClock",
+     "at": [
+      1.2,
+      5.13,
+      2.05
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_PotPlantB",
+     "at": [
+      -2.75,
+      0.5,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_PlateStack",
+     "at": [
+      0.62,
+      3.9,
+      0.95
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    }
+   ],
+   "goods": [
+    {
+     "good": "lavas",
+     "at": [
+      0.28,
+      3.68,
+      0.95
+     ],
+     "yaw": 10,
+     "show": true,
+     "scale": 1.0
+    },
+    {
+     "good": "melonpan",
+     "at": [
+      -0.22,
+      2.0,
+      0.745
+     ],
+     "yaw": 0,
+     "show": true,
+     "scale": 1.0
+    },
+    {
+     "good": "simit",
+     "at": [
+      0.16,
+      2.12,
+      0.745
+     ],
+     "yaw": 0,
+     "show": true,
+     "scale": 1.0
+    }
+   ],
+   "clerk": {
+    "at": [
+     -0.1,
+     4.55
+    ],
+    "yaw": 0
+   },
+   "guests": [
+    {
+     "at": [
+      -2.15,
+      1.75
+     ],
+     "yaw": -90
+    },
+    {
+     "at": [
+      2.15,
+      2.4
+     ],
+     "yaw": 90
+    }
+   ]
+  },
+  "cicek": {
+   "shell": "SM_RoomFlower",
+   "light": [
+    1.02,
+    1.04,
+    0.94
+   ],
+   "items": [
+    {
+     "mesh": "SM_FlowerBench",
+     "at": [
+      0.2,
+      4.05,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_Register",
+     "at": [
+      0.72,
+      4.05,
+      0.8
+     ],
+     "yaw": 180,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_FlowerStand",
+     "at": [
+      -2.42,
+      4.75,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_FlowerBucketA",
+     "at": [
+      -2.8,
+      1.1,
+      0.0
+     ],
+     "yaw": 90,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_FlowerBucketB",
+     "at": [
+      -2.8,
+      1.7,
+      0.0
+     ],
+     "yaw": 90,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_FlowerBucketC",
+     "at": [
+      -2.8,
+      2.28,
+      0.0
+     ],
+     "yaw": 90,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_FlowerBucketC",
+     "at": [
+      -2.25,
+      1.42,
+      0.0
+     ],
+     "yaw": 40,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_FlowerBucketA",
+     "at": [
+      2.78,
+      1.3,
+      0.0
+     ],
+     "yaw": -90,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_FlowerBucketB",
+     "at": [
+      2.78,
+      1.9,
+      0.0
+     ],
+     "yaw": -90,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_FlowerBucketA",
+     "at": [
+      2.16,
+      1.6,
+      0.0
+     ],
+     "yaw": -60,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_PotPlantA",
+     "at": [
+      2.75,
+      4.7,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_FlowerBucketC",
+     "at": [
+      2.8,
+      3.05,
+      0.0
+     ],
+     "yaw": -90,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_FlowerBucketB",
+     "at": [
+      2.8,
+      3.55,
+      0.0
+     ],
+     "yaw": -90,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_FlowerBucketA",
+     "at": [
+      -2.8,
+      3.05,
+      0.0
+     ],
+     "yaw": 90,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_FlowerBucketB",
+     "at": [
+      -2.8,
+      3.6,
+      0.0
+     ],
+     "yaw": 90,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_FlowerBucketC",
+     "at": [
+      -2.32,
+      3.35,
+      0.0
+     ],
+     "yaw": 60,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_FlowerBucketA",
+     "at": [
+      1.75,
+      4.8,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_PotPlantD",
+     "at": [
+      -0.55,
+      4.86,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_Table2",
+     "at": [
+      0,
+      2.35,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_PlantHanging",
+     "at": [
+      -1.3,
+      4.6,
+      2.05
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_PlantHanging",
+     "at": [
+      1.5,
+      4.7,
+      2.05
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    }
+   ],
+   "goods": [
+    {
+     "good": "buket",
+     "at": [
+      -0.17,
+      2.3,
+      0.745
+     ],
+     "yaw": 0,
+     "show": true,
+     "scale": 1.0
+    },
+    {
+     "good": "papatya",
+     "at": [
+      0.18,
+      2.4,
+      0.745
+     ],
+     "yaw": 0,
+     "show": true,
+     "scale": 1.0
+    },
+    {
+     "good": "vitrin_cicek",
+     "at": [
+      -2.42,
+      4.45,
+      0.8
+     ],
+     "yaw": 0,
+     "show": false,
+     "scale": 1.0
+    }
+   ],
+   "clerk": {
+    "at": [
+     0.2,
+     4.62
+    ],
+    "yaw": 0
+   },
+   "guests": [
+    {
+     "at": [
+      -1.75,
+      2.2
+     ],
+     "yaw": -90
+    },
+    {
+     "at": [
+      1.75,
+      2.55
+     ],
+     "yaw": 90
+    }
+   ]
+  },
+  "ramen": {
+   "shell": "SM_RoomRamen",
+   "light": [
+    1.14,
+    0.9,
+    0.66
+   ],
+   "items": [
+    {
+     "mesh": "SM_RamenBar",
+     "at": [
+      0.1,
+      3.15,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_RamenStove",
+     "at": [
+      0.2,
+      4.78,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_HoodVent",
+     "at": [
+      0.2,
+      4.85,
+      2.72
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_FridgeUpright",
+     "at": [
+      2.45,
+      4.8,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_StorageShelf",
+     "at": [
+      -2.2,
+      4.9,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_Stool",
+     "at": [
+      -1.3,
+      2.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.35
+    },
+    {
+     "mesh": "SM_Stool",
+     "at": [
+      -0.45,
+      2.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.35
+    },
+    {
+     "mesh": "SM_Stool",
+     "at": [
+      0.45,
+      2.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.35
+    },
+    {
+     "mesh": "SM_Stool",
+     "at": [
+      1.35,
+      2.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.35
+    },
+    {
+     "mesh": "SM_Table2",
+     "at": [
+      -2.45,
+      1.25,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_Chair",
+     "at": [
+      -2.45,
+      0.68,
+      0.0
+     ],
+     "yaw": 180,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_Chair",
+     "at": [
+      -2.45,
+      1.84,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_WallClock",
+     "at": [
+      -2.4,
+      5.13,
+      2.2
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_PotPlantB",
+     "at": [
+      2.75,
+      0.5,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    }
+   ],
+   "goods": [
+    {
+     "good": "ramen",
+     "at": [
+      -0.05,
+      3.08,
+      1.06
+     ],
+     "yaw": 0,
+     "show": true,
+     "scale": 1.0
+    },
+    {
+     "good": "ramen_paket",
+     "at": [
+      1.0,
+      3.12,
+      1.06
+     ],
+     "yaw": 8,
+     "show": true,
+     "scale": 1.0
+    }
+   ],
+   "clerk": {
+    "at": [
+     0.35,
+     3.95
+    ],
+    "yaw": 0
+   },
+   "guests": [
+    {
+     "at": [
+      -1.95,
+      2.35
+     ],
+     "yaw": 160
+    },
+    {
+     "at": [
+      1.95,
+      2.3
+     ],
+     "yaw": 200
+    }
+   ]
+  },
+  "elektrik": {
+   "shell": "SM_RoomElectric",
+   "light": [
+    1.1,
+    1.0,
+    0.84
+   ],
+   "items": [
+    {
+     "mesh": "SM_StoreCounter",
+     "at": [
+      2.15,
+      3.0,
+      0.0
+     ],
+     "yaw": -90,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_Register",
+     "at": [
+      2.12,
+      3.45,
+      0.95
+     ],
+     "yaw": 90,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_ElecShelf",
+     "at": [
+      -2.96,
+      1.55,
+      0.0
+     ],
+     "yaw": 90,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_ElecShelf",
+     "at": [
+      -2.96,
+      3.4,
+      0.0
+     ],
+     "yaw": 90,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_ElecShelf",
+     "at": [
+      -0.95,
+      4.96,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_ElecShelf",
+     "at": [
+      0.85,
+      4.96,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_Table2",
+     "at": [
+      -0.6,
+      2.35,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_Table2",
+     "at": [
+      0.35,
+      2.35,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_RadioOld",
+     "at": [
+      -0.6,
+      2.35,
+      0.745
+     ],
+     "yaw": 10,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_Flashlight",
+     "at": [
+      0.35,
+      2.35,
+      0.745
+     ],
+     "yaw": 20,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_BoxCardboard",
+     "at": [
+      2.75,
+      0.55,
+      0.0
+     ],
+     "yaw": -15,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_BoxCardboard",
+     "at": [
+      -1.9,
+      0.45,
+      0.0
+     ],
+     "yaw": 20,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_WallClock",
+     "at": [
+      2.3,
+      5.17,
+      2.05
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    }
+   ],
+   "goods": [
+    {
+     "good": "mozaik",
+     "at": [
+      -0.6,
+      2.35,
+      2.05
+     ],
+     "yaw": 0,
+     "show": true,
+     "scale": 1.0
+    },
+    {
+     "good": "fenerler",
+     "at": [
+      0.35,
+      2.35,
+      2.05
+     ],
+     "yaw": 0,
+     "show": true,
+     "scale": 0.8
+    },
+    {
+     "good": "sans_kedisi",
+     "at": [
+      2.02,
+      2.35,
+      0.95
+     ],
+     "yaw": -90,
+     "show": true,
+     "scale": 1.0
+    },
+    {
+     "good": "el_feneri",
+     "at": [
+      2.02,
+      2.72,
+      0.95
+     ],
+     "yaw": -90,
+     "show": true,
+     "scale": 1.0
+    }
+   ],
+   "clerk": {
+    "at": [
+     2.8,
+     3.05
+    ],
+    "yaw": -90
+   },
+   "guests": [
+    {
+     "at": [
+      -2.2,
+      2.4
+     ],
+     "yaw": -90
+    },
+    {
+     "at": [
+      0.0,
+      4.1
+     ],
+     "yaw": 180
+    }
+   ]
+  },
+  "camasir": {
+   "shell": "SM_RoomLaundry",
+   "light": [
+    0.98,
+    1.06,
+    1.12
+   ],
+   "items": [
+    {
+     "mesh": "SM_Washer",
+     "at": [
+      -2.8,
+      0.95,
+      0.0
+     ],
+     "yaw": 90,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_Washer",
+     "at": [
+      -2.8,
+      1.71,
+      0.0
+     ],
+     "yaw": 90,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_Washer",
+     "at": [
+      -2.8,
+      2.4699999999999998,
+      0.0
+     ],
+     "yaw": 90,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_Washer",
+     "at": [
+      -2.8,
+      3.2300000000000004,
+      0.0
+     ],
+     "yaw": 90,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_Washer",
+     "at": [
+      -2.8,
+      3.99,
+      0.0
+     ],
+     "yaw": 90,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_Washer",
+     "at": [
+      -1.6,
+      4.8,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_Washer",
+     "at": [
+      -0.8400000000000001,
+      4.8,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_Washer",
+     "at": [
+      -0.08000000000000007,
+      4.8,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_StoreCounter",
+     "at": [
+      2.15,
+      3.35,
+      0.0
+     ],
+     "yaw": -90,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_Register",
+     "at": [
+      2.12,
+      3.8,
+      0.95
+     ],
+     "yaw": 90,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_StaffBench",
+     "at": [
+      0.1,
+      2.75,
+      0.0
+     ],
+     "yaw": 90,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_VendingMachineA",
+     "at": [
+      2.4,
+      1.15,
+      0.0
+     ],
+     "yaw": -90,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_WallClock",
+     "at": [
+      1.6,
+      5.17,
+      2.05
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    },
+    {
+     "mesh": "SM_PotPlantC",
+     "at": [
+      2.75,
+      4.7,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    }
+   ],
+   "goods": [
+    {
+     "good": "onluk",
+     "at": [
+      -2.45,
+      2.47,
+      0.9
+     ],
+     "yaw": 0,
+     "show": false,
+     "scale": 1.0
+    },
+    {
+     "good": "ortu",
+     "at": [
+      2.05,
+      2.85,
+      0.95
+     ],
+     "yaw": -90,
+     "show": true,
+     "scale": 1.0
+    }
+   ],
+   "clerk": {
+    "at": [
+     2.8,
+     3.4
+    ],
+    "yaw": -90
+   },
+   "guests": [
+    {
+     "at": [
+      -1.95,
+      1.5
+     ],
+     "yaw": -90
+    },
+    {
+     "at": [
+      -0.8,
+      3.95
+     ],
+     "yaw": 180
+    }
+   ]
+  }
+ }
+}

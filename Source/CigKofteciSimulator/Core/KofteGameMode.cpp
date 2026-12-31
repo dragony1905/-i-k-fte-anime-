@@ -8,6 +8,7 @@
 #include "Test/KofteSmoke.h"
 #include "Misc/Paths.h"
 #include "World/KofteContact.h"
+#include "World/KofteInterior.h"
 #include "World/KofteParticles.h"
 #include "World/KofteShop.h"
 #include "World/KofteSky.h"
@@ -41,6 +42,7 @@ void AKofteGameMode::StartPlay()
 	W->SpawnActor<AKofteStreet>(StreetClass);
 	W->SpawnActor<AKofteShop>(ShopClass);
 	W->SpawnActor<AKofteCrowd>(CrowdClass);
+	W->SpawnActor<AKofteInterior>();
 	W->SpawnActor<AKofteContact>();
 	W->SpawnActor<AKofteParticles>();
 	if (UKofteGameSubsystem* G = UKofteGameSubsystem::Get(this)) G->OnEvent.AddUObject(this, &AKofteGameMode::Forward);

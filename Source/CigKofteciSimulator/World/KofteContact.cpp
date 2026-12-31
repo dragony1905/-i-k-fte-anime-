@@ -1,8 +1,10 @@
 #include "World/KofteContact.h"
 #include "Core/KofteAssets.h"
+#include "Core/KofteGameSubsystem.h"
 #include "People/KofteCrowd.h"
 #include "People/KoftePerson.h"
 #include "Player/KofteCharacter.h"
+#include "World/KofteInterior.h"
 #include "World/KofteSky.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Components/CapsuleComponent.h"
@@ -54,7 +56,7 @@ void AKofteContact::Person(const USkeletalMeshComponent* Body, double GroundZ, f
 	if (!Body || !Body->GetSkeletalMeshAsset() || !Body->IsVisible()) return;
 	const FVector Hips = Body->GetBoneLocation("Hips");
 	if (FVector::DistSquared(Hips, Eye) > FMath::Square(2800.0)) return;
-	const bool bShop = FMath::Abs(Hips.X) < 445.0 && Hips.Y < -575.0 && Hips.Y > -1430.0;
+	const bool bShop = AKofteInterior::Contains(Hips) || (FMath::Abs(Hips.X) < 445.0 && Hips.Y < -575.0 && Hips.Y > -1430.0);
 	const float K = bShop ? 1.0f : Open;
 	// Gövde: ayakta geniş ve soluk; otururken kalça sandalyenin üstündedir, leke yere daha dağınık düşer
 	const double High = Hips.Z - GroundZ;
@@ -96,6 +98,12 @@ void AKofteContact::Tick(float Dt)
 			Spot(C->GetComponentLocation() + FVector(0, 0, 1.0), static_cast<float>(C->GetComponentRotation().Yaw) + 90.0f, 52.0, 27.0, 0.60f * Open);
 		}
 		break;
+	}
+	if (const AKofteInterior* In = AKofteInterior::Get(this); In && In->Inside())
+	{
+		auto Add = [this](const AKoftePerson* P) { if (P && P->Key >= 0 && !P->IsHidden()) Person(P->BodyMesh(), P->GetActorLocation().Z - 80.0, P->GetActorRotation().Yaw); };
+		Add(In->Clerk());
+		if (const UKofteGameSubsystem* Game = UKofteGameSubsystem::Get(this); Game && Game->HasGame()) for (const int32 Id : Game->Sim().Shoppers(In->Store())) Add(In->Find(Id));
 	}
 	Shown = Where.Num();
 	while (Where.Num() < Limit) { Where.Add(FTransform(FQuat::Identity, FVector::ZeroVector, FVector::ZeroVector)); Darkness.Add(0.0f); }

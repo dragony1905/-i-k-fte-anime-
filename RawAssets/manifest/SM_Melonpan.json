@@ -1,0 +1,21 @@
+{
+ "name": "SM_Melonpan",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_Melonpan.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_Melonpan.glb",
+ "triangles": 2288,
+ "dimensions_m": [
+  0.33,
+  0.33,
+  0.162
+ ],
+ "materials": [
+  "M_WoodCounter",
+  "M_Lavash"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "sepette melonpan"
+}

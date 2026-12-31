@@ -10,6 +10,7 @@
 #include "Widgets/Layout/SWrapBox.h"
 #include "Widgets/SBoxPanel.h"
 #include "Widgets/Text/STextBlock.h"
+#include <algorithm>
 
 using namespace Kofte;
 namespace Ui = KofteUI;
@@ -519,6 +520,22 @@ TSharedRef<SWidget> SKoftePhone::Town()
 	int32 Known = 0, Regular = 0;
 	for (const FResident& R : S->Town.Residents) { Known += R.Awareness > 0.35f ? 1 : 0; Regular += R.bRegular ? 1 : 0; }
 	Box->AddSlot().AutoHeight().Padding(0, 8)[Ui::Text(FText::Format(INVTEXT("Mahallede {0} kişi yaşıyor. {1} kişi dükkânı tanıyor, {2} kişi müdavim."), KofteUE::Num(static_cast<int32>(S->Town.Residents.size())), KofteUE::Num(Known), KofteUE::Num(Regular)), 14, 0, EKofteInk::Text, 760)];
+	// Dostlar: en yakından başlayarak
+	std::vector<int32_t> Close;
+	for (const FResident& R : S->Town.Residents) if (S->Love(R.Id) >= 1.0f) Close.push_back(R.Id);
+	std::sort(Close.begin(), Close.end(), [S](int32_t A, int32_t B) { return S->Love(A) > S->Love(B); });
+	Box->AddSlot().AutoHeight().Padding(0, 6)[Ui::Text(Close.empty() ? INVTEXT("Henüz kimseyle tanışmadın. Sokakta birine yaklaşıp konuş.") : INVTEXT("Tanıdıkların"), 15, 1, EKofteInk::Dim)];
+	const TSharedRef<SWrapBox> Bonds = SNew(SWrapBox).UseAllottedSize(true).InnerSlotPadding(FVector2D(8, 8));
+	for (size_t I = 0; I < Close.size() && I < 24; ++I)
+	{
+		const int32 Id = Close[I];
+		Bonds->AddSlot()[Ui::Card(SNew(SVerticalBox)
+			+ SVerticalBox::Slot().AutoHeight()[Ui::Text(KofteUE::Txt(S->Town.Residents[static_cast<size_t>(Id)].Name), 13, 1)]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 3)[SNew(SKofteBar).Width(150).Height(6).Value(S->Love(Id) / 100.0f).Color_Lambda([]() { return Ui::Colors().Accent; })]
+			+ SVerticalBox::Slot().AutoHeight()[Ui::Text(Tr(BondTr(S->Bond(Id))), 12, 0, EKofteInk::Dim)], FMargin(12, 8), 14)];
+	}
+	Box->AddSlot().AutoHeight().Padding(0, 0, 0, 10)[Bonds];
+	Box->AddSlot().AutoHeight().Padding(0, 6)[Ui::Text(INVTEXT("Müdavimler"), 15, 1, EKofteInk::Dim)];
 	const TSharedRef<SWrapBox> Names = SNew(SWrapBox).UseAllottedSize(true).InnerSlotPadding(FVector2D(8, 8));
 	for (const FResident& R : S->Town.Residents) if (R.bRegular) Names->AddSlot()[Ui::Card(SNew(SHorizontalBox) + SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 6, 0)[Ui::Picture(FName("kalp_dolu"), 15, EKofteInk::Accent)] + SHorizontalBox::Slot().AutoWidth()[Ui::Text(KofteUE::Txt(R.Name), 13, 1)], FMargin(11, 7), 14)];
 	Box->AddSlot().AutoHeight()[Names];

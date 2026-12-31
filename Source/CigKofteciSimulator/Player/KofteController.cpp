@@ -4,16 +4,20 @@
 #include "Core/KofteGameSubsystem.h"
 #include "Core/KoftePhoto.h"
 #include "Core/KofteUserSettings.h"
+#include "People/KofteCrowd.h"
+#include "People/KoftePerson.h"
 #include "Player/KofteCharacter.h"
 #include "Player/KofteInteraction.h"
 #include "UI/SKofteRoot.h"
 #include "World/KofteDirector.h"
+#include "World/KofteInterior.h"
 #include "World/KofteShop.h"
 #include "World/KofteSky.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/LocalPlayer.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "HAL/PlatformMisc.h"
@@ -127,6 +131,7 @@ AKofteController::FTimeFlow AKofteController::TimeFlow(EKofteMode M, bool bDrink
 	switch (M)
 	{
 	case EKofteMode::Play: return bDrinkMenu ? FTimeFlow{true, 0.0f, 0.5f} : FTimeFlow{true, 1.0f, 1.0f};
+	case EKofteMode::Talk: return {true, 0.0f, 0.5f}; // konuşurken saat durur, sokak yaşar
 	case EKofteMode::Cook: return {true, 0.0f, 0.4f}; // saat durur, dükkân yaşamayı sürdürür, müşteri daha sabırlıdır
 	default: return {false, 0.0f, 0.0f};              // telefon, mola, menü, sinematik, fotoğraf, gün özeti: her şey durur
 	}
@@ -139,6 +144,7 @@ void AKofteController::SetMode(EKofteMode M)
 	ModeBefore = ModeNow;
 	ModeNow = M;
 	bDrinkMenu = false;
+	if (M != EKofteMode::Talk) { ChatNow.Id = -1; ChatNow.EndsAt = 0.0; }
 	UKofteGameSubsystem* G = Game();
 	if (G) G->SetRunning(TimeFlow(M, false).bRun);
 	if (UKofteAudio* A = UKofteAudio::Get(this)) A->SetMenu(M == EKofteMode::Menu);
@@ -196,6 +202,10 @@ bool AKofteController::PickDrink(int32 I)
 void AKofteController::GoHome()
 {
 	const FTransform T = AKofteGameMode::HomeTransform();
+	PassStep = 0;
+	VeilNow = 0.0f;
+	PassDo = nullptr;
+	if (AKofteInterior* In = AKofteInterior::Get(this)) In->Leave(nullptr);
 	if (AKofteCharacter* H = Hero())
 	{
 		H->Stand(); // otururken ana menüye dönülmüş olabilir
@@ -293,6 +303,7 @@ void AKofteController::Back()
 	{
 	case EKofteMode::Play: if (bDrinkMenu) SetDrinkMenu(false); else SetMode(EKofteMode::Pause); break;
 	case EKofteMode::Cook: case EKofteMode::Phone: SetMode(EKofteMode::Play); break;
+	case EKofteMode::Talk: if (ChatNow.bGifts) ListOptions(); else SetMode(EKofteMode::Play); break;
 	case EKofteMode::Pause: SetMode(ModeBefore == EKofteMode::Cook ? EKofteMode::Cook : EKofteMode::Play); break;
 	case EKofteMode::Summary: NextMorning(); break;
 	case EKofteMode::Cine: SkipCine(); break;
@@ -314,6 +325,7 @@ void AKofteController::ToggleCamera()
 
 void AKofteController::OnMove(const FInputActionValue& V)
 {
+	if (Passing()) return;
 	if (ModeNow == EKofteMode::Play && Hero()) Hero()->MoveInput(V.Get<FVector2D>());
 	else if (ModeNow == EKofteMode::Photo) Director->PhotoMove(V.Get<FVector2D>(), GetWorld()->GetDeltaSeconds());
 }
@@ -341,9 +353,9 @@ void AKofteController::TouchLook(FVector2D Pixels)
 }
 void AKofteController::OnJump() { if (ModeNow == EKofteMode::Cine) SkipCine(); else if (ModeNow == EKofteMode::Photo) TakePhoto(); else if (ModeNow == EKofteMode::Play && Hero()) Hero()->TryJump(); }
 void AKofteController::OnRun(const FInputActionValue& V) { if (Hero()) Hero()->SetSprint(V.Get<bool>()); }
-void AKofteController::OnUse() { Interact->SetHold(true); if (ModeNow == EKofteMode::Play) Interact->Use(0); }
+void AKofteController::OnUse() { Interact->SetHold(true); if (ModeNow == EKofteMode::Play && !Passing()) Interact->Use(0); }
 void AKofteController::OnUseEnd() { Interact->SetHold(false); }
-void AKofteController::OnPhone() { if (ModeNow == EKofteMode::Play) OpenPhone(PhoneTab); else if (ModeNow == EKofteMode::Phone) SetMode(EKofteMode::Play); }
+void AKofteController::OnPhone() { if (Passing()) return; if (ModeNow == EKofteMode::Play) OpenPhone(PhoneTab); else if (ModeNow == EKofteMode::Phone) SetMode(EKofteMode::Play); }
 void AKofteController::OnZoom(const FInputActionValue& V) { if (ModeNow == EKofteMode::Play && Hero()) Hero()->Zoom(-V.Get<float>()); else if (ModeNow == EKofteMode::Photo) Director->PhotoZoom(-V.Get<float>()); }
 
 void AKofteController::PlayerTick(float Dt)
@@ -369,7 +381,14 @@ void AKofteController::PlayerTick(float Dt)
 		PhotoSize = Size;
 	}
 	if (Hero() && !bTouch) Hero()->SetRunning(!bWalkOnly); // klavyede normal gidiş koşu; C yürümeye geçirir
-	if (ModeNow == EKofteMode::Play && !TouchAxis.IsNearlyZero(0.05) && Hero())
+	TickPass(Dt);
+	TickTalk(Dt);
+	if (const AKofteInterior* In = AKofteInterior::Get(this); In && In->Inside() && ModeNow == EKofteMode::Play && !Passing() && !Game()->Sim().IsStoreOpen(In->Store()))
+	{
+		Notify(FText::Format(INVTEXT("{0} kapanıyor, iyi akşamlar!"), KofteUE::Txt(Info(In->Store()).NameTr)), "kapi_kapali", 2);
+		LeaveStore();
+	}
+	if (ModeNow == EKofteMode::Play && !Passing() && !TouchAxis.IsNearlyZero(0.05) && Hero())
 	{
 		Hero()->SetRunning(TouchAxis.Size() > 0.92);
 		Hero()->MoveInput(TouchAxis);
@@ -458,7 +477,172 @@ void AKofteController::OnEvent(const Kofte::FEvent& E)
 	case EEvent::StaffJoined: Notify(FText::Format(INVTEXT("{0} ekibe katıldı"), T), "kisi_ekle", 1); break;
 	case EEvent::StaffQuit: Notify(FText::Format(INVTEXT("{0} işten ayrıldı"), T), "kisi", 3); break;
 	case EEvent::BranchOpened: Notify(FText::Format(INVTEXT("Yeni şube açıldı: {0}"), T), "sube", 1); break;
+	case EEvent::BondGrew: Notify(FText::Format(INVTEXT("{0} ile artık {1} oldunuz"), T, FText::FromString(KofteUE::Str(BondTr(static_cast<EBond>(E.B))).ToLower())), "kalp_dolu", 1); break;
+	case EEvent::FavorTaken: Notify(FText::Format(INVTEXT("Yeni rica · {0}"), T), "liste"); break;
+	case EEvent::FavorReady: Notify(FText::Format(INVTEXT("{0} adlı komşunun ricası tamam, haber ver"), T), "tamam", 1); break;
+	case EEvent::FavorDone: Notify(FText::Format(INVTEXT("Rica yerine geldi · {0} · +{1}"), T, KofteUE::YenText(E.Yen)), "kalp_dolu", 1); break;
+	case EEvent::FavorLost: Notify(FText::Format(INVTEXT("{0} ricasını bekledi, yetişmedi"), T), "uzgun", 2); break;
 	case EEvent::CashNegative: Notify(INVTEXT("Kasa eksiye düştü. Giderleri azalt ya da fiyatlara bak."), "cuzdan", 3); break;
 	default: break;
 	}
+}
+
+// ------------------------------------------------------------------ komşuyla konuşma
+AKoftePerson* AKofteController::Person(int32 Resident) const
+{
+	if (const AKofteInterior* In = AKofteInterior::Get(this)) if (AKoftePerson* P = In->Find(Resident)) return P;
+	for (TActorIterator<AKofteCrowd> It(GetWorld()); It; ++It) return It->Find(Resident);
+	return nullptr;
+}
+
+bool AKofteController::StartTalk(int32 Resident)
+{
+	FGameSim& S = Game()->Sim();
+	if (ModeNow != EKofteMode::Play || Passing() || !Hero() || Resident < 0 || Resident >= static_cast<int32>(S.Town.Residents.size()) || !Person(Resident)) return false;
+	const FResident& R = S.Town.Residents[static_cast<size_t>(Resident)];
+	S.Town.HoldTalk(Resident, KofteUE::FromUE(Hero()->GetActorLocation()), 3.0f);
+	SetMode(EKofteMode::Talk);
+	ChatNow = FKofteChat{Resident, ChatNow.Turn};
+	const AKofteInterior* In = AKofteInterior::Get(this);
+	const bool bStaff = In && In->Inside() && In->ClerkId() == Resident;
+	switch (S.Bond(Resident)) // ilk bakış: söz değil, hâli
+	{
+	case EBond::Stranger: ChatNow.Line = bStaff ? KofteUE::Txt(Info(In->Store()).HelloTr) : R.State == EAgentState::Sitting ? INVTEXT("(Başını kaldırıp sana baktı.)") : INVTEXT("(Durup merakla sana baktı.)"); break;
+	case EBond::Known: ChatNow.Line = INVTEXT("(Seni tanıdı, başıyla selam verdi.)"); break;
+	case EBond::Friend: ChatNow.Line = INVTEXT("(Seni görünce gülümsedi.)"); break;
+	default: ChatNow.Line = INVTEXT("(Seni görünce yüzü aydınlandı.)"); break;
+	}
+	ListOptions();
+	Hero()->GetCharacterMovement()->StopMovementImmediately();
+	return true;
+}
+
+void AKofteController::ListOptions()
+{
+	ChatNow.bGifts = false;
+	ChatNow.Options.Reset();
+	if (ChatNow.EndsAt <= 0.0) for (const ETalk T : Game()->Sim().TalkOptions(ChatNow.Id)) ChatNow.Options.Add(T);
+	++ChatNow.Turn;
+}
+
+// Söz, yüz ve beden birlikte: iki taraf da söylenene göre davranır
+void AKofteController::Say(const FTalkReply& R, ETalk What)
+{
+	AKoftePerson* P = Person(ChatNow.Id);
+	if (!R.Line.empty()) ChatNow.Line = KofteUE::Txt(R.Line);
+	ChatNow.Mood = R.Mood;
+	ChatNow.Gain = R.Love;
+	const float Long = FMath::Clamp(0.055f * static_cast<float>(ChatNow.Line.ToString().Len()), 1.2f, 5.0f);
+	if (AKofteCharacter* H = Hero())
+	{
+		H->Gesture(What == ETalk::Greet ? FName("Wave") : What == ETalk::Gift || What == ETalk::GiveFavor ? FName("Serve") : What == ETalk::Bye || What == ETalk::AskHelp ? FName("Bow") : FName("Talk1"));
+		H->Emote(What == ETalk::Greet || What == ETalk::Gift ? EKofteFace::HappyClosed : EKofteFace::Smile, 2.0f);
+		H->Speak(0.9f);
+	}
+	if (P)
+	{
+		static const EKofteFace Faces[] = {EKofteFace::Neutral, EKofteFace::Smile, EKofteFace::HappyClosed, EKofteFace::Sad, EKofteFace::Angry, EKofteFace::Surprised};
+		P->Emote(Faces[Idx(R.Mood)], Long + 1.0f);
+		P->Speak(Long);
+		P->OneShot(R.Mood == EMood::Happy ? FName("Happy") : R.Mood == EMood::Angry ? FName("Angry") : R.Mood == EMood::Shy ? FName("Bow") : What == ETalk::Greet ? FName("Wave") : What == ETalk::Bye ? FName("Bow") : ChatNow.Turn % 2 ? FName("Talk1") : FName("Talk2"));
+	}
+	if (UKofteAudio* A = UKofteAudio::Get(this))
+	{
+		const EArchetype T = Game()->Sim().Town.Residents[static_cast<size_t>(ChatNow.Id)].Type;
+		const bool bWoman = T == EArchetype::OfficeWoman || T == EArchetype::StudentGirl || T == EArchetype::Grandma || T == EArchetype::Mother;
+		A->Play(R.Mood == EMood::Angry ? (bWoman ? "S_VoiceAngryF" : "S_VoiceAngryM") : R.Mood == EMood::Happy ? (bWoman ? "S_VoiceHappyF" : "S_VoiceHappyM") : (bWoman ? "S_VoiceNeutralF" : "S_VoiceNeutralM"), 0.6f);
+	}
+	if (R.bEnds) ChatNow.EndsAt = GetWorld()->GetTimeSeconds() + FMath::Clamp(Long, 1.4f, 3.2f);
+	Game()->Flush();
+	ListOptions();
+}
+
+void AKofteController::TalkPick(int32 Choice)
+{
+	if (ModeNow != EKofteMode::Talk || ChatNow.Id < 0 || Choice < 0) return;
+	if (ChatNow.EndsAt > 0.0) { SetMode(EKofteMode::Play); return; }
+	FGameSim& S = Game()->Sim();
+	if (ChatNow.bGifts)
+	{
+		if (!ChatNow.Gifts.IsValidIndex(Choice)) { ListOptions(); return; }
+		Say(S.Talk(ChatNow.Id, ETalk::Gift, ChatNow.Gifts[Choice]), ETalk::Gift);
+		return;
+	}
+	if (!ChatNow.Options.IsValidIndex(Choice)) return;
+	const ETalk What = ChatNow.Options[Choice];
+	if (What == ETalk::Gift)
+	{
+		ChatNow.Gifts.Reset();
+		for (size_t G = 0; G < NumGoods; ++G) if (S.Life.Bag[G] > 0 && Info(static_cast<EGood>(G)).Kind == EGoodKind::Gift) ChatNow.Gifts.Add(static_cast<EGood>(G));
+		ChatNow.bGifts = true;
+		++ChatNow.Turn;
+		return;
+	}
+	Say(S.Talk(ChatNow.Id, What), What);
+}
+
+void AKofteController::TickTalk(float Dt)
+{
+	if (ModeNow != EKofteMode::Talk || !Hero()) return;
+	FGameSim& S = Game()->Sim();
+	const AKoftePerson* P = Person(ChatNow.Id);
+	if (!P || (ChatNow.EndsAt > 0.0 && GetWorld()->GetTimeSeconds() > ChatNow.EndsAt)) { SetMode(EKofteMode::Play); return; }
+	S.Town.HoldTalk(ChatNow.Id, KofteUE::FromUE(Hero()->GetActorLocation()), 1.5f);
+	// İkisi birbirine döner, kamera omuz üstüne geçer
+	const FVector Way = P->GetActorLocation() - Hero()->GetActorLocation();
+	const float Yaw = static_cast<float>(Way.Rotation().Yaw);
+	Hero()->SetActorRotation(FMath::RInterpTo(Hero()->GetActorRotation(), FRotator(0, Yaw, 0), Dt, 7.0f));
+	Hero()->LookAtPoint(P->HeadLocation() - FVector(0, 0, 22), 0.5f);
+	SetControlRotation(FMath::RInterpTo(GetControlRotation(), FRotator(-7, Yaw + (Hero()->IsFirstPerson() ? 0.0f : 24.0f), 0), Dt, 4.0f));
+	static const FKey Pick[9][2] = {{EKeys::One, EKeys::Gamepad_DPad_Left}, {EKeys::Two, EKeys::Gamepad_DPad_Up}, {EKeys::Three, EKeys::Gamepad_DPad_Right}, {EKeys::Four, EKeys::Gamepad_DPad_Down}, {EKeys::Five, EKeys::Gamepad_LeftShoulder},
+		{EKeys::Six, EKeys::Gamepad_RightShoulder}, {EKeys::Seven, EKeys::Gamepad_LeftTrigger}, {EKeys::Eight, EKeys::Gamepad_RightTrigger}, {EKeys::Nine, EKeys::Gamepad_LeftThumbstick}};
+	for (int32 I = 0; I < 9 && ModeNow == EKofteMode::Talk; ++I) if (WasInputKeyJustPressed(Pick[I][0]) || WasInputKeyJustPressed(Pick[I][1])) { TalkPick(I); break; }
+}
+
+// ------------------------------------------------------------------ komşu dükkânlar
+void AKofteController::Pass(TFunction<void()> Do)
+{
+	PassDo = MoveTemp(Do);
+	PassStep = 1;
+	if (Hero()) Hero()->GetCharacterMovement()->StopMovementImmediately();
+}
+
+void AKofteController::TickPass(float Dt)
+{
+	if (PassStep == 0) return;
+	if (PassStep == 1)
+	{
+		VeilNow = FMath::Min(1.0f, VeilNow + Dt / 0.22f);
+		if (VeilNow >= 1.0f) { if (TFunction<void()> Do = MoveTemp(PassDo)) Do(); PassStep = 2; }
+	}
+	else if (PassStep == 2) PassStep = 3; // kamera yeni yerinde bir kare çizilsin
+	else if ((VeilNow = FMath::Max(0.0f, VeilNow - FMath::Min(Dt, 0.05f) / 0.35f)) <= 0.0f) PassStep = 0;
+}
+
+bool AKofteController::EnterStore(EStore S)
+{
+	AKofteInterior* In = AKofteInterior::Get(this);
+	if (!In || In->Inside() || Passing() || ModeNow != EKofteMode::Play) return false;
+	if (!Game()->Sim().IsStoreOpen(S))
+	{
+		Notify(FText::Format(INVTEXT("{0} kapalı · {1}"), KofteUE::Txt(Info(S).NameTr), AKofteInterior::Hours(S)), "kapi_kapali", 2);
+		return false;
+	}
+	if (UKofteAudio* A = UKofteAudio::Get(this)) { A->Play("S_DoorSlideOpen", 0.8f); }
+	Pass([this, In, S]()
+	{
+		if (!In->Enter(S, Hero())) return;
+		if (UKofteAudio* A = UKofteAudio::Get(this)) A->Play("S_DoorChime", 0.7f);
+		if (AKoftePerson* C = In->Clerk()) { C->Speak(2.0f); C->Emote(EKofteFace::Smile, 4.0f); C->OneShot("Bow"); }
+		Notify(FText::Format(INVTEXT("{0}: “{1}”"), KofteUE::Txt(Info(S).NameTr), KofteUE::Txt(Info(S).HelloTr)), "dukkan");
+	});
+	return true;
+}
+
+void AKofteController::LeaveStore()
+{
+	AKofteInterior* In = AKofteInterior::Get(this);
+	if (!In || !In->Inside() || Passing()) return;
+	if (UKofteAudio* A = UKofteAudio::Get(this)) A->Play("S_DoorSlideOpen", 0.8f);
+	Pass([this, In]() { In->Leave(Hero()); });
 }

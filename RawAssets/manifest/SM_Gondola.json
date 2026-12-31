@@ -1,0 +1,24 @@
+{
+ "name": "SM_Gondola",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_Gondola.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_Gondola.glb",
+ "triangles": 7332,
+ "dimensions_m": [
+  1.73,
+  0.56,
+  1.38
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Plastic",
+  "M_Paper",
+  "M_Chrome",
+  "M_Ceramic"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "iki yüzlü market rafı 1.7x0.56x1.35, dolu"
+}

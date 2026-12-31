@@ -1,6 +1,7 @@
 #include "World/KofteParticles.h"
 #include "Core/KofteAssets.h"
 #include "Core/KofteGameSubsystem.h"
+#include "World/KofteInterior.h"
 #include "World/KofteShop.h"
 #include "World/KofteSky.h"
 #include "Camera/PlayerCameraManager.h"
@@ -106,7 +107,7 @@ void AKofteParticles::Tick(float Dt)
 	float Rain = 0.0f, Wind = 0.25f;
 	int32 Month = 4;
 	AKofteSky::Weather(this, Rain, Wind, Month);
-	const bool bIndoor = Shop && Shop->IsInside(Eye);
+	const bool bStore = AKofteInterior::Contains(Eye), bIndoor = bStore || (Shop && Shop->IsInside(Eye));
 
 	// Ocaktaki çaydanlık: ışıklar yanıyorsa demdedir
 	if (Shop && Shop->LightsOn())
@@ -140,7 +141,7 @@ void AKofteParticles::Tick(float Dt)
 		M->Tone = bBloom ? FMath::FRandRange(0.0f, 0.45f) : FMath::FRandRange(0.6f, 1.0f);
 	}
 	// Yağmur damlası yere çarpınca açılan halka
-	if (Rain > 0.05f) for (int32 N = Due(SplashDebt, 90.0f * Rain, Dt); N > 0; --N)
+	if (Rain > 0.05f && !bStore) for (int32 N = Due(SplashDebt, 90.0f * Rain, Dt); N > 0; --N)
 	{
 		const FVector Ahead = Eye + Look.GetUnitAxis(EAxis::X).GetSafeNormal2D() * 330.0 + FVector(FMath::FRandRange(-420.0, 420.0), FMath::FRandRange(-420.0, 420.0), 0.0);
 		FVector At;

@@ -158,6 +158,7 @@ public:
 	// --- komşu dükkânlar
 	bool IsStoreOpen(EStore S) const;
 	int32_t Clerk(EStore S) const;                               // tezgâhta çalışan komşu; yoksa -1
+	std::vector<int32_t> Shoppers(EStore S) const;               // o an içeride alışveriş eden komşular
 	FYen GoodPrice(EGood G) const;                               // dost çalışan yüzde on indirim yapar
 	ECommand Buy(EGood G);
 	ECommand SellTo(EStore S, size_t TrayIndex, FYen* OutYen = nullptr);

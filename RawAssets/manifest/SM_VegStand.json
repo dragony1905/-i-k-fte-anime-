@@ -1,0 +1,25 @@
+{
+ "name": "SM_VegStand",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_VegStand.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_VegStand.glb",
+ "triangles": 4794,
+ "dimensions_m": [
+  1.9,
+  0.62,
+  0.92
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_Lettuce",
+  "M_Parsley",
+  "M_LemonSkin",
+  "M_Pickle",
+  "M_Gold"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "manav tezgâhı 1.9x0.62x0.86: marul, maydanoz, limon, turşu kavanozları; soldan sağa"
+}

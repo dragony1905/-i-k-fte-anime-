@@ -1,0 +1,22 @@
+{
+ "name": "SM_SimitStack",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_SimitStack.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_SimitStack.glb",
+ "triangles": 3392,
+ "dimensions_m": [
+  0.18,
+  0.18,
+  0.31
+ ],
+ "materials": [
+  "M_WoodCounter",
+  "M_Lavash",
+  "M_Food"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "çubukta simitler"
+}
