@@ -28,7 +28,7 @@ boyuta göre. Şehri büyütmeden önce haritanın bölgelere ayrılıp uzaktaki
 | 8 | Oturma ve kalkma | komşular banktan 40-65 cm uzakta, havada oturuyordu | tamam: herkes gerçek oturağa oturur, kalkınca oturmadan önceki boş yere döner |
 | 9 | Kedi sevme | hareket geneldi, el kediye değmiyordu | tamam: çömelip sırtını okşar (avuç en yakın 2,3 cm), kedi gözünü kapatıp sürtünür |
 | 10 | Çarpışma | harita sınırı ve komşu kapıları kapalıydı | tamam: çarpışma kutuları modellerle karşılaştırıldı, kamera 56 bakışta duvara girmedi. Dükkânın kendi kapısı bilerek çarpışmasız |
-| **3** | **Yeni hazırlama tezgâhı** | malzeme alttaki düğmelerden seçiliyordu | sınanıyor: kaba dokun, 1/2/3 dokunuş az/orta/çok |
+| **3** | **Yeni hazırlama tezgâhı** | malzeme alttaki düğmelerden seçiliyordu | tamam: malzemenin kabına, şişesine, lavaşa ve kâğıda doğrudan dokunulur; 1/2/3 dokunuş az/orta/çok |
 | **4** | **İnsanlar ve dükkânlar** | | |
 | 11 | Yoğunluk ve doğma | kişiler kapı ve harita ucundan çıkıyor | denetlenecek |
 | 12 | İletişim | tek "Konuş" seçeneği | yapılacak |
@@ -62,6 +62,21 @@ boyuta göre. Şehri büyütmeden önce haritanın bölgelere ayrılıp uzaktaki
 - **Performans:** gündüz caddesi 784, gece 876, dükkân içi 567 çizim çağrısı; 1. aşamayla aynı düzeyde.
 - **Eksik kalan:** gerçek telefonda deneme (depar düğmesi, kumaş). Kumaş, bez benzetimi değil gölgelendiricide yay hesabıdır:
   telefonda ucuzdur ama kumaş bacağa çarpıp kıvrılmaz. Yalnızca oyuncunun kıyafeti savrulur, komşularınki sabittir.
+
+## 3. aşamanın sonucu (31 Aralık 2026)
+
+- **Değişen dosyalar:** `Wrap.h/.cpp` (miktar basamakları), `Catalog.cpp`; `KofteKitchen` (kaplar, el, uçan tutamlar, kamera);
+  `KofteAnimInstance` (kavrama); `SKofteCook`, `KofteStyle` (kap etiketleri); `KofteController` (tuşlar); `kitchen.py`, `shop_layout.py`
+  (mısır cipsi kabı, kapların sırası); testler.
+- **Derleme:** Unreal editöründe ve telefon çizicisinde temiz.
+- **Testler:** çekirdekte 85 testin 85'i; oyunun içinde 62 denetimin 62'si; 32 görüntüde bozuk renk yok.
+- **Yolda kalan ve düzeltilen denetimler:** art arda dokununca 1 g fazla ekleniyordu; şişe akarken el şişede değildi; sabah boş sokakta
+  sohbet denemesi yanlışlıkla kalıyordu.
+- **Kalite bağı:** istenen basamak tam puan alır; eksik, fazla ya da istenmeyen malzeme puanı düşürür, fazlası maliyeti artırır.
+  Her şeyi "çok" konan mega dürüm sarılırken yırtılır.
+- **Performans:** dükkân içi 576, gündüz caddesi 818 çizim çağrısı; önceki aşamayla aynı düzeyde.
+- **Eksik kalan:** gerçek telefonda dokunma denemesi. Paketleme, katlama ve sarma alttaki küçük çubukta duruyor. Kaptaki yığın
+  aldıkça azalmaz.
 
 ## Kurallar
 

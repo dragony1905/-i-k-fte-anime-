@@ -202,6 +202,8 @@ animasyon; Blender 5.3 ile kaydedildi, dokuları `RawAssets/Characters/Textures`
 | Etkileşim | `E` | ekrandaki düğme |
 | Öteki seçenek | `R` | ekrandaki ikinci düğme |
 | Dolaptan içecek | `1` `2` `3` `4` ya da fare | ekrandaki düğmeler |
+| Tezgâhta malzeme | kabına tıkla ya da `1`-`7`; bir basış az, iki orta, üç çok | kabına dokun |
+| Tezgâhta katla / sar | `8` / `9` | alttaki düğmeler |
 | Zıpla | `Boşluk` | ekrandaki düğme |
 | Telefon | `Tab` | telefon simgesi |
 | Kamera | `V` | kamera simgesi |

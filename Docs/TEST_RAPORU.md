@@ -6,11 +6,11 @@ Son güncelleme: 31 Aralık 2026. Aşağıdaki her satır gerçekten çalıştı
 
 | Ne sınandı | Nerede | Sonuç |
 |---|---|---|
-| Oyun kuralları (çekirdek) | GitHub Actions: clang, gcc ve bellek/tanımsız davranış denetimi | **84 test, 440.431 denetim, 0 hata** |
+| Oyun kuralları (çekirdek) | GitHub Actions: clang, gcc ve bellek/tanımsız davranış denetimi | **85 test, 441.392 denetim, 0 hata** |
 | 30 günlük denge benzetimi | GitHub Actions ve sohbet makinesi | acemi, orta ve usta oyuncuda dükkân ayakta kalıyor (tablo altta) |
-| Varlık bütünlüğü | GitHub Actions | 211 model, 13 karakter, 41 animasyon, 387 doku, 81 ses; eksik ya da bozuk dosya yok |
+| Varlık bütünlüğü | GitHub Actions | 212 model, 13 karakter, 41 animasyon, 387 doku, 81 ses; eksik ya da bozuk dosya yok |
 | Unreal 5.9 editörüne içe aktarma | GitHub Actions, gerçek editör | **856 varlık, 0 hata** |
-| Oyunun kendisi, telefon çizicisi | GitHub Actions, ekran kartsız (Mesa lavapipe) | **56 denetimin 56'sı geçti**, 31 görüntüde bozuk piksel yok |
+| Oyunun kendisi, telefon çizicisi | GitHub Actions, ekran kartsız (Mesa lavapipe) | **62 denetimin 62'si geçti**, 32 görüntüde bozuk piksel yok |
 | Android paketi (yayındaki APK) | Android 14 sanal telefon, ARM çevirisiyle | açılıyor, dokunma çalışıyor; oyun kendi testinde tam bir iş gününü oynadı: **32 denetimin 32'si geçti** |
 | Tarayıcı paketi | Linux ve gerçek Windows (`BASLAT.bat`), Chrome | ikisinde de açılıyor; kısa testin 9 denetimi geçti, bozuk piksel yok |
 | Tarayıcıda elle oynama | Chrome; fare, klavye ve dokunma | dükkân açma, sipariş, içecek, sarma, paketleme, teslim ve ödeme döngüsü tamamlandı (+780 ¥, %79 memnuniyet); yoğurma, tedarikçiye sipariş ve fotoğraf modu denendi. Bulunan hatalar altta, hepsi düzeltildi |
