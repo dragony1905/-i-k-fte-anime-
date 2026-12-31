@@ -875,6 +875,7 @@ bool AKofteSmoke::RunSide()
 		else if (const FKoftePoint* P = Shop->GetLayout().Point(TEXT("sink"))) { Goal = P->Target; Away = (P->Stand - P->Target).GetSafeNormal2D(); Gap = FVector::Dist2D(P->Stand, P->Target); Z = P->Stand.Z + 84.0; }
 		const FVector At(Goal.X + Away.X * Gap, Goal.Y + Away.Y * Gap, Z);
 		const FRotator To(0, (-Away).Rotation().Yaw, 0);
+		if (Hero->Stance() == EKofteStance::Free) Hero->StopGlide(); // sandalyeden kalkarken süren kayma, kondurulan yeri bozmasın
 		Hero->SetActorLocationAndRotation(At, To, false, nullptr, ETeleportType::TeleportPhysics);
 		PC->SetControlRotation(FRotator(-12, To.Yaw, 0));
 		if (SideAge < 12) return true;
