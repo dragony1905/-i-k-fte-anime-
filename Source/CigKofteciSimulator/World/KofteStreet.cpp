@@ -1,6 +1,7 @@
 #include "World/KofteStreet.h"
 #include "Core/KofteAssets.h"
 #include "Core/KofteGameSubsystem.h"
+#include "Kofte/Districts.h"
 #include "Kofte/Scatter.h"
 #include "Components/AudioComponent.h"
 #include "Components/BoxComponent.h"
@@ -71,45 +72,38 @@ void AKofteStreet::Tick(float Dt)
 }
 
 // ------------------------------------------------------------------ harita sınırı
-// Gezilebilen alan (plan, metre): iki sokak ve aralar; kuzeyde tel örgüye, istasyonda bilet salonunun önüne kadar
-static const Kofte::FRect Playable[2] = {{-45.3f, -15.4f, 45.3f, 34.35f}, {-41.8f, 34.0f, -26.2f, 37.3f}};
-
+// Gezilebilen alan ve kenarları bölge listesinden gelir (Kofte/Districts.h)
 bool AKofteStreet::InPlay(const FVector& World)
 {
 	const Kofte::FVec2 P = KofteUE::FromUE(World);
-	return World.Z > -150.0 && World.Z < 2500.0 && (Playable[0].Has(P, 0.25f) || Playable[1].Has(P, 0.25f));
+	return World.Z > -150.0 && World.Z < 2500.0 && Kofte::FCityMap::Get().Walkable(P, 0.25f);
 }
 
 // Görünmez duvarlar: yalnızca oyuncuyu durdurur, kamerayı ve bakışı kesmez
 void AKofteStreet::BuildEdges()
 {
-	auto Wall = [this](float X0, float Y0, float X1, float Y1)
+	constexpr float Thick = 1.2f, High = 40.0f;
+	const Kofte::FCityMap& City = Kofte::FCityMap::Get();
+	for (const Kofte::FEdge& E : City.Edges())
 	{
-		constexpr float Thick = 0.6f, High = 40.0f;
+		// Dışa dönük köşede duvarlar birbirine taşar ki aralık kalmasın; içe dönük köşede taşan uç geçidi daraltırdı
+		const Kofte::FVec2 Along(E.A.Y == E.B.Y ? 1.0f : 0.0f, E.A.Y == E.B.Y ? 0.0f : 1.0f);
+		auto Grow = [&](Kofte::FVec2 End, float Way) { return City.Walkable(End + Along * (0.05f * Way) + E.Out * 0.05f) ? End : End + Along * (Thick * Way); };
+		const Kofte::FVec2 A = Grow(E.A, -1.0f), B2 = Grow(E.B, 1.0f), Mid = (A + B2) * 0.5f + E.Out * (Thick * 0.5f);
+		const float Long = FMath::Abs(B2.X - A.X) + FMath::Abs(B2.Y - A.Y);
 		UBoxComponent* B = NewObject<UBoxComponent>(this);
 		B->SetupAttachment(RootComponent);
 		B->SetMobility(EComponentMobility::Movable);
-		B->InitBoxExtent(FVector((FMath::Abs(X1 - X0) + 2.0f * Thick) * 50.0f, (FMath::Abs(Y1 - Y0) + 2.0f * Thick) * 50.0f, High * 50.0f));
+		B->InitBoxExtent(FVector((Along.X > 0.0f ? Long : Thick) * 50.0f, (Along.X > 0.0f ? Thick : Long) * 50.0f, High * 50.0f));
 		B->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
 		B->SetCollisionObjectType(ECC_WorldDynamic);
 		B->SetCollisionResponseToAllChannels(ECR_Ignore);
 		B->SetCollisionResponseToChannel(ECC_Pawn, ECR_Block);
 		B->SetCanEverAffectNavigation(false);
 		B->RegisterComponent();
-		B->SetWorldLocation(KofteUE::ToUE(Kofte::FVec2((X0 + X1) * 0.5f, (Y0 + Y1) * 0.5f), High * 0.5 - 3.0));
+		B->SetWorldLocation(KofteUE::ToUE(Mid, High * 0.5 - 3.0));
 		Edges.Add(B);
-	};
-	constexpr float T = 0.6f; // duvarın iç yüzü alanın sınırına denk gelir
-	const Kofte::FRect& A = Playable[0];
-	const Kofte::FRect& S = Playable[1];
-	Wall(A.X0 - T, A.Y0, A.X0 - T, A.Y1);
-	Wall(A.X1 + T, A.Y0, A.X1 + T, A.Y1);
-	Wall(A.X0, A.Y0 - T, A.X1, A.Y0 - T);
-	Wall(A.X0, A.Y1 + T, S.X0 - T, A.Y1 + T);
-	Wall(S.X1 + T, A.Y1 + T, A.X1, A.Y1 + T);
-	Wall(S.X0 - T, A.Y1 + T, S.X0 - T, S.Y1);
-	Wall(S.X1 + T, A.Y1 + T, S.X1 + T, S.Y1);
-	Wall(S.X0, S.Y1 + T, S.X1, S.Y1 + T);
+	}
 }
 
 // ------------------------------------------------------------------ sokak serpintisi (Kofte/Scatter.h)
