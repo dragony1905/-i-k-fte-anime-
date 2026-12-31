@@ -43,7 +43,7 @@ tıkla, Mac ve Linux'ta `python3 sunucu.py` çalıştır; oyun Chrome ya da Edge
 |---|---|---|---|
 | [Android APK](https://github.com/dragony1905/-i-k-fte-anime-/releases/download/gelisim/CigKofteci-android-arm64.apk) | **4** | 238 MB | aynı kaynak kod oyun içi testte 69/69; sanal telefon denemesi sürüyor |
 | [Tarayıcı](https://github.com/dragony1905/-i-k-fte-anime-/releases/download/gelisim/CigKofteci-web.zip) | **4** | 182 MB | Linux ve Windows tarayıcısında 14/14 |
-| [Windows](https://github.com/dragony1905/-i-k-fte-anime-/releases/download/gelisim/CigKofteci-Windows.zip) | **4** | 338 MB | gerçek Windows'ta 62/62; 26 test görüntüsünün birinde kamera ahşap direğin arkasında kaldı, düzeltilecek |
+| [Windows](https://github.com/dragony1905/-i-k-fte-anime-/releases/download/gelisim/CigKofteci-Windows.zip) | **4** | 338 MB | gerçek Windows'ta 62/62; 26 test görüntüsünün 25'i temiz, birinde testin fotoğraf kamerası bir direğin arkasında kaldı |
 
 Sayılar ve bilinen eksikler [test raporunda](Docs/TEST_RAPORU.md), sıradakiler [yol haritasında](Docs/YOL_HARITASI.md).
 
