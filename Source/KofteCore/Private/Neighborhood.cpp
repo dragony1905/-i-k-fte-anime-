@@ -322,6 +322,41 @@ void FNeighborhood::StartDay(const FGameClock& Clock, FRng& Rng)
 	Train.NextMinute = std::ceil(Clock.Minute / 20.0) * 20.0 + 7.0;
 }
 
+// ---------------------------------------------------------------- kapılar
+namespace
+{
+struct FDoor { const char* Node; FVec2 At, In; }; // neighborhood_plan.json: parsellerin kapıları; In içeri doğru
+constexpr FDoor Doors[] = {
+	{"kapi_market", {-32.5f, 5.8f}, {0, 1}}, {"kapi_camasir", {-14.4f, 5.7f}, {0, 1}}, {"kapi_cicek", {-8.2f, 5.7f}, {0, 1}}, {"kapi_ramen", {14.2f, 5.7f}, {0, 1}},
+	{"kapi_heights", {25.7f, 6.4f}, {0, 1}}, {"kapi_evc", {39.75f, 6.2f}, {0, 1}}, {"kapi_evd", {-40.5f, -5.9f}, {0, -1}}, {"kapi_izakaya", {-31.25f, -5.7f}, {0, -1}},
+	{"kapi_klinik", {-21.75f, -5.9f}, {0, -1}}, {"kapi_elektrik", {-12.0f, -5.7f}, {0, -1}}, {"kapi_maison", {1.0f, -6.4f}, {0, -1}}, {"kapi_firin", {13.75f, -5.7f}, {0, -1}},
+	{"kapi_eve", {23.5f, -6.0f}, {0, -1}}, {"kapi_evf", {34.5f, -6.0f}, {0, -1}}, {"kapi_eva", {-27.5f, 21.5f}, {-1, 0}}, {"kapi_machiya", {-13.25f, 27.0f}, {0, -1}}, {"kapi_evb", {-4.25f, 27.0f}, {0, -1}}};
+constexpr float DoorDepth = 1.3f; // cephe 0,3 m içeridedir: bu kadar yürüyen, duvarın arkasında kalır
+bool IsIndoor(EActivity A)
+{
+	return A == EActivity::Home || A == EActivity::Work || A == EActivity::Market || A == EActivity::Laundry || A == EActivity::Flower || A == EActivity::Bakery || A == EActivity::EatOut;
+}
+} // namespace
+
+bool FNeighborhood::DoorInside(int32_t Node, FVec2& Out)
+{
+	if (Node < 0) return false;
+	const std::string Id = FNavGraph::Get().Node(Node).Id;
+	for (const FDoor& D : Doors) if (Id == D.Node) { Out = D.At + D.In * DoorDepth; return true; }
+	return false;
+}
+
+bool FNeighborhood::InDoorway(FVec2 Pos)
+{
+	for (const FDoor& D : Doors)
+	{
+		const FVec2 V = Pos - D.At;
+		const float In = V.X * D.In.X + V.Y * D.In.Y, Side = std::abs(V.X * D.In.Y - V.Y * D.In.X);
+		if (In > -0.15f && In < DoorDepth + 0.3f && Side < 1.4f) return true;
+	}
+	return false;
+}
+
 void FNeighborhood::SendTo(FResident& R, int32_t Node, EActivity What, float StayMinutes, const FGameClock& Clock)
 {
 	const FNavGraph& G = FNavGraph::Get();
@@ -337,7 +372,16 @@ void FNeighborhood::SendTo(FResident& R, int32_t Node, EActivity What, float Sta
 		const float L = std::max(0.01f, Dir.Len());
 		Pts.push_back(A + FVec2(-Dir.Y / L, Dir.X / L) * R.Lane);
 	}
-	if (R.State == EAgentState::Hidden) R.Body.Pos = Pts.empty() ? G.Node(R.AtNode).At : Pts.front();
+	// Binadaysa kapının içinden çıkar, bina içine gidiyorsa kapıdan girer: kimse sokağın ortasında belirmez ya da yok olmaz
+	FVec2 Inside;
+	if (R.State == EAgentState::Hidden)
+	{
+		const bool bDoor = DoorInside(R.AtNode, Inside);
+		R.Body.Pos = bDoor ? Inside : Pts.empty() ? G.Node(R.AtNode).At : Pts.front();
+		if (Pts.empty()) Pts.push_back(G.Node(R.AtNode).At);
+		if (bDoor) Pts.front() = G.Node(R.AtNode).At; // eşikten düz çıkar, şeridine sonra geçer
+	}
+	if (IsIndoor(What) && DoorInside(Node, Inside)) { if (!Pts.empty()) Pts.back() = G.Node(Node).At; Pts.push_back(Inside); }
 	R.GoalNode = Node;
 	R.Doing = What;
 	R.Timer = StayMinutes / std::max(0.01f, Clock.MinutesPerSecond);
@@ -415,10 +459,12 @@ void FNeighborhood::Arrive(FResident& R, const FGameClock& Clock)
 	}
 }
 
-void FNeighborhood::Update(float Dt, const FGameClock& Clock, float FootTraffic, FRng& Rng,
+void FNeighborhood::Update(float Dt, const FGameClock& Clock, float FootTraffic, bool bRain, FRng& Rng,
 	std::vector<int32_t>& OutHungry, std::vector<int32_t>& OutAtDoor, bool& bOutTrainArriving)
 {
 	const float Now = static_cast<float>(Clock.Minute);
+	constexpr int32_t Crowded = 28; // sokak bu kadar doluyken gezmeye çıkan bekler: kalabalık güne yayılır
+	int32_t Outside = VisibleCount();
 	for (FResident& R : Residents)
 	{
 		R.ChatCooldown = std::max(0.0f, R.ChatCooldown - Dt);
@@ -431,6 +477,8 @@ void FNeighborhood::Update(float Dt, const FGameClock& Clock, float FootTraffic,
 			continue;
 		}
 		R.Timer = std::max(0.0f, R.Timer - Dt);
+		// Yağmur bastırınca parkta, sokakta oyalanan toparlanıp evine döner
+		if (bRain && !R.bGoingToPlayer && R.State != EAgentState::Hidden && (R.Doing == EActivity::Park || R.Doing == EActivity::Play || R.Doing == EActivity::Stroll) && Rng.Chance(0.15f * Dt)) { SendTo(R, R.Home, EActivity::Home, 0.0f, Clock); continue; }
 		if (R.bGoingToPlayer) continue; // kapıda bekliyor; kararı oyun verir
 		if (R.PlanPos >= static_cast<int32_t>(R.Plan.size())) continue;
 		const FPlanItem Item = R.Plan[static_cast<size_t>(R.PlanPos)];
@@ -443,9 +491,11 @@ void FNeighborhood::Update(float Dt, const FGameClock& Clock, float FootTraffic,
 			continue;
 		}
 		if (R.Timer > 0.0f && R.Doing != EActivity::Home) continue; // önce işini bitir
+		if (Outside >= Crowded && R.State == EAgentState::Hidden && Item.What != EActivity::Work && Item.What != EActivity::Home && Now - Item.Minute < 90.0f) continue;
 		++R.PlanPos;
 		const bool bOptional = Item.What == EActivity::Park || Item.What == EActivity::Play || Item.What == EActivity::Stroll || Item.What == EActivity::Shrine;
 		if (bOptional && !Rng.Chance(FootTraffic)) continue; // yağmurda parka gidilmez
+		if (R.State == EAgentState::Hidden) ++Outside;
 		SendTo(R, Item.Node, Item.What, Item.Stay, Clock);
 	}
 	UpdateChats(Dt, Rng);

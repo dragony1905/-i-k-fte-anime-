@@ -84,6 +84,7 @@ enum class EEvent : uint8_t
 	DeliveryArrived, DeliveryLate, StockLow, StockSpoiled,
 	WeatherChanged, LampsOn, LampsOff, TrainArriving,
 	QuestCompleted, LevelUp, RivalCampaign, StaffJoined, StaffQuit, BranchOpened, CashNegative,
+	BondGrew, FavorTaken, FavorReady, FavorDone, FavorLost,
 	Count
 };
 struct FEvent

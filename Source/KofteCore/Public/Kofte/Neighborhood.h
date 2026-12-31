@@ -38,6 +38,7 @@ struct KOFTECORE_API FWalker
 	bool IsMoving() const { return At < static_cast<int32_t>(Path.size()); }
 	void Go(std::vector<FVec2> InPath) { Path = std::move(InPath); At = 0; }
 	void Stop() { Path.clear(); At = 0; }
+	FVec2 Goal() const { return Path.empty() ? Pos : Path.back(); }
 	bool Step(float Dt);    // hedefe bu adımda vardıysa true
 	void Face(FVec2 Target, float Dt);
 	template <class Ar> void Serialize(Ar& A) { A & Pos & Yaw & Speed & Path & At; }
@@ -124,7 +125,7 @@ public:
 	void Generate(FRng& Rng);
 	void StartDay(const FGameClock& Clock, FRng& Rng);
 	// Dt gerçek saniye. "Yemeğe çıkma" zamanı gelen sakinler OutHungry'ye, oyuncunun kapısına varanlar OutAtDoor'a yazılır.
-	void Update(float Dt, const FGameClock& Clock, float FootTraffic, FRng& Rng,
+	void Update(float Dt, const FGameClock& Clock, float FootTraffic, bool bRain, FRng& Rng,
 		std::vector<int32_t>& OutHungry, std::vector<int32_t>& OutAtDoor, bool& bOutTrainArriving);
 	void SendTo(FResident& R, int32_t Node, EActivity What, float StayMinutes, const FGameClock& Clock);
 	void SendToPlayerShop(FResident& R, int32_t Group, const FGameClock& Clock);
@@ -132,6 +133,9 @@ public:
 	static const std::vector<FBenchSeat>& BenchSeats();
 	static const FBenchSeat* SeatAt(FVec2 Pos);
 	bool IsSeatTaken(const FBenchSeat& S, int32_t But = -1) const;
+	// Kapının içi: buradan çıkılır, buraya girilir; yoksa false (istasyon ve harita kenarı)
+	static bool DoorInside(int32_t Node, FVec2& Out);
+	static bool InDoorway(FVec2 Pos);         // kapı eşiğinin gerisinde, binanın içinde
 	void HoldCat(size_t Index, float Seconds); // sevilirken yerinden kalkıp gitmesin
 	void LeaveShop(FResident& R, const FGameClock& Clock); // dükkândan çıkınca rutine döner
 	int32_t VisibleCount() const;

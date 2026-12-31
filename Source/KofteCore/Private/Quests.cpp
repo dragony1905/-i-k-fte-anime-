@@ -22,6 +22,10 @@ constexpr FQuestInfo Quests[] = {
 	{"yuz_durum", "Yüz dürüm", "100 dürüm sar", 100, 15000, 250, 2},
 	{"kulup", "Müdavimler kulübü", "15 müdavimin olsun", 15, 30000, 400, 6},
 	{"sube", "İkinci şube", "Yeni bir şube aç", 1, 60000, 600, 13},
+	{"tanisma", "Komşu komşunun külüne muhtaç", "5 komşuyla tanış", 5, 3000, 60, 0},
+	{"iyi_komsu", "İyi komşu", "3 komşu ricasını yerine getir", 3, 6000, 110, 17},
+	{"can_dostu", "Can dostu", "Bir komşuyla dost ol", 1, 9000, 160, 17},
+	{"esnaf", "Esnaf turu", "4 ayrı komşu dükkândan alışveriş yap", 4, 5000, 90, 0},
 };
 constexpr int32_t Count = static_cast<int32_t>(sizeof(Quests) / sizeof(Quests[0]));
 } // namespace
@@ -50,6 +54,10 @@ int32_t FGameSim::QuestProgress(int32_t I) const
 	case 13: return static_cast<int32_t>(Reputation.Score() * 10.0f + 0.01f);
 	case 14: return Stats.Wraps;
 	case 16: return static_cast<int32_t>(Branches.size());
+	case 17: return Life.Met;
+	case 18: return Life.FavorsDone;
+	case 19: { int32_t N = 0; for (const FBondState& B : Life.Bonds) N += B.Love >= 70.0f ? 1 : 0; return N; }
+	case 20: { int32_t N = 0; for (int32_t B : Life.Bought) N += B > 0 ? 1 : 0; return N; }
 	default: return 0;
 	}
 }

@@ -1,13 +1,14 @@
 #pragma once
 #include "Kofte/Economy.h"
 #include "Kofte/Inventory.h"
+#include "Kofte/Life.h"
 #include "Kofte/Neighborhood.h"
 #include "Kofte/SaveArchive.h"
 #include "Kofte/Wrap.h"
 
 namespace Kofte
 {
-constexpr uint32_t SaveVersion = 2; // 2: cipsli tabak, jelibon, suşi
+constexpr uint32_t SaveVersion = 3; // 2: cipsli tabak, jelibon, suşi; 3: dostluk, ricalar, komşu dükkânlar
 
 enum class EVisitState : uint8_t { Entering, Reading, Queuing, Ordering, Waiting, Eating, WantsToPay, Leaving, Done };
 
@@ -146,6 +147,24 @@ public:
 	static int32_t XpForLevel(int32_t Level);
 	int32_t QuestProgress(int32_t I) const;
 
+	// --- komşular (Life.cpp)
+	EBond Bond(int32_t Resident) const;
+	float Love(int32_t Resident) const { return static_cast<size_t>(Resident) < Life.Bonds.size() ? Life.Bonds[static_cast<size_t>(Resident)].Love : 0.0f; }
+	std::vector<ETalk> TalkOptions(int32_t Resident) const;      // şu an anlamlı olan seçenekler
+	FTalkReply Talk(int32_t Resident, ETalk What, EGood Gift = EGood::Count);
+	bool CanFinish(const FFavor& F) const;                       // istenen elinde mi
+	std::string FavorText(const FFavor& F) const;
+	void PetCat(int32_t Cat);                                    // sevilen kedi, onu soran komşunun ricasını yerine getirir
+	// --- komşu dükkânlar
+	bool IsStoreOpen(EStore S) const;
+	int32_t Clerk(EStore S) const;                               // tezgâhta çalışan komşu; yoksa -1
+	FYen GoodPrice(EGood G) const;                               // dost çalışan yüzde on indirim yapar
+	ECommand Buy(EGood G);
+	ECommand SellTo(EStore S, size_t TrayIndex, FYen* OutYen = nullptr);
+	FYen OfferFor(EStore S, const FPreparedItem& Item) const;    // o dükkânın bu ürüne vereceği para; 0: almaz
+	bool IsFed() const { return TotalMinutes() < Life.FedUntil; }
+	bool FeedCat(int32_t Cat);
+
 	// --- kayıt
 	std::vector<uint8_t> Save() const;
 	static bool Load(const std::vector<uint8_t>& Data, FGameSim& Out, std::string* Error = nullptr);
@@ -176,6 +195,7 @@ public:
 	FDayBook Today;
 	std::vector<FDayBook> History;
 	FStats Stats;
+	FLife Life;
 	FYen Cash = 120000;
 	static constexpr FYen RentPerDay = 6500;
 	static constexpr FYen CreditLimit = 20000; // tedarikçi, kasa bu kadar eksiye düşene dek veresiye verir
@@ -190,6 +210,9 @@ private:
 	void UpdateStaff(float Dt);
 	void UpdateDeliveries();
 	void UpdateQuests();
+	FBondState& BondOf(int32_t Resident);
+	void AddLove(int32_t Resident, float Amount, FTalkReply& Out);
+	bool MakeFavor(FResident& R, FTalkReply& Out);
 	void DecideMeal(FResident& R);
 	void InviteNeighbor();
 	void EnterShop(FResident& R);

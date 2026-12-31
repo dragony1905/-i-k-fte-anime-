@@ -50,6 +50,16 @@ void FGameSim::StartDay()
 	OpenHours = 0.0f;
 	bLampState = Clock.LampsOn();
 	Town.StartDay(Clock, Rng);
+	Life.Bonds.resize(Town.Residents.size());
+	Life.SoldToday.fill(0);
+	for (size_t I = 0; I < Life.Favors.size();)
+	{
+		if (Life.Favors[I].LastDay >= Clock.Day) { ++I; continue; }
+		const int32_t Who = Life.Favors[I].From; // söz tutulmadı
+		Life.Bonds[static_cast<size_t>(Who)].Love = std::max(0.0f, Life.Bonds[static_cast<size_t>(Who)].Love - 4.0f);
+		Emit(EEvent::FavorLost, Who, 0, 0, Town.Residents[static_cast<size_t>(Who)].Name);
+		Life.Favors.erase(Life.Favors.begin() + static_cast<std::ptrdiff_t>(I));
+	}
 	for (FRival& R : Rivals) { R.GuestsYesterday = R.GuestsToday; R.GuestsToday = 0; }
 	if (Shop.Has(ECampaign::Flyer)) for (FResident& R : Town.Residents) if (Rng.Chance(0.6f)) R.Awareness = Clamp01(R.Awareness + Rng.Range(0.04f, 0.14f));
 	if (Shop.Has(ECampaign::SocialMedia))
@@ -187,7 +197,7 @@ void FGameSim::Step(float Dt)
 
 	std::vector<int32_t> Hungry, AtDoor;
 	bool bTrain = false;
-	Town.Update(Dt, Clock, Weather.FootTraffic(), Rng, Hungry, AtDoor, bTrain);
+	Town.Update(Dt, Clock, Weather.FootTraffic(), Weather.Rain > 0.2f, Rng, Hungry, AtDoor, bTrain);
 	if (bTrain) Emit(EEvent::TrainArriving);
 	for (int32_t Id : Hungry) DecideMeal(Town.Residents[static_cast<size_t>(Id)]);
 	for (int32_t Id : AtDoor) EnterShop(Town.Residents[static_cast<size_t>(Id)]);
@@ -251,6 +261,7 @@ void FGameSim::DecideMeal(FResident& R)
 		if (Shop.Has(ECampaign::StudentDiscount) && IsStudent(R.Type)) Ratio *= 0.85f;
 		float U = 0.80f;
 		U += R.Visits > 0 ? 2.0f * (R.Affinity - 55.0f) / 45.0f : 2.2f * (Reputation.Norm() - 0.5f);
+		U += 0.9f * Love(R.Id) / 100.0f; // dostunun dükkânını tercih eder
 		U += (R.bRegular ? 0.8f : 0.0f) + 0.5f * AmbianceNorm() + (Shop.Has(ECampaign::TastingDay) ? 0.6f : 0.0f);
 		U -= 2.4f * (0.4f + R.P.PriceSense) * (Ratio - 1.0f);
 		U -= R.LastVisitDay == Clock.Day ? 3.0f : R.LastVisitDay == Clock.Day - 1 && !R.bRegular ? 0.5f : 0.0f;
@@ -1000,7 +1011,7 @@ float FGameSim::AmbianceNorm() const
 	float T = 0.0f, J = 0.0f, C = 0.0f;
 	for (size_t I = 0; I < NumDecor; ++I) if (Shop.Decor[I]) { const FDecorInfo& D = Info(static_cast<EDecor>(I)); T += D.Turkish; J += D.Japanese; C += D.Cozy; }
 	// İki kültür dengeliyse etki büyür
-	const float Points = 0.5f * (T + J) + 0.7f * C + 0.6f * std::min(T, J) + (Shop.Upgrade(EUpgrade::Speaker) > 0 ? 8.0f : 0.0f);
+	const float Points = 0.5f * (T + J) + 0.7f * C + 0.6f * std::min(T, J) + (Shop.Upgrade(EUpgrade::Speaker) > 0 ? 8.0f : 0.0f) + (Life.FlowersUntil >= Clock.Day ? 6.0f : 0.0f);
 	return 0.18f + 0.82f * (1.0f - std::exp(-Points / 34.0f));
 }
 
@@ -1164,6 +1175,8 @@ template <class Ar> void FGameSim::SerializeAll(Ar& A)
 	for (size_t I = 0; I < Done.size(); ++I) QuestDone[I] = Done[I] != 0;
 	QuestDone.resize(static_cast<size_t>(NumQuests()), false); // yeni sürümde görev eklenirse
 	A & Today & History & Stats & Cash;
+	if (A.GetVersion() >= 3) A & Life;
+	Life.Bonds.resize(Town.Residents.size());
 	A & PhaseV & Accumulator & OpenedHour & OpenHours & NextVisitId & NextGroupId & CookMass & CookFresh & CookQuality & CookCost & bLampState;
 }
 

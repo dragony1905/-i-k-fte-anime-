@@ -1,0 +1,202 @@
+#include "Kofte/GameSim.h"
+#include "Test.h"
+
+using namespace Kofte;
+
+// Kimse sokağın ortasında belirmez: ilk görüldüğü ve son görüldüğü yer bir kapının içi, istasyon ya da dükkânımızdır
+TEST(yasam, kapidan_cikar_kapidan_girer)
+{
+	const FNavGraph& G = FNavGraph::Get();
+	int Born = 0, Gone = 0, Bad = 0, Peak = 0;
+	double Sum = 0.0;
+	int Ticks = 0;
+	for (uint64_t Seed : {2u, 9u, 31u})
+	{
+		FGameSim S(Seed);
+		S.Clock.Day = 2;
+		std::vector<EAgentState> Was;
+		std::vector<FVec2> At;
+		for (const FResident& R : S.Town.Residents) { Was.push_back(R.State); At.push_back(R.Body.Pos); }
+		while (S.Clock.Hour() < 23.5f)
+		{
+			S.Tick(0.1f);
+			for (const FResident& R : S.Town.Residents)
+			{
+				const size_t I = static_cast<size_t>(R.Id);
+				const bool bOk = FNeighborhood::InDoorway(R.Body.Pos) || (R.Body.Pos - G.Node(G.Find("istasyon")).At).Len() < 1.5f || (R.Body.Pos - G.Node(G.Find("kapi_dukkan")).At).Len() < 2.5f;
+				if (Was[I] == EAgentState::Hidden && R.State != EAgentState::Hidden) { ++Born; Bad += bOk ? 0 : 1; }
+				if (Was[I] != EAgentState::Hidden && R.State == EAgentState::Hidden) { ++Gone; Bad += bOk ? 0 : 1; }
+				if (Was[I] == EAgentState::Walking && R.State == EAgentState::Walking) CHECK((R.Body.Pos - At[I]).Len() < 0.5f); // ışınlanma yok
+				Was[I] = R.State;
+				At[I] = R.Body.Pos;
+			}
+			const int N = S.Town.VisibleCount();
+			Peak = std::max(Peak, N);
+			Sum += N;
+			++Ticks;
+		}
+	}
+	CHECK_MSG(Born > 200 && Gone > 200 && Bad == 0, "cikan %d, giren %d, ortada beliren %d", Born, Gone, Bad);
+	CHECK_MSG(Peak <= 38 && Sum / Ticks > 3.0, "sokakta en cok %d, ortalama %.1f kisi", Peak, Sum / Ticks);
+}
+
+TEST(yasam, yagmurda_parkta_kalinmaz)
+{
+	FGameSim S(6);
+	S.Clock.Day = 2;
+	int32_t Id = -1;
+	for (int I = 0; I < 200000 && Id < 0; ++I) { S.Weather.Rain = 0.0f; S.Tick(0.1f); for (const FResident& R : S.Town.Residents) if (R.State == EAgentState::Sitting) Id = R.Id; }
+	CHECK(Id >= 0);
+	for (int I = 0; I < 900; ++I) { S.Weather.Rain = 0.8f; S.Weather.State = EWeather::HeavyRain; S.Weather.HoursLeft = 5.0f; S.Tick(0.1f); }
+	for (const FResident& R : S.Town.Residents) CHECK(R.State != EAgentState::Sitting);
+}
+
+TEST(yasam, dostluk_buyur)
+{
+	FGameSim S(3);
+	const int32_t Id = 20;
+	CHECK(S.Bond(Id) == EBond::Stranger);
+	for (int D = 0; D < 12; ++D)
+	{
+		for (ETalk W : {ETalk::Greet, ETalk::Chat, ETalk::Chat, ETalk::Ask})
+		{
+			const FTalkReply R = S.Talk(Id, W);
+			CHECK(R.bOk && !R.Line.empty() && R.Love >= 0.0f);
+		}
+		const float L = S.Love(Id);
+		CHECK(S.Talk(Id, ETalk::Greet).Love == 0.0f); // aynı gün ikinci selam bir şey katmaz
+		CHECK(S.Love(Id) == L);
+		++S.Clock.Day;
+	}
+	CHECK_MSG(Idx(S.Bond(Id)) >= Idx(EBond::Friend), "12 gunde dostluk %.0f", S.Love(Id));
+	CHECK(S.Life.Met == 1);
+	bool bEvent = false;
+	for (const FEvent& E : S.TakeEvents()) bEvent |= E.Type == EEvent::BondGrew && E.A == Id;
+	CHECK(bEvent);
+}
+
+// Her tür rica gerçekten alınıp yerine getirilebilir, karşılığı verilir; tutulmayan söz dostluğu azaltır
+TEST(yasam, ricalar)
+{
+	std::array<int, Idx(EFavor::Count)> Done{};
+	for (uint64_t Seed = 1; Seed <= 40; ++Seed)
+	{
+		FGameSim S(Seed);
+		const int32_t Id = static_cast<int32_t>(Seed % S.Town.Residents.size());
+		S.Talk(Id, ETalk::Greet); S.Talk(Id, ETalk::Chat); S.Talk(Id, ETalk::Chat);
+		CHECK(S.Talk(Id, ETalk::OfferHelp).bOk);
+		CHECK(S.Life.Favors.size() == 1);
+		CHECK(!S.Talk(Id, ETalk::OfferHelp).bOk);
+		FFavor F = S.Life.Favors[0];
+		CHECK(!S.FavorText(F).empty() && !S.CanFinish(F));
+		CHECK(!S.Talk(Id, ETalk::GiveFavor).bOk);
+		if (F.Kind == EFavor::BringFood) { FPreparedItem I; I.Kind = Info(static_cast<EProduct>(F.What)).Kind; I.Evenness = I.Integrity = I.Freshness = 0.9f; S.Tray.push_back(I); }
+		else if (F.Kind == EFavor::BringGood)
+		{
+			S.Clock.Minute = 12 * 60;
+			CHECK(S.Buy(static_cast<EGood>(F.What)) == ECommand::Ok);
+		}
+		else if (F.Kind == EFavor::CarryWord)
+		{
+			CHECK(S.TalkOptions(F.To).front() == ETalk::GiveFavor);
+			CHECK(S.Talk(F.To, ETalk::GiveFavor).bOk);
+		}
+		else S.PetCat(F.What);
+		CHECK(S.TalkOptions(Id).front() == ETalk::GiveFavor);
+		const FYen Cash = S.Cash;
+		const float Love = S.Love(Id);
+		CHECK(S.Talk(Id, ETalk::GiveFavor).bOk);
+		CHECK(S.Cash > Cash && S.Love(Id) > Love + 5.0f && S.Life.Favors.empty() && S.Life.FavorsDone == 1);
+		++Done[Idx(F.Kind)];
+	}
+	for (int D : Done) CHECK(D > 3);
+	FGameSim S(2);
+	S.Talk(5, ETalk::Greet); S.Talk(5, ETalk::Chat); S.Talk(5, ETalk::Chat); S.Talk(5, ETalk::OfferHelp);
+	const float Before = S.Love(5);
+	for (int D = 0; D < 2; ++D) { S.CloseShop(); CHECK(S.EndDay() == ECommand::Ok); }
+	CHECK(S.Life.Favors.empty() && S.Love(5) < Before);
+}
+
+TEST(yasam, davet_ve_hediye)
+{
+	int Came = 0;
+	for (uint64_t Seed = 1; Seed <= 30; ++Seed)
+	{
+		FGameSim S(Seed);
+		S.Clock.Day = 2;
+		S.Clock.Minute = 11 * 60;
+		CHECK(S.OpenShop());
+		for (int I = 0; I < 600; ++I) S.Tick(0.1f);
+		int32_t Id = -1;
+		for (const FResident& R : S.Town.Residents) if (R.State == EAgentState::Walking && !R.bGoingToPlayer) Id = R.Id;
+		if (Id < 0) continue;
+		S.Life.Bonds[static_cast<size_t>(Id)].Love = 80.0f;
+		if (S.Talk(Id, ETalk::Invite).Mood == EMood::Happy) { ++Came; CHECK(S.Town.Residents[static_cast<size_t>(Id)].bGoingToPlayer); }
+		CHECK(!S.Talk(Id, ETalk::Invite).bOk); // günde bir davet
+	}
+	CHECK_MSG(Came >= 5, "davete gelen %d", Came);
+	FGameSim S(4);
+	CHECK(!S.Talk(3, ETalk::Gift, EGood::Bouquet).bOk); // elinde yok
+	S.Life.Bag[Idx(EGood::Bouquet)] = 2;
+	CHECK(S.Talk(3, ETalk::Gift, EGood::Bouquet).Love > 8.0f && S.Life.Bag[Idx(EGood::Bouquet)] == 1);
+	CHECK(!S.Talk(3, ETalk::Gift, EGood::Bouquet).bOk); // günde bir hediye
+}
+
+TEST(yasam, dukkanlar)
+{
+	FGameSim S(7);
+	S.Cash = 500000;
+	S.Clock.Minute = 3 * 60;
+	CHECK(S.IsStoreOpen(EStore::Market) && !S.IsStoreOpen(EStore::Bakery) && S.Buy(EGood::Lavash) == ECommand::NotNow);
+	S.Clock.Minute = 12 * 60;
+	S.Shop.Cleanliness = 0.4f;
+	for (size_t G = 0; G < NumGoods; ++G)
+	{
+		const EGood W = static_cast<EGood>(G);
+		const FGoodInfo& I = Info(W);
+		const FYen Before = S.Cash, Price = S.GoodPrice(W);
+		const float Had = I.Kind == EGoodKind::Stock ? S.Stock.Amount(I.Ware) : 0.0f, Clean = S.Shop.Cleanliness;
+		CHECK_MSG(S.Buy(W) == ECommand::Ok, "%s alinamadi", I.Id);
+		CHECK(S.Cash == Before - Price && Price > 0);
+		if (I.Kind == EGoodKind::Stock) CHECK(std::abs(S.Stock.Amount(I.Ware) - Had - I.Amount) < 0.01f);
+		if (I.Kind == EGoodKind::Gift) CHECK(S.Life.Bag[G] == 1);
+		if (I.Kind == EGoodKind::Food) CHECK(S.IsFed());
+		if (I.Kind == EGoodKind::Decor) CHECK(S.Buy(W) == ECommand::Invalid);
+		if (W == EGood::ApronWash) CHECK(S.Shop.Cleanliness > Clean);
+	}
+	CHECK(std::abs(static_cast<double>(S.Today.CashChange() - (S.Cash - 500000))) < 1.0); // defter kasayla tutar
+	FPreparedItem I;
+	I.Evenness = I.Integrity = I.Freshness = 1.0f;
+	for (int N = 0; N < 6; ++N) S.Tray.push_back(I);
+	FYen Got = 0;
+	for (int N = 0; N < Info(EStore::Market).BuysPerDay; ++N) CHECK(S.SellTo(EStore::Market, 0, &Got) == ECommand::Ok && Got > 200 && Got < Info(EProduct::Durum).FairPrice);
+	CHECK(S.SellTo(EStore::Market, 0) == ECommand::Locked && S.SellTo(EStore::Flower, 0) == ECommand::WrongItem);
+	// çalışan, gerçekten orada çalışan komşudur
+	int Seen = 0;
+	for (uint64_t Seed = 1; Seed <= 12; ++Seed)
+	{
+		FGameSim G(Seed);
+		G.Clock.Day = 2;
+		while (G.Clock.Hour() < 13.0f) G.Tick(0.5f);
+		for (size_t E = 0; E < NumStores; ++E)
+		{
+			const int32_t C = G.Clerk(static_cast<EStore>(E));
+			if (C < 0) continue;
+			++Seen;
+			const FYen Full = G.GoodPrice(EGood::Lettuce);
+			if (E == 0) { G.Life.Bonds[static_cast<size_t>(C)].Love = 60.0f; CHECK(G.GoodPrice(EGood::Lettuce) < Full); }
+		}
+	}
+	CHECK_MSG(Seen > 12, "tezgahta komsu %d", Seen);
+}
+
+TEST(yasam, kayit)
+{
+	FGameSim S(11);
+	S.Clock.Minute = 12 * 60;
+	S.Talk(4, ETalk::Greet); S.Talk(4, ETalk::Chat); S.Talk(4, ETalk::Chat); S.Talk(4, ETalk::OfferHelp);
+	S.Buy(EGood::Melonpan);
+	FGameSim L(1);
+	CHECK(FGameSim::Load(S.Save(), L));
+	CHECK(L.StateHash() == S.StateHash() && L.Love(4) == S.Love(4) && L.Life.Favors.size() == 1 && L.Life.Bag[Idx(EGood::Melonpan)] == 1);
+}

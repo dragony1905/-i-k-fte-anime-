@@ -10,6 +10,8 @@ enum class ELedger : uint8_t
 	Sales, Tips, BranchIncome, QuestReward, Supplies, Rent, Electricity, Water, Wages, Marketing, Investment, Refund,
 	// nakit dışı (kâr hesabı için)
 	UsedGoods, Waste,
+	// nakit, sonradan eklendi: hediye, yemek ve çamaşırhane
+	Personal,
 	Count
 };
 constexpr size_t NumLedger = Idx(ELedger::Count);
@@ -28,14 +30,14 @@ struct FDayBook
 	// İşletme kârı: stok alımı değil, kullanılan ve çöpe giden mal gider sayılır. Yatırım ayrı gösterilir.
 	FYen Profit() const
 	{
-		return Income() - Get(ELedger::UsedGoods) - Get(ELedger::Waste) - Get(ELedger::Rent) - Get(ELedger::Electricity) - Get(ELedger::Water) - Get(ELedger::Wages) - Get(ELedger::Marketing);
+		return Income() - Get(ELedger::UsedGoods) - Get(ELedger::Waste) - Get(ELedger::Personal) - Get(ELedger::Rent) - Get(ELedger::Electricity) - Get(ELedger::Water) - Get(ELedger::Wages) - Get(ELedger::Marketing);
 	}
 	FYen CashChange() const
 	{
-		return Income() - Get(ELedger::Supplies) - Get(ELedger::Rent) - Get(ELedger::Electricity) - Get(ELedger::Water) - Get(ELedger::Wages) - Get(ELedger::Marketing) - Get(ELedger::Investment);
+		return Income() - Get(ELedger::Supplies) - Get(ELedger::Rent) - Get(ELedger::Electricity) - Get(ELedger::Water) - Get(ELedger::Wages) - Get(ELedger::Marketing) - Get(ELedger::Investment) - Get(ELedger::Personal);
 	}
 	float AvgSatisfaction() const { return Served > 0 ? SatisfactionSum / static_cast<float>(Served) : 0.0f; }
-	template <class Ar> void Serialize(Ar& A) { A & Day & Sum & Served & Angry & TurnedAway & Items & SatisfactionSum; A.Grown(Sold, 8, 2); }
+	template <class Ar> void Serialize(Ar& A) { A & Day; A.Grown(Sum, 14, 3) & Served & Angry & TurnedAway & Items & SatisfactionSum; A.Grown(Sold, 8, 2); }
 };
 
 // Yorumların ağırlıklı ortalaması; eski yorumların etkisi azalır, az yorumda 3 yıldıza yakın durur.
