@@ -370,12 +370,12 @@ void Chunk(const KofteBatch::FChunk& C, const FKofteLayout& L, FKofteMaterials& 
 				// Üçgen bütçesi: uzak basamakta eşya en az basamak numarası kadar sadeleşir (%50, %22, %8). Cami her yerden göründüğü için ayrıntısını korur: ilk iki basamak aslı, sonrası %50
 				const FString ItemName = M->GetName();
 				const bool bLandmark = ItemName.StartsWith(TEXT("SM_Cami"));
-				// Tabelalı, büyük düz duvarlı tek örnek yapılar: sadeleşince yazıları siliniyor, duvarları deliniyordu. En uzak basamağa dek aslı kullanılır
+				// Tabelalı, büyük düz duvarlı tek örnek yapılar: sadeleşince yazıları siliniyor, duvarları deliniyordu (%50'de bile harfler dağılıyor). Her basamakta aslı kullanılır
 				bool bSigned = false;
 				for (const TCHAR* P : {TEXT("Carsi"), TEXT("Okul"), TEXT("Hastane"), TEXT("Benzin"), TEXT("SahilBufe"), TEXT("SahilTak"), TEXT("Iskele")}) bSigned |= ItemName.Mid(3).StartsWith(P);
 				Use = FMath::Max(Use, FMath::Min(bLandmark ? Lod / 2 : Lod, M->GetNumSourceModels() - 1));
 				if (bLandmark) Use = FMath::Min(Use, 1);
-				if (bSigned) Use = Lod < 3 ? 0 : FMath::Min(1, M->GetNumSourceModels() - 1);
+				if (bSigned) Use = 0;
 				while (Use > 0 && !M->GetMeshDescription(Use)) --Use;
 				FMeshDescription D = *M->GetMeshDescription(Use);
 				TArray<FPolygonGroupID> Drop;

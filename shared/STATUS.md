@@ -1,14 +1,16 @@
 # Durum
 
-Güncelleyen: Claude Opus, 31 Aralık 2026, 21.05 (Türkiye). Dal `asama-5`; paketler main `17e994d` üzerinden.
+Güncelleyen: Claude Opus, 31 Aralık 2026, 21.40 (Türkiye). Dal `asama-5`; paketler `main` üzerinden.
 
 | İş | Durum |
 |---|---|
-| Android, tarayıcı, Windows paketleri (17e994d) | sürüyor (53000633141, 53000636598, 53000640458) |
-| Oyun içi test, main 17e994d (sahil dahil) | sürüyor (53000577798) |
-| Oyun içi test, asama-5 f025c4c | sürüyor (52990095866) |
-| Son biten oyun içi test (e3b5490) | 85 denetimin 82'si geçti. Kalan: `meydan_isleri` (testin saati, düzeltildi), `futbol` (kaleci, düzeltildi), `gecersiz_piksel` (tek parlak nokta, izleniyor) |
-| 6. aşama: trafik, ışık, otomobil, bisiklet (32bfd0a) | kod bağlı; 130 çekirdek testi ve derleme denetimi geçti. Unreal'da henüz çalıştırılmadı |
-| 6. aşama: oyuncunun evi | kural, oda, 9 model, yerleştirme ve telefon sayfası bağlı; 146 çekirdek testi ve derleme denetimi geçti. Unreal'da henüz çalıştırılmadı |
+| Android paketi (17e994d) | derlendi (303 MB). Bulutta emülatörde 74 geçti, 4 kaldı: `park_kurulur`, `basket_atilir`, `carsi_okul_kurulur`, `futbol`. Gerçek telefonda denenmedi |
+| Tarayıcı paketi | 17e994d'de içe aktarma 40 dakika sınırına takıldı, paket çıkmadı. Sınır uzatıldı, yeniden derleniyor (de16adc, 53017091107) |
+| Windows paketi (17e994d) | son denetimde paketleme sürüyordu (53000640458) |
+| Unreal proje paketi | yayındaki eski sürüm; çarşı ve sahilli paket henüz yok. Windows Unreal Editor'de doğrulanmadı |
+| Oyun içi test (17e994d, sahil dahil) | 83 geçti, 2 kaldı: `park_kurulur` (yeri tutanın ne olduğu bilinmiyor, test artık adını yazıyor), `carsi_okul_kurulur` (testin yükseklik sınırı kumsala uymuyordu, düzeltildi) |
+| 6. aşama: trafik, ışık, otomobil, bisiklet, ev, tren, şezlong, yüzme, voleybol | kod bağlı; 150 çekirdek testi ve derleme denetimi geçti. Unreal'da sonucu henüz alınmadı |
 
-5. aşama henüz kapanmadı: hastane duvarı, tabelalar ve fare pistinin düzeltmesi yeni görüntülerle doğrulanacak.
+17e994d görüntülerinde hastane duvarı sağlam, fare pistinde fareler görünüyor, sahil, iskele ve futbol sahası yerinde.
+Eczane, benzin marketi ve acil tabelalarının harfleri uzaktan dağılıyordu; sadeleştirme bu yapılarda kapatıldı, yeni görüntüyle doğrulanacak.
+5. aşama bu doğrulamadan sonra kapanacak.
