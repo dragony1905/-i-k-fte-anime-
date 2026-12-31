@@ -268,16 +268,21 @@ void AKofteController::ToMenu()
 	SetMode(EKofteMode::Menu);
 }
 
-void AKofteController::EndDay()
+void AKofteController::EndDay(bool bAtHome)
 {
-	if (!ReportCommand(Game()->Sim().EndDay())) return;
+	const ECommand Done = bAtHome ? Game()->Sim().SleepAtHome() : Game()->Sim().EndDay();
+	if (bAtHome && Done == ECommand::NotNow) { Notify(INVTEXT("Uyumak için erken: dükkân kapanıp gün bitince gel"), "saat", 2); return; }
+	if (!ReportCommand(Done)) return;
 	SetMode(EKofteMode::Summary);
 	Game()->Flush();
 }
 
 void AKofteController::NextMorning()
 {
-	GoHome();
+	const AKofteInterior* In = AKofteInterior::Get(this);
+	const FGameSim& S = Game()->Sim();
+	if (In && In->IsHome() && S.IsRested()) Notify(FText::Format(INVTEXT("Evinde dinlendin: bugün elin %{0} daha çabuk"), KofteUE::Num(FMath::RoundToInt((S.RestBoost() - 1.0f) * 100.0f))), "ev", 1); // evde uyanır
+	else GoHome();
 	SetMode(EKofteMode::Play);
 }
 
@@ -385,7 +390,7 @@ void AKofteController::PlayerTick(float Dt)
 	if (Hero() && !bTouch) Hero()->SetRunning(!bWalkOnly); // klavyede normal gidiş koşu; C yürümeye geçirir
 	TickPass(Dt);
 	TickTalk(Dt);
-	if (const AKofteInterior* In = AKofteInterior::Get(this); In && In->Inside() && ModeNow == EKofteMode::Play && !Passing() && !Game()->Sim().IsStoreOpen(In->Store()))
+	if (const AKofteInterior* In = AKofteInterior::Get(this); In && In->Inside() && !In->IsHome() && ModeNow == EKofteMode::Play && !Passing() && !Game()->Sim().IsStoreOpen(In->Store()))
 	{
 		Notify(FText::Format(INVTEXT("{0} kapanıyor, iyi akşamlar!"), KofteUE::Txt(Info(In->Store()).NameTr)), "kapi_kapali", 2);
 		LeaveStore();
@@ -684,6 +689,18 @@ bool AKofteController::EnterStore(EStore S)
 		if (UKofteAudio* A = UKofteAudio::Get(this)) A->Play("S_DoorChime", 0.7f);
 		if (AKoftePerson* C = In->Clerk()) { C->Speak(2.0f); C->Emote(EKofteFace::Smile, 4.0f); C->OneShot("Bow"); }
 		Notify(FText::Format(INVTEXT("{0}: “{1}”"), KofteUE::Txt(Info(S).NameTr), KofteUE::Txt(Info(S).HelloTr)), "dukkan");
+	});
+	return true;
+}
+
+bool AKofteController::EnterHome()
+{
+	AKofteInterior* In = AKofteInterior::Get(this);
+	if (!In || In->Inside() || Passing() || ModeNow != EKofteMode::Play || !Game()->Sim().Home.bOwned) return false;
+	if (UKofteAudio* A = UKofteAudio::Get(this)) A->Play("S_DoorSlideOpen", 0.8f);
+	Pass([this, In]()
+	{
+		if (In->EnterHome(Hero()) && !Game()->Sim().Home.HasBed()) Notify(INVTEXT("Evine hoş geldin! “Evi düzenle” ile yatak ve eşya alabilirsin."), "ev", 1);
 	});
 	return true;
 }

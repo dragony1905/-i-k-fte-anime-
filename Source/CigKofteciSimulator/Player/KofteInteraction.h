@@ -6,7 +6,7 @@
 class AKofteController;
 
 UENUM()
-enum class EKofteUse : uint8 { None, Greet, TakeOrder, Deliver, OfferTea, Pay, OpenShop, CloseShop, Wrap, Knead, Drinks, TeaPot, Storage, Office, Supplier, Sleep, Clean, Trash, Sit, Talk, Cat, Shrine, Feed, EnterStore, LeaveStore, Buy, Sell, Snack, Wash, Swing, Slide, GetOff, Drink, TakeBall, Aim, Shoot, DropBall, Roulette, Mice, Tip, Bus, KickAim, Kick, Drive, LeaveRide, Horn };
+enum class EKofteUse : uint8 { None, Greet, TakeOrder, Deliver, OfferTea, Pay, OpenShop, CloseShop, Wrap, Knead, Drinks, TeaPot, Storage, Office, Supplier, Sleep, Clean, Trash, Sit, Talk, Cat, Shrine, Feed, EnterStore, LeaveStore, Buy, Sell, Snack, Wash, Swing, Slide, GetOff, Drink, TakeBall, Aim, Shoot, DropBall, Roulette, Mice, Tip, Bus, KickAim, Kick, Drive, LeaveRide, Horn, HomeDoor, HomeEdit, HomeSleep, HomeMove, HomePut, HomeTurn, HomeCancel };
 
 struct FKofteTarget
 {
@@ -37,6 +37,7 @@ public:
 private:
 	void Scan();
 	void ScanStore(const class AKofteInterior& In);
+	void ScanHome(const class AKofteInterior& In);
 	void Offer(EKofteUse Use, int32 Id, const FVector& At, double Radius, double Bias, const FText& Title, const FText& Detail, FName Icon, int32 Extra = 0, float Yaw = 0.0f);
 	void Rank();
 	void Perform(const FKofteTarget& T);

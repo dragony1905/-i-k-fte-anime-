@@ -35,10 +35,13 @@ bool AKofteInterior::Contains(const FVector& World) { return FMath::Abs(World.X)
 
 FVector AKofteInterior::ExitAt() const { return KofteUE::ToUE(RoomAt + FVec2(0.0f, 0.1f), 1.0); }
 
-bool AKofteInterior::Door(EStore S, FVector& At, float& Yaw)
+bool AKofteInterior::Door(EStore S, FVector& At, float& Yaw) { return DoorAt(Info(S).Node, At, Yaw); }
+bool AKofteInterior::HomeDoor(FVector& At, float& Yaw) { return DoorAt("kapi_heights", At, Yaw); }
+
+bool AKofteInterior::DoorAt(const char* Id, FVector& At, float& Yaw)
 {
 	const FNavGraph& G = FNavGraph::Get();
-	const int32 Node = G.Find(Info(S).Node);
+	const int32 Node = G.Find(Id);
 	FVec2 In;
 	if (Node < 0 || !FNeighborhood::DoorInside(Node, In)) return false;
 	const FVector Out = KofteUE::ToUE(G.Node(Node).At, 1.0), Way = KofteUE::ToUE(In, 1.0) - Out;
@@ -115,13 +118,25 @@ void AKofteInterior::Reset() { Leave(nullptr); }
 
 bool AKofteInterior::Enter(EStore S, AKofteCharacter* Hero)
 {
-	UKofteAssets* Assets = UKofteAssets::Get(this);
 	const FRoom& R = Rooms[Idx(S)];
-	if (!Assets || !Hero || !Game || !Game->HasGame() || R.Pieces.Num() == 0) return false;
+	if (!UKofteAssets::Get(this) || !Hero || !Game || !Game->HasGame() || R.Pieces.Num() == 0) return false;
 	Leave(nullptr);
 	Now = S;
 	Light = R.Light;
-	while (Pool.Num() < R.Pieces.Num())
+	Show(R.Pieces);
+	Goods.Reset();
+	for (const TPair<EGood, FVec3>& G : R.Goods) Goods.Add({G.Key, KofteUE::ToUE(RoomAt + FVec2(G.Value.X, G.Value.Y), G.Value.Z + 0.1)});
+	ClerkSpot = KofteUE::ToUE(RoomAt + R.Clerk.At, 1.0);
+	Arrive(Hero);
+	RefreshIn = 0.0f;
+	Refresh();
+	return true;
+}
+
+void AKofteInterior::Show(const TArray<FPiece>& Pieces)
+{
+	UKofteAssets* Assets = UKofteAssets::Get(this);
+	while (Pool.Num() < Pieces.Num())
 	{
 		UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this);
 		C->SetMobility(EComponentMobility::Movable);
@@ -129,19 +144,21 @@ bool AKofteInterior::Enter(EStore S, AKofteCharacter* Hero)
 		C->RegisterComponent();
 		Pool.Add(C);
 	}
-	for (int32 I = 0; I < R.Pieces.Num(); ++I)
+	for (int32 I = 0; I < Pieces.Num(); ++I)
 	{
-		const FPiece& P = R.Pieces[I];
+		const FPiece& P = Pieces[I];
 		UStaticMeshComponent* C = Pool[I];
 		C->SetStaticMesh(Assets->Mesh(P.Mesh));
 		C->SetWorldTransform(FTransform(FRotator(0, KofteUE::MeshYaw(P.Yaw), 0), KofteUE::ToUE(RoomAt + FVec2(P.At.X, P.At.Y), P.At.Z), FVector(P.Scale)));
 		C->SetCollisionProfileName(P.bSolid ? FName("BlockAll") : FName("NoCollision"));
 		C->SetVisibility(true);
 	}
-	Used = R.Pieces.Num();
-	Goods.Reset();
-	for (const TPair<EGood, FVec3>& G : R.Goods) Goods.Add({G.Key, KofteUE::ToUE(RoomAt + FVec2(G.Value.X, G.Value.Y), G.Value.Z + 0.1)});
-	ClerkSpot = KofteUE::ToUE(RoomAt + R.Clerk.At, 1.0);
+	for (int32 I = Pieces.Num(); I < Used; ++I) { Pool[I]->SetVisibility(false); Pool[I]->SetCollisionEnabled(ECollisionEnabled::NoCollision); }
+	Used = Pieces.Num();
+}
+
+void AKofteInterior::Arrive(AKofteCharacter* Hero)
+{
 	if (GetWorld()->GetFeatureLevel() >= ERHIFeatureLevel::SM5) // telefonda bu dört lambayı malzeme hesaplar
 	{
 		for (int32 I = 0; I < 4; ++I)
@@ -166,18 +183,141 @@ bool AKofteInterior::Enter(EStore S, AKofteCharacter* Hero)
 		}
 	}
 	bIn = true;
-	RefreshIn = 0.0f;
-	Refresh();
 	Hero->Stand();
 	Hero->StopGlide();
 	Hero->GetCharacterMovement()->StopMovementImmediately();
 	Hero->SetActorLocationAndRotation(KofteUE::ToUE(RoomAt + FVec2(0.0f, 1.0f), 0.86), FRotator(0, -90, 0), false, nullptr, ETeleportType::ResetPhysics);
 	if (AController* C = Hero->GetController()) C->SetControlRotation(FRotator(-10, -90, 0));
+}
+
+// ----------------------------------------------------------------- oyuncunun evi
+FTransform AKofteInterior::FurnitureAt(EFurniture Kind, FVec2 At, int32 Yaw)
+{
+	const FFurnitureInfo& I = Info(Kind);
+	const float A = FMath::DegreesToRadians(static_cast<float>(Yaw));
+	const float Back = I.bWall ? static_cast<float>(I.D) * 0.05f : 0.0f; // resmin kökeni arkasındadır: duvara yaslanır
+	return FTransform(FRotator(0, KofteUE::MeshYaw(static_cast<float>(Yaw)), 0), KofteUE::ToUE(RoomAt + At + FVec2(-FMath::Sin(A), FMath::Cos(A)) * Back, I.bWall ? 1.55 : I.bFlat ? 0.002 : 0.0));
+}
+
+uint32 AKofteInterior::HomeHash() const
+{
+	uint32 H = static_cast<uint32>(Moving + 2);
+	for (const FPlaced& P : Game->Sim().Home.Items) H = H * 1000003u + (P.bPlaced ? static_cast<uint32>(P.Uid * 7919 + (P.X + 64) * 521 + P.Y * 13 + P.Turn + 1) : 0u);
+	return H;
+}
+
+bool AKofteInterior::EnterHome(AKofteCharacter* Hero)
+{
+	if (!UKofteAssets::Get(this) || !Hero || !Game || !Game->HasGame() || !Game->Sim().Home.bOwned) return false;
+	Leave(nullptr);
+	bHome = true;
+	Now = EStore::Market; // evde hiçbir dükkânın masası ya da tezgâhı kurulmaz
+	Light = FLinearColor(1.10f, 1.01f, 0.88f);
+	Moving = -1;
+	Built = 0;
+	Arrive(Hero);
+	TickHome();
 	return true;
+}
+
+bool AKofteInterior::BeginMove(int32 Uid)
+{
+	const FPlaced* P = IsHome() ? Game->Sim().Home.Find(Uid) : nullptr;
+	if (!P) return false;
+	Moving = Uid;
+	MoveTurn = P->bPlaced ? P->Turn : 0;
+	TickHome();
+	return true;
+}
+
+bool AKofteInterior::PutMove(FText& Why)
+{
+	if (!IsHome() || Moving < 0) return false;
+	Why = MoveWhy;
+	if (!bMoveOk || Game->Sim().Home.Place(Moving, MoveAt, MoveTurn * 90) != EPlaceResult::Ok) return false;
+	Moving = -1;
+	TickHome();
+	return true;
+}
+
+void AKofteInterior::TickHome()
+{
+	FHome& Home = Game->Sim().Home;
+	if (Moving >= 0 && !Home.Find(Moving)) Moving = -1;
+	if (const uint32 H = HomeHash(); H != Built)
+	{
+		Built = H;
+		TArray<FPiece> Pieces;
+		Pieces.Add({FName("SM_RoomHome"), FVec3(0, 0, 0)});
+		for (const FPlaced& P : Home.Items)
+		{
+			if (!P.bPlaced || P.Uid == Moving) continue;
+			const FFurnitureInfo& I = Info(P.Kind);
+			const FTransform T = FurnitureAt(P.Kind, P.At(), P.Yaw());
+			const FVec2 At = KofteUE::FromUE(T.GetLocation()) - RoomAt;
+			Pieces.Add({FName(UTF8_TO_TCHAR(I.Mesh)), FVec3(At.X, At.Y, static_cast<float>(T.GetLocation().Z) * 0.01f), static_cast<float>(P.Yaw()), 1.0f, !I.bFlat && !I.bWall});
+		}
+		Show(Pieces);
+	}
+	UKofteAssets* Assets = UKofteAssets::Get(this);
+	const APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	const APawn* Hero = PC ? PC->GetPawn() : nullptr;
+	if (Moving < 0 || !Hero || !Assets)
+	{
+		if (Ghost) Ghost->SetVisibility(false);
+		if (Pad) Pad->SetVisibility(false);
+		return;
+	}
+	auto Make = [this](TObjectPtr<UStaticMeshComponent>& C)
+	{
+		if (C) return;
+		C = NewObject<UStaticMeshComponent>(this);
+		C->SetMobility(EComponentMobility::Movable);
+		C->SetupAttachment(RootComponent);
+		C->SetCollisionProfileName("NoCollision");
+		C->RegisterComponent();
+	};
+	Make(Ghost);
+	Make(Pad);
+	const FPlaced& P = *Home.Find(Moving);
+	const FFurnitureInfo& I = Info(P.Kind);
+	const FVec2 Me = KofteUE::FromUE(Hero->GetActorLocation()) - RoomAt;
+	const FRotator Look = PC->GetControlRotation();
+	const FVec2 Way = FVec2(FMath::Cos(FMath::DegreesToRadians(static_cast<float>(Look.Yaw))), -FMath::Sin(FMath::DegreesToRadians(static_cast<float>(Look.Yaw))));
+	FVec2 To;
+	if (I.bWall) // bakılan duvar
+	{
+		const float Tx = FMath::Abs(Way.X) > 0.001f ? ((Way.X > 0 ? FHome::RoomHalfW : -FHome::RoomHalfW) - Me.X) / Way.X : 1.0e6f;
+		const float Ty = FMath::Abs(Way.Y) > 0.001f ? ((Way.Y > 0 ? FHome::RoomD : 0.0f) - Me.Y) / Way.Y : 1.0e6f;
+		MoveTurn = Tx < Ty ? (Way.X > 0 ? 3 : 1) : (Way.Y > 0 ? 0 : 2);
+		To = Me + Way * FMath::Min(Tx, Ty);
+	}
+	const int32 W = MoveTurn % 2 ? I.D : I.W, D = MoveTurn % 2 ? I.W : I.D; // desimetre
+	if (!I.bWall)
+	{
+		const float Down = static_cast<float>(-FRotator::NormalizeAxis(Look.Pitch));
+		const float Near = 0.05f * (static_cast<float>(W) * FMath::Abs(Way.X) + static_cast<float>(D) * FMath::Abs(Way.Y)) + (I.bFlat ? 0.0f : 0.45f);
+		To = Me + Way * FMath::Max(Near, Down > 4.0f ? FMath::Min(3.4f, 1.55f / FMath::Tan(FMath::DegreesToRadians(Down))) : 3.4f);
+	}
+	auto Fit = [](float V, int32 Lo, int32 Hi) { return static_cast<float>(FMath::Clamp(FMath::RoundToInt(V * 10.0f), Lo, Hi)) * 0.1f; };
+	MoveAt = FVec2(Fit(To.X, -32 + (W + 1) / 2, 32 - (W + 1) / 2), Fit(To.Y, (D + 1) / 2, 52 - (D + 1) / 2)); // oda sınırının içinde kalır
+	const EPlaceResult Result = Home.Check(Moving, MoveAt, MoveTurn * 90);
+	const bool bOnMe = !I.bFlat && !I.bWall && FMath::Abs(Me.X - MoveAt.X) < 0.05f * static_cast<float>(W) + 0.32f && FMath::Abs(Me.Y - MoveAt.Y) < 0.05f * static_cast<float>(D) + 0.32f;
+	bMoveOk = Result == EPlaceResult::Ok && !bOnMe;
+	MoveWhy = Result != EPlaceResult::Ok ? KofteUE::Txt(PlaceTr(Result)) : bOnMe ? INVTEXT("Biraz geri çekil") : INVTEXT("Buraya uyuyor");
+	FTransform T = FurnitureAt(P.Kind, MoveAt, MoveTurn * 90);
+	if (!I.bWall) T.AddToTranslation(FVector(0, 0, 4.0)); // elde: yerden bir parmak yukarıda
+	Ghost->SetStaticMesh(Assets->Mesh(FName(UTF8_TO_TCHAR(I.Mesh))));
+	Ghost->SetWorldTransform(T);
+	Ghost->SetVisibility(true);
+	Pad->SetStaticMesh(Assets->Mesh(bMoveOk ? FName("SM_PlaceOk") : FName("SM_PlaceNo")));
+	Pad->SetWorldTransform(FTransform(FRotator::ZeroRotator, KofteUE::ToUE(RoomAt + MoveAt, 0.016), FVector(W * 0.1, D * 0.1, 1.0)));
+	Pad->SetVisibility(true);
 }
 
 bool AKofteInterior::Piece(FName Mesh, FTransform& Out) const
 {
+	if (bHome) return false;
 	const TArray<FPiece>& P = Rooms[Idx(Now)].Pieces;
 	for (int32 I = 0; bIn && I < P.Num() && I < Used; ++I) if (P[I].Mesh == Mesh) { Out = Pool[I]->GetComponentTransform(); return true; }
 	return false;
@@ -189,7 +329,7 @@ void AKofteInterior::Leave(AKofteCharacter* Hero)
 	bIn = false;
 	FVector At;
 	float Yaw = 0.0f;
-	if (Hero && Door(Now, At, Yaw))
+	if (Hero && (bHome ? HomeDoor(At, Yaw) : Door(Now, At, Yaw)))
 	{
 		Hero->GetCharacterMovement()->StopMovementImmediately();
 		Hero->SetActorLocationAndRotation(FVector(At.X, At.Y, 112.0), FRotator(0, Yaw + 180.0f, 0), false, nullptr, ETeleportType::ResetPhysics);
@@ -197,6 +337,10 @@ void AKofteInterior::Leave(AKofteCharacter* Hero)
 	}
 	for (UStaticMeshComponent* C : Pool) { C->SetVisibility(false); C->SetCollisionEnabled(ECollisionEnabled::NoCollision); }
 	for (UPointLightComponent* L : Lamps) L->SetVisibility(false);
+	if (Ghost) Ghost->SetVisibility(false);
+	if (Pad) Pad->SetVisibility(false);
+	bHome = false;
+	Moving = -1;
 	if (Staff) Staff->Release();
 	for (AKoftePerson* P : Guests) if (P) P->Release();
 	Goods.Reset();
@@ -263,6 +407,7 @@ void AKofteInterior::Tick(float Dt)
 {
 	Super::Tick(Dt);
 	if (!bIn || !Game || !Game->HasGame()) return;
+	if (bHome) { TickHome(); return; }
 	const AKofteController* PC = Cast<AKofteController>(GetWorld()->GetFirstPlayerController());
 	if ((RefreshIn -= Dt) <= 0.0f && !(PC && PC->Mode() == EKofteMode::Talk)) { RefreshIn = 1.0f; Refresh(); }
 	const FRoom& R = Rooms[Idx(Now)];

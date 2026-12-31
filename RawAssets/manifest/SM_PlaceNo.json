@@ -1,0 +1,20 @@
+{
+ "name": "SM_PlaceNo",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_PlaceNo.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_PlaceNo.glb",
+ "triangles": 48,
+ "dimensions_m": [
+  1.0,
+  1.0,
+  0.006
+ ],
+ "materials": [
+  "M_Emissive"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "eşya yerleştirirken taban işareti 1x1"
+}

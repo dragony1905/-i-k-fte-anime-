@@ -81,7 +81,7 @@ void UKofteInteraction::Scan()
 		Rank();
 		return;
 	}
-	if (const AKofteInterior* In = AKofteInterior::Get(this); In && In->Inside()) { ScanStore(*In); Rank(); return; }
+	if (const AKofteInterior* In = AKofteInterior::Get(this); In && In->Inside()) { In->IsHome() ? ScanHome(*In) : ScanStore(*In); Rank(); return; }
 	auto Add = [this](EKofteUse Use, int32 Id, const FVector& At, double Radius, double Bias, const FText& Title, const FText& Detail, FName Icon, int32 Extra = 0, float Yaw = 0.0f) { Offer(Use, Id, At, Radius, Bias, Title, Detail, Icon, Extra, Yaw); };
 
 	// --- müşteriler
@@ -252,6 +252,17 @@ void UKofteInteraction::Scan()
 			if (S.Cash >= Yen) Add(EKofteUse::Tip, Band->Who(), Band->BoxAt(), 190.0, 0.8 + 0.2 * I, FText::Format(INVTEXT("Bahşiş ver · {0}"), KofteUE::YenText(Yen)), FText::Format(INVTEXT("{0}, {1}"), KofteUE::Txt(M.Name), KofteUE::Txt(M.InstrumentTr)), "para", static_cast<int32>(Yen));
 		}
 	}
+	// --- oyuncunun evi: Hoşino Heights'ın kapısı
+	{
+		FVector At;
+		float Yaw = 0.0f;
+		if (AKofteInterior::HomeDoor(At, Yaw))
+		{
+			const FVector Knob = At + FRotator(0, Yaw, 0).Vector() * 40.0;
+			if (S.Home.bOwned) Add(EKofteUse::HomeDoor, 0, Knob, 175.0, 0.85, INVTEXT("Eve gir"), INVTEXT("Senin dairen"), "ev");
+			else Add(EKofteUse::HomeEdit, 0, Knob, 160.0, 1.3, INVTEXT("Satılık daire"), FText::Format(INVTEXT("Hoşino Heights · {0}"), KofteUE::YenText(FHome::Price)), "ev");
+		}
+	}
 	// --- komşu dükkânların kapıları
 	for (size_t I = 0; I < NumStores; ++I)
 	{
@@ -332,6 +343,34 @@ void UKofteInteraction::ScanStore(const AKofteInterior& In)
 	Offer(EKofteUse::LeaveStore, 0, In.ExitAt(), 150.0, 1.1, INVTEXT("Dışarı çık"), KofteUE::Txt(Info(V).NameTr), "kapi_acik");
 }
 
+void UKofteInteraction::ScanHome(const AKofteInterior& In)
+{
+	const FHome& Home = Owner()->Game()->Sim().Home;
+	const FVector Ahead = Owner()->Hero()->GetActorLocation() + FRotator(0, Owner()->GetControlRotation().Yaw, 0).Vector() * 60.0;
+	if (const FPlaced* P = Home.Find(In.MovingUid())) // eşya elde: yalnızca onunla ilgili işler
+	{
+		Offer(EKofteUse::HomePut, P->Uid, Ahead, 500.0, 0.2, FText::Format(INVTEXT("Yerleştir: {0}"), KofteUE::Txt(Info(P->Kind).NameTr)), In.MoveHint(), In.MoveFits() ? FName("tamam") : FName("kilit"));
+		if (!Info(P->Kind).bWall) Offer(EKofteUse::HomeTurn, P->Uid, Ahead, 500.0, 0.4, INVTEXT("Döndür"), FText::GetEmpty(), "sar");
+		Offer(EKofteUse::HomeCancel, P->Uid, Ahead, 500.0, 0.6, INVTEXT("Vazgeç"), FText::GetEmpty(), "kapat");
+		return;
+	}
+	for (const FPlaced& P : Home.Items)
+	{
+		if (!P.bPlaced) continue;
+		const FTransform T = AKofteInterior::FurnitureAt(P.Kind, P.At(), P.Yaw());
+		const FVector At = T.GetLocation() + FVector(0, 0, 60);
+		const FFurnitureInfo& I = Info(P.Kind);
+		const double Reach = 90.0 + 5.0 * FMath::Max(I.W, I.D);
+		if (P.Kind == EFurniture::Bed || P.Kind == EFurniture::Futon) Offer(EKofteUse::HomeSleep, P.Uid, At, Reach + 20.0, 0.7, INVTEXT("Uyu"), INVTEXT("Günü evde bitir, sabaha dinlenmiş kalk"), "ay");
+		if (P.Kind == EFurniture::Wardrobe) Offer(EKofteUse::HomeEdit, P.Uid, At, Reach, 0.7, INVTEXT("Dolabı aç"), FText::Format(INVTEXT("{0} / {1} eşya"), KofteUE::Num(Home.WardrobeCount()), KofteUE::Num(Home.WardrobeCapacity())), "dolap");
+		if (P.Kind == EFurniture::Chair || P.Kind == EFurniture::Sofa) // koltukta iki yer
+			for (int32 K = P.Kind == EFurniture::Sofa ? -1 : 0; K <= (P.Kind == EFurniture::Sofa ? 1 : 0); K += 2) Offer(EKofteUse::Sit, -1, T.TransformPosition(FVector(K * 31.0, 0, 0)), 130.0, 0.9, INVTEXT("Otur"), FText::GetEmpty(), "koltuk", 0, static_cast<float>(P.Yaw()));
+		Offer(EKofteUse::HomeMove, P.Uid, At, Reach, 1.7, FText::Format(INVTEXT("Taşı: {0}"), KofteUE::Txt(I.NameTr)), FText::GetEmpty(), "paket");
+	}
+	Offer(EKofteUse::LeaveStore, 0, In.ExitAt(), 150.0, 0.9, INVTEXT("Dışarı çık"), INVTEXT("Hoşino Heights"), "kapi_acik");
+	Offer(EKofteUse::HomeEdit, 0, Ahead, 500.0, 3.4, INVTEXT("Evi düzenle"), INVTEXT("Eşya al, yerleştir ya da sat"), "ev"); // hep son sırada
+}
+
 void UKofteInteraction::TickComponent(float Dt, ELevelTick Type, FActorComponentTickFunction* Function)
 {
 	Super::TickComponent(Dt, Type, Function);
@@ -377,7 +416,7 @@ void UKofteInteraction::Perform(const FKofteTarget& T)
 	UKofteAudio* Audio = UKofteAudio::Get(this);
 	if (!Hero || !Game) return;
 	FGameSim& S = Game->Sim();
-	if (T.Use != EKofteUse::Aim && T.Use != EKofteUse::KickAim && T.Use != EKofteUse::Kick && T.Use != EKofteUse::Shoot && T.Use != EKofteUse::DropBall && T.Use != EKofteUse::GetOff && T.Use != EKofteUse::Swing && T.Use != EKofteUse::Slide && T.Use != EKofteUse::Drive && T.Use != EKofteUse::LeaveRide && T.Use != EKofteUse::Horn) Hero->LookAtPoint(T.At + FVector(0, 0, T.Use == EKofteUse::Cat ? 0 : 60), 2.0f);
+	if (T.Use != EKofteUse::Aim && T.Use != EKofteUse::KickAim && T.Use != EKofteUse::Kick && T.Use != EKofteUse::Shoot && T.Use != EKofteUse::DropBall && T.Use != EKofteUse::GetOff && T.Use != EKofteUse::Swing && T.Use != EKofteUse::Slide && T.Use != EKofteUse::Drive && T.Use != EKofteUse::LeaveRide && T.Use != EKofteUse::Horn && T.Use != EKofteUse::HomeTurn && T.Use != EKofteUse::HomeCancel) Hero->LookAtPoint(T.At + FVector(0, 0, T.Use == EKofteUse::Cat ? 0 : 60), 2.0f);
 	switch (T.Use)
 	{
 	case EKofteUse::Greet: if (S.Greet(T.Id) == ECommand::Ok) { Hero->Gesture("Wave"); Hero->Emote(EKofteFace::Smile, 2.5f); Hero->Speak(1.0f); } break;
@@ -416,6 +455,21 @@ void UKofteInteraction::Perform(const FKofteTarget& T)
 	case EKofteUse::Talk: PC->StartTalk(T.Id); break;
 	case EKofteUse::EnterStore: PC->EnterStore(static_cast<EStore>(T.Id)); break;
 	case EKofteUse::LeaveStore: PC->LeaveStore(); break;
+	case EKofteUse::HomeDoor: PC->EnterHome(); break;
+	case EKofteUse::HomeEdit: PC->OpenPhone(AKofteController::HomeTab); break;
+	case EKofteUse::HomeSleep: PC->EndDay(true); break;
+	case EKofteUse::HomeMove: if (AKofteInterior* In = AKofteInterior::Get(this); In && In->BeginMove(T.Id)) { if (Audio) Audio->Play("S_UIClick"); } break;
+	case EKofteUse::HomeTurn: if (AKofteInterior* In = AKofteInterior::Get(this)) { In->TurnMove(); if (Audio) Audio->Play("S_UIClick", 0.7f); } break;
+	case EKofteUse::HomeCancel: if (AKofteInterior* In = AKofteInterior::Get(this)) In->CancelMove(); break;
+	case EKofteUse::HomePut:
+	{
+		FText Why;
+		AKofteInterior* In = AKofteInterior::Get(this);
+		if (!In) break;
+		if (In->PutMove(Why)) { Hero->Gesture("Interact"); if (Audio) Audio->Play("S_UISuccess", 0.6f); }
+		else { PC->Notify(Why, "kilit", 2); if (Audio) Audio->Play("S_UIError", 0.7f); }
+		break;
+	}
 	case EKofteUse::Buy:
 	{
 		const EGood G = static_cast<EGood>(T.Id);

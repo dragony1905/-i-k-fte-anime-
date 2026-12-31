@@ -29,6 +29,7 @@ private:
 	TSharedRef<SWidget> Ledger();
 	TSharedRef<SWidget> Quests();
 	TSharedRef<SWidget> Town();
+	TSharedRef<SWidget> Home();
 	void Suggest();
 
 	TWeakObjectPtr<AKofteController> PC;

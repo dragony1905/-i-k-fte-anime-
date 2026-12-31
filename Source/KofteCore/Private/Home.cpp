@@ -6,17 +6,17 @@ namespace
 {
 constexpr FFurnitureInfo EvKatalog[NumFurniture] = {
 	//  kimlik      ad            fiyat   en boy konfor serili duvar model
-	{"yatak", "Yatak", 24000, 10, 20, 30, false, false, ""},
-	{"futon", "Futon", 9500, 10, 19, 20, false, false, ""},
+	{"yatak", "Yatak", 24000, 10, 20, 30, false, false, "SM_Bed"},
+	{"futon", "Futon", 9500, 10, 19, 20, false, false, "SM_Futon"},
 	{"masa", "Masa", 6500, 7, 7, 6, false, false, "SM_Table2"},
 	{"sandalye", "Sandalye", 2500, 5, 5, 3, false, false, "SM_Chair"},
-	{"koltuk", "Koltuk", 28000, 16, 8, 18, false, false, ""},
+	{"koltuk", "Koltuk", 28000, 16, 8, 18, false, false, "SM_Sofa"},
 	{"kitaplik", "Kitaplık", 7500, 10, 4, 7, false, false, "SM_BookShelfSmall"},
 	{"dolap", "Dolap", 14000, 9, 5, 4, false, false, "SM_StaffLocker"},
-	{"hali", "Halı", 5500, 16, 12, 8, true, false, ""},
-	{"lamba", "Lamba", 3200, 4, 4, 5, false, false, ""},
+	{"hali", "Halı", 5500, 16, 12, 8, true, false, "SM_Rug"},
+	{"lamba", "Lamba", 3200, 4, 4, 5, false, false, "SM_FloorLamp"},
 	{"saksi", "Saksı", 1800, 5, 4, 4, false, false, "SM_PotPlantA"},
-	{"televizyon", "Televizyon", 22000, 10, 4, 14, false, false, ""},
+	{"televizyon", "Televizyon", 22000, 10, 4, 14, false, false, "SM_TvStand"},
 	{"resim", "Resim", 1500, 10, 2, 4, false, true, "SM_FrameSet"},
 };
 

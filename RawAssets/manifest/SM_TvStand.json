@@ -1,0 +1,25 @@
+{
+ "name": "SM_TvStand",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_TvStand.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_TvStand.glb",
+ "triangles": 856,
+ "dimensions_m": [
+  1.0,
+  0.4,
+  0.98
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_WoodDark",
+  "M_Plastic",
+  "M_Emissive",
+  "M_Paper",
+  "M_GlassDark"
+ ],
+ "collisions": 2,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "alçak sehpada televizyon 1.0x0.4x0.98"
+}

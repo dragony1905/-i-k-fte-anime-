@@ -1,0 +1,24 @@
+{
+ "name": "SM_FloorLamp",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_FloorLamp.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_FloorLamp.glb",
+ "triangles": 1694,
+ "dimensions_m": [
+  0.371,
+  0.371,
+  1.535
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_Gold",
+  "M_PaperGlow",
+  "M_Fabric",
+  "M_Emissive"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "ayaklı lamba 0.36x0.36x1.55; kumaş başlık"
+}

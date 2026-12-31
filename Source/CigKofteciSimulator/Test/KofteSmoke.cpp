@@ -1377,6 +1377,75 @@ bool AKofteSmoke::RunCity()
 		Go();
 		return true;
 	}
+	if (City == 20) // ev: kapıdan girilir, yatak elde taşınıp tuşla yerleştirilir, oda döşenir, telefondaki sayfası açılır
+	{
+		if (!Cellar) { Check(TEXT("ev"), false, TEXT("oda yok")); City = 21; CityAge = 0; return true; }
+		auto Buy = [&S](EFurniture F) { int32_t Uid = -1; S.BuyFurniture(F, &Uid); return static_cast<int32>(Uid); };
+		if (CityAge == 1)
+		{
+			S.Clock.Minute = 20.0 * 60.0;
+			CashBefore = S.Cash;
+			S.Cash = 500000;
+			RideSeen = S.BuyHome() == ECommand::Ok && S.Cash == 500000 - FHome::Price ? TEXT("") : TEXT("EV ALINAMADI; ");
+		}
+		if (CityAge < 14)
+		{
+			FVector Door;
+			float Way = 0.0f;
+			if (AKofteInterior::HomeDoor(Door, Way)) Put(KofteUE::FromUE(Door), Way);
+			return true;
+		}
+		if (CityAge == 14) { if (!TapFor(Offered(EKofteUse::HomeDoor))) RideSeen += TEXT("KAPI ONERILMEDI; "); return true; }
+		if ((!Cellar->IsHome() || PC->Passing()) && Age < 15.0) return true;
+		if (HeldMinute != 88.0)
+		{
+			HeldMinute = 88.0;
+			CityAge = 100;
+			if (!Cellar->IsHome()) { Check(TEXT("ev"), false, RideSeen + TEXT("girilemedi")); S.Home = FHome(); S.Cash = CashBefore; Go(); return true; }
+			// kapının içinden sol arka köşeye bakar: yatak oraya gider
+			Hero->SetActorLocationAndRotation(KofteUE::ToUE(FVec2(-0.6f, -198.2f), 0.86), FRotator(0, -115, 0), false, nullptr, ETeleportType::ResetPhysics);
+			PC->SetControlRotation(FRotator(-32, -115, 0));
+			if (!Cellar->BeginMove(Buy(EFurniture::Bed))) RideSeen += TEXT("TASINAMADI; ");
+			return true;
+		}
+		if (CityAge < 112) return true;
+		if (CityAge == 112) { Shoot(TEXT("ev_yerlestir")); Wait = 3; return true; }
+		if (CityAge == 114) { if (!Cellar->MoveFits()) RideSeen += TEXT("UYMADI: ") + Cellar->MoveHint().ToString() + TEXT("; "); if (!TapFor(Offered(EKofteUse::HomePut))) RideSeen += TEXT("YERLESTIR ONERILMEDI; "); return true; }
+		if (CityAge < 124) return true;
+		if (CityAge == 124)
+		{
+			if (S.Home.CountPlaced(EFurniture::Bed) != 1 || Cellar->MovingUid() >= 0) RideSeen += TEXT("YATAK KONMADI; ");
+			S.Home.Items.clear();
+			struct FSpotOf { EFurniture Kind; float X, Y; int32 Yaw; };
+			static const FSpotOf Plan[] = {{EFurniture::Bed, -2.7f, 4.2f, 0}, {EFurniture::Wardrobe, -1.7f, 4.9f, 0}, {EFurniture::Bookshelf, -0.5f, 5.0f, 0}, {EFurniture::Rug, 1.7f, 2.6f, 90}, {EFurniture::Sofa, 0.9f, 2.6f, 90}, {EFurniture::Tv, 3.0f, 2.6f, 270}, {EFurniture::Lamp, 2.9f, 4.9f, 0}, {EFurniture::Plant, 2.9f, 0.6f, 0}, {EFurniture::Table, -2.6f, 1.6f, 0}, {EFurniture::Chair, -1.9f, 1.6f, 270}, {EFurniture::Picture, -0.5f, 5.1f, 0}};
+			for (const FSpotOf& P : Plan) if (const EPlaceResult R = S.Home.Place(Buy(P.Kind), {P.X, P.Y}, P.Yaw); R != EPlaceResult::Ok) RideSeen += FString(UTF8_TO_TCHAR(Info(P.Kind).Id)) + TEXT(" KONMADI; ");
+			Hero->SetActorLocationAndRotation(KofteUE::ToUE(FVec2(-1.3f, -196.6f), 0.86), FRotator(0, -150, 0), false, nullptr, ETeleportType::ResetPhysics);
+			PC->SetControlRotation(FRotator(-10, -150, 0));
+			return true;
+		}
+		if (CityAge < 136) return true;
+		if (CityAge == 136)
+		{
+			if (Cellar->Pieces() != 12) RideSeen += FString::Printf(TEXT("%d PARCA; "), Cellar->Pieces());
+			if (Offered(EKofteUse::HomeSleep) < 0) RideSeen += TEXT("UYKU ONERILMEDI; ");
+			Hero->SetActorHiddenInGame(true);
+			ShootFrom(KofteUE::ToUE(FVec2(0.0f, -199.7f), 1.65), KofteUE::ToUE(FVec2(0.0f, -195.0f), 0.9), 88.0f, TEXT("ev"));
+			Wait = 6;
+			return true;
+		}
+		if (CityAge == 138) { ShootFrom(KofteUE::ToUE(FVec2(-2.0f, -195.7f), 1.7), KofteUE::ToUE(FVec2(2.0f, -198.6f), 0.7), 84.0f, TEXT("ev_salon")); Wait = 6; return true; }
+		if (CityAge < 142) return true;
+		if (CityAge == 142) { Hero->SetActorHiddenInGame(false); PC->SetViewTarget(Hero); PC->OpenPhone(AKofteController::HomeTab); Wait = 20; return true; }
+		if (CityAge == 144) { Shoot(TEXT("ev_ekrani")); Wait = 4; return true; }
+		if (CityAge < 146) return true;
+		PC->Back();
+		Check(TEXT("ev"), RideSeen.IsEmpty() && S.Home.Items.size() == 11 && S.Home.Comfort() > 0.7f, RideSeen + FString::Printf(TEXT("%d esya, konfor %.0f"), static_cast<int32>(S.Home.Items.size()), S.Home.Comfort() * 100.0f));
+		Cellar->Leave(Hero);
+		S.Home = FHome();
+		S.Cash = CashBefore;
+		Go();
+		return true;
+	}
 	// görüntüler
 	static const FShot Views[] = {
 		{TEXT("kavsak"), 14.0f, 0.3f, 0.0f, {41.0f, 9.5f, 6.5f}, {52.0f, -8.0f, 0.6f}, 70.0f}, {TEXT("baglanti"), 15.0f, 0.3f, 0.0f, {50.5f, -27.0f, 3.2f}, {58.0f, -50.0f, 0.8f}, 74.0f}, {TEXT("kavsak_gece"), 21.0f, 0.2f, 0.0f, {41.0f, 9.5f, 6.5f}, {52.0f, -8.0f, 0.6f}, 70.0f},

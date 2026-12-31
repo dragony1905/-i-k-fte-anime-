@@ -53,7 +53,7 @@ public:
 	void TakePhoto();
 	void Continue();
 	void ToMenu();
-	void EndDay();                       // dükkân kapalıyken: gün özeti
+	void EndDay(bool bAtHome = false);                       // dükkân kapalıyken: gün özeti
 	void NextMorning();
 	void OpenKitchen(EKofteBoard Board);
 	void OpenPhone(int32 Tab = 0);
@@ -69,6 +69,8 @@ public:
 	// Komşu dükkâna giriş ve çıkış: ekran kararır, oda kurulur, aydınlanır
 	bool EnterStore(Kofte::EStore S);
 	void LeaveStore();
+	bool EnterHome();                             // oyuncunun dairesi
+	static constexpr int32 HomeTab = 11;          // telefondaki Evim sayfası
 	bool RideBus(int32 To);                       // duraktan durağa
 	bool OpenCasino(int32 Page);                  // gizli barın masaları: 0 rulet, 1 fare yarışı
 	int32 CasinoPage() const { return CasinoTab; }

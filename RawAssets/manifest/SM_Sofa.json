@@ -1,0 +1,21 @@
+{
+ "name": "SM_Sofa",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_Sofa.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_Sofa.glb",
+ "triangles": 1648,
+ "dimensions_m": [
+  1.6,
+  0.785,
+  0.8
+ ],
+ "materials": [
+  "M_WoodDark",
+  "M_Fabric"
+ ],
+ "collisions": 2,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "iki kişilik kumaş koltuk 1.6x0.8; oturma yüksekliği 0.42"
+}

@@ -1,0 +1,22 @@
+{
+ "name": "SM_Bed",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_Bed.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_Bed.glb",
+ "triangles": 2988,
+ "dimensions_m": [
+  1.0,
+  2.0,
+  0.92
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_WoodDark",
+  "M_Fabric"
+ ],
+ "collisions": 2,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "tek kişilik ahşap yatak 1.0x2.0; başı +Y"
+}

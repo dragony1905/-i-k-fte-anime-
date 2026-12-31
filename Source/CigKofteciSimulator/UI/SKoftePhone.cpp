@@ -4,6 +4,7 @@
 #include "Player/KofteController.h"
 #include "UI/KofteStyle.h"
 #include "UI/SKofteHud.h"
+#include "World/KofteInterior.h"
 #include "Widgets/Layout/SBorder.h"
 #include "Widgets/Layout/SBox.h"
 #include "Widgets/Layout/SScrollBox.h"
@@ -19,7 +20,7 @@ namespace
 {
 struct FTab { const TCHAR* Icon; const TCHAR* Name; };
 const FTab Tabs[] = {{TEXT("paket"), TEXT("Depo")}, {TEXT("fis"), TEXT("Menü ve fiyat")}, {TEXT("anahtar"), TEXT("Yükseltme")}, {TEXT("koltuk"), TEXT("Dekor")}, {TEXT("megafon"), TEXT("Kampanya")},
-	{TEXT("insanlar"), TEXT("Personel")}, {TEXT("sube"), TEXT("Şube")}, {TEXT("yildiz"), TEXT("Yorumlar")}, {TEXT("defter"), TEXT("Defter")}, {TEXT("kupa"), TEXT("Görevler")}, {TEXT("konum"), TEXT("Mahalle")}};
+	{TEXT("insanlar"), TEXT("Personel")}, {TEXT("sube"), TEXT("Şube")}, {TEXT("yildiz"), TEXT("Yorumlar")}, {TEXT("defter"), TEXT("Defter")}, {TEXT("kupa"), TEXT("Görevler")}, {TEXT("konum"), TEXT("Mahalle")}, {TEXT("ev"), TEXT("Evim")}};
 constexpr int32 NumTabs = UE_ARRAY_COUNT(Tabs);
 
 FName StockIcon(EIngredient W)
@@ -142,6 +143,7 @@ void SKoftePhone::Rebuild()
 	case 7: W = Reviews(); break;
 	case 8: W = Ledger(); break;
 	case 9: W = Quests(); break;
+	case AKofteController::HomeTab: W = Home(); break;
 	default: W = Town(); break;
 	}
 	Page->SetContent(W);
@@ -358,6 +360,87 @@ TSharedRef<SWidget> SKoftePhone::Decor()
 				]
 				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Act], FMargin(16, 11))
 		];
+	}
+	return List;
+}
+
+// Oyuncunun evi: daireyi alma, eşyalar (yerleştir, kaldır, sat), dolap ve katalog
+TSharedRef<SWidget> SKoftePhone::Home()
+{
+	const TSharedRef<SScrollBox> List = SNew(SScrollBox).ScrollBarThickness(FVector2D(5, 5));
+	const FHome& H = Sim()->Home;
+	auto Title = [&List](const FText& T) { List->AddSlot().Padding(0, 6, 0, 8)[Ui::Text(T, 17, 2)]; };
+	auto Item = [&List](FName Icon, const FText& A, const FText& B, TSharedRef<SWidget> Act)
+	{
+		List->AddSlot().Padding(0, 0, 8, 7)
+		[
+			Ui::Card(SNew(SHorizontalBox)
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 12, 0)[Ui::Picture(Icon, 24, EKofteInk::Accent)]
+				+ SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)[TwoLines(A, B)]
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Act], FMargin(14, 9))
+		];
+	};
+	if (!H.bOwned)
+	{
+		Item("ev", INVTEXT("Hoşino Heights, tek odalı daire"), INVTEXT("Kendi eşyalarınla döşe, dolabında hediye sakla, evinde uyu. İyi döşenmiş evde uyuyan sabaha daha eli çabuk kalkar."),
+			Ui::Button(Small(KofteUE::YenText(FHome::Price), PC.Get()), [this]() { Do(Sim()->BuyHome(), INVTEXT("Artık bir evin var! Kapısı Hoşino Heights'ta.")); }));
+		return List;
+	}
+	AKofteInterior* In = AKofteInterior::Get(PC.Get());
+	const bool bHere = In && In->IsHome();
+	List->AddSlot().Padding(0, 0, 8, 10)
+	[
+		Ui::Card(SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)[TwoLines(FText::Format(INVTEXT("Konfor %{0}"), Num(H.Comfort() * 100)), FText::Format(INVTEXT("Evde uyursan ertesi gün elin %{0} daha çabuk olur"), KofteUE::Dec(FHome::MaxRestBonus * H.Comfort() * 100.0f, 1)))]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[SNew(SKofteBar).Width(160).Height(8).Value(H.Comfort()).Color_Lambda([]() { return Ui::Colors().Accent; })], FMargin(16, 11))
+	];
+	// Yerleştirme sonucu: olmazsa nedeni söylenir
+	auto Try = [this](EPlaceResult R, const FText& Done)
+	{
+		PC->Notify(R == EPlaceResult::Ok ? Done : KofteUE::Txt(PlaceTr(R)), R == EPlaceResult::Ok ? FName("tamam") : FName("kilit"), R == EPlaceResult::Ok ? 1 : 2);
+		if (UKofteAudio* A = UKofteAudio::Get(PC.Get())) A->Play(R == EPlaceResult::Ok ? "S_UISuccess" : "S_UIError", 0.6f);
+		PC->Game()->Flush();
+		Rebuild();
+	};
+	Title(FText::Format(INVTEXT("Eşyaların ({0} / {1})"), KofteUE::Num(static_cast<int32>(H.Items.size())), KofteUE::Num(static_cast<int32>(FHome::MaxItems))));
+	if (H.Items.empty()) List->AddSlot().Padding(0, 0, 0, 8)[Ui::Text(INVTEXT("Henüz eşyan yok. Aşağıdan seçebilirsin."), 13.5f, 0, EKofteInk::Dim)];
+	else if (!bHere) List->AddSlot().Padding(0, 0, 0, 8)[Ui::Text(INVTEXT("Eşyaları yerleştirmek için evinde olmalısın."), 13.5f, 0, EKofteInk::Dim)];
+	for (const FPlaced& P : H.Items)
+	{
+		const FFurnitureInfo& I = Info(P.Kind);
+		const int32 Uid = P.Uid;
+		const TSharedRef<SHorizontalBox> Act = SNew(SHorizontalBox);
+		if (bHere) Act->AddSlot().AutoWidth().Padding(0, 0, 8, 0)[Ui::Button(Small(P.bPlaced ? INVTEXT("Taşı") : INVTEXT("Yerleştir"), PC.Get()), [this, Uid]() { AKofteInterior* Room = AKofteInterior::Get(PC.Get()); PC->Back(); if (Room) Room->BeginMove(Uid); })];
+		if (P.bPlaced) Act->AddSlot().AutoWidth().Padding(0, 0, 8, 0)[Ui::Button(Small(INVTEXT("Kaldır"), PC.Get(), EKofteBox::Field), [this, Uid, Try]() { Try(Sim()->Home.Store(Uid), INVTEXT("Depoya kaldırıldı")); })];
+		Act->AddSlot().AutoWidth()[Ui::Button(Small(FText::Format(INVTEXT("Sat +{0}"), KofteUE::YenText(I.Price / 2)), PC.Get(), EKofteBox::Field), [this, Uid, Try]() { Try(Sim()->SellFurniture(Uid), INVTEXT("Eşya satıldı")); })];
+		Item("koltuk", Tr(I.NameTr), P.bPlaced ? INVTEXT("Odada") : INVTEXT("Depoda"), Act);
+	}
+	if (bHere && H.WardrobeCapacity() > 0)
+	{
+		Title(FText::Format(INVTEXT("Dolap ({0} / {1})"), KofteUE::Num(H.WardrobeCount()), KofteUE::Num(H.WardrobeCapacity())));
+		bool bAny = false;
+		for (size_t G = 0; G < NumGoods; ++G)
+		{
+			const EGood W = static_cast<EGood>(G);
+			const int32 Bag = Sim()->Life.Bag[G], Kept = H.Wardrobe[G];
+			if (Bag + Kept <= 0) continue;
+			bAny = true;
+			Ui::FButton Put = Small(INVTEXT("Koy"), PC.Get(), EKofteBox::Field), Take = Small(INVTEXT("Al"), PC.Get(), EKofteBox::Field);
+			Put.bEnabled = Bag > 0 && H.WardrobeCount() < H.WardrobeCapacity();
+			Take.bEnabled = Kept > 0 && Bag < 9;
+			Item(FName(UTF8_TO_TCHAR(Info(W).Icon)), Tr(Info(W).NameTr), FText::Format(INVTEXT("Çantada {0} · dolapta {1}"), KofteUE::Num(Bag), KofteUE::Num(Kept)),
+				SNew(SHorizontalBox) + SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 8, 0)[Ui::Button(Put, [this, W]() { Do(Sim()->WardrobePut(W), FText()); })] + SHorizontalBox::Slot().AutoWidth()[Ui::Button(Take, [this, W]() { Do(Sim()->WardrobeTake(W), FText()); })]);
+		}
+		if (!bAny) List->AddSlot().Padding(0, 0, 0, 8)[Ui::Text(INVTEXT("Çantanda saklanacak bir şey yok."), 13.5f, 0, EKofteInk::Dim)];
+	}
+	Title(INVTEXT("Eşya al"));
+	for (size_t K = 0; K < NumFurniture; ++K)
+	{
+		const EFurniture F = static_cast<EFurniture>(K);
+		const FFurnitureInfo& I = Info(F);
+		Ui::FButton B = Small(KofteUE::YenText(I.Price), PC.Get());
+		B.bEnabled = H.Items.size() < FHome::MaxItems;
+		Item("koltuk", Tr(I.NameTr), FText::Format(INVTEXT("{0} × {1} cm · konfor +{2}"), KofteUE::Num(I.W * 10), KofteUE::Num(I.D * 10), KofteUE::Num(I.Comfort)), Ui::Button(B, [this, F]() { Do(Sim()->BuyFurniture(F), INVTEXT("Eşya depona geldi. Listeden “Yerleştir” de.")); }));
 	}
 	return List;
 }

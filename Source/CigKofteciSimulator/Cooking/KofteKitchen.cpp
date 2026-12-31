@@ -259,7 +259,7 @@ void AKofteKitchen::StepToss(float Dt)
 		else for (const FPortionDrop& D : PortionDrops(T.What, PortionGrams(T.What, T.To, Product) - Grams(T.What) - Falling, (TossSide++ % 2) != 0, S.Rng)) T.Drops.Add(D);
 		SetTool(ToolFor(T.What));
 	}
-	T.Age += Dt * (S.IsFed() ? 1.35f : 1.0f) * (1.0f + 0.55f * static_cast<float>(FMath::Min(4, Tosses.Num() - 1))); // art arda dokunuşta el hızlanır
+	T.Age += Dt * (S.IsFed() ? 1.35f : 1.0f) * S.RestBoost() * (1.0f + 0.55f * static_cast<float>(FMath::Min(4, Tosses.Num() - 1))); // art arda dokunuşta el hızlanır
 	const float A = T.Age;
 	auto Row = [&T](float U) { const int32 N = T.Drops.Num(); if (N == 0) return FVector::ZeroVector; const FVec2 P0 = T.Drops[0].At, P1 = T.Drops[N - 1].At; return FVector(FMath::Lerp(P0.Y, P1.Y, U), FMath::Lerp(P0.X, P1.X, U), 0.0); };
 	FVector At = T.From;

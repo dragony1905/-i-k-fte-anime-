@@ -1,0 +1,20 @@
+{
+ "name": "SM_Rug",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_Rug.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_Rug.glb",
+ "triangles": 794,
+ "dimensions_m": [
+  1.6,
+  1.2,
+  0.014
+ ],
+ "materials": [
+  "M_Fabric"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "kenarı püsküllü halı 1.6x1.2x0.01; üstünde yürünür"
+}
