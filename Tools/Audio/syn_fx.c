@@ -142,6 +142,18 @@ SND(fx_paper_wrap) {
     for (int k = 0; k < 5; k++) { crackle(b, T[k][0], T[k][1], 620, 1300, 8200, 1.5, .52 * T[k][2], 0, g, .55); sweep(b, T[k][0], T[k][1], 2600, 5200, .5, .075 * T[k][2], .8, 0, g); crackle(b, T[k][0], T[k][1], 90, 600, 1700, 2.2, .30 * T[k][2], 0, g, .6); }
     room(b, .30, .2, .12);
 }
+/* basketbol: sekme (içi boş lastik), çember (yaylı çelik), file */
+SND(fx_ball_bounce) {
+    double h = rng_r(g, .95, 1.06); (void)v; static const Mode BALL[4] = { { 188, .16, 1 }, { 402, .10, .42 }, { 655, .06, .22 }, { 1050, .035, .10 } };
+    thump(b, .004, 150 * h, 74, .020, .13, .75, 0); strike(b, .004, BALL, 4, .42, h, 1, .6, 0, g); burst(b, .004, .0006, .006, LP, 1500, .8, .30, 0, g); room(b, .42, .30, .18);
+}
+SND(fx_ball_rim) {
+    (void)v; static const Mode RIM[6] = { { 208, .42, 1 }, { 517, .50, .85 }, { 934, .40, .62 }, { 1486, .30, .44 }, { 2310, .20, .28 }, { 3620, .12, .15 } };
+    strike(b, .004, RIM, 6, .46, 1, 1, .8, 0, g); strike(b, .052, RIM, 6, .15, 1.02, .8, .6, 0, g); thump(b, .004, 120, 80, .015, .08, .30, 0); room(b, .45, .34, .20);
+}
+SND(fx_ball_net) {
+    (void)v; burst(b, .004, .030, .070, BP, 2600, .6, .34, 0, g); burst(b, .040, .045, .085, BP, 4300, .7, .26, 0, g); crackle(b, .02, .20, 420, 1800, 6400, 1.4, .12, 0, g, .8); room(b, .30, .24, .14);
+}
 SND(fx_plate_set) {
     (void)v; static const double T[4] = { .004, .034, .056, .071 };
     for (int k = 0; k < 4; k++) { double a = pow(.50, k); strike(b, T[k], CERAMIC, 7, .34 * a, 1 + .012 * k, .8, .22, 0, g); strike(b, T[k], BOARD, 5, .34 * a, .92, 1, 1.0, 0, g); }

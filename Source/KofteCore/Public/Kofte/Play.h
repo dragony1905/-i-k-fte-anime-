@@ -39,6 +39,29 @@ private:
 	float Total = 0.0f;
 };
 
+// Basketbol potası: çemberin ortası (z = 3,05) ve sahaya bakan yön
+struct FHoop
+{
+	static constexpr float RimZ = 3.05f, RimRadius = 0.225f, BoardGap = 0.375f, BoardHalf = 0.90f, BoardLow = 2.90f, BoardHigh = 3.95f; // tahta, çember ortasının BoardGap gerisinde
+	FVec2 At, Face;
+};
+
+enum class EBallEvent : uint8_t { None, Bounce, Rim, Board, Score };
+
+// Basket topu: uçar, seker, çembere ve panyaya çarpar; çemberin içinden aşağı geçerse sayı olur
+struct KOFTECORE_API FBall
+{
+	static constexpr float Radius = 0.12f, Sweet = 0.75f; // Sweet: güç göstergesinde tam isabet
+	FVec3 Pos, Vel;
+	bool bCounted = false;                                // bu atıştan sayı yazıldı mı
+
+	EBallEvent Step(float Dt, const std::vector<FHoop>& Hoops, FVec2 Low, FVec2 High, float Floor); // Low/High: topun çıkamadığı alan
+	// Güç 0..1; YawOff: nişanın çemberden sapması (radyan)
+	void Shoot(FVec3 From, const FHoop& H, float Power, float YawOff);
+	bool IsStill(float Floor) const { return Vel.Len() < 0.15f && Pos.Z < Floor + Radius + 0.03f; }
+	static int32_t Points(FVec2 From, const FHoop& H) { return (From - H.At).Len() > 5.8f ? 3 : 2; }
+};
+
 // Parktaki ördek: havuzun içinde kendi halinde yüzer
 struct KOFTECORE_API FDuck
 {

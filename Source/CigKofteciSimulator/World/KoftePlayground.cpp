@@ -1,6 +1,7 @@
 #include "World/KoftePlayground.h"
 #include "Core/KofteAssets.h"
 #include "Player/KofteCharacter.h"
+#include "Player/KofteController.h"
 #include "Audio/KofteAudio.h"
 #include "World/KofteSet.h"
 #include "World/KofteShop.h"
@@ -12,6 +13,7 @@ using namespace Kofte;
 namespace
 {
 constexpr double YardHangZ = 222.5, YardSeatTop = 48.5;                  // SM_Swing: askı ve oturağın üstü (cm)
+constexpr float YardFloor = 0.12f;                                // parkın zemini, m
 constexpr double YardHalf = 82.0;                                   // kapsülün yarı boyu
 constexpr double YardRootZ = 45.0, YardRootY = 37.0;             // oturma klipleri: kök, oturağın 37 cm önünde ve 45 cm altında (animations.json, contact)
 const FVec2 PondAt(160.0f, 16.0f);                               // Tools/Blender/park.py ile aynı
@@ -32,6 +34,125 @@ AKoftePlayground::AKoftePlayground()
 {
 	PrimaryActorTick.bCanEverTick = true;
 	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Kok"));
+}
+
+// ------------------------------------------------------------------ basketbol
+int32 AKoftePlayground::Target() const
+{
+	if (!Holder.IsValid() || !Holder->Controller) return -1;
+	const FVec2 Me = KofteUE::FromUE(Holder->GetActorLocation());
+	const FVector Eye = Holder->Controller->GetControlRotation().Vector();
+	const FVec2 Look(static_cast<float>(Eye.X), static_cast<float>(-Eye.Y));
+	int32 Best = -1;
+	float Top = 0.35f; // arkası dönükken atılmaz
+	for (int32 I = 0; I < NumHoops(); ++I)
+	{
+		const FVec2 To = Hoops[static_cast<size_t>(I)].At - Me;
+		const float D = To.Len(), Dot = (To.X * Look.X + To.Y * Look.Y) / FMath::Max(0.01f, D * Look.Len());
+		if (D < 24.0f && Dot > Top) { Top = Dot; Best = I; }
+	}
+	return Best;
+}
+
+bool AKoftePlayground::BallNear(const FVector& Me, FVector& At) const
+{
+	if (!BallPart || HasBall() || ShotIn > 0.0f || Ball.Pos.Z > 1.6f) return false;
+	At = KofteUE::ToUE(Ball.Pos);
+	return FVector::Dist2D(Me, At) < 150.0;
+}
+
+bool AKoftePlayground::TakeBall(AKofteCharacter* Hero)
+{
+	if (!Hero || !BallPart || HasBall()) return false;
+	Holder = Hero;
+	Hero->bBall = true;
+	bAim = bFlying = false;
+	if (UKofteAudio* Audio = UKofteAudio::Get(this)) Audio->Play("S_BallBounce", 0.5f);
+	return true;
+}
+
+void AKoftePlayground::DropBall()
+{
+	AKofteCharacter* Hero = Holder.Get();
+	Holder.Reset();
+	bAim = false;
+	ShotIn = 0.0f;
+	if (!Hero) return;
+	Hero->bBall = false;
+	const FVec2 At = KofteUE::FromUE(Hero->GetActorLocation() + Hero->GetActorForwardVector() * 45.0);
+	const bool bIn = At.X > Low.X && At.X < High.X && At.Y > Low.Y && At.Y < High.Y;
+	Ball = FBall();
+	Ball.Pos = bIn ? FVec3(At.X, At.Y, 1.1f) : FVec3(Tee.X, Tee.Y, YardFloor + FBall::Radius); // sahadan çıkarılan top yerine döner
+	Ball.bCounted = true;
+}
+
+void AKoftePlayground::Release()
+{
+	const int32 To = Target();
+	if (!CanShoot() || !bAim || To < 0) { bAim = false; return; }
+	bAim = false;
+	ShotAt = To;
+	ShotPower = Aim01;
+	ShotIn = 0.42f; // klipte ellerin topu bıraktığı an
+	Holder->LookAtPoint(KofteUE::ToUE(Hoops[static_cast<size_t>(To)].At, FHoop::RimZ), 1.6f);
+	Holder->Gesture("BallShoot");
+}
+
+void AKoftePlayground::TickBall(float Dt)
+{
+	if (!BallPart) return;
+	AKofteController* PC = Cast<AKofteController>(GetWorld()->GetFirstPlayerController());
+	UKofteAudio* Audio = UKofteAudio::Get(this);
+	if (AKofteCharacter* Hero = Holder.Get())
+	{
+		const FVec2 Me = KofteUE::FromUE(Hero->GetActorLocation());
+		const FVec2 Off = Me - (Low + High) * 0.5f;
+		if (Hero->Stance() != EKofteStance::Free || Hero->bInsideShop || Off.Len() > 32.0f) { DropBall(); return; }
+		if (bAim)
+		{
+			Aim01 += (bRise ? 1.0f : -1.0f) * Dt / 0.95f; // iki yöne gidip gelir
+			if (Aim01 >= 1.0f) { Aim01 = 1.0f; bRise = false; }
+			if (Aim01 <= 0.0f) { Aim01 = 0.0f; bRise = true; }
+			if (Target() < 0) bAim = false;
+		}
+		const FVector At = Hero->BallPlace(ShotIn > 0.0f ? 1.0f - ShotIn / 0.42f : -1.0f);
+		BallPart->SetWorldLocationAndRotation(At, Hero->GetActorQuat());
+		if (ShotIn > 0.0f && (ShotIn -= Dt) <= 0.0f)
+		{
+			const FHoop& H = Hoops[static_cast<size_t>(ShotAt)];
+			const FVec2 To = H.At - Me;
+			const FVector Eye = Hero->Controller ? Hero->Controller->GetControlRotation().Vector() : Hero->GetActorForwardVector();
+			// Nişan bakıştan gelir; küçük sapmanın üçte biri kalır (parmakla da atılabilsin)
+			const float Miss = FMath::DegreesToRadians(FMath::FindDeltaAngleDegrees(FMath::RadiansToDegrees(FMath::Atan2(To.Y, To.X)), FMath::RadiansToDegrees(FMath::Atan2(static_cast<float>(-Eye.Y), static_cast<float>(Eye.X)))));
+			ShotFrom = Me;
+			Holder.Reset();
+			Hero->bBall = false;
+			const FVec2 Hand = KofteUE::FromUE(At);
+			Ball.Shoot({Hand.X, Hand.Y, static_cast<float>(At.Z / 100.0)}, H, ShotPower, FMath::Abs(Miss) < 0.21f ? Miss * 0.33f : Miss);
+			bFlying = true;
+		}
+		return;
+	}
+	if (Ball.IsStill(YardFloor) && !bFlying) return;
+	const EBallEvent E = Ball.Step(Dt, Hoops, Low, High, YardFloor);
+	const FVector At = KofteUE::ToUE(Ball.Pos);
+	Roll += Ball.Vel.Len() * Dt / FBall::Radius * 0.6f;
+	BallPart->SetWorldLocationAndRotation(At, FQuat(FVector::CrossProduct(FVector::UpVector, FVector(Ball.Vel.X, -Ball.Vel.Y, 0.0)).GetSafeNormal(UE_SMALL_NUMBER, FVector::RightVector), Roll));
+	if (E != EBallEvent::None && Audio) Audio->PlayAt(E == EBallEvent::Bounce ? FName("S_BallBounce") : E == EBallEvent::Score ? FName("S_BallNet") : FName("S_BallRim"), At);
+	if (E == EBallEvent::Score && bFlying)
+	{
+		const int32 Won = FBall::Points(ShotFrom, Hoops[static_cast<size_t>(ShotAt)]);
+		Points += Won;
+		++Streak;
+		if (PC)
+		{
+			PC->Notify(Streak > 1 ? FText::Format(INVTEXT("Basket! +{0} · toplam {1} · {2} atış üst üste"), KofteUE::Num(Won), KofteUE::Num(Points), KofteUE::Num(Streak)) : FText::Format(INVTEXT("Basket! +{0} · toplam {1}"), KofteUE::Num(Won), KofteUE::Num(Points)), "yildiz_dolu", 1);
+			if (AKofteCharacter* Hero = PC->Hero()) { Hero->Emote(EKofteFace::HappyClosed, 2.5f); if (Streak % 3 == 0) Hero->Gesture("Cheer"); }
+		}
+		if (Audio && Streak % 3 == 0) Audio->Play("S_Cheer", 0.6f);
+		bFlying = false;
+	}
+	else if (E == EBallEvent::Bounce && bFlying) { bFlying = false; if (!Ball.bCounted) Streak = 0; } // yere düştü: ıska
 }
 
 AKoftePlayground* AKoftePlayground::Get(const UObject* Context)
@@ -61,6 +182,7 @@ void AKoftePlayground::Refresh()
 	struct FFound { FTransform At; int32 Slide; };
 	TArray<FFound> Now;
 	bool bPond = false;
+	std::vector<FHoop> Rims;
 	uint32 Hash = 1;
 	for (TActorIterator<AKofteSet> Set(GetWorld()); Set; ++Set)
 	{
@@ -68,6 +190,11 @@ void AKoftePlayground::Refresh()
 		for (const FKofteItem& I : Set->GetLayout().Items)
 		{
 			bPond |= I.Mesh == "SM_GroundBuyukPark";
+			if (I.Mesh == "SM_BasketHoop")
+			{
+				const FVector Fore = I.Transform.GetRotation().RotateVector(FVector::RightVector);
+				Rims.push_back({KofteUE::FromUE(I.Transform.GetLocation()), FVec2(static_cast<float>(Fore.X), static_cast<float>(-Fore.Y))});
+			}
 			const int32 Kind = I.Mesh == "SM_Swing" ? -1 : I.Mesh == "SM_Slide" ? 0 : I.Mesh == "SM_SlideBig" ? 1 : -2;
 			if (Kind == -2) continue;
 			Now.Add({I.Transform, Kind});
@@ -77,11 +204,23 @@ void AKoftePlayground::Refresh()
 	Hash = HashCombineFast(Hash, bPond ? 7u : 3u);
 	if (Hash == Signature) return;
 	GetOff();
+	DropBall();
 	Signature = Hash;
 	for (UStaticMeshComponent* C : Parts) if (C) C->DestroyComponent();
 	Parts.Reset();
 	Rides.Reset();
 	Ducks.Reset();
+	BallPart = nullptr;
+	Hoops = Rims;
+	if (Hoops.size() >= 2)
+	{
+		Low = FVec2(FMath::Min(Hoops[0].At.X, Hoops[1].At.X) - 6.4f, FMath::Min(Hoops[0].At.Y, Hoops[1].At.Y) - 1.8f);
+		High = FVec2(FMath::Max(Hoops[0].At.X, Hoops[1].At.X) + 6.4f, FMath::Max(Hoops[0].At.Y, Hoops[1].At.Y) + 1.8f);
+		Tee = Hoops[0].At + Hoops[0].Face * 4.2f + FVec2(1.0f, 0.0f);
+		Ball = FBall();
+		Ball.Pos = {Tee.X, Tee.Y, YardFloor + FBall::Radius};
+		BallPart = AddPart("SM_Basketball");
+	}
 	for (const FFound& F : Now)
 	{
 		if (F.Slide >= 0) { FRide& R = Rides.AddDefaulted_GetRef(); R.Item = F.At; R.Slide = F.Slide; continue; }
@@ -236,6 +375,7 @@ void AKoftePlayground::Tick(float Dt)
 {
 	Super::Tick(Dt);
 	if ((Timer -= Dt) <= 0.0f) { Timer = 0.5f; if (Riding < 0) Refresh(); }
+	TickBall(Dt);
 	AKofteCharacter* Hero = Rider.Get();
 	if (Riding >= 0 && (!Hero || Hero->Stance() != EKofteStance::Riding)) { Riding = -1; Climb.Reset(); Rider.Reset(); } // başka bir iş onu yerinden almış
 	for (int32 I = 0; I < Rides.Num(); ++I)

@@ -84,6 +84,7 @@ chain(["pk_oyun",n("oyun_kapi",141.0,-4.6),n("oyun_salincak",136.3,-9.6,"park_oy
 chain(["pk_bank",n("bank_8",150.0,4.9,"park_bank")]);chain(["oyun_bank",n("bank_10",141.0,-19.1,"park_bank")])
 chain(["pk_orta",n("hv_g",160.0,7.7,"park_yer"),n("hv_gd",167.6,10.1),n("hv_d",170.8,16.0),n("hv_kd",167.6,21.9),n("hv_k",160.0,24.3),n("hv_kb",152.4,21.9),n("hv_b",149.2,16.0,"park_yer"),n("hv_gb",152.4,10.1),"hv_g"])
 chain(["hv_k",n("bank_9",160.0,25.2,"park_bank")]);chain(["hv_d",n("bank_11",171.8,16.0,"park_bank")])
+chain(["pk_dogu",n("pk_saha",181.0,3.4),"pk_uc"]);chain(["pk_saha",n("saha",181.0,8.0,"park_yer")])
 chain(["pk_orta",n("pk_guney",160.0,-10.0),n("kameriye",170.6,-10.0,"park_yer")]);chain(["pk_guney",n("pk_gun",160.0,-18.6,"park_yer")])
 plan["nav"]=dict(nodes=list(N.values()),edges=E)
 os.makedirs(os.path.join(R,"Content/Data"),exist_ok=True)

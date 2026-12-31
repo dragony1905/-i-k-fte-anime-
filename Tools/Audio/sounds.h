@@ -4,7 +4,7 @@
 #include "syn_core.h"
 #define SND(n) void n(Bus *b, Rng *g, int v)
 /* syn_fx.c: mutfak, kapı, adım, eşya */
-SND(fx_step_concrete); SND(fx_step_wood); SND(fx_step_wet); SND(fx_door_slide_open); SND(fx_door_slide_close); SND(fx_door_chime);
+SND(fx_step_concrete); SND(fx_step_wood); SND(fx_step_wet); SND(fx_ball_bounce); SND(fx_ball_rim); SND(fx_ball_net); SND(fx_door_slide_open); SND(fx_door_slide_close); SND(fx_door_chime);
 SND(fx_lavash_place); SND(fx_kofte_squish); SND(fx_kofte_spread); SND(fx_lettuce_drop); SND(fx_parsley_sprinkle); SND(fx_lemon_squeeze);
 SND(fx_sauce_pour); SND(fx_pickle_drop); SND(fx_wrap_roll); SND(fx_paper_wrap); SND(fx_plate_set); SND(fx_knife_chop); SND(fx_fridge_open);
 SND(fx_fridge_close); SND(fx_bottle_clink); SND(fx_pour_drink); SND(fx_tea_stir); SND(fx_sink_water); SND(fx_register_ding); SND(fx_cash_drawer);

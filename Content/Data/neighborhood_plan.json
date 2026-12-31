@@ -1669,6 +1669,22 @@
     "kind": "park_bank"
    },
    {
+    "id": "pk_saha",
+    "at": [
+     181.0,
+     3.4
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "saha",
+    "at": [
+     181.0,
+     8.0
+    ],
+    "kind": "park_yer"
+   },
+   {
     "id": "pk_guney",
     "at": [
      160.0,
@@ -2287,6 +2303,21 @@
    {
     "a": "hv_d",
     "b": "bank_11",
+    "cross": false
+   },
+   {
+    "a": "pk_dogu",
+    "b": "pk_saha",
+    "cross": false
+   },
+   {
+    "a": "pk_saha",
+    "b": "pk_uc",
+    "cross": false
+   },
+   {
+    "a": "pk_saha",
+    "b": "saha",
     "cross": false
    },
    {

@@ -884,6 +884,22 @@
    }
   },
   {
+   "name": "BallShoot",
+   "file": "RawAssets/Animations/A_BallShoot.fbx",
+   "frames": 36,
+   "fps": 30,
+   "duration_s": 1.2,
+   "loop": false,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "basket şutu: top göğüsten alnın üstüne çıkar, 12. karede bilekle bırakılır, eller hedefte kalır",
+   "start_pose": "Idle",
+   "check": {
+    "sole_min_mm": -0.0,
+    "slip_mm_per_frame": 0.0
+   }
+  },
+  {
    "name": "Cat_Idle",
    "file": "RawAssets/Animations/A_Cat_Idle.fbx",
    "frames": 120,

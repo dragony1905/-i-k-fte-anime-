@@ -119,6 +119,8 @@ inline constexpr FNodeRow NodeRows[] = {
 	{"hv_gb", 152.400f, 10.100f, "yol"},
 	{"bank_9", 160.000f, 25.200f, "park_bank"},
 	{"bank_11", 171.800f, 16.000f, "park_bank"},
+	{"pk_saha", 181.000f, 3.400f, "yol"},
+	{"saha", 181.000f, 8.000f, "park_yer"},
 	{"pk_guney", 160.000f, -10.000f, "yol"},
 	{"kameriye", 170.600f, -10.000f, "park_yer"},
 	{"pk_gun", 160.000f, -18.600f, "park_yer"},
@@ -244,9 +246,12 @@ inline constexpr FEdgeRow EdgeRows[] = {
 	{107, 100, false},
 	{104, 108, false},
 	{102, 109, false},
-	{90, 110, false},
+	{91, 110, false},
+	{110, 92, false},
 	{110, 111, false},
-	{110, 112, false},
+	{90, 112, false},
+	{112, 113, false},
+	{112, 114, false},
 };
 
 inline constexpr float ShopOriginX = 0.000f, ShopOriginY = 5.800f;

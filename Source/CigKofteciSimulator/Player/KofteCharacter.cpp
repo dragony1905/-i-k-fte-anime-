@@ -261,6 +261,16 @@ void AKofteCharacter::UsePhone(bool bOn)
 	}
 }
 
+FVector AKofteCharacter::BallPlace(float Shot01) const
+{
+	const FVector Low = Tray->GetComponentLocation() + FVector(0, 0, 9.0);
+	if (Shot01 < 0.0f) return Low;
+	// Avuçların ortası: klip topu göğüsten başın üstüne çıkarır
+	const FTransform R = GetMesh()->GetSocketTransform("RightHand"), L = GetMesh()->GetSocketTransform("LeftHand");
+	const FVector Mid = (R.TransformPosition(FVector(2.0, -7.5, -2.0)) + L.TransformPosition(FVector(-2.0, -7.5, -2.0))) * 0.5 + GetActorForwardVector() * 4.0;
+	return FMath::Lerp(Low, Mid, static_cast<double>(FMath::SmoothStep(0.0f, 0.35f, Shot01)));
+}
+
 void AKofteCharacter::BeginRide(FName Pose)
 {
 	StopGlide();
@@ -319,7 +329,7 @@ void AKofteCharacter::UpdateTray()
 	const UKofteGameSubsystem* Game = UKofteGameSubsystem::Get(this);
 	UKofteAssets* Assets = UKofteAssets::Get(this);
 	const bool bHas = Game && Game->HasGame() && !Game->Sim().Tray.empty();
-	const bool bShow = bHas && (StanceNow == EKofteStance::Free) && !GetCharacterMovement()->IsFalling() && !(Anim() && Anim()->IsActing());
+	const bool bShow = bHas && !bBall && (StanceNow == EKofteStance::Free) && !GetCharacterMovement()->IsFalling() && !(Anim() && Anim()->IsActing());
 	Tray->SetVisibility(bShow, true);
 	if (!bShow || !Assets) return;
 	uint32 Hash = 17;
@@ -392,7 +402,7 @@ void AKofteCharacter::Tick(float Dt)
 	if (Audio) Audio->bInside = bInsideShop;
 
 	if ((TrayTimer -= Dt) <= 0.0f) { TrayTimer = 0.1f; UpdateTray(); }
-	const bool bCarry = Tray->IsVisible();
+	const bool bCarry = Tray->IsVisible() || bBall;
 	const float Speed2D = StanceNow == EKofteStance::Riding ? RideStep : FMath::Max(GlideSpeed, static_cast<float>(GetVelocity().Size2D()) / 100.0f);
 	// Dükkânın içi dar: orada yürünür, depar düğmesi yalnızca koşturur. Hız bir anda değil, ivmeyle değişir
 	const float WantPace = bCarry ? (bSprint || (bRun && !bInsideShop) ? CarryRunSpeed : CarryWalkSpeed) : bInsideShop ? (bSprint ? 340.0f : IndoorSpeed) : bSprint ? SprintSpeed : bRun ? RunSpeed : WalkSpeed;

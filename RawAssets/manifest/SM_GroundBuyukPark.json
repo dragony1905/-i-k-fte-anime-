@@ -4,7 +4,7 @@
  "type": "static",
  "fbx": "RawAssets/Meshes/Park/SM_GroundBuyukPark.fbx",
  "glb": "RawAssets/Meshes/Park/SM_GroundBuyukPark.glb",
- "triangles": 992,
+ "triangles": 1228,
  "dimensions_m": [
   66.0,
   55.0,
@@ -15,6 +15,7 @@
   "M_StonePaving",
   "M_Concrete",
   "M_WoodWarm",
+  "M_RoadPaint",
   "M_Water"
  ],
  "collisions": 21,

@@ -1,4 +1,5 @@
 #include "UI/SKofteHud.h"
+#include "World/KoftePlayground.h"
 #include "Core/KofteGameSubsystem.h"
 #include "People/KofteCrowd.h"
 #include "People/KoftePerson.h"
@@ -266,6 +267,16 @@ TSharedRef<SWidget> SKofteHud::Bottom()
 					[
 						SNew(STextBlock).Font(Ui::Font(13, 1)).ColorAndOpacity(FLinearColor::White).ShadowOffset(FVector2D(0, 1)).ShadowColorAndOpacity(FLinearColor(0, 0, 0, 0.7f))
 						.Text_Lambda([Target]() { const FKofteTarget* T = Target(0); return T ? T->Detail : FText(); })
+					]
+					+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 9, 0, 0)
+					[
+						// basketbol: şut gücü
+						SNew(SBox).Visibility_Lambda([this]() { const AKoftePlayground* Yard = PC.IsValid() ? AKoftePlayground::Get(PC.Get()) : nullptr; return Yard && Yard->Aiming() ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+						[
+							Ui::Panel(SNew(SKofteBar).Width(240).Height(14).bNeedle(true).ZoneMin(FBall::Sweet - 0.05f).ZoneMax(FBall::Sweet + 0.05f)
+								.Color_Lambda([]() { return Ui::Colors().Accent; })
+								.Value_Lambda([this]() { const AKoftePlayground* Yard = PC.IsValid() ? AKoftePlayground::Get(PC.Get()) : nullptr; return Yard ? Yard->Power() : 0.0f; }), FMargin(12, 9), 14)
+						]
 					]
 				]
 			]

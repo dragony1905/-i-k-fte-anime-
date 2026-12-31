@@ -730,6 +730,33 @@
    "gain": 0.35,
    "duration": 24.0,
    "channels": 2
+  },
+  {
+   "name": "S_BallBounce",
+   "file": "RawAssets/Audio/S_BallBounce.wav",
+   "loop": false,
+   "category": "street",
+   "gain": 1.0,
+   "duration": 0.203,
+   "channels": 1
+  },
+  {
+   "name": "S_BallRim",
+   "file": "RawAssets/Audio/S_BallRim.wav",
+   "loop": false,
+   "category": "street",
+   "gain": 0.55,
+   "duration": 0.467,
+   "channels": 1
+  },
+  {
+   "name": "S_BallNet",
+   "file": "RawAssets/Audio/S_BallNet.wav",
+   "loop": false,
+   "category": "street",
+   "gain": 0.45,
+   "duration": 0.55,
+   "channels": 1
   }
  ]
 }

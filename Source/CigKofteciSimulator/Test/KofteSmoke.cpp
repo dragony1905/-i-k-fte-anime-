@@ -957,7 +957,7 @@ bool AKofteSmoke::RunCity()
 	AKofteDirector* Director = FindOne<AKofteDirector>(GetWorld());
 	const AKofteCrowd* Crowd = FindOne<AKofteCrowd>(GetWorld());
 	FGameSim& S = UKofteGameSubsystem::Get(this)->Sim();
-	if (City > 8 || !Hero || !Town || !Sky || !Director || Town->Districts().Num() < 3) return false;
+	if (City > 9 || !Hero || !Town || !Sky || !Director || Town->Districts().Num() < 3) return false;
 	AKofteDistrict* Square = Town->Districts()[1];
 	const double Now = GetWorld()->GetTimeSeconds();
 	auto Go = [&]() { ++City; CityAge = 0; };
@@ -991,7 +991,7 @@ bool AKofteSmoke::RunCity()
 		if (CityAge == 1) { PC->SetMode(EKofteMode::Play); PC->SetViewTarget(Hero); Put({40.0f, -4.1f}, 0.0f); S.Weather.Rain = 0.0f; Faraway = FVector(-60000.0, 0.0, 200.0); }
 		if (!Square->IsReady() && Age < 40.0) return true;
 		TrySeen = FString::Printf(TEXT("%d varlik, %d parca kuruldu"), Square->Pending(), Square->NumParts());
-		if (!Square->IsReady()) { Check(TEXT("bolge_kurulur"), false, TEXT("meydan 40 sn icinde kurulamadi")); City = 9; return false; }
+		if (!Square->IsReady()) { Check(TEXT("bolge_kurulur"), false, TEXT("meydan 40 sn icinde kurulamadi")); City = 10; return false; }
 		Town->Pretend = &Faraway;
 		Go();
 		return true;
@@ -1063,7 +1063,7 @@ bool AKofteSmoke::RunCity()
 		if (CityAge < 20) return true;
 		FString Bad;
 		const int32 Tried = Stroll(124.0f, 200.0f, Bad);
-		Check(TEXT("park_kurulur"), Park->IsReady() && Yard && Yard->NumRides() == 8 && Yard->NumDucks() == 4 && Tried > 20 && Bad.IsEmpty(), FString::Printf(TEXT("%d parca, %d alet, %d ordek; %d nokta; "), Park->NumParts(), Yard ? Yard->NumRides() : 0, Yard ? Yard->NumDucks() : 0, Tried) + Bad.Left(300));
+		Check(TEXT("park_kurulur"), Park->IsReady() && Yard && Yard->NumRides() == 8 && Yard->NumDucks() == 4 && Yard->NumHoops() == 2 && Tried > 20 && Bad.IsEmpty(), FString::Printf(TEXT("%d parca, %d alet, %d ordek; %d nokta; "), Park->NumParts(), Yard ? Yard->NumRides() : 0, Yard ? Yard->NumDucks() : 0, Tried) + Bad.Left(300));
 		Go();
 		return true;
 	}
@@ -1106,19 +1106,41 @@ bool AKofteSmoke::RunCity()
 		if (Now - RideOff < 1.0) return true;
 		const FVec2 At = KofteUE::FromUE(Hero->GetActorLocation());
 		const bool bUp = Hero->Stance() == EKofteStance::Free && FMath::Abs(Hero->GetActorRotation().Pitch) < 1.0 && Hero->GetCapsuleComponent()->GetCollisionEnabled() == ECollisionEnabled::QueryAndPhysics;
+		RideOff = 0.0;
 		Check(TEXT("kaydiraktan_kayar"), RideTop > 300.0f && bUp && (At - FVec2(152.1f, -9.0f)).Len() < 1.2f, RideSeen + FString::Printf(TEXT("en yuksek %.0f cm; inince %s, %.1f,%.1f"), RideTop, bUp ? TEXT("ayakta") : TEXT("AYAKTA DEGIL"), At.X, At.Y));
+		Go();
+		return true;
+	}
+	if (City == 8) // basketbol: top tuşla alınır, gösterge yeşildeyken atılır, sayı yazılır
+	{
+		if (CityAge < 12) { Put({182.0f, 15.5f}, 90.0f); RideSeen = TEXT(""); bRideShot = false; return true; }
+		if (CityAge == 12) { if (!TapFor(Offered(EKofteUse::TakeBall))) RideSeen = TEXT("TOP ONERILMEDI; "); return true; }
+		if (CityAge < 18) return true;
+		if (Yard && Yard->Score() == 0 && Age < 60.0)
+		{
+			const float Next = Yard->Power() + static_cast<float>(GetWorld()->GetDeltaSeconds()) / 0.95f;
+			FVector BallAt;
+			if (Yard->Aiming()) { if (Next > 0.70f && Next < 0.80f) { TapFor(Offered(EKofteUse::Shoot)); ++RideOff; } }
+			else if (Yard->CanShoot() && CityAge % 6 == 0) { Put({181.0f, 14.6f}, 90.0f); TapFor(Offered(EKofteUse::Aim)); }
+			else if (Yard->HasBall() && !bRideShot && RideOff > 0) { bRideShot = true; const FVector P = Hero->GetActorLocation(); ShootFrom(P + FVector(-260, 190, 60), P + FVector(30, -40, 45), 62.0f, TEXT("basket_sut")); Wait = 2; }
+			else if (!Yard->HasBall()) { PC->SetViewTarget(Hero); if (Yard->BallNear(Hero->GetActorLocation(), BallAt)) { if (CityAge % 5 == 0) TapFor(Offered(EKofteUse::TakeBall)); } else if (CityAge % 25 == 0) { const FVec2 B = Yard->BallAt(); Put(B + FVec2(0.0f, 0.9f), 90.0f); } }
+			return true;
+		}
+		PC->SetViewTarget(Hero);
+		Check(TEXT("basket_atilir"), Yard && Yard->Score() >= 2, RideSeen + FString::Printf(TEXT("%.0f atista %d sayi, %.0f sn"), RideOff, Yard ? Yard->Score() : 0, Age));
+		if (Yard && Yard->HasBall()) Yard->DropBall();
 		Go();
 		return true;
 	}
 	// görüntüler
 	static const FShot Views[] = {
 		{TEXT("park"), 10.5f, 0.3f, 0.0f, {126.5f, 1.6f, 2.4f}, {150.0f, 4.5f, 1.2f}, 72.0f}, {TEXT("park_oyun"), 10.0f, 0.25f, 0.0f, {131.0f, -2.6f, 2.8f}, {143.5f, -12.0f, 1.2f}, 70.0f}, {TEXT("park_havuz"), 11.0f, 0.3f, 0.0f, {157.5f, 6.4f, 2.0f}, {161.0f, 18.0f, 0.4f}, 70.0f},
-		{TEXT("park_kusbakisi"), 14.0f, 0.3f, 0.0f, {118.0f, -36.0f, 34.0f}, {162.0f, 6.0f, 0.0f}, 56.0f}, {TEXT("park_gece"), 21.0f, 0.2f, 0.0f, {126.5f, 1.6f, 2.4f}, {150.0f, 4.5f, 1.2f}, 72.0f},
+		{TEXT("basketbol"), 15.0f, 0.25f, 0.0f, {172.4f, 6.4f, 4.6f}, {181.5f, 20.0f, 0.9f}, 74.0f}, {TEXT("park_kusbakisi"), 14.0f, 0.3f, 0.0f, {118.0f, -36.0f, 34.0f}, {162.0f, 6.0f, 0.0f}, 56.0f}, {TEXT("park_gece"), 21.0f, 0.2f, 0.0f, {126.5f, 1.6f, 2.4f}, {150.0f, 4.5f, 1.2f}, 72.0f},
 		{TEXT("cami_meydandan"), 10.5f, 0.3f, 0.0f, {108.0f, 13.5f, 1.9f}, {72.0f, 19.0f, 9.5f}, 66.0f}, {TEXT("cami_caddeden"), 15.5f, 0.3f, 0.0f, {22.0f, -1.6f, 1.8f}, {76.0f, 12.0f, 8.5f}, 48.0f},
 		{TEXT("cami_avlu"), 14.0f, 0.3f, 0.0f, {88.6f, 13.3f, 1.8f}, {74.0f, 21.0f, 5.2f}, 82.0f}, {TEXT("meydan"), 16.2f, 0.3f, 0.0f, {94.2f, -12.5f, 5.2f}, {110.0f, 6.0f, 0.8f}, 74.0f},
 		{TEXT("cami_gece"), 21.0f, 0.2f, 0.0f, {106.0f, 10.0f, 1.9f}, {72.0f, 19.0f, 9.5f}, 66.0f}, {TEXT("meydan_kusbakisi"), 14.0f, 0.3f, 0.0f, {132.0f, -34.0f, 34.0f}, {74.0f, 12.0f, 4.0f}, 52.0f}};
 	const int32 K = (CityAge - 1) / 2;
-	if (K >= (bBrief ? 3 : static_cast<int32>(UE_ARRAY_COUNT(Views)))) { Sky->Unfreeze(); City = 9; return false; }
+	if (K >= (bBrief ? 3 : static_cast<int32>(UE_ARRAY_COUNT(Views)))) { Sky->Unfreeze(); City = 10; return false; }
 	const FShot& X = Views[K];
 	if (CityAge % 2) { Sky->Freeze(X.Hour, X.Cloud, X.Rain); Director->Shot(KofteUE::ToUE(X.From), KofteUE::ToUE(X.At), X.Fov); PC->SetViewTarget(Director); Wait = Sky->SettleFrames(); }
 	else { Shoot(X.Name); Wait = 4; }

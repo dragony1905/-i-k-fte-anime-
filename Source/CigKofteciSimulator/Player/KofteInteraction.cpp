@@ -60,6 +60,14 @@ void UKofteInteraction::Scan()
 	const AKofteShop* Shop = First<AKofteShop>(GetWorld());
 
 	if (PC->Passing()) return;
+	if (Yard && Yard->HasBall()) // elde top varken: şut ya da bırakma
+	{
+		if (Yard->Aiming()) Offer(EKofteUse::Shoot, 1, Me, 100.0, 1.0, INVTEXT("Bırak!"), INVTEXT("Çizgi yeşildeyken bas"), "yukari");
+		else if (Yard->CanShoot()) Offer(EKofteUse::Aim, 0, Me, 100.0, 1.0, INVTEXT("Şut at"), INVTEXT("Potaya bak, güç göstergesi başlar"), "yukari");
+		Offer(EKofteUse::DropBall, 2, Me, 100.0, 1.6, INVTEXT("Topu bırak"), FText::GetEmpty(), "kapat");
+		Rank();
+		return;
+	}
 	if (const AKofteInterior* In = AKofteInterior::Get(this); In && In->Inside()) { ScanStore(*In); Rank(); return; }
 	auto Add = [this](EKofteUse Use, int32 Id, const FVector& At, double Radius, double Bias, const FText& Title, const FText& Detail, FName Icon, int32 Extra = 0, float Yaw = 0.0f) { Offer(Use, Id, At, Radius, Bias, Title, Detail, Icon, Extra, Yaw); };
 
@@ -184,6 +192,8 @@ void UKofteInteraction::Scan()
 	}
 	if (Yard)
 	{
+		FVector BallAt;
+		if (Yard->BallNear(Me, BallAt)) Add(EKofteUse::TakeBall, 0, BallAt, 150.0, 0.6, INVTEXT("Topu al"), Yard->Score() > 0 ? FText::Format(INVTEXT("Toplam sayın: {0}"), KofteUE::Num(Yard->Score())) : INVTEXT("Basketbol"), "yildiz");
 		TArray<AKoftePlayground::FSpot> Toys;
 		Yard->Near(Me, Toys);
 		for (const AKoftePlayground::FSpot& P : Toys)
@@ -303,7 +313,7 @@ void UKofteInteraction::Perform(const FKofteTarget& T)
 	UKofteAudio* Audio = UKofteAudio::Get(this);
 	if (!Hero || !Game) return;
 	FGameSim& S = Game->Sim();
-	if (T.Use != EKofteUse::GetOff && T.Use != EKofteUse::Swing && T.Use != EKofteUse::Slide) Hero->LookAtPoint(T.At + FVector(0, 0, T.Use == EKofteUse::Cat ? 0 : 60), 2.0f);
+	if (T.Use != EKofteUse::Aim && T.Use != EKofteUse::Shoot && T.Use != EKofteUse::DropBall && T.Use != EKofteUse::GetOff && T.Use != EKofteUse::Swing && T.Use != EKofteUse::Slide) Hero->LookAtPoint(T.At + FVector(0, 0, T.Use == EKofteUse::Cat ? 0 : 60), 2.0f);
 	switch (T.Use)
 	{
 	case EKofteUse::Greet: if (S.Greet(T.Id) == ECommand::Ok) { Hero->Gesture("Wave"); Hero->Emote(EKofteFace::Smile, 2.5f); Hero->Speak(1.0f); } break;
@@ -392,6 +402,10 @@ void UKofteInteraction::Perform(const FKofteTarget& T)
 		if (Audio) Audio->Play("S_PourDrink", 0.7f, 1.2f);
 		PC->Notify(INVTEXT("Buz gibi! Ağzının suyunu sil"), "damla");
 		break;
+	case EKofteUse::TakeBall: if (AKoftePlayground* Yard = AKoftePlayground::Get(this); Yard && Yard->TakeBall(Hero)) Hero->Emote(EKofteFace::Smile, 2.0f); break;
+	case EKofteUse::Aim: if (AKoftePlayground* Yard = AKoftePlayground::Get(this)) Yard->StartAim(); break;
+	case EKofteUse::Shoot: if (AKoftePlayground* Yard = AKoftePlayground::Get(this)) Yard->Release(); break;
+	case EKofteUse::DropBall: if (AKoftePlayground* Yard = AKoftePlayground::Get(this)) Yard->DropBall(); break;
 	case EKofteUse::Swing:
 	case EKofteUse::Slide:
 		if (AKoftePlayground* Yard = AKoftePlayground::Get(this); Yard && Yard->Ride(T.Id, Hero)) Hero->Emote(EKofteFace::Smile, 6.0f);

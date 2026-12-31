@@ -640,6 +640,21 @@ def swing_sit(c, r):
     c.breathe(1)
 
 
+@clip("BallShoot", 36, False, "basket şutu: top göğüsten alnın üstüne çıkar, 12. karede bilekle bırakılır, eller hedefte kalır")
+def ball_shoot(c, r):
+    b, H = r.base, r.H
+    c.k("hip", [(0, b["hip"]), (5, (0, .030, -.075)), (12, (0, -.010, -.002)), (20, (0, -.010, -.002)), (36, b["hip"])])
+    c.k("hipr", [(0, b["hipr"]), (5, (8, 0, 0)), (12, (-2, 0, 0)), (22, (-2, 0, 0)), (36, b["hipr"])])
+    c.k("chr", [(0, b["chr"]), (5, (8, 0, 0)), (12, (-7, 0, 3)), (22, (-6, 0, 3)), (36, b["chr"])], .5)
+    c.k("hdr", [(0, b["hdr"]), (6, (-10, 0, 0)), (12, (-14, 0, 0)), (24, (-14, 0, 0)), (36, b["hdr"])])
+    lo = H("Right", (-.110, -.300, 1.120), (.10, -.55, .80), (.97, -.10, -.10), "palm", (-.80, .30, -.55), 0, "tray")
+    up = H("Right", (-.095, -.230, 1.540), (.10, .15, .98), (.70, -.70, .10), "palm", (-.70, -.55, -.30), 0, "tray")
+    go = H("Right", (-.060, -.330, 1.640), (.05, -.75, .55), (.25, -.60, -.75), "palm", (-.60, -.55, -.35), 0, "soft")
+    c.hand("Right", [(0, r.relaxR), (4, lo), (10, up), (14, go), (24, go.but(move=(0, -.004, -.006))), (36, r.relaxR)])
+    lu = r.mirror(up)
+    c.hand("Left", [(0, r.relaxL), (4, r.mirror(lo)), (10, lu), (15, lu.but(move=(.05, .01, -.03), curl="soft")), (24, lu.but(move=(.07, .02, -.07), curl="soft")), (36, r.relaxL)])
+
+
 @clip("SlideSit", 60, True, "kaydırakta oturur: bacaklar öne uzanmış, eller iki yanda kenarda, gövde hafif geride")
 def slide_sit(c, r):
     use_pose(c, seat_pose(r))

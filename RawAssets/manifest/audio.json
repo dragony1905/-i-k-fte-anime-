@@ -808,5 +808,35 @@
   "category": "music",
   "source": "Tools/Audio/ses_uret.py",
   "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_BallBounce",
+  "file": "RawAssets/Audio/S_BallBounce.wav",
+  "seconds": 0.203,
+  "channels": 1,
+  "loop": false,
+  "category": "street",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_BallRim",
+  "file": "RawAssets/Audio/S_BallRim.wav",
+  "seconds": 0.467,
+  "channels": 1,
+  "loop": false,
+  "category": "street",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_BallNet",
+  "file": "RawAssets/Audio/S_BallNet.wav",
+  "seconds": 0.55,
+  "channels": 1,
+  "loop": false,
+  "category": "street",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
  }
 ]

@@ -85,3 +85,57 @@ TEST(oyunalani, ordek_havuzdan_cikmaz)
 	}
 	CHECK(Way > 200.0f);
 }
+
+namespace
+{
+const std::vector<FHoop> Court = {{{0.0f, 0.0f}, {0.0f, 1.0f}}, {{0.0f, 19.0f}, {0.0f, -1.0f}}};
+int Shots(float Distance, float Side, float Power, float YawOff, float Dt)
+{
+	FBall B;
+	B.Shoot({Side, Distance, 2.0f}, Court[0], Power, YawOff);
+	int Got = 0;
+	for (float T = 0.0f; T < 6.0f; T += Dt)
+	{
+		Got += B.Step(Dt, Court, {-6.0f, -1.5f}, {6.0f, 20.5f}, 0.0f) == EBallEvent::Score;
+		CHECK(B.Pos.Z >= FBall::Radius - 0.001f && B.Pos.Z < 12.0f);
+		CHECK(B.Pos.X >= -6.0f && B.Pos.X <= 6.0f && B.Pos.Y >= -1.5f && B.Pos.Y <= 20.5f);
+	}
+	return Got;
+}
+}
+
+TEST(oyunalani, basket_dogru_gucle_girer)
+{
+	int In = 0, Tried = 0, Weak = 0, Wide = 0;
+	for (const float D : {2.0f, 3.5f, 5.0f, 6.5f, 8.0f}) for (const float X : {-2.0f, 0.0f, 1.5f}) for (const float Dt : {1.0f / 60.0f, 1.0f / 20.0f})
+	{
+		++Tried;
+		const int Got = Shots(D, X, FBall::Sweet, 0.0f, Dt);
+		CHECK(Got <= 1); // bir atıştan iki kez sayı yazılmaz
+		In += Got;
+		if (!Got) std::printf("   kaçtı: uzaklık %.1f yan %.1f\n", D, X);
+		Weak += Shots(D, X, 0.15f, 0.0f, Dt);
+		Wide += Shots(D, X, FBall::Sweet, 0.25f, Dt);
+	}
+	int Window = 0;
+	for (int I = 0; I <= 100; ++I) Window += Shots(4.6f, 0.0f, static_cast<float>(I) / 100.0f, 0.0f, 1.0f / 60.0f);
+	std::printf("   tam isabet %d/%d, zayıf atış %d, yana kaçan %d; serbest atışta göstergenin %%%d'i sayı\n", In, Tried, Weak, Wide, Window);
+	CHECK(In == Tried);
+	CHECK(Weak == 0);
+	CHECK(Wide <= 2);
+	CHECK(Window >= 6 && Window <= 45);
+	CHECK(FBall::Points({0.0f, 7.0f}, Court[0]) == 3 && FBall::Points({0.0f, 4.0f}, Court[0]) == 2);
+}
+
+TEST(oyunalani, top_durur)
+{
+	FBall B;
+	B.Pos = {1.0f, 9.0f, 1.8f};
+	B.Vel = {2.0f, 1.0f, 0.0f};
+	int Bounces = 0;
+	float T = 0.0f;
+	for (; T < 30.0f && !B.IsStill(0.0f); T += 1.0f / 60.0f) Bounces += B.Step(1.0f / 60.0f, Court, {-6.0f, -1.5f}, {6.0f, 20.5f}, 0.0f) == EBallEvent::Bounce;
+	std::printf("   %d kez sekip %.1f sn'de durdu\n", Bounces, T);
+	CHECK(Bounces >= 3);
+	CHECK(T < 12.0f);
+}

@@ -17,7 +17,7 @@ const FCityMap& FCityMap::Get()
 		// Caddenin doğusu: büyük cami, avlusu ve şehir meydanı (Tools/Blender/meydan.py)
 		{"meydan", "Hoşino Meydanı", "meydan_layout", {46.0f, -22.0f, 124.0f, 33.0f}, {{45.0f, -5.6f, 92.6f, 5.6f}, {46.4f, 5.4f, 92.6f, 32.8f}, {92.4f, -21.4f, 123.0f, 32.4f}}, false},
 		// Meydanın doğusu: büyük park (Tools/Blender/park.py); giriş çitin 0-6 m arasındaki açıklığı
-		{"park", "Büyük Park", "park_layout", {124.0f, -22.0f, 190.0f, 33.0f}, {{122.8f, 0.45f, 125.4f, 5.55f}, {125.2f, -21.0f, 189.0f, 32.0f}}, false},
+		{"park", "Büyük Park", "park_layout", {124.0f, -22.0f, 190.0f, 33.0f}, {{122.8f, 0.47f, 125.4f, 5.43f}, {125.2f, -21.0f, 189.0f, 32.0f}}, false},
 	});
 	return Map;
 }

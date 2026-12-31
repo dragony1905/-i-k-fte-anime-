@@ -57,6 +57,8 @@ public:
 	void LookAtPoint(const FVector& World, float Seconds) { LookPoint = World; LookLeft = Seconds; }
 	UKofteAnimInstance* Anim() const;
 	bool bInsideShop = false;
+	bool bBall = false;                             // elinde basket topu var: tepsi taşır gibi iki elle tutar
+	FVector BallPlace(float Shot01) const;          // topun eldeki yeri; 0..1: şut sırasında ellerin arasında
 	UCameraComponent* GetCamera() const { return Camera; }
 
 	// Blueprint'te (BP_Oyuncu) derlemeden değiştirilebilen ayarlar, cm ve sn

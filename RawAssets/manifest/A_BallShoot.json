@@ -1,0 +1,18 @@
+{
+ "name": "A_BallShoot",
+ "category": "Animations",
+ "type": "animation",
+ "fbx": "RawAssets/Animations/A_BallShoot.fbx",
+ "clip": "BallShoot",
+ "frames": 36,
+ "fps": 30,
+ "loop": false,
+ "root_speed_m_s": 0.0,
+ "bones": 57,
+ "triangles": 0,
+ "materials": [],
+ "skeleton": "SK_Player",
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "Tools/Blender/char_export_anims.py (char_anim.py, char_clips.py)",
+ "note": "basket şutu: top göğüsten alnın üstüne çıkar, 12. karede bilekle bırakılır, eller hedefte kalır"
+}
