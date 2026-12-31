@@ -183,7 +183,7 @@ def _(m):
     V = [U(v) for a in (-1, 1) for b in (-g, g) for v in ((0, a, b), (a, b, 0), (b, 0, a))]                      # yirmi yüzlünün on iki köşesi
     for n in V:
         t = U((n[1], -n[0], 0)) if abs(n[2]) < .9 else (1, 0, 0); b = U((n[1] * t[2] - n[2] * t[1], n[2] * t[0] - n[0] * t[2], n[0] * t[1] - n[1] * t[0]))
-        for q, c in ((.030, "#23262C"), (.016, "#2B2F36")):                                                     # içi dolu beşgen halkaları
+        for q, c in ((.030, "#23262C"), (.018, "#2B2F36"), (.005, "#2B2F36")):                                                     # içi dolu beşgen halkaları
             P = [U(tuple(n[k] + (t[k] * math.cos(a) + b[k] * math.sin(a)) * q / r for k in range(3))) for a in [i * 2 * math.pi / 5 for i in range(5)]]
             m.tube([tuple(c0 * (r - .0035) for c0 in p) for p in P], .0085 if q > .02 else .0095, "M_Plastic", c, segs=6, closed=True)
 
