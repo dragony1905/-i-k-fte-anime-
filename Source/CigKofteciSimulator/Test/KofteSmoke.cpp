@@ -1069,7 +1069,14 @@ bool AKofteSmoke::RunLife()
 	}
 	if (Life == 5) // içerisi: oda, çalışan, ayakların yere basması
 	{
-		if (LifeAge < 26) return true;
+		const FVector Mid = In->ExitAt();
+		if (LifeAge == 20) // kamera birkaç kare önce yerine geçer: örtme elemesi eski kameranın gördüğüne göre çalışır
+		{
+			Hero->SetActorHiddenInGame(true); // oda çekimi: önünde kendisi durmasın
+			FindOne<AKofteDirector>(GetWorld())->Shot(Mid + FVector(0, -18, 92), Mid + FVector(0, -360, -6), 88.0f);
+			PC->SetViewTarget(FindOne<AKofteDirector>(GetWorld()));
+		}
+		if (LifeAge < 28) return true;
 		const AKoftePerson* Who = In->Clerk();
 		const double Feet = Hero->GetActorLocation().Z - 82.0;
 		FCollisionQueryParams Q;
@@ -1077,9 +1084,7 @@ bool AKofteSmoke::RunLife()
 		const bool bStuck = GetWorld()->OverlapBlockingTestByChannel(Hero->GetActorLocation() + FVector(0, 0, 4), FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(20.0f, 78.0f), Q);
 		if (!Who || Who->IsHidden() || FMath::Abs(Feet) > 6.0 || bStuck || In->Spots().Num() < 2 || !Hero->bInsideShop) LifeBad.Add(FString::Printf(TEXT("%s: calisan %d, ayak %.0f cm, %s, %d urun"), *Id, Who && !Who->IsHidden() ? 1 : 0, Feet, bStuck ? TEXT("sikismis") : TEXT("serbest"), In->Spots().Num()));
 		LifeSeen += FString::Printf(TEXT("%s: %d esya, %d urun, calisan %s, %d musteri; "), *Id, In->Pieces(), In->Spots().Num(), In->ClerkId() >= 0 ? TEXT("komsu") : TEXT("kendi"), In->Shoppers());
-		const FVector Mid = In->ExitAt();
-		Hero->SetActorHiddenInGame(true); // oda çekimi: önünde kendisi durmasın
-		ShootFrom(Mid + FVector(0, -18, 92), Mid + FVector(0, -360, -6), 88.0f, *FString::Printf(TEXT("ic_%s"), *Id));
+		Shoot(*FString::Printf(TEXT("ic_%s"), *Id));
 		Go(LifeStore == 0 ? 6 : 8);
 		Wait = 3;
 		return true;

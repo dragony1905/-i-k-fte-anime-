@@ -216,7 +216,13 @@ void AKofteInterior::Refresh()
 	const FName Mesh(*KofteUE::Str(Body));
 	if (Staff && Staff->Key != Key) Staff->Become(Key, Mesh);
 	TArray<int32> Want;
-	for (const int32 Id : S.Shoppers(Now)) if (Want.Num() < FMath::Min(MaxShoppers, Rooms[Idx(Now)].Guests.Num()) && Id != ClerkNow) Want.Add(Id);
+	for (const int32 Id : S.Shoppers(Now))
+	{
+		if (Want.Num() >= FMath::Min(MaxShoppers, Rooms[Idx(Now)].Guests.Num()) || Id == ClerkNow) continue;
+		const EArchetype T = S.Town.Residents[static_cast<size_t>(Id)].Type; // ikizler aynı odada görünmesin
+		const bool bTwin = (ClerkNow >= 0 && S.Town.Residents[static_cast<size_t>(ClerkNow)].Type == T) || Want.ContainsByPredicate([&S, T](int32 O) { return S.Town.Residents[static_cast<size_t>(O)].Type == T; });
+		if (!bTwin) Want.Add(Id);
+	}
 	for (AKoftePerson* P : Guests) if (P && P->Key >= 0 && !Want.Contains(P->Key)) P->Release();
 	for (const int32 Id : Want)
 	{

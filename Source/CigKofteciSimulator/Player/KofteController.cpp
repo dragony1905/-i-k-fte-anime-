@@ -593,7 +593,7 @@ void AKofteController::TickTalk(float Dt)
 	const float Yaw = static_cast<float>(Way.Rotation().Yaw);
 	Hero()->SetActorRotation(FMath::RInterpTo(Hero()->GetActorRotation(), FRotator(0, Yaw, 0), Dt, 7.0f));
 	Hero()->LookAtPoint(P->HeadLocation() - FVector(0, 0, 22), 0.5f);
-	SetControlRotation(FMath::RInterpTo(GetControlRotation(), FRotator(-7, Yaw + (Hero()->IsFirstPerson() ? 0.0f : 24.0f), 0), Dt, 4.0f));
+	SetControlRotation(FMath::RInterpTo(GetControlRotation(), FRotator(-7, Yaw + (Hero()->IsFirstPerson() ? 0.0f : 33.0f), 0), Dt, 4.0f));
 	static const FKey Pick[9][2] = {{EKeys::One, EKeys::Gamepad_DPad_Left}, {EKeys::Two, EKeys::Gamepad_DPad_Up}, {EKeys::Three, EKeys::Gamepad_DPad_Right}, {EKeys::Four, EKeys::Gamepad_DPad_Down}, {EKeys::Five, EKeys::Gamepad_LeftShoulder},
 		{EKeys::Six, EKeys::Gamepad_RightShoulder}, {EKeys::Seven, EKeys::Gamepad_LeftTrigger}, {EKeys::Eight, EKeys::Gamepad_RightTrigger}, {EKeys::Nine, EKeys::Gamepad_LeftThumbstick}};
 	for (int32 I = 0; I < 9 && ModeNow == EKofteMode::Talk; ++I) if (WasInputKeyJustPressed(Pick[I][0]) || WasInputKeyJustPressed(Pick[I][1])) { TalkPick(I); break; }

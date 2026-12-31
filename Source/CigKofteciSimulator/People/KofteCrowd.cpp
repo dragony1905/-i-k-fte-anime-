@@ -290,6 +290,9 @@ void AKofteCrowd::Tick(float Dt)
 	for (const FCandidate& C : List) Keep.Add(C.Key);
 	for (AKoftePerson* P : Pool) if (P && P->Key >= 0 && !Keep.Contains(P->Key)) P->Release();
 
+	const AKofteController* Chat = Cast<AKofteController>(GetWorld()->GetFirstPlayerController());
+	const bool bTalking = Chat && Chat->Mode() == EKofteMode::Talk; // konuşurken araya giren geçici kişiler görüntüyü kapatmasın
+	const int32 Talker = bTalking ? Chat->Chat().Id : -1;
 	const float Alpha = Game->Alpha();
 	// Yürüyenler birbirinin ve oyuncunun içinden geçmez: yalnızca görüntü, hafifçe yana kayar
 	const APawn* Me = UGameplayStatics::GetPlayerPawn(this, 0);
@@ -347,7 +350,7 @@ void AKofteCrowd::Tick(float Dt)
 		A.Speed = T.Speed;
 		P->Act(A, Dt);
 		// Kameranın içinden geçen kişi o an çizilmez: ekranı ceketinin içi kapatmasın
-		const bool bInEye = FVector::Dist2D(Eye, A.Pos) < 55.0 && Eye.Z > A.Pos.Z && Eye.Z < A.Pos.Z + 190.0;
+		const bool bInEye = FVector::Dist2D(Eye, A.Pos) < (bTalking && C.Key != Talker ? 150.0 : 55.0) && Eye.Z > A.Pos.Z && Eye.Z < A.Pos.Z + 190.0;
 		if (P->IsHidden() != bInEye) P->SetActorHiddenInGame(bInEye);
 	}
 	TickCats(Dt);
