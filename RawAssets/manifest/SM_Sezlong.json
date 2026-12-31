@@ -1,0 +1,21 @@
+{
+ "name": "SM_Sezlong",
+ "category": "Sahil",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Sahil/SM_Sezlong.fbx",
+ "glb": "RawAssets/Meshes/Sahil/SM_Sezlong.glb",
+ "triangles": 604,
+ "dimensions_m": [
+  0.74,
+  2.096,
+  0.889
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_Fabric"
+ ],
+ "collisions": 2,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "ahşap şezlong, çizgili kumaş; ayak ucu -Y, oturma yüksekliği 0,36 m"
+}

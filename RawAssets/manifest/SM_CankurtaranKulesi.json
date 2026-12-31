@@ -1,0 +1,23 @@
+{
+ "name": "SM_CankurtaranKulesi",
+ "category": "Sahil",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Sahil/SM_CankurtaranKulesi.fbx",
+ "glb": "RawAssets/Meshes/Sahil/SM_CankurtaranKulesi.glb",
+ "triangles": 1617,
+ "dimensions_m": [
+  2.857,
+  3.265,
+  5.462
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_MetalPainted",
+  "M_Plastic",
+  "M_Fabric"
+ ],
+ "collisions": 3,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "cankurtaran kulesi: eğik ayaklar, kabin, merdiven arkada (+Y); önü -Y"
+}

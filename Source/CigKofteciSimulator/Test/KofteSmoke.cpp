@@ -962,7 +962,7 @@ bool AKofteSmoke::RunCity()
 	AKofteDirector* Director = FindOne<AKofteDirector>(GetWorld());
 	const AKofteCrowd* Crowd = FindOne<AKofteCrowd>(GetWorld());
 	FGameSim& S = UKofteGameSubsystem::Get(this)->Sim();
-	if (City >= CityDone || !Hero || !Town || !Sky || !Director || Town->Districts().Num() < 5) return false;
+	if (City >= CityDone || !Hero || !Town || !Sky || !Director || Town->Districts().Num() < 6) return false;
 	AKofteDistrict* Square = Town->Districts()[1];
 	const double Now = GetWorld()->GetTimeSeconds();
 	auto Go = [&]() { ++City; CityAge = 0; };
@@ -993,7 +993,7 @@ bool AKofteSmoke::RunCity()
 	const double Age = Now - CityBegan;
 	if (City == 0) // uzaklaşınca kalkar
 	{
-		if (CityAge == 1) { PC->SetMode(EKofteMode::Play); PC->SetViewTarget(Hero); Put({40.0f, -4.1f}, 0.0f); S.Weather.Rain = 0.0f; Faraway = FVector(-60000.0, 0.0, 200.0); }
+		if (CityAge == 1) { S.Clock.Minute = 11.0 * 60.0; PC->SetMode(EKofteMode::Play); PC->SetViewTarget(Hero); Put({40.0f, -4.1f}, 0.0f); S.Weather.Rain = 0.0f; Faraway = FVector(-60000.0, 0.0, 200.0); }
 		if (!Square->IsReady() && Age < 40.0) return true;
 		TrySeen = FString::Printf(TEXT("%d varlik, %d parca kuruldu"), Square->Pending(), Square->NumParts());
 		if (!Square->IsReady()) { Check(TEXT("bolge_kurulur"), false, TEXT("meydan 40 sn icinde kurulamadi")); City = CityDone; return false; }
@@ -1142,17 +1142,18 @@ bool AKofteSmoke::RunCity()
 		if (CityAge == 1) { Put({107.0f, -20.5f}, 90.0f); return true; }
 		AKofteDistrict* Bazaar = Town->Districts()[3];
 		AKofteDistrict* School = Town->Districts()[4];
-		if ((!Bazaar->IsReady() || !School->IsReady()) && Age < 60.0) return true;
+		AKofteDistrict* Coast = Town->Districts()[5];
+		if ((!Bazaar->IsReady() || !School->IsReady() || !Coast->IsReady()) && Age < 90.0) return true;
 		if (CityAge < 20) return true;
 		FString Bad;
 		const int32 Tried = Stroll(60.0f, 240.0f, Bad, true);
-		Check(TEXT("carsi_okul_kurulur"), Bazaar->IsReady() && School->IsReady() && Tried > 60 && Bad.IsEmpty(), FString::Printf(TEXT("%d + %d parca; %d nokta; "), Bazaar->NumParts(), School->NumParts(), Tried) + Bad.Left(400));
+		Check(TEXT("carsi_okul_kurulur"), Bazaar->IsReady() && School->IsReady() && Coast->IsReady() && Tried > 95 && Bad.IsEmpty(), FString::Printf(TEXT("%d + %d + %d parca; %d nokta; "), Bazaar->NumParts(), School->NumParts(), Coast->NumParts(), Tried) + Bad.Left(400));
 		Go();
 		return true;
 	}
 	if (City == 10) // meydandan çarşıya gerçekten yürünür (güney çitindeki geçit)
 	{
-		if (CityAge < 6) { Put({107.0f, -18.5f}, 90.0f); return true; }
+		if (CityAge < 6) { Put({106.3f, -18.5f}, 90.0f); return true; } // kedi babalarının arasından
 		if (CityAge == 6) Press(EKeys::W, true);
 		const FVec2 At = KofteUE::FromUE(Hero->GetActorLocation());
 		if (At.Y > -30.0f && Age < 14.0) return true;
@@ -1321,6 +1322,7 @@ bool AKofteSmoke::RunCity()
 	static const FShot Views[] = {
 		{TEXT("carsi"), 10.5f, 0.3f, 0.0f, {107.0f, -20.5f, 2.2f}, {106.0f, -50.0f, 2.0f}, 72.0f}, {TEXT("carsi_kose"), 13.0f, 0.3f, 0.0f, {117.0f, -55.5f, 2.2f}, {101.0f, -38.0f, 2.6f}, 74.0f}, {TEXT("okul"), 10.0f, 0.3f, 0.0f, {164.0f, -56.5f, 2.2f}, {174.0f, -36.0f, 4.0f}, 74.0f},
 		{TEXT("hastane"), 14.0f, 0.3f, 0.0f, {162.0f, -48.2f, 2.2f}, {173.0f, -70.0f, 4.5f}, 74.0f}, {TEXT("benzin"), 15.0f, 0.3f, 0.0f, {92.5f, -52.0f, 2.2f}, {78.0f, -40.0f, 2.2f}, 74.0f}, {TEXT("saha"), 15.5f, 0.3f, 0.0f, {194.5f, -46.0f, 4.5f}, {212.0f, -34.0f, 0.8f}, 74.0f},
+		{TEXT("sahil"), 12.0f, 0.3f, 0.0f, {128.0f, -91.0f, 3.2f}, {100.0f, -118.0f, 0.0f}, 76.0f}, {TEXT("iskele"), 11.0f, 0.3f, 0.0f, {131.0f, -135.0f, 2.3f}, {104.0f, -98.0f, 1.0f}, 74.0f}, {TEXT("sahil_aksam"), 18.4f, 0.3f, 0.0f, {96.0f, -90.0f, 2.2f}, {132.0f, -124.0f, 0.4f}, 74.0f},
 		{TEXT("carsi_gece"), 21.0f, 0.2f, 0.0f, {107.0f, -20.5f, 2.2f}, {106.0f, -50.0f, 2.0f}, 72.0f}, {TEXT("guney_kusbakisi"), 14.0f, 0.3f, 0.0f, {100.0f, -96.0f, 42.0f}, {150.0f, -40.0f, 0.0f}, 60.0f},
 		{TEXT("park"), 10.5f, 0.3f, 0.0f, {126.5f, 1.6f, 2.4f}, {150.0f, 4.5f, 1.2f}, 72.0f}, {TEXT("park_oyun"), 10.0f, 0.25f, 0.0f, {131.0f, -2.6f, 2.8f}, {143.5f, -12.0f, 1.2f}, 70.0f}, {TEXT("park_havuz"), 11.0f, 0.3f, 0.0f, {157.5f, 6.4f, 2.0f}, {161.0f, 18.0f, 0.4f}, 70.0f},
 		{TEXT("basketbol"), 15.0f, 0.25f, 0.0f, {172.4f, 6.4f, 4.6f}, {181.5f, 20.0f, 0.9f}, 74.0f}, {TEXT("park_kusbakisi"), 14.0f, 0.3f, 0.0f, {118.0f, -36.0f, 34.0f}, {162.0f, 6.0f, 0.0f}, 56.0f}, {TEXT("park_gece"), 21.0f, 0.2f, 0.0f, {126.5f, 1.6f, 2.4f}, {150.0f, 4.5f, 1.2f}, 72.0f},

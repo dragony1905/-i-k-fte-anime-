@@ -1,0 +1,21 @@
+{
+ "name": "SM_KayaA",
+ "category": "Sahil",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Sahil/SM_KayaA.fbx",
+ "glb": "RawAssets/Meshes/Sahil/SM_KayaA.glb",
+ "triangles": 514,
+ "dimensions_m": [
+  3.116,
+  2.704,
+  2.005
+ ],
+ "materials": [
+  "M_Concrete",
+  "M_Hedge"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "kaya öbeği, ~3 m"
+}

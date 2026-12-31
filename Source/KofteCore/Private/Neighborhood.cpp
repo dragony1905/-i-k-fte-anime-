@@ -325,6 +325,16 @@ void FNeighborhood::BuildPlan(FResident& R, const FGameClock& Clock, FRng& Rng)
 		default: Errand(0.6f, 18.8f, "kapi_benzin", 6.0f); break; // sporcu: su alır
 		}
 	}
+	// Sahil: hafta sonu gençler ve aileler, akşamüstü yürüyüş
+	{
+		const bool bOld = R.Type == EArchetype::Grandma || R.Type == EArchetype::Grandpa;
+		if (!bOld && Rng.Chance(bWeekend ? 0.55f : R.Type == EArchetype::Musician || R.Type == EArchetype::Mother ? 0.3f : 0.0f))
+		{
+			const bool bSit = Rng.Chance(0.4f);
+			const int32_t To = Rng.Pick(G.OfKind(bSit ? "sahil_bank" : "sahil_yer"));
+			Add(bWeekend ? 13.6f : 16.2f, 35.0f, To, bSit ? EActivity::Park : EActivity::Stroll, 45.0f);
+		}
+	}
 	// Dışarıda yemek: haftalık sıklıktan günlük olasılık
 	const FArchetypeInfo& A = Info(R.Type);
 	const float PDay = Clamp01(A.VisitsPerWeek / 7.0f * 1.7f);
@@ -460,7 +470,9 @@ const std::vector<FBenchSeat>& FNeighborhood::BenchSeats()
 		{"bank_7", {114.14f, -11.80f}, 180.0f}, {"bank_7", {114.86f, -11.80f}, 180.0f},
 		// büyük park (Tools/Blender/park.py, BENCH)
 		{"bank_8", {149.64f, 5.50f}, 0.0f}, {"bank_8", {150.36f, 5.50f}, 0.0f}, {"bank_9", {159.64f, 25.80f}, 0.0f}, {"bank_9", {160.36f, 25.80f}, 0.0f},
-		{"bank_10", {140.64f, -19.70f}, 180.0f}, {"bank_10", {141.36f, -19.70f}, 180.0f}, {"bank_11", {172.40f, 15.64f}, 270.0f}, {"bank_11", {172.40f, 16.36f}, 270.0f}};
+		{"bank_10", {140.64f, -19.70f}, 180.0f}, {"bank_10", {141.36f, -19.70f}, 180.0f}, {"bank_11", {172.40f, 15.64f}, 270.0f}, {"bank_11", {172.40f, 16.36f}, 270.0f},
+		// sahil kordonu (Tools/Blender/sahil.py)
+		{"shl_bank0", {79.64f, -92.35f}, 0.0f}, {"shl_bank0", {80.36f, -92.35f}, 0.0f}, {"shl_bank1", {91.64f, -92.35f}, 0.0f}, {"shl_bank1", {92.36f, -92.35f}, 0.0f}, {"shl_bank2", {104.64f, -92.35f}, 0.0f}, {"shl_bank2", {105.36f, -92.35f}, 0.0f}, {"shl_bank3", {114.64f, -92.35f}, 0.0f}, {"shl_bank3", {115.36f, -92.35f}, 0.0f}, {"shl_bank4", {134.64f, -92.35f}, 0.0f}, {"shl_bank4", {135.36f, -92.35f}, 0.0f}};
 	return S;
 }
 

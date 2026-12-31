@@ -1,0 +1,21 @@
+{
+ "name": "SM_SahilCami",
+ "category": "Sahil",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Sahil/SM_SahilCami.fbx",
+ "glb": "RawAssets/Meshes/Sahil/SM_SahilCami.glb",
+ "triangles": 1424,
+ "dimensions_m": [
+  4.361,
+  2.188,
+  4.727
+ ],
+ "materials": [
+  "M_Bark",
+  "M_Hedge"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "kıyı çamı: eğri gövde, yastık yastık yaprak kümeleri, ~4,5 m"
+}

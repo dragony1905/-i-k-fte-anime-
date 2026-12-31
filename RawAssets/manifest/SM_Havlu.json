@@ -1,0 +1,21 @@
+{
+ "name": "SM_Havlu",
+ "category": "Sahil",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Sahil/SM_Havlu.fbx",
+ "glb": "RawAssets/Meshes/Sahil/SM_Havlu.glb",
+ "triangles": 142,
+ "dimensions_m": [
+  1.47,
+  1.701,
+  0.054
+ ],
+ "materials": [
+  "M_Fabric",
+  "M_Rubber"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "kuma serili çizgili havlu"
+}

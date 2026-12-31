@@ -1,0 +1,21 @@
+{
+ "name": "SM_GroundDeniz",
+ "category": "Sahil",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Sahil/SM_GroundDeniz.fbx",
+ "glb": "RawAssets/Meshes/Sahil/SM_GroundDeniz.glb",
+ "triangles": 798,
+ "dimensions_m": [
+  460.0,
+  118.6,
+  0.738
+ ],
+ "materials": [
+  "M_Ceramic",
+  "M_Concrete"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "deniz yüzeyi (z = -0,25), köpük çizgisi, dalga ışıltıları ve kıyı eteği; x -160..300, y -240'a kadar; köken dünyada (66, 0)"
+}

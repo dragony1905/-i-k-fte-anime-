@@ -1,0 +1,25 @@
+{
+ "name": "SM_GroundSahil",
+ "category": "Sahil",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Sahil/SM_GroundSahil.fbx",
+ "glb": "RawAssets/Meshes/Sahil/SM_GroundSahil.glb",
+ "triangles": 3040,
+ "dimensions_m": [
+  84.0,
+  42.0,
+  0.95
+ ],
+ "materials": [
+  "M_Grass",
+  "M_StonePaving",
+  "M_Concrete",
+  "M_RoadPaint",
+  "M_LeafSolid",
+  "M_Plaster"
+ ],
+ "collisions": 16,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "sahilin zemini: kordon, bisiklet yolu, çimen adaları, iki rampa, kumsal; köken dünyada (66, 0)"
+}

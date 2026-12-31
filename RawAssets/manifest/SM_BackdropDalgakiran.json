@@ -1,0 +1,22 @@
+{
+ "name": "SM_BackdropDalgakiran",
+ "category": "Sahil",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Sahil/SM_BackdropDalgakiran.fbx",
+ "glb": "RawAssets/Meshes/Sahil/SM_BackdropDalgakiran.glb",
+ "triangles": 5432,
+ "dimensions_m": [
+  40.119,
+  3.852,
+  5.884
+ ],
+ "materials": [
+  "M_Concrete",
+  "M_MetalPainted",
+  "M_Emissive"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "dalgakıran: 40 m taş yığını ve ucunda yeşil fener; X boyunca, köken su yüzünde"
+}

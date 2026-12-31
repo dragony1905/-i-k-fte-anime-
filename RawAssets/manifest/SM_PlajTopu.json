@@ -1,0 +1,20 @@
+{
+ "name": "SM_PlajTopu",
+ "category": "Sahil",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Sahil/SM_PlajTopu.fbx",
+ "glb": "RawAssets/Meshes/Sahil/SM_PlajTopu.glb",
+ "triangles": 168,
+ "dimensions_m": [
+  0.4,
+  0.4,
+  0.4
+ ],
+ "materials": [
+  "M_Plastic"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "plaj topu, çapı 40 cm; köken tabanda"
+}

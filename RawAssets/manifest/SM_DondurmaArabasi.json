@@ -1,0 +1,26 @@
+{
+ "name": "SM_DondurmaArabasi",
+ "category": "Sahil",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Sahil/SM_DondurmaArabasi.fbx",
+ "glb": "RawAssets/Meshes/Sahil/SM_DondurmaArabasi.glb",
+ "triangles": 1926,
+ "dimensions_m": [
+  1.918,
+  1.042,
+  2.2
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_WoodWarm",
+  "M_Chrome",
+  "M_Food",
+  "M_Rubber",
+  "M_Fabric",
+  "M_Plastic"
+ ],
+ "collisions": 2,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "tekerlekli dondurma arabası, çizgili gölgelik; önü -Y"
+}

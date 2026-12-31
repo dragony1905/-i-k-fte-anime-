@@ -1,0 +1,35 @@
+{
+ "name": "SM_SahilBufe",
+ "category": "Sahil",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Sahil/SM_SahilBufe.fbx",
+ "glb": "RawAssets/Meshes/Sahil/SM_SahilBufe.glb",
+ "triangles": 4084,
+ "dimensions_m": [
+  5.902,
+  4.6,
+  4.235
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_Siding",
+  "M_TileWhite",
+  "M_Plaster",
+  "M_MetalPainted",
+  "M_WindowGlow",
+  "M_Chrome",
+  "M_Emissive",
+  "M_Food",
+  "M_GlassTint",
+  "M_Plastic",
+  "M_Fabric",
+  "M_WoodDark",
+  "M_SignsStreetGlow",
+  "M_MetalCorrugated",
+  "M_Concrete"
+ ],
+ "collisions": 5,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "sahil büfesi: dondurma ve içecek tezgâhı, çizgili tente, tabela; önü -Y"
+}

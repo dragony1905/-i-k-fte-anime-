@@ -1,0 +1,22 @@
+{
+ "name": "SM_VoleybolFilesi",
+ "category": "Sahil",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Sahil/SM_VoleybolFilesi.fbx",
+ "glb": "RawAssets/Meshes/Sahil/SM_VoleybolFilesi.glb",
+ "triangles": 668,
+ "dimensions_m": [
+  8.82,
+  16.05,
+  2.67
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Fabric",
+  "M_Plastic"
+ ],
+ "collisions": 3,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "plaj voleybolu filesi (8,5 m) ve 16 x 8 m saha ipleri; file yerel X'te: yaw 90 ile konur"
+}

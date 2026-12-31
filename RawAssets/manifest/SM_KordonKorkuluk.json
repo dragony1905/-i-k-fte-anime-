@@ -1,0 +1,22 @@
+{
+ "name": "SM_KordonKorkuluk",
+ "category": "Sahil",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Sahil/SM_KordonKorkuluk.fbx",
+ "glb": "RawAssets/Meshes/Sahil/SM_KordonKorkuluk.glb",
+ "triangles": 228,
+ "dimensions_m": [
+  2.081,
+  0.17,
+  1.01
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Concrete",
+  "M_WoodWarm"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "kordon korkuluğu, 2 m: beyaz dikme, ahşap küpeşte"
+}

@@ -2275,6 +2275,318 @@
      -74
     ],
     "kind": "hastane_yer"
+   },
+   {
+    "id": "crs_gecit",
+    "at": [
+     121.3,
+     -57.1
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "crs_gecit_o",
+    "at": [
+     121.3,
+     -71
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "crs_gecit_g",
+    "at": [
+     121.3,
+     -84
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "shl_gecit",
+    "at": [
+     121.3,
+     -88.2
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "shl_y_bati",
+    "at": [
+     68.5,
+     -88.2
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "shl_y1",
+    "at": [
+     99,
+     -88.2
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "shl_y_dogu",
+    "at": [
+     147.5,
+     -88.2
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "shl_bati",
+    "at": [
+     68.5,
+     -93.9
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "shl_b0",
+    "at": [
+     80,
+     -93.9
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "shl_b1",
+    "at": [
+     92,
+     -93.9
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "shl_b2",
+    "at": [
+     105,
+     -93.9
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "shl_b3",
+    "at": [
+     115,
+     -93.9
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "shl_b4",
+    "at": [
+     135,
+     -93.9
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "shl_bank0",
+    "at": [
+     80,
+     -92.75
+    ],
+    "kind": "sahil_bank"
+   },
+   {
+    "id": "shl_bank1",
+    "at": [
+     92,
+     -92.75
+    ],
+    "kind": "sahil_bank"
+   },
+   {
+    "id": "shl_bank2",
+    "at": [
+     105,
+     -92.75
+    ],
+    "kind": "sahil_bank"
+   },
+   {
+    "id": "shl_bank3",
+    "at": [
+     115,
+     -92.75
+    ],
+    "kind": "sahil_bank"
+   },
+   {
+    "id": "shl_bank4",
+    "at": [
+     135,
+     -92.75
+    ],
+    "kind": "sahil_bank"
+   },
+   {
+    "id": "shl_r1k",
+    "at": [
+     99,
+     -93.9
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "shl_r2k",
+    "at": [
+     121.3,
+     -93.9
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "shl_dogu",
+    "at": [
+     147.5,
+     -93.9
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "shl_r1",
+    "at": [
+     99,
+     -99.4
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "shl_r2",
+    "at": [
+     121.3,
+     -99.4
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "shl_s_bati",
+    "at": [
+     69.5,
+     -99.4
+    ],
+    "kind": "sahil_yer"
+   },
+   {
+    "id": "shl_s1",
+    "at": [
+     84.5,
+     -99.4
+    ],
+    "kind": "sahil_yer"
+   },
+   {
+    "id": "shl_s2",
+    "at": [
+     91.2,
+     -99.4
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "shl_s3",
+    "at": [
+     109.5,
+     -99.4
+    ],
+    "kind": "sahil_yer"
+   },
+   {
+    "id": "shl_s4",
+    "at": [
+     132,
+     -99.4
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "shl_bufe",
+    "at": [
+     138.6,
+     -103.2
+    ],
+    "kind": "sahil_yer"
+   },
+   {
+    "id": "shl_voley",
+    "at": [
+     92,
+     -115
+    ],
+    "kind": "sahil_yer"
+   },
+   {
+    "id": "shl_kiyi_b",
+    "at": [
+     92,
+     -120.4
+    ],
+    "kind": "sahil_yer"
+   },
+   {
+    "id": "shl_kale",
+    "at": [
+     101,
+     -111.6
+    ],
+    "kind": "sahil_yer"
+   },
+   {
+    "id": "shl_kiyi1",
+    "at": [
+     101,
+     -119.6
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "shl_kiyi2",
+    "at": [
+     111,
+     -119.6
+    ],
+    "kind": "sahil_yer"
+   },
+   {
+    "id": "shl_kule",
+    "at": [
+     111,
+     -114
+    ],
+    "kind": "sahil_yer"
+   },
+   {
+    "id": "shl_orta",
+    "at": [
+     109.5,
+     -107
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "shl_isk_bas",
+    "at": [
+     132,
+     -112
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "shl_isk",
+    "at": [
+     132,
+     -123
+    ],
+    "kind": "sahil_yer"
+   },
+   {
+    "id": "shl_isk_uc",
+    "at": [
+     132,
+     -136.2
+    ],
+    "kind": "sahil_yer"
    }
   ],
   "edges": [
@@ -3090,6 +3402,11 @@
    },
    {
     "a": "crs_yg2_g",
+    "b": "crs_gecit",
+    "cross": false
+   },
+   {
+    "a": "crs_gecit",
     "b": "kapi_carsi_ev2",
     "cross": false
    },
@@ -3281,6 +3598,226 @@
    {
     "a": "crs_dogu_g",
     "b": "ok_gb",
+    "cross": false
+   },
+   {
+    "a": "crs_gecit",
+    "b": "crs_gecit_o",
+    "cross": false
+   },
+   {
+    "a": "crs_gecit_o",
+    "b": "crs_gecit_g",
+    "cross": false
+   },
+   {
+    "a": "crs_gecit_g",
+    "b": "shl_gecit",
+    "cross": false
+   },
+   {
+    "a": "shl_gecit",
+    "b": "shl_r2k",
+    "cross": false
+   },
+   {
+    "a": "shl_r2k",
+    "b": "shl_r2",
+    "cross": false
+   },
+   {
+    "a": "shl_y_bati",
+    "b": "shl_y1",
+    "cross": false
+   },
+   {
+    "a": "shl_y1",
+    "b": "shl_gecit",
+    "cross": false
+   },
+   {
+    "a": "shl_gecit",
+    "b": "shl_y_dogu",
+    "cross": false
+   },
+   {
+    "a": "shl_y_bati",
+    "b": "shl_bati",
+    "cross": false
+   },
+   {
+    "a": "shl_y1",
+    "b": "shl_r1k",
+    "cross": false
+   },
+   {
+    "a": "shl_y_dogu",
+    "b": "shl_dogu",
+    "cross": false
+   },
+   {
+    "a": "shl_bati",
+    "b": "shl_b0",
+    "cross": false
+   },
+   {
+    "a": "shl_b0",
+    "b": "shl_b1",
+    "cross": false
+   },
+   {
+    "a": "shl_b1",
+    "b": "shl_r1k",
+    "cross": false
+   },
+   {
+    "a": "shl_r1k",
+    "b": "shl_b2",
+    "cross": false
+   },
+   {
+    "a": "shl_b2",
+    "b": "shl_b3",
+    "cross": false
+   },
+   {
+    "a": "shl_b3",
+    "b": "shl_r2k",
+    "cross": false
+   },
+   {
+    "a": "shl_r2k",
+    "b": "shl_b4",
+    "cross": false
+   },
+   {
+    "a": "shl_b4",
+    "b": "shl_dogu",
+    "cross": false
+   },
+   {
+    "a": "shl_b0",
+    "b": "shl_bank0",
+    "cross": false
+   },
+   {
+    "a": "shl_b1",
+    "b": "shl_bank1",
+    "cross": false
+   },
+   {
+    "a": "shl_b2",
+    "b": "shl_bank2",
+    "cross": false
+   },
+   {
+    "a": "shl_b3",
+    "b": "shl_bank3",
+    "cross": false
+   },
+   {
+    "a": "shl_b4",
+    "b": "shl_bank4",
+    "cross": false
+   },
+   {
+    "a": "shl_r1k",
+    "b": "shl_r1",
+    "cross": false
+   },
+   {
+    "a": "shl_s_bati",
+    "b": "shl_s1",
+    "cross": false
+   },
+   {
+    "a": "shl_s1",
+    "b": "shl_s2",
+    "cross": false
+   },
+   {
+    "a": "shl_s2",
+    "b": "shl_r1",
+    "cross": false
+   },
+   {
+    "a": "shl_r1",
+    "b": "shl_s3",
+    "cross": false
+   },
+   {
+    "a": "shl_s3",
+    "b": "shl_r2",
+    "cross": false
+   },
+   {
+    "a": "shl_r2",
+    "b": "shl_s4",
+    "cross": false
+   },
+   {
+    "a": "shl_s4",
+    "b": "shl_bufe",
+    "cross": false
+   },
+   {
+    "a": "shl_s2",
+    "b": "shl_voley",
+    "cross": false
+   },
+   {
+    "a": "shl_voley",
+    "b": "shl_kiyi_b",
+    "cross": false
+   },
+   {
+    "a": "shl_kiyi_b",
+    "b": "shl_kiyi1",
+    "cross": false
+   },
+   {
+    "a": "shl_kiyi1",
+    "b": "shl_kiyi2",
+    "cross": false
+   },
+   {
+    "a": "shl_kiyi2",
+    "b": "shl_kule",
+    "cross": false
+   },
+   {
+    "a": "shl_kule",
+    "b": "shl_orta",
+    "cross": false
+   },
+   {
+    "a": "shl_orta",
+    "b": "shl_s3",
+    "cross": false
+   },
+   {
+    "a": "shl_r1",
+    "b": "shl_kale",
+    "cross": false
+   },
+   {
+    "a": "shl_kale",
+    "b": "shl_kiyi1",
+    "cross": false
+   },
+   {
+    "a": "shl_s4",
+    "b": "shl_isk_bas",
+    "cross": false
+   },
+   {
+    "a": "shl_isk_bas",
+    "b": "shl_isk",
+    "cross": false
+   },
+   {
+    "a": "shl_isk",
+    "b": "shl_isk_uc",
     "cross": false
    }
   ]

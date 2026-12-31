@@ -557,8 +557,9 @@ def _(m):
 GECIT = [("x", 98.4, 101.2), ("x", 112.8, 115.6), ("y", -46.6, -43.8)]          # yaya geçitleri: iki tanesi doğu-batı, biri kuzey-güney yolda
 RAMPA = [(69.0, 73.5), (86.0, 90.5)]                                             # benzin istasyonunun giriş ve çıkışı (kuzey kaldırımı)
 NIS = (119.15, -39.22, 120.65, -38.0)                                            # gizli kapının girintisi: burada zemin yok
-APRON, TERAS, ARA, KORT = (67.5, -47.8, 91.6, -31.0), (112.2, -35.3, 115.6, -27.9), (112.2, -38.0, 123.2, -35.3), (118.7, -64.6, 124.2, -58.2)
-ALAN = [(NIS, None), ((103.95, -26.0, 110.05, -25.85), None), ((101.8, -26.0, 112.2, -22.0), "tas"), ((92.0, -26.0, 101.8, -22.0), "tas"), ((112.2, -26.0, 124.0, -22.0), "tas"), (APRON, "apron"), (TERAS, "teras"), (ARA, "ara"), (KORT, "asfalt"),
+APRON, TERAS, ARA = (67.5, -47.8, 91.6, -31.0), (112.2, -35.3, 115.6, -27.9), (112.2, -38.0, 123.2, -35.3)
+SAHILYOLU = (119.0, -84.0, 123.6, -58.2)                                        # iki bina arasından sahile inen geçit
+ALAN = [(NIS, None), ((103.95, -26.0, 110.05, -25.85), None), ((101.8, -26.0, 112.2, -22.0), "tas"), ((92.0, -26.0, 101.8, -22.0), "tas"), ((112.2, -26.0, 124.0, -22.0), "tas"), (APRON, "apron"), (TERAS, "teras"), (ARA, "ara"), (SAHILYOLU, "tas"),
         ((78.4, -60.4, 83.0, -58.2), "kaldirim"), ((132.6, -47.8, 137.4, -45.6), "kaldirim"), ((76.6, -69.0, 84.9, -60.4), "cim"), ((76.6, -60.4, 78.4, -58.2), "cim"), ((83.0, -60.4, 84.9, -58.2), "cim"),
         ((131.2, -45.6, 138.8, -37.0), "cim"), ((131.2, -47.8, 132.6, -45.6), "cim"), ((137.4, -47.8, 138.8, -45.6), "cim"), ((144.6, -69.0, 150.0, -58.2), "cim"), ((66.0, -84.0, 150.0, -69.0), "cim"),
         ((123.2, -37.0, 150.0, -22.0), "cim"), ((66.0, -31.0, 92.0, -22.0), "cim")]
@@ -631,8 +632,7 @@ def _(b):
     for x, yw in ((71.2, 0), (88.2, 180)):
         s = 1 if yw == 0 else -1; P = [(-.12, -1.0), (.12, -1.0), (.12, .2), (.42, .2), (0, 1.0), (-.42, .2), (-.12, .2)]
         b.push([V3((x + s * p, -45.6 + s * q, .131)) for p, q in P], [(0, 1, 2, 6), (3, 4, 5)], "M_RoadPaint", "#FFFFFF", smooth=False)
-    for x in (118.95, 121.45, 123.95): g.paint(b, x - .05, -63.6, x + .05, -59.2, fl)                                     # otopark
-    g.paint(b, 119.0, -63.7, 123.9, -63.6, fl)
+    for x in (119.35, 123.15): b.bx((x - .08, -84.0, .10), (x + .08, -58.2, .126), "M_Concrete", "#D8CFBC", skip="d")     # geçidin kenar şeritleri
     for i in range(5): g.paint(b, 112.4 + i * 2.2, -36.70, 114.0 + i * 2.2, -36.62, fl, "#6E6A64", .003)                  # ara sokağın oluğu
     b.V = [(v[0] - X0, v[1], v[2]) for v in b.V]
     # çarpışma
@@ -659,13 +659,14 @@ DUGUM = [("crs_meydan_y", 105.0, -7.5, "yol"), ("crs_kapi", 107.0, -21.6, "yol")
          ("crs_d1", 111.1, -25.2, "yol"), ("crs_kafe", 111.1, -34.05, "yol"), ("kapi_kafe", 113.6, -34.05, "kafe"), ("crs_ara", 111.1, -36.6, "yol"), ("crs_ara_ic", 116.2, -36.6, "yol"), ("kapi_gizli", 119.9, -36.9, "gizli"), ("kapi_restoran", 111.1, -42.5, "restoran"), ("crs_yg_d", 111.1, -45.2, "yol"), ("crs_kose_d", 111.1, -48.9, "yol"),
          ("crs_yg1_k", 99.8, -48.9, "yol"), ("crs_benzin", 88.2, -48.9, "yol"), ("crs_pompa", 88.2, -37.3, "yol"), ("kapi_benzin", 79.5, -37.3, "benzin"), ("crs_bati_k", 67.6, -48.9, "kenar"),
          ("crs_yg2_k", 114.2, -48.9, "yol"), ("kapi_bakkal", 129.65, -48.9, "bakkal"), ("durak_k", 134.4, -48.9, "durak"), ("kapi_carsi_ev4", 146.86, -48.9, "konut"), ("crs_dogu_k", 149.6, -48.9, "yol"),
-         ("crs_bati_g", 67.6, -57.1, "kenar"), ("kapi_carsi_ev1", 71.8, -57.1, "konut"), ("durak_g", 81.3, -57.1, "durak"), ("kapi_carsi_ap1", 93.2, -57.1, "konut"), ("crs_yg1_g", 99.8, -57.1, "yol"), ("kapi_carsi_ap2", 110.3, -57.1, "konut"), ("crs_yg2_g", 114.2, -57.1, "yol"), ("kapi_carsi_ev2", 129.3, -57.1, "konut"), ("kapi_carsi_ev3", 139.1, -57.1, "konut"), ("crs_dogu_g", 149.6, -57.1, "yol")]
+         ("crs_bati_g", 67.6, -57.1, "kenar"), ("kapi_carsi_ev1", 71.8, -57.1, "konut"), ("durak_g", 81.3, -57.1, "durak"), ("kapi_carsi_ap1", 93.2, -57.1, "konut"), ("crs_yg1_g", 99.8, -57.1, "yol"), ("kapi_carsi_ap2", 110.3, -57.1, "konut"), ("crs_yg2_g", 114.2, -57.1, "yol"), ("crs_gecit", 121.3, -57.1, "yol"), ("crs_gecit_o", 121.3, -71.0, "yol"), ("crs_gecit_g", 121.3, -84.0, "yol"), ("kapi_carsi_ev2", 129.3, -57.1, "konut"), ("kapi_carsi_ev3", 139.1, -57.1, "konut"), ("crs_dogu_g", 149.6, -57.1, "yol")]
 ZINCIR = [(["meydan_g", "crs_meydan_y", "crs_kapi", "crs_kuzey"], False), (["crs_kuzey", "crs_b1", "kapi_berber", "kapi_muzik", "kapi_eczane", "crs_yg_b", "crs_kose_b", "crs_yg1_k", "crs_benzin", "crs_bati_k"], False),
           (["crs_kuzey", "crs_d1", "crs_kafe", "crs_ara", "kapi_restoran", "crs_yg_d", "crs_kose_d", "crs_yg2_k", "kapi_bakkal", "durak_k", "kapi_carsi_ev4", "crs_dogu_k"], False), (["crs_kafe", "kapi_kafe"], False), (["crs_ara", "crs_ara_ic", "kapi_gizli"], False),
           (["crs_benzin", "crs_pompa", "kapi_benzin"], False), (["crs_yg_b", "crs_yg_d"], True), (["crs_yg1_k", "crs_yg1_g"], True), (["crs_yg2_k", "crs_yg2_g"], True),
-          (["crs_bati_g", "kapi_carsi_ev1", "durak_g", "kapi_carsi_ap1", "crs_yg1_g", "kapi_carsi_ap2", "crs_yg2_g", "kapi_carsi_ev2", "kapi_carsi_ev3", "crs_dogu_g"], False)]
+          (["crs_bati_g", "kapi_carsi_ev1", "durak_g", "kapi_carsi_ap1", "crs_yg1_g", "kapi_carsi_ap2", "crs_yg2_g", "crs_gecit", "kapi_carsi_ev2", "kapi_carsi_ev3", "crs_dogu_g"], False),
+          (["crs_gecit", "crs_gecit_o", "crs_gecit_g"], False)]
 # gezilebilir dikdörtgenler (Districts.cpp Walk): x0, y0, x1, y1
-GEZ = [(104.4, -22.6, 109.6, -21.2), (92.6, -25.9, 123.4, -22.4), (101.3, -48.0, 112.7, -25.7), (66.9, -58.7, 150.2, -47.3), (68.0, -47.5, 91.2, -36.2), (112.5, -35.1, 115.5, -28.1), (112.5, -37.9, 122.9, -35.5), (119.2, -38.45, 120.6, -37.7), (77.0, -61.4, 84.5, -58.5), (118.9, -64.4, 124.0, -58.5), (131.6, -47.5, 138.4, -45.4)]
+GEZ = [(104.4, -22.6, 109.6, -21.2), (92.6, -25.9, 123.4, -22.4), (101.3, -48.0, 112.7, -25.7), (66.9, -58.7, 150.2, -47.3), (68.0, -47.5, 91.2, -36.2), (112.5, -35.1, 115.5, -28.1), (112.5, -37.9, 122.9, -35.5), (119.2, -38.45, 120.6, -37.7), (77.0, -61.4, 84.5, -58.5), (119.15, -84.6, 123.45, -58.5), (131.6, -47.5, 138.4, -45.4)]
 INCE = dict(SM_UtilityPole=.36, SM_StreetLamp=.24, SM_StopSign=.12, SM_RoadSignCrosswalk=.12, SM_TrafficMirror=.14, SM_ParkingSign=.3)       # yalnız direği çarpar (en)
 SOKET = ("SM_ACUnit", "SM_ElecMeter", "SM_GasMeter", "SM_PotPlant", "SM_Shrub", "SM_Bike", "SM_CrateVeg", "SM_Box")
 
@@ -702,8 +703,7 @@ def yerlesim():
     add("SM_KeiCar", 82.0, -44.35, .13, 90); add("SM_KeiVan", 69.6, -35.2, .13, 180); add("SM_TrashBins", 84.6, -35.9, .12, 0); add("SM_VendingMachineA", 74.6, -35.65, .12, 0); add("SM_VendingMachineC", 73.35, -35.65, .12, 0)
     # duraklar, otopark, park etmiş araçlar
     add("SM_BusStop", 135.0, -46.75, .12, 0); add("SM_BusStop", 80.7, -59.25, .12, 180)
-    add("SM_KeiCar", 120.2, -61.5, .13, 180); add("SM_ParkingSign", 124.0, -58.75, .12, 180); add("SM_KeiVan", 141.0, -51.45, .03, 270); add("SM_KeiCar", 142.4, -64.2, .13, 180)
-    for x in (119.75, 120.65, 122.25, 123.15): add("SM_WheelStop", x, -63.3, .12, 0)
+    add("SM_KeiVan", 141.0, -51.45, .03, 270); add("SM_KeiCar", 142.4, -64.2, .13, 180)
     # sokak lambaları, direkler, levhalar
     for x in (74.9, 92.2, 131.5): add("SM_StreetLamp", x, -47.4, .12, 0)
     for x in (84.75, 101.95, 118.3, 134.4, 148.6): add("SM_StreetLamp", x, -58.6, .12, 180)
@@ -729,23 +729,30 @@ def yerlesim():
                          ("SM_PlanterBoxB", 112.55, -29.6, 90), ("SM_PlanterBoxB", 112.55, -31.3, 90), ("SM_PlanterBoxB", 112.55, -32.6, 90), ("SM_SandwichBoardB", 115.05, -33.0, 280), ("SM_PotPlantD", 115.2, -34.95, 0), ("SM_PotPlantA", 112.45, -41.55, 0), ("SM_PotPlantA", 112.45, -43.45, 0), ("SM_FlowerBucketA", 112.45, -45.0, 0), ("SM_FlowerBucketB", 112.45, -45.55, 0),
                          ("SM_VendingMachineB", 132.15, -46.15, 0), ("SM_PotPlantB", 131.05, -47.0, 0), ("SM_Mailbox", 138.6, -47.2, 0), ("SM_NoticeBoard", 86.3, -58.72, 180), ("SM_PotPlantB", 84.0, -36.4, 0)): add(m_, x, y, .12, yw)
     for y in (-47.3, -46.5, -45.7): add("SM_BikeCity", 122.85, y, .12, 80)
-    add("SM_BikeSport", 119.4, -58.95, .12, 60); add("SM_Scooter", 112.35, -39.6, .12, 184)
+    add("SM_Scooter", 112.35, -39.6, .12, 184)
     # ara sokak
     for m_, x, y, yw in (("SM_BoxCardboard", 116.4, -35.7, 10), ("SM_CrateBeer", 117.2, -35.62, 0), ("SM_CrateBeer", 117.7, -35.62, 4), ("SM_TrashBins", 121.5, -35.75, 0), ("SM_PotPlantB", 122.0, -37.6, 0), ("SM_PotPlantA", 118.5, -37.72, 0)): add(m_, x, y, .12, yw)
     add("SM_CrateBeer", 117.25, -35.62, .43, 8); add("SM_FenceWood", 123.1, -36.65, .12, 90); add("SM_FenceWood", 123.1, -35.1, .12, 90)
     # yeşillik
-    T = [(95.2, -24.0, 0), (98.6, -23.9, 1), (115.6, -24.0, 1), (119.2, -23.9, 0), (78.6, -64.6, 2), (82.9, -63.2, 0), (80.6, -67.4, 3), (133.0, -41.2, 0), (136.8, -39.6, 1), (134.9, -43.6, 3), (147.2, -61.4, 1), (147.6, -66.0, 2), (125.6, -36.6, 2), (103.0, -70.4, 2), (121.6, -67.6, 0), (134.6, -70.4, 3), (76.4, -70.5, 2), (86.8, -70.4, 3), (118.0, -70.5, 2), (147.0, -70.5, 3)]
+    T = [(95.2, -24.0, 0), (98.6, -23.9, 1), (115.6, -24.0, 1), (119.2, -23.9, 0), (78.6, -64.6, 2), (82.9, -63.2, 0), (80.6, -67.4, 3), (133.0, -41.2, 0), (136.8, -39.6, 1), (134.9, -43.6, 3), (147.2, -61.4, 1), (147.6, -66.0, 2), (125.6, -36.6, 2), (103.0, -70.4, 2), (126.4, -74.0, 0), (134.6, -70.4, 3), (76.4, -70.5, 2), (86.8, -70.4, 3), (115.0, -73.0, 2), (147.0, -70.5, 3)]
     for i, (x, y, t) in enumerate(T): add(("SM_SakuraTreeA", "SM_SakuraTreeB", "SM_TreeGreenA", "SM_TreeGreenB")[t], x, y, .12, i * 77, (1.0, 1.1, .94)[i % 3])
     for i, (x, y) in enumerate(((77.6, -62.0), (84.0, -61.6), (79.8, -62.8), (82.0, -65.8), (132.2, -44.6), (137.8, -44.4), (132.2, -38.6), (138.0, -41.8), (145.4, -59.4), (149.0, -59.6), (145.6, -63.6), (93.3, -23.2), (100.6, -23.1), (113.2, -23.0), (121.4, -23.1), (70.6, -30.85), (73.8, -30.85), (87.0, -30.85), (89.6, -30.85))): add(("SM_ShrubA", "SM_GrassClump", "SM_ShrubB")[i % 3], x, y, .12, i * 50)
     # sınırlar: çit ve ufuk evleri
     def cit(x0, x1, y, yw=0, mesh="SM_FenceWood"):
         n = max(1, round(abs(x1 - x0) / 2.0))
         for i in range(n): q = x0 + (x1 - x0) * (i + .5) / n; add(mesh, *((q, y) if yw == 0 else (y, q)), .12, yw)
-    for a, c in ((76.4, 85.2), (101.2, 103.0), (117.8, 124.8), (133.8, 135.0), (144.2, 150.0)): cit(a, c, -69.1)
+    for a, c in ((76.4, 85.2), (101.2, 103.0), (117.8, 119.0), (123.6, 124.8), (133.8, 135.0), (144.2, 150.0)): cit(a, c, -69.1)
     cit(-47.4, -31.4, 66.4, 90); cit(-69.0, -58.8, 66.4, 90); cit(122.0, 124.0, -40.2); cit(131.2, 150.0, -36.6)
+    # sahil geçidi: iki yanda ahşap çit, taş fenerler, dışında yeşillik
+    for x in (119.0, 123.6):
+        for i in range(12): add("SM_FenceWood", x, -61.0 - i * 1.985, .12, 90)
+    for x, y in ((119.45, -63.0), (123.15, -63.0), (119.45, -70.0), (123.15, -70.0), (119.45, -77.0), (123.15, -77.0), (119.45, -83.2), (123.15, -83.2)):
+        add("SM_StoneLantern", x, y, .12, 0); light("lantern", x, y, 1.25, "#FFD79A", 4.5, .7)
+    for i, y in enumerate((-66.0, -73.5, -80.5)):
+        for x, t in ((118.25, i), (124.35, i + 1)): add(("SM_ShrubA", "SM_GrassClump", "SM_ShrubB")[t % 3], x, y - (t % 2) * 1.2, .12, i * 70 + x)
     for x in range(125, 150, 2): add("SM_HedgeSeg", x, -22.5, .12, 0)
     for i, y in enumerate((-35.0, -61.5)): add("SM_Backdrop" + "BC"[i], 60.4, y, 0, 90, tag="arka")
-    for i, x in enumerate((78.0, 104.0, 130.0)): add("SM_Backdrop" + "BCA"[i], x, -77.0 - (i % 2) * 1.2, 0, 180, tag="arka")
+    for i, x in enumerate((78.0, 102.5, 137.4)): add("SM_Backdrop" + "BCA"[i], x, -77.0 - (i % 2) * 1.2, 0, 180, tag="arka")
     add("SM_BackdropA", 79.2, -26.3, 0, 0, tag="arka"); add("SM_BackdropC", 138.6, -29.6, 0, 180, tag="arka")
     # --- yürünebilirlik: önerilen ağın kenarlarında 28 cm boşluk; meydanın eşyası da sayılır
     def boxes(i):

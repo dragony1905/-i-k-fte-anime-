@@ -4,7 +4,7 @@
  "type": "static",
  "fbx": "RawAssets/Meshes/Carsi/SM_GroundCarsi.fbx",
  "glb": "RawAssets/Meshes/Carsi/SM_GroundCarsi.glb",
- "triangles": 4048,
+ "triangles": 4044,
  "dimensions_m": [
   84.0,
   62.0,

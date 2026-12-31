@@ -1,0 +1,23 @@
+{
+ "name": "SM_SahilTak",
+ "category": "Sahil",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Sahil/SM_SahilTak.fbx",
+ "glb": "RawAssets/Meshes/Sahil/SM_SahilTak.glb",
+ "triangles": 804,
+ "dimensions_m": [
+  4.9,
+  0.34,
+  3.6
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_Concrete",
+  "M_PaperGlow",
+  "M_Plastic"
+ ],
+ "collisions": 3,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "geçidin sahile açıldığı ahşap tak: iki direk (açıklık 4 m), iki yüzlü tabela, fenerler"
+}

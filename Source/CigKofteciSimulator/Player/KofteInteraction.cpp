@@ -189,6 +189,11 @@ void UKofteInteraction::Scan()
 				if (S.IsSnackCartOpen()) Add(EKofteUse::Snack, 0, At, 150.0, 0.8, FText::Format(INVTEXT("Simit al · {0}"), KofteUE::YenText(FGameSim::SnackPrice)), INVTEXT("Bir saat elin daha çabuk"), "ekmek");
 				else Add(EKofteUse::Snack, 0, At, 150.0, 1.4, INVTEXT("Simitçi kapalı"), INVTEXT("08.00-19.00"), "ekmek");
 			}
+			else if (I.Mesh == "SM_DondurmaArabasi" || I.Mesh == "SM_SahilBufe") // sahil: dondurma, simitçinin kuralıyla
+			{
+				const FVector Desk = I.Mesh == "SM_SahilBufe" ? At + I.Transform.GetRotation().RotateVector(FVector(0, 190, 0)) : At;
+				Add(EKofteUse::Snack, 1, Desk, 170.0, S.IsSnackCartOpen() ? 0.8 : 1.4, S.IsSnackCartOpen() ? FText::Format(INVTEXT("Dondurma al · {0}"), KofteUE::YenText(FGameSim::SnackPrice)) : INVTEXT("Dondurmacı kapalı"), S.IsSnackCartOpen() ? INVTEXT("Bir saat elin daha çabuk") : INVTEXT("08.00-19.00"), "kalp");
+			}
 			else if (I.Mesh == "SM_DrinkFountain") Add(EKofteUse::Drink, 0, At, 130.0, 0.95, INVTEXT("Su iç"), INVTEXT("Park çeşmesi"), "damla");
 			else if (I.Mesh == "SM_OfferBox") Add(EKofteUse::Shrine, 0, At, 150.0, 0.7, INVTEXT("Dua et"), INVTEXT("Küçük tapınak"), "tapinak");
 		}
@@ -437,11 +442,11 @@ void UKofteInteraction::Perform(const FKofteTarget& T)
 		break;
 	}
 	case EKofteUse::Snack:
-		if (!S.IsSnackCartOpen()) { PC->Notify(INVTEXT("Simitçi 08.00-19.00 arasında burada"), "ekmek", 2); break; }
+		if (!S.IsSnackCartOpen()) { PC->Notify(T.Id == 1 ? INVTEXT("Dondurmacı 08.00-19.00 arasında burada") : INVTEXT("Simitçi 08.00-19.00 arasında burada"), "ekmek", 2); break; }
 		if (!PC->ReportCommand(S.BuySnack())) break;
 		Hero->Gesture("Interact");
 		Hero->Emote(EKofteFace::HappyClosed, 2.5f);
-		PC->Notify(FText::Format(INVTEXT("Sıcacık simit · −{0}"), KofteUE::YenText(FGameSim::SnackPrice)), "ekmek", 1);
+		PC->Notify(FText::Format(T.Id == 1 ? INVTEXT("Buz gibi dondurma · −{0}") : INVTEXT("Sıcacık simit · −{0}"), KofteUE::YenText(FGameSim::SnackPrice)), "ekmek", 1);
 		if (Audio) { Audio->Play("S_Coins", 0.7f); Audio->Play("S_Eat1"); }
 		break;
 	case EKofteUse::Wash:

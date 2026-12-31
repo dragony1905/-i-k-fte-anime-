@@ -1,0 +1,22 @@
+{
+ "name": "SM_SemsiyeA",
+ "category": "Sahil",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Sahil/SM_SemsiyeA.fbx",
+ "glb": "RawAssets/Meshes/Sahil/SM_SemsiyeA.glb",
+ "triangles": 140,
+ "dimensions_m": [
+  2.7,
+  2.7,
+  2.68
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Fabric",
+  "M_Plastic"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "plaj şemsiyesi, kırmızı-beyaz"
+}

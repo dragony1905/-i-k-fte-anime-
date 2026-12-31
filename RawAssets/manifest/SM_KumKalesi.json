@@ -1,0 +1,23 @@
+{
+ "name": "SM_KumKalesi",
+ "category": "Sahil",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Sahil/SM_KumKalesi.fbx",
+ "glb": "RawAssets/Meshes/Sahil/SM_KumKalesi.glb",
+ "triangles": 1063,
+ "dimensions_m": [
+  2.048,
+  1.9,
+  0.96
+ ],
+ "materials": [
+  "M_Plaster",
+  "M_WoodWarm",
+  "M_Fabric",
+  "M_Plastic"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "kumdan kale: dört burç, orta kule, hendek, kova ve kürek"
+}

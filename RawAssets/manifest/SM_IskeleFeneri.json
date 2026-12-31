@@ -1,0 +1,24 @@
+{
+ "name": "SM_IskeleFeneri",
+ "category": "Sahil",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Sahil/SM_IskeleFeneri.fbx",
+ "glb": "RawAssets/Meshes/Sahil/SM_IskeleFeneri.glb",
+ "triangles": 944,
+ "dimensions_m": [
+  0.9,
+  0.9,
+  3.23
+ ],
+ "materials": [
+  "M_Concrete",
+  "M_MetalPainted",
+  "M_Emissive",
+  "M_Gold",
+  "M_WoodWarm"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "iskele ucundaki küçük fener, 3,4 m, kırmızı-beyaz"
+}

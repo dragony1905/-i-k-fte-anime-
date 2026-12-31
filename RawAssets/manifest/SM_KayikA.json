@@ -1,0 +1,21 @@
+{
+ "name": "SM_KayikA",
+ "category": "Sahil",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Sahil/SM_KayikA.fbx",
+ "glb": "RawAssets/Meshes/Sahil/SM_KayikA.glb",
+ "triangles": 951,
+ "dimensions_m": [
+  1.446,
+  3.629,
+  0.635
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_WoodWarm"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "kayık, kırmızı; köken su çizgisinde"
+}

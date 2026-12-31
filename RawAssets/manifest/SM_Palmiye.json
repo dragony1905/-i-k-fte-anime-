@@ -1,0 +1,21 @@
+{
+ "name": "SM_Palmiye",
+ "category": "Sahil",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Sahil/SM_Palmiye.fbx",
+ "glb": "RawAssets/Meshes/Sahil/SM_Palmiye.glb",
+ "triangles": 1318,
+ "dimensions_m": [
+  4.199,
+  4.555,
+  4.837
+ ],
+ "materials": [
+  "M_Bark",
+  "M_LeafSolid"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "palmiye, ~5,4 m"
+}
