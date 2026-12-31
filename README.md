@@ -57,7 +57,7 @@ Sayılar ve bilinen eksikler [test raporunda](Docs/TEST_RAPORU.md), sıradakiler
 - Trafik ve ışıklar, otomobil, bisiklet, ev ve tren yolculuğu; sahilde şezlong, yüzme ve voleybol.
 - Uzak dağlar, dört sayfalık ayarlar (tuş atama, FPS sınırı, görüş açısı), Windows için isteğe bağlı ışın izleme.
 - Çayını yudum yudum içme, fiyatı değişince yenilenen panolar, AÇIK/KAPALI levhası.
-- Son Unreal testi 93 geçti, 4 kaldı; ayrıntısı [durum sayfasında](shared/STATUS.md).
+- Son Unreal testi 96 geçti, 1 kaldı; ayrıntısı [durum sayfasında](shared/STATUS.md).
 
 **5. aşama: şehir**
 

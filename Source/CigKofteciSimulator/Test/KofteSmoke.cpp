@@ -725,6 +725,7 @@ bool AKofteSmoke::RunMove()
 			R.GoalNode = Bench;
 			R.State = EAgentState::Walking;
 			R.Timer = 400.0f;
+			R.ChatCooldown = 120.0f; // yolda sohbete dalıp ayakta kalmasınlar
 			R.Body.Pos = G.Node(Bench).At + FVec2(Sitters.Num() ? 2.2f : -2.2f, -1.0f);
 			R.Body.Go({G.Node(Bench).At});
 			Sitters.Add(R.Id);
