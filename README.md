@@ -26,7 +26,7 @@ serpiyor, limonu sıkıp dürümü sarıyorsun. Ne kadar koyduğun ve nasıl sar
 de, kasan da buna göre değişiyor.
 
 > [!NOTE]
-> **İndirme:** APK otomatik derlenen bir geliştirme sürümü (yaklaşık 232 MB; Android 9 ve üstü, 64 bit, Vulkan
+> **İndirme:** APK otomatik derlenen bir geliştirme sürümü (yaklaşık 238 MB; Android 9 ve üstü, 64 bit, Vulkan
 > destekleyen telefon). Android 14 sanal telefonda açılıp oynandı; gerçek bir telefonda kare hızı ve ısınma bilinmiyor.
 > Ayrıntılar [test raporunda](Docs/TEST_RAPORU.md).
 
@@ -37,13 +37,43 @@ açar; o kip Windows'ta denenmedi.
 **Tarayıcıda, kurulumsuz:** tarayıcı sürümünün ZIP'ini bir klasöre çıkar. Windows'ta `BASLAT.bat` dosyasına çift
 tıkla, Mac ve Linux'ta `python3 sunucu.py` çalıştır; oyun Chrome ya da Edge'de açılır.
 
-**Son sürümde:**
+## Sürümler
 
-- Altı komşu dükkâna girilebiliyor: market, fırın, çiçekçi, ramenci, elektrikçi ve çamaşırhane. 22 ürün, çalışanlar, açılış saatleri; markete, fırına ve ramenciye çiğ köfte satabiliyorsun.
-- Komşularla sohbet: selam, soru, davet, hediye ve ricalar. Yabancıdan dosta dört basamak; dostlar indirim yapıyor, yardım ediyor.
-- Oyun saati üç kat yavaşladı (bir saat 2 dakika, ayarlardan değişir); telefonda ve menülerde zaman, tezgâhta saat duruyor.
+| Paket | Aşama | Boyut | Deneme |
+|---|---|---|---|
+| [Android APK](https://github.com/dragony1905/-i-k-fte-anime-/releases/download/gelisim/CigKofteci-android-arm64.apk) | **4** | 238 MB | aynı kaynak kod oyun içi testte 69/69; sanal telefon denemesi sürüyor |
+| [Tarayıcı](https://github.com/dragony1905/-i-k-fte-anime-/releases/download/gelisim/CigKofteci-web.zip) | **4** | 182 MB | tarayıcıda denenecek; önceki sürüm Linux ve Windows'ta 14/14 |
+| [Windows](https://github.com/dragony1905/-i-k-fte-anime-/releases/download/gelisim/CigKofteci-Windows.zip) | 3 | 332 MB | gerçek Windows'ta 55 denetimin 53'ü geçti; kalan ikisi 4. aşamada düzeltildi, 4. aşamanın paketi hazırlanıyor |
+
+Sayılar ve bilinen eksikler [test raporunda](Docs/TEST_RAPORU.md), sıradakiler [yol haritasında](Docs/YOL_HARITASI.md).
+
+## Yenilikler
+
+**4. aşama: komşular ve dükkânlar**
+
+- Altı komşu dükkâna girilebiliyor: market, fırın, çiçekçi, ramenci, elektrikçi ve çamaşırhane. 22 ürün, çalışanlar, açılış saatleri.
+- Markete, fırına ve ramenciye çiğ köfte satabiliyorsun.
+- Komşularla selam, sohbet, soru, davet, hediye ve ricalar. Yabancıdan dosta dört basamak; dostlar indirim yapıyor, yardım ediyor.
+- Komşular kapılardan çıkıyor, yağmurda gezintiyi bırakıp eve dönüyor.
+
+**3. aşama: yeni tezgâh**
+
+- Malzeme, kabına dokunarak ekleniyor: bir dokunuş az, iki orta, üç çok. Şişe, lavaş ve kâğıt da doğrudan seçiliyor.
+
+**2. aşama: karakter**
+
+- Hıza göre savrulan saç ve kıyafet, depar, konuşurken yürüme, banka oturma, çömelip kedi sevme.
+
+**1. aşama: oynanış ve ekonomi**
+
+- Bir oyun saati 2 dakika (ayarlardan değişir); telefonda ve menülerde zaman, tezgâhta saat duruyor.
 - İlk gün saat, dükkânı açmanı bekliyor; malzemeler daha geç bozuluyor, para bitince tedarikçi veresiye veriyor.
-- "Siparişi al" ilk dokunuşta çalışıyor; ayar paneli küçük ekranda kayıyor. Sıradakiler: [yol haritası](Docs/YOL_HARITASI.md).
+
+<details>
+<summary><b>Daha önceki yenilikler</b></summary>
+
+<br>
+
 - Üç yeni ürün: cipsli çiğ köfte tabağı, jelibon ve suşi kutusu.
 - Mahallenin dışına çıkılamıyor.
 - Çiğ köftenin bulguru modelde görünüyor; buhar, uçuşan taç yaprağı, yağmur sıçraması ve sokakta dökülmüş yapraklar var.
@@ -62,11 +92,25 @@ tıkla, Mac ve Linux'ta `python3 sunucu.py` çalıştır; oyun Chrome ya da Edge
 - Bilgisayarda dolaptan içecek seçilebiliyor, ikinci seçenek `R` tuşunda.
 - Çekilen fotoğraf telefonda galeriye, bilgisayarda indirilenlere gidiyor.
 
+</details>
+
 ## Oyundan görüntüler
 
 Bu görüntüler oyunun kendisinden, Unreal Engine içinde çekildi.
 
 <table>
+  <tr>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_sohbet.jpg" alt="Komşuyla sohbet" width="100%"><br><sub>Komşuyla sohbet</sub></td>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_market.jpg" alt="Markete çiğ köfte satmak" width="100%"><br><sub>Markete çiğ köfte satmak</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_firin.jpg" alt="Fırın Komugi" width="100%"><br><sub>Fırın Komugi</sub></td>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_ramen.jpg" alt="Komorebi Ramen" width="100%"><br><sub>Komorebi Ramen</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_kedi_sevme.jpg" alt="Kedi sevme" width="100%"><br><sub>Kedi sevme</sub></td>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_bankta.jpg" alt="Parkta mola" width="100%"><br><sub>Parkta mola</sub></td>
+  </tr>
   <tr>
     <td align="center" width="50%"><img src="Docs/Gorseller/ue_cadde_gunduz.jpg" alt="Sabah, dükkânın önündeki cadde" width="100%"><br><sub>Sabah, dükkânın önündeki cadde</sub></td>
     <td align="center" width="50%"><img src="Docs/Gorseller/ue_cadde_gece.jpg" alt="Akşam ışıkları yanınca" width="100%"><br><sub>Akşam ışıkları yanınca</sub></td>
@@ -77,7 +121,7 @@ Bu görüntüler oyunun kendisinden, Unreal Engine içinde çekildi.
   </tr>
   <tr>
     <td align="center" width="50%"><img src="Docs/Gorseller/ue_servis.jpg" alt="Tezgâhın arkası: müşteriler sırada" width="100%"><br><sub>Tezgâhın arkası: müşteriler sırada</sub></td>
-    <td align="center" width="50%"><img src="Docs/Gorseller/ue_tezgah.jpg" alt="Dürüm hazırlama: sosu istediğin yere sık" width="100%"><br><sub>Dürüm hazırlama: sosu istediğin yere sık</sub></td>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_tezgah.jpg" alt="Dürüm hazırlama: malzemenin kabına dokun" width="100%"><br><sub>Dürüm hazırlama: malzemenin kabına dokun</sub></td>
   </tr>
   <tr>
     <td align="center" width="50%"><img src="Docs/Gorseller/ue_yogurma.jpg" alt="Bakır tepside çiğ köfte yoğurma" width="100%"><br><sub>Bakır tepside çiğ köfte yoğurma</sub></td>
@@ -108,6 +152,7 @@ Bu görüntüler oyunun kendisinden, Unreal Engine içinde çekildi.
   memnun kalan müdavim olur.
 - **Dükkân yönetimi:** stok ve tedarikçi, menü ve fiyat, yükseltmeler, dekor, kampanya, personel, şube, rakipler,
   yorumlar, gelir gider defteri. Hepsi oyunun içindeki telefonda.
+- **Komşular ve çarşı:** sohbet, dostluk, hediye ve ricalar; içine girilebilen altı dükkân, alışveriş ve satış.
 - **Yaşayan mahalle:** 104 farklı modelle kurulmuş cadde, istasyon, park, tapınak ve arka sokaklar; gece gündüz,
   güneşli, bulutlu ve yağmurlu hava; komşular, geçen tren ve üç mahalle kedisi.
 - **Malzemeler (PBR):** 36 doku takımının her birinde renk, normal ve gölge/pürüzlülük/metal haritası. Dükkânın
@@ -203,7 +248,7 @@ animasyon; Blender 5.3 ile kaydedildi, dokuları `RawAssets/Characters/Textures`
 | Bak | fare | sağ tarafta sürükle |
 | Etkileşim | `E` | ekrandaki düğme |
 | Öteki seçenek | `R` | ekrandaki ikinci düğme |
-| Dolaptan içecek | `1` `2` `3` `4` ya da fare | ekrandaki düğmeler |
+| Dolaptan içecek ve atıştırmalık | `1`-`6` ya da fare | ekrandaki düğmeler |
 | Tezgâhta malzeme | kabına tıkla ya da `1`-`7`; bir basış az, iki orta, üç çok | kabına dokun |
 | Tezgâhta katla / sar | `8` / `9` | alttaki düğmeler |
 | Konuşurken seçenek | `1`-`9` ya da fare | ekrandaki düğmeler |
@@ -216,7 +261,7 @@ animasyon; Blender 5.3 ile kaydedildi, dokuları `RawAssets/Characters/Textures`
 ## Projeyi açmak
 
 En kolayı hazır paket: [CigKofteciSimulator-UE5-proje.zip](https://github.com/dragony1905/-i-k-fte-anime-/releases/download/gelisim/CigKofteciSimulator-UE5-proje.zip)
-içinde bütün Unreal varlıkları var, içe aktarma gerekmez. Depodan açmak için:
+içinde bütün Unreal varlıkları var, içe aktarma gerekmez (30 Aralık tarihli, son aşamaları içermez). Depodan açmak için:
 
 1. Unreal Engine 5.9'u kur, `CigKofteciSimulator.uproject` dosyasını aç (C++ modülleri derlenir).
 2. Ham varlıkları bir kez içe aktar:
@@ -231,7 +276,8 @@ içinde bütün Unreal varlıkları var, içe aktarma gerekmez. Depodan açmak i
 |---|---|
 | [Teknik mimari](Docs/MIMARI.md) | Modüller, varlık hattı, derleme hattı |
 | [Test raporu](Docs/TEST_RAPORU.md) | Neyin gerçekten çalıştırıldığı, sonuçlar, bilinen eksikler |
-| [Aşamalar](Docs/ASAMALAR.md) | 14 aşamanın durumu |
+| [Yol haritası](Docs/YOL_HARITASI.md) | Büyük şehre giden 10 aşama, her birinin sonucu |
+| [İlk aşamalar](Docs/ASAMALAR.md) | Oyunun ilk kurulduğu 14 aşama |
 | [Ortam analizi](Docs/ORTAM_ANALIZI.md) | Hangi araç nerede çalışıyor, ne ücretsiz |
 | [Sanat rehberi](Docs/SANAT_REHBERI.md) · [Varlık sözleşmesi](Docs/VARLIK_SOZLESMESI.md) | Görsel dil, ölçü ve adlandırma |
 | [Varlık lisansları](Docs/VARLIK_LISANSLARI.md) · [Depo düzeni](Docs/GITHUB_VE_LFS.md) | Kaynaklar ve kurallar |
