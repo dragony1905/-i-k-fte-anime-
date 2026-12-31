@@ -7,13 +7,13 @@ Son güncelleme: 31 Aralık 2026. Aşağıdaki her satır gerçekten çalıştı
 | Ne sınandı | Sürüm | Sonuç |
 |---|---|---|
 | Oyun kuralları (çekirdek) | c434b42 | 152 test, 0 hata |
-| Oyunun kendisi, telefon çizicisi (bulut, ekran kartsız) | 8a2acf9 | **87 geçti, 3 kaldı:** `bisiklet`, `futbol`, `meydan_gezilir`. Düzeltmeleri yazıldı, yeniden denenmedi |
+| Oyunun kendisi, telefon çizicisi (bulut, ekran kartsız) | c88bbf8 | **93 geçti, 4 kaldı:** `bisiklet`, `basket_atilir`, `sahil_yuzme`, `voleybol`. Son üçü bir önceki koşuda (a2fff2a) geçmişti. Düzeltmeleri yazıldı, yeniden deneniyor |
 | Windows paketi, buluttaki gerçek Windows | 17e994d | **75 geçti, 3 kaldı:** `park_kurulur`, `basket_atilir`, `carsi_okul_kurulur`. Üçü de 8a2acf9'da geçiyor |
 | Android paketi, sanal telefon | 17e994d | **74 geçti, 4 kaldı:** aynı üçü ve `futbol` |
-| Tarayıcı paketi | 17e994d | derlenemedi (süre sınırı); yeniden derleniyor. Yayındaki eski sürümdür |
+| Tarayıcı paketi | 17e994d | de16adc ile yeniden derlendi; kısa oyun testi Linux ve Windows tarayıcısında geçti |
 
 Gerçek telefon, ekran kartlı bilgisayarda bu sürümler, ray tracing ve Windows Unreal Editor'de proje paketi **denenmedi**.
-Yüzme, voleybol, yeni ayarlar, çay içme ve canlı tabelalar yazıldı, Unreal'da henüz denenmedi. Aşağısı 4. aşamanın raporudur.
+Yeni ayarlar, çay içme, canlı fiyatlar ve AÇIK/KAPALI levhası Unreal'da geçti. Aşağısı 4. aşamanın raporudur.
 
 ## Özet (4. aşama)
 

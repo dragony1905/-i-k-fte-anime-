@@ -54,8 +54,10 @@ Sayılar ve bilinen eksikler [test raporunda](Docs/TEST_RAPORU.md), sıradakiler
 
 **Sıradaki pakette (depoda, pakette henüz yok)**
 
-- 6. aşama: trafik ve ışıklar, otomobil, ev ve tren yolculuğu Unreal testinde geçti; bisikletin düzeltmesi yazıldı, denenmedi.
-- Şezlong, yüzme, voleybol, uzak dağlar, geniş ayarlar, çay içme ve canlı fiyat tabelaları yazıldı; Unreal'da henüz denenmedi.
+- Trafik ve ışıklar, otomobil, bisiklet, ev ve tren yolculuğu; sahilde şezlong, yüzme ve voleybol.
+- Uzak dağlar, dört sayfalık ayarlar (tuş atama, FPS sınırı, görüş açısı), Windows için isteğe bağlı ışın izleme.
+- Çayını yudum yudum içme, fiyatı değişince yenilenen panolar, AÇIK/KAPALI levhası.
+- Son Unreal testi 93 geçti, 4 kaldı; ayrıntısı [durum sayfasında](shared/STATUS.md).
 
 **5. aşama: şehir**
 
@@ -124,6 +126,14 @@ Bu görüntüler oyunun kendisinden, Unreal Engine içinde çekildi.
   <tr>
     <td align="center" width="50%"><img src="Docs/Gorseller/ue_park.jpg" alt="Büyük park" width="100%"><br><sub>Büyük park</sub></td>
     <td align="center" width="50%"><img src="Docs/Gorseller/ue_rulet_masasi.jpg" alt="Gizli barda rulet masası" width="100%"><br><sub>Gizli barda rulet masası</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_trafik.jpg" alt="Kavşakta trafik" width="100%"><br><sub>Kavşakta trafik</sub></td>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_tren_ici.jpg" alt="Trenin içi" width="100%"><br><sub>Trenin içi</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_cay_icme.jpg" alt="Dükkânın önünde çay" width="100%"><br><sub>Dükkânın önünde çay</sub></td>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_yuzme.jpg" alt="Denizde yüzme" width="100%"><br><sub>Denizde yüzme</sub></td>
   </tr>
   <tr>
     <td align="center" width="50%"><img src="Docs/Gorseller/ue_sohbet.jpg" alt="Komşuyla sohbet" width="100%"><br><sub>Komşuyla sohbet</sub></td>
