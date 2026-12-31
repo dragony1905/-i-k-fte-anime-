@@ -343,7 +343,7 @@ def _(m):
 @tile("SM_GroundRail")
 def _(m):
     X = lin(-75, 75, 10); prof = [(34.6, .06), (37.3, .04), (38.9, .0)]; field(m, X, [p[0] for p in prof], lambda x, y: dict(prof)[y], "M_Grass", "#E2E8CC")
-    pb = {38.9: .0, 39.55: -.17, 40.1: -.15, 42.3: -.15, 42.95: -.19, 43.6: -.02}; field(m, X, list(pb), lambda x, y: pb[y] + (.018 * math.sin(x * 2.1 + y) if 39.9 < y < 42.6 else 0), "M_Gravel", "#F0EAE0"); flat(m, -75, 43.6, 75, 47, -.02, "M_Grass", "#D6E0BE")
+    pb = {38.9: .0, 39.55: -.17, 40.1: -.172, 42.3: -.172, 42.95: -.19, 43.6: -.02}; field(m, X, list(pb), lambda x, y: pb[y] + (.008 * math.sin(x * 2.1 + y) if 39.9 < y < 42.6 else 0), "M_Gravel", "#F0EAE0"); flat(m, -75, 43.6, 75, 47, -.02, "M_Grass", "#D6E0BE")
     W = Face(m, -75, 46.0, 0); W.wall(0, -.1, 150, 1.9, (), "M_Concrete", "#CFCBC0", ground=True, ucuts=[15 * i for i in range(1, 10)]); W.box(0, 1.9, 150, 1.98, -.18, .05, "M_Concrete", "#B9B5AA", skip="b")
     for i in range(38): W.box(i * 4 + .9, -.1, i * 4 + 1.1, 1.9, 0, .09, "M_Concrete", "#BDB9AE", skip="btd")
     for x in (-4.5, 24.0): m.box((.9, .55, 1.25), (x, 44.4, -.02), "M_MetalPainted", "#AEB8B6", bevel=.02, base="bottom"); m.bx((x - .5, 44.1, -.02), (x + .5, 44.7, .08), "M_Concrete", "#BDB9AE")

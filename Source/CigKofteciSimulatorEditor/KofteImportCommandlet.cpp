@@ -139,6 +139,7 @@ void Textures(const FString& Raw)
 		else if (Name == TEXT("T_CloudPanorama")) { T->SRGB = false; T->CompressionSettings = TC_Default; T->LODGroup = TEXTUREGROUP_Skybox; T->AddressY = TA_Clamp; }
 		else { T->SRGB = true; T->CompressionSettings = TC_Default; T->LODGroup = File.Contains(TEXT("Characters")) ? TEXTUREGROUP_Character : TEXTUREGROUP_World; }
 		if (Name.Contains(TEXT("_Face_")) || Name.Contains(TEXT("_Iris_"))) T->AddressX = T->AddressY = TA_Clamp;
+		if (Name.StartsWith(TEXT("T_Leaves")) && Name.EndsWith(TEXT("_BC"))) { T->bDoScaleMipsForAlphaCoverage = true; T->AlphaCoverageThresholds = FVector4(0.0, 0.0, 0.0, 0.4); } // küçülen dokuda delikler büyüyüp yaprağı yok etmesin; eşik malzemenin kesme değeri
 		T->PostEditChange();
 		Save(T);
 	}
@@ -174,25 +175,106 @@ void AssignMaterials(UStaticMesh* Mesh, FKofteMaterials& Mats)
 	}
 }
 
+// Aynı adlı malzeme tek bölümde toplanır
+void SameSlots(const FMeshDescription& From, FMeshDescription& To, PolygonGroupMap& Map)
+{
+	const TPolygonGroupAttributesConstRef<FName> A = FStaticMeshConstAttributes(From).GetPolygonGroupMaterialSlotNames();
+	const TPolygonGroupAttributesRef<FName> B = FStaticMeshAttributes(To).GetPolygonGroupMaterialSlotNames();
+	for (const FPolygonGroupID G : From.PolygonGroups().GetElementIDs())
+	{
+		FPolygonGroupID Hit(INDEX_NONE);
+		for (const FPolygonGroupID H : To.PolygonGroups().GetElementIDs()) if (B[H] == A[G]) { Hit = H; break; }
+		if (Hit == INDEX_NONE) { Hit = To.CreatePolygonGroup(); B[Hit] = A[G]; }
+		Map.Add(G, Hit);
+	}
+}
+
+bool IsLeaf(const FName& Slot) { return Slot.ToString().StartsWith(TEXT("M_Leaves")); }
+
+// Yaprak kartı bölümlerini (bLeaf) ya da geri kalanını siler
+void KeepOnly(FMeshDescription& D, bool bLeaf)
+{
+	const TArray<FPolygonGroupID> Groups = [&D] { TArray<FPolygonGroupID> G; for (const FPolygonGroupID I : D.PolygonGroups().GetElementIDs()) G.Add(I); return G; }();
+	for (const FPolygonGroupID G : Groups)
+	{
+		if (IsLeaf(FStaticMeshAttributes(D).GetPolygonGroupMaterialSlotNames()[G]) == bLeaf) continue;
+		const TArray<FPolygonID> Polygons(D.GetPolygonGroupPolygonIDs(G));
+		if (Polygons.Num()) D.DeletePolygons(Polygons); // boşalan grubu da siler
+		else D.DeletePolygonGroup(G);
+	}
+	FElementIDRemappings Remap;
+	D.Compact(Remap);
+}
+
+// Ağaç taçları: genel sadeleştirici kartları siliyor, uzaktan yapraklar kayboluyordu. Burada kartların Share kadarı kalır,
+// kalanlar kendi ortasından büyütülür: taç aynı doluluğu korur. Seçim iç içedir (uzak basamağın kartları yakındakinin alt kümesi), geçişte taç zıplamaz.
+void ThinLeaves(FMeshDescription& D, float Share)
+{
+	TArray<int32> Root;
+	Root.SetNum(D.Vertices().GetArraySize());
+	for (int32 I = 0; I < Root.Num(); ++I) Root[I] = I;
+	const auto Find = [&Root](int32 I) { while (Root[I] != I) I = Root[I] = Root[Root[I]]; return I; };
+	for (const FTriangleID T : D.Triangles().GetElementIDs())
+	{
+		const TArrayView<const FVertexID> V = D.GetTriangleVertices(T);
+		for (int32 K = 1; K < 3; ++K) Root[Find(V[K].GetValue())] = Find(V[0].GetValue());
+	}
+	TMap<int32, TArray<FVertexID>> Cards;
+	for (const FVertexID V : D.Vertices().GetElementIDs()) Cards.FindOrAdd(Find(V.GetValue())).Add(V);
+	const TVertexAttributesRef<FVector3f> P = FStaticMeshAttributes(D).GetVertexPositions();
+	const float Grow = FMath::Min(1.0f / FMath::Sqrt(Share), 1.9f);
+	TSet<int32> Gone;
+	int32 Order = 0;
+	for (const TPair<int32, TArray<FVertexID>>& C : Cards)
+	{
+		if (FMath::Frac(++Order * 0.618034f) >= Share) { Gone.Add(C.Key); continue; } // altın oran: her topaktan eşit oranda kart düşer
+		FVector3f Mid(0.0f);
+		for (const FVertexID V : C.Value) Mid += P[V] / static_cast<float>(C.Value.Num());
+		for (const FVertexID V : C.Value) P[V] = Mid + (P[V] - Mid) * Grow;
+	}
+	TSet<FPolygonID> Drop;
+	for (const FTriangleID T : D.Triangles().GetElementIDs()) if (Gone.Contains(Find(D.GetTriangleVertices(T)[0].GetValue()))) Drop.Add(D.GetTrianglePolygon(T));
+	if (Drop.Num()) D.DeletePolygons(Drop.Array());
+	FElementIDRemappings Remap;
+	D.Compact(Remap);
+}
+
 // Uzaktan görünen sade modeller. Bölümler birleşmeden önce üretilir: sadeleştirici malzeme sınırlarını ancak o zaman korur.
 void AddLods(UStaticMesh* Mesh, int32 Triangles)
 {
-	static const float Keep[3] = {0.5f, 0.22f, 0.08f}, Screen[3] = {0.45f, 0.20f, 0.075f};
+	static const float Keep[3] = {0.5f, 0.22f, 0.08f}, Screen[3] = {0.45f, 0.20f, 0.075f}, Leaves[3] = {0.62f, 0.38f, 0.24f};
 	IMeshReduction* Reduction = FModuleManager::Get().LoadModuleChecked<IMeshReductionManagerModule>("MeshReductionInterface").GetStaticMeshReductionInterface();
 	if (!Reduction) { Fail(TEXT("Model sadeleştirici yok")); return; }
-	const FMeshDescription Base = *Mesh->GetMeshDescription(0); // kopya: kaynak model dizisi büyüyünce işaretçi değişir
+	FMeshDescription Base = *Mesh->GetMeshDescription(0), Leaf = Base; // kopya: kaynak model dizisi büyüyünce işaretçi değişir
+	KeepOnly(Leaf, true);
+	const bool bLeaf = Leaf.Triangles().Num() > 0;
+	if (bLeaf) KeepOnly(Base, false);
+	const int32 Solid = Base.Triangles().Num();
 	FOverlappingCorners Corners;
-	FStaticMeshOperations::FindOverlappingCorners(Corners, Base, UE_THRESH_POINTS_ARE_SAME);
+	if (Solid) FStaticMeshOperations::FindOverlappingCorners(Corners, Base, UE_THRESH_POINTS_ARE_SAME);
 	Mesh->SetAutoComputeLODScreenSize(false);
 	Mesh->GetSourceModel(0).ScreenSize.Default = 1.0f;
 	for (int32 I = 0; I < 3 && Triangles * Keep[I] >= 60.0f; ++I)
 	{
 		FMeshDescription Out;
 		FStaticMeshAttributes(Out).Register();
-		FMeshReductionSettings S;
-		S.PercentTriangles = Keep[I];
-		float Deviation = 0.0f;
-		Reduction->ReduceMeshDescription(Out, Deviation, Base, Corners, S);
+		if (Solid * Keep[I] >= 24.0f)
+		{
+			FMeshReductionSettings S;
+			S.PercentTriangles = Keep[I];
+			float Deviation = 0.0f;
+			Reduction->ReduceMeshDescription(Out, Deviation, Base, Corners, S);
+		}
+		else if (Solid) Out = Base;
+		if (bLeaf)
+		{
+			FMeshDescription Thin = Leaf;
+			ThinLeaves(Thin, Leaves[I]);
+			FStaticMeshOperations::FAppendSettings S;
+			S.PolygonGroupsDelegate = FAppendPolygonGroupsDelegate::CreateStatic(&SameSlots);
+			FStaticMeshAttributes(Out).GetVertexInstanceUVs().SetNumChannels(FStaticMeshAttributes(Thin).GetVertexInstanceUVs().GetNumChannels());
+			FStaticMeshOperations::AppendMeshDescription(Thin, Out, S);
+		}
 		if (Out.Triangles().Num() == 0) break;
 		FStaticMeshSourceModel& Model = Mesh->AddSourceModel();
 		Model.BuildSettings = Mesh->GetSourceModel(0).BuildSettings;
@@ -405,18 +487,7 @@ void Chunk(const KofteBatch::FChunk& C, const FKofteLayout& L, FKofteMaterials& 
 				FStaticMeshAttributes(D).GetVertexInstanceUVs().SetNumChannels(1);
 				FStaticMeshOperations::FAppendSettings S;
 				S.MeshTransform = T;
-				S.PolygonGroupsDelegate = FAppendPolygonGroupsDelegate::CreateLambda([](const FMeshDescription& From, FMeshDescription& To, PolygonGroupMap& Map) // aynı malzeme tek bölüm
-				{
-					const TPolygonGroupAttributesConstRef<FName> A = FStaticMeshConstAttributes(From).GetPolygonGroupMaterialSlotNames();
-					const TPolygonGroupAttributesRef<FName> B = FStaticMeshAttributes(To).GetPolygonGroupMaterialSlotNames();
-					for (const FPolygonGroupID G : From.PolygonGroups().GetElementIDs())
-					{
-						FPolygonGroupID Hit(INDEX_NONE);
-						for (const FPolygonGroupID H : To.PolygonGroups().GetElementIDs()) if (B[H] == A[G]) { Hit = H; break; }
-						if (Hit == INDEX_NONE) { Hit = To.CreatePolygonGroup(); B[Hit] = A[G]; }
-						Map.Add(G, Hit);
-					}
-				});
+				S.PolygonGroupsDelegate = FAppendPolygonGroupsDelegate::CreateStatic(&SameSlots); // aynı malzeme tek bölüm
 				FStaticMeshOperations::AppendMeshDescription(D, Out, S);
 			}
 			if (Out.Triangles().Num() == 0) break;

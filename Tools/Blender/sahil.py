@@ -188,7 +188,7 @@ def _(b):
     ust(b, a, KY, c, -95.45, .12, "M_Concrete", "#F1E6CE"); dik(b, (a, KY), (c, KY), -.08, .12, "M_Concrete", "#CFC2A6"); dik(b, (a, -90.5), (a, KY), -.08, .12, "M_Concrete", "#CFC2A6")
     b.bx((a - 2.2, -90.75, -.06), (c - .02, -84.9, IST[2] + .006), "M_Concrete", "#E7DFCC", skip="d")
     # ray yatağı: çimden yükselen çakıl sırtı
-    xs = g.lin(-104.0, 64.6, 10); prof = {RAY_Y - 2.9: -.03, RAY_Y - 1.75: IST[2] - .15, RAY_Y + 1.75: IST[2] - .15, RAY_Y + 2.9: -.03}
+    xs = g.lin(-104.0, 64.6, 10); prof = {RAY_Y - 2.45: -.12, RAY_Y - 2.1: -.012, RAY_Y + 2.1: -.012, RAY_Y + 2.45: -.12}  # çimden (-.021) 9 mm yüksek, traversten 10 mm alçak; kenarı dik: yayvan kenar çimle titriyordu
     g.field(b, xs, list(prof), lambda x, y: prof[y], "M_Gravel", "#F0EAE0")
     x = 63.2                                             # ray sonu takozu
     b.bx((x, RAY_Y - 1.1, 0), (x + 1.0, RAY_Y + 1.1, .55), "M_Concrete", "#D8D3C6"); b.bx((x - .12, RAY_Y - 1.25, .62), (x + .10, RAY_Y + 1.25, 1.02), "M_MetalPainted", "#E2574A")

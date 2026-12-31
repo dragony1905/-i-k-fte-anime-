@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import env_kit as e  # noqa: E402
 from env_kit import Bld, Face, V3, Z, blend, jit, shade, sg  # noqa: E402
 import kofte_bl as k  # noqa: E402
+from mathutils import Vector  # noqa: E402
 
 BUILD = {}
 
@@ -1291,7 +1292,7 @@ def _():
     # garaj kanadı + üstünde teras
     gx, gw = -2.85, 3.2; g = m.faces(gw, bd, 0, gx, cy); gS, gE, gN, gW = g["S"], g["E"], g["N"], g["W"]
     gW.wall(0, 0, bd, 2.62, [(2.4, 1.5, 1.5, .6)], "M_Plaster", white, ground=True); gW.window(2.4, 1.5, 1.5, .6, dark, "win_e"); gN.wall(0, 0, gw, 2.62, (), "M_Plaster", white, ground=True); gW.quad(0, 0, bd, 2.62, -.14, "M_Plaster", "#E3DFD4", inward=True); gN.quad(0, 0, gw, 2.62, -.14, "M_Plaster", "#E3DFD4", inward=True)
-    gS.box(0, 0, .22, 2.62, -.30, .0, "M_Plaster", white, skip="dtl"); gS.box(-.04, 2.62, gw, 2.90, -bd - .04, .10, "M_Plaster", white, c=.015, skip="r"); m.quads([[gS.p(.2, .004, 0), gS.p(gw - .02, .004, 0), gS.p(gw - .02, .004, -bd + .2), gS.p(.2, .004, -bd + .2)]], "M_Concrete", "#BDBBB3")
+    gS.box(0, 0, .22, 2.62, -.30, .0, "M_Plaster", white, skip="dtl"); gS.box(-.04, 2.62, gw, 2.90, -bd - .04, .10, "M_Plaster", white, c=.015, skip="r"); m.quads([[gS.p(.2, .018, 0), gS.p(gw - .02, .018, 0), gS.p(gw - .02, .018, -bd + .2), gS.p(.2, .018, -bd + .2)]], "M_Concrete", "#BDBBB3")
     gS.railing(0, gw - .06, 2.90, 1.0, .04, "glass", "#C9DDE0"); gW.railing(.1, bd, 2.90, 1.0, .0, "glass", "#C9DDE0"); gN.railing(0, gw - .06, 2.90, 1.0, 0, "glass", "#C9DDE0"); gS.striplight(1.0, 2.2, 2.615, -1.6, .12, "#FFF4DC", lamp=False)
     m.sock("SM_KeiCar", (gx + .08, y0 + 2.15, .01), 0); m.sock("SM_PotPlantA", (gx - .9, y0 + .8, 2.90), 0); m.sock("SM_PotPlantC", (gx + .9, y0 + 2.4, 2.90), 0); m.sock("SM_PotPlantD", (gx - 1.0, y0 + 3.6, 2.90), 0)
     # bahçe duvarı: alçak beton + sedir çıta çit
@@ -1521,20 +1522,67 @@ def _():
     return m
 
 
+def _tepe_gurultu(sd):
+    """Kenarı kendine kapanan (açıda dönemli) yumuşak gürültü: f(açı, uzaklık, sıklık) -> -1..1"""
+    rs = random.Random(sd); T = [[rs.random() * 2 - 1 for _ in range(512)] for _ in range(64)]
+    def f(a, r, fr):
+        x = (a / (2 * math.pi) % 1) * fr; y = r; i, j = int(x), math.floor(y); u, v = x - i, y - j; u, v = u * u * (3 - 2 * u), v * v * (3 - 2 * v)
+        g = lambda q, w: T[(w + fr * 7) % 64][(q % fr) % 512]
+        return (g(i, j) * (1 - u) + g(i + 1, j) * u) * (1 - v) + (g(i, j + 1) * (1 - u) + g(i + 1, j + 1) * u) * v
+    return f
+
+
 @bld("SM_BackdropHills")
 def _():
-    """Ufku kapatan iki sıra tepe (tam çember, köken harita merkezinde) + gözlemevi ve verici kulesi."""
-    m = Bld("SM_BackdropHills", 44)
-    for R0, h0, amp, tint, sd, n in ((150, 13, 11, "#8FAE92", 1.3, 120), (215, 34, 22, "#A8C0C8", 4.1, 72)):
-        hf = lambda a: h0 + amp * (.55 * math.sin(3 * a + sd) + .35 * math.sin(7 * a + sd * 2.1) + .22 * math.sin(13 * a + sd * .7)) + .55 * math.sin(41 * a) + .45 * math.sin(59 * a + 2)
+    """Ufku kapatan üç sıra dağ (tam çember, köken harita merkezinde): yakında ağaçlıklı tepeler, ortada orman, arkada soluk mavi sıradağ ve karlı doruk.
+    Renk köşeye yazılır (koyu vadi, açık sırt); doku tek noktadan okunur: sıva deseni uzakta ızgara gibi tekrarlıyordu."""
+    m = Bld("SM_BackdropHills", 44); mix = lambda A, B, t: tuple(A[i] + (B[i] - A[i]) * max(0, min(1, t)) for i in range(3)); C3 = lambda h: k.srgb(h)[:3]
+    prof = (-.05, .16, .36, .58, .80, .95, 1.0, .86)  # etekten sırta, sırtın arkası
+    PEAK = 3.62                                        # karlı doruğun yönü (batı-güneybatı)
+    for R0, dr, h0, amp, n, frs, bump, (dark, light, top), sd in (
+            (150, 9.0, 13, 11, 288, (5, 11, 23, 47), .95, ("#57804F", "#9DBB78", "#B7CB8E"), 3),
+            (222, 10.0, 34, 19, 224, (4, 9, 19, 41), 1.3, ("#5F8878", "#8FB19A", "#A9C2AC"), 8),
+            (300, 12.0, 52, 30, 192, (5, 9, 21, 45), 1.6, ("#7F9DB4", "#A3BBCB", "#B9CCD8"), 17)):
+        f = _tepe_gurultu(sd); far = R0 == 300; dark, light, top = C3(dark), C3(light), C3(top); snow = C3("#FFFFFF")
+        def ridge(a):
+            h = h0 + amp * (.95 * f(a, 0, frs[0]) + .55 * f(a, 9, frs[1]) + .30 * (1 - 2 * abs(f(a, 5, frs[2]))) + .16 * f(a, 3, frs[3]))
+            if far:
+                d = (a - PEAK + math.pi) % (2 * math.pi) - math.pi; h = max(h, 118 - 250 * abs(d) ** .82 + 3 * f(a, 1, 45)) if abs(d) < .5 else h
+            return max(h, h0 * .45)
         V, C = [], []
-        for r, k_, c in ((0, -.05, 1.12), (16, .45, 1.04), (32, .85, .96), (46, 1.0, .88)):
+        for r, k_ in enumerate(prof):
             for q in range(n):
-                a = 2 * math.pi * q / n; j = 1 + .06 * math.sin(a * 23 + r); V.append(V3(((R0 + r) * math.cos(a), (R0 + r) * math.sin(a), hf(a) * k_ * j - (1 if r == 0 else 0)))); C.append(c)
-        F_ = [(r * n + (q + 1) % n, r * n + q, (r + 1) * n + q, (r + 1) * n + (q + 1) % n) for r in range(3) for q in range(n)]
-        m.push(V, F_, "M_Plaster", tint, cols=C)
-    a = 1.75; x, y = 188 * math.cos(a), 188 * math.sin(a); z = 13 + 11 * (.55 * math.sin(3 * a + 1.3) + .35 * math.sin(7 * a + 2.73) + .22 * math.sin(13 * a + .91))
-    m.cyl(5, 7, (x, y, z - 1), "M_Plaster", "#F6F4EC", segs=16, base="bottom"); m.sphere(5, (x, y, z + 6), "M_Plaster", "#F6F4EC", 16, 8); a = .9; x, y = 190 * math.cos(a), 190 * math.sin(a); m.cyl(1.1, 30, (x, y, 8), "M_MetalPainted", "#E2A088", segs=6, r2=.3, base="bottom")
+                a = 2 * math.pi * (q + .5 * (r % 2)) / n; H = ridge(a); g = f(a, r * .55 + 20, frs[2]); g2 = f(a, r * .9 + 40, frs[3] * 2)
+                z = H * k_ + (0 if r in (0,) else amp * .16 * g * math.sin(math.pi * min(1, k_)) + bump * g2) - (1.5 if r == 0 else 0); R = R0 + r * dr + dr * .45 * g * (r not in (0,))
+                if r: z = max(z, 1.2 + 1.6 * r)
+                V.append(V3((R * math.cos(a), R * math.sin(a), z)))
+                c = mix(dark, light, .42 + .55 * g + .30 * g2 + .15 * k_); c = mix(c, top, (k_ - .7) * 1.6 + .25 * g)
+                if far and z > 70 + 9 * g2: c = mix(c, snow, (z - 66) / 9)
+                C.append(c)
+        n0 = len(m.CO); F_ = []
+        for r in range(len(prof) - 1):
+            for q in range(n):
+                a_, b_ = r * n + q, r * n + (q + 1) % n; c_, d_ = a_ + n, b_ + n
+                F_ += [(b_, a_, c_), (b_, c_, d_)] if r % 2 == 0 else [(b_, a_, d_), (a_, c_, d_)]
+        m.push(V, F_, "M_Plaster", "#FFFFFF", uvs=[(.5, .5)] * (3 * len(F_)))
+        for t, v in enumerate(v for g in F_ for v in g): m.CO[n0 + t] = (*C[v], 1.0)
+        if R0 == 150:  # yakın tepelerde ağaç kümeleri: sırt çizgisi pürüzsüz bir eğri gibi durmasın
+            rs = random.Random(5); T, TF, TC = [], [], []
+            while len(T) < 480 * 16:
+                q = rs.randrange(n); r = rs.choice((2, 3, 4, 5, 5, 6, 6)); p = Vector(V[r * n + q]).lerp(Vector(V[r * n + (q + 1) % n]), rs.random()).lerp(Vector(V[min(r + 1, 6) * n + q]), rs.random())
+                if f(math.atan2(p.y, p.x) % (2 * math.pi), r * .4 + 30, 47) < .12: continue  # seyrek nokta değil, küme
+                w = rs.uniform(1.3, 2.5); h = w * rs.uniform(1.5, 2.1); b0 = len(T); g = rs.uniform(.45, .8); a0 = rs.random() * 6.28
+                for z_, w_, l_ in ((-.8, .70, .35), (h * .40, 1.0, .75), (h * .78, .68, 1.0)):
+                    for i in range(5): T.append((p.x + w * w_ * math.cos(a0 + i * math.pi * .4), p.y + w * w_ * math.sin(a0 + i * math.pi * .4), p.z + z_)); TC.append(mix(dark, light, g * l_ - .1))
+                T.append((p.x, p.y, p.z + h)); TC.append(mix(dark, light, g))
+                for o in (0, 5):
+                    for i in range(5): j = (i + 1) % 5; TF += [(b0 + o + i, b0 + o + j, b0 + o + 5 + j), (b0 + o + i, b0 + o + 5 + j, b0 + o + 5 + i)]
+                for i in range(5): TF.append((b0 + 10 + i, b0 + 10 + (i + 1) % 5, b0 + 15))
+            n1 = len(m.CO); m.push(T, TF, "M_Plaster", "#FFFFFF", uvs=[(.5, .5)] * (3 * len(TF)))
+            for t, v in enumerate(v for g in TF for v in g): m.CO[n1 + t] = (*TC[v], 1.0)
+        if R0 == 150: tepe = [tuple(V[int(a / (2 * math.pi) * n) + 6 * n]) for a in (1.75, .9)]
+    x, y, z = tepe[0]; m.cyl(5, 7, (x, y, z - 1), "M_Plaster", "#F6F4EC", segs=16, base="bottom"); m.sphere(5, (x, y, z + 6), "M_Plaster", "#F6F4EC", 16, 8)
+    x, y, z = tepe[1]; m.cyl(1.1, 30, (x, y, z - 1), "M_MetalPainted", "#E2A088", segs=6, r2=.3, base="bottom")
     return m
 
 

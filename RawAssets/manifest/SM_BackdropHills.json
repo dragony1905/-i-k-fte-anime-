@@ -4,11 +4,11 @@
  "type": "static",
  "fbx": "RawAssets/Meshes/Environment/SM_BackdropHills.fbx",
  "glb": "RawAssets/Meshes/Environment/SM_BackdropHills.glb",
- "triangles": 1456,
+ "triangles": 22160,
  "dimensions_m": [
-  522.0,
-  522.0,
-  60.713
+  767.872,
+  773.581,
+  120.299
  ],
  "materials": [
   "M_Plaster",

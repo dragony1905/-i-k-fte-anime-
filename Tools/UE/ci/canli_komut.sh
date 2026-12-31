@@ -11,6 +11,7 @@ if [ -n "$SON" ] && git cat-file -e "$SON" 2>/dev/null; then
   # Köşe rengindeki malzeme numarası materials.json sırasına bağlı: o değişince bütün modeller yenilenir
   echo "$DEGISEN" | grep -qx materials && YALNIZ="$YALNIZ,model"
   git diff "$SON" HEAD -- Source/CigKofteciSimulatorEditor/KofteImportCommandlet.cpp | grep -qE '^[+-].*(AddLods|Keep\[)' && YALNIZ="$YALNIZ,model"   # sade modellerin kuralı değişti
+  git diff "$SON" HEAD -- Source/CigKofteciSimulatorEditor/KofteImportCommandlet.cpp | grep -qE '^[+-].*AlphaCoverage' && YALNIZ="$YALNIZ,T_LeavesGreen_BC,T_LeavesSakura_BC"
 fi
 OZET=$(git ls-tree -r HEAD RawAssets Content/Data Source/CigKofteciSimulatorEditor Source/CigKofteciSimulator/World/KofteBatch.h | sha1sum)
 if [ ! -f Content/Kofte/Maps/Mahalle.umap ]; then YALNIZ=""; fi
