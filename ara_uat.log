@@ -1,0 +1,648 @@
+GetMisses  =       839
+LogCookStats: Display: TotalGets       =      9244
+LogCookStats: Display: TotalGetHitPct  =  0.909238
+LogCookStats: Display: GetMissPct      =  0.090762
+LogCookStats: Display: TotalPutHits    =      1031
+LogCookStats: Display: TotalPutMisses  =         0
+LogCookStats: Display: TotalPuts       =      1031
+LogCookStats: Display: TotalPutHitPct  =  1.000000
+LogCookStats: Display: PutMissPct      =  0.000000
+LogCookStats: Display: LocalGetHits    =      8257
+LogCookStats: Display: LocalGetMisses  =       839
+LogCookStats: Display: LocalGetTotal   =      9096
+LogCookStats: Display: LocalGetHitPct  =  0.907762
+LogCookStats: Display: SharedGetHits   =         0
+LogCookStats: Display: SharedGetTotal  =         0
+LogCookStats: Display: SharedGetHitPct =  0.000000
+LogCookStats: Display: ZenLocalGetHits =         0
+LogCookStats: Display: ZenLocalGetTotal=         0
+LogCookStats: Display: ZenLocalGetHitPct=  0.000000
+LogCookStats: Display: ZenRemoteGetHits=         0
+LogCookStats: Display: ZenRemoteGetTotal=         0
+LogCookStats: Display: ZenRemoteGetHitPct=  0.000000
+LogCookStats: Display: ZenRemoteReadSpeed=  0.000000
+LogCookStats: Display: ZenRemoteWriteSpeed=  0.000000
+LogCookStats: Display: ZenRemoteLatency=  0.000000
+LogCookStats: Display: CloudGetHits    =         0
+LogCookStats: Display: CloudGetTotal   =         0
+LogCookStats: Display: CloudGetHitPct  =  0.000000
+LogCookStats: Display: LocalLatency    =  0.031568
+LogCookStats: Display: LocalReadSpeed  =128.420298
+LogCookStats: Display: LocalWriteSpeed = 99.604210
+LogCookStats: Display: SharedLatency   =  0.000000
+LogCookStats: Display: SharedReadSpeed =  0.000000
+LogCookStats: Display: SharedWriteSpeed=  0.000000
+LogCookStats: Display: CloudLatency    =  0.000000
+LogCookStats: Display: CloudReadSpeed  =  0.000000
+LogCookStats: Display: CloudWriteSpeed =  0.000000
+LogCookStats: Display:
+LogCookStats: Display: DDC Resource Stats
+LogCookStats: Display: =======================================================================================================
+LogCookStats: Display: Asset Type                          Total Time (Sec)  GameThread Time (Sec)  Assets Built  MB Processed
+LogCookStats: Display: ----------------------------------  ----------------  ---------------------  ------------  ------------
+LogCookStats: Display: SkeletalMesh                                   21.37                   0.00            13          8.12
+LogCookStats: Display: BulkDataList                                   14.40                   0.00           400          1.09
+LogCookStats: Display: Texture                                         8.48                   0.01            17         91.92
+LogCookStats: Display: StaticMesh                                      8.26                   0.00             0        181.03
+LogCookStats: Display: DistanceField                                   4.77                   0.00             0        111.07
+LogCookStats: Display: NavCollision                                    4.16                   0.00           165          0.32
+LogCookStats: Display: STREAMEDAUDIO                                   2.83                   0.00           281          1.49
+LogCookStats: Display: CardRepresentation                              2.53                   0.00             0          0.27
+LogCookStats: Display: MaterialShader                                  1.16                   0.93            16          0.86
+LogCookStats: Display: BodySetup                                       1.07                   0.00             0         26.92
+LogCookStats: Display: Audio                                           1.05                   0.00            90          0.04
+LogCookStats: Display: GlobalShader                                    0.94                   0.94             0          4.47
+LogCookStats: Display: ShaderCompileJob                                0.50                   0.00            33          0.14
+LogCookStats: Display: AnimationSequence                               0.15                   0.00             0          0.71
+LogCookStats: Display: MaterialTranslation                             0.07                   0.00            16          0.00
+LogCookStats: Display:
+LogCookStats: Display: Accumulated DDC Resource Stats Per Asset Type
+LogCookStats: Display: =======================================================================================================
+LogCookStats: Display: AnimationSequence                               0.15                   0.00             0          0.71
+LogCookStats: Display: Audio                                           1.05                   0.00            90          0.04
+LogCookStats: Display: CardRepresentation                              2.53                   0.00             0          0.27
+LogCookStats: Display: DistanceField                                   4.77                   0.00             0        111.07
+LogCookStats: Display: MaterialShader                                  1.16                   0.93            16          0.86
+LogCookStats: Display: MaterialTranslation                             0.07                   0.00            16          0.00
+LogCookStats: Display: NiagaraScript                                   0.00                   0.00             0          0.00
+LogCookStats: Display: SkeletalMesh                                   21.37                   0.00            13          8.12
+LogCookStats: Display: StaticMesh                                      8.26                   0.00             0        181.03
+LogCookStats: Display: Texture                                         8.48                   0.01            17         91.92
+LogCookStats: Display: Other                                          23.90                   0.94           879         34.44
+LogPackageBuildDependencyTracker: Display: Package Accesses (914 referencing packages with a total of 6761 unique accesses)
+LogConfigBuildDependencyTracker: Display: Config Accesses (1097 referencing packages with a total of 1487 unique accesses). 1544 unique accesses that were not associated with a package.
+LogCook: Display: ---- Finalisation: End ----
+LogCook: Display: Done!
+LogSavePackage: Display: Took 0.001377s to verify the EDL loading graph.
+LogInit: Display:
+LogInit: Display: Warning/Error Summary (Unique only)
+LogInit: Display: -----------------------------------
+LogInit: Display: LogModuleManager: Warning: GetModule racing against IsReady: LinuxDeviceProfileSelector
+LogInit: Display:
+LogInit: Display: Success - 0 error(s), 1 warning(s)
+LogInit: Display:
+Execution of commandlet took:  23.39 seconds, PeakPhysMemoryMB=3230 MB, PeakVirtMemoryMB=7968 MB
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 1 .ref files found, 1 referenced binaries
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+LogStreaming: Display: ============ Loader Stats ============
+LogStreaming: Display: Unique Partial Flushes: 0
+LogStreaming: Display: ============ Loader Stats End ============
+LogShaderCompilers: Display: Exiting ShaderCompilingThread
+Opening shared memory
+Shared memory doesn't exist, checking legacy lock file
+Checking for a '/tmp/UnrealTraceServer.pid' lock file
+Forking process
+Opening shared memory
+Starting the store
+Reading settings from '/home/runner/UnrealEngine/UnrealTrace/Settings.ini'
+
+Unable to open settings file /home/runner/UnrealEngine/UnrealTrace/Settings.ini.
+
+Store settings (/home/runner/UnrealEngine/UnrealTrace/Settings.ini):
+ - Store port: 1989
+ - Recorder port: 1981
+ - Thread count: 0
+ - Sponsored mode: 1
+ - Directory: '/home/runner/UnrealEngine/UnrealTrace/Store/001'
+Signalling parent 15542
+Terminating server, no sponsors or connections active.
+Listening cancelled, closing port...
+Listening cancelled, closing port...
+Received signal 15
+Daemon is exiting without errors.
+Took 30.37s to run UnrealEditor-Cmd, ExitCode=0
+Cook command time: 30.42 s
+********** COOK COMMAND COMPLETED **********
+********** STAGE COMMAND STARTED **********
+Creating UECommandLine.txt
+Creating Staging Manifest...
+Wasm: the project's Build/Wasm/Template overrides the engine template (1 files)
+Wasm: AppIcon /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Build/Simge/simge_1024.png (1024x1024) staged as app-icon.png
+Wasm: page setting StartMode -> <meta name="ue-start">
+Wasm: page setting MobileDevices -> <meta name="ue-mobile">
+Wasm: page setting OtherBrowserAdvice -> <meta name="ue-browser-advice">
+Wasm: page setting bInjectIsolationHeaders -> <meta name="ue-sw-isolation">
+Wasm: page setting bSingleThreadedAudioThread -> <meta name="ue-audio-thread">
+Wasm: page setting bUseAudioThreadOnIOS26AndBelow -> <meta name="ue-audio-thread-ios26">
+Wasm: ?args= from links: safe (QueryArgs default)
+Wasm: page branding: 3 rules
+Wasm: installable (bInstallable): the page links manifest.webmanifest and its home-screen icon
+Wasm: CigKofteciSimulator-Wasm-Shipping.wasm has 32-bit memory (lowered Memory64): the page skips the Memory64 check
+Wasm: manifest.webmanifest: "Çiğ Köfteci", display fullscreen, orientation landscape, 1 icons
+Wasm: per-tier delivery: 0 desktop-tier files (0.00 MiB) and 0 deferred-tier files (0.00 MiB) staged loose, outside the containers (the deferred tier's leave again where its container takes them)
+Wasm: the build has no ICU (-WasmICU builds it in), so the stage has no ICU data, and each localization target staged from source keeps only its native culture (bStageOnlyNativeCultureWithoutICU); cooked culture data (chunked localization targets, localized assets) follows the cook's cultures (-CookCultures)
+Excluding config file /ue/Engine/Config/Localization/WordCount.ini
+Excluding config file /ue/Engine/Config/Localization/ToolTips.ini
+Excluding config file /ue/Engine/Config/Localization/Category.ini
+Excluding config file /ue/Engine/Config/Localization/PropertyNames.ini
+Excluding config file /ue/Engine/Config/Localization/PortableObjectExport.ini
+Excluding config file /ue/Engine/Config/Localization/Engine.ini
+Excluding config file /ue/Engine/Config/Localization/Editor.ini
+Excluding config file /ue/Engine/Config/Localization/Keywords.ini
+Excluding config file /ue/Engine/Config/Localization/RepairData.ini
+Excluding config file /ue/Engine/Config/BaseLightmass.ini
+Excluding config file /ue/Engine/Config/BasePakFileRules.ini
+Excluding config file /ue/Engine/Config/BaseEditor.ini
+Excluding config file /ue/Engine/Config/BaseEditorKeyBindings.ini
+Excluding config file /ue/Engine/Config/BaseEditorPerProjectUserSettings.ini
+Excluding config file /ue/Engine/Config/BaseEditorSettings.ini
+Excluding config file /ue/Engine/Config/BaseUnrealInsightsSettings.ini
+Excluding config file /ue/Engine/Config/BaseSourceControlSettings.ini
+Excluding config file /ue/Engine/Config/ConsoleVariables.ini
+Excluding config file /ue/Engine/Config/Localization/PortableObjectImport.ini
+Including config file /ue/Engine/Config/VulkanPC/DataDrivenPlatformInfo.ini
+Including config file /ue/Engine/Config/Layouts/DefaultLayout.ini
+Including config file /ue/Engine/Config/Layouts/UE4ClassicLayout.ini
+Including config file /ue/Engine/Config/BaseInstallBundle.ini
+Including config file /ue/Engine/Config/BaseGame.ini
+Including config file /ue/Engine/Config/BaseGameUserSettings.ini
+Including config file /ue/Engine/Config/BaseHardware.ini
+Including config file /ue/Engine/Config/BaseRuntimeOptions.ini
+Including config file /ue/Engine/Config/BaseMaterialExpressions.ini
+Including config file /ue/Engine/Config/BaseDeviceProfiles.ini
+Including config file /ue/Engine/Config/PluginBase.ini
+Including config file /ue/Engine/Config/Base.ini
+Including config file /ue/Engine/Config/BaseCompat.ini
+Including config file /ue/Engine/Config/BaseEngine.ini
+Including config file /ue/Engine/Config/ConfigRedirects.ini
+Including config file /ue/Engine/Config/BaseScalability.ini
+Including config file /ue/Engine/Config/BaseInput.ini
+Failed to stage 'Engine' localization target as the directory does not exist! Full path: /ue/Engine/Content/Localization/Engine
+Including config file /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Config/DefaultGame.ini
+Including config file /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Config/DefaultInput.ini
+Including config file /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Config/DefaultDeviceProfiles.ini
+Including config file /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Config/DefaultEngine.ini
+Including config file /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Config/DefaultScalability.ini
+Excluding config file /ue/Engine/Platforms/Wasm/Config/BaseWasmPakFileRules.ini
+Including config file /ue/Engine/Platforms/Wasm/Config/BaseWasmEngine.ini
+Including config file /ue/Engine/Platforms/Wasm/Config/BaseWasmInput.ini
+Including config file /ue/Engine/Platforms/Wasm/Config/DataDrivenPlatformInfo.ini
+Including config file /ue/Engine/Platforms/Wasm/Config/BaseWasmGame.ini
+Including config file /ue/Engine/Platforms/Wasm/Config/BaseWasmDeviceProfiles.ini
+Cleaning Stage Directory: /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/StagedBuilds/Wasm
+Creating pak using staging manifest.
+DumpManifest: /home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/PrePak_Wasm_NonUFSFiles.txt, NumItems: 23
+DumpManifest: /home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/PrePak_Wasm_NonUFSFilesDebug.txt, NumItems: 3
+DumpManifest: /home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/PrePak_Wasm_UFSFiles.txt, NumItems: 4251
+No matching platform for PakFileRules for Section ExcludeContentForMobile : Wasm
+Using 0 pak order files:
+Running UnrealPak with arguments: "/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/CigKofteciSimulator.uproject"  -cryptokeys="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Metadata/Crypto.json" -unattended -compressionformats=Oodle -compresslevel=4 -compressmethod=Kraken  -platform=Wasm  -CreateMultiple="/home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/PakCommands.txt"
+Running: /ue/Engine/Binaries/Linux/UnrealPak "/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/CigKofteciSimulator.uproject"  -cryptokeys="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Metadata/Crypto.json" -unattended -compressionformats=Oodle -compresslevel=4 -compressmethod=Kraken  -platform=Wasm  -CreateMultiple="/home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/PakCommands.txt"
+LogInit: Running DelayedAutoRegister Phase StartOfEnginePreInit
+LogTrace: Initializing trace...
+LogTrace: Display: Control listening on port 1985
+LogTrace: Finished trace initialization.
+LogModuleManager: InternalLoadLibrary: 'PakFile' ('/ue/Engine/Binaries/Linux/libUnrealPak-PakFile.so')
+LogModuleManager: InternalLoadLibrary: 'RSA' ('/ue/Engine/Binaries/Linux/libUnrealPak-RSA.so')
+LogModuleManager: InternalLoadLibrary: 'SandboxFile' ('/ue/Engine/Binaries/Linux/libUnrealPak-SandboxFile.so')
+LogInit: Running DelayedAutoRegister Phase FileSystemReady
+LogInit: Running DelayedAutoRegister Phase TaskGraphSystemReady
+LogInit: Running DelayedAutoRegister Phase StatSystemReady
+LogModuleManager: InternalLoadLibrary: 'CoreUObject' ('/ue/Engine/Binaries/Linux/libUnrealPak-CoreUObject.so')
+OodleDataCompression: Display: Oodle v2.9.16 format for pak/iostore with method=Kraken, level=4=Normal
+LogInit: Session CrashGUID >====================================================
+         Session CrashGUID >   UECC-Linux-01A2CE5413567A4EBB85952589742A9C
+         Session CrashGUID >====================================================
+LogConfig: No local boot hotfix file found at: [../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/PersistentDownloadDir/HotfixForNextBoot.txt]
+LogInit: Running DelayedAutoRegister Phase IniSystemReady
+LogInit: Running DelayedAutoRegister Phase EarliestPossiblePluginsLoaded
+LogInit: ExecutableName: UnrealPak
+LogInit: Build: UE5-CL-0
+LogInit: Platform=LinuxEditor
+LogInit: MachineId=5ccdd1910c0641b2af53aac32049f007-000003e9
+LogInit: DeviceId=
+LogInit: Engine Version: 5.9.0-0+UE5
+LogInit: Compatible Engine Version: 5.9.0-0+UE5
+LogInit: Net CL: 0
+LogInit: OS: Ubuntu 26.04.1 LTS (7.0.0-1024-azure), CPU: Intel(R) Xeon(R) 6973P-C, GPU: UnknownVendor
+LogInit: CPU Model ID: 6ad1, microcode revision: ffffffff
+LogInit: Compiled (64-bit): Dec 26 2026 20:37:26
+LogInit: Architecture: x64
+LogInit: Compiled with Clang: 20.1.8 (github.com/llvm/llvm-project 87f0227cb60147a26a1eeb4fb06e3b505e9c7261)
+LogInit: Build Configuration: Development
+LogInit: Branch Name: UE5
+LogInit: Command Line: -cryptokeys=/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Metadata/Crypto.json -unattended -compressionformats=Oodle -compresslevel=4 -compressmethod=Kraken -platform=Wasm -CreateMultiple="/home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/PakCommands.txt" -nopak
+LogInit: Base Directory: /ue/Engine/Binaries/Linux/
+LogInit: Allocator: Mimalloc
+LogInit: Installed Engine Build: 0
+LogInit: This binary is optimized with LTO: no, PGO: no, instrumented for PGO data collection: no
+LogDevObjectVersion: Number of dev versions registered: 35
+LogDevObjectVersion:   Dev-Blueprints (B0D832E4-1F89-4F0D-ACCF-7EB736FD4AA2): 10
+LogDevObjectVersion:   Dev-Build (E1C64328-A22C-4D53-A36C-8E866417BD8C): 0
+LogDevObjectVersion:   Dev-Core (375EC13C-06E4-48FB-B500-84F0262A717E): 4
+LogDevObjectVersion:   Dev-Editor (E4B068ED-F494-42E9-A231-DA0B2E46BB41): 40
+LogDevObjectVersion:   Dev-Framework (CFFC743F-43B0-4480-9391-14DF171D2073): 37
+LogDevObjectVersion:   Dev-Mobile (B02B49B5-BB20-44E9-A304-32B752E40360): 3
+LogDevObjectVersion:   Dev-Networking (A4E4105C-59A1-49B5-A7C5-40C4547EDFEE): 0
+LogDevObjectVersion:   Dev-Online (39C831C9-5AE6-47DC-9A44-9C173E1C8E7C): 0
+LogDevObjectVersion:   Dev-Physics (78F01B33-EBEA-4F98-B9B4-84EACCB95AA2): 20
+LogDevObjectVersion:   Dev-Platform (6631380F-2D4D-43E0-8009-CF276956A95A): 0
+LogDevObjectVersion:   Dev-Rendering (12F88B9F-8875-4AFC-A67C-D90C383ABD29): 49
+LogDevObjectVersion:   Dev-Sequencer (7B5AE74C-D270-4C10-A958-57980B212A5A): 13
+LogDevObjectVersion:   Dev-VR (D7296918-1DD6-4BDD-9DE2-64A83CC13884): 3
+LogDevObjectVersion:   Dev-LoadTimes (C2A15278-BFE7-4AFE-6C17-90FF531DF755): 1
+LogDevObjectVersion:   Private-Geometry (6EACA3D4-40EC-4CC1-B786-8BED09428FC5): 3
+LogDevObjectVersion:   Dev-AnimPhys (29E575DD-E0A3-4627-9D10-D276232CDCEA): 17
+LogDevObjectVersion:   Dev-Anim (AF43A65D-7FD3-4947-9873-3E8ED9C1BB05): 15
+LogDevObjectVersion:   Dev-ReflectionCapture (6B266CEC-1EC7-4B8F-A30B-E4D90942FC07): 1
+LogDevObjectVersion:   Dev-Automation (0DF73D61-A23F-47EA-B727-89E90C41499A): 1
+LogDevObjectVersion:   FortniteMain (601D1886-AC64-4F84-AA16-D3DE0DEAC7D6): 273
+LogDevObjectVersion:   FortniteValkyrie (8DBC2C5B-54A7-43E0-A768-FCBB7DA29060): 8
+LogDevObjectVersion:   FortniteSeason (5B4C06B7-2463-4AF8-805B-BF70CDF5D0DD): 15
+LogDevObjectVersion:   FortniteRelease (E7086368-6B23-4C58-8439-1B7016265E91): 21
+LogDevObjectVersion:   Dev-Enterprise (9DFFBCD6-494F-0158-E221-12823C92A888): 11
+LogDevObjectVersion:   Dev-Niagara (F2AED0AC-9AFE-416F-8664-AA7FFA26D6FC): 1
+LogDevObjectVersion:   Dev-Destruction (174F1F0B-B4C6-45A5-B13F-2EE8D0FB917D): 10
+LogDevObjectVersion:   Dev-Physics-Ext (35F94A83-E258-406C-A318-09F59610247C): 41
+LogDevObjectVersion:   Dev-PhysicsMaterial-Chaos (B68FC16E-8B1B-42E2-B453-215C058844FE): 1
+LogDevObjectVersion:   Dev-CineCamera (B2E18506-4273-CFC2-A54E-F4BB758BBA07): 1
+LogDevObjectVersion:   Dev-VirtualProduction (64F58936-FD1B-42BA-BA96-7289D5D0FA4E): 1
+LogDevObjectVersion:   UE5-Main (697DD581-E64F-41AB-AA4A-51ECBEB7B628): 127
+LogDevObjectVersion:   UE5-Release (D89B5E42-24BD-4D46-8412-ACA8DF641779): 68
+LogDevObjectVersion:   UE5-SpecialProject (59DA5D52-1232-4948-B878-597870B8E98B): 9
+LogDevObjectVersion:   Dev-MediaFramework (6F0ED827-A609-4895-9C91-998D90180EA4): 2
+LogDevObjectVersion:   Dev-NaniteResearch (30D58BE3-95EA-4282-A6E3-B159D8EBB06A): 1
+LogInit: Presizing for max 100000 objects, including 0 objects not considered by GC.
+LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: false, Async Post Load: false, Multithreaded: false
+LogInit: Object subsystem initialized
+LogConfig: Applying CVar settings from Section [Startup] File [../../../Engine/Config/ConsoleVariables.ini]
+LogConfig: CVar [[p.chaos.AllowCreatePhysxBodies:1]] deferred - dummy variable created
+LogConfig: CVar [[fx.SkipVectorVMBackendOptimizations:1]] deferred - dummy variable created
+LogConfig: Applying CVar settings from Section [Startup_Linux] File [../../../Engine/Config/ConsoleVariables.ini]
+LogConfig: Applying CVar settings from Section [ConsoleVariables] File [Engine]
+LogConfig: Set CVar [[g.TimeoutForBlockOnRenderFence:60000]]
+[2026.12.31-22.59.06:250][  0]LogConfig: Set CVar [[memory.MemoryPressureCriticalThresholdPercent:10]]
+[2026.12.31-22.59.06:250][  0]LogInit: Unix hardware info:
+[2026.12.31-22.59.06:250][  0]LogInit:  - we are the first instance of this executable
+[2026.12.31-22.59.06:250][  0]LogInit:  - this process' id (pid) is 16147, parent process' id (ppid) is 15431
+[2026.12.31-22.59.06:250][  0]LogInit:  - we are not running under debugger
+[2026.12.31-22.59.06:250][  0]LogInit:  - machine network name is 'runnervmee2he'
+[2026.12.31-22.59.06:250][  0]LogInit:  - user name is 'runner' (runner)
+[2026.12.31-22.59.06:250][  0]LogInit:  - we're logged in locally
+[2026.12.31-22.59.06:250][  0]LogInit:  - we're running with rendering
+[2026.12.31-22.59.06:250][  0]LogInit:  - CPU: GenuineIntel 'Intel(R) Xeon(R) 6973P-C' (signature: 0xA06D1)
+[2026.12.31-22.59.06:250][  0]LogInit:  - Number of physical cores available for the process: 2
+[2026.12.31-22.59.06:250][  0]LogInit:  - Number of logical cores available for the process: 4
+[2026.12.31-22.59.06:250][  0]LogInit:  - GPU Brand Info: UnknownVendor
+[2026.12.31-22.59.06:250][  0]LogInit:  - Memory allocator used: Mimalloc
+[2026.12.31-22.59.06:250][  0]LogInit:  - This is an internal build.
+[2026.12.31-22.59.06:250][  0]LogCore: Skipped benchmarking clocks because the engine is running in a standalone program mode - CLOCK_MONOTONIC will be used.
+[2026.12.31-22.59.06:250][  0]LogInit: Unix-specific commandline switches:
+[2026.12.31-22.59.06:250][  0]LogInit:  -ansimalloc - use malloc()/free() from libc (useful for tools like valgrind and electric fence)
+[2026.12.31-22.59.06:250][  0]LogInit:  -jemalloc - use jemalloc for all memory allocation
+[2026.12.31-22.59.06:250][  0]LogInit:  -binnedmalloc - use binned malloc  for all memory allocation
+[2026.12.31-22.59.06:250][  0]LogInit:  -filemapcachesize=NUMBER - set the size for case-sensitive file mapping cache
+[2026.12.31-22.59.06:250][  0]LogInit:  -useksm - uses kernel same-page mapping (KSM) for mapped memory (OFF)
+[2026.12.31-22.59.06:250][  0]LogInit:  -ksmmergeall - marks all mmap'd memory pages suitable for KSM (OFF)
+[2026.12.31-22.59.06:250][  0]LogInit:  -preloadmodulesymbols - Loads the main module symbols file into memory (OFF)
+[2026.12.31-22.59.06:250][  0]LogInit:  -sigdfl=SIGNAL - Allows a specific signal to be set to its default handler rather then ignoring the signal
+[2026.12.31-22.59.06:250][  0]LogInit:  -crashhandlerstacksize - Allows setting crash handler stack sizes (204800)
+[2026.12.31-22.59.06:250][  0]LogInit:  -noexclusivelockonwrite - disables marking files created by the engine as exclusive locked while the engine has them opened
+[2026.12.31-22.59.06:250][  0]LogInit:  -httpproxy=ADDRESS:PORT - redirects HTTP requests to a proxy (only supported if compiled with libcurl)
+[2026.12.31-22.59.06:250][  0]LogInit:  -reuseconn - allow libcurl to reuse HTTP connections (only matters if compiled with libcurl)
+[2026.12.31-22.59.06:250][  0]LogInit:  -virtmemkb=NUMBER - sets process virtual memory (address space) limit (overrides VirtualMemoryLimitInKB value from .ini)
+[2026.12.31-22.59.06:250][  0]LogInit:  -allowsyscallfilterfile=PATH_TO_FILE - sets up a system call filter allow list. any invalid syscall in this list *will* cause a crash
+[2026.12.31-22.59.06:250][  0]LogInit:  - Physical RAM available (not considering process quota): 16 GB (15982 MB, 16365588 KB, 16758362112 bytes)
+[2026.12.31-22.59.06:250][  0]LogInit:  - VirtualMemoryAllocator pools will grow at scale 1
+[2026.12.31-22.59.06:250][  0]LogInit:  - MemoryRangeDecommit() will be a no-op (re-run with -vmapoolevict to change)
+[2026.12.31-22.59.06:250][  0]LogInit:  - PageSize 4096
+[2026.12.31-22.59.06:250][  0]LogInit:  - BinnedPageSize 65536
+[2026.12.31-22.59.06:250][  0]LogInit: Using OS detected language ().
+[2026.12.31-22.59.06:250][  0]LogInit: Using OS detected locale ().
+[2026.12.31-22.59.06:251][  0]LogTextLocalizationManager: No localization for '' exists, so 'en' will be used for the language.
+[2026.12.31-22.59.06:251][  0]LogTextLocalizationManager: No localization for '' exists, so 'en' will be used for the locale.
+[2026.12.31-22.59.06:251][  0]LogInit: Using OS detected language ().
+[2026.12.31-22.59.06:251][  0]LogInit: Using OS detected locale ().
+[2026.12.31-22.59.06:251][  0]LogTextLocalizationManager: No localization for '' exists, so 'en' will be used for the language.
+[2026.12.31-22.59.06:251][  0]LogTextLocalizationManager: No localization for '' exists, so 'en' will be used for the locale.
+[2026.12.31-22.59.06:261][  0]LogAssetRegistry: ActiveMountsLoading is disabled.
+[2026.12.31-22.59.06:261][  0]LogAssetRegistry: FAssetRegistry took 0.0010 seconds to start up
+[2026.12.31-22.59.06:261][  0]LogModuleManager: InternalLoadLibrary: 'TelemetryUtils' ('/ue/Engine/Binaries/Linux/libUnrealPak-TelemetryUtils.so')
+[2026.12.31-22.59.06:262][  0]LogUObjectArray: 1011 objects as part of root set at end of initial load.
+[2026.12.31-22.59.06:262][  0]LogUObjectArray: CloseDisregardForGC: 0/0 objects in disregard for GC pool
+[2026.12.31-22.59.06:263][  0]LogPakFile: Display: ProjectDir: ../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/
+[2026.12.31-22.59.06:263][  0]LogPakFile: Display: Parsing crypto keys from a crypto key cache file
+[2026.12.31-22.59.06:264][  0]LogPakFile: Engine only spawned 2 worker threads, bumping up to 3!
+[2026.12.31-22.59.06:264][  0]LogPakFile: Display: CompressionFormats in priority order: Oodle, Zlib
+[2026.12.31-22.59.06:264][  0]LogPakFile: Display: Oodle enabled on 'NoPluginCompression' files
+[2026.12.31-22.59.06:264][  0]LogPakFile: Display: Loading response file /ue/Engine/Programs/AutomationTool/Saved/ResponseFiles/PakList_CigKofteciSimulator-Wasm.txt
+[2026.12.31-22.59.06:266][  0]LogPakFile: Display: Added 977 entries to add to pak file.
+[2026.12.31-22.59.06:266][  0]LogPakFile: Display: Collecting files to add to pak file...
+[2026.12.31-22.59.06:269][  0]LogPakFile: Display: Collected 977 files in 0.00s.
+[2026.12.31-22.59.06:269][  0]LogPakFile: Display: Creating pak /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/StagedBuilds/Wasm/CigKofteciSimulator/Content/Paks/CigKofteciSimulator-Wasm.pak.
+[2026.12.31-22.59.06:396][  0]LogPakFile: Display: Created pak file: /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/StagedBuilds/Wasm/CigKofteciSimulator/Content/Paks/CigKofteciSimulator-Wasm.pak
+[2026.12.31-22.59.06:402][  0]LogPakFile: Display: CompressionFormat 0 [Oodle] : 309 files, 14553326 -> 6155991 bytes
+[2026.12.31-22.59.06:402][  0]LogPakFile: Display: CompressionFormat 2 [None] : 668 files, 760450 -> 760450 bytes
+[2026.12.31-22.59.06:402][  0]LogPakFile: Display: Added 977 files, 7033175 bytes total
+[2026.12.31-22.59.06:402][  0]LogPakFile: Display: PrimaryIndex size: 13930 bytes
+[2026.12.31-22.59.06:402][  0]LogPakFile: Display: PathHashIndex size: 13225 bytes
+[2026.12.31-22.59.06:402][  0]LogPakFile: Display: FullDirectoryIndex size: 28453 bytes
+[2026.12.31-22.59.06:402][  0]LogPakFile: Display: Compression summary: 42.30% of original size. Compressed Size 6155991 bytes, Original Size 14553326 bytes.
+[2026.12.31-22.59.06:402][  0]LogPakFile: Display: Encryption - DISABLED
+[2026.12.31-22.59.06:402][  0]LogPakFile: Display:
+[2026.12.31-22.59.06:402][  0]LogPakFile: Display: Writer and Compression Threads exited.
+[2026.12.31-22.59.06:402][  0]LogPakFile: Display: UnrealPak executed in 0.139820 seconds
+[2026.12.31-22.59.06:431][  0]LogCore: Engine exit requested (reason: UnrealPak Exiting)
+[2026.12.31-22.59.06:431][  0]LogExit: Preparing to exit.
+[2026.12.31-22.59.06:432][  0]LogExit: Object subsystem successfully closed.
+[2026.12.31-22.59.06:432][  0]LogPakFile: Destroying PakPlatformFile
+[2026.12.31-22.59.06:433][  0]LogExit: Exiting.
+Took 0.44s to run UnrealPak, ExitCode=0
+Wasm: Shipping stage: the script-object table is written empty
+Running UnrealPak with arguments: "/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/CigKofteciSimulator.uproject" /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/CigKofteciSimulator.uproject -CreateGlobalContainer="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/StagedBuilds/Wasm/CigKofteciSimulator/Content/Paks/global.utoc" -PackageStoreManifest="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Metadata/packagestore.manifest" -CookedDirectory="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm" -Commands="/home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/IoStoreCommands.txt" -ScriptObjects="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Metadata/scriptobjects.bin" -iostorepatchpaddingalign=0 -ScriptObjectsEmpty -compressionformats=Oodle -compresslevel=4 -compressmethod=Kraken   -cryptokeys="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Metadata/Crypto.json" -compressionMinBytesSaved=1024 -compressionMinPercentSaved=5 -WriteBackMetadataToAssetRegistry=Disabled -platform=Wasm  -unattended
+Running: /ue/Engine/Binaries/Linux/UnrealPak "/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/CigKofteciSimulator.uproject" /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/CigKofteciSimulator.uproject -CreateGlobalContainer="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/StagedBuilds/Wasm/CigKofteciSimulator/Content/Paks/global.utoc" -PackageStoreManifest="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Metadata/packagestore.manifest" -CookedDirectory="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm" -Commands="/home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/IoStoreCommands.txt" -ScriptObjects="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Metadata/scriptobjects.bin" -iostorepatchpaddingalign=0 -ScriptObjectsEmpty -compressionformats=Oodle -compresslevel=4 -compressmethod=Kraken   -cryptokeys="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Metadata/Crypto.json" -compressionMinBytesSaved=1024 -compressionMinPercentSaved=5 -WriteBackMetadataToAssetRegistry=Disabled -platform=Wasm  -unattended
+LogInit: Running DelayedAutoRegister Phase StartOfEnginePreInit
+LogTrace: Initializing trace...
+LogTrace: Finished trace initialization.
+LogTrace: Display: Control listening on port 1985
+LogModuleManager: InternalLoadLibrary: 'PakFile' ('/ue/Engine/Binaries/Linux/libUnrealPak-PakFile.so')
+LogModuleManager: InternalLoadLibrary: 'RSA' ('/ue/Engine/Binaries/Linux/libUnrealPak-RSA.so')
+LogModuleManager: InternalLoadLibrary: 'SandboxFile' ('/ue/Engine/Binaries/Linux/libUnrealPak-SandboxFile.so')
+LogInit: Running DelayedAutoRegister Phase FileSystemReady
+LogInit: Running DelayedAutoRegister Phase TaskGraphSystemReady
+LogInit: Running DelayedAutoRegister Phase StatSystemReady
+LogModuleManager: InternalLoadLibrary: 'CoreUObject' ('/ue/Engine/Binaries/Linux/libUnrealPak-CoreUObject.so')
+OodleDataCompression: Display: Oodle v2.9.16 format for pak/iostore with method=Kraken, level=4=Normal
+LogInit: Session CrashGUID >====================================================
+         Session CrashGUID >   UECC-Linux-01A2CE541490757498FE85E682268199
+         Session CrashGUID >====================================================
+LogConfig: No local boot hotfix file found at: [../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/PersistentDownloadDir/HotfixForNextBoot.txt]
+LogInit: Running DelayedAutoRegister Phase IniSystemReady
+LogInit: Running DelayedAutoRegister Phase EarliestPossiblePluginsLoaded
+LogInit: ExecutableName: UnrealPak
+LogInit: Build: UE5-CL-0
+LogInit: Platform=LinuxEditor
+LogInit: MachineId=5ccdd1910c0641b2af53aac32049f007-000003e9
+LogInit: DeviceId=
+LogInit: Engine Version: 5.9.0-0+UE5
+LogInit: Compatible Engine Version: 5.9.0-0+UE5
+LogInit: Net CL: 0
+LogInit: OS: Ubuntu 26.04.1 LTS (7.0.0-1024-azure), CPU: Intel(R) Xeon(R) 6973P-C, GPU: UnknownVendor
+LogInit: CPU Model ID: 6ad1, microcode revision: ffffffff
+LogInit: Compiled (64-bit): Dec 26 2026 20:37:26
+LogInit: Architecture: x64
+LogInit: Compiled with Clang: 20.1.8 (github.com/llvm/llvm-project 87f0227cb60147a26a1eeb4fb06e3b505e9c7261)
+LogInit: Build Configuration: Development
+LogInit: Branch Name: UE5
+LogInit: Command Line: /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/CigKofteciSimulator.uproject -CreateGlobalContainer=/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/StagedBuilds/Wasm/CigKofteciSimulator/Content/Paks/global.utoc -PackageStoreManifest=/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Metadata/packagestore.manifest -CookedDirectory=/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm -Commands="/home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/IoStoreCommands.txt" -ScriptObjects=/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Metadata/scriptobjects.bin -iostorepatchpaddingalign=0 -ScriptObjectsEmpty -compressionformats=Oodle -compresslevel=4 -compressmethod=Kraken -cryptokeys=/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Metadata/Crypto.json -compressionMinBytesSaved=1024 -compressionMinPercentSaved=5 -WriteBackMetadataToAssetRegistry=Disabled -platform=Wasm -unattended -nopak
+LogInit: Base Directory: /ue/Engine/Binaries/Linux/
+LogInit: Allocator: Mimalloc
+LogInit: Installed Engine Build: 0
+LogInit: This binary is optimized with LTO: no, PGO: no, instrumented for PGO data collection: no
+LogDevObjectVersion: Number of dev versions registered: 35
+LogDevObjectVersion:   Dev-Blueprints (B0D832E4-1F89-4F0D-ACCF-7EB736FD4AA2): 10
+LogDevObjectVersion:   Dev-Build (E1C64328-A22C-4D53-A36C-8E866417BD8C): 0
+LogDevObjectVersion:   Dev-Core (375EC13C-06E4-48FB-B500-84F0262A717E): 4
+LogDevObjectVersion:   Dev-Editor (E4B068ED-F494-42E9-A231-DA0B2E46BB41): 40
+LogDevObjectVersion:   Dev-Framework (CFFC743F-43B0-4480-9391-14DF171D2073): 37
+LogDevObjectVersion:   Dev-Mobile (B02B49B5-BB20-44E9-A304-32B752E40360): 3
+LogDevObjectVersion:   Dev-Networking (A4E4105C-59A1-49B5-A7C5-40C4547EDFEE): 0
+LogDevObjectVersion:   Dev-Online (39C831C9-5AE6-47DC-9A44-9C173E1C8E7C): 0
+LogDevObjectVersion:   Dev-Physics (78F01B33-EBEA-4F98-B9B4-84EACCB95AA2): 20
+LogDevObjectVersion:   Dev-Platform (6631380F-2D4D-43E0-8009-CF276956A95A): 0
+LogDevObjectVersion:   Dev-Rendering (12F88B9F-8875-4AFC-A67C-D90C383ABD29): 49
+LogDevObjectVersion:   Dev-Sequencer (7B5AE74C-D270-4C10-A958-57980B212A5A): 13
+LogDevObjectVersion:   Dev-VR (D7296918-1DD6-4BDD-9DE2-64A83CC13884): 3
+LogDevObjectVersion:   Dev-LoadTimes (C2A15278-BFE7-4AFE-6C17-90FF531DF755): 1
+LogDevObjectVersion:   Private-Geometry (6EACA3D4-40EC-4CC1-B786-8BED09428FC5): 3
+LogDevObjectVersion:   Dev-AnimPhys (29E575DD-E0A3-4627-9D10-D276232CDCEA): 17
+LogDevObjectVersion:   Dev-Anim (AF43A65D-7FD3-4947-9873-3E8ED9C1BB05): 15
+LogDevObjectVersion:   Dev-ReflectionCapture (6B266CEC-1EC7-4B8F-A30B-E4D90942FC07): 1
+LogDevObjectVersion:   Dev-Automation (0DF73D61-A23F-47EA-B727-89E90C41499A): 1
+LogDevObjectVersion:   FortniteMain (601D1886-AC64-4F84-AA16-D3DE0DEAC7D6): 273
+LogDevObjectVersion:   FortniteValkyrie (8DBC2C5B-54A7-43E0-A768-FCBB7DA29060): 8
+LogDevObjectVersion:   FortniteSeason (5B4C06B7-2463-4AF8-805B-BF70CDF5D0DD): 15
+LogDevObjectVersion:   FortniteRelease (E7086368-6B23-4C58-8439-1B7016265E91): 21
+LogDevObjectVersion:   Dev-Enterprise (9DFFBCD6-494F-0158-E221-12823C92A888): 11
+LogDevObjectVersion:   Dev-Niagara (F2AED0AC-9AFE-416F-8664-AA7FFA26D6FC): 1
+LogDevObjectVersion:   Dev-Destruction (174F1F0B-B4C6-45A5-B13F-2EE8D0FB917D): 10
+LogDevObjectVersion:   Dev-Physics-Ext (35F94A83-E258-406C-A318-09F59610247C): 41
+LogDevObjectVersion:   Dev-PhysicsMaterial-Chaos (B68FC16E-8B1B-42E2-B453-215C058844FE): 1
+LogDevObjectVersion:   Dev-CineCamera (B2E18506-4273-CFC2-A54E-F4BB758BBA07): 1
+LogDevObjectVersion:   Dev-VirtualProduction (64F58936-FD1B-42BA-BA96-7289D5D0FA4E): 1
+LogDevObjectVersion:   UE5-Main (697DD581-E64F-41AB-AA4A-51ECBEB7B628): 127
+LogDevObjectVersion:   UE5-Release (D89B5E42-24BD-4D46-8412-ACA8DF641779): 68
+LogDevObjectVersion:   UE5-SpecialProject (59DA5D52-1232-4948-B878-597870B8E98B): 9
+LogDevObjectVersion:   Dev-MediaFramework (6F0ED827-A609-4895-9C91-998D90180EA4): 2
+LogDevObjectVersion:   Dev-NaniteResearch (30D58BE3-95EA-4282-A6E3-B159D8EBB06A): 1
+LogInit: Presizing for max 100000 objects, including 0 objects not considered by GC.
+LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: false, Async Post Load: false, Multithreaded: false
+LogInit: Object subsystem initialized
+LogConfig: Applying CVar settings from Section [Startup] File [../../../Engine/Config/ConsoleVariables.ini]
+LogConfig: CVar [[p.chaos.AllowCreatePhysxBodies:1]] deferred - dummy variable created
+LogConfig: CVar [[fx.SkipVectorVMBackendOptimizations:1]] deferred - dummy variable created
+LogConfig: Applying CVar settings from Section [Startup_Linux] File [../../../Engine/Config/ConsoleVariables.ini]
+LogConfig: Applying CVar settings from Section [ConsoleVariables] File [Engine]
+[2026.12.31-22.59.06:557][  0]LogConfig: Set CVar [[g.TimeoutForBlockOnRenderFence:60000]]
+[2026.12.31-22.59.06:557][  0]LogConfig: Set CVar [[memory.MemoryPressureCriticalThresholdPercent:10]]
+[2026.12.31-22.59.06:557][  0]LogInit: Unix hardware info:
+[2026.12.31-22.59.06:557][  0]LogInit:  - we are the first instance of this executable
+[2026.12.31-22.59.06:557][  0]LogInit:  - this process' id (pid) is 16166, parent process' id (ppid) is 15431
+[2026.12.31-22.59.06:557][  0]LogInit:  - we are not running under debugger
+[2026.12.31-22.59.06:557][  0]LogInit:  - machine network name is 'runnervmee2he'
+[2026.12.31-22.59.06:557][  0]LogInit:  - user name is 'runner' (runner)
+[2026.12.31-22.59.06:557][  0]LogInit:  - we're logged in locally
+[2026.12.31-22.59.06:557][  0]LogInit:  - we're running with rendering
+[2026.12.31-22.59.06:557][  0]LogInit:  - CPU: GenuineIntel 'Intel(R) Xeon(R) 6973P-C' (signature: 0xA06D1)
+[2026.12.31-22.59.06:557][  0]LogInit:  - Number of physical cores available for the process: 2
+[2026.12.31-22.59.06:557][  0]LogInit:  - Number of logical cores available for the process: 4
+[2026.12.31-22.59.06:557][  0]LogInit:  - GPU Brand Info: UnknownVendor
+[2026.12.31-22.59.06:557][  0]LogInit:  - Memory allocator used: Mimalloc
+[2026.12.31-22.59.06:557][  0]LogInit:  - This is an internal build.
+[2026.12.31-22.59.06:557][  0]LogCore: Skipped benchmarking clocks because the engine is running in a standalone program mode - CLOCK_MONOTONIC will be used.
+[2026.12.31-22.59.06:557][  0]LogInit: Unix-specific commandline switches:
+[2026.12.31-22.59.06:557][  0]LogInit:  -ansimalloc - use malloc()/free() from libc (useful for tools like valgrind and electric fence)
+[2026.12.31-22.59.06:557][  0]LogInit:  -jemalloc - use jemalloc for all memory allocation
+[2026.12.31-22.59.06:557][  0]LogInit:  -binnedmalloc - use binned malloc  for all memory allocation
+[2026.12.31-22.59.06:557][  0]LogInit:  -filemapcachesize=NUMBER - set the size for case-sensitive file mapping cache
+[2026.12.31-22.59.06:557][  0]LogInit:  -useksm - uses kernel same-page mapping (KSM) for mapped memory (OFF)
+[2026.12.31-22.59.06:557][  0]LogInit:  -ksmmergeall - marks all mmap'd memory pages suitable for KSM (OFF)
+[2026.12.31-22.59.06:557][  0]LogInit:  -preloadmodulesymbols - Loads the main module symbols file into memory (OFF)
+[2026.12.31-22.59.06:557][  0]LogInit:  -sigdfl=SIGNAL - Allows a specific signal to be set to its default handler rather then ignoring the signal
+[2026.12.31-22.59.06:557][  0]LogInit:  -crashhandlerstacksize - Allows setting crash handler stack sizes (204800)
+[2026.12.31-22.59.06:557][  0]LogInit:  -noexclusivelockonwrite - disables marking files created by the engine as exclusive locked while the engine has them opened
+[2026.12.31-22.59.06:557][  0]LogInit:  -httpproxy=ADDRESS:PORT - redirects HTTP requests to a proxy (only supported if compiled with libcurl)
+[2026.12.31-22.59.06:557][  0]LogInit:  -reuseconn - allow libcurl to reuse HTTP connections (only matters if compiled with libcurl)
+[2026.12.31-22.59.06:557][  0]LogInit:  -virtmemkb=NUMBER - sets process virtual memory (address space) limit (overrides VirtualMemoryLimitInKB value from .ini)
+[2026.12.31-22.59.06:557][  0]LogInit:  -allowsyscallfilterfile=PATH_TO_FILE - sets up a system call filter allow list. any invalid syscall in this list *will* cause a crash
+[2026.12.31-22.59.06:557][  0]LogInit:  - Physical RAM available (not considering process quota): 16 GB (15982 MB, 16365588 KB, 16758362112 bytes)
+[2026.12.31-22.59.06:557][  0]LogInit:  - VirtualMemoryAllocator pools will grow at scale 1
+[2026.12.31-22.59.06:557][  0]LogInit:  - MemoryRangeDecommit() will be a no-op (re-run with -vmapoolevict to change)
+[2026.12.31-22.59.06:557][  0]LogInit:  - PageSize 4096
+[2026.12.31-22.59.06:557][  0]LogInit:  - BinnedPageSize 65536
+[2026.12.31-22.59.06:557][  0]LogInit: Using OS detected language ().
+[2026.12.31-22.59.06:557][  0]LogInit: Using OS detected locale ().
+[2026.12.31-22.59.06:557][  0]LogTextLocalizationManager: No localization for '' exists, so 'en' will be used for the language.
+[2026.12.31-22.59.06:557][  0]LogTextLocalizationManager: No localization for '' exists, so 'en' will be used for the locale.
+[2026.12.31-22.59.06:558][  0]LogInit: Using OS detected language ().
+[2026.12.31-22.59.06:558][  0]LogInit: Using OS detected locale ().
+[2026.12.31-22.59.06:558][  0]LogTextLocalizationManager: No localization for '' exists, so 'en' will be used for the language.
+[2026.12.31-22.59.06:558][  0]LogTextLocalizationManager: No localization for '' exists, so 'en' will be used for the locale.
+[2026.12.31-22.59.06:565][  0]LogAssetRegistry: ActiveMountsLoading is disabled.
+[2026.12.31-22.59.06:565][  0]LogAssetRegistry: FAssetRegistry took 0.0001 seconds to start up
+[2026.12.31-22.59.06:565][  0]LogModuleManager: InternalLoadLibrary: 'TelemetryUtils' ('/ue/Engine/Binaries/Linux/libUnrealPak-TelemetryUtils.so')
+[2026.12.31-22.59.06:566][  0]LogUObjectArray: 1011 objects as part of root set at end of initial load.
+[2026.12.31-22.59.06:566][  0]LogUObjectArray: CloseDisregardForGC: 0/0 objects in disregard for GC pool
+[2026.12.31-22.59.06:566][  0]LogPakFile: Display: ProjectDir: ../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/
+[2026.12.31-22.59.06:567][  0]LogIoStore: Display: ==================== IoStore Utils ====================
+[2026.12.31-22.59.06:567][  0]LogIoStore: Display: Parsing crypto keys from a crypto key cache file '/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Metadata/Crypto.json'
+[2026.12.31-22.59.06:567][  0]LogIoStore: Display: Container signing - DISABLED
+[2026.12.31-22.59.06:567][  0]LogIoStore: Display: Directory index - ENABLED
+[2026.12.31-22.59.06:567][  0]LogIoStore: Display: Using compression format 'Oodle'
+[2026.12.31-22.59.06:583][  0]LogConfig: Display: Read in platform Wasm ini files took 0.02 seconds
+[2026.12.31-22.59.06:583][  0]LogIoStore: Display: Using memory mapping alignment '16384'
+[2026.12.31-22.59.06:583][  0]LogIoStore: Display: Using compression block size '65536'
+[2026.12.31-22.59.06:583][  0]LogIoStore: Display: Using compression block alignment '0'
+[2026.12.31-22.59.06:583][  0]LogIoStore: Display: Using compression min bytes saved '1024'
+[2026.12.31-22.59.06:583][  0]LogIoStore: Display: Using compression min percent saved '5'
+[2026.12.31-22.59.06:583][  0]LogIoStore: Display: Using max partition size '0'
+[2026.12.31-22.59.06:583][  0]LogIoStore: Display: Not using DDC for compression
+[2026.12.31-22.59.06:583][  0]LogIoStore: Display: Container metadata disabled
+[2026.12.31-22.59.06:583][  0]LogIoStore: Display: Using command list file: '/home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/IoStoreCommands.txt'
+[2026.12.31-22.59.06:588][  0]LogIoStore: Display: Selected Oodle level 4 (Normal) from command line for shaders
+[2026.12.31-22.59.06:588][  0]LogIoStore: Display: Fetched 1434 oplog items from Manifest in 0.00 seconds
+[2026.12.31-22.59.06:591][  0]LogIoStore: Display: Parsed 1434 oplog items 0.00 seconds, 1839 chunks
+[2026.12.31-22.59.06:593][  0]LogIoStore: Display: Using input asset registry: /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Metadata/DevelopmentAssetRegistry.bin
+[2026.12.31-22.59.06:600][  0]LogIoStore: Display: Loaded 406 chunk hashes from AssetRegistry in 0.01 seconds, 406 hashes updated in 0.00 seconds
+[2026.12.31-22.59.06:601][  0]LogIoStore: Display: Searching for cooked assets in folder '/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm'
+[2026.12.31-22.59.06:615][  0]LogIoStore: Display: Found '3276' files
+[2026.12.31-22.59.06:621][  0]LogIoStore: Display: Creating container targets...
+[2026.12.31-22.59.06:684][  0]LogIoStore: Display: Parsing packages...
+[2026.12.31-22.59.06:685][  0]LogIoStore: Display: Reading package assets...
+[2026.12.31-22.59.06:688][  0]LogIoStore: Display: Reading 1000/1433: '/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/Engine/Content/EngineFonts/RobotoDistanceField.uasset'
+[2026.12.31-22.59.06:689][  0]LogIoStore: Display: Packages read 1,433 files in 0.00 seconds, 2,358,573 total bytes, 504,034,609 bytes per second
+[2026.12.31-22.59.06:702][  0]LogIoStore: Display: Processing shader libraries, compressing with Oodle Mermaid, level 4 (Normal)
+[2026.12.31-22.59.06:703][  0]LogIoStore: Display: Shader library chunk override is disabled
+[2026.12.31-22.59.06:706][  0]LogShaderLibrary: Display: Created IoStoreShaderArchive header: shaders grouped in 81 groups (43 of them didn't need new indices), average uncompressed size 24967 bytes, min 518 bytes, max 621756 bytes (r.ShaderCodeLibrary.MaxShaderGroupSize=1048576)
+[2026.12.31-22.59.06:721][  0]LogIoStore: Display: CigKofteciSimulator-SF_WEBGPU_ES3_1(SP_WEBGPU_ES3_1): Recompressed 245 shaders as 81 groups. Library size changed from 713 KB (2.77 : 1 ratio) to 419 KB (4.70 : 1 ratio), 58.83% of previous.
+[2026.12.31-22.59.06:721][  0]LogIoStore: Display: Save IoStoreShaderCodeArchive 'CigKofteciSimulator-SF_WEBGPU_ES3_1-SP_WEBGPU_ES3_1' with ChunkId '3fb6d206c63fab8000000008' into container 'CigKofteciSimulator-Wasm' for target file '/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Content/ShaderArchive-CigKofteciSimulator-SF_WEBGPU_ES3_1-SP_WEBGPU_ES3_1.ushaderbytecode'
+[2026.12.31-22.59.06:726][  0]LogShaderLibrary: Display: Created IoStoreShaderArchive header: shaders grouped in 140 groups (70 of them didn't need new indices), average uncompressed size 101460 bytes, min 256 bytes, max 935198 bytes (r.ShaderCodeLibrary.MaxShaderGroupSize=1048576)
+[2026.12.31-22.59.06:782][  0]LogIoStore: Display: Global-SF_WEBGPU_ES3_1(SP_WEBGPU_ES3_1): Recompressed 1440 shaders as 140 groups. Library size changed from 4117 KB (3.37 : 1 ratio) to 1435 KB (9.66 : 1 ratio), 34.86% of previous.
+[2026.12.31-22.59.06:782][  0]LogIoStore: Display: Save IoStoreShaderCodeArchive 'Global-SF_WEBGPU_ES3_1-SP_WEBGPU_ES3_1' with ChunkId '0648868bbf9a0b1f00000008' into container 'CigKofteciSimulator-Wasm' for target file '/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Content/ShaderArchive-Global-SF_WEBGPU_ES3_1-SP_WEBGPU_ES3_1.ushaderbytecode'
+[2026.12.31-22.59.06:784][  0]LogIoStore: Display: Shaders processed in 0.08 seconds
+[2026.12.31-22.59.06:785][  0]LogIoStore: Display: Initialized WriteRequestManager with MaxConcurrentSourceReads=4 (4 cores), MaxSourceBufferMemory=3072MiB
+[2026.12.31-22.59.06:788][  0]LogIoStore: Display: Processing redirects...
+[2026.12.31-22.59.06:788][  0]LogIoStore: Display: Creating disk layout...
+[2026.12.31-22.59.06:791][  0]LogIoStore: Display: Ordered 1433 packages using fallback bundle order
+[2026.12.31-22.59.06:791][  0]LogIoStore: Display: script objects: chunk written empty (-ScriptObjectsEmpty); 0 objects were checked against imports
+[2026.12.31-22.59.06:918][  0]LogIoStore: Display: Disabled WriteRequestManager memory throttling, MaxConcurrentSourceReads=4 (4 cores)
+[2026.12.31-22.59.06:918][  0]LogIoStore: Display: Writing container(s)...
+[2026.12.31-22.59.08:923][  0]LogIoStore: Display: Writing chunks 1176/2064... [988 compressed] [3147 compression tasks] [Scheduled: 631 MiB] [Physical: 1190 MiB, Virtual: 5985 MiB]
+[2026.12.31-22.59.10:925][  0]LogIoStore: Display: Writing chunks 1777/2064... [1553 compressed] [1278 compression tasks] [Scheduled: 292 MiB] [Physical: 1204 MiB, Virtual: 5865 MiB]
+[2026.12.31-22.59.11:948][  0]LogIoStore: Display: Writing and compressing took 5.03 seconds, writes to disk took 0.12 seconds for 232,166,480 bytes @ 1,863,246,529 bytes per second.
+[2026.12.31-22.59.11:948][  0]LogIoStore: Display: CigKofteciSimulator-Wasm: Found perfect hashmap for 2063 items.
+[2026.12.31-22.59.11:948][  0]LogIoStore: Display: global: Found perfect hashmap for 1 items.
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: Finalize took 0.0 seconds for 2 writers to write 364,220 bytes, 90,049,796 bytes per second
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: Writing tocs... [Physical: 1178 MiB, Virtual: 5737 MiB]
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: 406 / 2,064 hashes were loaded from the hash database, by type:
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:     BulkData                   406
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: 1,839 / 2,064 chunks attempted to compress, by type:
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:     ExportBundleData           1,433 / 1,433
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:     BulkData                   406 / 406
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:     ScriptObjects              0 / 1
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:     ContainerHeader            0 / 1
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:     ShaderCodeLibrary          0 / 2
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:     ShaderCode                 0 / 221
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: Source bytes read:
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:     Zen:                                  0
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:     Loose File:               1,327,513,014
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:         ExportBundleData        851,905,520 bytes over 2,866 reads
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:         BulkData                475,607,494 bytes over 406 reads
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:     Memory:                       3,898,604
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:         ShaderCodeLibrary            99,176 bytes over 4 reads
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:         ShaderCode                3,799,428 bytes over 442 reads
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: Calculating stats...
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: Container Summary
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: ==================
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:                      Container      Flags      Chunk(s) #       TOC (KiB)       Raw Size (MiB)           Size (MiB)
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: -------------------------------------------------------------------------------------------------------------------
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:                         global  -/-/-/-/-               1            0.20                 0.00                 0.00 -
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:       CigKofteciSimulator-Wasm  C/-/-/I/-            2063          355.48               862.92               221.41 (74.34% Oodle)
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: -------------------------------------------------------------------------------------------------------------------
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:                          Total                       2064          355.68               862.92               221.41
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: ** Flags: (C)ompressed / (E)ncrypted / (S)igned) / (I)ndexed) / (O)nDemand **
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: Compression block padding:     0.00 MiB
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: Container Directory Index
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: ==========================
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:                      Container      Size (KiB)
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: ----------------------------------------------
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:                         global            0.00
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:       CigKofteciSimulator-Wasm           79.66
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: Container Patch Report
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: ========================
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:                      Container          Total #       Modified #          Added #   Modified (MiB)      Added (MiB)
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: -------------------------------------------------------------------------------------------------------------------
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:                         global                1                0                0             0.00             0.00
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:       CigKofteciSimulator-Wasm             2063                0             2063             0.00           221.41
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: -------------------------------------------------------------------------------------------------------------------
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: PackageStore
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: =============
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:                      Container      Size (KiB)      Packages #     Localized #
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: ------------------------------------------------------------------------------
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:       CigKofteciSimulator-Wasm              49            1433               0
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display: ------------------------------------------------------------------------------
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display:                          Total              49            1433               0
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display:
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display:
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display: Input:      1433 Packages
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display: Input:    406.22 MiB UExp
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display: Input:      2.25 MiB UAsset
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display: Input:    453.57 MiB UBulk
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display: Input:      1.40 MiB for 140 Global shaders
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display: Input:     73.24 KiB for 31 Shared shaders
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display: Input:         0   B for 0 Unique shaders
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display: Input:    346.54 KiB for 50 Inline shaders
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display:
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display: Output:    10780 Name map entries
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display: Output:     3291 Imported package entries
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display: Output:      521 Packages without imports
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display: Output:        0 Public runtime script objects
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display: Output:     1.21 MiB HeaderData
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display: Output:        8   B InitialLoadData
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display:
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display: Success
+[2026.12.31-22.59.11:959][  0]LogPakFile: Display: UnrealPak executed in 5.393242 seconds
+[2026.12.31-22.59.11:960][  0]LogCore: Engine exit requested (reason: UnrealPak Exiting)
+[2026.12.31-22.59.11:960][  0]LogExit: Preparing to exit.
+[2026.12.31-22.59.11:961][  0]LogExit: Object subsystem successfully closed.
+[2026.12.31-22.59.11:962][  0]LogPakFile: Destroying PakPlatformFile
+[2026.12.31-22.59.11:962][  0]LogExit: Exiting.
+Took 6.70s to run UnrealPak, ExitCode=0
+DumpManifest: /home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/FinalCopyWasm_UFSFiles.txt, NumItems: 4252
+DumpManifest: /home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/FinalCopyWasm_NonUFSFiles.txt, NumItems: 23
+DumpManifest: /home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/FinalCopyWasm_NonUFSFilesDebug.txt, NumItems: 3
+Copying NonUFSFiles to staging directory: /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/StagedBuilds/Wasm
+Wasm: container layout recorded in CigKofteciSimulator/Content/Paks/WasmPakLayout.json: late text pak none, tier containers , cold shader containers 
+Stage command time: 8.11 s
+********** STAGE COMMAND COMPLETED **********
+********** PACKAGE COMMAND STARTED **********
+Wasm: UECommandLine.txt (1 arguments) is served with the page: every visitor can read it
+Wasm: 2 debug files moved to /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/StagedBuilds/Wasm-Debug (never deployed)
+Wasm: debug files archived to /tmp/cikti/Wasm-Debug
+Wasm: launchers Play_CigKofteciSimulator.bat and play-cigkoftecisimulator.sh (with serve.py) written to /tmp/cikti
+Wasm: wasm-tiers.json: forward tier only
+Wasm: wasm-manifest.json lists 7 files
+Wasm: Brotli (q11/24) siblings for 17 files, 79.0 MB to 15.7 MB, 175 s
+Wasm: wasm-cache.json lists 9 files
+Wasm: serve the staged folder with Engine/Platforms/Wasm/Build/Tools/web/serve.py (COOP/COEP) and open index.html
+Package command time: 175.24 s
+********** PACKAGE COMMAND COMPLETED **********
+********** ARCHIVE COMMAND STARTED **********
+Archiving to /tmp/cikti
+Wasm: -archive: 0 files of an earlier archive deleted from /tmp/cikti/Wasm
+Archive command time: 1.55 s
+********** ARCHIVE COMMAND COMPLETED **********
+BuildCookRun time: 216.36 s
+BUILD SUCCESSFUL
+AutomationTool executed for 0h 3m 40s
+AutomationTool exiting with ExitCode=0 (Success)

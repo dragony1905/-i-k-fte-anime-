@@ -1,0 +1,97 @@
+Log file: /ue/Engine/Programs/UnrealBuildTool/Log.txt
+Determining max actions to execute in parallel (2 physical cores, 4 logical cores)
+  Executing up to 2 processes, one per physical core
+Using 'git status' to determine working set for adaptive non-unity build (/ue).
+Using 'git status' to determine working set for adaptive non-unity build (/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-).
+UbaStorageServer - FileMapping backing: memfd
+UbaServer - Listening on 0.0.0.0:1345
+Waiting for 'git status' command to complete
+Terminating git child process due to timeout
+Building CigKofteciSimulator...
+===== Toolchain Information =====
+Using Clang compiler 24.0.0 (/tmp/emsdk/upstream/bin/clang++)
+  clang version 24.0.0git (https:/github.com/llvm/llvm-project a06d9165905ce89b5ffef2bbb84c886d60a9b8bf) Target: x86_64-unknown-linux-gnu Thread model: posix InstalledDir: /tmp/emsdk/upstream/bin
+Using Clang archiver (/tmp/emsdk/upstream/bin/llvm-ar)
+  LLVM (http://llvm.org/):   LLVM version 24.0.0git   Optimized build.
+Using Emscripten 6.0.10 at /tmp/emsdk (linker /tmp/emsdk/upstream/emscripten/em++)
+===== End Toolchain Information =====
+Using Unreal Build Accelerator local executor to run 29 action(s)
+  CPU 2 physical cores, 4 logical cores
+  Memory 15.61 GB physical, 3 GB/10.8 GB committed
+  UBA Storage capacity 40 GB
+[1/29] Compile Atmosphere.cpp
+[2/29] Compile Beach.cpp
+[3/29] Compile Catalog.cpp
+[4/29] Compile Clock.cpp
+[5/29] Compile Districts.cpp
+[6/29] Compile Drive.cpp
+[7/29] Compile Economy.cpp
+[8/29] Compile GameSim.cpp
+[9/29] Compile Home.cpp
+[10/29] Compile Inventory.cpp
+[11/29] Compile KofteCoreModule.cpp
+[12/29] Compile LavashMesh.cpp
+[13/29] Compile Leisure.cpp
+[14/29] Compile Life.cpp
+[15/29] Compile Neighborhood.cpp
+[16/29] Compile Order.cpp
+[17/29] Compile Play.cpp
+[18/29] Compile Quests.cpp
+[19/29] Compile SaveArchive.cpp
+[20/29] Compile SharedPCH.Engine.Project.ValApi.ValExpApi.Cpp20.h
+[21/29] Compile Scatter.cpp
+[22/29] Compile Module.CigKofteciSimulator.1.cpp
+[23/29] Compile Synth.cpp
+[24/29] Compile Traffic.cpp
+[25/29] Compile Weather.cpp
+[26/29] Compile Wrap.cpp
+[27/29] Compile Module.CigKofteciSimulator.2.cpp
+[28/29] Link CigKofteciSimulator-Wasm-Shipping.js [NoUba]
+em++: warning: -pthread + ALLOW_MEMORY_GROWTH may run non-wasm code slowly, consider -sGROWABLE_ARRAYBUFFERS=2 [-Wpthreads-mem-growth]
+cache:INFO: generating system asset: sysroot/lib/wasm64-emscripten/crtbegin-mt.o... (this will be cached in "/tmp/emsdk/upstream/emscripten/cache/sysroot/lib/wasm64-emscripten/crtbegin-mt.o" for subsequent builds)
+system_libs:INFO: compiled 1 inputs in 0.16s
+cache:INFO:  - ok
+cache:INFO: generating system asset: sysroot/lib/wasm64-emscripten/crt1_proxy_main.o... (this will be cached in "/tmp/emsdk/upstream/emscripten/cache/sysroot/lib/wasm64-emscripten/crt1_proxy_main.o" for subsequent builds)
+system_libs:INFO: compiled 1 inputs in 0.11s
+cache:INFO:  - ok
+cache:INFO: generating system library: sysroot/lib/wasm64-emscripten/libGL-mt-getprocaddr.a... (this will be cached in "/tmp/emsdk/upstream/emscripten/cache/sysroot/lib/wasm64-emscripten/libGL-mt-getprocaddr.a" for subsequent builds)
+system_libs:INFO: compiled 4 inputs in 0.17s
+unsigned_heap_offsets: 2 GB heap addressing on (lowered Memory64, maximum heap 4096 MB)
+cache:INFO:  - ok
+cache:INFO: generating system library: sysroot/lib/wasm64-emscripten/libal.a... (this will be cached in "/tmp/emsdk/upstream/emscripten/cache/sysroot/lib/wasm64-emscripten/libal.a" for subsequent builds)
+system_libs:INFO: compiled 1 inputs in 0.11s
+cache:INFO:  - ok
+cache:INFO: generating system library: sysroot/lib/wasm64-emscripten/libhtml5.a... (this will be cached in "/tmp/emsdk/upstream/emscripten/cache/sysroot/lib/wasm64-emscripten/libhtml5.a" for subsequent builds)
+system_libs:INFO: compiled 5 inputs in 0.28s
+cache:INFO:  - ok
+cache:INFO: generating system library: sysroot/lib/wasm64-emscripten/libstubs.a... (this will be cached in "/tmp/emsdk/upstream/emscripten/cache/sysroot/lib/wasm64-emscripten/libstubs.a" for subsequent builds)
+system_libs:INFO: compiled 2 inputs in 0.11s
+cache:INFO:  - ok
+cache:INFO: generating system library: sysroot/lib/wasm64-emscripten/libc-mt.a... (this will be cached in "/tmp/emsdk/upstream/emscripten/cache/sysroot/lib/wasm64-emscripten/libc-mt.a" for subsequent builds)
+system_libs:INFO: compiled 1138 inputs in 5.97s
+cache:INFO:  - ok
+cache:INFO: generating system library: sysroot/lib/wasm64-emscripten/libemmalloc-mt.a... (this will be cached in "/tmp/emsdk/upstream/emscripten/cache/sysroot/lib/wasm64-emscripten/libemmalloc-mt.a" for subsequent builds)
+system_libs:INFO: compiled 2 inputs in 0.20s
+cache:INFO:  - ok
+cache:INFO: generating system library: sysroot/lib/wasm64-emscripten/libclang_rt.builtins-mt.a... (this will be cached in "/tmp/emsdk/upstream/emscripten/cache/sysroot/lib/wasm64-emscripten/libclang_rt.builtins-mt.a" for subsequent builds)
+system_libs:INFO: compiled 184 inputs in 1.25s
+cache:INFO:  - ok
+cache:INFO: generating system library: sysroot/lib/wasm64-emscripten/libc++-mt-noexcept.a... (this will be cached in "/tmp/emsdk/upstream/emscripten/cache/sysroot/lib/wasm64-emscripten/libc++-mt-noexcept.a" for subsequent builds)
+system_libs:INFO: compiled 57 inputs in 9.17s
+cache:INFO:  - ok
+cache:INFO: generating system library: sysroot/lib/wasm64-emscripten/libc++abi-mt-noexcept.a... (this will be cached in "/tmp/emsdk/upstream/emscripten/cache/sysroot/lib/wasm64-emscripten/libc++abi-mt-noexcept.a" for subsequent builds)
+system_libs:INFO: compiled 16 inputs in 1.57s
+cache:INFO:  - ok
+cache:INFO: generating system library: sysroot/lib/wasm64-emscripten/libsockets-mt.a... (this will be cached in "/tmp/emsdk/upstream/emscripten/cache/sysroot/lib/wasm64-emscripten/libsockets-mt.a" for subsequent builds)
+system_libs:INFO: compiled 27 inputs in 0.44s
+cache:INFO:  - ok
+cache:INFO: generating system library: sysroot/lib/wasm64-emscripten/libwasmfs-mt.a... (this will be cached in "/tmp/emsdk/upstream/emscripten/cache/sysroot/lib/wasm64-emscripten/libwasmfs-mt.a" for subsequent builds)
+system_libs:INFO: compiled 15 inputs in 4.80s
+cache:INFO:  - ok
+[29/29] WriteMetadata CigKofteciSimulator-Wasm-Shipping.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 245.05 seconds
+Output binary: /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Binaries/Wasm/CigKofteciSimulator-Wasm-Shipping.js
+
+Result: Succeeded
+Trace written to file /ue/Engine/Programs/UnrealBuildTool/Trace.uba with size 26.3kb

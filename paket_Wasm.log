@@ -1,0 +1,1504 @@
+
+Running AutomationTool...
+
+Setting up bundled DotNet SDK
+
+UnrealBuildTool is up to date
+
+AutomationTool is up to date
+Start UAT Interactively: dotnet AutomationTool.dll BuildCookRun -project=/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/CigKofteciSimulator.uproject -platform=Wasm -clientconfig=Shipping -skipbuild -nocompileeditor -cook -stage -pak -iostore -package -archive -archivedirectory=/tmp/cikti -unattended -utf8output -nodebuginfo -nocrashreporter -AdditionalCookerOptions=-unattended -nopause -nosplash -nullrhi -DDC=KofteCI
+/ue/Engine/Binaries/ThirdParty/DotNet/10.0/linux-x64/dotnet
+Starting AutomationTool...
+Parsing command line: BuildCookRun -project=/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/CigKofteciSimulator.uproject -platform=Wasm -clientconfig=Shipping -skipbuild -nocompileeditor -cook -stage -pak -iostore -package -archive -archivedirectory=/tmp/cikti -unattended -utf8output -nodebuginfo -nocrashreporter -AdditionalCookerOptions="-unattended -nopause -nosplash -nullrhi -DDC=KofteCI"
+Initializing script modules...
+Building 2 projects...
+Build 2 projects time: 3.31 s
+Total script module initialization time: 3.88 s.
+Using /ue/Engine/Binaries/ThirdParty/DotNet/10.0/linux-x64/dotnet
+Executing commands...
+Setting up ProjectParams for /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/CigKofteciSimulator.uproject
+********** COOK COMMAND STARTED **********
+Running UnrealEditor Cook for project /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/CigKofteciSimulator.uproject
+Commandlet log file is /ue/Engine/Programs/AutomationTool/Saved/Cook-2026.12.31-22.58.35.txt
+Running: /ue/Engine/Binaries/Linux/UnrealEditor-Cmd "/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/CigKofteciSimulator.uproject" -run=Cook  -TargetPlatform=Wasm  -unversioned -unattended -nopause -nosplash -nullrhi -DDC=KofteCI -fileopenlog -abslog="/ue/Engine/Programs/AutomationTool/Saved/Cook-2026.12.31-22.58.35.txt" -stdout -CrashForUAT -unattended -NoLogTimes
+Using musl
+Opening shared memory
+Shared memory doesn't exist, checking legacy lock file
+Checking for a '/tmp/UnrealTraceServer.pid' lock file
+Forking process
+Wait until we know the daemon has started.
+Parent received signal 10
+Daemon signalled successful start
+Forked complete (ret=0)
+- Existing per-process limit (soft=65536, hard=65536) is enough for us (need only 65536)
+Increasing per-process limit of core file size to infinity.
+- Existing per-process limit (soft=18446744073709551615, hard=18446744073709551615) is enough for us (need only 18446744073709551615)
+LogInit: Display: Running engine for game: CigKofteciSimulator
+LogCore: Display: Requested channels: 'cpu,gpu,frame,log,bookmark,screenshot,region'
+Failed to find game directory: /ue/CigKofteciSimulator/Binaries
+LogTrace: Display: Control listening on port 1985
+LogCsvProfiler: Display: Metadata set : platform="Linux"
+LogCsvProfiler: Display: Metadata set : config="Development"
+LogCsvProfiler: Display: Metadata set : buildversion="UE5-CL-0"
+LogCsvProfiler: Display: Metadata set : engineversion="5.9.0-0+UE5"
+LogCsvProfiler: Display: Metadata set : enginereleaseversion="5.9.0"
+LogCsvProfiler: Display: Metadata set : os="Ubuntu 26.04.1 LTS 7.0.0-1024-azure"
+LogCsvProfiler: Display: Metadata set : cpu="GenuineIntel|Intel(R) Xeon(R) 6973P-C"
+LogCsvProfiler: Display: Metadata set : pgoenabled="0"
+LogCsvProfiler: Display: Metadata set : pgoprofilingenabled="0"
+LogCsvProfiler: Display: Metadata set : ltoenabled="0"
+LogCsvProfiler: Display: Metadata set : asan="0"
+LogCsvProfiler: Display: Metadata set : mergedmodules="0"
+LogCsvProfiler: Display: Metadata set : compacttset="0"
+LogCsvProfiler: Display: Metadata set : commandline="" /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/CigKofteciSimulator.uproject -run=Cook -TargetPlatform=Wasm -unversioned -unattended -nopause -nosplash -nullrhi -DDC=KofteCI -fileopenlog -abslog=/ue/Engine/Programs/AutomationTool/Saved/Cook-2026.12.31-22.58.35.txt -stdout -CrashForUAT -unattended -NoLogTimes""
+LogCsvProfiler: Display: Metadata set : loginid="5ccdd1910c0641b2af53aac32049f007-000003e9"
+LogCsvProfiler: Display: Metadata set : llm="0"
+LogCsvProfiler: Display: Metadata set : zenstreaming="0"
+LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
+LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
+LogAudio: Display: Audio Device Manager not initializing due to all audio being disabled. If this is not intentional, please check command line arguments for "-nosound".
+LogAssetRegistry: Display: FindShardedCacheFiles: 0 via .ref, 0 via migration fallback, 0 total
+Running command : dotnet Engine/Binaries/DotNET/UnrealBuildTool/UnrealBuildTool.dll -Mode=ValidatePlatforms -OutputSDKs -AllPlatforms -project=/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/CigKofteciSimulator.uproject -log=/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Logs/AutoSDKInfo.txt -verbose -timestamps -progress
+LogConfig: Display: Loading Mac ini files took 0.02 seconds
+LogConfig: Display: Loading Android ini files took 0.02 seconds
+LogConfig: Display: Loading VulkanPC ini files took 0.02 seconds
+LogConfig: Display: Loading Windows ini files took 0.03 seconds
+LogConfig: Display: Loading LinuxArm64 ini files took 0.03 seconds
+LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: false, Async Post Load: false, Multithreaded: false
+LogConfig: Display: Loading Linux ini files took 0.03 seconds
+LogHAL: Display: Platform has ~ 16 GB [16758362112 / 17179869184 / 16], which maps to Larger [LargestMinGB=32, LargerMinGB=12, DefaultMinGB=8, SmallerMinGB=6, SmallestMinGB=0)
+LogCsvProfiler: Display: Metadata set : extradevelopmentmemorymb="0"
+LogObj: Display: Attempting to load config data for Default__DownlinkBandwidthManagerConfig before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+LogConfig: Display: Loading TVOS ini files took 0.03 seconds
+LogConfig: Display: Loading IOS ini files took 0.02 seconds
+LogConfig: Display: Loading Unix ini files took 0.02 seconds
+LogConfig: Display: Loading Wasm ini files took 0.02 seconds
+Log file: /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Logs/AutoSDKInfo.txt
+##PlatformValidate: Win64 INVALID <UNKNOWN>
+##PlatformValidate: Mac INVALID <UNKNOWN>
+##PlatformValidate: IOS INVALID <UNKNOWN>
+##PlatformValidate: Android INVALID r27c
+##PlatformValidate: Linux VALID v26_clang-20.1.8-rockylinux8
+##PlatformValidate: LinuxArm64 VALID v26_clang-20.1.8-rockylinux8
+##PlatformValidate: TVOS INVALID <UNKNOWN>
+##PlatformValidate: VisionOS INVALID <UNKNOWN>
+##PlatformValidate: Wasm VALID 6.0.10
+Unable to find required SDK version 'MainVersion' for platform Win64. Check your SDK.json files
+Unable to find required SDK version 'MainVersion' for platform Mac. Check your SDK.json files
+Unable to find required SDK version 'MainVersion' for platform IOS. Check your SDK.json files
+Unable to find required SDK version 'MainVersion' for platform TVOS. Check your SDK.json files
+Trace written to file /ue/Engine/Programs/UnrealBuildTool/Trace.uba with size 1.0kb
+LogTextureFormatASTC: Display: ASTCEnc version 5.0.1 library loaded
+LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatASTC
+LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatETC2
+LogTextureFormatOodle: Display: Oodle Texture TFO init; latest sdk version = 2.9.16
+LogTextureFormatOodle: Display: Oodle Texture loading DLL: liboo2texlinux64.2.9.16.so
+LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatOodle
+LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatUncompressed
+LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Android'
+LogTargetPlatformManager: Display: Loaded TargetPlatform 'Linux'
+LogTargetPlatformManager: Display: Loaded TargetPlatform 'LinuxEditor'
+LogTargetPlatformManager: Display: Loaded TargetPlatform 'LinuxServer'
+LogTargetPlatformManager: Display: Loaded TargetPlatform 'LinuxClient'
+LogTargetPlatformManager: Display: Loaded TargetPlatform 'Wasm'
+LogTargetPlatformManager: Display: Loaded TargetPlatform 'Wasm_ASTC'
+LogTargetPlatformManager: Display: Building Assets For Wasm
+LogObj: Display: Attempting to load config data for Default__SlateThemeManager before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+LogCsvProfiler: Display: Metadata set : verbatimrhiname="Null"
+LogCsvProfiler: Display: Metadata set : rhiname="Null"
+LogCsvProfiler: Display: Metadata set : rhifeaturelevel="SM6"
+LogCsvProfiler: Display: Metadata set : shaderplatform="VULKAN_SM6"
+LogCsvProfiler: Display: Metadata set : gpu=""
+LogCsvProfiler: Display: Metadata set : gpudriver=""
+LogDerivedDataCache: Display: /ddc: Performance: Latency=0.00ms. RandomReadSpeed=264.09MBs, RandomWriteSpeed=1205.87MBs. Assigned SpeedClass 'Local'
+LogAsyncCompilation: Display: MemorySharingInfo: UsedMemory=4456MiB, MaxMemoryAvailable=19054MiB
+LogShaderCompilers: Display: No distributed shader compiler controller found
+LogShaderCompilers: Display: Using 3 local workers for shader compilation
+LogShaderCompilers: Display: Compiling shader autogen file: ../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/ShaderAutogen/VULKAN_SM6/AutogenShaderHeaders.ush
+LogShaderCompilers: Display: Autogen file is unchanged, skipping write.
+LogEditorDomain: Display: EditorDomain is Disabled
+LogAssetRegistry: Display: AssetDataGatherer spent 0.000s loading caches from ../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/CachedAssetRegistry.
+LogDeviceProfileManager: Display: Deviceprofile LinuxArm64Editor not found.
+LogDeviceProfileManager: Display: Deviceprofile LinuxArm64 not found.
+LogCsvProfiler: Display: Metadata set : deviceprofile="LinuxEditor"
+LogStreaming: Display: FlushAsyncLoading(1): 1 QueuedPackages, 0 AsyncPackages
+LogTextureEncodingSettings: Display: Texture Encode Speed: Final (cook).
+LogTextureEncodingSettings: Display: Oodle Texture Encode Speed settings: Fast: RDO Off Lambda=0, Effort=Normal Final: RDO Off Lambda=0, Effort=Normal
+LogTextureEncodingSettings: Display: Shared linear texture encoding: Disabled
+LogMeshReduction: Display: Skeletal mesh reduction module (r.SkeletalMeshReductionModule) set to "SkeletalMeshReduction" which doesn't exist.
+LogMeshReduction: Display: HLOD mesh reduction module (r.ProxyLODMeshReductionModule) set to "ProxyLODMeshReduction" which doesn't exist.
+LogMeshReduction: Display: Using QuadricMeshReduction for automatic static mesh reduction
+LogMeshReduction: Display: No automatic skeletal mesh reduction module available
+LogMeshReduction: Display: No automatic mesh merging module available
+LogMeshReduction: Display: No distributed automatic mesh merging module available
+LogVirtualization: Display: VirtualizationSystem name found in ini file: None
+LogVirtualization: Display: FNullVirtualizationSystem mounted, virtualization will be disabled
+LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize started...
+LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize took 2.094 ms
+LogModuleManager: Warning: GetModule racing against IsReady: LinuxDeviceProfileSelector
+LogCsvProfiler: Display: Metadata set : largeworldcoordinates="1"
+LogCsvProfiler: Display: Metadata set : raytracing="0"
+LogCook: Display: CookProcessCount=1. CookMultiprocess is disabled and the cooker is running as a single process.
+LogCook: Display: CookSettings for Memory:
+	MemoryMaxUsedVirtual 0MiB
+	MemoryMaxUsedPhysical 0MiB
+	MemoryMinFreeVirtual 2048MiB
+	MemoryMinFreePhysical 2048MiB
+	MemoryTriggerGCAtPressureLevel None
+	SoftGCMemoryUseTrigger disabled
+	SoftGCTimeBudgetTrigger enabled (0.05 budget, 30s min period)
+LogCook: Display: SkipOnlyEditorOnly is enabled, unsolicited packages will not be cooked unless they are referenced from the cooked version of the instigator package.
+LogCook: Display: ---- Pre Content Initialisation: End ----
+LogCook: Display: ---- Post Content Initialisation: Start ----
+LogEditorDomain: Display: Class /Script/AnimationData.AnimationSequencerDataModel is imported by a package but does not exist in memory. EditorDomain keys for packages using it will be invalid if it still exists.
+	To clear this message, resave packages that use the deleted class, or load its module earlier than the packages that use it are referenced.
+LogEditorDomain: Display: Class /Script/WorldPartitionHLODUtilities.HLODBuilderInstancingSettings is imported by a package but does not exist in memory. EditorDomain keys for packages using it will be invalid if it still exists.
+	To clear this message, resave packages that use the deleted class, or load its module earlier than the packages that use it are referenced.
+LogEditorDomain: Display: Class /Script/WorldPartitionHLODUtilities.HLODBuilderMeshApproximate is imported by a package but does not exist in memory. EditorDomain keys for packages using it will be invalid if it still exists.
+	To clear this message, resave packages that use the deleted class, or load its module earlier than the packages that use it are referenced.
+LogEditorDomain: Display: Class /Script/WorldPartitionHLODUtilities.HLODBuilderMeshMerge is imported by a package but does not exist in memory. EditorDomain keys for packages using it will be invalid if it still exists.
+	To clear this message, resave packages that use the deleted class, or load its module earlier than the packages that use it are referenced.
+LogEditorDomain: Display: Class /Script/WorldPartitionHLODUtilities.HLODBuilderMeshSimplify is imported by a package but does not exist in memory. EditorDomain keys for packages using it will be invalid if it still exists.
+	To clear this message, resave packages that use the deleted class, or load its module earlier than the packages that use it are referenced.
+LogZenServiceInstance: Display: Launching zen utility '/ue/Engine/Binaries/Linux/zen service status'.
+LogEditorDomain: Display: Failed to connect to ZenServer; EditorDomain oplog is unavailable.
+LogCook: Display: Waiting for Asset Registry
+LogAssetRegistry: Display: Package /ue/Engine/Content/Functions/Engine_MaterialFunctions02/ExampleContent/3dParticleOpacity_Particle.uasset uses an unknown custom version and cannot be loaded for the AssetRegistry
+LogAssetRegistry: Display: Package /ue/Engine/Content/Tutorial/SubEditors/TutorialAssets/TutorialParticleSystem.uasset uses an unknown custom version and cannot be loaded for the AssetRegistry
+LogAssetRegistry: Display: OnInitialSearchCompleted: requesting cache save: 6617 package(s) were parsed from disk since the last save (NumCachedAssetFiles=0, NumUncachedAssetFiles=6617, LastCacheSaveNumUncachedAssetFiles=0) -- the on-disk cache is stale and needs rewriting.
+LogAssetRegistry: Display: Asset registry cache written as 12.7 MiB to ../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/CachedAssetRegistry/CachedAssetRegistry_*.ref (1 shards for 6617 assets with 6245602 tag characters, heaviest shard 6245602)
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 1 .ref files found, 1 referenced binaries
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 1 .ref files found, 1 referenced binaries
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+LogCook: Display: INCREMENTAL COOK DEPENDENCIES: Disabled. Incremental Cook Dependencies are disabled because the cooker is not using ZenStore, and we do not yet support storage of Incremental Cook dependency data with loose cooked packages. Falling back to legacy iterative cook mode.
+LogCook: Display: CalculateGlobalDependenciesHash(Wasm):
+LogCook: Display: 	FGuid CookIncrementalVersion = 2a76bc74-3fbc-4203-bddc-20ffa01de846
+LogCook: Display: 	[Editor]:CookSettings.ProjectCookIncrementalVersion = 00000000-0000-0000-0000-000000000000
+LogCook: Display: 	[Engine]:Core.System.CanStripEditorOnlyExportsAndImports = True
+LogCook: Display: 	[Engine]:Core.System.CanSkipEditorReferencedPackagesWhenCooking = False
+LogCook: Display: 	CanUseUnversionedPropertySerialization = True
+LogCook: Display: 	[Editor]:CookSettings.AutomaticOptionalInclusionAssetType = /Script/Niagara.NiagaraScript, /Script/Niagara.NiagaraEmitter, /Script/Niagara.NiagaraSystem, /Script/NiagaraEditor.NiagaraParameterDefinitions, /Script/Niagara.NiagaraEffectType, /Script/Niagara.NiagaraValidationRuleSet
+LogCook: Display: 	IsCookFlagSet(ECookInitializationFlags::Unversioned) = True
+LogCook: Display: 	FCoreRedirects::AppendHashOfGlobalRedirects = d99673ec48dc5ee2074ba4535d329b033f1072439e0f195bf3af20a1c15e42b0
+LogCook: Display: 	GlobalDependenciesHash(Wasm) = 6adbc143b26f5fc6fa4dcef390c17ebd20ad327ed2421aca843c3c231a648b98
+LogCook: Display: FULL COOK: Incremental Cook Dependencies are disabled, and -legacyiterative was not specified. Deleting previously cooked packages for platform Wasm and recooking all packages discovered in the current cook.
+LogCook: Display: Sandbox cleanup took 0.031 seconds for platforms Wasm
+LogCook: Display: Compiling global changed shaders for platform 'Wasm'
+LogShaderLibrary: Display:
+LogShaderLibrary: Display: Shader Library 'Global' (SF_WEBGPU_ES3_1-SP_WEBGPU_ES3_1) Stats:
+LogShaderLibrary: Display: =================
+LogShaderLibrary: Display: Assets: 1, Unique Shadermaps: 133 (13300.00%)
+LogShaderLibrary: Display: Total Shaders: 1443, Unique Shaders: 1440 (99.79%)
+LogShaderLibrary: Display: Total Shader Size: 4.02mb, Unique Shaders Size: 4.02mb (99.97%)
+LogShaderLibrary: Display: === Extended info:
+LogShaderLibrary: Display: Minimum number of shaders in shadermap: 1
+LogShaderLibrary: Display: Median number of shaders in shadermap: 2
+LogShaderLibrary: Display: Maximum number of shaders in shadermap: 205
+LogShaderLibrary: Display: Number of shadermaps referencing top 10 most shared shaders:
+LogShaderLibrary: Display:     2, 2, 2, 1, 1, 1, 1, 1, 1, 1
+LogShaderLibrary: Display: Unique shaders itemization (sorted by compressed size):
+LogShaderLibrary: Display: SF_Compute: 654 shaders (45.42%), compressed size: 2.38 MB (3.73 KB avg per shader), uncompressed size: 9.27 MB (14.52 KB avg per shader)
+LogShaderLibrary: Display: SF_Pixel: 721 shaders (50.07%), compressed size: 1.59 MB (2.25 KB avg per shader), uncompressed size: 4.16 MB (5.91 KB avg per shader)
+LogShaderLibrary: Display: SF_Vertex: 65 shaders (4.51%), compressed size: 0.06 MB (0.88 KB avg per shader), uncompressed size: 0.11 MB (1.77 KB avg per shader)
+LogShaderLibrary: Display: Textual dump saved to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Shaders/SF_WEBGPU_ES3_1-SP_WEBGPU_ES3_1/ShaderDebug-Global-SF_WEBGPU_ES3_1-SP_WEBGPU_ES3_1/Dump.txt'
+LogShaderLibrary: Display: =================
+LogCook: Display: Discovering localized assets for cultures: en
+LogCook: Display: Found 0 localized assets
+LogCook: Display: ---- Post Content Initialisation: End ----
+LogCook: Display: Cooked packages 0 Packages Remain 190 Total 190
+LogCook: Display: Cook Diagnostics: OpenFileHandles=0, VirtualMemory=5547MiB, VirtualMemoryAvailable=20978MiB
+LogCook: Display: Garbage collection triggered (Soft). Triggered by conditions:
+  CookSettings.SoftGCTimeTrigger: Periodic triggering of SoftGC: No duration data.
+LogCookCommandlet: Display: GarbageCollection... (Periodic GC)
+LogMaterial: Display: Missing cached shadermap for /Game/Kofte/Materials/M_Birlesik_Iki.M_Birlesik_Iki in SP_WEBGPU_ES3_1, Default, ES3_1, Game (DDC key hash: 8a16c65b89ef99552a5c96ea3cb3f19e16f5f3a0), compiling.
+LogMaterial: Display: Missing cached shadermap for /Game/Kofte/Materials/M_SignsShopCloth.M_SignsShopCloth in SP_WEBGPU_ES3_1, Default, ES3_1, Game (DDC key hash: 7661523039067f688896feb75b528a6ef1819a38), compiling.
+LogMaterial: Display: Missing cached shadermap for /Game/Kofte/Materials/M_PaperGlow.M_PaperGlow in SP_WEBGPU_ES3_1, Default, ES3_1, Game (DDC key hash: f5553b8a5d48c5ebc4a18057fb5db5b3915202e8), compiling.
+LogMaterial: Display: Missing cached shadermap for /Game/Kofte/Materials/Master/M_Master_Merged.M_Master_Merged in SP_WEBGPU_ES3_1, Default, ES3_1, Game (DDC key hash: 8fb964c6fbca90b379cc2dc22c7a32316b866af7), compiling.
+LogMaterial: Display: Missing cached shadermap for /Game/Kofte/Materials/Master/M_Sky.M_Sky in SP_WEBGPU_ES3_1, Default, ES3_1, Game (DDC key hash: 002430f05bf096e7560788611a44291c82056bbd), compiling.
+LogMaterial: Display: Missing cached shadermap for /Game/Kofte/Materials/Master/M_Master_Glass.M_Master_Glass in SP_WEBGPU_ES3_1, Default, ES3_1, Game (DDC key hash: 33c013520571018a0422fba00cb9e6a78ef1e3e5), compiling.
+LogMaterial: Display: Missing cached shadermap for /Game/Kofte/Materials/Master/M_CanliYazi.M_CanliYazi in SP_WEBGPU_ES3_1, Default, ES3_1, Game (DDC key hash: d4fcfd8294075477e05bcfe911fc7045e8432644), compiling.
+LogMaterial: Display: Missing cached shadermap for /Game/Kofte/Materials/Master/M_Master_Cloth.M_Master_Cloth in SP_WEBGPU_ES3_1, Default, ES3_1, Game (DDC key hash: c863d4eca018eda731467a55de4dc968b3634770), compiling.
+LogMaterial: Display: Missing cached shadermap for /Game/Kofte/Materials/Master/M_Master_Character.M_Master_Character in SP_WEBGPU_ES3_1, Default, ES3_1, Game (DDC key hash: 583e2afa36a13895fa91bd803bff6da8a623bb37), compiling.
+LogMaterial: Display: Missing cached shadermap for /Game/Kofte/Materials/Master/M_Master_Opaque.M_Master_Opaque in SP_WEBGPU_ES3_1, Default, ES3_1, Game (DDC key hash: 03513d19e18c70d09e751326640c9c94ce8af3e9), compiling.
+LogMaterial: Display: Missing cached shadermap for /Game/Kofte/Materials/Master/M_Master_Masked.M_Master_Masked in SP_WEBGPU_ES3_1, Default, ES3_1, Game (DDC key hash: f3585c276bdeb642bfbe29c659d2df6e841bff54), compiling.
+LogMaterial: Display: Missing cached shadermap for /Game/Kofte/Materials/Master/M_Master_Face.M_Master_Face in SP_WEBGPU_ES3_1, Default, ES3_1, Game (DDC key hash: 700a87973e4ea6b3bfd889ec4ba70d92015b9f14), compiling.
+LogMaterial: Display: Missing cached shadermap for /Game/Kofte/Materials/Master/M_Master_Emissive.M_Master_Emissive in SP_WEBGPU_ES3_1, Default, ES3_1, Game (DDC key hash: c2636763fa466e4c83ab22f42180c3f7ae344718), compiling.
+LogMaterial: Display: Missing cached shadermap for /Game/Kofte/Materials/Master/M_Rain.M_Rain in SP_WEBGPU_ES3_1, Default, ES3_1, Game (DDC key hash: 3c69a64622a7b446ed56cb79a2e5fb9606f3425a), compiling.
+LogMaterial: Display: Missing cached shadermap for /Game/Kofte/Materials/Master/M_Contact.M_Contact in SP_WEBGPU_ES3_1, Default, ES3_1, Game (DDC key hash: 52fea49bfe45b4d70e290778ba62c03a39321e80), compiling.
+LogMaterial: Display: Missing cached shadermap for /Game/Kofte/Materials/Master/M_Parcacik.M_Parcacik in SP_WEBGPU_ES3_1, Default, ES3_1, Game (DDC key hash: 2e163bc69525613fa8492228e5c205b07b2f0d69), compiling.
+LogCook: Display: Cooked packages 244 Packages Remain 1190 Total 1434
+LogTextureFormatOodle: Display: Oodle Texture loading DLL: liboo2texlinux64.2.9.11.so
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_KitchenBusy...
+LogTextureFormatOodle: Display: Oodle Texture loading DLL: liboo2texlinux64.2.9.12.so
+LogTextureFormatOodle: Display: Oodle Texture loading DLL: liboo2texlinux64.2.9.15.so
+LogAudioDerivedData: Display: S_KitchenBusy compressed to 5.98% (from 2812KB to 168KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_KofteSpread...
+LogAudioDerivedData: Display: S_KofteSpread compressed to 7.78% (from 60KB to 4KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_UIError...
+LogAudioDerivedData: Display: S_UIError compressed to 3.85% (from 32KB to 1KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_FridgeOpen...
+LogAudioDerivedData: Display: S_FridgeOpen compressed to 7.09% (from 98KB to 6KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_UIOpen...
+LogAudioDerivedData: Display: S_UIOpen compressed to 5.53% (from 50KB to 2KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_DoorSlideOpen...
+LogAudioDerivedData: Display: S_DoorSlideOpen compressed to 6.25% (from 101KB to 6KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_PourDrink...
+LogAudioDerivedData: Display: S_PourDrink compressed to 7.20% (from 199KB to 14KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_StepConcrete1...
+LogAudioDerivedData: Display: S_StepConcrete1 compressed to 9.21% (from 22KB to 2KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_Thunder2...
+LogAudioDerivedData: Display: S_Thunder2 compressed to 2.85% (from 959KB to 27KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_BarMusic...
+LogAudioDerivedData: Display: S_BarMusic compressed to 6.59% (from 2812KB to 185KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_MusicMenu...
+LogStaticMesh: Display: Waiting for static meshes to be ready 4/545 (/Game/Kofte/Meshes/SM_FlowerBucketB) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 9/545 (/Game/Kofte/Meshes/SM_Register) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 13/545 (/Game/Kofte/Meshes/SM_DurumPaper) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 15/545 (/Game/Kofte/Meshes/SM_Parca_sahil_13_17) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 20/545 (/Game/Kofte/Meshes/SM_Parca_sahil_10_17_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 22/545 (/Game/Kofte/Meshes/SM_Parca_sahil_23_23) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 25/545 (/Game/Kofte/Meshes/SM_Parca_carsi_16_12_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 30/545 (/Game/Kofte/Meshes/SM_Parca_baglanti_12_14) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 32/545 (/Game/Kofte/Meshes/SM_Parca_carsi_18_15_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 36/545 (/Game/Kofte/Meshes/SM_TrayKofte) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 40/545 (/Game/Kofte/Meshes/SM_RoomBerber) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 42/545 (/Game/Kofte/Meshes/SM_Parca_carsi_19_12_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 48/545 (/Game/Kofte/Meshes/SM_Parca_sahil_4_17_ek) ...
+LogAudioDerivedData: Display: S_MusicMenu compressed to 6.02% (from 12272KB to 738KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogStaticMesh: Display: Waiting for static meshes to be ready 50/545 (/Game/Kofte/Meshes/SM_Parca_park_24_11_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 60/545 (/Game/Kofte/Meshes/SM_VanBody) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 64/545 (/Game/Kofte/Meshes/SM_Parca_13_8_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 70/545 (/Game/Kofte/Meshes/SM_Parca_11_6_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 73/545 (/Game/Kofte/Meshes/SM_Parca_Dukkan_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 76/545 (/Game/Kofte/Meshes/SM_Parca_13_7_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 82/545 (/Game/Kofte/Meshes/SM_Parca_okul_28_15) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 85/545 (/Game/Kofte/Meshes/SM_FlowerStand) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 91/545 (/Game/Kofte/Meshes/SM_KneaderMachine) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 96/545 (/Game/Kofte/Meshes/SM_Parca_park_22_10_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 101/545 (/Game/Kofte/Meshes/SM_Parca_okul_25_15_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 107/545 (/Game/Kofte/Meshes/SM_Parca_carsi_20_16_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 108/545 (/Game/Kofte/Meshes/SM_SakuraTreeB) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 114/545 (/Game/Kofte/Meshes/SM_Parca_carsi_21_15) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 122/545 (/Game/Kofte/Meshes/SM_Parca_meydan_26_10) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 123/545 (/Game/Kofte/Meshes/SM_Parca_carsi_16_15_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 130/545 (/Game/Kofte/Meshes/SM_Parca_baglanti_15_15_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 134/545 (/Game/Kofte/Meshes/SM_Parca_6_7_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 139/545 (/Game/Kofte/Meshes/SM_KidArt) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 144/545 (/Game/Kofte/Meshes/SM_Parca_carsi_21_13) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 150/545 (/Game/Kofte/Meshes/SM_Flashlight) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 152/545 (/Game/Kofte/Meshes/SM_Parca_carsi_17_12_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 156/545 (/Game/Kofte/Meshes/SM_GroundMainStreet) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 159/545 (/Game/Kofte/Meshes/SM_Parca_12_7_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 166/545 (/Game/Kofte/Meshes/SM_Parca_meydan_18_11) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 175/545 (/Game/Kofte/Meshes/SM_Parca_carsi_19_16_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 178/545 (/Game/Kofte/Meshes/SM_Parca_okul_22_16) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 186/545 (/Game/Kofte/Meshes/SM_Melonpan) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 189/545 (/Game/Kofte/Meshes/SM_Parca_carsi_22_15_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 194/545 (/Game/Kofte/Meshes/SM_Parca_carsi_22_13) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 196/545 (/Game/Kofte/Meshes/SM_Parca_carsi_22_15) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 199/545 (/Game/Kofte/Meshes/SM_Parca_okul_22_16_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 201/545 (/Game/Kofte/Meshes/SM_Parca_sahil_14_17) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 207/545 (/Game/Kofte/Meshes/SM_Parca_okul_22_13) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 209/545 (/Game/Kofte/Meshes/SM_Parca_okul_22_15) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 211/545 (/Game/Kofte/Meshes/SM_Parca_meydan_20_8) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 216/545 (/Game/Kofte/Meshes/SM_Parca_11_7_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 225/545 (/Game/Kofte/Meshes/SM_Parca_12_7) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 226/545 (/Game/Kofte/Meshes/SM_Parca_12_8) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 227/545 (/Game/Kofte/Meshes/SM_Parca_12_9) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 230/545 (/Game/Kofte/Meshes/SM_BarberKit) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 232/545 (/Game/Kofte/Meshes/SM_Parca_park_24_7_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 235/545 (/Game/Kofte/Meshes/SM_Parca_meydan_16_8) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 236/545 (/Game/Kofte/Meshes/SM_Parca_meydan_16_9) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 239/545 (/Game/Kofte/Meshes/SM_Parca_13_10_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 246/545 (/Game/Kofte/Meshes/SM_Parca_2_11) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 247/545 (/Game/Kofte/Meshes/SM_Parca_park_20_11_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 251/545 (/Game/Kofte/Meshes/SM_Parca_park_24_7) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 254/545 (/Game/Kofte/Meshes/SM_Parca_park_24_10) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 259/545 (/Game/Kofte/Meshes/SM_Parca_okul_27_16_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 262/545 (/Game/Kofte/Meshes/SM_Parca_sahil_19_17) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 269/545 (/Game/Kofte/Meshes/SM_Parca_carsi_19_12) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 272/545 (/Game/Kofte/Meshes/SM_Parca_carsi_19_15) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 278/545 (/Game/Kofte/Meshes/SM_Parca_sahil_12_17) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 284/545 (/Game/Kofte/Meshes/SM_Parca_park_22_10) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 285/545 (/Game/Kofte/Meshes/SM_Parca_park_22_11) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 291/545 (/Game/Kofte/Meshes/SM_Parca_carsi_20_13_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 293/545 (/Game/Kofte/Meshes/SM_CafeBack) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 297/545 (/Game/Kofte/Meshes/SM_Parca_meydan_18_7_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 303/545 (/Game/Kofte/Meshes/SM_Parca_meydan_19_8_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 304/545 (/Game/Kofte/Meshes/SM_Parca_park_25_11_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 308/545 (/Game/Kofte/Meshes/SM_Parca_7_6) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 310/545 (/Game/Kofte/Meshes/SM_Parca_7_8) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 311/545 (/Game/Kofte/Meshes/SM_Parca_7_9) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 314/545 (/Game/Kofte/Meshes/SM_Parca_7_12) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 316/545 (/Game/Kofte/Meshes/SM_GroundBackStreet) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 321/545 (/Game/Kofte/Meshes/SM_Parca_carsi_20_13) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 328/545 (/Game/Kofte/Meshes/SM_Parca_okul_23_12) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 330/545 (/Game/Kofte/Meshes/SM_Parca_okul_23_15) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 332/545 (/Game/Kofte/Meshes/SM_Parca_13_6_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 337/545 (/Game/Kofte/Meshes/SM_Parca_10_10) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 341/545 (/Game/Kofte/Meshes/SM_Parca_carsi_17_12) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 344/545 (/Game/Kofte/Meshes/SM_Parca_carsi_17_15) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 351/545 (/Game/Kofte/Meshes/SM_Parca_park_20_9) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 356/545 (/Game/Kofte/Meshes/SM_Parca_meydan_17_7) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 361/545 (/Game/Kofte/Meshes/SM_Parca_sahil_20_19) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 366/545 (/Game/Kofte/Meshes/SM_Parca_park_23_10) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 368/545 (/Game/Kofte/Meshes/SM_Parca_carsi_16_12) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 371/545 (/Game/Kofte/Meshes/SM_Parca_carsi_16_15) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 374/545 (/Game/Kofte/Meshes/SM_Parca_park_21_11) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 379/545 (/Game/Kofte/Meshes/SM_Parca_sahil_4_17) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 381/545 (/Game/Kofte/Meshes/SM_Parca_okul_25_12) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 384/545 (/Game/Kofte/Meshes/SM_Parca_okul_25_15) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 387/545 (/Game/Kofte/Meshes/SM_Parca_baglanti_13_11) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 388/545 (/Game/Kofte/Meshes/SM_Parca_baglanti_13_12) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 391/545 (/Game/Kofte/Meshes/SM_Parca_meydan_15_10) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 394/545 (/Game/Kofte/Meshes/SM_Parca_carsi_21_13_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 401/545 (/Game/Kofte/Meshes/SM_Parca_park_21_5) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 406/545 (/Game/Kofte/Meshes/SM_Parca_13_6) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 409/545 (/Game/Kofte/Meshes/SM_Parca_13_9) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 414/545 (/Game/Kofte/Meshes/SM_TrayPickle) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 421/545 (/Game/Kofte/Meshes/SM_Parca_meydan_15_8) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 429/545 (/Game/Kofte/Meshes/SM_Parca_meydan_19_7_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 431/545 (/Game/Kofte/Meshes/SM_Parca_sahil_21_18) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 437/545 (/Game/Kofte/Meshes/SM_Parca_park_25_11) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 442/545 (/Game/Kofte/Meshes/SM_Parca_9_9) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 443/545 (/Game/Kofte/Meshes/SM_Parca_9_10) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 446/545 (/Game/Kofte/Meshes/SM_Parca_8_6) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 450/545 (/Game/Kofte/Meshes/SM_Parca_8_10) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 454/545 (/Game/Kofte/Meshes/SM_Parca_park_25_10) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 458/545 (/Game/Kofte/Meshes/SM_Parca_6_7) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 459/545 (/Game/Kofte/Meshes/SM_Parca_6_8) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 461/545 (/Game/Kofte/Meshes/SM_Parca_6_10) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 466/545 (/Game/Kofte/Meshes/SM_Parca_park_23_10_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 470/545 (/Game/Kofte/Meshes/SM_Parca_okul_27_16) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 473/545 (/Game/Kofte/Meshes/SM_Parca_11_7) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 474/545 (/Game/Kofte/Meshes/SM_Parca_11_8) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 475/545 (/Game/Kofte/Meshes/SM_Parca_11_9) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 477/545 (/Game/Kofte/Meshes/SM_Parca_4_5) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 483/545 (/Game/Kofte/Meshes/SM_BackdropHills) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 490/545 (/Game/Kofte/Meshes/SM_Parca_meydan_19_5) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 495/545 (/Game/Kofte/Meshes/SM_Parca_meydan_19_11) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 497/545 (/Game/Kofte/Meshes/SM_RoomOkul) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 501/545 (/Game/Kofte/Meshes/SM_Parca_okul_27_15) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 503/545 (/Game/Kofte/Meshes/SM_Parca_Dukkan) ...
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_StepConcrete2...
+LogAudioDerivedData: Display: S_StepConcrete2 compressed to 8.77% (from 22KB to 1KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_CatPurr...
+LogAudioDerivedData: Display: S_CatPurr compressed to 7.52% (from 300KB to 22KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogStaticMesh: Display: Waiting for static meshes to be ready 508/545 (/Game/Kofte/Meshes/SM_Parca_okul_24_16) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 512/545 (/Game/Kofte/Meshes/SM_Parca_baglanti_15_15) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 515/545 (/Game/Kofte/Meshes/SM_Parca_carsi_15_15) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 521/545 (/Game/Kofte/Meshes/SM_Parca_carsi_15_15_ek) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 523/545 (/Game/Kofte/Meshes/SM_Parca_carsi_18_12) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 525/545 (/Game/Kofte/Meshes/SM_Parca_carsi_18_14) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 530/545 (/Game/Kofte/Meshes/SM_Parca_sahil_6_16) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 537/545 (/Game/Kofte/Meshes/SM_StaffLocker) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 542/545 (/Game/Kofte/Meshes/SM_Parca_sahil_17_25) ...
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_AmbStreetNight...
+LogCook: Display: Cooked packages 343 Packages Remain 1091 Total 1434
+LogAudioDerivedData: Display: S_AmbStreetNight compressed to 7.27% (from 3000KB to 218KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_VoiceHappyF...
+LogAudioDerivedData: Display: S_VoiceHappyF compressed to 5.28% (from 81KB to 4KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_CatMeow2...
+LogAudioDerivedData: Display: S_CatMeow2 compressed to 5.13% (from 59KB to 3KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_TeaStir...
+LogAudioDerivedData: Display: S_TeaStir compressed to 6.00% (from 203KB to 12KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_BallBounce...
+LogAudioDerivedData: Display: S_BallBounce compressed to 5.03% (from 19KB to 0KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_RouletteSpin...
+LogAudioDerivedData: Display: S_RouletteSpin compressed to 7.10% (from 733KB to 52KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_MiceRun...
+LogAudioDerivedData: Display: S_MiceRun compressed to 10.27% (from 225KB to 23KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_RegisterDing...
+LogAudioDerivedData: Display: S_RegisterDing compressed to 4.78% (from 107KB to 5KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_MusicBusy...
+LogAudioDerivedData: Display: S_MusicBusy compressed to 6.29% (from 8181KB to 514KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_FridgeClose...
+LogAudioDerivedData: Display: S_FridgeClose compressed to 6.47% (from 47KB to 3KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_DoorSlideClose...
+LogAudioDerivedData: Display: S_DoorSlideClose compressed to 5.97% (from 86KB to 5KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_StepWet2...
+LogAudioDerivedData: Display: S_StepWet2 compressed to 8.98% (from 29KB to 2KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_RaceBell...
+LogAudioDerivedData: Display: S_RaceBell compressed to 4.29% (from 179KB to 7KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_MusicRain...
+LogAudioDerivedData: Display: S_MusicRain compressed to 6.12% (from 8181KB to 500KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_SaucePour...
+LogAudioDerivedData: Display: S_SaucePour compressed to 6.86% (from 140KB to 9KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_StepWet3...
+LogAudioDerivedData: Display: S_StepWet3 compressed to 9.31% (from 28KB to 2KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_MusicDay...
+LogAudioDerivedData: Display: S_MusicDay compressed to 6.27% (from 13333KB to 835KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_StepWood3...
+LogAudioDerivedData: Display: S_StepWood3 compressed to 6.02% (from 28KB to 1KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_MusicDayEnd...
+LogAudioDerivedData: Display: S_MusicDayEnd compressed to 5.96% (from 4500KB to 267KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_PlateSet...
+LogAudioDerivedData: Display: S_PlateSet compressed to 5.85% (from 25KB to 1KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_DayEnd...
+LogAudioDerivedData: Display: S_DayEnd compressed to 5.90% (from 993KB to 58KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_Cicadas...
+LogAudioDerivedData: Display: S_Cicadas compressed to 8.32% (from 2062KB to 171KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_LemonSqueeze...
+LogAudioDerivedData: Display: S_LemonSqueeze compressed to 6.90% (from 101KB to 7KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_StepConcrete3...
+LogAudioDerivedData: Display: S_StepConcrete3 compressed to 9.15% (from 22KB to 2KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_BallRim...
+LogAudioDerivedData: Display: S_BallRim compressed to 3.55% (from 43KB to 1KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_MusicEvening...
+LogTextureFormatOodle: Display: Oodle Texture loading DLL: liboo2texlinux64.2.9.13.so
+LogAudioDerivedData: Display: S_MusicEvening compressed to 6.11% (from 9729KB to 594KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_Busk0...
+LogAudioDerivedData: Display: S_Busk0 compressed to 5.29% (from 2934KB to 155KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_StepConcrete4...
+LogAudioDerivedData: Display: S_StepConcrete4 compressed to 9.11% (from 24KB to 2KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_UIClose...
+LogAudioDerivedData: Display: S_UIClose compressed to 6.11% (from 41KB to 2KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_PickleDrop...
+LogAudioDerivedData: Display: S_PickleDrop compressed to 8.59% (from 25KB to 2KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_EngineLoop...
+LogAudioDerivedData: Display: S_EngineLoop compressed to 4.61% (from 187KB to 8KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_CashDrawer...
+LogAudioDerivedData: Display: S_CashDrawer compressed to 7.36% (from 56KB to 4KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_Sip...
+LogAudioDerivedData: Display: S_Sip compressed to 6.60% (from 113KB to 7KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_Win...
+LogAudioDerivedData: Display: S_Win compressed to 5.78% (from 205KB to 11KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_Busk3...
+LogAudioDerivedData: Display: S_Busk3 compressed to 7.10% (from 2632KB to 186KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_StepWet1...
+LogAudioDerivedData: Display: S_StepWet1 compressed to 8.22% (from 31KB to 2KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_VoiceNeutralM...
+LogAudioDerivedData: Display: S_VoiceNeutralM compressed to 7.19% (from 65KB to 4KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_StepWood2...
+LogAudioDerivedData: Display: S_StepWood2 compressed to 6.31% (from 25KB to 1KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_Birds...
+LogAudioDerivedData: Display: S_Birds compressed to 5.60% (from 3187KB to 178KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_LavashPlace...
+LogAudioDerivedData: Display: S_LavashPlace compressed to 8.98% (from 26KB to 2KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_StepWood1...
+LogAudioDerivedData: Display: S_StepWood1 compressed to 5.97% (from 27KB to 1KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_StepWet4...
+LogAudioDerivedData: Display: S_StepWet4 compressed to 8.93% (from 27KB to 2KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_PhoneRing...
+LogAudioDerivedData: Display: S_PhoneRing compressed to 3.28% (from 225KB to 7KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_UIClick...
+LogAudioDerivedData: Display: S_UIClick compressed to 14.53% (from 4KB to 0KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_KofteSquish3...
+LogAudioDerivedData: Display: S_KofteSquish3 compressed to 7.24% (from 48KB to 3KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_ChipPlace...
+LogAudioDerivedData: Display: S_ChipPlace compressed to 10.16% (from 15KB to 1KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_LevelUp...
+LogAudioDerivedData: Display: S_LevelUp compressed to 5.88% (from 511KB to 30KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_BicycleBell...
+LogAudioDerivedData: Display: S_BicycleBell compressed to 5.58% (from 133KB to 7KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_ParsleySprinkle...
+LogAudioDerivedData: Display: S_ParsleySprinkle compressed to 8.83% (from 52KB to 4KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_KofteSquish2...
+LogAudioDerivedData: Display: S_KofteSquish2 compressed to 7.48% (from 36KB to 2KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_DoorChime...
+LogAudioDerivedData: Display: S_DoorChime compressed to 3.64% (from 204KB to 7KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_WrapRoll...
+LogAudioDerivedData: Display: S_WrapRoll compressed to 7.50% (from 90KB to 6KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_Busk2...
+LogAudioDerivedData: Display: S_Busk2 compressed to 6.30% (from 2700KB to 170KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_LettuceDrop...
+LogAudioDerivedData: Display: S_LettuceDrop compressed to 10.38% (from 26KB to 2KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_Busk1...
+LogCook: Display: Cooked packages 587 Packages Remain 847 Total 1434
+LogAudioDerivedData: Display: S_Busk1 compressed to 7.09% (from 2612KB to 185KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_CatMeow3...
+LogAudioDerivedData: Display: S_CatMeow3 compressed to 5.18% (from 83KB to 4KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_Cheer...
+LogAudioDerivedData: Display: S_Cheer compressed to 5.88% (from 174KB to 10KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_AmbStreetDay...
+LogAudioDerivedData: Display: S_AmbStreetDay compressed to 5.90% (from 3000KB to 176KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_Coins...
+LogAudioDerivedData: Display: S_Coins compressed to 7.74% (from 65KB to 5KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_DayStart...
+LogAudioDerivedData: Display: S_DayStart compressed to 5.96% (from 829KB to 49KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_CustomersMurmur...
+LogAudioDerivedData: Display: S_CustomersMurmur compressed to 4.50% (from 3000KB to 135KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_PaperWrap...
+LogAudioDerivedData: Display: S_PaperWrap compressed to 8.99% (from 109KB to 9KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_Eat1...
+LogAudioDerivedData: Display: S_Eat1 compressed to 7.07% (from 80KB to 5KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_BallNet...
+LogAudioDerivedData: Display: S_BallNet compressed to 8.34% (from 51KB to 4KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_Thunder1...
+LogAudioDerivedData: Display: S_Thunder1 compressed to 2.41% (from 987KB to 23KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_Bell...
+LogAudioDerivedData: Display: S_Bell compressed to 2.52% (from 189KB to 4KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_VoiceNeutralF...
+LogAudioDerivedData: Display: S_VoiceNeutralF compressed to 5.17% (from 68KB to 3KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_CatMeow1...
+LogAudioDerivedData: Display: S_CatMeow1 compressed to 5.30% (from 65KB to 3KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_CarHorn...
+LogAudioDerivedData: Display: S_CarHorn compressed to 6.37% (from 77KB to 4KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_VoiceAngryF...
+LogAudioDerivedData: Display: S_VoiceAngryF compressed to 6.18% (from 66KB to 4KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_VoiceAngryM...
+LogAudioDerivedData: Display: S_VoiceAngryM compressed to 6.83% (from 68KB to 4KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_TrainPass...
+LogAudioDerivedData: Display: S_TrainPass compressed to 6.59% (from 1158KB to 76KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_StepWood4...
+LogAudioDerivedData: Display: S_StepWood4 compressed to 5.96% (from 27KB to 1KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_VoiceHappyM...
+LogAudioDerivedData: Display: S_VoiceHappyM compressed to 5.16% (from 80KB to 4KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_KofteSquish1...
+LogAudioDerivedData: Display: S_KofteSquish1 compressed to 7.35% (from 41KB to 3KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_UISuccess...
+LogAudioDerivedData: Display: S_UISuccess compressed to 4.86% (from 104KB to 5KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogAudioDerivedData: Display: Building compressed audio format RADA hash RADA_SCVER_5028_R4DV_false_SR0_48000.000000_SR1_32000.000000_SR2_24000.000000_SR3_12000.000000_SR4_8000.000000_QMOD_1.000000_CQLT_-1_ASTH_0.000000_INLC_false_LCK1_0.000000_CSZE_65536_LCF_false_ZCS_256_MCSO_-1_END wave S_StationChime...
+LogAudioDerivedData: Display: S_StationChime compressed to 4.57% (from 491KB to 22KB) with RADA at Quality 80 with Quality Modifier 1.00
+LogTexture: Display: Building texture TwoD: /Game/Kofte/Textures/T_LeavesSakura_BC.T_LeavesSakura_BC (TFO_AutoDXT, 512x512 x1x1x1) (Required Memory Estimate: 23.583323 MB), EncodeSpeed: Final
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_KitchenBusy.S_KitchenBusy: Duration=15.00 secs, Channels=2), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=172053 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_MusicBusy.S_MusicBusy: Duration=43.64 secs, Channels=2), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=4, Chunk0=168 bytes, Chunk1=261302 bytes, ChunkN=260701)
+LogTexture: Display: Building texture TwoD: /Game/Kofte/Textures/T_LeavesGreen_BC.T_LeavesGreen_BC (TFO_AutoDXT, 512x512 x1x1x1) (Required Memory Estimate: 23.583323 MB), EncodeSpeed: Final
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_MusicDayEnd.S_MusicDayEnd: Duration=24.00 secs, Channels=2), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=3, Chunk0=168 bytes, Chunk1=262070 bytes, ChunkN=12341)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_AmbStreetNight.S_AmbStreetNight: Duration=16.00 secs, Channels=2), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=223255 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_KofteSpread.S_KofteSpread: Duration=0.64 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=4585 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_UIError.S_UIError: Duration=0.35 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=1089 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_FridgeOpen.S_FridgeOpen: Duration=1.05 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=6939 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_UIOpen.S_UIOpen: Duration=0.54 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=2638 bytes, ChunkN=0)
+LogTexture: Display: Building texture TwoD: /Game/Kofte/Textures/T_SignsShop_BC.T_SignsShop_BC (TFO_AutoDXT, 2048x2048 x1x1x1) (Required Memory Estimate: 288.999984 MB), EncodeSpeed: Final
+LogCook: Display: Cooked packages 993 Packages Remain 441 Total 1434
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_DoorSlideOpen.S_DoorSlideOpen: Duration=1.08 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=6293 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_PourDrink.S_PourDrink: Duration=2.13 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=14514 bytes, ChunkN=0)
+LogTexture: Display: Building texture Volume: /Game/Kofte/Textures/V_Sky.V_Sky (BGRA8, 368x482 x20x1x1) (Required Memory Estimate: 122.794418 MB), EncodeSpeed: Final
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_StepConcrete1.S_StepConcrete1: Duration=0.24 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=1874 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_Thunder2.S_Thunder2: Duration=5.12 secs, Channels=2), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=27815 bytes, ChunkN=0)
+LogTexture: Display: Building texture Volume: /Game/Kofte/Textures/V_Dukkan.V_Dukkan (BGRA8, 92x88 x34x1x1) (Required Memory Estimate: 10.450424 MB), EncodeSpeed: Final
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_BarMusic.S_BarMusic: Duration=30.00 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=190019 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_MusicMenu.S_MusicMenu: Duration=65.45 secs, Channels=2), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=4, Chunk0=168 bytes, Chunk1=260448 bytes, ChunkN=261929)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_StepConcrete2.S_StepConcrete2: Duration=0.23 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=1769 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_CatPurr.S_CatPurr: Duration=3.20 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=22924 bytes, ChunkN=0)
+LogTexture: Display: Building texture Volume: /Game/Kofte/Textures/V_Lamp.V_Lamp (BGRA8, 368x482 x20x1x1) (Required Memory Estimate: 122.794418 MB), EncodeSpeed: Final
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_VoiceHappyF.S_VoiceHappyF: Duration=0.87 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=4195 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_CatMeow2.S_CatMeow2: Duration=0.64 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=2924 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_TeaStir.S_TeaStir: Duration=2.17 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=12307 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_BallBounce.S_BallBounce: Duration=0.20 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=773 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_RouletteSpin.S_RouletteSpin: Duration=7.82 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=53162 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_MiceRun.S_MiceRun: Duration=2.40 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=23481 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_RegisterDing.S_RegisterDing: Duration=1.14 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=5031 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_StepWood3.S_StepWood3: Duration=0.30 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=1521 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_FridgeClose.S_FridgeClose: Duration=0.51 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=2949 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_DoorSlideClose.S_DoorSlideClose: Duration=0.93 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=5106 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_StepWet2.S_StepWet2: Duration=0.32 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=2510 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_RaceBell.S_RaceBell: Duration=1.92 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=7718 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_MusicRain.S_MusicRain: Duration=43.64 secs, Channels=2), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=3, Chunk0=168 bytes, Chunk1=261234 bytes, ChunkN=251267)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_SaucePour.S_SaucePour: Duration=1.50 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=9680 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_StepWet3.S_StepWet3: Duration=0.30 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=2508 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_MusicDay.S_MusicDay: Duration=71.11 secs, Channels=2), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=5, Chunk0=168 bytes, Chunk1=261232 bytes, ChunkN=261950)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_Busk3.S_Busk3: Duration=28.08 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=191538 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_Win.S_Win: Duration=2.20 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=11994 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_Sip.S_Sip: Duration=1.21 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=7474 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_PlateSet.S_PlateSet: Duration=0.27 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=1296 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_DayEnd.S_DayEnd: Duration=5.30 secs, Channels=2), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=59811 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_Cicadas.S_Cicadas: Duration=11.00 secs, Channels=2), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=175671 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_LemonSqueeze.S_LemonSqueeze: Duration=1.08 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=6968 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_StepConcrete3.S_StepConcrete3: Duration=0.24 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=1877 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_BallRim.S_BallRim: Duration=0.47 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=1387 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_MusicEvening.S_MusicEvening: Duration=51.89 secs, Channels=2), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=4, Chunk0=168 bytes, Chunk1=260330 bytes, ChunkN=261891)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_Busk0.S_Busk0: Duration=31.30 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=158935 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_StepConcrete4.S_StepConcrete4: Duration=0.26 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=2070 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_UIClose.S_UIClose: Duration=0.44 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=2358 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_PickleDrop.S_PickleDrop: Duration=0.27 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=2032 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_EngineLoop.S_EngineLoop: Duration=2.00 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=8655 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_CashDrawer.S_CashDrawer: Duration=0.61 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=4070 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_StepWet1.S_StepWet1: Duration=0.34 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=2472 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_VoiceNeutralM.S_VoiceNeutralM: Duration=0.70 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=4652 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_StepWood2.S_StepWood2: Duration=0.27 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=1455 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_LavashPlace.S_LavashPlace: Duration=0.28 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=2202 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_Birds.S_Birds: Duration=17.00 secs, Channels=2), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=182660 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_ParsleySprinkle.S_ParsleySprinkle: Duration=0.56 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=4538 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_KofteSquish2.S_KofteSquish2: Duration=0.39 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=2604 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_DoorChime.S_DoorChime: Duration=2.18 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=7431 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_StepWood1.S_StepWood1: Duration=0.30 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=1486 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_StepWet4.S_StepWet4: Duration=0.30 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=2322 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_PhoneRing.S_PhoneRing: Duration=2.40 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=7369 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_UIClick.S_UIClick: Duration=0.04 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=376 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_KofteSquish3.S_KofteSquish3: Duration=0.52 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=3420 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_ChipPlace.S_ChipPlace: Duration=0.17 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=1413 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_LevelUp.S_LevelUp: Duration=2.73 secs, Channels=2), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=30609 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_BicycleBell.S_BicycleBell: Duration=1.42 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=7413 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_WrapRoll.S_WrapRoll: Duration=0.97 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=6760 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_Busk2.S_Busk2: Duration=28.80 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=174318 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_LettuceDrop.S_LettuceDrop: Duration=0.28 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=2566 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_Busk1.S_Busk1: Duration=27.87 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=189782 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_CatMeow3.S_CatMeow3: Duration=0.89 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=4212 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_CustomersMurmur.S_CustomersMurmur: Duration=16.00 secs, Channels=2), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=138290 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_Cheer.S_Cheer: Duration=1.86 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=10303 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_AmbStreetDay.S_AmbStreetDay: Duration=16.00 secs, Channels=2), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=181100 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_Eat1.S_Eat1: Duration=0.86 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=5602 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_PaperWrap.S_PaperWrap: Duration=1.17 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=9874 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_Coins.S_Coins: Duration=0.70 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=4963 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_DayStart.S_DayStart: Duration=4.42 secs, Channels=2), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=50411 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_BallNet.S_BallNet: Duration=0.55 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=4194 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_Thunder1.S_Thunder1: Duration=5.27 secs, Channels=2), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=24200 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_VoiceAngryM.S_VoiceAngryM: Duration=0.73 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=4558 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_StationChime.S_StationChime: Duration=5.24 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=22830 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_Bell.S_Bell: Duration=2.02 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=4702 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_KofteSquish1.S_KofteSquish1: Duration=0.45 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=2930 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_VoiceNeutralF.S_VoiceNeutralF: Duration=0.73 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=3415 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_CatMeow1.S_CatMeow1: Duration=0.69 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=3330 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_CarHorn.S_CarHorn: Duration=0.82 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=4828 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_VoiceAngryF.S_VoiceAngryF: Duration=0.71 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=3978 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_UISuccess.S_UISuccess: Duration=1.11 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=4980 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_TrainPass.S_TrainPass: Duration=12.36 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=78051 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_StepWood4.S_StepWood4: Duration=0.29 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=1464 bytes, ChunkN=0)
+LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_VoiceHappyM.S_VoiceHappyM: Duration=0.85 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=4030 bytes, ChunkN=0)
+LogCook: Display: Cooked packages 996 Packages Remain 438 Total 1434
+LogCook: Display: Cooked packages 1324 Packages Remain 110 Total 1434
+LogCook: Display: Cooked packages 1426 Packages Remain 8 Total 1434
+LogCook: Display: Cooked packages 1429 Packages Remain 5 Total 1434
+LogCook: Display: Cooked packages 1434 Packages Remain 0 Total 1434
+LogCook: Display: Cook Diagnostics: OpenFileHandles=0, VirtualMemory=7843MiB, VirtualMemoryAvailable=22452MiB
+LogCook: Display: ---- Finalisation: Start ----
+LogShaderCompilers: Display: ================================================
+LogShaderCompilers: Display: === FShaderJobCache stats ===
+LogShaderCompilers: Display: Total job queries 90, among them cache hits 17 (18.89%), DDC hits 40 (44.44%), Duplicates 0 (0.00%)
+LogShaderCompilers: Display: Tracking 73 distinct input hashes that result in 56 distinct outputs (76.71%)
+LogShaderCompilers: Display: RAM used: 326.16 KiB of 819.20 MiB budget. Usage: 0.04%
+LogShaderCompilers: Display: === Shader Compilation stats ===
+LogShaderCompilers: Display: Shaders Compiled: 33
+LogShaderCompilers: Display: Jobs assigned 33, completed 33 (100%)
+LogShaderCompilers: Display: Average time worker was idle: 0.00 s
+LogShaderCompilers: Display: Time job spent in pending queue: average 4.67 s, longest 14.26 s
+LogShaderCompilers: Display: Job execution time: average 7.42 s, max 13.36 s
+LogShaderCompilers: Display: Job life time (pending + execution): average 12.10 s, max 16.14
+LogShaderCompilers: Display: Shader code size: total 541.257812 KiB, numShaders 33, average 16.401367 KiB, min 726 B, max 29.884766 KiB
+LogShaderCompilers: Display: Time at least one job was in flight (either pending or executed): 16.26 s
+LogShaderCompilers: Display: Jobs were issued in 11 batches (only local compilation was used), average 3.00 jobs/batch
+LogShaderCompilers: Display: Average processing rate: 2.03 jobs/sec
+LogShaderCompilers: Display: Total thread time: 45.456 s
+LogShaderCompilers: Display: Total thread preprocess time: 1.305 s
+LogShaderCompilers: Display: Percentage time preprocessing: 2.87%
+LogShaderCompilers: Display: Effective parallelization: 2.80 (times faster than compiling all shaders on one thread). Compare with number of workers: 3 - 0.931823
+LogShaderCompilers: Display: Top 5 most expensive shader types by average time:
+LogShaderCompilers: Display:         TMobileBasePassPSFMobileDirectionalLightAndCSMPolicy (compiled   12 times, average 1.72 sec, max 2.55 sec, min 0.96 sec)
+LogShaderCompilers: Display:                           TMobileBasePassPSFNoLightMapPolicy (compiled   13 times, average 1.46 sec, max 2.40 sec, min 0.75 sec)
+LogShaderCompilers: Display:            TVelocityPS<EVelocityPassMode::Velocity_Standard> (compiled    5 times, average 0.76 sec, max 1.29 sec, min 0.47 sec)
+LogShaderCompilers: Display:                                    TShadowDepthPSOutputDepth (compiled    1 times, average 0.71 sec, max 0.71 sec, min 0.71 sec)
+LogShaderCompilers: Display:                           TMobileBasePassVSFNoLightMapPolicy (compiled    1 times, average 0.62 sec, max 0.62 sec, min 0.62 sec)
+LogShaderCompilers: Display: Top 5 shader types by total compile time:
+LogShaderCompilers: Display:         TMobileBasePassPSFMobileDirectionalLightAndCSMPolicy - 45.51% of total time (compiled   12 times, average 1.72 sec, max 2.55 sec, min 0.96 sec)
+LogShaderCompilers: Display:                           TMobileBasePassPSFNoLightMapPolicy - 41.77% of total time (compiled   13 times, average 1.46 sec, max 2.40 sec, min 0.75 sec)
+LogShaderCompilers: Display:            TVelocityPS<EVelocityPassMode::Velocity_Standard> - 8.41% of total time (compiled    5 times, average 0.76 sec, max 1.29 sec, min 0.47 sec)
+LogShaderCompilers: Display:                                    TShadowDepthPSOutputDepth - 1.57% of total time (compiled    1 times, average 0.71 sec, max 0.71 sec, min 0.71 sec)
+LogShaderCompilers: Display:                           TMobileBasePassVSFNoLightMapPolicy - 1.37% of total time (compiled    1 times, average 0.62 sec, max 0.62 sec, min 0.62 sec)
+LogShaderCompilers: Display: === Material stats ===
+LogShaderCompilers: Display: Materials Cooked:        133
+LogShaderCompilers: Display: Materials Translated:    16
+LogShaderCompilers: Display: Material Total Translate Time: 0.03 s
+LogShaderCompilers: Display: Material Translation Only: 0.02 s (69%)
+LogShaderCompilers: Display: Material DDC Serialization Only: 0.00 s (0%)
+LogShaderCompilers: Display: Material Cache Hits: 0 (0%)
+LogShaderCompilers: Display: ================================================
+LogAssetRegistryGenerator: Display: Saving asset registry v24.
+LogAssetRegistryGenerator: Display: Generated development asset registry /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Metadata/DevelopmentAssetRegistry.bin num assets 1442, size is 1144.25kb, XxHash64[LE] = 0xE5636A7F5CDCCACA, waited on hash 0.00 seconds
+LogAssetRegistryGenerator: Display: Generated asset registry num assets 1441, size is 494.22kb
+LogShaderLibrary: Display:
+LogShaderLibrary: Display: Shader Library 'CigKofteciSimulator' (SF_WEBGPU_ES3_1-SP_WEBGPU_ES3_1) Stats:
+LogShaderLibrary: Display: =================
+LogShaderLibrary: Display: Assets: 62, Unique Shadermaps: 58 (93.55%)
+LogShaderLibrary: Display: Total Shaders: 344, Unique Shaders: 245 (71.22%)
+LogShaderLibrary: Display: Total Shader Size: 0.90mb, Unique Shaders Size: 0.70mb (77.66%)
+LogShaderLibrary: Display: === Extended info:
+LogShaderLibrary: Display: Minimum number of shaders in shadermap: 2
+LogShaderLibrary: Display: Median number of shaders in shadermap: 4
+LogShaderLibrary: Display: Maximum number of shaders in shadermap: 83
+LogShaderLibrary: Display: Number of shadermaps referencing top 10 most shared shaders:
+LogShaderLibrary: Display:     16, 11, 10, 6, 6, 5, 4, 4, 4, 4
+LogShaderLibrary: Display: Unique shaders itemization (sorted by compressed size):
+LogShaderLibrary: Display: SF_Vertex: 120 shaders (48.98%), compressed size: 0.37 MB (3.18 KB avg per shader), uncompressed size: 1.05 MB (8.96 KB avg per shader)
+LogShaderLibrary: Display: SF_Pixel: 125 shaders (51.02%), compressed size: 0.32 MB (2.65 KB avg per shader), uncompressed size: 0.88 MB (7.19 KB avg per shader)
+LogShaderLibrary: Display: Textual dump saved to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Shaders/SF_WEBGPU_ES3_1-SP_WEBGPU_ES3_1/ShaderDebug-CigKofteciSimulator-SF_WEBGPU_ES3_1-SP_WEBGPU_ES3_1/Dump.txt'
+LogShaderLibrary: Display: =================
+LogCook: Display: Finalize package store(s)...
+LogCook: Display: Cook by the book total time in tick 19.360882s total time 23.087845
+LogCook: Display: Peak Used virtual 7968 MiB Peak Used physical 3230 MiB
+LogCook: Display: Packages Cooked: 1433, Packages Incrementally Skipped: 0, Packages Skipped by Platform: 1, Total Packages: 1434
+LogCookStats: Display: Hierarchy Timer Information:
+LogCookStats: Display:   Root: 0.000s (0)
+LogCookStats: Display:     CleanSandbox: 0.031s (1)
+LogCookStats: Display:     CollectFilesToCook: 0.004s (1)
+LogCookStats: Display:       CookModificationDelegate: 0.000s (1)
+LogCookStats: Display:     GenerateLongPackageName: 0.000s (1)
+LogCookStats: Display:     TickMainCookLoop: 19.363s (Workers: 22.514s) (13646)
+LogCookStats: Display:       PumpPollables: 0.006s (Workers: 0.002s) (70)
+LogCookStats: Display:       PumpRequests: 0.022s (45)
+LogCookStats: Display:       LoadPackageForCooking: 1.792s (Workers: 9.770s) (10178)
+LogCookStats: Display:       ValidateSourcePackage: 0.000s (1434)
+LogCookStats: Display:       SavingPackages: 6.727s (Workers: 12.514s) (5606)
+LogCookStats: Display:         PollPendingCookedPlatformDatas: 0.330s (Workers: 1.720s) (358576)
+LogCookStats: Display:         PrepareSave: 1.125s (Workers: 6.234s) (358114)
+LogCookStats: Display:         PrecachePlatformDataForNextPackage: 0.378s (Workers: 0.095s) (1541)
+LogCookStats: Display:           PrepareSave: 0.377s (Workers: 0.095s) (1918)
+LogCookStats: Display:         SaveCookedPackage: 4.606s (Workers: 4.463s) (3024)
+LogCookStats: Display:           GEditorSavePackage: 4.461s (Workers: 0.005s) (1569)
+LogCookStats: Display:             VerifyCanCookPackage: 0.006s (1433)
+LogCookStats: Display:         ClearAllCachedCookedPlatformData: 0.035s (Workers: 0.001s) (1498)
+LogCookStats: Display:       WaitForAsync: 10.463s (1035)
+LogCookStats: Display:       PostLoadPackageFixup: 0.000s (2)
+LogCookStats: Display:     CookByTheBookFinished: 0.149s (Workers: 0.017s) (61)
+LogCookStats: Display:       SavingCurrentIniSettings: 0.023s (1)
+LogCookStats: Display:         ProcessingAccessedStrings: 0.002s (1)
+LogCookStats: Display:       ChunkGeneration: 0.007s (1)
+LogCookStats: Display:       FinishPopulateShaderLibrary: 0.000s (1)
+LogCookStats: Display:       CalculateReferencedSet: 0.000s (1)
+LogCookStats: Display:       CookArtifacts.UpdateOplogPackages: 0.003s (4)
+LogCookStats: Display:       GeneratorPreSave: 0.000s (1)
+LogCookStats: Display:       BuildChunkManifest: 0.009s (1)
+LogCookStats: Display:         FixupPackageDependenciesForChunks: 0.003s (1)
+LogCookStats: Display:       SaveManifests: 0.000s (1)
+LogCookStats: Display:       SaveAssetRegistry: 0.076s (Workers: 0.017s) (58)
+LogCookStats: Display:       WriteCookerOpenOrder: 0.021s (1)
+LogCookStats: Display:       WriteCookMetadata: 0.000s (1)
+LogCookStats: Display:       WriteReferencedSet: 0.001s (1)
+LogCookStats: Display:       FinalizePackageStore: 0.002s (1)
+LogCookStats: Display: Misc Cook Stats
+LogCookStats: Display: ===============
+LogCookStats: Display: Validation
+LogCookStats: Display:     Stats=[]
+LogCookStats: Display: ShaderCompiler
+LogCookStats: Display:     BlockingTimeSec=0.000096
+LogCookStats: Display:     AsyncCompileTimeSec=47.211553
+LogCookStats: Display:     GlobalBeginCompileShaderTimeSec=0.010320
+LogCookStats: Display:     GlobalBeginCompileShaderCalls=90
+LogCookStats: Display:     ProcessAsyncResultsTimeSec=0.031322
+LogCookStats: Display: GlobalShader.Misc
+LogCookStats: Display:     ShadersCompiled=0
+LogCookStats: Display: Material
+LogCookStats: Display:     FinishCacheShadersSec=0.091966
+LogCookStats: Display: Cook.Profile.Params
+LogCookStats: Display:     CookProject=CigKofteciSimulator
+LogCookStats: Display:     CookCultures=
+LogCookStats: Display:     CookLabel=
+LogCookStats: Display:     TargetPlatforms=Wasm
+LogCookStats: Display:     IsCookAll=false
+LogCookStats: Display:     IsCookOnTheFly=false
+LogCookStats: Display:     IsIncrementalCook=false
+LogCookStats: Display:     IsIterativeCook=false
+LogCookStats: Display:     IsFastCook=false
+LogCookStats: Display:     IsUnversioned=true
+LogCookStats: Display: CookOnTheFlyServer.Package.Load
+LogCookStats: Display:     NumRequestedLoads=4145
+LogCookStats: Display:     NumPackagesLoaded=4350
+LogCookStats: Display:     NumInlineLoads=205
+LogCookStats: Display: CookOnTheFlyServer.Package.Save
+LogCookStats: Display:     NumPackagesIncrementallySkipped=0
+LogCookStats: Display: CookOnTheFlyServer.QueueSize
+LogCookStats: Display:     PeakRequest=1434
+LogCookStats: Display:     PeakLoad=228
+LogCookStats: Display:     PeakSave=1065
+LogCookStats: Display: Package.Load
+LogCookStats: Display:     LoadPackageTimeSec=1.894916
+LogCookStats: Display: Package.Save
+LogCookStats: Display:     NumPackagesSaved=1434
+LogCookStats: Display:     SavePackageTimeSec=4.425158
+LogCookStats: Display:     TagPackageExportsPresaveTimeSec=0.000000
+LogCookStats: Display:     TagPackageExportsTimeSec=0.000000
+LogCookStats: Display:     FullyLoadLoadersTimeSec=0.000000
+LogCookStats: Display:     ResetLoadersTimeSec=0.000000
+LogCookStats: Display:     TagPackageExportsGetObjectsWithOuter=0.000000
+LogCookStats: Display:     TagPackageExportsGetObjectsWithMarks=0.000000
+LogCookStats: Display:     SerializeImportsTimeSec=0.000000
+LogCookStats: Display:     SortExportsSeekfreeInnerTimeSec=0.000000
+LogCookStats: Display:     SerializeExportsTimeSec=0.000000
+LogCookStats: Display:     SerializeBulkDataTimeSec=0.009746
+LogCookStats: Display:     AsyncWriteTimeSec=0.000000
+LogCookStats: Display:     MBWritten=0.000000
+LogCookStats: Display: Package.DifferentPackagesSizeMBPerAsset
+LogCookStats: Display: Package.NumberOfDifferencesInPackagesPerAsset
+LogCookStats: Display: Package.PackageDifferencesSizeMBPerAsset
+LogCookStats: Display: Package.DiffTotal
+LogCookStats: Display:     NumberOfDifferentPackages=0
+LogCookStats: Display:     DifferentPackagesSizeMB=0.000000
+LogCookStats: Display:     NumberOfDifferencesInPackages=0
+LogCookStats: Display:     PackageDifferencesSizeMB=0.000000
+LogCookStats: Display: UnversionedProperties
+LogCookStats: Display:     SavedStructs=0
+LogCookStats: Display:     SavedMB=0
+LogCookStats: Display:     EquivalentTaggedMB=0
+LogCookStats: Display:     CompressionRatio=-nan
+LogCookStats: Display:     BitfieldWasteKB=0
+LogCookStats: Display:
+LogCookStats: Display: Cook Profile
+LogCookStats: Display: ============
+LogCookStats: Display:  0.CookWallTimeSec=28.032977
+LogCookStats: Display:  0. 0.StartupWallTimeSec=4.650038
+LogCookStats: Display:  0. 1.CookProcessingTime=23.382939
+LogCookStats: Display:  0. 1. 1.StartCookByTheBookTimeSec=3.863820
+LogCookStats: Display:  0. 1. 1. 0.BlockOnAssetRegistryTimeSec=1.273856
+LogCookStats: Display:  0. 1. 1. 1.GameCookModificationDelegateTimeSec=0.000021
+LogCookStats: Display:  0. 1. 2.TickCookOnTheSideTimeSec=0.121085
+LogCookStats: Display:  0. 1. 2. 0.TickCookOnTheSideLoadPackagesTimeSec=1.794483
+LogCookStats: Display:  0. 1. 2. 1.TickCookOnTheSideSaveCookedPackageTimeSec=9.070732
+LogCookStats: Display:  0. 1. 2. 1. 0.TickCookOnTheSideResolveRedirectorsTimeSec=0.000000
+LogCookStats: Display:  0. 1. 2. 2.TickCookOnTheSidePrepareSaveTimeSec=1.568777
+LogCookStats: Display:  0. 1. 3.TickLoopGCTimeSec=0.013102
+LogCookStats: Display:  0. 1. 4.TickLoopRecompileShaderRequestsTimeSec=0.000000
+LogCookStats: Display:  0. 1. 5.TickLoopShaderProcessAsyncResultsTimeSec=0.000021
+LogCookStats: Display:  0. 1. 6.TickLoopProcessDeferredCommandsTimeSec=0.000007
+LogCookStats: Display:  0. 1. 7.TickLoopTickCommandletStatsTimeSec=0.000006
+LogCookStats: Display:  0. 1. 8.TickLoopFlushRenderingCommandsTimeSec=0.005864
+LogCookStats: Display:  0. 1. 9.ShaderFlushTimeSec=0.000000
+LogCookStats: Display:  0. 1. 10.ValidationTimeSec=0.000557
+LogCookStats: Display:
+LogCookStats: Display: DDC Summary Stats
+LogCookStats: Display: =================
+LogCookStats: Display: BackEnd         =   KofteCI
+LogCookStats: Display: HasLocalCache   =      true
+LogCookStats: Display: HasSharedCache  =     false
+LogCookStats: Display: HasCloudCache   =     false
+LogCookStats: Display: HasZenCache     =     false
+LogCookStats: Display: TotalGetHits    =      8405
+LogCookStats: Display: TotalGetMisses  =       839
+LogCookStats: Display: TotalGets       =      9244
+LogCookStats: Display: TotalGetHitPct  =  0.909238
+LogCookStats: Display: GetMissPct      =  0.090762
+LogCookStats: Display: TotalPutHits    =      1031
+LogCookStats: Display: TotalPutMisses  =         0
+LogCookStats: Display: TotalPuts       =      1031
+LogCookStats: Display: TotalPutHitPct  =  1.000000
+LogCookStats: Display: PutMissPct      =  0.000000
+LogCookStats: Display: LocalGetHits    =      8257
+LogCookStats: Display: LocalGetMisses  =       839
+LogCookStats: Display: LocalGetTotal   =      9096
+LogCookStats: Display: LocalGetHitPct  =  0.907762
+LogCookStats: Display: SharedGetHits   =         0
+LogCookStats: Display: SharedGetTotal  =         0
+LogCookStats: Display: SharedGetHitPct =  0.000000
+LogCookStats: Display: ZenLocalGetHits =         0
+LogCookStats: Display: ZenLocalGetTotal=         0
+LogCookStats: Display: ZenLocalGetHitPct=  0.000000
+LogCookStats: Display: ZenRemoteGetHits=         0
+LogCookStats: Display: ZenRemoteGetTotal=         0
+LogCookStats: Display: ZenRemoteGetHitPct=  0.000000
+LogCookStats: Display: ZenRemoteReadSpeed=  0.000000
+LogCookStats: Display: ZenRemoteWriteSpeed=  0.000000
+LogCookStats: Display: ZenRemoteLatency=  0.000000
+LogCookStats: Display: CloudGetHits    =         0
+LogCookStats: Display: CloudGetTotal   =         0
+LogCookStats: Display: CloudGetHitPct  =  0.000000
+LogCookStats: Display: LocalLatency    =  0.031568
+LogCookStats: Display: LocalReadSpeed  =128.420298
+LogCookStats: Display: LocalWriteSpeed = 99.604210
+LogCookStats: Display: SharedLatency   =  0.000000
+LogCookStats: Display: SharedReadSpeed =  0.000000
+LogCookStats: Display: SharedWriteSpeed=  0.000000
+LogCookStats: Display: CloudLatency    =  0.000000
+LogCookStats: Display: CloudReadSpeed  =  0.000000
+LogCookStats: Display: CloudWriteSpeed =  0.000000
+LogCookStats: Display:
+LogCookStats: Display: DDC Resource Stats
+LogCookStats: Display: =======================================================================================================
+LogCookStats: Display: Asset Type                          Total Time (Sec)  GameThread Time (Sec)  Assets Built  MB Processed
+LogCookStats: Display: ----------------------------------  ----------------  ---------------------  ------------  ------------
+LogCookStats: Display: SkeletalMesh                                   21.37                   0.00            13          8.12
+LogCookStats: Display: BulkDataList                                   14.40                   0.00           400          1.09
+LogCookStats: Display: Texture                                         8.48                   0.01            17         91.92
+LogCookStats: Display: StaticMesh                                      8.26                   0.00             0        181.03
+LogCookStats: Display: DistanceField                                   4.77                   0.00             0        111.07
+LogCookStats: Display: NavCollision                                    4.16                   0.00           165          0.32
+LogCookStats: Display: STREAMEDAUDIO                                   2.83                   0.00           281          1.49
+LogCookStats: Display: CardRepresentation                              2.53                   0.00             0          0.27
+LogCookStats: Display: MaterialShader                                  1.16                   0.93            16          0.86
+LogCookStats: Display: BodySetup                                       1.07                   0.00             0         26.92
+LogCookStats: Display: Audio                                           1.05                   0.00            90          0.04
+LogCookStats: Display: GlobalShader                                    0.94                   0.94             0          4.47
+LogCookStats: Display: ShaderCompileJob                                0.50                   0.00            33          0.14
+LogCookStats: Display: AnimationSequence                               0.15                   0.00             0          0.71
+LogCookStats: Display: MaterialTranslation                             0.07                   0.00            16          0.00
+LogCookStats: Display:
+LogCookStats: Display: Accumulated DDC Resource Stats Per Asset Type
+LogCookStats: Display: =======================================================================================================
+LogCookStats: Display: AnimationSequence                               0.15                   0.00             0          0.71
+LogCookStats: Display: Audio                                           1.05                   0.00            90          0.04
+LogCookStats: Display: CardRepresentation                              2.53                   0.00             0          0.27
+LogCookStats: Display: DistanceField                                   4.77                   0.00             0        111.07
+LogCookStats: Display: MaterialShader                                  1.16                   0.93            16          0.86
+LogCookStats: Display: MaterialTranslation                             0.07                   0.00            16          0.00
+LogCookStats: Display: NiagaraScript                                   0.00                   0.00             0          0.00
+LogCookStats: Display: SkeletalMesh                                   21.37                   0.00            13          8.12
+LogCookStats: Display: StaticMesh                                      8.26                   0.00             0        181.03
+LogCookStats: Display: Texture                                         8.48                   0.01            17         91.92
+LogCookStats: Display: Other                                          23.90                   0.94           879         34.44
+LogPackageBuildDependencyTracker: Display: Package Accesses (914 referencing packages with a total of 6761 unique accesses)
+LogConfigBuildDependencyTracker: Display: Config Accesses (1097 referencing packages with a total of 1487 unique accesses). 1544 unique accesses that were not associated with a package.
+LogCook: Display: ---- Finalisation: End ----
+LogCook: Display: Done!
+LogSavePackage: Display: Took 0.001377s to verify the EDL loading graph.
+LogInit: Display:
+LogInit: Display: Warning/Error Summary (Unique only)
+LogInit: Display: -----------------------------------
+LogInit: Display: LogModuleManager: Warning: GetModule racing against IsReady: LinuxDeviceProfileSelector
+LogInit: Display:
+LogInit: Display: Success - 0 error(s), 1 warning(s)
+LogInit: Display:
+Execution of commandlet took:  23.39 seconds, PeakPhysMemoryMB=3230 MB, PeakVirtMemoryMB=7968 MB
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 1 .ref files found, 1 referenced binaries
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+LogStreaming: Display: ============ Loader Stats ============
+LogStreaming: Display: Unique Partial Flushes: 0
+LogStreaming: Display: ============ Loader Stats End ============
+LogShaderCompilers: Display: Exiting ShaderCompilingThread
+Opening shared memory
+Shared memory doesn't exist, checking legacy lock file
+Checking for a '/tmp/UnrealTraceServer.pid' lock file
+Forking process
+Opening shared memory
+Starting the store
+Reading settings from '/home/runner/UnrealEngine/UnrealTrace/Settings.ini'
+
+Unable to open settings file /home/runner/UnrealEngine/UnrealTrace/Settings.ini.
+
+Store settings (/home/runner/UnrealEngine/UnrealTrace/Settings.ini):
+ - Store port: 1989
+ - Recorder port: 1981
+ - Thread count: 0
+ - Sponsored mode: 1
+ - Directory: '/home/runner/UnrealEngine/UnrealTrace/Store/001'
+Signalling parent 15542
+Terminating server, no sponsors or connections active.
+Listening cancelled, closing port...
+Listening cancelled, closing port...
+Received signal 15
+Daemon is exiting without errors.
+Took 30.37s to run UnrealEditor-Cmd, ExitCode=0
+Cook command time: 30.42 s
+********** COOK COMMAND COMPLETED **********
+********** STAGE COMMAND STARTED **********
+Creating UECommandLine.txt
+Creating Staging Manifest...
+Wasm: the project's Build/Wasm/Template overrides the engine template (1 files)
+Wasm: AppIcon /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Build/Simge/simge_1024.png (1024x1024) staged as app-icon.png
+Wasm: page setting StartMode -> <meta name="ue-start">
+Wasm: page setting MobileDevices -> <meta name="ue-mobile">
+Wasm: page setting OtherBrowserAdvice -> <meta name="ue-browser-advice">
+Wasm: page setting bInjectIsolationHeaders -> <meta name="ue-sw-isolation">
+Wasm: page setting bSingleThreadedAudioThread -> <meta name="ue-audio-thread">
+Wasm: page setting bUseAudioThreadOnIOS26AndBelow -> <meta name="ue-audio-thread-ios26">
+Wasm: ?args= from links: safe (QueryArgs default)
+Wasm: page branding: 3 rules
+Wasm: installable (bInstallable): the page links manifest.webmanifest and its home-screen icon
+Wasm: CigKofteciSimulator-Wasm-Shipping.wasm has 32-bit memory (lowered Memory64): the page skips the Memory64 check
+Wasm: manifest.webmanifest: "Çiğ Köfteci", display fullscreen, orientation landscape, 1 icons
+Wasm: per-tier delivery: 0 desktop-tier files (0.00 MiB) and 0 deferred-tier files (0.00 MiB) staged loose, outside the containers (the deferred tier's leave again where its container takes them)
+Wasm: the build has no ICU (-WasmICU builds it in), so the stage has no ICU data, and each localization target staged from source keeps only its native culture (bStageOnlyNativeCultureWithoutICU); cooked culture data (chunked localization targets, localized assets) follows the cook's cultures (-CookCultures)
+Excluding config file /ue/Engine/Config/Localization/WordCount.ini
+Excluding config file /ue/Engine/Config/Localization/ToolTips.ini
+Excluding config file /ue/Engine/Config/Localization/Category.ini
+Excluding config file /ue/Engine/Config/Localization/PropertyNames.ini
+Excluding config file /ue/Engine/Config/Localization/PortableObjectExport.ini
+Excluding config file /ue/Engine/Config/Localization/Engine.ini
+Excluding config file /ue/Engine/Config/Localization/Editor.ini
+Excluding config file /ue/Engine/Config/Localization/Keywords.ini
+Excluding config file /ue/Engine/Config/Localization/RepairData.ini
+Excluding config file /ue/Engine/Config/BaseLightmass.ini
+Excluding config file /ue/Engine/Config/BasePakFileRules.ini
+Excluding config file /ue/Engine/Config/BaseEditor.ini
+Excluding config file /ue/Engine/Config/BaseEditorKeyBindings.ini
+Excluding config file /ue/Engine/Config/BaseEditorPerProjectUserSettings.ini
+Excluding config file /ue/Engine/Config/BaseEditorSettings.ini
+Excluding config file /ue/Engine/Config/BaseUnrealInsightsSettings.ini
+Excluding config file /ue/Engine/Config/BaseSourceControlSettings.ini
+Excluding config file /ue/Engine/Config/ConsoleVariables.ini
+Excluding config file /ue/Engine/Config/Localization/PortableObjectImport.ini
+Including config file /ue/Engine/Config/VulkanPC/DataDrivenPlatformInfo.ini
+Including config file /ue/Engine/Config/Layouts/DefaultLayout.ini
+Including config file /ue/Engine/Config/Layouts/UE4ClassicLayout.ini
+Including config file /ue/Engine/Config/BaseInstallBundle.ini
+Including config file /ue/Engine/Config/BaseGame.ini
+Including config file /ue/Engine/Config/BaseGameUserSettings.ini
+Including config file /ue/Engine/Config/BaseHardware.ini
+Including config file /ue/Engine/Config/BaseRuntimeOptions.ini
+Including config file /ue/Engine/Config/BaseMaterialExpressions.ini
+Including config file /ue/Engine/Config/BaseDeviceProfiles.ini
+Including config file /ue/Engine/Config/PluginBase.ini
+Including config file /ue/Engine/Config/Base.ini
+Including config file /ue/Engine/Config/BaseCompat.ini
+Including config file /ue/Engine/Config/BaseEngine.ini
+Including config file /ue/Engine/Config/ConfigRedirects.ini
+Including config file /ue/Engine/Config/BaseScalability.ini
+Including config file /ue/Engine/Config/BaseInput.ini
+Failed to stage 'Engine' localization target as the directory does not exist! Full path: /ue/Engine/Content/Localization/Engine
+Including config file /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Config/DefaultGame.ini
+Including config file /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Config/DefaultInput.ini
+Including config file /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Config/DefaultDeviceProfiles.ini
+Including config file /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Config/DefaultEngine.ini
+Including config file /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Config/DefaultScalability.ini
+Excluding config file /ue/Engine/Platforms/Wasm/Config/BaseWasmPakFileRules.ini
+Including config file /ue/Engine/Platforms/Wasm/Config/BaseWasmEngine.ini
+Including config file /ue/Engine/Platforms/Wasm/Config/BaseWasmInput.ini
+Including config file /ue/Engine/Platforms/Wasm/Config/DataDrivenPlatformInfo.ini
+Including config file /ue/Engine/Platforms/Wasm/Config/BaseWasmGame.ini
+Including config file /ue/Engine/Platforms/Wasm/Config/BaseWasmDeviceProfiles.ini
+Cleaning Stage Directory: /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/StagedBuilds/Wasm
+Creating pak using staging manifest.
+DumpManifest: /home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/PrePak_Wasm_NonUFSFiles.txt, NumItems: 23
+DumpManifest: /home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/PrePak_Wasm_NonUFSFilesDebug.txt, NumItems: 3
+DumpManifest: /home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/PrePak_Wasm_UFSFiles.txt, NumItems: 4251
+No matching platform for PakFileRules for Section ExcludeContentForMobile : Wasm
+Using 0 pak order files:
+Running UnrealPak with arguments: "/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/CigKofteciSimulator.uproject"  -cryptokeys="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Metadata/Crypto.json" -unattended -compressionformats=Oodle -compresslevel=4 -compressmethod=Kraken  -platform=Wasm  -CreateMultiple="/home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/PakCommands.txt"
+Running: /ue/Engine/Binaries/Linux/UnrealPak "/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/CigKofteciSimulator.uproject"  -cryptokeys="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Metadata/Crypto.json" -unattended -compressionformats=Oodle -compresslevel=4 -compressmethod=Kraken  -platform=Wasm  -CreateMultiple="/home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/PakCommands.txt"
+LogInit: Running DelayedAutoRegister Phase StartOfEnginePreInit
+LogTrace: Initializing trace...
+LogTrace: Display: Control listening on port 1985
+LogTrace: Finished trace initialization.
+LogModuleManager: InternalLoadLibrary: 'PakFile' ('/ue/Engine/Binaries/Linux/libUnrealPak-PakFile.so')
+LogModuleManager: InternalLoadLibrary: 'RSA' ('/ue/Engine/Binaries/Linux/libUnrealPak-RSA.so')
+LogModuleManager: InternalLoadLibrary: 'SandboxFile' ('/ue/Engine/Binaries/Linux/libUnrealPak-SandboxFile.so')
+LogInit: Running DelayedAutoRegister Phase FileSystemReady
+LogInit: Running DelayedAutoRegister Phase TaskGraphSystemReady
+LogInit: Running DelayedAutoRegister Phase StatSystemReady
+LogModuleManager: InternalLoadLibrary: 'CoreUObject' ('/ue/Engine/Binaries/Linux/libUnrealPak-CoreUObject.so')
+OodleDataCompression: Display: Oodle v2.9.16 format for pak/iostore with method=Kraken, level=4=Normal
+LogInit: Session CrashGUID >====================================================
+         Session CrashGUID >   UECC-Linux-01A2CE5413567A4EBB85952589742A9C
+         Session CrashGUID >====================================================
+LogConfig: No local boot hotfix file found at: [../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/PersistentDownloadDir/HotfixForNextBoot.txt]
+LogInit: Running DelayedAutoRegister Phase IniSystemReady
+LogInit: Running DelayedAutoRegister Phase EarliestPossiblePluginsLoaded
+LogInit: ExecutableName: UnrealPak
+LogInit: Build: UE5-CL-0
+LogInit: Platform=LinuxEditor
+LogInit: MachineId=5ccdd1910c0641b2af53aac32049f007-000003e9
+LogInit: DeviceId=
+LogInit: Engine Version: 5.9.0-0+UE5
+LogInit: Compatible Engine Version: 5.9.0-0+UE5
+LogInit: Net CL: 0
+LogInit: OS: Ubuntu 26.04.1 LTS (7.0.0-1024-azure), CPU: Intel(R) Xeon(R) 6973P-C, GPU: UnknownVendor
+LogInit: CPU Model ID: 6ad1, microcode revision: ffffffff
+LogInit: Compiled (64-bit): Dec 26 2026 20:37:26
+LogInit: Architecture: x64
+LogInit: Compiled with Clang: 20.1.8 (github.com/llvm/llvm-project 87f0227cb60147a26a1eeb4fb06e3b505e9c7261)
+LogInit: Build Configuration: Development
+LogInit: Branch Name: UE5
+LogInit: Command Line: -cryptokeys=/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Metadata/Crypto.json -unattended -compressionformats=Oodle -compresslevel=4 -compressmethod=Kraken -platform=Wasm -CreateMultiple="/home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/PakCommands.txt" -nopak
+LogInit: Base Directory: /ue/Engine/Binaries/Linux/
+LogInit: Allocator: Mimalloc
+LogInit: Installed Engine Build: 0
+LogInit: This binary is optimized with LTO: no, PGO: no, instrumented for PGO data collection: no
+LogDevObjectVersion: Number of dev versions registered: 35
+LogDevObjectVersion:   Dev-Blueprints (B0D832E4-1F89-4F0D-ACCF-7EB736FD4AA2): 10
+LogDevObjectVersion:   Dev-Build (E1C64328-A22C-4D53-A36C-8E866417BD8C): 0
+LogDevObjectVersion:   Dev-Core (375EC13C-06E4-48FB-B500-84F0262A717E): 4
+LogDevObjectVersion:   Dev-Editor (E4B068ED-F494-42E9-A231-DA0B2E46BB41): 40
+LogDevObjectVersion:   Dev-Framework (CFFC743F-43B0-4480-9391-14DF171D2073): 37
+LogDevObjectVersion:   Dev-Mobile (B02B49B5-BB20-44E9-A304-32B752E40360): 3
+LogDevObjectVersion:   Dev-Networking (A4E4105C-59A1-49B5-A7C5-40C4547EDFEE): 0
+LogDevObjectVersion:   Dev-Online (39C831C9-5AE6-47DC-9A44-9C173E1C8E7C): 0
+LogDevObjectVersion:   Dev-Physics (78F01B33-EBEA-4F98-B9B4-84EACCB95AA2): 20
+LogDevObjectVersion:   Dev-Platform (6631380F-2D4D-43E0-8009-CF276956A95A): 0
+LogDevObjectVersion:   Dev-Rendering (12F88B9F-8875-4AFC-A67C-D90C383ABD29): 49
+LogDevObjectVersion:   Dev-Sequencer (7B5AE74C-D270-4C10-A958-57980B212A5A): 13
+LogDevObjectVersion:   Dev-VR (D7296918-1DD6-4BDD-9DE2-64A83CC13884): 3
+LogDevObjectVersion:   Dev-LoadTimes (C2A15278-BFE7-4AFE-6C17-90FF531DF755): 1
+LogDevObjectVersion:   Private-Geometry (6EACA3D4-40EC-4CC1-B786-8BED09428FC5): 3
+LogDevObjectVersion:   Dev-AnimPhys (29E575DD-E0A3-4627-9D10-D276232CDCEA): 17
+LogDevObjectVersion:   Dev-Anim (AF43A65D-7FD3-4947-9873-3E8ED9C1BB05): 15
+LogDevObjectVersion:   Dev-ReflectionCapture (6B266CEC-1EC7-4B8F-A30B-E4D90942FC07): 1
+LogDevObjectVersion:   Dev-Automation (0DF73D61-A23F-47EA-B727-89E90C41499A): 1
+LogDevObjectVersion:   FortniteMain (601D1886-AC64-4F84-AA16-D3DE0DEAC7D6): 273
+LogDevObjectVersion:   FortniteValkyrie (8DBC2C5B-54A7-43E0-A768-FCBB7DA29060): 8
+LogDevObjectVersion:   FortniteSeason (5B4C06B7-2463-4AF8-805B-BF70CDF5D0DD): 15
+LogDevObjectVersion:   FortniteRelease (E7086368-6B23-4C58-8439-1B7016265E91): 21
+LogDevObjectVersion:   Dev-Enterprise (9DFFBCD6-494F-0158-E221-12823C92A888): 11
+LogDevObjectVersion:   Dev-Niagara (F2AED0AC-9AFE-416F-8664-AA7FFA26D6FC): 1
+LogDevObjectVersion:   Dev-Destruction (174F1F0B-B4C6-45A5-B13F-2EE8D0FB917D): 10
+LogDevObjectVersion:   Dev-Physics-Ext (35F94A83-E258-406C-A318-09F59610247C): 41
+LogDevObjectVersion:   Dev-PhysicsMaterial-Chaos (B68FC16E-8B1B-42E2-B453-215C058844FE): 1
+LogDevObjectVersion:   Dev-CineCamera (B2E18506-4273-CFC2-A54E-F4BB758BBA07): 1
+LogDevObjectVersion:   Dev-VirtualProduction (64F58936-FD1B-42BA-BA96-7289D5D0FA4E): 1
+LogDevObjectVersion:   UE5-Main (697DD581-E64F-41AB-AA4A-51ECBEB7B628): 127
+LogDevObjectVersion:   UE5-Release (D89B5E42-24BD-4D46-8412-ACA8DF641779): 68
+LogDevObjectVersion:   UE5-SpecialProject (59DA5D52-1232-4948-B878-597870B8E98B): 9
+LogDevObjectVersion:   Dev-MediaFramework (6F0ED827-A609-4895-9C91-998D90180EA4): 2
+LogDevObjectVersion:   Dev-NaniteResearch (30D58BE3-95EA-4282-A6E3-B159D8EBB06A): 1
+LogInit: Presizing for max 100000 objects, including 0 objects not considered by GC.
+LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: false, Async Post Load: false, Multithreaded: false
+LogInit: Object subsystem initialized
+LogConfig: Applying CVar settings from Section [Startup] File [../../../Engine/Config/ConsoleVariables.ini]
+LogConfig: CVar [[p.chaos.AllowCreatePhysxBodies:1]] deferred - dummy variable created
+LogConfig: CVar [[fx.SkipVectorVMBackendOptimizations:1]] deferred - dummy variable created
+LogConfig: Applying CVar settings from Section [Startup_Linux] File [../../../Engine/Config/ConsoleVariables.ini]
+LogConfig: Applying CVar settings from Section [ConsoleVariables] File [Engine]
+LogConfig: Set CVar [[g.TimeoutForBlockOnRenderFence:60000]]
+[2026.12.31-22.59.06:250][  0]LogConfig: Set CVar [[memory.MemoryPressureCriticalThresholdPercent:10]]
+[2026.12.31-22.59.06:250][  0]LogInit: Unix hardware info:
+[2026.12.31-22.59.06:250][  0]LogInit:  - we are the first instance of this executable
+[2026.12.31-22.59.06:250][  0]LogInit:  - this process' id (pid) is 16147, parent process' id (ppid) is 15431
+[2026.12.31-22.59.06:250][  0]LogInit:  - we are not running under debugger
+[2026.12.31-22.59.06:250][  0]LogInit:  - machine network name is 'runnervmee2he'
+[2026.12.31-22.59.06:250][  0]LogInit:  - user name is 'runner' (runner)
+[2026.12.31-22.59.06:250][  0]LogInit:  - we're logged in locally
+[2026.12.31-22.59.06:250][  0]LogInit:  - we're running with rendering
+[2026.12.31-22.59.06:250][  0]LogInit:  - CPU: GenuineIntel 'Intel(R) Xeon(R) 6973P-C' (signature: 0xA06D1)
+[2026.12.31-22.59.06:250][  0]LogInit:  - Number of physical cores available for the process: 2
+[2026.12.31-22.59.06:250][  0]LogInit:  - Number of logical cores available for the process: 4
+[2026.12.31-22.59.06:250][  0]LogInit:  - GPU Brand Info: UnknownVendor
+[2026.12.31-22.59.06:250][  0]LogInit:  - Memory allocator used: Mimalloc
+[2026.12.31-22.59.06:250][  0]LogInit:  - This is an internal build.
+[2026.12.31-22.59.06:250][  0]LogCore: Skipped benchmarking clocks because the engine is running in a standalone program mode - CLOCK_MONOTONIC will be used.
+[2026.12.31-22.59.06:250][  0]LogInit: Unix-specific commandline switches:
+[2026.12.31-22.59.06:250][  0]LogInit:  -ansimalloc - use malloc()/free() from libc (useful for tools like valgrind and electric fence)
+[2026.12.31-22.59.06:250][  0]LogInit:  -jemalloc - use jemalloc for all memory allocation
+[2026.12.31-22.59.06:250][  0]LogInit:  -binnedmalloc - use binned malloc  for all memory allocation
+[2026.12.31-22.59.06:250][  0]LogInit:  -filemapcachesize=NUMBER - set the size for case-sensitive file mapping cache
+[2026.12.31-22.59.06:250][  0]LogInit:  -useksm - uses kernel same-page mapping (KSM) for mapped memory (OFF)
+[2026.12.31-22.59.06:250][  0]LogInit:  -ksmmergeall - marks all mmap'd memory pages suitable for KSM (OFF)
+[2026.12.31-22.59.06:250][  0]LogInit:  -preloadmodulesymbols - Loads the main module symbols file into memory (OFF)
+[2026.12.31-22.59.06:250][  0]LogInit:  -sigdfl=SIGNAL - Allows a specific signal to be set to its default handler rather then ignoring the signal
+[2026.12.31-22.59.06:250][  0]LogInit:  -crashhandlerstacksize - Allows setting crash handler stack sizes (204800)
+[2026.12.31-22.59.06:250][  0]LogInit:  -noexclusivelockonwrite - disables marking files created by the engine as exclusive locked while the engine has them opened
+[2026.12.31-22.59.06:250][  0]LogInit:  -httpproxy=ADDRESS:PORT - redirects HTTP requests to a proxy (only supported if compiled with libcurl)
+[2026.12.31-22.59.06:250][  0]LogInit:  -reuseconn - allow libcurl to reuse HTTP connections (only matters if compiled with libcurl)
+[2026.12.31-22.59.06:250][  0]LogInit:  -virtmemkb=NUMBER - sets process virtual memory (address space) limit (overrides VirtualMemoryLimitInKB value from .ini)
+[2026.12.31-22.59.06:250][  0]LogInit:  -allowsyscallfilterfile=PATH_TO_FILE - sets up a system call filter allow list. any invalid syscall in this list *will* cause a crash
+[2026.12.31-22.59.06:250][  0]LogInit:  - Physical RAM available (not considering process quota): 16 GB (15982 MB, 16365588 KB, 16758362112 bytes)
+[2026.12.31-22.59.06:250][  0]LogInit:  - VirtualMemoryAllocator pools will grow at scale 1
+[2026.12.31-22.59.06:250][  0]LogInit:  - MemoryRangeDecommit() will be a no-op (re-run with -vmapoolevict to change)
+[2026.12.31-22.59.06:250][  0]LogInit:  - PageSize 4096
+[2026.12.31-22.59.06:250][  0]LogInit:  - BinnedPageSize 65536
+[2026.12.31-22.59.06:250][  0]LogInit: Using OS detected language ().
+[2026.12.31-22.59.06:250][  0]LogInit: Using OS detected locale ().
+[2026.12.31-22.59.06:251][  0]LogTextLocalizationManager: No localization for '' exists, so 'en' will be used for the language.
+[2026.12.31-22.59.06:251][  0]LogTextLocalizationManager: No localization for '' exists, so 'en' will be used for the locale.
+[2026.12.31-22.59.06:251][  0]LogInit: Using OS detected language ().
+[2026.12.31-22.59.06:251][  0]LogInit: Using OS detected locale ().
+[2026.12.31-22.59.06:251][  0]LogTextLocalizationManager: No localization for '' exists, so 'en' will be used for the language.
+[2026.12.31-22.59.06:251][  0]LogTextLocalizationManager: No localization for '' exists, so 'en' will be used for the locale.
+[2026.12.31-22.59.06:261][  0]LogAssetRegistry: ActiveMountsLoading is disabled.
+[2026.12.31-22.59.06:261][  0]LogAssetRegistry: FAssetRegistry took 0.0010 seconds to start up
+[2026.12.31-22.59.06:261][  0]LogModuleManager: InternalLoadLibrary: 'TelemetryUtils' ('/ue/Engine/Binaries/Linux/libUnrealPak-TelemetryUtils.so')
+[2026.12.31-22.59.06:262][  0]LogUObjectArray: 1011 objects as part of root set at end of initial load.
+[2026.12.31-22.59.06:262][  0]LogUObjectArray: CloseDisregardForGC: 0/0 objects in disregard for GC pool
+[2026.12.31-22.59.06:263][  0]LogPakFile: Display: ProjectDir: ../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/
+[2026.12.31-22.59.06:263][  0]LogPakFile: Display: Parsing crypto keys from a crypto key cache file
+[2026.12.31-22.59.06:264][  0]LogPakFile: Engine only spawned 2 worker threads, bumping up to 3!
+[2026.12.31-22.59.06:264][  0]LogPakFile: Display: CompressionFormats in priority order: Oodle, Zlib
+[2026.12.31-22.59.06:264][  0]LogPakFile: Display: Oodle enabled on 'NoPluginCompression' files
+[2026.12.31-22.59.06:264][  0]LogPakFile: Display: Loading response file /ue/Engine/Programs/AutomationTool/Saved/ResponseFiles/PakList_CigKofteciSimulator-Wasm.txt
+[2026.12.31-22.59.06:266][  0]LogPakFile: Display: Added 977 entries to add to pak file.
+[2026.12.31-22.59.06:266][  0]LogPakFile: Display: Collecting files to add to pak file...
+[2026.12.31-22.59.06:269][  0]LogPakFile: Display: Collected 977 files in 0.00s.
+[2026.12.31-22.59.06:269][  0]LogPakFile: Display: Creating pak /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/StagedBuilds/Wasm/CigKofteciSimulator/Content/Paks/CigKofteciSimulator-Wasm.pak.
+[2026.12.31-22.59.06:396][  0]LogPakFile: Display: Created pak file: /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/StagedBuilds/Wasm/CigKofteciSimulator/Content/Paks/CigKofteciSimulator-Wasm.pak
+[2026.12.31-22.59.06:402][  0]LogPakFile: Display: CompressionFormat 0 [Oodle] : 309 files, 14553326 -> 6155991 bytes
+[2026.12.31-22.59.06:402][  0]LogPakFile: Display: CompressionFormat 2 [None] : 668 files, 760450 -> 760450 bytes
+[2026.12.31-22.59.06:402][  0]LogPakFile: Display: Added 977 files, 7033175 bytes total
+[2026.12.31-22.59.06:402][  0]LogPakFile: Display: PrimaryIndex size: 13930 bytes
+[2026.12.31-22.59.06:402][  0]LogPakFile: Display: PathHashIndex size: 13225 bytes
+[2026.12.31-22.59.06:402][  0]LogPakFile: Display: FullDirectoryIndex size: 28453 bytes
+[2026.12.31-22.59.06:402][  0]LogPakFile: Display: Compression summary: 42.30% of original size. Compressed Size 6155991 bytes, Original Size 14553326 bytes.
+[2026.12.31-22.59.06:402][  0]LogPakFile: Display: Encryption - DISABLED
+[2026.12.31-22.59.06:402][  0]LogPakFile: Display:
+[2026.12.31-22.59.06:402][  0]LogPakFile: Display: Writer and Compression Threads exited.
+[2026.12.31-22.59.06:402][  0]LogPakFile: Display: UnrealPak executed in 0.139820 seconds
+[2026.12.31-22.59.06:431][  0]LogCore: Engine exit requested (reason: UnrealPak Exiting)
+[2026.12.31-22.59.06:431][  0]LogExit: Preparing to exit.
+[2026.12.31-22.59.06:432][  0]LogExit: Object subsystem successfully closed.
+[2026.12.31-22.59.06:432][  0]LogPakFile: Destroying PakPlatformFile
+[2026.12.31-22.59.06:433][  0]LogExit: Exiting.
+Took 0.44s to run UnrealPak, ExitCode=0
+Wasm: Shipping stage: the script-object table is written empty
+Running UnrealPak with arguments: "/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/CigKofteciSimulator.uproject" /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/CigKofteciSimulator.uproject -CreateGlobalContainer="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/StagedBuilds/Wasm/CigKofteciSimulator/Content/Paks/global.utoc" -PackageStoreManifest="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Metadata/packagestore.manifest" -CookedDirectory="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm" -Commands="/home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/IoStoreCommands.txt" -ScriptObjects="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Metadata/scriptobjects.bin" -iostorepatchpaddingalign=0 -ScriptObjectsEmpty -compressionformats=Oodle -compresslevel=4 -compressmethod=Kraken   -cryptokeys="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Metadata/Crypto.json" -compressionMinBytesSaved=1024 -compressionMinPercentSaved=5 -WriteBackMetadataToAssetRegistry=Disabled -platform=Wasm  -unattended
+Running: /ue/Engine/Binaries/Linux/UnrealPak "/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/CigKofteciSimulator.uproject" /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/CigKofteciSimulator.uproject -CreateGlobalContainer="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/StagedBuilds/Wasm/CigKofteciSimulator/Content/Paks/global.utoc" -PackageStoreManifest="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Metadata/packagestore.manifest" -CookedDirectory="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm" -Commands="/home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/IoStoreCommands.txt" -ScriptObjects="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Metadata/scriptobjects.bin" -iostorepatchpaddingalign=0 -ScriptObjectsEmpty -compressionformats=Oodle -compresslevel=4 -compressmethod=Kraken   -cryptokeys="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Metadata/Crypto.json" -compressionMinBytesSaved=1024 -compressionMinPercentSaved=5 -WriteBackMetadataToAssetRegistry=Disabled -platform=Wasm  -unattended
+LogInit: Running DelayedAutoRegister Phase StartOfEnginePreInit
+LogTrace: Initializing trace...
+LogTrace: Finished trace initialization.
+LogTrace: Display: Control listening on port 1985
+LogModuleManager: InternalLoadLibrary: 'PakFile' ('/ue/Engine/Binaries/Linux/libUnrealPak-PakFile.so')
+LogModuleManager: InternalLoadLibrary: 'RSA' ('/ue/Engine/Binaries/Linux/libUnrealPak-RSA.so')
+LogModuleManager: InternalLoadLibrary: 'SandboxFile' ('/ue/Engine/Binaries/Linux/libUnrealPak-SandboxFile.so')
+LogInit: Running DelayedAutoRegister Phase FileSystemReady
+LogInit: Running DelayedAutoRegister Phase TaskGraphSystemReady
+LogInit: Running DelayedAutoRegister Phase StatSystemReady
+LogModuleManager: InternalLoadLibrary: 'CoreUObject' ('/ue/Engine/Binaries/Linux/libUnrealPak-CoreUObject.so')
+OodleDataCompression: Display: Oodle v2.9.16 format for pak/iostore with method=Kraken, level=4=Normal
+LogInit: Session CrashGUID >====================================================
+         Session CrashGUID >   UECC-Linux-01A2CE541490757498FE85E682268199
+         Session CrashGUID >====================================================
+LogConfig: No local boot hotfix file found at: [../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/PersistentDownloadDir/HotfixForNextBoot.txt]
+LogInit: Running DelayedAutoRegister Phase IniSystemReady
+LogInit: Running DelayedAutoRegister Phase EarliestPossiblePluginsLoaded
+LogInit: ExecutableName: UnrealPak
+LogInit: Build: UE5-CL-0
+LogInit: Platform=LinuxEditor
+LogInit: MachineId=5ccdd1910c0641b2af53aac32049f007-000003e9
+LogInit: DeviceId=
+LogInit: Engine Version: 5.9.0-0+UE5
+LogInit: Compatible Engine Version: 5.9.0-0+UE5
+LogInit: Net CL: 0
+LogInit: OS: Ubuntu 26.04.1 LTS (7.0.0-1024-azure), CPU: Intel(R) Xeon(R) 6973P-C, GPU: UnknownVendor
+LogInit: CPU Model ID: 6ad1, microcode revision: ffffffff
+LogInit: Compiled (64-bit): Dec 26 2026 20:37:26
+LogInit: Architecture: x64
+LogInit: Compiled with Clang: 20.1.8 (github.com/llvm/llvm-project 87f0227cb60147a26a1eeb4fb06e3b505e9c7261)
+LogInit: Build Configuration: Development
+LogInit: Branch Name: UE5
+LogInit: Command Line: /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/CigKofteciSimulator.uproject -CreateGlobalContainer=/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/StagedBuilds/Wasm/CigKofteciSimulator/Content/Paks/global.utoc -PackageStoreManifest=/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Metadata/packagestore.manifest -CookedDirectory=/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm -Commands="/home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/IoStoreCommands.txt" -ScriptObjects=/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Metadata/scriptobjects.bin -iostorepatchpaddingalign=0 -ScriptObjectsEmpty -compressionformats=Oodle -compresslevel=4 -compressmethod=Kraken -cryptokeys=/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Metadata/Crypto.json -compressionMinBytesSaved=1024 -compressionMinPercentSaved=5 -WriteBackMetadataToAssetRegistry=Disabled -platform=Wasm -unattended -nopak
+LogInit: Base Directory: /ue/Engine/Binaries/Linux/
+LogInit: Allocator: Mimalloc
+LogInit: Installed Engine Build: 0
+LogInit: This binary is optimized with LTO: no, PGO: no, instrumented for PGO data collection: no
+LogDevObjectVersion: Number of dev versions registered: 35
+LogDevObjectVersion:   Dev-Blueprints (B0D832E4-1F89-4F0D-ACCF-7EB736FD4AA2): 10
+LogDevObjectVersion:   Dev-Build (E1C64328-A22C-4D53-A36C-8E866417BD8C): 0
+LogDevObjectVersion:   Dev-Core (375EC13C-06E4-48FB-B500-84F0262A717E): 4
+LogDevObjectVersion:   Dev-Editor (E4B068ED-F494-42E9-A231-DA0B2E46BB41): 40
+LogDevObjectVersion:   Dev-Framework (CFFC743F-43B0-4480-9391-14DF171D2073): 37
+LogDevObjectVersion:   Dev-Mobile (B02B49B5-BB20-44E9-A304-32B752E40360): 3
+LogDevObjectVersion:   Dev-Networking (A4E4105C-59A1-49B5-A7C5-40C4547EDFEE): 0
+LogDevObjectVersion:   Dev-Online (39C831C9-5AE6-47DC-9A44-9C173E1C8E7C): 0
+LogDevObjectVersion:   Dev-Physics (78F01B33-EBEA-4F98-B9B4-84EACCB95AA2): 20
+LogDevObjectVersion:   Dev-Platform (6631380F-2D4D-43E0-8009-CF276956A95A): 0
+LogDevObjectVersion:   Dev-Rendering (12F88B9F-8875-4AFC-A67C-D90C383ABD29): 49
+LogDevObjectVersion:   Dev-Sequencer (7B5AE74C-D270-4C10-A958-57980B212A5A): 13
+LogDevObjectVersion:   Dev-VR (D7296918-1DD6-4BDD-9DE2-64A83CC13884): 3
+LogDevObjectVersion:   Dev-LoadTimes (C2A15278-BFE7-4AFE-6C17-90FF531DF755): 1
+LogDevObjectVersion:   Private-Geometry (6EACA3D4-40EC-4CC1-B786-8BED09428FC5): 3
+LogDevObjectVersion:   Dev-AnimPhys (29E575DD-E0A3-4627-9D10-D276232CDCEA): 17
+LogDevObjectVersion:   Dev-Anim (AF43A65D-7FD3-4947-9873-3E8ED9C1BB05): 15
+LogDevObjectVersion:   Dev-ReflectionCapture (6B266CEC-1EC7-4B8F-A30B-E4D90942FC07): 1
+LogDevObjectVersion:   Dev-Automation (0DF73D61-A23F-47EA-B727-89E90C41499A): 1
+LogDevObjectVersion:   FortniteMain (601D1886-AC64-4F84-AA16-D3DE0DEAC7D6): 273
+LogDevObjectVersion:   FortniteValkyrie (8DBC2C5B-54A7-43E0-A768-FCBB7DA29060): 8
+LogDevObjectVersion:   FortniteSeason (5B4C06B7-2463-4AF8-805B-BF70CDF5D0DD): 15
+LogDevObjectVersion:   FortniteRelease (E7086368-6B23-4C58-8439-1B7016265E91): 21
+LogDevObjectVersion:   Dev-Enterprise (9DFFBCD6-494F-0158-E221-12823C92A888): 11
+LogDevObjectVersion:   Dev-Niagara (F2AED0AC-9AFE-416F-8664-AA7FFA26D6FC): 1
+LogDevObjectVersion:   Dev-Destruction (174F1F0B-B4C6-45A5-B13F-2EE8D0FB917D): 10
+LogDevObjectVersion:   Dev-Physics-Ext (35F94A83-E258-406C-A318-09F59610247C): 41
+LogDevObjectVersion:   Dev-PhysicsMaterial-Chaos (B68FC16E-8B1B-42E2-B453-215C058844FE): 1
+LogDevObjectVersion:   Dev-CineCamera (B2E18506-4273-CFC2-A54E-F4BB758BBA07): 1
+LogDevObjectVersion:   Dev-VirtualProduction (64F58936-FD1B-42BA-BA96-7289D5D0FA4E): 1
+LogDevObjectVersion:   UE5-Main (697DD581-E64F-41AB-AA4A-51ECBEB7B628): 127
+LogDevObjectVersion:   UE5-Release (D89B5E42-24BD-4D46-8412-ACA8DF641779): 68
+LogDevObjectVersion:   UE5-SpecialProject (59DA5D52-1232-4948-B878-597870B8E98B): 9
+LogDevObjectVersion:   Dev-MediaFramework (6F0ED827-A609-4895-9C91-998D90180EA4): 2
+LogDevObjectVersion:   Dev-NaniteResearch (30D58BE3-95EA-4282-A6E3-B159D8EBB06A): 1
+LogInit: Presizing for max 100000 objects, including 0 objects not considered by GC.
+LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: false, Async Post Load: false, Multithreaded: false
+LogInit: Object subsystem initialized
+LogConfig: Applying CVar settings from Section [Startup] File [../../../Engine/Config/ConsoleVariables.ini]
+LogConfig: CVar [[p.chaos.AllowCreatePhysxBodies:1]] deferred - dummy variable created
+LogConfig: CVar [[fx.SkipVectorVMBackendOptimizations:1]] deferred - dummy variable created
+LogConfig: Applying CVar settings from Section [Startup_Linux] File [../../../Engine/Config/ConsoleVariables.ini]
+LogConfig: Applying CVar settings from Section [ConsoleVariables] File [Engine]
+[2026.12.31-22.59.06:557][  0]LogConfig: Set CVar [[g.TimeoutForBlockOnRenderFence:60000]]
+[2026.12.31-22.59.06:557][  0]LogConfig: Set CVar [[memory.MemoryPressureCriticalThresholdPercent:10]]
+[2026.12.31-22.59.06:557][  0]LogInit: Unix hardware info:
+[2026.12.31-22.59.06:557][  0]LogInit:  - we are the first instance of this executable
+[2026.12.31-22.59.06:557][  0]LogInit:  - this process' id (pid) is 16166, parent process' id (ppid) is 15431
+[2026.12.31-22.59.06:557][  0]LogInit:  - we are not running under debugger
+[2026.12.31-22.59.06:557][  0]LogInit:  - machine network name is 'runnervmee2he'
+[2026.12.31-22.59.06:557][  0]LogInit:  - user name is 'runner' (runner)
+[2026.12.31-22.59.06:557][  0]LogInit:  - we're logged in locally
+[2026.12.31-22.59.06:557][  0]LogInit:  - we're running with rendering
+[2026.12.31-22.59.06:557][  0]LogInit:  - CPU: GenuineIntel 'Intel(R) Xeon(R) 6973P-C' (signature: 0xA06D1)
+[2026.12.31-22.59.06:557][  0]LogInit:  - Number of physical cores available for the process: 2
+[2026.12.31-22.59.06:557][  0]LogInit:  - Number of logical cores available for the process: 4
+[2026.12.31-22.59.06:557][  0]LogInit:  - GPU Brand Info: UnknownVendor
+[2026.12.31-22.59.06:557][  0]LogInit:  - Memory allocator used: Mimalloc
+[2026.12.31-22.59.06:557][  0]LogInit:  - This is an internal build.
+[2026.12.31-22.59.06:557][  0]LogCore: Skipped benchmarking clocks because the engine is running in a standalone program mode - CLOCK_MONOTONIC will be used.
+[2026.12.31-22.59.06:557][  0]LogInit: Unix-specific commandline switches:
+[2026.12.31-22.59.06:557][  0]LogInit:  -ansimalloc - use malloc()/free() from libc (useful for tools like valgrind and electric fence)
+[2026.12.31-22.59.06:557][  0]LogInit:  -jemalloc - use jemalloc for all memory allocation
+[2026.12.31-22.59.06:557][  0]LogInit:  -binnedmalloc - use binned malloc  for all memory allocation
+[2026.12.31-22.59.06:557][  0]LogInit:  -filemapcachesize=NUMBER - set the size for case-sensitive file mapping cache
+[2026.12.31-22.59.06:557][  0]LogInit:  -useksm - uses kernel same-page mapping (KSM) for mapped memory (OFF)
+[2026.12.31-22.59.06:557][  0]LogInit:  -ksmmergeall - marks all mmap'd memory pages suitable for KSM (OFF)
+[2026.12.31-22.59.06:557][  0]LogInit:  -preloadmodulesymbols - Loads the main module symbols file into memory (OFF)
+[2026.12.31-22.59.06:557][  0]LogInit:  -sigdfl=SIGNAL - Allows a specific signal to be set to its default handler rather then ignoring the signal
+[2026.12.31-22.59.06:557][  0]LogInit:  -crashhandlerstacksize - Allows setting crash handler stack sizes (204800)
+[2026.12.31-22.59.06:557][  0]LogInit:  -noexclusivelockonwrite - disables marking files created by the engine as exclusive locked while the engine has them opened
+[2026.12.31-22.59.06:557][  0]LogInit:  -httpproxy=ADDRESS:PORT - redirects HTTP requests to a proxy (only supported if compiled with libcurl)
+[2026.12.31-22.59.06:557][  0]LogInit:  -reuseconn - allow libcurl to reuse HTTP connections (only matters if compiled with libcurl)
+[2026.12.31-22.59.06:557][  0]LogInit:  -virtmemkb=NUMBER - sets process virtual memory (address space) limit (overrides VirtualMemoryLimitInKB value from .ini)
+[2026.12.31-22.59.06:557][  0]LogInit:  -allowsyscallfilterfile=PATH_TO_FILE - sets up a system call filter allow list. any invalid syscall in this list *will* cause a crash
+[2026.12.31-22.59.06:557][  0]LogInit:  - Physical RAM available (not considering process quota): 16 GB (15982 MB, 16365588 KB, 16758362112 bytes)
+[2026.12.31-22.59.06:557][  0]LogInit:  - VirtualMemoryAllocator pools will grow at scale 1
+[2026.12.31-22.59.06:557][  0]LogInit:  - MemoryRangeDecommit() will be a no-op (re-run with -vmapoolevict to change)
+[2026.12.31-22.59.06:557][  0]LogInit:  - PageSize 4096
+[2026.12.31-22.59.06:557][  0]LogInit:  - BinnedPageSize 65536
+[2026.12.31-22.59.06:557][  0]LogInit: Using OS detected language ().
+[2026.12.31-22.59.06:557][  0]LogInit: Using OS detected locale ().
+[2026.12.31-22.59.06:557][  0]LogTextLocalizationManager: No localization for '' exists, so 'en' will be used for the language.
+[2026.12.31-22.59.06:557][  0]LogTextLocalizationManager: No localization for '' exists, so 'en' will be used for the locale.
+[2026.12.31-22.59.06:558][  0]LogInit: Using OS detected language ().
+[2026.12.31-22.59.06:558][  0]LogInit: Using OS detected locale ().
+[2026.12.31-22.59.06:558][  0]LogTextLocalizationManager: No localization for '' exists, so 'en' will be used for the language.
+[2026.12.31-22.59.06:558][  0]LogTextLocalizationManager: No localization for '' exists, so 'en' will be used for the locale.
+[2026.12.31-22.59.06:565][  0]LogAssetRegistry: ActiveMountsLoading is disabled.
+[2026.12.31-22.59.06:565][  0]LogAssetRegistry: FAssetRegistry took 0.0001 seconds to start up
+[2026.12.31-22.59.06:565][  0]LogModuleManager: InternalLoadLibrary: 'TelemetryUtils' ('/ue/Engine/Binaries/Linux/libUnrealPak-TelemetryUtils.so')
+[2026.12.31-22.59.06:566][  0]LogUObjectArray: 1011 objects as part of root set at end of initial load.
+[2026.12.31-22.59.06:566][  0]LogUObjectArray: CloseDisregardForGC: 0/0 objects in disregard for GC pool
+[2026.12.31-22.59.06:566][  0]LogPakFile: Display: ProjectDir: ../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/
+[2026.12.31-22.59.06:567][  0]LogIoStore: Display: ==================== IoStore Utils ====================
+[2026.12.31-22.59.06:567][  0]LogIoStore: Display: Parsing crypto keys from a crypto key cache file '/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Metadata/Crypto.json'
+[2026.12.31-22.59.06:567][  0]LogIoStore: Display: Container signing - DISABLED
+[2026.12.31-22.59.06:567][  0]LogIoStore: Display: Directory index - ENABLED
+[2026.12.31-22.59.06:567][  0]LogIoStore: Display: Using compression format 'Oodle'
+[2026.12.31-22.59.06:583][  0]LogConfig: Display: Read in platform Wasm ini files took 0.02 seconds
+[2026.12.31-22.59.06:583][  0]LogIoStore: Display: Using memory mapping alignment '16384'
+[2026.12.31-22.59.06:583][  0]LogIoStore: Display: Using compression block size '65536'
+[2026.12.31-22.59.06:583][  0]LogIoStore: Display: Using compression block alignment '0'
+[2026.12.31-22.59.06:583][  0]LogIoStore: Display: Using compression min bytes saved '1024'
+[2026.12.31-22.59.06:583][  0]LogIoStore: Display: Using compression min percent saved '5'
+[2026.12.31-22.59.06:583][  0]LogIoStore: Display: Using max partition size '0'
+[2026.12.31-22.59.06:583][  0]LogIoStore: Display: Not using DDC for compression
+[2026.12.31-22.59.06:583][  0]LogIoStore: Display: Container metadata disabled
+[2026.12.31-22.59.06:583][  0]LogIoStore: Display: Using command list file: '/home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/IoStoreCommands.txt'
+[2026.12.31-22.59.06:588][  0]LogIoStore: Display: Selected Oodle level 4 (Normal) from command line for shaders
+[2026.12.31-22.59.06:588][  0]LogIoStore: Display: Fetched 1434 oplog items from Manifest in 0.00 seconds
+[2026.12.31-22.59.06:591][  0]LogIoStore: Display: Parsed 1434 oplog items 0.00 seconds, 1839 chunks
+[2026.12.31-22.59.06:593][  0]LogIoStore: Display: Using input asset registry: /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Metadata/DevelopmentAssetRegistry.bin
+[2026.12.31-22.59.06:600][  0]LogIoStore: Display: Loaded 406 chunk hashes from AssetRegistry in 0.01 seconds, 406 hashes updated in 0.00 seconds
+[2026.12.31-22.59.06:601][  0]LogIoStore: Display: Searching for cooked assets in folder '/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm'
+[2026.12.31-22.59.06:615][  0]LogIoStore: Display: Found '3276' files
+[2026.12.31-22.59.06:621][  0]LogIoStore: Display: Creating container targets...
+[2026.12.31-22.59.06:684][  0]LogIoStore: Display: Parsing packages...
+[2026.12.31-22.59.06:685][  0]LogIoStore: Display: Reading package assets...
+[2026.12.31-22.59.06:688][  0]LogIoStore: Display: Reading 1000/1433: '/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/Engine/Content/EngineFonts/RobotoDistanceField.uasset'
+[2026.12.31-22.59.06:689][  0]LogIoStore: Display: Packages read 1,433 files in 0.00 seconds, 2,358,573 total bytes, 504,034,609 bytes per second
+[2026.12.31-22.59.06:702][  0]LogIoStore: Display: Processing shader libraries, compressing with Oodle Mermaid, level 4 (Normal)
+[2026.12.31-22.59.06:703][  0]LogIoStore: Display: Shader library chunk override is disabled
+[2026.12.31-22.59.06:706][  0]LogShaderLibrary: Display: Created IoStoreShaderArchive header: shaders grouped in 81 groups (43 of them didn't need new indices), average uncompressed size 24967 bytes, min 518 bytes, max 621756 bytes (r.ShaderCodeLibrary.MaxShaderGroupSize=1048576)
+[2026.12.31-22.59.06:721][  0]LogIoStore: Display: CigKofteciSimulator-SF_WEBGPU_ES3_1(SP_WEBGPU_ES3_1): Recompressed 245 shaders as 81 groups. Library size changed from 713 KB (2.77 : 1 ratio) to 419 KB (4.70 : 1 ratio), 58.83% of previous.
+[2026.12.31-22.59.06:721][  0]LogIoStore: Display: Save IoStoreShaderCodeArchive 'CigKofteciSimulator-SF_WEBGPU_ES3_1-SP_WEBGPU_ES3_1' with ChunkId '3fb6d206c63fab8000000008' into container 'CigKofteciSimulator-Wasm' for target file '/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Content/ShaderArchive-CigKofteciSimulator-SF_WEBGPU_ES3_1-SP_WEBGPU_ES3_1.ushaderbytecode'
+[2026.12.31-22.59.06:726][  0]LogShaderLibrary: Display: Created IoStoreShaderArchive header: shaders grouped in 140 groups (70 of them didn't need new indices), average uncompressed size 101460 bytes, min 256 bytes, max 935198 bytes (r.ShaderCodeLibrary.MaxShaderGroupSize=1048576)
+[2026.12.31-22.59.06:782][  0]LogIoStore: Display: Global-SF_WEBGPU_ES3_1(SP_WEBGPU_ES3_1): Recompressed 1440 shaders as 140 groups. Library size changed from 4117 KB (3.37 : 1 ratio) to 1435 KB (9.66 : 1 ratio), 34.86% of previous.
+[2026.12.31-22.59.06:782][  0]LogIoStore: Display: Save IoStoreShaderCodeArchive 'Global-SF_WEBGPU_ES3_1-SP_WEBGPU_ES3_1' with ChunkId '0648868bbf9a0b1f00000008' into container 'CigKofteciSimulator-Wasm' for target file '/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Wasm/CigKofteciSimulator/Content/ShaderArchive-Global-SF_WEBGPU_ES3_1-SP_WEBGPU_ES3_1.ushaderbytecode'
+[2026.12.31-22.59.06:784][  0]LogIoStore: Display: Shaders processed in 0.08 seconds
+[2026.12.31-22.59.06:785][  0]LogIoStore: Display: Initialized WriteRequestManager with MaxConcurrentSourceReads=4 (4 cores), MaxSourceBufferMemory=3072MiB
+[2026.12.31-22.59.06:788][  0]LogIoStore: Display: Processing redirects...
+[2026.12.31-22.59.06:788][  0]LogIoStore: Display: Creating disk layout...
+[2026.12.31-22.59.06:791][  0]LogIoStore: Display: Ordered 1433 packages using fallback bundle order
+[2026.12.31-22.59.06:791][  0]LogIoStore: Display: script objects: chunk written empty (-ScriptObjectsEmpty); 0 objects were checked against imports
+[2026.12.31-22.59.06:918][  0]LogIoStore: Display: Disabled WriteRequestManager memory throttling, MaxConcurrentSourceReads=4 (4 cores)
+[2026.12.31-22.59.06:918][  0]LogIoStore: Display: Writing container(s)...
+[2026.12.31-22.59.08:923][  0]LogIoStore: Display: Writing chunks 1176/2064... [988 compressed] [3147 compression tasks] [Scheduled: 631 MiB] [Physical: 1190 MiB, Virtual: 5985 MiB]
+[2026.12.31-22.59.10:925][  0]LogIoStore: Display: Writing chunks 1777/2064... [1553 compressed] [1278 compression tasks] [Scheduled: 292 MiB] [Physical: 1204 MiB, Virtual: 5865 MiB]
+[2026.12.31-22.59.11:948][  0]LogIoStore: Display: Writing and compressing took 5.03 seconds, writes to disk took 0.12 seconds for 232,166,480 bytes @ 1,863,246,529 bytes per second.
+[2026.12.31-22.59.11:948][  0]LogIoStore: Display: CigKofteciSimulator-Wasm: Found perfect hashmap for 2063 items.
+[2026.12.31-22.59.11:948][  0]LogIoStore: Display: global: Found perfect hashmap for 1 items.
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: Finalize took 0.0 seconds for 2 writers to write 364,220 bytes, 90,049,796 bytes per second
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: Writing tocs... [Physical: 1178 MiB, Virtual: 5737 MiB]
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: 406 / 2,064 hashes were loaded from the hash database, by type:
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:     BulkData                   406
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: 1,839 / 2,064 chunks attempted to compress, by type:
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:     ExportBundleData           1,433 / 1,433
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:     BulkData                   406 / 406
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:     ScriptObjects              0 / 1
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:     ContainerHeader            0 / 1
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:     ShaderCodeLibrary          0 / 2
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:     ShaderCode                 0 / 221
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: Source bytes read:
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:     Zen:                                  0
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:     Loose File:               1,327,513,014
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:         ExportBundleData        851,905,520 bytes over 2,866 reads
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:         BulkData                475,607,494 bytes over 406 reads
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:     Memory:                       3,898,604
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:         ShaderCodeLibrary            99,176 bytes over 4 reads
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:         ShaderCode                3,799,428 bytes over 442 reads
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: Calculating stats...
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: Container Summary
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: ==================
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:                      Container      Flags      Chunk(s) #       TOC (KiB)       Raw Size (MiB)           Size (MiB)
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: -------------------------------------------------------------------------------------------------------------------
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:                         global  -/-/-/-/-               1            0.20                 0.00                 0.00 -
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:       CigKofteciSimulator-Wasm  C/-/-/I/-            2063          355.48               862.92               221.41 (74.34% Oodle)
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: -------------------------------------------------------------------------------------------------------------------
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:                          Total                       2064          355.68               862.92               221.41
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: ** Flags: (C)ompressed / (E)ncrypted / (S)igned) / (I)ndexed) / (O)nDemand **
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: Compression block padding:     0.00 MiB
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: Container Directory Index
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: ==========================
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:                      Container      Size (KiB)
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: ----------------------------------------------
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:                         global            0.00
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:       CigKofteciSimulator-Wasm           79.66
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: Container Patch Report
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: ========================
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:                      Container          Total #       Modified #          Added #   Modified (MiB)      Added (MiB)
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: -------------------------------------------------------------------------------------------------------------------
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:                         global                1                0                0             0.00             0.00
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:       CigKofteciSimulator-Wasm             2063                0             2063             0.00           221.41
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: -------------------------------------------------------------------------------------------------------------------
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: PackageStore
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: =============
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:                      Container      Size (KiB)      Packages #     Localized #
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display: ------------------------------------------------------------------------------
+[2026.12.31-22.59.11:952][  0]LogIoStore: Display:       CigKofteciSimulator-Wasm              49            1433               0
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display: ------------------------------------------------------------------------------
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display:                          Total              49            1433               0
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display:
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display:
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display: Input:      1433 Packages
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display: Input:    406.22 MiB UExp
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display: Input:      2.25 MiB UAsset
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display: Input:    453.57 MiB UBulk
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display: Input:      1.40 MiB for 140 Global shaders
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display: Input:     73.24 KiB for 31 Shared shaders
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display: Input:         0   B for 0 Unique shaders
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display: Input:    346.54 KiB for 50 Inline shaders
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display:
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display: Output:    10780 Name map entries
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display: Output:     3291 Imported package entries
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display: Output:      521 Packages without imports
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display: Output:        0 Public runtime script objects
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display: Output:     1.21 MiB HeaderData
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display: Output:        8   B InitialLoadData
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display:
+[2026.12.31-22.59.11:953][  0]LogIoStore: Display: Success
+[2026.12.31-22.59.11:959][  0]LogPakFile: Display: UnrealPak executed in 5.393242 seconds
+[2026.12.31-22.59.11:960][  0]LogCore: Engine exit requested (reason: UnrealPak Exiting)
+[2026.12.31-22.59.11:960][  0]LogExit: Preparing to exit.
+[2026.12.31-22.59.11:961][  0]LogExit: Object subsystem successfully closed.
+[2026.12.31-22.59.11:962][  0]LogPakFile: Destroying PakPlatformFile
+[2026.12.31-22.59.11:962][  0]LogExit: Exiting.
+Took 6.70s to run UnrealPak, ExitCode=0
+DumpManifest: /home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/FinalCopyWasm_UFSFiles.txt, NumItems: 4252
+DumpManifest: /home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/FinalCopyWasm_NonUFSFiles.txt, NumItems: 23
+DumpManifest: /home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/FinalCopyWasm_NonUFSFilesDebug.txt, NumItems: 3
+Copying NonUFSFiles to staging directory: /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/StagedBuilds/Wasm
+Wasm: container layout recorded in CigKofteciSimulator/Content/Paks/WasmPakLayout.json: late text pak none, tier containers , cold shader containers 
+Stage command time: 8.11 s
+********** STAGE COMMAND COMPLETED **********
+********** PACKAGE COMMAND STARTED **********
+Wasm: UECommandLine.txt (1 arguments) is served with the page: every visitor can read it
+Wasm: 2 debug files moved to /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/StagedBuilds/Wasm-Debug (never deployed)
+Wasm: debug files archived to /tmp/cikti/Wasm-Debug
+Wasm: launchers Play_CigKofteciSimulator.bat and play-cigkoftecisimulator.sh (with serve.py) written to /tmp/cikti
+Wasm: wasm-tiers.json: forward tier only
+Wasm: wasm-manifest.json lists 7 files
+Wasm: Brotli (q11/24) siblings for 17 files, 79.0 MB to 15.7 MB, 175 s
+Wasm: wasm-cache.json lists 9 files
+Wasm: serve the staged folder with Engine/Platforms/Wasm/Build/Tools/web/serve.py (COOP/COEP) and open index.html
+Package command time: 175.24 s
+********** PACKAGE COMMAND COMPLETED **********
+********** ARCHIVE COMMAND STARTED **********
+Archiving to /tmp/cikti
+Wasm: -archive: 0 files of an earlier archive deleted from /tmp/cikti/Wasm
+Archive command time: 1.55 s
+********** ARCHIVE COMMAND COMPLETED **********
+BuildCookRun time: 216.36 s
+BUILD SUCCESSFUL
+AutomationTool executed for 0h 3m 40s
+AutomationTool exiting with ExitCode=0 (Success)

@@ -1,0 +1,253 @@
+::group::Bağlanmış motor önbellekten açılıyor
+22:18:33
+-rw-r--r-- 1 runner runner 1027157820 Dec 27 07:55 /tmp/birlesik.tar.zst
+::endgroup::
+::group::ShaderCompileWorker
+22:18:51
+
+real	0m25.594s
+user	0m16.683s
+sys	0m3.340s
+derlenen: 0 | bağlanan: 0
+
+Result: Succeeded
+Trace written to file /ue/Engine/Programs/UnrealBuildTool/Trace.uba with size 6.4kb
+::endgroup::
+::group::UnrealPak
+22:19:16
+
+real	0m18.446s
+user	0m9.915s
+sys	0m2.082s
+derlenen: 0 | bağlanan: 0
+
+Result: Succeeded
+Trace written to file /ue/Engine/Programs/UnrealBuildTool/Trace.uba with size 5.9kb
+::endgroup::
+::group::Parçalarda kalmamış motor modülleri
+22:19:35
+yeniden derlenecek motor eylemi: 1
+Linux/x64/UnrealEditor/Development/UnrealEd/SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.h.gch
+::endgroup::
+::group::Editör ve oyun modülleri
+22:19:57
+Total time in Unreal Build Accelerator local executor: 56.35 seconds
+Using Unreal Build Accelerator local executor to run 39 action(s)
+derlenen: 33 | bağlanan: 3
+Total time in Unreal Build Accelerator local executor: 56.35 seconds
+Output binary: /ue/Engine/Binaries/Linux/UnrealEditor
+
+Result: Succeeded
+Trace written to file /ue/Engine/Programs/UnrealBuildTool/Trace.uba with size 16.8kb
+yeniden derlenecek motor eylemi: 1
+Linux/x64/UnrealEditor/Development/UnrealEd/SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.h.gch
+::endgroup::
+motor .so sayısı: 662
+-rwxr-xr-x 1 runner runner 948096 Dec 27 07:53 /ue/Engine/Binaries/Linux/UnrealEditor
+-rwxr-xr-x 1 runner runner 948096 Dec 27 07:53 /ue/Engine/Binaries/Linux/UnrealEditor-Cmd
+-rw-r--r-- 1 runner runner     11 Dec 27 07:53 /ue/Engine/Binaries/Linux/UnrealEditor-Cmd.debug
+-rw-r--r-- 1 runner runner 193504 Dec 27 07:53 /ue/Engine/Binaries/Linux/UnrealEditor-Cmd.sym
+-rw-r--r-- 1 runner runner     11 Dec 27 07:53 /ue/Engine/Binaries/Linux/UnrealEditor.debug
+-rw-r--r-- 1 runner runner  27284 Dec 27 07:54 /ue/Engine/Binaries/Linux/UnrealEditor.modules
+-rw-r--r-- 1 runner runner 193504 Dec 27 07:53 /ue/Engine/Binaries/Linux/UnrealEditor.sym
+-rw-r--r-- 1 runner runner 436585 Dec 27 07:54 /ue/Engine/Binaries/Linux/UnrealEditor.uclasses
+-rw-r--r-- 1 runner runner    230 Dec 27 07:54 /ue/Engine/Binaries/Linux/UnrealEditor.version
+/dev/root       145G   73G   73G  50% /
+22:21:05
+22:52:19
+çıkış kodu: 0
+LogKofteImport: Display: Dokular: 388 dosya
+LogKofteImport: Display: Modeller: 422 dosya, 1048117 üçgen, malzeme bölümü 2318 -> 982
+LogKofteImport: Display: Bölge parçaları: 947 eşya -> 398 model, 1594657 üçgen
+LogKofteImport: Display: Karakterler: 11 kişi + oyuncu + kedi, 55 animasyon
+LogKofteImport: Display: Sesler: 97
+LogKofteImport: Display: Blueprint: 7 sınıf
+LogKofteImport: Display: Harita: /Game/Kofte/Maps/Mahalle
+LogKofteImport: Display: Kökler: 1075 varlık pakete girer; adıyla istenmeyen 419 varlık yalnızca bir başkası kullanıyorsa girer: S_BottleClink S_CrossingBell S_Eat2 S_KnifeChop1 S_KnifeChop2 S_KnifeChop3 S_VendingBuy M_Asphalt M_Bark M_Birlesik M_Birlesik_Iki M_CarPaint M_Cat_Fur M_Ceramic M_Chrome M_Concrete M_Copper M_Cust_Athlete_Body M_Cust_Athlete_Face M_Cust_Athlete_Hair M_Cust_Grandma_Body M_Cust_Grandma_Face M_Cust_Grandma_Hair M_Cust_Grandpa_Body M_Cust_Grandpa_Face M_Cust_Grandpa_Hair M_Cust_Mother_Body M_Cust_Mother_Face M_Cust_Mother_Hair M_Cust_Musician_Body M_Cust_Musician_Face M_Cust_Musician_Hair M_Cust_OfficeMan_Body M_Cust_OfficeMan_Face M_Cust_OfficeMan_Hair M_Cust_OfficeWoman_Body M_Cust_OfficeWoman_Face M_Cust_OfficeWoman_Hair M_Cust_Rider_Body M_Cust_Rider_Face M_Cust_Rider_Hair M_Cust_StudentBoy_Body M_Cust_StudentBoy_Face M_Cust_StudentBoy_Hair M_Cust_StudentGirl_Body M_Cust_StudentGirl_Face M_Cust_StudentGirl_Hair M_Cust_TouristTR_Body M_Cust_TouristTR_Face M_Cust_TouristTR_Hair M_Emissive M_Fabric M_FacadeTile M_Food M_FoodWet M_Gold M_Grass M_Gravel M_Hedge M_Kilim M_LeavesGreen M_LeavesSakura M_LemonSkin M_Lettuce M_MetalBrushed M_MetalCorrugated M_MetalPainted M_Paper M_PaperGlow M_Parsley M_Pickle M_Plaster M_Plastic M_Player_Body M_Player_Face M_Player_Hair M_Player_Outfit M_RoadPaint M_RoofTile M_Sidewalk M_Siding M_SignsProps M_SignsPropsGlow M_SignsShop M_SignsShopCloth M_SignsShopGlow M_SignsStreet M_SignsStreetGlow M_Soil M_StonePaving M_Tea M_TileFloor M_TileIznik M_TileWhite M_Trim M_Water M_WindowGlow M_WoodCounter M_WoodDark M_WoodWarm MPC_Kofte SM_Ambulans SM_BackCounter SM_BackdropA SM_BackdropAda SM_BackdropB SM_BackdropC SM_BackdropDalgakiran SM_BarfiksUclu SM_BenchOutdoor SM_BenzinKanopi SM_BenzinMarket SM_BenzinPano SM_BenzinPompa SM_BikeCity SM_BikeRack SM_BikeSport SM_BldApartment SM_BldBakery SM_BldClinic SM_BldElectronics SM_BldFlower SM_BldHouseA1 SM_BldHouseA2 SM_BldHouseB1 SM_BldHouseB2 SM_BldHouseC SM_BldIzakaya SM_BldLaundry SM_BldMachiya1 SM_BldMachiya2 SM_BldMaison SM_BldMarket SM_BldRamen SM_BldStation SM_BldStationSahil SM_BlockWall SM_Bollard SM_Broom SM_BusStop SM_CamiAna SM_CamiAvlu SM_CankurtaranKulesi SM_CarsiBakkal SM_CarsiBerber SM_CarsiEczane SM_CarsiKafe SM_CarsiMuzik SM_CarsiRestoran SM_CashTray SM_CatenaryPole SM_ChiliString SM_Counter SM_CuttingBoard SM_DenizKabuklari SM_DishRack SM_DurumOpen SM_EdgeBarrier SM_FoxStatue SM_GarbageNet SM_GizliKapi SM_GloveBox SM_Guardrail SM_Hastane SM_HastaneTabela SM_Havlu SM_Iskele SM_IskeleFeneri SM_KafeMasa SM_Kameriye SM_KayikA SM_KayikB SM_KeiCar SM_KeiVan SM_KneadingTray SM_KnifeChef SM_KofteSpread SM_KumKalesi SM_LaundryPole SM_LavashFlat SM_Mailbox SM_ManholeCover SM_MeydanCesme SM_Minare SM_NazarBead SM_NoticeBoard SM_Okul SM_OkulBayrak SM_OkulKapi SM_Palmiye SM_ParkBay SM_ParkingMeter SM_ParkingSign SM_PetalsGround SM_PlanterBoxA SM_PlanterBoxB SM_RoadSign30 SM_RoadSignCrosswalk SM_SaatKulesi SM_SahilTak SM_Sandbox SM_SandwichBoardA SM_SandwichBoardB SM_Scooter SM_SemsiyeA SM_SemsiyeB SM_SemsiyeC SM_Shelf SM_ShopBuilding SM_ShopGlassLeft SM_ShopGlassRight SM_ShopSignMain SM_ShrineSmall SM_Spatula SM_SpiceJars SM_SpringRider SM_StationGate SM_StoneLantern SM_StopSign SM_TeaPotDouble SM_TirmanmaCubugu SM_Tongs SM_ToriiSmall SM_TrafficCone SM_TrafficMirror SM_TrashBins SM_VendingMachineB SM_VendingMachineC SM_Vitrine SM_WheelStop T_Asphalt_BC T_Asphalt_N T_Asphalt_ORM T_Bark_BC T_Bark_N T_Bark_ORM T_CigKofte_BC T_CigKofte_N T_CigKofte_ORM T_CloudPanorama T_Concrete_BC T_Concrete_N T_Concrete_ORM T_Cust_Athlete_Body_BC T_Cust_Athlete_Body_N T_Cust_Athlete_Body_ORM T_Cust_Athlete_Hair_BC T_Cust_Athlete_Iris_BC T_Cust_Grandma_Body_BC T_Cust_Grandma_Body_N T_Cust_Grandma_Body_ORM T_Cust_Grandma_Hair_BC T_Cust_Grandma_Iris_BC T_Cust_Grandpa_Body_BC T_Cust_Grandpa_Body_N T_Cust_Grandpa_Body_ORM T_Cust_Grandpa_Hair_BC T_Cust_Grandpa_Iris_BC T_Cust_Mother_Body_BC T_Cust_Mother_Body_N T_Cust_Mother_Body_ORM T_Cust_Mother_Hair_BC T_Cust_Mother_Iris_BC T_Cust_Musician_Body_BC T_Cust_Musician_Body_N T_Cust_Musician_Body_ORM T_Cust_Musician_Hair_BC T_Cust_Musician_Iris_BC T_Cust_OfficeMan_Body_BC T_Cust_OfficeMan_Body_N T_Cust_OfficeMan_Body_ORM T_Cust_OfficeMan_Hair_BC T_Cust_OfficeMan_Iris_BC T_Cust_OfficeWoman_Body_BC T_Cust_OfficeWoman_Body_N T_Cust_OfficeWoman_Body_ORM T_Cust_OfficeWoman_Hair_BC T_Cust_OfficeWoman_Iris_BC T_Cust_Rider_Body_BC T_Cust_Rider_Body_N T_Cust_Rider_Body_ORM T_Cust_Rider_Hair_BC T_Cust_Rider_Iris_BC T_Cust_StudentBoy_Body_BC T_Cust_StudentBoy_Body_N T_Cust_StudentBoy_Body_ORM T_Cust_StudentBoy_Hair_BC T_Cust_StudentBoy_Iris_BC T_Cust_StudentGirl_Body_BC T_Cust_StudentGirl_Body_N T_Cust_StudentGirl_Body_ORM T_Cust_StudentGirl_Hair_BC T_Cust_StudentGirl_Iris_BC T_Cust_TouristTR_Body_BC T_Cust_TouristTR_Body_N T_Cust_TouristTR_Body_ORM T_Cust_TouristTR_Hair_BC T_Cust_TouristTR_Iris_BC T_CustHair_N T_CustHair_ORM T_Fabric_BC T_Fabric_N T_Fabric_ORM T_FacadeTile_BC T_FacadeTile_N T_FacadeTile_ORM T_Grass_BC T_Grass_N T_Grass_ORM T_Gravel_BC T_Gravel_N T_Gravel_ORM T_Hdri T_Kilim_BC T_Kilim_N T_Kilim_ORM T_Lavash_BC T_Lavash_N T_Lavash_ORM T_LeavesGreen_BC T_LeavesGreen_N T_LeavesGreen_ORM T_LeavesSakura_BC T_LeavesSakura_N T_LeavesSakura_ORM T_LemonSkin_BC T_LemonSkin_N T_LemonSkin_ORM T_Lettuce_BC T_Lettuce_N T_Lettuce_ORM T_MetalBrushed_BC T_MetalBrushed_N T_MetalBrushed_ORM T_MetalCorrugated_BC T_MetalCorrugated_N T_MetalCorrugated_ORM T_MetalPainted_BC T_MetalPainted_N T_MetalPainted_ORM T_Paper_BC T_Paper_N T_Paper_ORM T_Parsley_BC T_Parsley_N T_Parsley_ORM T_Pickle_BC T_Pickle_N T_Pickle_ORM T_Plaster_BC T_Plaster_N T_Plaster_ORM T_Player_Body_BC T_Player_Body_N T_Player_Body_ORM T_Player_Hair_BC T_Player_Hair_N T_Player_Hair_ORM T_Player_Iris_BC T_Player_Outfit_BC T_Player_Outfit_N T_Player_Outfit_ORM T_RoadPaint_BC T_RoadPaint_N T_RoadPaint_ORM T_RoofTile_BC T_RoofTile_N T_RoofTile_ORM T_Sidewalk_BC T_Sidewalk_N T_Sidewalk_ORM T_Siding_BC T_Siding_N T_Siding_ORM T_SignsProps_BC T_SignsProps_N T_SignsProps_ORM T_SignsShop_BC T_SignsShop_ORM T_SignsStreet_BC T_SignsStreet_N T_SignsStr
+LogKofteImport: Display: KOFTE AKTARIM: 1509 varlık kaydedildi, 0 hata, 1866 sn
+--- hatalar ve uyarılar (ilk 60 farklı satır)
+      1 LogModuleManager: InternalLoadLibrary: 'SignalProcessing' ('/ue/Engine/Binaries/Linux/libUnrealEditor-SignalProcessing.so')
+      1 LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_UIError.S_UIError: Duration=0.35 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=28 bytes, Chunk1=2365 bytes, ChunkN=0)
+      1 LogTemp: Warning: KofteImport: M_SignsShopCloth dokusu yok: T_SignsShop_N
+      1 LogTemp: Warning: KofteImport: M_SignsShop dokusu yok: T_SignsShop_N
+      1 LogInit: Display: LogTemp: Warning: KofteImport: M_SignsShopCloth dokusu yok: T_SignsShop_N
+      1 LogInit: Display: LogTemp: Warning: KofteImport: M_SignsShop dokusu yok: T_SignsShop_N
+      1 LogInit: Display: FBXImport: Warning: SM_TrainCar has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+      1 LogInit: Display: FBXImport: Warning: SM_SpringRider has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+      1 LogInit: Display: FBXImport: Warning: SM_SpringRider has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+      1 LogInit: Display: FBXImport: Warning: SM_SandwichBoardB has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+      1 LogInit: Display: FBXImport: Warning: SM_SandwichBoardB has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+      1 LogInit: Display: FBXImport: Warning: SM_RadioOld has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+      1 LogInit: Display: FBXImport: Warning: SM_RadioOld has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+      1 LogInit: Display: FBXImport: Warning: SM_Mailbox has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+      1 LogInit: Display: FBXImport: Warning: SM_Mailbox has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+      1 LogInit: Display: FBXImport: Warning: SM_LaundryPole has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+      1 LogInit: Display: FBXImport: Warning: SM_LaundryPole has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+      1 LogInit: Display: FBXImport: Warning: SM_GizliKapi has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+      1 LogInit: Display: FBXImport: Warning: SM_GizliKapi has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+      1 LogInit: Display: FBXImport: Warning: SM_CarsiRestoran has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+      1 LogInit: Display: FBXImport: Warning: SM_CarsiRestoran has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+      1 LogInit: Display: FBXImport: Warning: SM_CarsiKafe has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+      1 LogInit: Display: FBXImport: Warning: SM_CarsiKafe has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+      1 LogInit: Display: FBXImport: Warning: SM_CarsiBakkal has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+      1 LogInit: Display: FBXImport: Warning: SM_CarsiBakkal has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+      1 LogInit: Display: FBXImport: Warning: SM_BldRamen has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+      1 LogInit: Display: FBXImport: Warning: SM_BldRamen has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+     55 Animations
+     97 Audio
+      7 Blueprints
+     15 Characters
+      1 Kok
+      1 Maps
+    122 Materials
+    820 Meshes
+    391 Textures
+397M	/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte
+aktarım rc=0
+::group::Parçalar
+22:52:19
+389
+::endgroup::
+::group::Parçalarda kalmamış motor modülleri
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Wasm/wasm64/CigKofteciSimulator/Shipping/Engine/SharedPCH.Engine.Project.ValApi.ValExpApi.Cpp20.h.d /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Wasm/wasm64/CigKofteci
+::endgroup::
+::group::Wasm Shipping bağlama
+22:52:42
+
+real	4m22.082s
+user	11m37.851s
+sys	0m24.303s
+Total time in Unreal Build Accelerator local executor: 245.05 seconds
+derlenen: 27 | bağlanan: 1
+Output binary: /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Binaries/Wasm/CigKofteciSimulator-Wasm-Shipping.js
+
+Result: Succeeded
+Trace written to file /ue/Engine/Programs/UnrealBuildTool/Trace.uba with size 26.3kb
+total 95408
+drwxr-xr-x 2 runner runner     4096 Dec 31 22:57 .
+drwxr-xr-x 4 runner runner     4096 Dec 31 22:52 ..
+-rw-r--r-- 1 runner runner   278050 Dec 31 22:57 CigKofteciSimulator-Wasm-Shipping.js
+-rw-r--r-- 1 runner runner 19928936 Dec 31 22:57 CigKofteciSimulator-Wasm-Shipping.js.symbols
+-rw-r--r-- 1 runner runner    83265 Dec 31 22:57 CigKofteciSimulator-Wasm-Shipping.target
+-rwxr-xr-x 1 runner runner 77389940 Dec 31 22:57 CigKofteciSimulator-Wasm-Shipping.wasm
+::endgroup::
+::group::Pişir ve paketle
+22:57:04
+Mem:           15982        1293        5989          32        9075       14688
+/ue/Engine/Binaries/DotNET/EpicGames.Perforce.Native/win-x64/Release/EpicGames.Perforce.Native.dll -> 2 dosya indirildi (2 paket): Engine/Binaries/DotNET/EpicGames.Perforce.Native/win-x64/Release
+/ue/Engine/Source/Programs/AutomationTool/IOS/Resources/GreenCheck.png -> 8 dosya indirildi (2 paket): Engine/Source/Programs/AutomationTool/IOS/Resources
+23:02:10
+      1 LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Android'
+      1 LogEditorDomain: Display: Failed to connect to ZenServer; EditorDomain oplog is unavailable.
+      1 LogCook: Display: Packages Cooked: 1433, Packages Incrementally Skipped: 0, Packages Skipped by Platform: 1, Total Packages: 1434
+      1 LogCook: Display: Cooked packages 996 Packages Remain 438 Total 1434
+      1 LogCook: Display: Cooked packages 993 Packages Remain 441 Total 1434
+      1 LogCook: Display: Cooked packages 587 Packages Remain 847 Total 1434
+      1 LogCook: Display: Cooked packages 343 Packages Remain 1091 Total 1434
+      1 LogCook: Display: Cooked packages 244 Packages Remain 1190 Total 1434
+      1 LogCook: Display: Cooked packages 1434 Packages Remain 0 Total 1434
+      1 LogCook: Display: Cooked packages 1429 Packages Remain 5 Total 1434
+      1 LogCook: Display: Cooked packages 1426 Packages Remain 8 Total 1434
+      1 LogCook: Display: Cooked packages 1324 Packages Remain 110 Total 1434
+      1 LogCook: Display: Cooked packages 0 Packages Remain 190 Total 190
+      1 LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_UIError.S_UIError: Duration=0.35 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=168 bytes, Chunk1=1089 bytes, ChunkN=0)
+      1 Failed to stage 'Engine' localization target as the directory does not exist! Full path: /ue/Engine/Content/Localization/Engine
+      1 Failed to find game directory: /ue/CigKofteciSimulator/Binaries
+      1 BUILD SUCCESSFUL
+      1 AutomationTool exiting with ExitCode=0 (Success)
+::endgroup::
+/tmp/cikti
+/tmp/cikti/serve.py
+/tmp/cikti/play-cigkoftecisimulator.sh
+/tmp/cikti/Wasm-Debug
+/tmp/cikti/Wasm-Debug/Manifest_UFSFiles_Wasm.txt
+/tmp/cikti/Wasm-Debug/Manifest_NonUFSFiles_Wasm.txt
+/tmp/cikti/Wasm
+/tmp/cikti/Wasm/wasm-debug.js.br
+/tmp/cikti/Wasm/wasm-gate.js
+/tmp/cikti/Wasm/wasm-profile.js
+/tmp/cikti/Wasm/wasm-strings.js.br
+/tmp/cikti/Wasm/wasm-tiers.json
+/tmp/cikti/Wasm/wasm-loader.js.br
+/tmp/cikti/Wasm/index.html
+/tmp/cikti/Wasm/Engine
+/tmp/cikti/Wasm/Engine/Config
+/tmp/cikti/Wasm/Engine/Config/StagedBuild_CigKofteciSimulator.ini
+/tmp/cikti/Wasm/Engine/Content
+/tmp/cikti/Wasm/Engine/Content/Renderer
+/tmp/cikti/Wasm/wasm-manifest.json
+/tmp/cikti/Wasm/wasm-loader.js
+/tmp/cikti/Wasm/NOTICES.txt
+/tmp/cikti/Wasm/wasm-compat.js.br
+/tmp/cikti/Wasm/splash.jpg
+/tmp/cikti/Wasm/sw.js.br
+/tmp/cikti/Wasm/wasm-memory.js.br
+/tmp/cikti/Wasm/wasm-harness.js.br
+/tmp/cikti/Wasm/wasm-memory.js
+/tmp/cikti/Wasm/wasm-harness.js
+/tmp/cikti/Wasm/CigKofteciSimulator
+320M	/tmp/cikti
+/dev/root       145G   80G   65G  56% /
+paket rc=0
+320M	/tmp/cikti/Wasm
+total 1800
+drwxr-xr-x 4 runner runner   4096 Dec 31 23:02 .
+drwxr-xr-x 4 runner runner   4096 Dec 31 22:59 ..
+drwxr-xr-x 4 runner runner   4096 Dec 31 23:02 CigKofteciSimulator
+drwxr-xr-x 4 runner runner   4096 Dec 31 23:02 Engine
+-rw-r--r-- 1 runner runner    111 Jan  1  2020 NOTICES.txt
+-rw-r--r-- 1 runner runner     68 Dec 31 22:59 UECommandLine.txt
+-rw-r--r-- 1 runner runner    572 Jan  1  2020 _headers
+-rw-r--r-- 1 runner runner 767022 Dec 31 22:18 app-icon.png
+-rw-r--r-- 1 runner runner  19870 Dec 31 22:18 favicon.png
+-rw-r--r-- 1 runner runner  38890 Dec 31 22:59 index.html
+-rw-r--r-- 1 runner runner  11897 Dec 31 22:59 index.html.br
+-rw-r--r-- 1 runner runner    382 Dec 31 22:59 manifest.webmanifest
+-rw-r--r-- 1 runner runner  98240 Dec 31 22:18 splash.jpg
+-rw-r--r-- 1 runner runner 164262 Jan  1  2020 sw.js
+-rw-r--r-- 1 runner runner  41825 Dec 31 22:59 sw.js.br
+-rw-r--r-- 1 runner runner   1407 Dec 31 23:02 wasm-cache.json
+-rw-r--r-- 1 runner runner 115874 Jan  1  2020 wasm-compat.js
+-rw-r--r-- 1 runner runner  32231 Dec 31 22:59 wasm-compat.js.br
+-rw-r--r-- 1 runner runner   2917 Jan  1  2020 wasm-debug.js
+-rw-r--r-- 1 runner runner   1262 Dec 31 22:59 wasm-debug.js.br
+-rw-r--r-- 1 runner runner   6670 Jan  1  2020 wasm-gate.js
+-rw-r--r-- 1 runner runner   2153 Dec 31 22:59 wasm-gate.js.br
+-rw-r--r-- 1 runner runner   7193 Jan  1  2020 wasm-harness.js
+-rw-r--r-- 1 runner runner   2525 Dec 31 22:59 wasm-harness.js.br
+-rw-r--r-- 1 runner runner  83678 Jan  1  2020 wasm-loader.js
+-rw-r--r-- 1 runner runner  23467 Dec 31 22:59 wasm-loader.js.br
+-rw-r--r-- 1 runner runner   1401 Dec 31 22:59 wasm-manifest.json
+-rw-r--r-- 1 runner runner    410 Dec 31 22:59 wasm-manifest.json.br
+-rw-r--r-- 1 runner runner  10856 Jan  1  2020 wasm-memory.js
+-rw-r--r-- 1 runner runner   3673 Dec 31 22:59 wasm-memory.js.br
+-rw-r--r-- 1 runner runner 169176 Jan  1  2020 wasm-play.js
+-rw-r--r-- 1 runner runner  47461 Dec 31 22:59 wasm-play.js.br
+-rw-r--r-- 1 runner runner  54739 Jan  1  2020 wasm-prewarm.js
+-rw-r--r-- 1 runner runner  14691 Dec 31 22:59 wasm-prewarm.js.br
+-rw-r--r-- 1 runner runner  15179 Jan  1  2020 wasm-profile.js
+-rw-r--r-- 1 runner runner   4918 Dec 31 22:59 wasm-profile.js.br
+-rw-r--r-- 1 runner runner   3176 Dec 31 22:18 wasm-strings.js
+-rw-r--r-- 1 runner runner   1290 Dec 31 22:59 wasm-strings.js.br
+-rw-r--r-- 1 runner runner     98 Dec 31 22:59 wasm-tiers.json
+77389940 /tmp/cikti/Wasm/CigKofteciSimulator/Binaries/Wasm/CigKofteciSimulator-Wasm-Shipping.wasm
+15172240 /tmp/cikti/Wasm/CigKofteciSimulator/Binaries/Wasm/CigKofteciSimulator-Wasm-Shipping.wasm.br
+7033175 /tmp/cikti/Wasm/CigKofteciSimulator/Content/Paks/CigKofteciSimulator-Wasm.pak
+232166464 /tmp/cikti/Wasm/CigKofteciSimulator/Content/Paks/CigKofteciSimulator-Wasm.ucas
+pass wasm-cache.json: "cold" exactly on the files of a tier cold container (Content/TierPaks/<tier>/Cold/Paks), its .ucas late
+pass wasm-cache.json: no "late" file is split into "parts"
+pass wasm-cache.json: every later or suffixed chunk container in Content/Paks is late
+pass wasm-cache.json "br" matches the .br files
+pass wasm-manifest.json and wasm-cache.json carry the same "late" and "tier" tags
+pass no orphan .br
+pass every .br is smaller than its file
+pass no .br older than its file
+pass no debug files in the public folder
+FAIL every file below the root is named by the lists (none left from another build) 1 not listed: splash.jpg
+pass debug files are in Wasm-Debug
+pass release scan: 0 findings, 1 warnings
+release scan of /tmp/cikti/Wasm: 32 files, 0 findings, 1 warnings
+  warning stock engine content path (Epic's 4.24 font import): CigKofteciSimulator/Content/Paks/CigKofteciSimulator-Wasm.ucas (1); e.g. F:\Perforce\Releases\4.24\Engine\Content\Slate\Fonts\DroidSansFallback.ttf
+FAILED
+-rw-r--r-- 1 runner runner 263946819 Dec 31 23:02 /tmp/CigKofteci-web.zip
+web paketi yayında
