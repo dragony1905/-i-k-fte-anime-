@@ -1,0 +1,22 @@
+{
+ "name": "SM_PedLight",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_PedLight.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_PedLight.glb",
+ "triangles": 524,
+ "dimensions_m": [
+  0.34,
+  0.36,
+  2.79
+ ],
+ "materials": [
+  "M_Concrete",
+  "M_MetalPainted",
+  "M_Plastic"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

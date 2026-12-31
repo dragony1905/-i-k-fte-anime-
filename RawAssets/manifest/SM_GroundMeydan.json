@@ -4,9 +4,9 @@
  "type": "static",
  "fbx": "RawAssets/Meshes/Meydan/SM_GroundMeydan.fbx",
  "glb": "RawAssets/Meshes/Meydan/SM_GroundMeydan.glb",
- "triangles": 2546,
+ "triangles": 3205,
  "dimensions_m": [
-  78.0,
+  86.0,
   55.0,
   0.26
  ],
@@ -19,7 +19,7 @@
   "M_StonePaving",
   "M_Grass"
  ],
- "collisions": 18,
+ "collisions": 26,
  "license": "Özgün (bu proje için kodla üretildi)",
  "source": "",
  "note": "meydan bölgesinin zemini: caddenin devamı, cami çevresi ve taş meydan; köken dünyada (46, 0)"

@@ -1,0 +1,27 @@
+{
+ "name": "SM_VanBody",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_VanBody.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_VanBody.glb",
+ "triangles": 4236,
+ "dimensions_m": [
+  1.711,
+  3.435,
+  1.699
+ ],
+ "materials": [
+  "M_CarPaint",
+  "M_Rubber",
+  "M_GlassDark",
+  "M_Plastic",
+  "M_Chrome",
+  "M_SignsProps",
+  "M_MetalBrushed",
+  "M_MetalPainted"
+ ],
+ "collisions": 2,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

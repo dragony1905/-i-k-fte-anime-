@@ -1,0 +1,21 @@
+{
+ "name": "SM_BikeWheel",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_BikeWheel.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_BikeWheel.glb",
+ "triangles": 584,
+ "dimensions_m": [
+  0.112,
+  0.658,
+  0.651
+ ],
+ "materials": [
+  "M_Rubber",
+  "M_Chrome"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

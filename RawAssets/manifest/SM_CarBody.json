@@ -1,0 +1,27 @@
+{
+ "name": "SM_CarBody",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_CarBody.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_CarBody.glb",
+ "triangles": 7798,
+ "dimensions_m": [
+  1.747,
+  3.427,
+  1.461
+ ],
+ "materials": [
+  "M_CarPaint",
+  "M_Rubber",
+  "M_Glass",
+  "M_Plastic",
+  "M_Chrome",
+  "M_Fabric",
+  "M_MetalPainted",
+  "M_SignsProps"
+ ],
+ "collisions": 2,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

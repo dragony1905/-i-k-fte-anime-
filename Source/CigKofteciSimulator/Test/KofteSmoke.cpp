@@ -1301,9 +1301,9 @@ bool AKofteSmoke::RunCity()
 			}
 			else if (CityAge % 24 == 0 && Pitch->BallNear(Hero->GetActorLocation(), BallAt) && Offered(EKofteUse::KickAim) >= 0 && Offered(EKofteUse::KickAim) < 2)
 			{
-				// oyuncu topun arkasına geçer, uzaktaki kalenin köşesine bakar
+				// oyuncu sürdüğü yöndeki (yakın) kalenin köşesine bakar; kaleci oradadır
 				const FVec2 B = Pitch->BallAt();
-				const FGoal& G = (Pitch->Nets()[0].At - B).Len() > (Pitch->Nets()[1].At - B).Len() ? Pitch->Nets()[0] : Pitch->Nets()[1];
+				const FGoal& G = (Pitch->Nets()[0].At - B).Len() < (Pitch->Nets()[1].At - B).Len() ? Pitch->Nets()[0] : Pitch->Nets()[1];
 				const FVec2 Way = G.At + FVec2(0.0f, static_cast<int32>(RideOff) % 2 ? 1.2f : -1.2f) - B;
 				PC->SetControlRotation(FRotator(-6, FMath::RadiansToDegrees(FMath::Atan2(-Way.Y, Way.X)), 0));
 				TapFor(Offered(EKofteUse::KickAim));

@@ -1,0 +1,23 @@
+{
+ "name": "SM_CarWheel",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_CarWheel.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_CarWheel.glb",
+ "triangles": 808,
+ "dimensions_m": [
+  0.162,
+  0.522,
+  0.53
+ ],
+ "materials": [
+  "M_Rubber",
+  "M_MetalPainted",
+  "M_Plastic",
+  "M_Chrome"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

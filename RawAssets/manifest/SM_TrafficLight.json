@@ -1,0 +1,22 @@
+{
+ "name": "SM_TrafficLight",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_TrafficLight.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_TrafficLight.glb",
+ "triangles": 806,
+ "dimensions_m": [
+  0.46,
+  0.38,
+  4.11
+ ],
+ "materials": [
+  "M_Concrete",
+  "M_MetalPainted",
+  "M_Plastic"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

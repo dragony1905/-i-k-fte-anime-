@@ -1,0 +1,25 @@
+{
+ "name": "SM_BikeBar",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_BikeBar.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_BikeBar.glb",
+ "triangles": 1436,
+ "dimensions_m": [
+  0.62,
+  0.79,
+  0.799
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Chrome",
+  "M_Plastic",
+  "M_Rubber",
+  "M_Emissive",
+  "M_MetalBrushed"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

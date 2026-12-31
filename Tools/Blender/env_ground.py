@@ -352,19 +352,65 @@ def _(m):
     m.collide((150, 12.4, .4), (0, 40.8, -.2)); m.collide((150, .25, 2), (0, 46.1, 1))
 
 
+def path_at(P, s):
+    """Kırık çizgide s uzaklığındaki nokta ve sola birim dik."""
+    for i, (a, b) in enumerate(zip(P, P[1:])):
+        L = math.dist(a, b)
+        if s <= L or i == len(P) - 2: break
+        s -= L
+    t = s / L
+    def n(i): q, r = P[max(0, i - 1)], P[min(len(P) - 1, i + 1)]; d = math.dist(q, r); return (-(r[1] - q[1]) / d, (r[0] - q[0]) / d)
+    na, nb = n(i), n(i + 1); nx, ny = na[0] + (nb[0] - na[0]) * t, na[1] + (nb[1] - na[1]) * t; d = math.hypot(nx, ny)
+    return a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, nx / d, ny / d
+
+
+def bend(a, c, b, r, n=14):
+    """a -> köşe c -> b, r yarıçaplı yayla (dik köşe)."""
+    u = ((a[0] - c[0]) / math.dist(a, c), (a[1] - c[1]) / math.dist(a, c)); v = ((b[0] - c[0]) / math.dist(b, c), (b[1] - c[1]) / math.dist(b, c))
+    o = (c[0] + (u[0] + v[0]) * r, c[1] + (u[1] + v[1]) * r); P = []
+    for i in range(n + 1):
+        q = math.pi / 2 * i / n; P.append((o[0] - r * (v[0] * math.cos(q) + u[0] * math.sin(q)), o[1] - r * (v[1] * math.cos(q) + u[1] * math.sin(q))))
+    return [a] + P + [b]
+
+
+def road(m, P, walk=True, dash=4.8):
+    """P boyunca mahalle kesitinde yol: asfalt, oluk, bordür, kaldırım, orta kesik ve kenar çizgileri."""
+    L = sum(math.dist(a, b) for a, b in zip(P, P[1:])); S, acc = [0.0], 0.0
+    for a, b in zip(P, P[1:]):
+        d = math.dist(a, b); n = max(1, int(round(d / 2.0))); S += [acc + d * (i + 1) / n for i in range(n)]; acc += d
+    def pt(s, o): x, y, nx, ny = path_at(P, s); return (x + nx * o, y + ny * o)
+    def strip(o, zf, mat, tint, ss=S):
+        V = [V3((*pt(s, q), zf(q))) for s in ss for q in o]; n = len(o); t = k._SPEC[mat]["tile_m"]
+        F = [(j * n + i, (j + 1) * n + i, (j + 1) * n + i + 1, j * n + i + 1) for j in range(len(ss) - 1) for i in range(n - 1)]
+        up = (V[F[0][1]] - V[F[0][0]]).cross(V[F[0][2]] - V[F[0][0]]).z > 0
+        if not up: F = [f[::-1] for f in F]
+        m.push(V, F, mat, tint, uvs=[(V[i].x / t, V[i].y / t) for f in F for i in f])
+    zc = lambda q: crown(q, HW, .045)
+    strip([-2.75, -1.4, 0, 1.4, 2.75], zc, "M_Asphalt", ASPH)
+    for o in ([-3.05, -2.75], [2.75, 3.05]): strip(o, lambda q: .002, "M_Concrete", CONC)
+    curb(m, [pt(s, 3.05) for s in S], lambda x, y: SW, step=2.0); curb(m, [pt(s, -3.05) for s in reversed(S)], lambda x, y: SW, step=2.0)
+    if walk:
+        for o in ([-5.2, -4.6, -3.95, -3.2], [3.2, 3.95, 4.6, 5.2]): strip(o, lambda q: SW, "M_Sidewalk", "#FFFFFF")
+    s = .8
+    while s + 2.4 < L:
+        strip([-.07, .07], lambda q: zc(q) + .010, "M_RoadPaint", WHITE, [s + 2.4 * i / 3 for i in range(4)]); s += dash
+    for o in ([-2.52, -2.40], [2.40, 2.52]): strip(o, lambda q: zc(q) + .010, "M_RoadPaint", WHITE)
+
+
+# Batı kapısı: cadde x = -46'dan batıya, x = -72,5'te 7 m yarıçapla güneye döner (eksen x = -79,5), y = -38'de biter
+WEST = bend((-46.0, 0.0), (-79.5, 0.0), (-79.5, -38.0), 7.0)
+
+
 @tile("SM_GroundOuter")
 def _(m):
     g = ("M_Grass", "#C3C6B0")
     for a in ((-160, 47, 300, 235), (-160, -96, 300, -17), (-160, -122, 66, -96), (150, -122, 300, -96), (-160, -17, B0, 34.6), (B1, -17, 300, 34.6), (-160, 34.6, -75, 47), (75, 34.6, 300, 47)): field(m, lin(a[0], a[2], 80), lin(a[1], a[3], 60), lambda x, y: -.02, *g)
     for s in (-1,):                                       # kapalı yolun uzantısı: boşluk görünmez (doğuda SM_GroundMeydan)
         a, b = sorted((s * 46, s * 92)); xs = lin(a, b, 11.5)
-        field(m, xs, [-2.75, 0, 2.75], z_main, "M_Asphalt", ASPH); field(m, xs, [29.25, 31.5, 33.75], z_ray, "M_Asphalt", ASPH)
-        for y0, y1, z in ((2.75, 3.05, .002), (-3.05, -2.75, .002)): flat(m, a, y0, b, y1, z, "M_Concrete", CONC)
-        curb(m, [(a, 3.05), (b, 3.05)], lambda x, y: SW, step=6); curb(m, [(b, -3.05), (a, -3.05)], lambda x, y: SW, step=6)
-        for y0, y1 in ((3.20, 5.2), (-5.2, -3.20), (27.6, 29.25)): flat(m, a, y0, b, y1, SW, "M_Sidewalk", "#FFFFFF")
-        for y0, y1 in ((5.2, 9.5), (-9.5, -5.2), (24.5, 27.6)): flat(m, a, y0, b, y1, .10, "M_Concrete", "#BFBBB0")
-        for i in range(8): paint(m, a + 1.2 + i * 5.6, -.07, a + 3.6 + i * 5.6, .07, z_main)
-        for y in (2.4, -2.52): paint(m, a, y, b, y + .12, z_main)
+        field(m, xs, [29.25, 31.5, 33.75], z_ray, "M_Asphalt", ASPH)
+        flat(m, a, 27.6, b, 29.25, SW, "M_Sidewalk", "#FFFFFF")
+        for y0, y1, x0 in ((5.2, 9.5, -72.5), (-9.5, -5.2, -72.5), (24.5, 27.6, a)): flat(m, x0, y0, b, y1, .10, "M_Concrete", "#BFBBB0")
+    road(m, WEST)
     m.collide((40, 40, .3), (-66, 8, -.17))
 
 

@@ -1,0 +1,20 @@
+{
+ "name": "SM_LampGlow",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_LampGlow.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_LampGlow.glb",
+ "triangles": 100,
+ "dimensions_m": [
+  0.216,
+  0.017,
+  0.216
+ ],
+ "materials": [
+  "M_Emissive"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

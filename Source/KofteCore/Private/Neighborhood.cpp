@@ -1,4 +1,5 @@
 #include "Kofte/Neighborhood.h"
+#include "Kofte/Traffic.h"
 #include "Generated/PlanData.h"
 #include <cstring>
 
@@ -364,6 +365,31 @@ void FNeighborhood::StartDay(const FGameClock& Clock, FRng& Rng)
 	Train.NextMinute = std::ceil(Clock.Minute / 20.0) * 20.0 + 7.0;
 }
 
+// ---------------------------------------------------------------- ışıklı geçit
+namespace
+{
+// Bu adımda kırmızıda ya da üstüne gelen aracın önüne asfalta inecekse true
+bool WaitsAtCurb(const FWalker& B, float Dt, const FTraffic& Traffic)
+{
+	if (!B.IsMoving()) return false;
+	const FRoadMap& M = FRoadMap::Get();
+	const FVec2 To = B.Path[static_cast<size_t>(B.At)], D = To - B.Pos;
+	const float L = D.Len();
+	if (L < 0.01f) return false;
+	const FZebra* Z = M.ZebraOn(B.Pos, To);
+	if (!Z) return false;
+	const FVec2 AB = Z->B - Z->A;
+	const float Len = AB.Len();
+	const FVec2 U = AB * (1.0f / Len);
+	const bool bFwd = D.X * U.X + D.Y * U.Y > 0.0f;
+	const float T = (B.Pos.X - Z->A.X) * U.X + (B.Pos.Y - Z->A.Y) * U.Y;
+	// yürüme yönünde: asfaltın başına kalan yol
+	const float Left = bFwd ? Z->T0 - T : T - Z->T1;
+	if (Left < 0.05f || Left - B.Speed * Dt > 0.45f) return false;
+	return !M.MayWalk(*Z, Traffic.Seconds, (Z->T1 - Z->T0 + Left) / std::max(0.1f, B.Speed)) || Traffic.IsComing(*Z);
+}
+} // namespace
+
 // ---------------------------------------------------------------- kapılar
 namespace
 {
@@ -526,8 +552,10 @@ void FNeighborhood::Update(float Dt, const FGameClock& Clock, float FootTraffic,
 	{
 		R.ChatCooldown = std::max(0.0f, R.ChatCooldown - Dt);
 		if (R.State == EAgentState::InShop || R.State == EAgentState::Chatting) continue;
+		R.bWaiting = false;
 		if (R.State == EAgentState::Walking)
 		{
+			if (Lights && WaitsAtCurb(R.Body, Dt, *Lights)) { R.bWaiting = true; continue; }
 			if (!R.Body.Step(Dt)) continue;
 			if (R.bGoingToPlayer) { R.AtNode = R.GoalNode; R.State = EAgentState::Standing; R.Timer = 2.0f; OutAtDoor.push_back(R.Id); continue; }
 			if (bRain && R.Doing == EActivity::Park) { R.AtNode = R.GoalNode; R.State = EAgentState::Standing; continue; } // yolda yağmura yakalanan ıslak banka oturmaz, az sonra eve döner
@@ -621,10 +649,12 @@ void FNeighborhood::UpdateChats(float Dt, FRng& Rng)
 	{
 		FResident& A = Residents[I];
 		if (A.State != EAgentState::Walking || A.ChatCooldown > 0.0f || A.bGoingToPlayer) continue;
+		if (Lights && (A.bWaiting || FRoadMap::Get().OnRoad(A.Body.Pos, 0.3f))) continue;
 		for (size_t J = I + 1; J < Residents.size(); ++J)
 		{
 			FResident& B = Residents[J];
 			if (B.State != EAgentState::Walking || B.ChatCooldown > 0.0f || B.bGoingToPlayer) continue;
+			if (Lights && (B.bWaiting || FRoadMap::Get().OnRoad(B.Body.Pos, 0.3f))) continue;
 			if ((A.Body.Pos - B.Body.Pos).Len() > 1.7f) continue;
 			const bool bFriends = std::find(A.Friends.begin(), A.Friends.end(), B.Id) != A.Friends.end();
 			if (!Rng.Chance((bFriends ? 0.9f : 0.12f) * (A.P.Chatty + B.P.Chatty) * 0.5f)) { A.ChatCooldown = B.ChatCooldown = 6.0f; break; }

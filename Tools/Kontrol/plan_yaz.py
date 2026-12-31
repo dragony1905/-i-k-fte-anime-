@@ -128,6 +128,12 @@ chain(["shl_b0","shl_bank0"]);chain(["shl_b1","shl_bank1"]);chain(["shl_b2","shl
 chain(["shl_r1k","shl_r1"]);chain(["shl_s_bati","shl_s1","shl_s2","shl_r1","shl_s3","shl_r2","shl_s4","shl_bufe"])
 chain(["shl_s2","shl_voley","shl_kiyi_b","shl_kiyi1","shl_kiyi2","shl_kule","shl_orta","shl_s3"]);chain(["shl_r1","shl_kale","shl_kiyi1"])
 chain(["shl_s4","shl_isk_bas","shl_isk","shl_isk_uc"])
+# --- bağlantı yolu (Tools/Blender/baglanti.py): ağzındaki yaya geçidi, iki kaldırımı, çarşıya bağlanışı
+E[:]=[e for e in E if {e["a"],e["b"]}!={"gn_dogu","gn_evler"}]     # güney kaldırımı artık ağzı geçitten geçer
+n("yol_agiz_b",47.2,-4.1);n("yol_agiz_d",54.0,-4.1)
+chain(["gn_dogu","yol_agiz_b"]);chain(["yol_agiz_b","yol_agiz_d"],True);chain(["yol_agiz_d","gn_evler"])
+chain(["yol_agiz_b",n("yol_b1",46.35,-5.0),n("yol_b2",46.5,-22.0),n("yol_b3",46.5,-33.5),n("yol_b4",46.5,-45.0),n("yol_b5",48.12,-51.05),n("yol_b6",52.55,-55.48),n("yol_b7",58.6,-57.1),n("yol_b8",66.0,-57.1),"crs_bati_g"])
+chain(["yol_agiz_d",n("yol_d1",54.75,-4.8),n("yol_d2",54.7,-22.0),n("yol_d3",54.7,-33.5),n("yol_d4",54.7,-45.0),n("yol_d5",55.85,-47.75),n("yol_d6",58.6,-48.9),n("yol_d7",66.0,-48.9),"crs_bati_k"])
 plan["nav"]=dict(nodes=list(N.values()),edges=E)
 os.makedirs(os.path.join(R,"Content/Data"),exist_ok=True)
 json.dump(plan,open(os.path.join(R,"Content/Data/neighborhood_plan.json"),"w",encoding="utf-8"),ensure_ascii=False,indent=1)

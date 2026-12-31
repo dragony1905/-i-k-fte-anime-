@@ -85,6 +85,7 @@ struct FResident
 	int32_t Partner = -1;
 	FVec2 TalkTo;             // Partner yokken (oyuncuyla sohbet) dönülen yer; kaydedilmez
 	bool bGoingToPlayer = false;
+	bool bWaiting = false;    // kaldırımda yeşil bekliyor (yürüme canlandırması durmalı); kaydedilmez
 	int32_t GroupId = 0;
 	std::vector<FPlanItem> Plan;
 	int32_t PlanPos = 0;
@@ -119,6 +120,8 @@ struct FTrain
 	template <class Ar> void Serialize(Ar& A) { A & bVisible & X & DwellLeft & NextMinute & bAnnounced; }
 };
 
+class FTraffic;
+
 class KOFTECORE_API FNeighborhood
 {
 public:
@@ -140,6 +143,8 @@ public:
 	void LeaveShop(FResident& R, const FGameClock& Clock); // dükkândan çıkınca rutine döner
 	int32_t VisibleCount() const;
 
+	// Işık saati (kaydedilmez). Verilirse yayalar kırmızıda ve gelen aracın önünde kaldırımda bekler ve asfaltta sohbet etmez
+	const FTraffic* Lights = nullptr;
 	std::vector<FResident> Residents;
 	std::vector<FCat> Cats;
 	FTrain Train;

@@ -1,0 +1,22 @@
+{
+ "name": "SM_CarSpot",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_CarSpot.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_CarSpot.glb",
+ "triangles": 700,
+ "dimensions_m": [
+  0.62,
+  0.158,
+  2.61
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Concrete",
+  "M_Plastic"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

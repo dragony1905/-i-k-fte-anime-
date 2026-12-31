@@ -1,0 +1,485 @@
+{
+ "surum": 1,
+ "aciklama": "Tools/Blender/props_vehicles_rail.py üretir. Model uzayı: metre, önü -Y, solu +X, Z yukarı; kök yerde iki dingilin ortası. kalca_surus: Drive.h uzayı (ileri, sol, yukarı). yaw: yerleşim kuralı, derece (0 = önü güneye, saat yönünün tersine); yon_derece: +X'ten gidiş yönü.",
+ "teker": "SM_CarWheel",
+ "lamba": "SM_LampGlow",
+ "araclar": {
+  "SM_CarBody": {
+   "teker": "SM_CarWheel",
+   "teker_olcegi": 1.0,
+   "teker_yaricapi": 0.265,
+   "uzunluk": 3.36,
+   "genislik": 1.47,
+   "yukseklik": 1.55,
+   "dingil_araligi": 2.11,
+   "iz": 1.304,
+   "tekerler": [
+    [
+     0.652,
+     -1.055,
+     0.265
+    ],
+    [
+     -0.652,
+     -1.055,
+     0.265
+    ],
+    [
+     0.652,
+     1.055,
+     0.265
+    ],
+    [
+     -0.652,
+     1.055,
+     0.265
+    ]
+   ],
+   "kalca": [
+    0.31,
+    0.025,
+    0.56
+   ],
+   "kalca_surus": [
+    -0.025,
+    0.31,
+    0.56
+   ],
+   "yolcu_kalca": [
+    -0.31,
+    0.025,
+    0.56
+   ],
+   "direksiyon": {
+    "merkez": [
+     0.31,
+     -0.455,
+     0.9
+    ],
+    "yaricap": 0.165,
+    "egim_derece": 22.0,
+    "sol_el": [
+     0.465,
+     -0.476,
+     0.952
+    ],
+    "sag_el": [
+     0.155,
+     -0.476,
+     0.952
+    ]
+   }
+  },
+  "SM_VanBody": {
+   "teker": "SM_CarWheel",
+   "teker_olcegi": 1.019,
+   "teker_yaricapi": 0.27,
+   "uzunluk": 3.41,
+   "genislik": 1.47,
+   "yukseklik": 1.89,
+   "dingil_araligi": 2.15,
+   "iz": 1.304,
+   "tekerler": [
+    [
+     0.652,
+     -1.075,
+     0.27
+    ],
+    [
+     -0.652,
+     -1.075,
+     0.27
+    ],
+    [
+     0.652,
+     1.075,
+     0.27
+    ],
+    [
+     -0.652,
+     1.075,
+     0.27
+    ]
+   ]
+  },
+  "SM_TaxiBody": {
+   "teker": "SM_CarWheel",
+   "teker_olcegi": 1.132,
+   "teker_yaricapi": 0.3,
+   "uzunluk": 4.22,
+   "genislik": 1.68,
+   "yukseklik": 1.73,
+   "dingil_araligi": 2.58,
+   "iz": 1.45,
+   "tekerler": [
+    [
+     0.725,
+     -1.29,
+     0.3
+    ],
+    [
+     -0.725,
+     -1.29,
+     0.3
+    ],
+    [
+     0.725,
+     1.29,
+     0.3
+    ],
+    [
+     -0.725,
+     1.29,
+     0.3
+    ]
+   ]
+  },
+  "SM_MinibusBody": {
+   "teker": "SM_CarWheel",
+   "teker_olcegi": 1.358,
+   "teker_yaricapi": 0.36,
+   "uzunluk": 6.2,
+   "genislik": 2.1,
+   "yukseklik": 2.63,
+   "dingil_araligi": 3.8,
+   "iz": 1.82,
+   "tekerler": [
+    [
+     0.91,
+     -1.9,
+     0.36
+    ],
+    [
+     -0.91,
+     -1.9,
+     0.36
+    ],
+    [
+     0.91,
+     1.9,
+     0.36
+    ],
+    [
+     -0.91,
+     1.9,
+     0.36
+    ]
+   ]
+  }
+ },
+ "bisiklet": {
+  "govde": "SM_BikeFrame",
+  "teker": "SM_BikeWheel",
+  "krank": "SM_BikeCrank",
+  "gidon": "SM_BikeBar",
+  "teker_yaricapi": 0.33,
+  "dingil_araligi": 1.08,
+  "iz": 0.0,
+  "uzunluk": 1.76,
+  "genislik": 0.62,
+  "yukseklik": 1.04,
+  "arka_teker": [
+   0.0,
+   0.54,
+   0.33
+  ],
+  "on_teker": [
+   0.0,
+   -0.54,
+   0.33
+  ],
+  "krank_yeri": [
+   0.0,
+   0.085,
+   0.285
+  ],
+  "krank_kolu": 0.16,
+  "pedal_yari_genislik": 0.136,
+  "krank_sifir": "sağ pedal (-X) önde, sol pedal (+X) arkada; eksen X",
+  "gidon_yeri": [
+   0.0,
+   -0.386,
+   0.719
+  ],
+  "gidon_ekseni": [
+   0.0,
+   0.326,
+   0.945
+  ],
+  "on_teker_gidona_gore": [
+   0.0,
+   -0.154,
+   -0.389
+  ],
+  "sele": [
+   0.0,
+   0.3,
+   0.895
+  ],
+  "kalca": [
+   0.0,
+   0.3,
+   0.95
+  ],
+  "kalca_surus": [
+   -0.3,
+   0.0,
+   0.95
+  ],
+  "sol_el": [
+   0.281,
+   -0.135,
+   1.012
+  ],
+  "sag_el": [
+   -0.281,
+   -0.135,
+   1.012
+  ]
+ },
+ "isiklar": {
+  "SM_TrafficLight": {
+   "gozler": [
+    {
+     "renk": "kirmizi",
+     "at": [
+      0.0,
+      -0.135,
+      3.86
+     ],
+     "lamba": "SM_LampGlowR",
+     "olcek": 1.065
+    },
+    {
+     "renk": "sari",
+     "at": [
+      0.0,
+      -0.135,
+      3.54
+     ],
+     "lamba": "SM_LampGlowY",
+     "olcek": 1.065
+    },
+    {
+     "renk": "yesil",
+     "at": [
+      0.0,
+      -0.135,
+      3.22
+     ],
+     "lamba": "SM_LampGlowG",
+     "olcek": 1.065
+    }
+   ]
+  },
+  "SM_PedLight": {
+   "gozler": [
+    {
+     "renk": "kirmizi",
+     "at": [
+      0.0,
+      -0.115,
+      2.62
+     ],
+     "lamba": "SM_LampGlowR",
+     "olcek": 0.833
+    },
+    {
+     "renk": "yesil",
+     "at": [
+      0.0,
+      -0.115,
+      2.34
+     ],
+     "lamba": "SM_LampGlowG",
+     "olcek": 0.833
+    }
+   ]
+  }
+ },
+ "signals": [
+  {
+   "id": "k1_cadde",
+   "kavsak": "K1",
+   "tur": "car",
+   "model": "SM_TrafficLight",
+   "at": [
+    46.25,
+    -3.4
+   ],
+   "z": 0.12,
+   "yaw": 270,
+   "yaklasim": "caddede doğuya giden"
+  },
+  {
+   "id": "k1_baglanti",
+   "kavsak": "K1",
+   "tur": "car",
+   "model": "SM_TrafficLight",
+   "at": [
+    53.95,
+    -6.4
+   ],
+   "z": 0.12,
+   "yaw": 0,
+   "yaklasim": "bağlantıda kuzeye giden"
+  },
+  {
+   "id": "k1_yaya_b",
+   "kavsak": "K1",
+   "tur": "ped",
+   "model": "SM_PedLight",
+   "at": [
+    46.85,
+    -5.45
+   ],
+   "z": 0.12,
+   "yaw": 90,
+   "yaklasim": "ağız geçidi, batı ucu"
+  },
+  {
+   "id": "k1_yaya_d",
+   "kavsak": "K1",
+   "tur": "ped",
+   "model": "SM_PedLight",
+   "at": [
+    54.1,
+    -5.45
+   ],
+   "z": 0.12,
+   "yaw": 270,
+   "yaklasim": "ağız geçidi, doğu ucu"
+  },
+  {
+   "id": "k2_dogu",
+   "kavsak": "K2",
+   "tur": "car",
+   "model": "SM_TrafficLight",
+   "at": [
+    97.95,
+    -56.3
+   ],
+   "z": 0.12,
+   "yaw": 270,
+   "yaklasim": "çarşı yolunda doğuya giden"
+  },
+  {
+   "id": "k2_bati",
+   "kavsak": "K2",
+   "tur": "car",
+   "model": "SM_TrafficLight",
+   "at": [
+    116.75,
+    -49.7
+   ],
+   "z": 0.12,
+   "yaw": 90,
+   "yaklasim": "çarşı yolunda batıya giden"
+  },
+  {
+   "id": "k2_yaya_b_k",
+   "kavsak": "K2",
+   "tur": "ped",
+   "model": "SM_PedLight",
+   "at": [
+    101.45,
+    -49.7
+   ],
+   "z": 0.12,
+   "yaw": 0,
+   "yaklasim": "batı geçidi, kuzey ucu"
+  },
+  {
+   "id": "k2_yaya_b_g",
+   "kavsak": "K2",
+   "tur": "ped",
+   "model": "SM_PedLight",
+   "at": [
+    101.45,
+    -56.3
+   ],
+   "z": 0.12,
+   "yaw": 180,
+   "yaklasim": "batı geçidi, güney ucu"
+  },
+  {
+   "id": "k2_yaya_d_k",
+   "kavsak": "K2",
+   "tur": "ped",
+   "model": "SM_PedLight",
+   "at": [
+    112.55,
+    -49.7
+   ],
+   "z": 0.12,
+   "yaw": 0,
+   "yaklasim": "doğu geçidi, kuzey ucu"
+  },
+  {
+   "id": "k2_yaya_d_g",
+   "kavsak": "K2",
+   "tur": "ped",
+   "model": "SM_PedLight",
+   "at": [
+    112.55,
+    -56.3
+   ],
+   "z": 0.12,
+   "yaw": 180,
+   "yaklasim": "doğu geçidi, güney ucu"
+  }
+ ],
+ "spots": [
+  {
+   "id": "cadde",
+   "bolge": "meydan",
+   "at": [
+    47.9,
+    7.6
+   ],
+   "yaw": 0,
+   "yon_derece": 270,
+   "tabela": {
+    "model": "SM_CarSpot",
+    "at": [
+     46.75,
+     9.7
+    ]
+   }
+  },
+  {
+   "id": "benzin",
+   "bolge": "carsi",
+   "at": [
+    89.9,
+    -39.8
+   ],
+   "yaw": 0,
+   "yon_derece": 270,
+   "tabela": {
+    "model": "SM_CarSpot",
+    "at": [
+     91.25,
+     -37.6
+    ]
+   }
+  },
+  {
+   "id": "hastane",
+   "bolge": "okul",
+   "at": [
+    163.25,
+    -66.9
+   ],
+   "yaw": 180,
+   "yon_derece": 90,
+   "tabela": {
+    "model": "SM_CarSpot",
+    "at": [
+     163.25,
+     -69.15
+    ]
+   }
+  }
+ ]
+}

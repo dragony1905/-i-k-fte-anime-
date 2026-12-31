@@ -1,0 +1,21 @@
+{
+ "name": "SM_BikeCrank",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_BikeCrank.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_BikeCrank.glb",
+ "triangles": 148,
+ "dimensions_m": [
+  0.36,
+  0.396,
+  0.022
+ ],
+ "materials": [
+  "M_Chrome",
+  "M_Plastic"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

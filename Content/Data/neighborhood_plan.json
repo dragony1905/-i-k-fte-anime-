@@ -2587,6 +2587,142 @@
      -136.2
     ],
     "kind": "sahil_yer"
+   },
+   {
+    "id": "yol_agiz_b",
+    "at": [
+     47.2,
+     -4.1
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "yol_agiz_d",
+    "at": [
+     54.0,
+     -4.1
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "yol_b1",
+    "at": [
+     46.35,
+     -5.0
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "yol_b2",
+    "at": [
+     46.5,
+     -22.0
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "yol_b3",
+    "at": [
+     46.5,
+     -33.5
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "yol_b4",
+    "at": [
+     46.5,
+     -45.0
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "yol_b5",
+    "at": [
+     48.12,
+     -51.05
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "yol_b6",
+    "at": [
+     52.55,
+     -55.48
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "yol_b7",
+    "at": [
+     58.6,
+     -57.1
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "yol_b8",
+    "at": [
+     66.0,
+     -57.1
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "yol_d1",
+    "at": [
+     54.75,
+     -4.8
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "yol_d2",
+    "at": [
+     54.7,
+     -22.0
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "yol_d3",
+    "at": [
+     54.7,
+     -33.5
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "yol_d4",
+    "at": [
+     54.7,
+     -45.0
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "yol_d5",
+    "at": [
+     55.85,
+     -47.75
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "yol_d6",
+    "at": [
+     58.6,
+     -48.9
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "yol_d7",
+    "at": [
+     66.0,
+     -48.9
+    ],
+    "kind": "yol"
    }
   ],
   "edges": [
@@ -2918,11 +3054,6 @@
    {
     "a": "cw5_k",
     "b": "meydan_bk",
-    "cross": false
-   },
-   {
-    "a": "gn_dogu",
-    "b": "gn_evler",
     "cross": false
    },
    {
@@ -3818,6 +3949,106 @@
    {
     "a": "shl_isk",
     "b": "shl_isk_uc",
+    "cross": false
+   },
+   {
+    "a": "gn_dogu",
+    "b": "yol_agiz_b",
+    "cross": false
+   },
+   {
+    "a": "yol_agiz_b",
+    "b": "yol_agiz_d",
+    "cross": true
+   },
+   {
+    "a": "yol_agiz_d",
+    "b": "gn_evler",
+    "cross": false
+   },
+   {
+    "a": "yol_agiz_b",
+    "b": "yol_b1",
+    "cross": false
+   },
+   {
+    "a": "yol_b1",
+    "b": "yol_b2",
+    "cross": false
+   },
+   {
+    "a": "yol_b2",
+    "b": "yol_b3",
+    "cross": false
+   },
+   {
+    "a": "yol_b3",
+    "b": "yol_b4",
+    "cross": false
+   },
+   {
+    "a": "yol_b4",
+    "b": "yol_b5",
+    "cross": false
+   },
+   {
+    "a": "yol_b5",
+    "b": "yol_b6",
+    "cross": false
+   },
+   {
+    "a": "yol_b6",
+    "b": "yol_b7",
+    "cross": false
+   },
+   {
+    "a": "yol_b7",
+    "b": "yol_b8",
+    "cross": false
+   },
+   {
+    "a": "yol_b8",
+    "b": "crs_bati_g",
+    "cross": false
+   },
+   {
+    "a": "yol_agiz_d",
+    "b": "yol_d1",
+    "cross": false
+   },
+   {
+    "a": "yol_d1",
+    "b": "yol_d2",
+    "cross": false
+   },
+   {
+    "a": "yol_d2",
+    "b": "yol_d3",
+    "cross": false
+   },
+   {
+    "a": "yol_d3",
+    "b": "yol_d4",
+    "cross": false
+   },
+   {
+    "a": "yol_d4",
+    "b": "yol_d5",
+    "cross": false
+   },
+   {
+    "a": "yol_d5",
+    "b": "yol_d6",
+    "cross": false
+   },
+   {
+    "a": "yol_d6",
+    "b": "yol_d7",
+    "cross": false
+   },
+   {
+    "a": "yol_d7",
+    "b": "crs_bati_k",
     "cross": false
    }
   ]

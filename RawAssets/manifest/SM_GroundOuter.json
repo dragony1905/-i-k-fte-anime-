@@ -4,7 +4,7 @@
  "type": "static",
  "fbx": "RawAssets/Meshes/Environment/SM_GroundOuter.fbx",
  "glb": "RawAssets/Meshes/Environment/SM_GroundOuter.glb",
- "triangles": 238,
+ "triangles": 1902,
  "dimensions_m": [
   460.0,
   357.0,
@@ -13,8 +13,8 @@
  "materials": [
   "M_Grass",
   "M_Asphalt",
-  "M_Concrete",
   "M_Sidewalk",
+  "M_Concrete",
   "M_RoadPaint"
  ],
  "collisions": 1,

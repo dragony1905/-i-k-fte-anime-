@@ -156,8 +156,8 @@ for i in range(3): add("SM_BlockWall", -38.3 + .0, 17.6 + 3.0 * i, SW, 90)
 for i in range(5): add("SM_BlockWall", 11.9 + 0 * i, -15.6 + 0 * i, SW) if i > 5 else None
 # otopark
 add("SM_ParkingSign", .95, 26.9, SW, 180); add("SM_ParkingMeter", 6.45, 25.3, SW, 180); add("SM_WheelStop", 1.7, 17.1, SW); add("SM_WheelStop", 2.6, 17.1, SW); add("SM_WheelStop", 4.5, 17.1, SW); add("SM_WheelStop", 5.4, 17.1, SW); add("SM_KeiVan", 2.15, 19.1, SW + .02, 180)
-# park etmiş araç (asfaltın kenarında, yaya hattı dışında)
-add("SM_KeiCar", 30.8, -1.55, .03, 90); add("SM_Scooter", -9.0, -5.35, SW, 95)
+# park etmiş motosiklet (şeritte duran araç yok: trafik geçer)
+add("SM_Scooter", -9.0, -5.35, SW, 95)
 # demiryolu
 trk = man("SM_TrackSeg"); zt = -(trk["dimensions_m"][2] if trk and "dimensions_m" in trk else .24)
 for i in range(25): add("SM_TrackSeg", -72 + 6 * i, PLAN["railway"]["track_y"], round(zt, 3))
@@ -167,14 +167,16 @@ for i in range(36): add("SM_FenceWire", -24.9 + i * 2.0, 34.62, .06, 0) if -24.9
 for x in (-45.0, -43.2): add("SM_FenceWire", x, 34.62, .06, 0)
 # harita uçları: yol çalışması + arka plan
 for s_ in (-1, 1):
-    for y in (-1.35, 1.35, 30.25, 32.75)[2 if s_ > 0 else 0:]: add("SM_EdgeBarrier", s_ * 45.7, y, .02, 90 if s_ < 0 else 270)
-    for y in (-2.72, 0, 2.72, 29.1, 31.5, 33.9)[3 if s_ > 0 else 0:]: add("SM_TrafficCone", s_ * 45.35, y, .02)
+    for y in (-1.35, 1.35, 30.25, 32.75)[2:]: add("SM_EdgeBarrier", s_ * 45.7, y, .02, 90 if s_ < 0 else 270)
+    for y in (-2.72, 0, 2.72, 29.1, 31.5, 33.9)[3:]: add("SM_TrafficCone", s_ * 45.35, y, .02)
     for y in (4.2, -4.2, 28.5)[2 if s_ > 0 else 0:]: add("SM_FenceWire", s_ * 46.0, y, SW, 90)
 B = "SM_Backdrop"
 for i, x in enumerate((-65, -39, -13, 13, 39, 65)): add(B + "CABCAB"[i], x, 53.5 + (i % 2) * 2, 0, 0, tag="arka")
-for i, x in enumerate((-52, -26, 0, 26, 52)): add(B + "BCABC"[i], x, -24.4 - (i % 2) * 1.5, 0, 180, tag="arka")
+for i, x in enumerate((-52, -26, 0, 26)): add(B + "BCABC"[i], x, -24.4 - (i % 2) * 1.5, 0, 180, tag="arka")
 for s_ in (-1,):                                         # doğu ufku meydan bölgesinde (meydan.py)
-    add(B + ("A" if s_ < 0 else "C"), s_ * 61, 14.6, 0, 0, tag="arka"); add(B + ("C" if s_ < 0 else "A"), s_ * 61, -14.6, 0, 180, tag="arka"); add(B + "B", s_ * 88, 3.0, 0, 90 if s_ < 0 else 270, tag="arka"); add(B + ("B" if s_ > 0 else "C"), s_ * 88, 31.0, 0, 90 if s_ < 0 else 270, tag="arka"); add(B + "A", s_ * 62, 24.0 - .8, 0, 180, tag="arka")
+    add(B + ("A" if s_ < 0 else "C"), s_ * 61, 14.6, 0, 0, tag="arka"); add(B + "A", s_ * 60, -14.6, 0, 180, tag="arka"); add(B + "B", s_ * 91, 3.0, 0, 90 if s_ < 0 else 270, tag="arka"); add(B + ("B" if s_ > 0 else "C"), s_ * 88, 31.0, 0, 90 if s_ < 0 else 270, tag="arka"); add(B + "A", s_ * 62, 24.0 - .8, 0, 180, tag="arka")
+# batı kapısının yolu (env_ground.WEST): virajın dışı, iç yanı ve ucu kapalı
+add(B + "B", -91, -23.0, 0, 90, tag="arka"); add(B + "C", -79.5, -43.9, 0, 180, tag="arka"); add(B + "A", -68.0, -30.0, 0, 270, tag="arka")
 add("SM_BackdropHills", 72, 8, 0, 0, 1.45, tag="arka")    # halka şehrin bütün bölgelerini çevreler: x -145..289
 
 

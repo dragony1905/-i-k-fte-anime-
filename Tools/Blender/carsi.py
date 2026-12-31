@@ -703,7 +703,7 @@ def yerlesim():
     add("SM_KeiCar", 82.0, -44.35, .13, 90); add("SM_KeiVan", 69.6, -35.2, .13, 180); add("SM_TrashBins", 84.6, -35.9, .12, 0); add("SM_VendingMachineA", 74.6, -35.65, .12, 0); add("SM_VendingMachineC", 73.35, -35.65, .12, 0)
     # duraklar, otopark, park etmiş araçlar
     add("SM_BusStop", 135.0, -46.75, .12, 0); add("SM_BusStop", 80.7, -59.25, .12, 180)
-    add("SM_KeiVan", 141.0, -51.45, .03, 270); add("SM_KeiCar", 142.4, -64.2, .13, 180)
+    add("SM_KeiCar", 142.4, -64.2, .13, 180)
     # sokak lambaları, direkler, levhalar
     for x in (74.9, 92.2, 131.5): add("SM_StreetLamp", x, -47.4, .12, 0)
     for x in (84.75, 101.95, 118.3, 134.4, 148.6): add("SM_StreetLamp", x, -58.6, .12, 180)
@@ -717,13 +717,12 @@ def yerlesim():
         for z, s in ((7.32, .030), (6.97, .042)): hat((a, -49.58, z), (b, -49.58, z), s)
     for dx in (-.75, .75): hat((110.42 + dx, PYY[0], 8.42), (110.42 + dx, PYY[1], 8.42), .022); hat((110.42 + dx, PYY[1], 8.42), (117.8, -49.58 - dx, 8.42), .022)
     hat((110.42, PYY[0], 7.32), (110.42, PYY[1], 7.32), .03); hat((110.42, PYY[1], 7.32), (117.8, -49.58, 7.32), .03)
-    add("SM_StopSign", 110.36, -43.2, .12, 180); add("SM_RoadSignCrosswalk", 103.64, -47.3, .06, 0); add("SM_RoadSignCrosswalk", 97.7, -56.36, .12, 90); add("SM_RoadSignCrosswalk", 116.3, -49.64, .12, 270); add("SM_TrafficMirror", 107.0, -56.42, .12, 180)
+    add("SM_StopSign", 110.36, -43.2, .12, 180); add("SM_RoadSignCrosswalk", 103.64, -47.3, .06, 0); add("SM_RoadSignCrosswalk", 96.6, -56.36, .12, 90); add("SM_RoadSignCrosswalk", 115.9, -49.64, .12, 270); add("SM_TrafficMirror", 107.0, -56.42, .12, 180)
     for x in (104.2, 109.8): add("SM_Guardrail", x, -56.36, .12, 0)
     for i in range(5): add("SM_Bollard", 104.4 + i * 1.3, -25.55, .12, 0)
     for x, y in ((107.6, -30.5), (106.2, -37.5)): add("SM_ManholeCover", x, y, .043, 0)
     for x in (77.0, 92.4, 124.5): add("SM_ManholeCover", x, YE + .8, .042, 0)
-    for x in (66.5,):
-        for y in (-54.35, -51.65): add("SM_EdgeBarrier", x, y, .02, 90)
+    add("SM_ParkBay", 89.9, -39.8, .12); add("SM_CarSpot", 91.25, -37.6, .12)                    # paylaşımlı araç (vehicles.json "benzin")
     # dükkân önleri
     for m_, x, y, yw in (("SM_PotPlantB", 101.5, -32.55, 0), ("SM_PotPlantD", 101.45, -27.25, 40), ("SM_BenchWood", 101.5, -30.6, 90), ("SM_PotPlantA", 101.5, -39.45, 0), ("SM_SandwichBoardA", 101.45, -33.75, 100), ("SM_PlanterBoxA", 101.5, -45.4, 90), ("SM_PlanterBoxB", 112.6, -27.95, 0),
                          ("SM_PlanterBoxB", 112.55, -29.6, 90), ("SM_PlanterBoxB", 112.55, -31.3, 90), ("SM_PlanterBoxB", 112.55, -32.6, 90), ("SM_SandwichBoardB", 115.05, -33.0, 280), ("SM_PotPlantD", 115.2, -34.95, 0), ("SM_PotPlantA", 112.45, -41.55, 0), ("SM_PotPlantA", 112.45, -43.45, 0), ("SM_FlowerBucketA", 112.45, -45.0, 0), ("SM_FlowerBucketB", 112.45, -45.55, 0),
@@ -742,7 +741,7 @@ def yerlesim():
         n = max(1, round(abs(x1 - x0) / 2.0))
         for i in range(n): q = x0 + (x1 - x0) * (i + .5) / n; add(mesh, *((q, y) if yw == 0 else (y, q)), .12, yw)
     for a, c in ((76.4, 85.2), (101.2, 103.0), (117.8, 119.0), (123.6, 124.8), (133.8, 135.0), (144.2, 150.0)): cit(a, c, -69.1)
-    cit(-47.4, -31.4, 66.4, 90); cit(-69.0, -58.8, 66.4, 90); cit(122.0, 124.0, -40.2); cit(131.2, 150.0, -36.6)
+    cit(122.0, 124.0, -40.2); cit(131.2, 150.0, -36.6)
     # sahil geçidi: iki yanda ahşap çit, taş fenerler, dışında yeşillik
     for x in (119.0, 123.6):
         for i in range(12): add("SM_FenceWood", x, -61.0 - i * 1.985, .12, 90)
@@ -751,7 +750,6 @@ def yerlesim():
     for i, y in enumerate((-66.0, -73.5, -80.5)):
         for x, t in ((118.25, i), (124.35, i + 1)): add(("SM_ShrubA", "SM_GrassClump", "SM_ShrubB")[t % 3], x, y - (t % 2) * 1.2, .12, i * 70 + x)
     for x in range(125, 150, 2): add("SM_HedgeSeg", x, -22.5, .12, 0)
-    for i, y in enumerate((-35.0, -61.5)): add("SM_Backdrop" + "BC"[i], 60.4, y, 0, 90, tag="arka")
     for i, x in enumerate((78.0, 102.5, 137.4)): add("SM_Backdrop" + "BCA"[i], x, -77.0 - (i % 2) * 1.2, 0, 180, tag="arka")
     add("SM_BackdropA", 79.2, -26.3, 0, 0, tag="arka"); add("SM_BackdropC", 138.6, -29.6, 0, 180, tag="arka")
     # --- yürünebilirlik: önerilen ağın kenarlarında 28 cm boşluk; meydanın eşyası da sayılır

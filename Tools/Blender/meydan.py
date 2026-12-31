@@ -393,6 +393,9 @@ def _(m):
 # ------------------------------------------------------------------ zemin
 X0, X1, PX = 46.0, 124.0, 92.0       # bölge batı ve doğu ucu, meydanın başladığı yer
 PY0, PY1 = -22.0, 33.0
+YX = 50.6                            # bağlantı yolunun ekseni
+JW, JE = 46.0, 56.15                 # ağzın bordür köşeleri cadde bordüründen burada ayrılır
+CADDE_RAMPA = (46.9, 49.0)           # paylaşımlı araç yerinin iniş rampası (kuzey kaldırımı)
 
 
 @meydan("SM_GroundMeydan", "meydan bölgesinin zemini: caddenin devamı, cami çevresi ve taş meydan; köken dünyada (46, 0)")
@@ -401,19 +404,25 @@ def _(m):
     import env_kit as e
     b = e.Bld("_zemin", 77)
     P0, P1 = X0, PX + 2.0
+    cl = g.cl
     g.field(b, g.lin(P0, P1, 3.8), [-2.75, -1.4, 0, 1.4, 2.75], g.z_main, "M_Asphalt", g.ASPH)
-    g.gutter(b, P0, 2.75, P1, 3.05, grates=[52, 60, 68, 76, 84]); g.gutter(b, P0, -3.05, P1, -2.75, grates=[50, 58, 66, 74, 82])
-    sw = lambda x, y: .12 - .09 * max(0.0, min(1.0, 1 - max(86.0 - x, x - 88.8, 0))) * max(0.0, min(1.0, (5.2 - abs(y)) / 1.25))
+    g.gutter(b, P0, 2.75, P1, 3.05, grates=[52, 60, 68, 76, 84]); g.gutter(b, JE, -3.05, P1, -2.75, grates=[58, 66, 74, 82])
+    ramp = lambda x, a, c: max(0.0, min(1.0, 1 - max(a - x, x - c, 0) / .6))
+    sw = lambda x, y: .12 - .09 * max(max(0.0, min(1.0, 1 - max(86.0 - x, x - 88.8, 0))), ramp(x, *CADDE_RAMPA) if y > 0 else 0.0) * max(0.0, min(1.0, (5.2 - abs(y)) / 1.25))
     for s in (1, -1):
-        g.curb(b, [(P0, 3.05), (P1, 3.05)] if s > 0 else [(P1, -3.05), (P0, -3.05)], sw)
+        x0 = P0 if s > 0 else JE
+        g.curb(b, [(x0, 3.05), (P1, 3.05)] if s > 0 else [(P1, -3.05), (x0, -3.05)], sw)
         ys = [3.20, 3.95, 4.6, 5.2] if s > 0 else [-5.2, -4.6, -3.95, -3.20]
-        g.field(b, g.lin(P0, P1, 3.0, (85.0, 86.0, 88.8, 89.8)), ys, sw, "M_Sidewalk", "#FFFFFF")
+        g.field(b, g.lin(x0, P1, 3.0, (CADDE_RAMPA[0] - .6, CADDE_RAMPA[0], CADDE_RAMPA[1], CADDE_RAMPA[1] + .6, 85.0, 86.0, 88.8, 89.8)), ys, sw, "M_Sidewalk", "#FFFFFF")
     g.zebra(b, 86.0, 88.8, -2.63, 2.63, "x", g.z_main); g.tactile(b, 86.05, 3.26, 88.75, 3.86, sw); g.tactile(b, 86.05, -3.86, 88.75, -3.26, sw)
     x = P0 + .8
     while x < 82: g.paint(b, x, -.07, x + 2.4, .07, g.z_main); x += 4.8
-    for y in (2.4, -2.52): g.paint(b, P0, y, 85.0, y + .12, g.z_main); g.paint(b, 89.8, y, P1 - .4, y + .12, g.z_main)
+    for y, x0 in ((2.4, P0), (-2.52, JE + .6)): g.paint(b, x0, y, 85.0, y + .12, g.z_main); g.paint(b, 89.8, y, P1 - .4, y + .12, g.z_main)
+    baglanti_agzi(b, g)
     g.flat(b, P0, 5.2, PX, 33.0, .12, "M_StonePaving", "#E3DCCB")                          # cami çevresi
-    g.flat(b, P0, -16.0, PX, -5.2, .12, "M_Concrete", "#CFCBC0")                             # güney parselleri
+    g.flat(b, JE, -16.0, PX, -5.2, .12, "M_Concrete", "#CFCBC0")                             # güney parselleri
+    g.flat(b, YX + 5.2, -16.0, JE, -5.55, .12, "M_Concrete", "#CFCBC0"); g.flat(b, YX + 5.2, -22.0, PX, -16.0, .112, "M_Concrete", "#CFCBC0")
+    g.flat(b, 38.0, -22.0, YX - 5.1, -17.0, .10, "M_Concrete", "#CFCBC0")
     # meydan: iki renk taş, dalga dalga halkalar
     g.field(b, g.lin(P1, X1, 4), g.lin(PY0, PY1, 5), lambda x, y: .12, "M_StonePaving", "#EFE8D8")
     for y0, y1 in ((PY0, -5.2), (5.2, PY1)): g.flat(b, PX, y0, P1, y1, .12, "M_StonePaving", "#EFE8D8")
@@ -433,12 +442,58 @@ def _(m):
     b.V = [(v[0] - X0, v[1], v[2]) for v in b.V]
     m.add(b)
     m.collide((PX + 2 - X0, 5.5, .4), ((PX + 2 - X0) / 2, 0, -.175))
-    for s in (1, -1):
-        m.collide((39.0, 2.15, .4), (19.5, s * 4.125, -.08)); m.collide((4.2, 2.15, .4), (46.0, s * 4.125, -.08)); m.collide((4.8, 1.1, .3), (41.4, s * 3.6, -.105)); m.collide((4.8, 1.05, .3), (41.4, s * 4.675, -.07))
-    m.collide((PX - X0, 27.8, .4), ((PX - X0) / 2, 19.1, -.08)); m.collide((PX - X0, 10.8, .4), ((PX - X0) / 2, -10.6, -.08))
+    def kutu(x0, y0, x1, y1, z): m.collide((x1 - x0, y1 - y0, .4), ((x0 + x1) / 2 - X0, (y0 + y1) / 2, z - .2))
+    for s, x0 in ((1, X0), (-1, JE)):
+        a, c = sorted((s * 3.05, s * 5.2)); ramps = [CADDE_RAMPA] if s > 0 else []
+        for p, q in g.runs(x0, 85.0, ramps): kutu(p, a, q, c, .12)
+        for p, q in ramps: kutu(p, 3.05, q, 4.15, .045); kutu(p, 4.15, q, 5.2, .085)
+        kutu(85.0 + 4.8, a, 94.0, c, .12); m.collide((4.8, 1.1, .3), (41.4, s * 3.6, -.105)); m.collide((4.8, 1.05, .3), (41.4, s * 4.675, -.07))
+    kutu(YX - 3.05, -22.0, YX + 3.05, -2.75, .025)                                                    # bağlantı asfaltı
+    kutu(YX - 5.1, -22.0, YX - 3.05, -5.55, .12); kutu(YX + 3.05, -22.0, YX + 5.2, -5.55, .12)          # kaldırımları
+    kutu(45.5, -5.55, 46.6, -3.2, .085); kutu(55.0, -5.55, JE, -3.2, .085)                              # köşeler
+    m.collide((PX - X0, 27.8, .4), ((PX - X0) / 2, 19.1, -.08)); kutu(YX + 5.2, -22.0, PX, -5.2, .12)
     m.collide((X1 - PX - 2, PY1 - PY0, .4), ((X1 + PX + 2) / 2 - X0, (PY0 + PY1) / 2, -.08))
     for y0, y1 in ((PY0, -5.2), (5.2, PY1)): m.collide((2.0, y1 - y0, .4), (PX + 1 - X0, (y0 + y1) / 2, -.08))
     for (cx, cy, w, h) in ((99.5, -16.5, 9, 7), (114.5, -16.5, 9, 7), (99.5, 24.5, 9, 9), (114.5, 24.5, 9, 9)): m.collide((w + .36, h + .36, .4), (cx - X0, cy, -.04))
+
+
+def baglanti_agzi(b, g):
+    """Bağlantı yolunun cadde ağzı ve y -22'ye kadar olan parçası: yuvarlak köşeler, yaya geçidi, dur çizgileri."""
+    import env_kit as e
+    cl, V3 = g.cl, e.V3
+    zj = lambda x, y: g.crown(x - YX, 2.75, .045) * cl((-2.75 - y) / 2.5)
+    xs = [YX + v for v in (-2.75, -1.4, 0, 1.4, 2.75)]
+    g.field(b, xs, g.lin(-22.0, -2.75, 2.0, (-5.55, -5.2, -3.0)), zj, "M_Asphalt", g.ASPH)
+    g.gutter(b, YX - 3.05, -22.0, YX - 2.75, -5.55, grates=(-19, -10)); g.gutter(b, YX + 2.75, -22.0, YX + 3.05, -5.55, grates=(-16, -8))
+    # köşe yayları: batıda elips (1,55 x 2,5 m), doğuda 2,5 m daire
+    def yay(cx, rx, a0, a1, d=0.0, n=8): return [(cx + (rx + d) * math.cos(math.radians(a0 + (a1 - a0) * i / n)), -5.55 + (2.5 + d) * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
+    W, E = yay(46.0, 1.55, 0, 90), yay(JE, 2.5, 90, 180)                  # batı: (47,55; -5,55) -> (46; -3,05), doğu: (56,15; -3,05) -> (53,65; -5,55)
+    low = lambda x, y: .12 - .09 * cl((x - 46.0) / .5) * cl((JE - x) / .5) * cl((-2.0 - y) / .5) * cl((y + 6.0) / .8)
+    g.curb(b, W, low, step=.5); g.curb(b, E, low, step=.6)
+    def yelpaze(o, ring, zf, mat, tint):
+        V = [V3((*o, zf(*o)))] + [V3((x, y, zf(x, y))) for x, y in ring]; t = k._SPEC[mat]["tile_m"]
+        F = [(0, i, i + 1) for i in range(1, len(ring))]
+        F = [f if (V[f[1]] - V[f[0]]).cross(V[f[2]] - V[f[0]]).z > 0 else f[::-1] for f in F]
+        b.push(V, F, mat, tint, uvs=[(V[i].x / t, V[i].y / t) for f in F for i in f])
+    z0 = lambda x, y: .0015
+    yelpaze((YX - 2.75, -2.75), [(46.0, -2.75)] + W[::-1] + [(YX - 2.75, -5.55)], z0, "M_Asphalt", g.ASPH)
+    yelpaze((YX + 2.75, -2.75), [(YX + 2.75, -5.55)] + E[::-1] + [(JE, -2.75)], z0, "M_Asphalt", g.ASPH)
+    yelpaze((46.0, -5.55), [(46.0, -3.2)] + yay(46.0, 1.55, 90, 0, -.15), low, "M_Sidewalk", "#FFFFFF")
+    yelpaze((JE, -5.55), yay(JE, 2.5, 180, 90, -.15), low, "M_Sidewalk", "#FFFFFF")
+    g.flat(b, 45.5, -5.55, 46.0, -5.2, .1195, "M_Sidewalk", "#FFFFFF")
+    # bordür ve kaldırımlar
+    h = lambda x, y: .12
+    g.curb(b, [(YX - 3.05, -22.0), (YX - 3.05, -5.55)], lambda x, y: low(46.9, y), step=1.15); g.curb(b, [(YX + 3.05, -5.55), (YX + 3.05, -22.0)], lambda x, y: low(54.3, y), step=1.15)
+    yy = g.lin(-22.0, -5.55, 2.0, (-6.4, -6.0))
+    g.field(b, [YX - 5.1, YX - 4.1, YX - 3.20], yy, lambda x, y: low(46.9, y) if x > 46.5 else .12, "M_Sidewalk", "#FFFFFF")
+    g.field(b, [YX + 3.20, YX + 4.1, YX + 5.2], yy, lambda x, y: low(54.3, y) if x < 54.5 else .12, "M_Sidewalk", "#FFFFFF")
+    # çizgiler
+    g.zebra(b, YX - 2.63, YX + 2.63, -5.2, -3.0, "y", zj)
+    g.paint(b, YX + .15, -6.45, YX + 2.6, -6.05, zj)                       # kuzeye giden: dur çizgisi
+    g.paint(b, 46.05, -2.52, 46.45, -.12, g.z_main)                        # caddede doğuya giden: dur çizgisi
+    y = -7.6
+    while y - 2.4 > -22.2: g.paint(b, YX - .07, max(-22.0, y - 2.4), YX + .07, y, zj); y -= 4.8
+    for u in (-2.52, 2.40): g.paint(b, YX + u, -22.0, YX + u + .12, -6.0, zj)
 
 
 # ------------------------------------------------------------------ yerleşim
@@ -465,12 +520,14 @@ def yerlesim():
     light("lantern", *loc(0, CY), 2.9, "#FFD79A", 5.0, .7)
     for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)): light("sign", *loc(sx * 12.4, sy * 12.4), 6.5, "#FFE3B8", 11, .9)   # cepheyi aydınlatan ışıklar
     # cami çevresi
-    for x in (49.2, 53.6, 58.0, 62.4, 66.8): add("SM_TreeGreenA" if int(x) % 2 else "SM_TreeGreenB", x, 6.9, .12, x * 37)
+    for x in (53.6, 58.0, 62.4, 66.8): add("SM_TreeGreenA" if int(x) % 2 else "SM_TreeGreenB", x, 6.9, .12, x * 37)
+    add("SM_ParkBay", 47.9, 7.6, .12); add("SM_CarSpot", 46.75, 9.7, .12)                        # paylaşımlı araç (vehicles.json "cadde")
     for x in (55.8, 69.0): add("SM_StreetLamp", x, 5.55, .12, 0)
-    for x in (48.5, 63, 77.0, 90.5): add("SM_StreetLamp", x, -5.55 if x != 77.0 else 5.55, .12, 180 if x != 77.0 else 0)
+    for x in (63, 77.0, 90.5): add("SM_StreetLamp", x, -5.55 if x != 77.0 else 5.55, .12, 180 if x != 77.0 else 0)
+    add("SM_StreetLamp", 45.85, -12.0, .12, 90); add("SM_StreetLamp", 55.45, -17.0, .12, 270)      # bağlantının ağzı
     add("SM_BusStop", 60.2, 6.55, .12, 0)                                                       # cami durağı (Life.cpp BusStops)
     # güney sırası: var olan bina modelleri
-    for mesh, x, yaw in (("SM_BldHouseB1", 51.5, 180), ("SM_BldMaison", 63.0, 180), ("SM_BldMachiya1", 74.0, 180), ("SM_BldHouseA1", 84.0, 180)):
+    for mesh, x, yaw in (("SM_BldMaison", 64.2, 180), ("SM_BldMachiya1", 76.45, 180), ("SM_BldHouseA1", 85.9, 180)):   # HouseB1 bağlantı bölgesinde (baglanti.py)
         d = dim(mesh)["dimensions_m"]; add(mesh, x, -6.2 - d[1] / 2, .12, yaw)
     # meydan
     add("SM_MeydanCesme", 107, 3, .12); add("SM_SaatKulesi", 95.6, -9.2, .12); add("SM_Simitci", 97.8, 12.4, .12, 60)

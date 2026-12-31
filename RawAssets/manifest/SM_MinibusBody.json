@@ -1,0 +1,27 @@
+{
+ "name": "SM_MinibusBody",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_MinibusBody.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_MinibusBody.glb",
+ "triangles": 3678,
+ "dimensions_m": [
+  2.364,
+  6.317,
+  2.31
+ ],
+ "materials": [
+  "M_CarPaint",
+  "M_Rubber",
+  "M_GlassDark",
+  "M_Plastic",
+  "M_Chrome",
+  "M_MetalPainted",
+  "M_SignsProps",
+  "M_PaperGlow"
+ ],
+ "collisions": 2,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

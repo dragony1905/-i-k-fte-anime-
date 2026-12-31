@@ -1,0 +1,23 @@
+{
+ "name": "SM_BikeFrame",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_BikeFrame.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_BikeFrame.glb",
+ "triangles": 1410,
+ "dimensions_m": [
+  0.224,
+  1.324,
+  0.707
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Chrome",
+  "M_Plastic",
+  "M_SignsProps"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

@@ -136,11 +136,11 @@ void AKofteFootball::Tick(float Dt)
 		const FVector V = Hero->GetVelocity() * 0.01;
 		Ball.Push(Me, FVec2(static_cast<float>(V.X), static_cast<float>(-V.Y)), Dt);
 	}
-	// Kaleci oyuncuya uzak olan kaleye geçer; top oyundayken yer değiştirmez
+	// Kaleci sahaya girince uzaktaki kaleye geçer ve üstüne gelindikçe orada kalır; ancak öteki kalenin dibine gidilirse yer değiştirir
 	if (!bLive || KeeperIn < 0)
 	{
 		const int32 Want = (Goals[0].At - Me).Len() > (Goals[1].At - Me).Len() ? 0 : 1;
-		if (KeeperIn < 0 || (Want != KeeperIn && FMath::Abs((Goals[0].At - Me).Len() - (Goals[1].At - Me).Len()) > 6.0f)) { KeeperIn = Want; Keeper = FKeeper(); if (Boy) Boy->Become(3300, "SK_Cust_StudentBoy"); }
+		if (KeeperIn < 0 || (Want != KeeperIn && FMath::Abs((Goals[0].At - Me).Len() - (Goals[1].At - Me).Len()) > 16.0f)) { KeeperIn = Want; Keeper = FKeeper(); if (Boy) Boy->Become(3300, "SK_Cust_StudentBoy"); }
 	}
 	const FGoal& G = Goals[static_cast<size_t>(KeeperIn)];
 	const float Was = Keeper.At;

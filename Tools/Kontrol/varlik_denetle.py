@@ -45,7 +45,7 @@ for ad, yol in ses.items():
     b = open(yol, "rb").read(12); ok(b[:4] == b"fLaC" or (b[:4] == b"RIFF" and b[8:12] == b"WAVE"), f"{yol}: ses dosyası değil")
 
 # 2) yerleşimler
-for dosya in ("neighborhood_layout", "shop_layout", "meydan_layout", "park_layout", "carsi_layout", "okul_layout", "sahil_layout"):
+for dosya in ("neighborhood_layout", "shop_layout", "meydan_layout", "park_layout", "carsi_layout", "okul_layout", "sahil_layout", "baglanti_layout"):
     d = js(f"Content/Data/{dosya}.json"); eksik = {}
     for i in d["instances"] + d.get("doors", []): 
         if i["mesh"] not in fbx: eksik[i["mesh"]] = eksik.get(i["mesh"], 0) + 1

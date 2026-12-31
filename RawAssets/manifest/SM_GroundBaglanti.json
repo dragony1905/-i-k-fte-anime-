@@ -1,0 +1,24 @@
+{
+ "name": "SM_GroundBaglanti",
+ "category": "Baglanti",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Baglanti/SM_GroundBaglanti.fbx",
+ "glb": "RawAssets/Meshes/Baglanti/SM_GroundBaglanti.glb",
+ "triangles": 1724,
+ "dimensions_m": [
+  28.0,
+  42.0,
+  0.17
+ ],
+ "materials": [
+  "M_Asphalt",
+  "M_Concrete",
+  "M_Sidewalk",
+  "M_RoadPaint",
+  "M_Grass"
+ ],
+ "collisions": 76,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "bağlantı yolunun zemini: köşeli yol, kaldırımlar, parseller; köken dünyada (38, 0)"
+}
