@@ -2,7 +2,20 @@
 
 Son güncelleme: 31 Aralık 2026. Aşağıdaki her satır gerçekten çalıştırıldı; çalıştırılmayanlar en alttaki listede.
 
-## Özet
+## Güncel sonuçlar (31 Aralık 2026, akşam)
+
+| Ne sınandı | Sürüm | Sonuç |
+|---|---|---|
+| Oyun kuralları (çekirdek) | c434b42 | 152 test, 0 hata |
+| Oyunun kendisi, telefon çizicisi (bulut, ekran kartsız) | 8a2acf9 | **87 geçti, 3 kaldı:** `bisiklet`, `futbol`, `meydan_gezilir`. Düzeltmeleri yazıldı, yeniden denenmedi |
+| Windows paketi, buluttaki gerçek Windows | 17e994d | **75 geçti, 3 kaldı:** `park_kurulur`, `basket_atilir`, `carsi_okul_kurulur`. Üçü de 8a2acf9'da geçiyor |
+| Android paketi, sanal telefon | 17e994d | **74 geçti, 4 kaldı:** aynı üçü ve `futbol` |
+| Tarayıcı paketi | 17e994d | derlenemedi (süre sınırı); yeniden derleniyor. Yayındaki eski sürümdür |
+
+Gerçek telefon, ekran kartlı bilgisayarda bu sürümler, ray tracing ve Windows Unreal Editor'de proje paketi **denenmedi**.
+Yüzme, voleybol, yeni ayarlar, çay içme ve canlı tabelalar yazıldı, Unreal'da henüz denenmedi. Aşağısı 4. aşamanın raporudur.
+
+## Özet (4. aşama)
 
 | Ne sınandı | Nerede | Sonuç |
 |---|---|---|

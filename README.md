@@ -26,7 +26,7 @@ serpiyor, limonu sıkıp dürümü sarıyorsun. Ne kadar koyduğun ve nasıl sar
 de, kasan da buna göre değişiyor.
 
 > [!NOTE]
-> **İndirme:** APK otomatik derlenen bir geliştirme sürümü (yaklaşık 238 MB; Android 9 ve üstü, 64 bit, Vulkan
+> **İndirme:** APK otomatik derlenen bir geliştirme sürümü (yaklaşık 303 MB; Android 9 ve üstü, 64 bit, Vulkan
 > destekleyen telefon). Android 14 sanal telefonda açılıp oynandı; gerçek bir telefonda kare hızı ve ısınma bilinmiyor.
 > Ayrıntılar [test raporunda](Docs/TEST_RAPORU.md).
 
@@ -41,13 +41,27 @@ tıkla, Mac ve Linux'ta `python3 sunucu.py` çalıştır; oyun Chrome ya da Edge
 
 | Paket | Aşama | Boyut | Deneme |
 |---|---|---|---|
-| [Android APK](https://github.com/dragony1905/-i-k-fte-anime-/releases/download/gelisim/CigKofteci-android-arm64.apk) | **5, ilk yarı** | 257 MB | sanal telefonda (Android 14, x86) 69/69; gerçek telefonda denenmedi |
+| [Android APK](https://github.com/dragony1905/-i-k-fte-anime-/releases/download/gelisim/CigKofteci-android-arm64.apk) | **5** | 303 MB | sanal telefonda 74 geçti, 4 kaldı; gerçek telefonda denenmedi |
 | [Tarayıcı](https://github.com/dragony1905/-i-k-fte-anime-/releases/download/gelisim/CigKofteci-web.zip) | **5, ilk yarı** | 199 MB | Linux ve Windows tarayıcısında 14/14 |
-| [Windows](https://github.com/dragony1905/-i-k-fte-anime-/releases/download/gelisim/CigKofteci-Windows.zip) | **5, ilk yarı** | 385 MB | gerçek Windows'ta 69/69 |
+| [Windows](https://github.com/dragony1905/-i-k-fte-anime-/releases/download/gelisim/CigKofteci-Windows.zip) | **5** | 469 MB | buluttaki gerçek Windows'ta 75 geçti, 3 kaldı; ekran kartlı bilgisayarda denenmedi |
+
+Paketlerde kalan denetimler: `park_kurulur`, `basket_atilir`, `carsi_okul_kurulur` (yeni kodda geçiyor, paketi henüz yok) ve
+Android'de `futbol` (düzeltmesi yazıldı, denenmedi).
 
 Sayılar ve bilinen eksikler [test raporunda](Docs/TEST_RAPORU.md), sıradakiler [yol haritasında](Docs/YOL_HARITASI.md).
 
 ## Yenilikler
+
+**Sıradaki pakette (depoda, pakette henüz yok)**
+
+- 6. aşama: trafik ve ışıklar, otomobil, ev ve tren yolculuğu Unreal testinde geçti; bisikletin düzeltmesi yazıldı, denenmedi.
+- Şezlong, yüzme, voleybol, uzak dağlar, geniş ayarlar, çay içme ve canlı fiyat tabelaları yazıldı; Unreal'da henüz denenmedi.
+
+**5. aşama: şehir**
+
+- Meydan ve cami, büyük park, çarşı, okul, hastane, benzinlik, eczane, sahil ve iskele. Bölgeler yaklaşınca kuruluyor, uzaklaşınca kalkıyor.
+- Salıncak, kaydırak, basketbol ve futbol; otobüs, sokak müzisyenleri.
+- Gizli bar: rulet ve fare yarışı, yalnız oyun parasıyla.
 
 **4. aşama: komşular ve dükkânlar**
 
@@ -99,6 +113,18 @@ Sayılar ve bilinen eksikler [test raporunda](Docs/TEST_RAPORU.md), sıradakiler
 Bu görüntüler oyunun kendisinden, Unreal Engine içinde çekildi.
 
 <table>
+  <tr>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_carsi.jpg" alt="Çarşı" width="100%"><br><sub>Çarşı</sub></td>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_sahil.jpg" alt="Sahil" width="100%"><br><sub>Sahil</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_cami.jpg" alt="Meydan ve cami" width="100%"><br><sub>Meydan ve cami</sub></td>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_iskele.jpg" alt="İskele" width="100%"><br><sub>İskele</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_park.jpg" alt="Büyük park" width="100%"><br><sub>Büyük park</sub></td>
+    <td align="center" width="50%"><img src="Docs/Gorseller/ue_rulet_masasi.jpg" alt="Gizli barda rulet masası" width="100%"><br><sub>Gizli barda rulet masası</sub></td>
+  </tr>
   <tr>
     <td align="center" width="50%"><img src="Docs/Gorseller/ue_sohbet.jpg" alt="Komşuyla sohbet" width="100%"><br><sub>Komşuyla sohbet</sub></td>
     <td align="center" width="50%"><img src="Docs/Gorseller/ue_market.jpg" alt="Markete çiğ köfte satmak" width="100%"><br><sub>Markete çiğ köfte satmak</sub></td>

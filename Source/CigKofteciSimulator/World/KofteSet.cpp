@@ -81,8 +81,8 @@ void AKofteSet::Build(const FString& LayoutName, Kofte::FVec3 Origin)
 		Part->SetMobility(EComponentMobility::Movable); // çalışma anında kurulur; ışık haritası kullanılmaz
 		Part->SetCollisionProfileName("BlockAll");
 		const double Size = Mesh->GetBounds().SphereRadius;
-		Part->bCastDynamicShadow = Size > 14.0;                         // kaşık, bardak gibi küçükler gölge haritasına girmez
-		Part->SetCullDistance(Size < 25.0 ? 2500.0f : Size < 80.0 ? 6000.0f : 0.0f);
+		Part->bCastDynamicShadow = Size > 24.0;                         // kaşık, bardak, saksı gibi küçükler gölge haritasına girmez
+		Part->SetCullDistance(Size < 25.0 ? 2500.0f : Size < 80.0 ? 6000.0f : Size < 150.0 ? 11000.0f : 0.0f);
 		Part->SetupAttachment(RootComponent);
 		Part->RegisterComponent();
 		Parts.Add(Part);

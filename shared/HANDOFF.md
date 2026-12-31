@@ -9,6 +9,7 @@ Bulut makinesinde kurulum: depo `/home/claude/-i-k-fte-anime-` altında (ya da o
 - Dal `asama-5`. Aşama 6 Unreal'da denendi (8a2acf9): 87 geçti, 3 kaldı (bisiklet, futbol, meydan_gezilir).
 - Üç hata için düzeltme yazıldı, Unreal'da henüz denenmedi: el freni tuşu testte takılı kalıyordu; düşük karede koşucu topu atlıyordu (`FKickBall::Push`); kavşak köşelerinde zemin çarpışması eksikti (`Tools/Blender/meydan.py`).
 - Işık hacimleri güncel yerleşime göre yeniden hesaplandı (`Tools/Isik/isik_hacmi.py`): kavşaktaki kararan duvar için.
+- Aşama 5 belgeleri kapandı (README, yol haritası, test raporu). Aşama 10 ilk adım: küçük eşya gölgesi ve 110 m gizleme (`KofteSet.cpp`); `cizim_yuku` denetimiyle ölçülecek, önceki değer cadde 1015, gece 1103.
 - Aşama 7, 8, 9 yazıldı, Unreal sonucu bekleniyor. Bakılacak denetimler: sahil_yuzme, voleybol, tus_atama, fps_siniri, acik_kapali, fiyat_tabelasi, cay_icme.
 - Sonuçlar `kanit` dalında. Canlı makine durmuşsa `ue5-canli.yml`, ref `asama-5` ile başlatılır.
 - Sonra: `main` ile birleştirme, web denemesi, Windows/Android/UE proje paketleri, aşama 5 belgeleri, aşama 10.

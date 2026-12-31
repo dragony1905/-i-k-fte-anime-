@@ -33,8 +33,8 @@ boyuta göre. Şehri büyütmeden önce haritanın bölgelere ayrılıp uzaktaki
 | 11 | Yoğunluk ve doğma | kişiler kapının önünde birden beliriyordu | tamam: binadan çıkan eşiğin içinden yürür, içeri giren eşiğin içinde kaybolur; sokakta ortalama 14, en çok 38 kişi; 90 m'den uzaktakiler çizilmez |
 | 12 | İletişim | tek "Konuş" seçeneği | tamam: selam, sohbet, soru, davet, hediye, rica alma ve yerine getirme, yardım isteme; dört dostluk basamağı; söze göre yüz ve beden |
 | 13 | Başka dükkânlar | dışarıdan görünüyor, girilmiyordu | tamam: market, fırın, çiçekçi, ramenci, elektrikçi, çamaşırhane; 22 ürün, saatler, çalışanlar, çiğ köfte satışı |
-| **5** | **Şehir** | park, küçük tapınak, istasyon, market, kafe var | yapılacak: bölge altyapısı, meydan ve cami, parklar, okul, hastane, sahalar, gizli bar ve rulet, fare yarışı, müzisyenler |
-| **6** | **Ulaşım** | trafikte duran araçlar, geçen tren | yapılacak: trafik, otomobil, bisiklet, ev, tren yolculuğu, sahil |
+| **5** | **Şehir** | park, küçük tapınak, istasyon, market, kafe var | tamam: bölge altyapısı, meydan ve cami, parklar, çarşı, okul, hastane, sahalar, gizli bar ve rulet, fare yarışı, müzisyenler, sahil. Futbolda düşük kare düzeltmesi denenmedi; gerçek telefonda denenmedi |
+| **6** | **Ulaşım** | trafikte duran araçlar, geçen tren | sınanıyor: trafik, otomobil, ev ve tren geçti; bisiklet düzeltildi, denenmedi; yüzme, şezlong ve voleybol denenmedi |
 | **7** | **Görüntü** | bulut, HDRI, saçılma var; üç sıra uzak dağ, yaprak kartlarını koruyan sade modeller ve üst üste binen kaplamaların düzeltmesi yazıldı (`Tools/Kontrol/cakisan_yuzey.py` bütün şehri tarar), oyunda görülmedi | ray tracing (Lumen, sorgu ışınları) Windows paketine eklendi, gerçek kartta denenmedi. DLSS: motorda yok, NVIDIA eklentisi NVIDIA'nın sitesinden lisans kabulüyle iniyor ve herkese açık depoya konamaz; kullanıcı kararı bekliyor |
 | **8** | **Ayarlar** | tema, kalite, ses, hassasiyet, arayüz boyutu | dört sayfa yazıldı: grafik başlıkları, çizim çözünürlüğü, FPS sınırı, V-Sync, pencere, parlaklık, görüş açısı; dört ses; hassasiyet, tuş atama, dokunmatik düzeni; alt yazı, ilk ayarlara dönüş. Derleme denetiminden geçti, oyunda denenmedi |
 | **9** | **Çay ve tabelalar** | çay stoğu ve müşteriye ikram var | yazıldı: oyuncu çayını bardaktan yudum yudum içer (stok, gider, ses, yarım saat el çabukluğu); menü panosu ve ayaklı pano gerçek fiyatı gösterir; vitrinde AÇIK/KAPALI levhası var. Bulutta denenmedi |
@@ -92,6 +92,16 @@ boyuta göre. Şehri büyütmeden önce haritanın bölgelere ayrılıp uzaktaki
 - **Performans:** dükkân içleri 326-387, gündüz caddesi 758, gece 831 çizim çağrısı. Aynı anda yalnız girilen dükkân kuruludur.
 - **Eksik kalan:** gerçek telefonda deneme. Kapıdan girince ekran kısa süre kararır; odalar dışarıdan camdan görünen vitrinle aynı
   değildir. Konuşmalar yazılıdır, seslendirme kısa tepki sesleridir. Dükkânlar arası fiyat değişmez.
+
+## 5. aşamanın sonucu (31 Aralık 2026)
+
+- **Yapılanlar:** bölge bölge kurulup kaldırılan şehir; meydan ve cami, büyük park, çarşı, okul, hastane, benzinlik, eczane,
+  sahil ve iskele; salıncak, kaydırak, basketbol, futbol; otobüs, müzisyenler; gizli bar, rulet, fare yarışı (yalnız oyun parası).
+- **Testler (8a2acf9):** oyunun içinde 90 denetimin 87'si. Bölge, park, çarşı, basketbol, rulet ve fare yarışı geçti.
+- **Kalanlar:** `futbol` (test makinesinin düşük kare hızında koşucu topu atlıyordu), `meydan_gezilir` (6. aşamada açılan kavşağın
+  köşelerinde zemin çarpışması eksikti), `bisiklet` (6. aşama). Üçü düzeltildi (104b0a4), Unreal'da yeniden denenmedi.
+- **Paketler:** Android ve Windows yayında; Windows buluttaki gerçek Windows'ta 78 denetimin 75'ini geçti.
+- **Eksik kalan:** gerçek telefonda deneme; Windows Unreal Editor'de proje paketinin açılması.
 
 ## Kurallar
 
