@@ -6,6 +6,8 @@
 #include "Components/StaticMeshComponent.h"
 #include "Dom/JsonObject.h"
 #include "Engine/SkeletalMesh.h"
+#include "Camera/PlayerCameraManager.h"
+#include "Kismet/GameplayStatics.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Engine/StaticMesh.h"
 
@@ -191,6 +193,13 @@ void AKoftePerson::Act(const FKofteActing& S, float Dt)
 	if (S.Act == EKofteAct::Eat) Hold("SM_DurumPaper");
 	else if (S.Act == EKofteAct::Phone && !bWalking) Hold("SM_PhoneHand");
 	else Hold(NAME_None);
+	// uzaktaki kişinin gölgesi haritaya girmez; ayağının altındaki temas lekesi kalır. Arada pay var: sınırda yanıp sönmesin
+	if (const APlayerCameraManager* Cam = UGameplayStatics::GetPlayerCameraManager(this, 0))
+	{
+		const double Far = FVector::Dist2D(Cam->GetCameraLocation(), Goal);
+		const bool bCasts = Body->CastShadow ? Far < 2800.0 : Far < 2400.0;
+		if (bCasts != static_cast<bool>(Body->CastShadow)) for (UPrimitiveComponent* C : {static_cast<UPrimitiveComponent*>(Body), static_cast<UPrimitiveComponent*>(Hand), static_cast<UPrimitiveComponent*>(Umbrella)}) C->SetCastShadow(bCasts);
+	}
 	if (Umbrella->IsVisible() != S.bUmbrella) Umbrella->SetVisibility(S.bUmbrella);
 	if (S.bUmbrella) Umbrella->SetRelativeLocation(FVector(14, 16, HeightCm * 0.62f - 80.0f)); // eli hizasında sap
 }
