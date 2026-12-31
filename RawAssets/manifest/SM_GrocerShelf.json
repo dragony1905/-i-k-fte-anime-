@@ -1,0 +1,26 @@
+{
+ "name": "SM_GrocerShelf",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_GrocerShelf.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_GrocerShelf.glb",
+ "triangles": 6640,
+ "dimensions_m": [
+  1.84,
+  0.42,
+  2.1
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_Paper",
+  "M_Food",
+  "M_MetalPainted",
+  "M_Chrome",
+  "M_Ceramic",
+  "M_Gold"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "bakkal rafı 1.8x0.40x2.05: ahşap; makarna, konserve, salça, yağ, bakliyat kavanozları"
+}

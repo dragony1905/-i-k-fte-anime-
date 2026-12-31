@@ -1,0 +1,21 @@
+{
+ "name": "SM_ClinicPosters",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_ClinicPosters.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_ClinicPosters.glb",
+ "triangles": 1247,
+ "dimensions_m": [
+  1.7,
+  0.038,
+  1.0
+ ],
+ "materials": [
+  "M_Paper",
+  "M_Plastic"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "muayene köşesinin duvarı 1.7x0.03x1.0: göz tablosu, kalp ve diş afişi"
+}

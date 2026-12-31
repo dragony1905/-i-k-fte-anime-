@@ -60,6 +60,7 @@ void AKoftePerson::Become(int32 InKey, FName CharacterMesh)
 	Key = InKey;
 	Worn = CharacterMesh;
 	Current = EKofteAct::Stand;
+	Doing = NAME_None;
 	OneShotLeft = 0.0f;
 	UKofteAssets* Assets = UKofteAssets::Get(this);
 	USkeletalMesh* Mesh = Assets ? Assets->Character(CharacterMesh) : nullptr;
@@ -121,6 +122,25 @@ void AKoftePerson::OneShot(FName Clip, float Blend)
 	if (bSeated) return; // otururken ayakta oynanan klipler kullanılmaz
 	Anim->Play(Clip, false, Blend);
 	OneShotLeft = 1.8f;
+}
+
+void AKoftePerson::Hang(UStaticMeshComponent* C, FName Bone, const FTransform& At, const FVector& Root) const
+{
+	const USkeletalMesh* M = Body->GetSkeletalMeshAsset();
+	if (!C || !M) return;
+	const FReferenceSkeleton& Ref = M->GetRefSkeleton();
+	FQuat Turn = FQuat::Identity;
+	for (int32 I = Ref.FindBoneIndex(Bone); I != INDEX_NONE; I = Ref.GetParentIndex(I)) Turn = Ref.GetRefBonePose()[I].GetRotation() * Turn;
+	const FQuat Back = Turn.Inverse(); // kemiğin dinlenme duruşu; konum ortak iskeletinki (Root), boy farkı kemikle gelir
+	C->AttachToComponent(Body, FAttachmentTransformRules::KeepRelativeTransform, Bone);
+	C->SetRelativeTransform(FTransform(Back * At.GetRotation(), Back.RotateVector(At.GetLocation() - Root)));
+}
+
+void AKoftePerson::Perform(FName Clip)
+{
+	if (!Anim || Doing == Clip) return;
+	Doing = Clip;
+	Clip.IsNone() ? Anim->StopAction(0.4f) : Anim->Play(Clip, true, 0.4f);
 }
 
 void AKoftePerson::Enter(EKofteAct Next)

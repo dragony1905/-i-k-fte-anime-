@@ -1,0 +1,31 @@
+{
+ "name": "SM_CanteenCounter",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_CanteenCounter.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_CanteenCounter.glb",
+ "triangles": 5806,
+ "dimensions_m": [
+  3.44,
+  0.68,
+  1.32
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_WoodDark",
+  "M_MetalPainted",
+  "M_Chrome",
+  "M_Glass",
+  "M_WoodCounter",
+  "M_Lavash",
+  "M_Food",
+  "M_FoodWet",
+  "M_LemonSkin",
+  "M_Paper",
+  "M_GlassTint"
+ ],
+ "collisions": 2,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "kantin tezgâhı 3.4x0.66x1.32: sarı-yeşil ön yüz, cam bölmede poğaça, simit, meyve"
+}

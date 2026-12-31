@@ -1,0 +1,25 @@
+{
+ "name": "SM_Mocktail",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_Mocktail.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_Mocktail.glb",
+ "triangles": 1360,
+ "dimensions_m": [
+  0.095,
+  0.081,
+  0.215
+ ],
+ "materials": [
+  "M_GlassTint",
+  "M_FoodWet",
+  "M_LemonSkin",
+  "M_Food",
+  "M_Paper",
+  "M_LeafSolid"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "narlı mahzen kokteyli (alkolsüz)"
+}

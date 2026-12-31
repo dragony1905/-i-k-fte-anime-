@@ -1,0 +1,26 @@
+{
+ "name": "SM_GizliKapi",
+ "category": "Carsi",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Carsi/SM_GizliKapi.fbx",
+ "glb": "RawAssets/Meshes/Carsi/SM_GizliKapi.glb",
+ "triangles": 1190,
+ "dimensions_m": [
+  1.86,
+  1.55,
+  2.489
+ ],
+ "materials": [
+  "M_FacadeTile",
+  "M_Concrete",
+  "M_Copper",
+  "M_MetalPainted",
+  "M_Gold",
+  "M_WindowGlow",
+  "M_Emissive"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "gizli barın kapısı: restoranın yan duvarındaki girintide aşağı inen basamaklar, koyu demir kapı, küçük lamba; köken duvar düzlemi, ön -Y, +Y içeri"
+}

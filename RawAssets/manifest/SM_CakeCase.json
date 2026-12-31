@@ -1,0 +1,29 @@
+{
+ "name": "SM_CakeCase",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_CakeCase.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_CakeCase.glb",
+ "triangles": 5950,
+ "dimensions_m": [
+  1.32,
+  0.622,
+  1.28
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_Rubber",
+  "M_MetalPainted",
+  "M_Chrome",
+  "M_Glass",
+  "M_Emissive",
+  "M_Food",
+  "M_FoodWet",
+  "M_Ceramic",
+  "M_Paper"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "pasta vitrini 1.3x0.60x1.28: iki raflı cam dolap, sekiz tatlı"
+}

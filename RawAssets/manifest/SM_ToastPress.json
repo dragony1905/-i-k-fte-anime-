@@ -1,0 +1,24 @@
+{
+ "name": "SM_ToastPress",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_ToastPress.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_ToastPress.glb",
+ "triangles": 384,
+ "dimensions_m": [
+  0.38,
+  0.369,
+  0.261
+ ],
+ "materials": [
+  "M_MetalBrushed",
+  "M_Rubber",
+  "M_Lavash",
+  "M_Plastic",
+  "M_Emissive"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "tost makinesi 0.42x0.40x0.30"
+}

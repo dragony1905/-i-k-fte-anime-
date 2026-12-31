@@ -1,0 +1,26 @@
+{
+ "name": "SM_GroundOkul",
+ "category": "Okul",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Okul/SM_GroundOkul.fbx",
+ "glb": "RawAssets/Meshes/Okul/SM_GroundOkul.glb",
+ "triangles": 2992,
+ "dimensions_m": [
+  82.0,
+  62.0,
+  0.147
+ ],
+ "materials": [
+  "M_Asphalt",
+  "M_Concrete",
+  "M_MetalPainted",
+  "M_Sidewalk",
+  "M_Grass",
+  "M_StonePaving",
+  "M_RoadPaint"
+ ],
+ "collisions": 27,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "okul bölgesinin zemini: yol, dönüş cebi, kaldırım, bahçe, saha, otopark; köken dünyada (150, -53)"
+}

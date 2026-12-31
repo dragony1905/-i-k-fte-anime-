@@ -1,0 +1,29 @@
+{
+ "name": "SM_BarberStation",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_BarberStation.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_BarberStation.glb",
+ "triangles": 1852,
+ "dimensions_m": [
+  1.52,
+  0.42,
+  2.06
+ ],
+ "materials": [
+  "M_WoodDark",
+  "M_Rubber",
+  "M_Gold",
+  "M_Ceramic",
+  "M_Chrome",
+  "M_Plastic",
+  "M_Emissive",
+  "M_Paper",
+  "M_GlassTint",
+  "M_Fabric"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "berber aynası ve lavabosu 1.5x0.46x2.12: ışıklı ayna, evye, şişeler, tarak kabı"
+}

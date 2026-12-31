@@ -140,7 +140,8 @@ float raw_ = saturate(-max(max(abs(rp_.x) - 440.0, abs(rp_.y + 1000.0) - 420.0),
 float in_ = raw_ * Room.a;
 float rin_ = raw_ * saturate(Room.a * 4.0 - 3.0); // telefon ve tarayıcı çizicisinde 1; Lumen'de 0: gökyüzünün kesilmesini ve yansımayı Lumen hesaplar, Room yalnızca dolgu ışığı kalır
 float deep_ = saturate((-580.0 - WP.y) / 520.0);
-float2 side_ = min(WP.xy - float2(-4600.0, WP.x > 4600.0 ? -3300.0 : -4400.0), float2(19000.0, WP.x > 4600.0 ? 2200.0 : 1700.0) - WP.xy); // mahalle, doğusundaki meydan ve büyük park
+bool south_ = WP.y > 2200.0 && WP.x > 6600.0; // çarşı ve okul yolu
+float2 side_ = south_ ? min(WP.xy - float2(6600.0, 2000.0), float2(23200.0, 8400.0) - WP.xy) : min(WP.xy - float2(-4600.0, WP.x > 4600.0 ? -3300.0 : -4400.0), float2(19000.0, WP.x > 6600.0 ? 2500.0 : WP.x > 4600.0 ? 2200.0 : 1700.0) - WP.xy); // mahalle, doğusundaki meydan ve büyük park
 float edge_ = saturate(min(min(side_.x, side_.y), 790.0 - WP.z) / 140.0);
 float open_ = pow(saturate(VSky.a + dot(VSky.rgb - 0.5, RN * float3(1.0, -1.0, 1.0))) + 0.0005, 0.80);
 float sky_ = lerp(lerp(1.0, open_, edge_ * Vol), lerp(0.62, 0.20, deep_), rin_);
@@ -274,7 +275,10 @@ float3 at_ = WP + VN * 24.0;
 float2 a_ = clamp((at_.xy - float2(-4600.0, -4400.0)) / 25.0, 0.5, float2(367.5, 243.5));
 float2 b_ = clamp((at_.xy - float2(4600.0, -3300.0)) / 50.0, 0.5, float2(155.5, 109.5)) + float2(0.0, 246.0);
 float2 c_ = clamp((at_.xy - float2(12400.0, -3300.0)) / 50.0, 0.5, float2(131.5, 109.5)) + float2(158.0, 246.0); // büyük park, meydanın sağında
-return float3((WP.x > 12400.0 ? c_ : WP.x > 4600.0 ? b_ : a_) / float2(368.0, 356.0), at_.z / 800.0);)"), CMOT_Float3, {{"WP", Wp}, {"VN", G.Node<UMaterialExpressionVertexNormalWS>()}});
+float2 d_ = clamp((at_.xy - float2(6600.0, 2200.0)) / 50.0, 0.5, float2(167.5, 123.5)) + float2(0.0, 358.0);     // çarşı
+float2 e_ = clamp((at_.xy - float2(15000.0, 2200.0)) / 50.0, 0.5, float2(163.5, 123.5)) + float2(170.0, 358.0);  // okul yolu
+float2 s_ = WP.x > 15000.0 ? e_ : d_;
+return float3((WP.y > 2200.0 && WP.x > 6600.0 ? s_ : WP.x > 12400.0 ? c_ : WP.x > 4600.0 ? b_ : a_) / float2(368.0, 482.0), at_.z / 800.0);)"), CMOT_Float3, {{"WP", Wp}, {"VN", G.Node<UMaterialExpressionVertexNormalWS>()}});
 	auto* UvwShop = G.Hlsl(TEXT("Dükkân hacmi"), TEXT("return (WP + VN * 9.0 - float3(-460.0, -1440.0, 0.0)) / float3(920.0, 880.0, 340.0);"), CMOT_Float3, {{"WP", Wp}, {"VN", G.Node<UMaterialExpressionVertexNormalWS>()}});
 	auto Volume = [&](const TCHAR* Name, UVolumeTexture* T, UMaterialExpression* At)
 	{
@@ -878,7 +882,7 @@ UVolumeTexture* FKofteMaterials::Volume(const FString& RawDir, const TCHAR* Name
 {
 	if (UVolumeTexture* Old = bRebuild ? nullptr : LoadObject<UVolumeTexture>(nullptr, *FString::Printf(TEXT("/Game/Kofte/Textures/%s.%s"), Name, Name), nullptr, LOAD_NoWarn | LOAD_Quiet)) return Old;
 	const bool bShop = FCString::Strcmp(Name, TEXT("V_Dukkan")) == 0;
-	const int32 X = bShop ? 92 : 368, Y = bShop ? 88 : 356, Z = bShop ? 34 : 20;
+	const int32 X = bShop ? 92 : 368, Y = bShop ? 88 : 482, Z = bShop ? 34 : 20;
 	FImage I;
 	if (!FImageUtils::LoadImage(*(RawDir / TEXT("Textures") / Name + TEXT(".png")), I) || I.SizeX != X || I.SizeY != Y * Z)
 	{

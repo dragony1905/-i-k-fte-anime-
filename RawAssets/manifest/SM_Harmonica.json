@@ -1,0 +1,24 @@
+{
+ "name": "SM_Harmonica",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_Harmonica.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_Harmonica.glb",
+ "triangles": 610,
+ "dimensions_m": [
+  0.16,
+  0.089,
+  0.073
+ ],
+ "materials": [
+  "M_Plastic",
+  "M_Fabric",
+  "M_WoodDark",
+  "M_Chrome",
+  "M_Gold"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "mızıka, açık kutusunda"
+}

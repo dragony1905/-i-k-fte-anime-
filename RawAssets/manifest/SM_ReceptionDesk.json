@@ -1,0 +1,24 @@
+{
+ "name": "SM_ReceptionDesk",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_ReceptionDesk.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_ReceptionDesk.glb",
+ "triangles": 1524,
+ "dimensions_m": [
+  2.34,
+  0.74,
+  1.372
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_Plastic",
+  "M_Ceramic",
+  "M_Paper",
+  "M_LeafSolid"
+ ],
+ "collisions": 2,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "danışma bankosu 2.3x0.74x1.08: ahşap ön, beyaz üst, dosyalar, çiçek"
+}

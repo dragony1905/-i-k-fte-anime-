@@ -1,0 +1,20 @@
+{
+ "name": "SM_OrigamiCrane",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_OrigamiCrane.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_OrigamiCrane.glb",
+ "triangles": 78,
+ "dimensions_m": [
+  0.307,
+  0.207,
+  0.106
+ ],
+ "materials": [
+  "M_Paper"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "üç kâğıt turna"
+}

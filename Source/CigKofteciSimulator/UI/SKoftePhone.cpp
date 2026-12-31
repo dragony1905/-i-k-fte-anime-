@@ -444,8 +444,8 @@ TSharedRef<SWidget> SKoftePhone::Ledger()
 	{
 		const ELedger L = static_cast<ELedger>(I);
 		if (S->Today.Get(L) == 0) continue;
-		const bool bIn = L == ELedger::Sales || L == ELedger::Tips || L == ELedger::BranchIncome || L == ELedger::QuestReward;
-		Rows->AddSlot().AutoHeight().Padding(0, 3)[Line(Ui::Text(Tr(LedgerNameTr(L)), 14), Ui::Text(FText::FromString((bIn ? TEXT("+") : TEXT("−")) + KofteUE::Yen(S->Today.Get(L))), 14, 1, bIn ? EKofteInk::Good : EKofteInk::Text))];
+		const bool bIn = L == ELedger::Sales || L == ELedger::Tips || L == ELedger::BranchIncome || L == ELedger::QuestReward || (L == ELedger::Play && S->Today.Get(L) < 0); // mahzende kazanılan gün eksi yazılır
+		Rows->AddSlot().AutoHeight().Padding(0, 3)[Line(Ui::Text(Tr(LedgerNameTr(L)), 14), Ui::Text(FText::FromString((bIn ? TEXT("+") : TEXT("−")) + KofteUE::Yen(FMath::Abs(S->Today.Get(L)))), 14, 1, bIn ? EKofteInk::Good : EKofteInk::Text))];
 	}
 	Rows->AddSlot().AutoHeight().Padding(0, 10, 0, 0)[Line(Ui::Text(INVTEXT("Bugünkü işletme kârı"), 16, 1), Ui::Text(KofteUE::YenText(S->Today.Profit()), 18, 2, S->Today.Profit() >= 0 ? EKofteInk::Good : EKofteInk::Bad))];
 	// son 14 günün kâr çubukları

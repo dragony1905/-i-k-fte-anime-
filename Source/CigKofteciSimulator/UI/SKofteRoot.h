@@ -17,6 +17,7 @@ public:
 	virtual int32 OnPaint(const FPaintArgs& Args, const FGeometry& G, const FSlateRect& Clip, FSlateWindowElementList& Out, int32 Layer, const FWidgetStyle& Style, bool bEnabled) const override;
 
 private:
+	TSharedRef<SWidget> Casino();
 	TSharedRef<SWidget> Cine();    // sinematikte alt yazı ve geçme ipucu
 	TSharedRef<SWidget> Photo();   // fotoğraf modunun düğmeleri
 	TWeakObjectPtr<AKofteController> PC;

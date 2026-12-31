@@ -1,0 +1,27 @@
+{
+ "name": "SM_RoomRestoran",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_RoomRestoran.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_RoomRestoran.glb",
+ "triangles": 1676,
+ "dimensions_m": [
+  6.64,
+  5.45,
+  2.97
+ ],
+ "materials": [
+  "M_WoodCounter",
+  "M_Plaster",
+  "M_WoodDark",
+  "M_PaperGlow",
+  "M_Chrome",
+  "M_MetalPainted",
+  "M_Emissive",
+  "M_TileWhite"
+ ],
+ "collisions": 6,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "Yōshoku Hinata'nın içi"
+}

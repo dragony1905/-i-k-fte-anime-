@@ -1,0 +1,26 @@
+{
+ "name": "SM_GuitarWall",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_GuitarWall.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_GuitarWall.glb",
+ "triangles": 7524,
+ "dimensions_m": [
+  3.0,
+  0.159,
+  1.3
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_WoodDark",
+  "M_WoodCounter",
+  "M_Plastic",
+  "M_Chrome",
+  "M_CarPaint",
+  "M_Paper"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "çalgı duvarı 3.0x0.14x1.30: iki akustik ve iki elektro gitar, şamisen, iki keman"
+}

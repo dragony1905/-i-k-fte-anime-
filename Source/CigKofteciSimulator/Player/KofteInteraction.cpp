@@ -6,6 +6,8 @@
 #include "Player/KofteCharacter.h"
 #include "Player/KofteController.h"
 #include "World/KoftePlayground.h"
+#include "World/KofteBuskers.h"
+#include "World/KofteCasino.h"
 #include "World/KofteInterior.h"
 #include "World/KofteParticles.h"
 #include "World/KofteShop.h"
@@ -199,6 +201,27 @@ void UKofteInteraction::Scan()
 		for (const AKoftePlayground::FSpot& P : Toys)
 			P.bSlide ? Add(EKofteUse::Slide, P.Id, P.At, 125.0, 0.8, INVTEXT("Kaydıraktan kay"), FText::GetEmpty(), "ruzgar") : Add(EKofteUse::Swing, P.Id, P.At, 120.0, 0.85, INVTEXT("Salıncağa bin"), INVTEXT("İleri ve geri basarak hızlan"), "ruzgar");
 	}
+	// --- otobüs durağı: halka hattın iki komşu durağı
+	for (int32 I = 0, N = static_cast<int32>(BusStops().size()); I < N; ++I)
+	{
+		const FVector At = KofteUE::ToUE(BusStops()[static_cast<size_t>(I)].At, 0.12);
+		if (FVector::DistSquared2D(At, Me) > FMath::Square(260.0)) continue;
+		for (int32 D = 0; D < 2; ++D)
+		{
+			const int32 To = (I + (D == 0 ? 1 : N - 1)) % N;
+			Add(EKofteUse::Bus, To, At + FVector(D * 30.0, 0, 90.0), 230.0, 0.75 - 0.1 * D, FText::Format(INVTEXT("Otobüs: {0}"), KofteUE::Txt(BusStops()[static_cast<size_t>(To)].NameTr)), IsBusRunning(S.Clock.Hour()) ? KofteUE::YenText(BusFare) : INVTEXT("Seferler 06.00-23.00"), "kamyon");
+		}
+	}
+	// --- sokak müzisyeni
+	if (const AKofteBuskers* Band = AKofteBuskers::Get(this); Band && Band->Gig() >= 0)
+	{
+		const FMusicianInfo& M = FStreetMusic::Info(static_cast<size_t>(Band->Who()));
+		for (int32 I = 0; I < 2; ++I) // 100 ve 500 yen; cebinde yoksa önerilmez
+		{
+			const FYen Yen = FStreetMusic::Tips[static_cast<size_t>(I)];
+			if (S.Cash >= Yen) Add(EKofteUse::Tip, Band->Who(), Band->BoxAt(), 190.0, 0.8 + 0.2 * I, FText::Format(INVTEXT("Bahşiş ver · {0}"), KofteUE::YenText(Yen)), FText::Format(INVTEXT("{0}, {1}"), KofteUE::Txt(M.Name), KofteUE::Txt(M.InstrumentTr)), "para", static_cast<int32>(Yen));
+		}
+	}
 	// --- komşu dükkânların kapıları
 	for (size_t I = 0; I < NumStores; ++I)
 	{
@@ -207,6 +230,11 @@ void UKofteInteraction::Scan()
 		float Yaw = 0.0f;
 		if (!AKofteInterior::Door(V, At, Yaw)) continue;
 		const FText Sign = FText::Format(INVTEXT("{0} · {1}"), KofteUE::Txt(Info(V).NameTr), AKofteInterior::Hours(V));
+		if (V == EStore::Bar && !S.Life.bBarFound) // kapı duvarın parçası gibi durur: ancak dibine gelen fark eder
+		{
+			Add(EKofteUse::EnterStore, static_cast<int32>(I), At + FRotator(0, Yaw, 0).Vector() * 40.0, 130.0, 0.95, S.IsStoreOpen(V) ? INVTEXT("Duvarı it") : INVTEXT("Duvarı yokla"), S.IsStoreOpen(V) ? INVTEXT("Tahtaların arkasından müzik geliyor") : INVTEXT("Bu duvarda bir tuhaflık var"), "kilit");
+			continue;
+		}
 		if (S.IsStoreOpen(V)) Add(EKofteUse::EnterStore, static_cast<int32>(I), At + FRotator(0, Yaw, 0).Vector() * 40.0, 175.0, 0.85, INVTEXT("İçeri gir"), Sign, "kapi_acik");
 		else Add(EKofteUse::EnterStore, static_cast<int32>(I), At + FRotator(0, Yaw, 0).Vector() * 40.0, 150.0, 1.5, INVTEXT("Kapalı"), Sign, "kapi_kapali");
 	}
@@ -265,6 +293,12 @@ void UKofteInteraction::ScanStore(const AKofteInterior& In)
 	}
 	if (In.ClerkId() >= 0) Offer(EKofteUse::Talk, In.ClerkId(), In.ClerkAt(), 215.0, 1.0, INVTEXT("Konuş"), Who, "sohbet");
 	for (const int32 Id : S.Shoppers(V)) if (const AKoftePerson* P = In.Find(Id)) Offer(EKofteUse::Talk, Id, P->GetActorLocation(), 170.0, 1.05, INVTEXT("Konuş"), KofteUE::Txt(S.Town.Residents[static_cast<size_t>(Id)].Name), "sohbet");
+	if (const AKofteCasino* Play = AKofteCasino::Get(this); V == EStore::Bar && Play)
+	{
+		FVector At;
+		if (Play->Table(0, At)) Offer(EKofteUse::Roulette, 0, At, 175.0, 0.8, INVTEXT("Rulet oyna"), INVTEXT("Yalnızca oyun parası"), "yildiz");
+		if (Play->Table(1, At)) Offer(EKofteUse::Mice, 1, At, 190.0, 0.8, INVTEXT("Fare yarışı"), INVTEXT("Bahis koy ya da seyret"), "yildiz");
+	}
 	Offer(EKofteUse::LeaveStore, 0, In.ExitAt(), 150.0, 1.1, INVTEXT("Dışarı çık"), KofteUE::Txt(Info(V).NameTr), "kapi_acik");
 }
 
@@ -358,7 +392,7 @@ void UKofteInteraction::Perform(const FKofteTarget& T)
 		const FGoodInfo& W = Info(G);
 		const FYen Price = S.GoodPrice(G);
 		const ECommand C = S.Buy(G);
-		if (C == ECommand::Invalid) PC->Notify(W.Kind == EGoodKind::Decor ? INVTEXT("Bundan dükkânında zaten var") : G == EGood::ShopFlowers ? INVTEXT("Vitrindeki çiçekler daha taze") : INVTEXT("Dükkân zaten tertemiz"), "bilgi", 2);
+		if (C == ECommand::Invalid) PC->Notify(W.Kind == EGoodKind::Decor ? INVTEXT("Bundan dükkânında zaten var") : G == EGood::ShopFlowers ? INVTEXT("Vitrindeki çiçekler daha taze") : G == EGood::Haircut ? INVTEXT("Tıraşın daha taze, bir iki gün sonra gel") : G == EGood::Checkup ? INVTEXT("Sağlığın yerinde, on gün sonra gel") : G == EGood::ShopTunes ? INVTEXT("Dükkânında zaten kiralık plak çalıyor") : INVTEXT("Dükkân zaten tertemiz"), "bilgi", 2);
 		else if (C == ECommand::TrayFull) PC->Notify(INVTEXT("Çantanda bundan yeterince var"), "canta", 2);
 		else if (PC->ReportCommand(C))
 		{
@@ -379,6 +413,20 @@ void UKofteInteraction::Perform(const FKofteTarget& T)
 		PC->Notify(FText::Format(INVTEXT("{0} çiğ köfteni aldı · +{1}"), KofteUE::Txt(Info(static_cast<EStore>(T.Id)).NameTr), KofteUE::YenText(Got)), "para", 1);
 		if (Audio) Audio->Play("S_Coins");
 		if (const AKofteInterior* In = AKofteInterior::Get(this)) if (AKoftePerson* P = In->Clerk()) { P->Speak(1.4f); P->Emote(EKofteFace::HappyClosed, 2.5f); P->OneShot("Happy"); }
+		break;
+	}
+	case EKofteUse::Bus: PC->RideBus(T.Id); break;
+	case EKofteUse::Roulette:
+	case EKofteUse::Mice: PC->OpenCasino(T.Id); break;
+	case EKofteUse::Tip:
+	{
+		const FTipReply R = S.TipMusician(T.Id, T.Extra);
+		if (R.Result != EBetResult::Ok) { PC->Notify(KofteUE::Txt(R.Line.empty() ? std::string(BetResultTr(R.Result)) : R.Line), "para", 2); break; }
+		Hero->Gesture("Serve");
+		Hero->Emote(EKofteFace::HappyClosed, 2.5f);
+		PC->Notify(FText::Format(INVTEXT("{0}: “{1}” · −{2}"), KofteUE::Txt(FStreetMusic::Info(static_cast<size_t>(T.Id)).Name), KofteUE::Txt(R.Line), KofteUE::YenText(R.Yen)), "para", 1);
+		if (Audio) Audio->PlayAt("S_Coins", T.At);
+		if (AKofteBuskers* Band = AKofteBuskers::Get(this)) Band->Thank(T.Extra >= 500);
 		break;
 	}
 	case EKofteUse::Snack:

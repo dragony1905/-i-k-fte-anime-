@@ -1,0 +1,29 @@
+{
+ "name": "SM_RecordPlayer",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_RecordPlayer.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_RecordPlayer.glb",
+ "triangles": 1960,
+ "dimensions_m": [
+  0.42,
+  0.426,
+  0.425
+ ],
+ "materials": [
+  "M_WoodCounter",
+  "M_MetalBrushed",
+  "M_Rubber",
+  "M_Chrome",
+  "M_Plastic",
+  "M_Paper",
+  "M_Gold",
+  "M_Emissive",
+  "M_Fabric",
+  "M_GlassTint"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "ahşap kasalı pikap: dönen plak, iğne kolu, açık kapak"
+}

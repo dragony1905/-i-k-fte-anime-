@@ -118,6 +118,13 @@ void UKofteAudio::Loop(FName Sound, float V)
 	L->Target = V;
 }
 
+UAudioComponent* UKofteAudio::Hang(FName Sound, bool bFar)
+{
+	UKofteAssets* Assets = UKofteAssets::Get(this);
+	USoundWave* W = Assets ? Assets->Sound(Sound) : nullptr;
+	return W ? UGameplayStatics::SpawnSoundAtLocation(this, W, FVector::ZeroVector, FRotator::ZeroRotator, 0.001f, 1.0f, 0.0f, bFar ? Far : Near, nullptr, false) : nullptr;
+}
+
 void UKofteAudio::Voice(int32 VisitId, const TCHAR* Mood)
 {
 	UKofteGameSubsystem* Game = UKofteGameSubsystem::Get(this);

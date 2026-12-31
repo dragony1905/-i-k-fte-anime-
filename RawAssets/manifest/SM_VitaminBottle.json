@@ -1,0 +1,22 @@
+{
+ "name": "SM_VitaminBottle",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_VitaminBottle.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_VitaminBottle.glb",
+ "triangles": 1193,
+ "dimensions_m": [
+  0.114,
+  0.082,
+  0.134
+ ],
+ "materials": [
+  "M_Ceramic",
+  "M_Plastic",
+  "M_Paper"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "vitamin şişesi, iki kapsül"
+}

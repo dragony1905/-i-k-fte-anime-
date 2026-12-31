@@ -1,0 +1,22 @@
+{
+ "name": "SM_WaitChairs",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_WaitChairs.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_WaitChairs.glb",
+ "triangles": 1028,
+ "dimensions_m": [
+  1.656,
+  0.555,
+  0.828
+ ],
+ "materials": [
+  "M_Fabric",
+  "M_Chrome",
+  "M_Plastic"
+ ],
+ "collisions": 2,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "bekleme koltukları 1.65x0.58x0.82: üç kişilik"
+}

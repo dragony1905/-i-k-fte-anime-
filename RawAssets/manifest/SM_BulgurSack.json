@@ -1,0 +1,24 @@
+{
+ "name": "SM_BulgurSack",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_BulgurSack.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_BulgurSack.glb",
+ "triangles": 3758,
+ "dimensions_m": [
+  0.26,
+  0.26,
+  0.382
+ ],
+ "materials": [
+  "M_Fabric",
+  "M_Food",
+  "M_Paper",
+  "M_Plastic",
+  "M_WoodWarm"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "ağzı açık harç çuvalı, tahta kürek; 0.27x0.27x0.34"
+}

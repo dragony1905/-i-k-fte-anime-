@@ -4,7 +4,7 @@
 python3 ses_uret.py                    # hepsi -> RawAssets/Audio
 python3 ses_uret.py S_MusicDay S_Bell  # seçilenler (kayıt dosyaları yine tam yazılır)
 
-Düzey: kısa sesler tepe -3 dBFS; ortam -26 LUFS; müzik -18 LUFS (tepe en çok -1,5 dBFS).
+Düzey: kısa sesler tepe -3 dBFS; ortam -26 LUFS; müzik ve sokak müziği (busk) -18 LUFS (tepe en çok -1,5 dBFS).
 FLAC boyutu: 25 MB sınırı için örnekler 16 bitlik dosyada BITS kadar etkin bite yuvarlanır (alt bitler sıfır kalır; FLAC bunları saklamaz).
 """
 import json
@@ -22,12 +22,12 @@ OUT = os.path.join(ROOT, "RawAssets", "Audio")
 WORK = "/tmp/aud"
 SR = 48000
 LICENSE = "Özgün (bu proje için kodla sentezlendi)"
-BITS = {"amb": 12, "music": 12, "stinger": 13}            # etkin bit; yuvarlama gürültüsü -77 / -83 dBFS
-LOWPASS = {"amb": 10500, "music": 12000, "stinger": 13000}
+BITS = {"amb": 12, "music": 12, "busk": 12, "stinger": 13}            # etkin bit; yuvarlama gürültüsü -77 / -83 dBFS
+LOWPASS = {"amb": 10500, "music": 12000, "busk": 10500, "stinger": 13000}
 # Döngülerin dosyası eşit gürlüktedir (-26 LUFS); sahnedeki doğal farkı bu çarpanlar verir
 LOOP_GAIN = {"S_AmbStreetDay": .55, "S_AmbStreetNight": .45, "S_RainLight": .50, "S_RainHeavy": .85, "S_Wind": .50, "S_Birds": .50, "S_Cicadas": .45, "S_ShopRoomTone": .35, "S_FridgeHum": .30, "S_CustomersMurmur": .55, "S_KitchenBusy": .50}
 # Oyunda dengeli duyulması için önerilen çalma düzeyi (en yüksek 400 ms'lik LUFS hedefi)
-TARGET = {"step": -34, "kitchen": -25, "shop": -24, "street": -24, "ui": -27, "character": -23, "weather": -22, "ambience": -30, "music": -27}
+TARGET = {"step": -34, "kitchen": -25, "shop": -24, "street": -24, "ui": -27, "character": -23, "weather": -22, "ambience": -30, "music": -27, "busk": -21}
 
 
 def kweight(x):
@@ -93,19 +93,19 @@ def main():
                 x = signal.sosfiltfilt(signal.butter(4, LOWPASS[kind], "lp", fs=SR, output="sos"), x, axis=0)
             a = np.abs(x).max(1); e = np.flatnonzero(a > a.max() * 10 ** (-60 / 20)); n = min(len(x), e[-1] + 480); x = x[:n]        # sessiz kuyruğu kes
             f = min(480, n // 6); x[-f:] *= (.5 + .5 * np.cos(np.linspace(0, np.pi, f)))[:, None]; f = 48; x[:f] *= np.linspace(0, 1, f)[:, None]; w = np.hanning(len(x))[:, None]; x -= w * (x.sum(0) / w.sum())     # kısa vuruşta kalan DC'yi al
-        if kind in ("amb", "music"):
+        if kind in ("amb", "music", "busk"):
             t = -26 if kind == "amb" else -18
             for _ in range(3):
                 x = limit(x * 10 ** ((t - lufs(x, loop)) / 20), 10 ** (-1.6 / 20), loop)
         else:
             x *= 10 ** (-3 / 20) / np.abs(x).max()
         flac = kind in BITS; f = os.path.join(OUT, name + (".flac" if flac else ".wav"))
-        step = 2 ** (16 - BITS[kind]) if flac else 1; dith = 0 if kind == "amb" or kind == "music" else np.random.default_rng(len(x)).random(x.shape) - .5
+        step = 2 ** (16 - BITS[kind]) if flac else 1; dith = 0 if kind in ("amb", "music", "busk") else np.random.default_rng(len(x)).random(x.shape) - .5
         q = (np.clip(np.round(x * 32767 / step + dith), -32752 // step, 32752 // step) * step).astype("<i2")
         cmd = ["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", str(ch), "-i", "-", "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact"]
         cmd += ["-c:a", "flac", "-sample_fmt", "s16", "-compression_level", "12", "-lpc_type", "cholesky", "-lpc_passes", "2"] if flac else ["-c:a", "pcm_s16le"]
         subprocess.run(cmd + [f], input=q.tobytes(), check=True)
-        y = q / 32768; g = 10 ** ((TARGET[cat] - (lufs(y, loop) if kind in ("amb", "music") else momentary(y, loop))) / 20)
+        y = q / 32768; g = 10 ** ((TARGET[cat] - (lufs(y, loop) if kind in ("amb", "music", "busk") else momentary(y, loop))) / 20)
         reg[name] = dict(name=name, file=os.path.relpath(f, ROOT), loop=loop, category=cat, gain=LOOP_GAIN.get(name, round(float(np.clip(g, .05, 1)), 2)), duration=round(len(q) / SR, 3), channels=ch, kind=kind)
         print(f"{name:20s} {len(q) / SR:6.2f} sn {os.path.getsize(f) / 1024:7.0f} KB  {os.path.getsize(f) / 1024 / (len(q) / SR):5.0f} KB/sn", flush=True)
     json.dump(reg, open(reg_path, "w")); items = [reg[k] for k in reg if os.path.exists(os.path.join(ROOT, reg[k]["file"]))]

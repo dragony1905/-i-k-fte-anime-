@@ -1,0 +1,28 @@
+{
+ "name": "SM_CoffeeMachine",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_CoffeeMachine.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_CoffeeMachine.glb",
+ "triangles": 2254,
+ "dimensions_m": [
+  0.948,
+  0.47,
+  0.54
+ ],
+ "materials": [
+  "M_Chrome",
+  "M_MetalPainted",
+  "M_Rubber",
+  "M_WoodDark",
+  "M_Ceramic",
+  "M_Plastic",
+  "M_Emissive",
+  "M_GlassTint",
+  "M_Food"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "espresso makinesi ve değirmen 1.05x0.46x0.55"
+}

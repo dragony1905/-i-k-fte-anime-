@@ -1,0 +1,35 @@
+{
+ "name": "SM_Hastane",
+ "category": "Okul",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Okul/SM_Hastane.fbx",
+ "glb": "RawAssets/Meshes/Okul/SM_Hastane.glb",
+ "triangles": 10104,
+ "dimensions_m": [
+  28.464,
+  17.7,
+  16.96
+ ],
+ "materials": [
+  "M_FacadeTile",
+  "M_MetalPainted",
+  "M_GlassDark",
+  "M_Fabric",
+  "M_PaperGlow",
+  "M_Plaster",
+  "M_Plastic",
+  "M_Trim",
+  "M_Concrete",
+  "M_StonePaving",
+  "M_RoadPaint",
+  "M_Chrome",
+  "M_TileFloor",
+  "M_WoodWarm",
+  "M_Glass",
+  "M_Emissive"
+ ],
+ "collisions": 19,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "4 katlı hastane, 28 x 12 m; ana giriş ortada (y = -6), acil girişi ve saçağı x = -10; önü -Y"
+}

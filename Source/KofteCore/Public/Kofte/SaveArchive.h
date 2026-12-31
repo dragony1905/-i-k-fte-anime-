@@ -55,7 +55,7 @@ public:
 		uint32_t N = static_cast<uint32_t>(V.size());
 		*this & N;
 		if (!CanRead(N, 1)) return *this; // bozuk dosyada dev boyut ayırma
-		if (bLoading) { V.clear(); V.resize(N); }
+		if (bLoading) V = std::vector<T>(N);
 		for (T& E : V) { *this & E; if (bError) break; }
 		return *this;
 	}

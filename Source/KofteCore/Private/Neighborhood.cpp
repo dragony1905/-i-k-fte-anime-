@@ -305,6 +305,26 @@ void FNeighborhood::BuildPlan(FResident& R, const FGameClock& Clock, FRng& Rng)
 		Add(17.6f, 20.0f, R.Home, EActivity::Home, 0.0f);
 		break;
 	}
+	// Çarşı ve okul yolu: kahve, tıraş, ilaç, çalgı, okuldan çocuk almak, saha
+	{
+		auto Errand = [&](float Chance, float Hour, const char* Door, float Stay)
+		{
+			if (Rng.Chance(Chance)) Add(Hour, 25.0f, G.Find(Door), EActivity::Errand, Stay);
+		};
+		switch (R.Type)
+		{
+		case EArchetype::OfficeMan: Errand(bWeekend ? 0.6f : 0.0f, 12.4f, "kapi_berber", 35.0f); break;
+		case EArchetype::OfficeWoman: Errand(bWeekend ? 0.7f : 0.0f, 12.6f, "kapi_kafe", 45.0f); break;
+		case EArchetype::StudentGirl: Errand(bWeekend ? 0.6f : 0.3f, 17.0f, "kapi_kafe", 30.0f); break;
+		case EArchetype::StudentBoy: Errand(bWeekend ? 0.6f : 0.3f, 17.0f, "kapi_muzik", 25.0f); break;
+		case EArchetype::Grandma: Errand(0.35f, 11.9f, "kapi_eczane", 12.0f); break;
+		case EArchetype::Grandpa: Errand(0.35f, 11.9f, "kapi_berber", 30.0f); break;
+		case EArchetype::Mother: Errand(bWeekend ? 0.0f : 0.8f, 14.8f, "kapi_okul", 6.0f); Errand(0.4f, 12.0f, "kapi_bakkal", 12.0f); break;
+		case EArchetype::TouristTR: Errand(0.6f, 17.4f, "kapi_restoran", 40.0f); break;
+		case EArchetype::Musician: Errand(0.8f, 13.4f, "kapi_muzik", 45.0f); break;
+		default: Errand(0.6f, 18.8f, "kapi_benzin", 6.0f); break; // sporcu: su alır
+		}
+	}
 	// Dışarıda yemek: haftalık sıklıktan günlük olasılık
 	const FArchetypeInfo& A = Info(R.Type);
 	const float PDay = Clamp01(A.VisitsPerWeek / 7.0f * 1.7f);
@@ -342,11 +362,17 @@ constexpr FDoor Doors[] = {
 	{"kapi_market", {-32.5f, 5.8f}, {0, 1}}, {"kapi_camasir", {-14.4f, 5.7f}, {0, 1}}, {"kapi_cicek", {-8.2f, 5.7f}, {0, 1}}, {"kapi_ramen", {14.2f, 5.7f}, {0, 1}},
 	{"kapi_heights", {25.7f, 6.4f}, {0, 1}}, {"kapi_evc", {39.75f, 6.2f}, {0, 1}}, {"kapi_evd", {-40.5f, -5.9f}, {0, -1}}, {"kapi_izakaya", {-31.25f, -5.7f}, {0, -1}},
 	{"kapi_klinik", {-21.75f, -5.9f}, {0, -1}}, {"kapi_elektrik", {-12.0f, -5.7f}, {0, -1}}, {"kapi_maison", {1.0f, -6.4f}, {0, -1}}, {"kapi_firin", {13.75f, -5.7f}, {0, -1}},
-	{"kapi_eve", {23.5f, -6.0f}, {0, -1}}, {"kapi_evf", {34.5f, -6.0f}, {0, -1}}, {"kapi_eva", {-27.5f, 21.5f}, {-1, 0}}, {"kapi_machiya", {-13.25f, 27.0f}, {0, -1}}, {"kapi_evb", {-4.25f, 27.0f}, {0, -1}}, {"kapi_cami", {73.0f, 19.5f}, {-1, 0}}};
+	{"kapi_eve", {23.5f, -6.0f}, {0, -1}}, {"kapi_evf", {34.5f, -6.0f}, {0, -1}}, {"kapi_eva", {-27.5f, 21.5f}, {-1, 0}}, {"kapi_machiya", {-13.25f, 27.0f}, {0, -1}}, {"kapi_evb", {-4.25f, 27.0f}, {0, -1}}, {"kapi_cami", {73.0f, 19.5f}, {-1, 0}},
+	{"kapi_berber", {101.2f, -28.25f}, {-1, 0}}, {"kapi_muzik", {101.2f, -34.7f}, {-1, 0}}, {"kapi_eczane", {101.2f, -41.7f}, {-1, 0}}, {"kapi_kafe", {115.6f, -34.05f}, {1, 0}},
+	{"kapi_restoran", {112.8f, -42.5f}, {1, 0}}, {"kapi_bakkal", {129.65f, -47.2f}, {0, 1}}, {"kapi_benzin", {79.5f, -36.1f}, {0, 1}}, {"kapi_gizli", {119.9f, -38.0f}, {0, -1}},
+	{"kapi_carsi_ev1", {71.8f, -58.9f}, {0, -1}}, {"kapi_carsi_ap1", {93.2f, -58.9f}, {0, -1}}, {"kapi_carsi_ap2", {110.3f, -58.9f}, {0, -1}}, {"kapi_carsi_ev2", {129.3f, -58.9f}, {0, -1}},
+	{"kapi_carsi_ev3", {139.1f, -58.9f}, {0, -1}}, {"kapi_carsi_ev4", {146.86f, -47.1f}, {0, 1}}, {"kapi_okul", {172.0f, -34.9f}, {0, 1}}, {"kapi_hastane", {172.0f, -69.4f}, {0, -1}},
+	{"kapi_apt", {197.8f, -59.6f}, {0, -1}}, {"kapi_evg", {213.0f, -62.9f}, {0, -1}}, {"kapi_evh", {226.2f, -59.6f}, {0, -1}},
+};
 constexpr float DoorDepth = 1.3f; // cephe 0,3 m içeridedir: bu kadar yürüyen, duvarın arkasında kalır
 bool IsIndoor(EActivity A)
 {
-	return A == EActivity::Home || A == EActivity::Work || A == EActivity::Market || A == EActivity::Laundry || A == EActivity::Flower || A == EActivity::Bakery || A == EActivity::EatOut || A == EActivity::Mosque;
+	return A == EActivity::Home || A == EActivity::Work || A == EActivity::Market || A == EActivity::Laundry || A == EActivity::Flower || A == EActivity::Bakery || A == EActivity::EatOut || A == EActivity::Mosque || A == EActivity::Errand;
 }
 } // namespace
 

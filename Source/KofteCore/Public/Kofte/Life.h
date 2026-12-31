@@ -5,7 +5,12 @@
 namespace Kofte
 {
 // ---------------------------------------------------------------- dükkânlar
-enum class EStore : uint8_t { Market, Bakery, Flower, Ramen, Electric, Laundry, Count };
+enum class EStore : uint8_t
+{
+	Market, Bakery, Flower, Ramen, Electric, Laundry,
+	Grocer, Pharmacy, Cafe, Eatery, Barber, Music, Fuel, Clinic, School, Bar, // çarşı, okul yolu ve gizli bar (kayıt sürümü 4)
+	Count
+};
 constexpr size_t NumStores = Idx(EStore::Count);
 struct FStoreInfo
 {
@@ -28,6 +33,16 @@ enum class EGood : uint8_t
 	RamenBowl, RamenBox,                                                 // ramenci
 	MosaicLamp, Lanterns, LuckyCat, Flashlight,                          // elektrikçi
 	ApronWash, ClothWash,                                                // çamaşırhane
+	Bulgur, Salgam, Gazoz, Lokum,                                        // bakkal (kayıt sürümü 4)
+	Vitamin, HandCream, Cologne,                                         // eczane
+	Coffee, Cheesecake,                                                  // kafe
+	LentilSoup, Kebab,                                                   // restoran
+	Haircut,                                                             // berber
+	Harmonica, Record, ShopTunes,                                        // müzik dükkânı
+	Onigiri, CarScent,                                                   // benzin istasyonu
+	Checkup,                                                             // hastane
+	Toast, Origami,                                                      // okul kantini
+	Mocktail, Nuts,                                                      // gizli bar
 	Count
 };
 constexpr size_t NumGoods = Idx(EGood::Count);
@@ -85,6 +100,13 @@ struct FFavor
 };
 constexpr size_t MaxFavors = 3;
 
+// Otobüs: duraklar halka hattıdır; iki yöne de binilir
+struct FBusStop { const char* NameTr; FVec2 At; float Yaw; }; // At: inen yolcunun yeri; Yaw: yola bakan yön (plan)
+const std::vector<FBusStop>& BusStops();
+constexpr FYen BusFare = 210;
+constexpr float BusMinutes = 5.0f; // bir durak arası
+constexpr bool IsBusRunning(float Hour) { return Hour >= 6.0f && Hour < 23.0f; }
+
 struct FLife
 {
 	std::vector<FBondState> Bonds;             // sakinlerle aynı sırada
@@ -95,6 +117,13 @@ struct FLife
 	int32_t FavorsDone = 0, Met = 0;
 	double FedUntil = 0.0;                     // karnı tok: tezgâhta eli çabuk
 	int32_t FlowersUntil = 0;                  // vitrindeki çiçekler bu güne dek taze
-	template <class Ar> void Serialize(Ar& A) { A & Bonds & Favors & Bag & Bought & SoldToday & FavorsDone & Met & FedUntil & FlowersUntil; }
+	int32_t GroomedUntil = 0, HealthyUntil = 0, TunesUntil = 0; // tıraş, muayene ve dükkândaki plak bu güne dek geçerli
+	bool bBarFound = false;                    // gizli barın kapısı bulundu
+	template <class Ar> void Serialize(Ar& A) 
+	{
+		A & Bonds & Favors;
+		A.Grown(Bag, 22, 4).Grown(Bought, 6, 4).Grown(SoldToday, 6, 4) & FavorsDone & Met & FedUntil & FlowersUntil;
+		if (A.GetVersion() >= 4) A & GroomedUntil & HealthyUntil & TunesUntil & bBarFound;
+	}
 };
 } // namespace Kofte

@@ -1,0 +1,24 @@
+{
+ "name": "SM_PickleBench",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_PickleBench.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_PickleBench.glb",
+ "triangles": 8170,
+ "dimensions_m": [
+  1.5,
+  0.5,
+  1.0
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_FoodWet",
+  "M_Fabric",
+  "M_Paper",
+  "M_Plastic"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "turşu tezgâhı 1.5x0.50x1.05: basamaklı ahşap, büyük turşu kavanozları"
+}

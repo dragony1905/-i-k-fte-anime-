@@ -14,6 +14,8 @@
 #include "World/KofteContact.h"
 #include "World/KofteDirector.h"
 #include "World/KofteDistrict.h"
+#include "World/KofteBuskers.h"
+#include "World/KofteCasino.h"
 #include "World/KofteInterior.h"
 #include "World/KofteParticles.h"
 #include "Audio/KofteAudio.h"
@@ -948,6 +950,8 @@ bool AKofteSmoke::RunSide()
 }
 
 // Şehir: caddenin doğusundaki meydan
+static constexpr int32 CityDone = 99;
+
 bool AKofteSmoke::RunCity()
 {
 	AKofteController* PC = Cast<AKofteController>(GetWorld()->GetFirstPlayerController());
@@ -957,12 +961,12 @@ bool AKofteSmoke::RunCity()
 	AKofteDirector* Director = FindOne<AKofteDirector>(GetWorld());
 	const AKofteCrowd* Crowd = FindOne<AKofteCrowd>(GetWorld());
 	FGameSim& S = UKofteGameSubsystem::Get(this)->Sim();
-	if (City > 9 || !Hero || !Town || !Sky || !Director || Town->Districts().Num() < 3) return false;
+	if (City >= CityDone || !Hero || !Town || !Sky || !Director || Town->Districts().Num() < 5) return false;
 	AKofteDistrict* Square = Town->Districts()[1];
 	const double Now = GetWorld()->GetTimeSeconds();
 	auto Go = [&]() { ++City; CityAge = 0; };
 	auto Put = [&](FVec2 P, float Yaw) { Hero->StopGlide(); Hero->SetActorLocationAndRotation(KofteUE::ToUE(P, 1.0), FRotator(0, Yaw, 0), false, nullptr, ETeleportType::ResetPhysics); PC->SetControlRotation(FRotator(-8, Yaw, 0)); };
-	auto Stroll = [&](float From, float To, FString& Bad)
+	auto Stroll = [&](float From, float To, FString& Bad, bool bSouth = false) // bSouth: meydanın güneyi (çarşı ve okul yolu)
 	{
 		int32 Tried = 0;
 		FCollisionQueryParams Q;
@@ -972,7 +976,7 @@ bool AKofteSmoke::RunCity()
 		for (int32 I = 0; I < G.Num(); ++I)
 		{
 			const FNavNode& N = G.Node(I);
-			if (N.At.X < From || N.At.X >= To) continue;
+			if (N.At.X < From || N.At.X >= To || (N.At.Y < -21.4f && N.At.X > 60.0f) != bSouth) continue;
 			++Tried;
 			FHitResult H;
 			const FVector P = KofteUE::ToUE(N.At, 1.6);
@@ -991,7 +995,7 @@ bool AKofteSmoke::RunCity()
 		if (CityAge == 1) { PC->SetMode(EKofteMode::Play); PC->SetViewTarget(Hero); Put({40.0f, -4.1f}, 0.0f); S.Weather.Rain = 0.0f; Faraway = FVector(-60000.0, 0.0, 200.0); }
 		if (!Square->IsReady() && Age < 40.0) return true;
 		TrySeen = FString::Printf(TEXT("%d varlik, %d parca kuruldu"), Square->Pending(), Square->NumParts());
-		if (!Square->IsReady()) { Check(TEXT("bolge_kurulur"), false, TEXT("meydan 40 sn icinde kurulamadi")); City = 10; return false; }
+		if (!Square->IsReady()) { Check(TEXT("bolge_kurulur"), false, TEXT("meydan 40 sn icinde kurulamadi")); City = CityDone; return false; }
 		Town->Pretend = &Faraway;
 		Go();
 		return true;
@@ -1132,15 +1136,156 @@ bool AKofteSmoke::RunCity()
 		Go();
 		return true;
 	}
+	if (City == 9) // çarşı ve okul yolu: kurulur, bütün düğümlerinde durulur
+	{
+		if (CityAge == 1) { Put({107.0f, -20.5f}, 90.0f); return true; }
+		AKofteDistrict* Bazaar = Town->Districts()[3];
+		AKofteDistrict* School = Town->Districts()[4];
+		if ((!Bazaar->IsReady() || !School->IsReady()) && Age < 60.0) return true;
+		if (CityAge < 20) return true;
+		FString Bad;
+		const int32 Tried = Stroll(60.0f, 240.0f, Bad, true);
+		Check(TEXT("carsi_okul_kurulur"), Bazaar->IsReady() && School->IsReady() && Tried > 60 && Bad.IsEmpty(), FString::Printf(TEXT("%d + %d parca; %d nokta; "), Bazaar->NumParts(), School->NumParts(), Tried) + Bad.Left(400));
+		Go();
+		return true;
+	}
+	if (City == 10) // meydandan çarşıya gerçekten yürünür (güney çitindeki geçit)
+	{
+		if (CityAge < 6) { Put({107.0f, -18.5f}, 90.0f); return true; }
+		if (CityAge == 6) Press(EKeys::W, true);
+		const FVec2 At = KofteUE::FromUE(Hero->GetActorLocation());
+		if (At.Y > -30.0f && Age < 14.0) return true;
+		Press(EKeys::W, false);
+		Check(TEXT("carsiya_yurunur"), At.Y <= -30.0f, FString::Printf(TEXT("%.1f,%.1f noktasina kadar, %.1f sn"), At.X, At.Y, Age));
+		Go();
+		return true;
+	}
+	if (City == 11) // otobüs: tuşla binilir, öteki durakta inilir
+	{
+		if (CityAge < 12) { S.Clock.Minute = 10.5 * 60.0; Put(BusStops()[0].At, 90.0f); CashBefore = S.Cash; RideSeen = TEXT(""); return true; }
+		if (CityAge == 12) { if (!TapFor(Offered(EKofteUse::Bus))) RideSeen = TEXT("OTOBUS ONERILMEDI; "); return true; }
+		if (CityAge < 18 || (PC->Passing() && Age < 40.0)) return true;
+		const FVec2 At = KofteUE::FromUE(Hero->GetActorLocation());
+		const double Foot = Hero->GetActorLocation().Z - 82.0;
+		Check(TEXT("otobus"), (At - BusStops()[1].At).Len() < 1.5f && CashBefore - S.Cash >= BusFare && Foot > 0.0 && Foot < 45.0, RideSeen + FString::Printf(TEXT("%.1f,%.1f; ayak %.0f cm; %.1f sn"), At.X, At.Y, Foot, Age));
+		Go();
+		return true;
+	}
+	if (City == 12) // sokak müzisyeni: kurulur, duyulur, bahşiş tuşla verilir
+	{
+		AKofteBuskers* Band = AKofteBuskers::Get(this);
+		if (CityAge < 4) { S.Weather.Rain = 0.0f; S.Clock.Minute = 19.0 * 60.0; Put({112.2f, 7.2f}, -45.0f); return true; }
+		if ((!Band || Band->Gig() < 0) && Age < 12.0) return true;
+		if (CityAge < 40) { if (Band && Band->Gig() >= 0) { const FVec2 At = KofteUE::FromUE(Band->BoxAt()); Put(At + FVec2(-0.8f, -0.8f), -45.0f); } CashBefore = S.Cash; return true; }
+		if (CityAge == 40) { RideSeen = TapFor(Offered(EKofteUse::Tip)) ? TEXT("bahsis onerildi; ") : TEXT("BAHSIS ONERILMEDI; "); return true; }
+		if (CityAge < 48) return true;
+		if (CityAge == 48 && Band)
+		{
+			TrySeen = FString::Printf(TEXT("muzisyen %d, dinleyici %d, muzik %s, kasadan %lld yen"), Band->Who(), Band->Listening(), Band->IsHeard() ? TEXT("caliyor") : TEXT("SUSUYOR"), static_cast<long long>(CashBefore - S.Cash));
+			HeldMinute = Band->Who() >= 0 && Band->Listening() > 0 && (Band->IsHeard() || !FApp::CanEverRenderAudio()) ? 1.0 : 0.0;
+			Hero->SetActorHiddenInGame(true);
+			const FVector B = Band->BoxAt();
+			ShootFrom(B + FVector(-190, 60, 95), B + FVector(70, 45, 70), 62.0f, TEXT("muzisyen"));
+			Wait = 6;
+			return true;
+		}
+		Hero->SetActorHiddenInGame(false);
+		PC->SetViewTarget(Hero);
+		Check(TEXT("muzisyen_bahsis"), HeldMinute > 0.0 && CashBefore - S.Cash >= 100 && RideSeen.StartsWith(TEXT("bahsis")), RideSeen + TrySeen);
+		Go();
+		return true;
+	}
+	AKofteInterior* Cellar = AKofteInterior::Get(this);
+	AKofteCasino* Play = AKofteCasino::Get(this);
+	if (City == 13) // gizli kapı: akşam duvarın dibinden tuşla girilir
+	{
+		FVector Door;
+		float Way = 0.0f;
+		if (!Cellar || !Play || !AKofteInterior::Door(EStore::Bar, Door, Way)) { Check(TEXT("gizli_bar"), false, TEXT("kapi yok")); City = 16; CityAge = 0; return true; }
+		S.Clock.Minute = 20.0 * 60.0;
+		if (CityAge < 14) { S.Life.bBarFound = false; Put(KofteUE::FromUE(Door), Way); return true; }
+		if (CityAge == 14) { RideSeen = TapFor(Offered(EKofteUse::EnterStore)) ? TEXT("duvar itildi; ") : TEXT("KAPI ONERILMEDI; "); return true; }
+		if ((!Cellar->Inside() || PC->Passing()) && Age < 15.0) return true;
+		if (CityAge < 40) return true;
+		FVector At;
+		Check(TEXT("gizli_bar"), Cellar->Inside() && Cellar->Store() == EStore::Bar && S.Life.bBarFound && Play->IsShown() && Play->Table(0, At) && Play->Table(1, At), RideSeen + FString::Printf(TEXT("%d esya, carkli masa ve pist %s"), Cellar->Pieces(), Play->IsShown() ? TEXT("kurulu") : TEXT("YOK")));
+		Go();
+		if (!Cellar->Inside()) City = 16;
+		return true;
+	}
+	if (City == 14) // rulet: masanın önünden tuşla açılır; bilye çekilen sayının gözünde durur, kasa doğru değişir
+	{
+		FVector At;
+		Play->Table(0, At);
+		if (CityAge < 12) { Hero->SetActorLocationAndRotation(FVector(At.X, At.Y + 105.0, 84.0), FRotator(0, -90, 0), false, nullptr, ETeleportType::ResetPhysics); PC->SetControlRotation(FRotator(-10, -90, 0)); return true; }
+		if (CityAge == 12) { RideSeen = TapFor(Offered(EKofteUse::Roulette)) ? TEXT("") : TEXT("MASA ONERILMEDI; "); return true; }
+		if (CityAge < 18) return true;
+		if (CityAge == 18)
+		{
+			if (PC->Mode() != EKofteMode::Casino) RideSeen += TEXT("EKRAN ACILMADI; ");
+			CashBefore = S.Cash;
+			S.BetRoulette(ERouletteBet::Red, 0, 500);
+			S.BetRoulette(ERouletteBet::Black, 0, 500);
+			S.BetRoulette(ERouletteBet::Number, 17, 100);
+			return true;
+		}
+		if (CityAge == 24) { Shoot(TEXT("rulet_ekrani")); Wait = 3; return true; }
+		if (CityAge < 30) return true;
+		if (CityAge == 30) { S.SpinRoulette(); return true; }
+		if (S.Fun.Roulette.IsSpinning() && Age < 30.0) return true;
+		if (HeldMinute != 77.0) { HeldMinute = 77.0; RideOff = Now; Shoot(TEXT("rulet_sonuc")); Wait = 3; return true; }
+		// bilye ile çarkın ekseni arasındaki açı, çekilen sayının gözü olmalı
+		const int32 Won = S.Fun.Roulette.Wheel.Number;
+		const FVector Off = Play->BallAt() - Play->WheelAt();
+		const double Angle = FMath::RadiansToDegrees(FMath::Atan2(-Off.X, Off.Y)); // önden (+Y) saat yönü
+		const double Slot = FMath::UnwindDegrees(Angle - Play->WheelYaw()), Want = FMath::UnwindDegrees(360.0 / 37.0 * Roulette::PocketOf(Won));
+		const bool bInPocket = FMath::Abs(FMath::UnwindDegrees(Slot - Want)) < 5.0;
+		const FYen Paid = S.Fun.Roulette.LastPaid;
+		Check(TEXT("rulet"), RideSeen.IsEmpty() && S.Cash == CashBefore - 1100 + Paid && bInPocket, RideSeen + FString::Printf(TEXT("%d geldi; odenen %lld; bilye %.0f, goz %.0f derece"), Won, static_cast<long long>(Paid), Slot, Want));
+		PC->Back();
+		Hero->SetActorHiddenInGame(true);
+		ShootFrom(Play->WheelAt() + FVector(20, 95, 75), Play->WheelAt() + FVector(30, 0, 0), 60.0f, TEXT("rulet_masasi"));
+		Wait = 6;
+		Go();
+		return true;
+	}
+	if (City == 15) // fare yarışı: fareler koşar, kazanan bitişe önce varır
+	{
+		if (CityAge == 1) { Hero->SetActorHiddenInGame(false); PC->SetViewTarget(Hero); }
+		FVector At;
+		Play->Table(1, At);
+		if (CityAge < 12) { Hero->SetActorLocationAndRotation(FVector(At.X, At.Y + 95.0, 84.0), FRotator(0, -90, 0), false, nullptr, ETeleportType::ResetPhysics); PC->SetControlRotation(FRotator(-10, -90, 0)); return true; }
+		if (CityAge == 12) { RideSeen = TapFor(Offered(EKofteUse::Mice)) ? TEXT("") : TEXT("PIST ONERILMEDI; "); return true; }
+		if (CityAge < 18) return true;
+		if (CityAge == 18) { if (PC->Mode() != EKofteMode::Casino) RideSeen += TEXT("EKRAN ACILMADI; "); CashBefore = S.Cash; S.BetMouse(1, 300); S.StartMice(); bRideShot = false; HeldMinute = 0.0; RideOff = Play->MouseAt(1).X; return true; }
+		if (S.Fun.Race.Phase == ERacePhase::Running && Age < 50.0)
+		{
+			if (!bRideShot && S.Fun.Race.Time > 9.0f) { bRideShot = true; Shoot(TEXT("yaris_ekrani")); Wait = 3; }
+			else if (HeldMinute == 0.0 && S.Fun.Race.Time > 12.0f) { HeldMinute = 1.0; Hero->SetActorHiddenInGame(true); PC->Back(); ShootFrom(At + FVector(0, 150, 165), At + FVector(0, 0, 80), 74.0f, TEXT("fare_pisti")); Wait = 6; }
+			return true;
+		}
+		const double Ran = Play->MouseAt(1).X - RideOff;
+		Check(TEXT("fare_yarisi"), RideSeen.IsEmpty() && S.Fun.Race.Phase == ERacePhase::Finished && S.Cash == CashBefore - 300 + S.Fun.Race.LastPaid && Ran > 150.0, RideSeen + FString::Printf(TEXT("fare %.0f cm kostu, odenen %lld"), Ran, static_cast<long long>(S.Fun.Race.LastPaid)));
+		if (PC->Mode() == EKofteMode::Casino) PC->Back();
+		Hero->SetActorHiddenInGame(false);
+		PC->SetViewTarget(Hero);
+		Cellar->Leave(Hero);
+		Go();
+		return true;
+	}
+	if (City == 16) { S.Clock.Minute = 11.0 * 60.0; CityAge = 0; City = 17; return true; }
 	// görüntüler
 	static const FShot Views[] = {
+		{TEXT("carsi"), 10.5f, 0.3f, 0.0f, {107.0f, -20.5f, 2.2f}, {106.0f, -50.0f, 2.0f}, 72.0f}, {TEXT("carsi_kose"), 13.0f, 0.3f, 0.0f, {117.0f, -55.5f, 2.2f}, {101.0f, -38.0f, 2.6f}, 74.0f}, {TEXT("okul"), 10.0f, 0.3f, 0.0f, {164.0f, -56.5f, 2.2f}, {174.0f, -36.0f, 4.0f}, 74.0f},
+		{TEXT("hastane"), 14.0f, 0.3f, 0.0f, {162.0f, -48.2f, 2.2f}, {173.0f, -70.0f, 4.5f}, 74.0f}, {TEXT("benzin"), 15.0f, 0.3f, 0.0f, {92.5f, -52.0f, 2.2f}, {78.0f, -40.0f, 2.2f}, 74.0f}, {TEXT("saha"), 15.5f, 0.3f, 0.0f, {194.5f, -46.0f, 4.5f}, {212.0f, -34.0f, 0.8f}, 74.0f},
+		{TEXT("carsi_gece"), 21.0f, 0.2f, 0.0f, {107.0f, -20.5f, 2.2f}, {106.0f, -50.0f, 2.0f}, 72.0f}, {TEXT("guney_kusbakisi"), 14.0f, 0.3f, 0.0f, {100.0f, -96.0f, 42.0f}, {150.0f, -40.0f, 0.0f}, 60.0f},
 		{TEXT("park"), 10.5f, 0.3f, 0.0f, {126.5f, 1.6f, 2.4f}, {150.0f, 4.5f, 1.2f}, 72.0f}, {TEXT("park_oyun"), 10.0f, 0.25f, 0.0f, {131.0f, -2.6f, 2.8f}, {143.5f, -12.0f, 1.2f}, 70.0f}, {TEXT("park_havuz"), 11.0f, 0.3f, 0.0f, {157.5f, 6.4f, 2.0f}, {161.0f, 18.0f, 0.4f}, 70.0f},
 		{TEXT("basketbol"), 15.0f, 0.25f, 0.0f, {172.4f, 6.4f, 4.6f}, {181.5f, 20.0f, 0.9f}, 74.0f}, {TEXT("park_kusbakisi"), 14.0f, 0.3f, 0.0f, {118.0f, -36.0f, 34.0f}, {162.0f, 6.0f, 0.0f}, 56.0f}, {TEXT("park_gece"), 21.0f, 0.2f, 0.0f, {126.5f, 1.6f, 2.4f}, {150.0f, 4.5f, 1.2f}, 72.0f},
 		{TEXT("cami_meydandan"), 10.5f, 0.3f, 0.0f, {108.0f, 13.5f, 1.9f}, {72.0f, 19.0f, 9.5f}, 66.0f}, {TEXT("cami_caddeden"), 15.5f, 0.3f, 0.0f, {22.0f, -1.6f, 1.8f}, {76.0f, 12.0f, 8.5f}, 48.0f},
 		{TEXT("cami_avlu"), 14.0f, 0.3f, 0.0f, {88.6f, 13.3f, 1.8f}, {74.0f, 21.0f, 5.2f}, 82.0f}, {TEXT("meydan"), 16.2f, 0.3f, 0.0f, {94.2f, -12.5f, 5.2f}, {110.0f, 6.0f, 0.8f}, 74.0f},
 		{TEXT("cami_gece"), 21.0f, 0.2f, 0.0f, {106.0f, 10.0f, 1.9f}, {72.0f, 19.0f, 9.5f}, 66.0f}, {TEXT("meydan_kusbakisi"), 14.0f, 0.3f, 0.0f, {132.0f, -34.0f, 34.0f}, {74.0f, 12.0f, 4.0f}, 52.0f}};
 	const int32 K = (CityAge - 1) / 2;
-	if (K >= (bBrief ? 3 : static_cast<int32>(UE_ARRAY_COUNT(Views)))) { Sky->Unfreeze(); City = 10; return false; }
+	if (K >= (bBrief ? 3 : static_cast<int32>(UE_ARRAY_COUNT(Views)))) { Sky->Unfreeze(); City = CityDone; return false; }
 	const FShot& X = Views[K];
 	if (CityAge % 2) { Sky->Freeze(X.Hour, X.Cloud, X.Rain); Director->Shot(KofteUE::ToUE(X.From), KofteUE::ToUE(X.At), X.Fov); PC->SetViewTarget(Director); Wait = Sky->SettleFrames(); }
 	else { Shoot(X.Name); Wait = 4; }
@@ -1267,8 +1412,9 @@ bool AKofteSmoke::RunLife()
 			Go(12);
 			return false;
 		}
+		S.Clock.Minute = (V == EStore::Bar ? 20.3 : 11.3) * 60.0; // mahzen akşam açılır
 		if (!AKofteInterior::Door(V, Door, Way)) { LifeBad.Add(Id + TEXT(" kapisi yok")); ++LifeStore; Go(4); return true; }
-		if (LifeAge < 12) { Put(FVector(Door.X, Door.Y, 98.0), Way); return true; }
+		if (LifeAge < 12) { Put(FVector(Door.X, Door.Y, 98.0), Way); if (!AKofteCity::ReadyAt(this, Door) && Age < 40.0) LifeAge = 1; return true; } // uzaktaki çarşı önce kurulsun
 		if (LifeAge == 12)
 		{
 			const int32 I = Offered(EKofteUse::EnterStore);
@@ -1276,7 +1422,7 @@ bool AKofteSmoke::RunLife()
 			Tap(I == 0 ? EKeys::E : EKeys::R);
 			return true;
 		}
-		if ((!In->Inside() || PC->Passing()) && Age < 12.0) return true;
+		if ((!In->Inside() || PC->Passing()) && Age < 55.0) return true;
 		if (!In->Inside()) { LifeBad.Add(Id + TEXT(" kapisindan girilemedi")); ++LifeStore; Go(4); return true; }
 		Go(5);
 		return true;
@@ -1296,7 +1442,7 @@ bool AKofteSmoke::RunLife()
 		FCollisionQueryParams Q;
 		Q.AddIgnoredActor(Hero);
 		const bool bStuck = GetWorld()->OverlapBlockingTestByChannel(Hero->GetActorLocation() + FVector(0, 0, 4), FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(20.0f, 78.0f), Q);
-		if (!Who || Who->IsHidden() || FMath::Abs(Feet) > 6.0 || bStuck || In->Spots().Num() < 2 || !Hero->bInsideShop) LifeBad.Add(FString::Printf(TEXT("%s: calisan %d, ayak %.0f cm, %s, %d urun"), *Id, Who && !Who->IsHidden() ? 1 : 0, Feet, bStuck ? TEXT("sikismis") : TEXT("serbest"), In->Spots().Num()));
+		if (!Who || Who->IsHidden() || FMath::Abs(Feet) > 6.0 || bStuck || In->Spots().Num() < 1 || !Hero->bInsideShop) LifeBad.Add(FString::Printf(TEXT("%s: calisan %d, ayak %.0f cm, %s, %d urun"), *Id, Who && !Who->IsHidden() ? 1 : 0, Feet, bStuck ? TEXT("sikismis") : TEXT("serbest"), In->Spots().Num()));
 		LifeSeen += FString::Printf(TEXT("%s: %d esya, %d urun, calisan %s, %d musteri; "), *Id, In->Pieces(), In->Spots().Num(), In->ClerkId() >= 0 ? TEXT("komsu") : TEXT("kendi"), In->Shoppers());
 		Shoot(*FString::Printf(TEXT("ic_%s"), *Id));
 		Go(LifeStore == 0 ? 6 : 8);

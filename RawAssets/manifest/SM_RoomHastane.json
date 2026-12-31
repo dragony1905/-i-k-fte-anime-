@@ -1,0 +1,27 @@
+{
+ "name": "SM_RoomHastane",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_RoomHastane.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_RoomHastane.glb",
+ "triangles": 2068,
+ "dimensions_m": [
+  6.64,
+  5.45,
+  2.97
+ ],
+ "materials": [
+  "M_TileFloor",
+  "M_Plaster",
+  "M_Plastic",
+  "M_WoodDark",
+  "M_PaperGlow",
+  "M_Chrome",
+  "M_MetalPainted",
+  "M_Emissive"
+ ],
+ "collisions": 6,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "Hoşinodai Hastanesi danışma ve muayene köşesi"
+}

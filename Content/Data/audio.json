@@ -757,6 +757,96 @@
    "gain": 0.45,
    "duration": 0.55,
    "channels": 1
+  },
+  {
+   "name": "S_Busk0",
+   "file": "RawAssets/Audio/S_Busk0.flac",
+   "loop": true,
+   "category": "busk",
+   "gain": 0.71,
+   "duration": 31.304,
+   "channels": 1
+  },
+  {
+   "name": "S_Busk1",
+   "file": "RawAssets/Audio/S_Busk1.flac",
+   "loop": true,
+   "category": "busk",
+   "gain": 0.71,
+   "duration": 27.87,
+   "channels": 1
+  },
+  {
+   "name": "S_Busk2",
+   "file": "RawAssets/Audio/S_Busk2.flac",
+   "loop": true,
+   "category": "busk",
+   "gain": 0.71,
+   "duration": 28.8,
+   "channels": 1
+  },
+  {
+   "name": "S_Busk3",
+   "file": "RawAssets/Audio/S_Busk3.flac",
+   "loop": true,
+   "category": "busk",
+   "gain": 0.71,
+   "duration": 28.08,
+   "channels": 1
+  },
+  {
+   "name": "S_BarMusic",
+   "file": "RawAssets/Audio/S_BarMusic.flac",
+   "loop": true,
+   "category": "music",
+   "gain": 0.35,
+   "duration": 30.0,
+   "channels": 1
+  },
+  {
+   "name": "S_RouletteSpin",
+   "file": "RawAssets/Audio/S_RouletteSpin.flac",
+   "loop": false,
+   "category": "shop",
+   "gain": 0.62,
+   "duration": 7.821,
+   "channels": 1
+  },
+  {
+   "name": "S_ChipPlace",
+   "file": "RawAssets/Audio/S_ChipPlace.wav",
+   "loop": false,
+   "category": "shop",
+   "gain": 1.0,
+   "duration": 0.167,
+   "channels": 1
+  },
+  {
+   "name": "S_MiceRun",
+   "file": "RawAssets/Audio/S_MiceRun.wav",
+   "loop": true,
+   "category": "shop",
+   "gain": 0.41,
+   "duration": 2.4,
+   "channels": 1
+  },
+  {
+   "name": "S_RaceBell",
+   "file": "RawAssets/Audio/S_RaceBell.wav",
+   "loop": false,
+   "category": "shop",
+   "gain": 0.33,
+   "duration": 1.919,
+   "channels": 1
+  },
+  {
+   "name": "S_Win",
+   "file": "RawAssets/Audio/S_Win.flac",
+   "loop": false,
+   "category": "shop",
+   "gain": 0.37,
+   "duration": 2.196,
+   "channels": 1
   }
  ]
 }

@@ -1,0 +1,23 @@
+{
+ "name": "SM_BarberChair",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_BarberChair.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_BarberChair.glb",
+ "triangles": 1542,
+ "dimensions_m": [
+  0.655,
+  1.021,
+  1.199
+ ],
+ "materials": [
+  "M_Chrome",
+  "M_MetalPainted",
+  "M_Rubber",
+  "M_Plastic"
+ ],
+ "collisions": 3,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "berber koltuğu 0.68x1.05x1.18"
+}

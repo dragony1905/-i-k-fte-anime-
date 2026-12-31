@@ -1,0 +1,24 @@
+{
+ "name": "SM_MouseTrack",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_MouseTrack.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_MouseTrack.glb",
+ "triangles": 1052,
+ "dimensions_m": [
+  2.42,
+  0.68,
+  1.02
+ ],
+ "materials": [
+  "M_WoodDark",
+  "M_Fabric",
+  "M_Plastic",
+  "M_Food",
+  "M_WoodWarm"
+ ],
+ "collisions": 2,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "beş kulvarlı fare pisti 2.42x0.68; kulvar aralığı 0.11, zemin 0.82, çıkış x=-1.02, varış x=0.98"
+}

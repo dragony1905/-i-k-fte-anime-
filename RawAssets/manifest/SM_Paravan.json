@@ -1,0 +1,22 @@
+{
+ "name": "SM_Paravan",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_Paravan.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_Paravan.glb",
+ "triangles": 816,
+ "dimensions_m": [
+  1.614,
+  0.231,
+  1.718
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Rubber",
+  "M_Fabric"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "üç kanatlı hastane paravanı 1.6x0.42x1.72"
+}

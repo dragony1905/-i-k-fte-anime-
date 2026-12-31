@@ -900,6 +900,116 @@
    }
   },
   {
+   "name": "PlayGuitar",
+   "file": "RawAssets/Animations/A_PlayGuitar.fbx",
+   "frames": 78,
+   "fps": 30,
+   "duration_s": 2.6,
+   "loop": true,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "ayakta gitar çalar: sağ el tıngırdatır, sol el sapta üç akor gezer; bir ölçü = 92 vuruş/dk (S_Busk0)",
+   "start_pose": "Idle",
+   "check": {
+    "sole_min_mm": -0.0,
+    "slip_mm_per_frame": 0.0
+   }
+  },
+  {
+   "name": "PlayViolin",
+   "file": "RawAssets/Animations/A_PlayViolin.fbx",
+   "frames": 95,
+   "fps": 30,
+   "duration_s": 3.167,
+   "loop": true,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "ayakta keman çalar: keman çene altında (göğse bağlı), yay sağ elde; dört yay: iki uzun iki kısa, 76 vuruş/dk (S_Busk1)",
+   "start_pose": "Idle",
+   "check": {
+    "sole_min_mm": -0.0,
+    "slip_mm_per_frame": 0.0
+   }
+  },
+  {
+   "name": "PlayShamisen",
+   "file": "RawAssets/Animations/A_PlayShamisen.fbx",
+   "frames": 72,
+   "fps": 30,
+   "duration_s": 2.4,
+   "loop": true,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "taburede oturup shamisen çalar: gövde sağ uylukta, sağ el tele vurur, sol el sapta kayar; bir ölçü = 100 vuruş/dk (S_Busk2)",
+   "start_pose": "Idle",
+   "props": [
+    "chair"
+   ],
+   "check": {
+    "sole_min_mm": -0.0,
+    "slip_mm_per_frame": 0.0
+   }
+  },
+  {
+   "name": "PlayDarbuka",
+   "file": "RawAssets/Animations/A_PlayDarbuka.fbx",
+   "frames": 105,
+   "fps": 30,
+   "duration_s": 3.5,
+   "loop": true,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "taburede oturup darbuka çalar: davul sol uylukta, iki ölçü 9/8 (düm-tek-düm-tek-tek), S_Busk3 ile aynı hız",
+   "start_pose": "Idle",
+   "props": [
+    "chair"
+   ],
+   "check": {
+    "sole_min_mm": -0.9,
+    "slip_mm_per_frame": 0.03
+   }
+  },
+  {
+   "name": "PlayFlute",
+   "file": "RawAssets/Animations/A_PlayFlute.fbx",
+   "frames": 105,
+   "fps": 30,
+   "duration_s": 3.5,
+   "loop": true,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "ayakta yan flüt üfler: flüt ağızdan sağa uzanır (başa bağlı), parmaklar perdelerde; iki ölçü 9/8 (S_Busk3)",
+   "start_pose": "Idle",
+   "check": {
+    "sole_min_mm": -0.0,
+    "slip_mm_per_frame": 0.0
+   }
+  },
+  {
+   "name": "Clap",
+   "file": "RawAssets/Animations/A_Clap.fbx",
+   "frames": 60,
+   "fps": 30,
+   "duration_s": 2.0,
+   "loop": true,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "dinleyici alkışı: göğüs önünde dört el çırpma",
+   "events": {
+    "clap": [
+     0,
+     15,
+     30,
+     45
+    ]
+   },
+   "start_pose": "Idle",
+   "check": {
+    "sole_min_mm": -0.0,
+    "slip_mm_per_frame": 0.0
+   }
+  },
+  {
    "name": "Cat_Idle",
    "file": "RawAssets/Animations/A_Cat_Idle.fbx",
    "frames": 120,

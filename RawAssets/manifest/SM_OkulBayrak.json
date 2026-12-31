@@ -1,0 +1,25 @@
+{
+ "name": "SM_OkulBayrak",
+ "category": "Okul",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Okul/SM_OkulBayrak.fbx",
+ "glb": "RawAssets/Meshes/Okul/SM_OkulBayrak.glb",
+ "triangles": 512,
+ "dimensions_m": [
+  2.5,
+  1.1,
+  8.605
+ ],
+ "materials": [
+  "M_Concrete",
+  "M_MetalPainted",
+  "M_Gold",
+  "M_Plastic",
+  "M_Chrome",
+  "M_Fabric"
+ ],
+ "collisions": 2,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "bayrak direği 8,5 m, düz renkli okul flaması (turkuaz, sarı şerit)"
+}

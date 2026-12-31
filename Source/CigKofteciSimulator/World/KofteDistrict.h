@@ -37,6 +37,7 @@ public:
 	virtual void BeginPlay() override;
 	virtual void Tick(float Dt) override;
 	const TArray<TObjectPtr<AKofteDistrict>>& Districts() const { return Parts; }
+	static bool ReadyAt(const UObject* Context, const FVector& At); // o noktanın bölgesi kurulu mu (bölge dışıysa evet)
 	bool Settled() const { return bSettled; }      // istenen her bölge kuruldu mu
 	const FVector* Pretend = nullptr;              // test: bu noktadaymış gibi davranır
 

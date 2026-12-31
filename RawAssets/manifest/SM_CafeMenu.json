@@ -1,0 +1,21 @@
+{
+ "name": "SM_CafeMenu",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_CafeMenu.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_CafeMenu.glb",
+ "triangles": 1781,
+ "dimensions_m": [
+  0.95,
+  0.048,
+  0.95
+ ],
+ "materials": [
+  "M_Plastic",
+  "M_WoodWarm"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "kafe menü tahtası 0.95x0.95"
+}

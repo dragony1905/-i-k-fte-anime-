@@ -32,6 +32,7 @@ void UKofteGameSubsystem::Tick(float DeltaTime)
 {
 	// Uzun takılmalarda (sekme değişimi, yükleme) en fazla 0.5 sn ileri sarılır.
 	if (bRunning) Accumulator += FMath::Min(DeltaTime, 0.5f) * Speed; // dururken de komutların olayları (sipariş, kampanya) dağıtılır
+	if (bRunning) Game->TickPlay(DeltaTime); // rulet çarkı ve fare pisti
 	while (bRunning && Accumulator >= StepSeconds)
 	{
 		OnBeforeStep.Broadcast();

@@ -1,0 +1,21 @@
+{
+ "name": "SM_SahaCiti",
+ "category": "Okul",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Okul/SM_SahaCiti.fbx",
+ "glb": "RawAssets/Meshes/Okul/SM_SahaCiti.glb",
+ "triangles": 612,
+ "dimensions_m": [
+  4.095,
+  0.2,
+  3.242
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Concrete"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "saha çiti: 4 m boy, 3,2 m yükseklik"
+}

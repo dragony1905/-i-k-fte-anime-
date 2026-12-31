@@ -1,0 +1,21 @@
+{
+ "name": "SM_TirmanmaCubugu",
+ "category": "Okul",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Okul/SM_TirmanmaCubugu.fbx",
+ "glb": "RawAssets/Meshes/Okul/SM_TirmanmaCubugu.glb",
+ "triangles": 844,
+ "dimensions_m": [
+  3.72,
+  1.72,
+  3.459
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Concrete"
+ ],
+ "collisions": 3,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "okul bahçesi tırmanma çubukları: altı dikey direk, 3,4 m"
+}

@@ -468,6 +468,7 @@ def yerlesim():
     for x in (49.2, 53.6, 58.0, 62.4, 66.8): add("SM_TreeGreenA" if int(x) % 2 else "SM_TreeGreenB", x, 6.9, .12, x * 37)
     for x in (55.8, 69.0): add("SM_StreetLamp", x, 5.55, .12, 0)
     for x in (48.5, 63, 77.0, 90.5): add("SM_StreetLamp", x, -5.55 if x != 77.0 else 5.55, .12, 180 if x != 77.0 else 0)
+    add("SM_BusStop", 60.2, 6.55, .12, 0)                                                       # cami durağı (Life.cpp BusStops)
     # güney sırası: var olan bina modelleri
     for mesh, x, yaw in (("SM_BldHouseB1", 51.5, 180), ("SM_BldMaison", 63.0, 180), ("SM_BldMachiya1", 74.0, 180), ("SM_BldHouseA1", 84.0, 180)):
         d = dim(mesh)["dimensions_m"]; add(mesh, x, -6.2 - d[1] / 2, .12, yaw)
@@ -484,11 +485,11 @@ def yerlesim():
     for y in range(-21, 33, 2):                                                                  # meydanın doğu kenarı: çit
         if not 0 < y < 6: add("SM_HedgeSeg", 123.4, y, .12, 90)                                  # 0-6 arası büyük parkın girişi (park.py)
     for i in range(20):
-        for y in (-21.7, 32.7): add("SM_HedgeSeg", 93.2 + i * 1.5, y, .12, 0)
+        for y in (-21.7, 32.7):
+            if y > 0 or not 103.2 < 93.2 + i * 1.5 < 110.8: add("SM_HedgeSeg", 93.2 + i * 1.5, y, .12, 0)                 # güneyde 104-110 arası çarşıya geçit (carsi.py)
     # ufuk
     B = "SM_Backdrop"
-    for i, y in enumerate((-22, 4, 30)): add(B + "BCA"[i], 203, y, 0, 270, tag="arka")          # büyük parkın arkası: park kurulu değilken de ufuk kapalı
-    for i, x in enumerate((78, 104, 130)): add(B + "ACB"[i], x, -31.5 - (i % 2) * 1.5, 0, 180, tag="arka")
+    for i, y in enumerate((-9, 16.5, 42)): add(B + "BCA"[i], 203, y, 0, 270, tag="arka")          # büyük parkın arkası: park kurulu değilken de ufuk kapalı
     for i, x in enumerate((91, 117)): add(B + "AC"[i], x, 54.5 + (i % 2) * 1.5, 0, 0, tag="arka")
     # --- yürünebilirlik: yürüme ağının bu bölgedeki kenarlarında 30 cm boşluk
     def boxes(i):

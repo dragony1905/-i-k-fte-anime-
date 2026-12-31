@@ -1,0 +1,23 @@
+{
+ "name": "SM_BenzinKanopi",
+ "category": "Carsi",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Carsi/SM_BenzinKanopi.fbx",
+ "glb": "RawAssets/Meshes/Carsi/SM_BenzinKanopi.glb",
+ "triangles": 1506,
+ "dimensions_m": [
+  13.1,
+  6.7,
+  5.27
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Concrete",
+  "M_Emissive",
+  "M_Plastic"
+ ],
+ "collisions": 7,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "benzin istasyonu kanopisi 13 x 6,6 m, iki ada; pompalar SM_BenzinPompa olarak x ±2,2'ye konur"
+}

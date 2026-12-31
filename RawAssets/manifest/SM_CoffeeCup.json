@@ -1,0 +1,24 @@
+{
+ "name": "SM_CoffeeCup",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_CoffeeCup.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_CoffeeCup.glb",
+ "triangles": 1404,
+ "dimensions_m": [
+  0.164,
+  0.164,
+  0.068
+ ],
+ "materials": [
+  "M_Ceramic",
+  "M_FoodWet",
+  "M_Food",
+  "M_Chrome",
+  "M_Lavash"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "bir fincan süzme kahve: tabak, kaşık, kurabiye"
+}

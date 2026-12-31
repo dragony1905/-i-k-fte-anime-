@@ -1,0 +1,18 @@
+{
+ "name": "A_PlayDarbuka",
+ "category": "Animations",
+ "type": "animation",
+ "fbx": "RawAssets/Animations/A_PlayDarbuka.fbx",
+ "clip": "PlayDarbuka",
+ "frames": 105,
+ "fps": 30,
+ "loop": true,
+ "root_speed_m_s": 0.0,
+ "bones": 57,
+ "triangles": 0,
+ "materials": [],
+ "skeleton": "SK_Player",
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "Tools/Blender/char_export_anims.py (char_anim.py, char_clips.py)",
+ "note": "taburede oturup darbuka çalar: davul sol uylukta, iki ölçü 9/8 (düm-tek-düm-tek-tek), S_Busk3 ile aynı hız"
+}

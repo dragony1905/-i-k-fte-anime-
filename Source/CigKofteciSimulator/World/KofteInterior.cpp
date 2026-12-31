@@ -176,6 +176,13 @@ bool AKofteInterior::Enter(EStore S, AKofteCharacter* Hero)
 	return true;
 }
 
+bool AKofteInterior::Piece(FName Mesh, FTransform& Out) const
+{
+	const TArray<FPiece>& P = Rooms[Idx(Now)].Pieces;
+	for (int32 I = 0; bIn && I < P.Num() && I < Used; ++I) if (P[I].Mesh == Mesh) { Out = Pool[I]->GetComponentTransform(); return true; }
+	return false;
+}
+
 void AKofteInterior::Leave(AKofteCharacter* Hero)
 {
 	if (!bIn) return;

@@ -1,0 +1,25 @@
+{
+ "name": "SM_SackRow",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_SackRow.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_SackRow.glb",
+ "triangles": 8212,
+ "dimensions_m": [
+  1.9,
+  0.6,
+  0.703
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_WoodDark",
+  "M_Fabric",
+  "M_Food",
+  "M_Paper",
+  "M_Plastic"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "dört açık çuval 1.9x0.60: bulgur, nohut, kırmızı mercimek, isot; kürek ve fiyat kartları"
+}

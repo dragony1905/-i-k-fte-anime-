@@ -1,0 +1,31 @@
+{
+ "name": "SM_BenzinMarket",
+ "category": "Carsi",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Carsi/SM_BenzinMarket.fbx",
+ "glb": "RawAssets/Meshes/Carsi/SM_BenzinMarket.glb",
+ "triangles": 1057,
+ "dimensions_m": [
+  8.36,
+  5.4,
+  3.76
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Glass",
+  "M_Plastic",
+  "M_Chrome",
+  "M_Emissive",
+  "M_Plaster",
+  "M_TileFloor",
+  "M_SignsStreetGlow",
+  "M_PaperGlow",
+  "M_GlassDark",
+  "M_Trim",
+  "M_Concrete"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "istasyonun küçük marketi: cam cephe, dolu raflar, ışıklı tabela"
+}

@@ -28,6 +28,8 @@ public:
 	void PlayAny(const TCHAR* Prefix, int32 Count, float Volume = 1.0f); // S_KofteSquish + 1..3
 	void PlayAnyAt(const TCHAR* Prefix, int32 Count, const FVector& At, float Volume = 1.0f);
 	void Loop(FName Sound, float Volume);   // hedef düzey; 0 olunca yumuşakça susar
+	UAudioComponent* Hang(FName Sound, bool bFar);          // bir yerde süren ses (sokak müzisyeni); çağıran konumlar ve susturur
+	float Level(FName Sound) const { return Volume(Sound); }
 	void SetMenu(bool bInMenu) { bMenu = bInMenu; }
 	void Water(float Volume) { Sink = Volume; } // akan musluk; çalışırken üretilir (Audio/KofteSynth)
 	const UKofteSynthWave* Synth() const { return Ambience; }

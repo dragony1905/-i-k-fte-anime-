@@ -1,0 +1,27 @@
+{
+ "name": "SM_BarCounter",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_BarCounter.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_BarCounter.glb",
+ "triangles": 1412,
+ "dimensions_m": [
+  2.86,
+  0.64,
+  1.45
+ ],
+ "materials": [
+  "M_WoodDark",
+  "M_WoodWarm",
+  "M_Gold",
+  "M_Chrome",
+  "M_Ceramic",
+  "M_MetalBrushed",
+  "M_Fabric",
+  "M_GlassTint"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "mahzen bar tezgâhı 2.8x0.60x1.06; -Y müşteri tarafı"
+}

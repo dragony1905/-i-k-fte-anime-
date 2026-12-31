@@ -1,0 +1,24 @@
+{
+ "name": "SM_PharmacyShelf",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_PharmacyShelf.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_PharmacyShelf.glb",
+ "triangles": 4699,
+ "dimensions_m": [
+  1.7,
+  0.362,
+  2.1
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Plastic",
+  "M_Chrome",
+  "M_Paper",
+  "M_Ceramic"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "eczane rafı 1.7x0.34x2.1: beyaz, yeşil başlıklı; ilaç kutuları ve şişeler"
+}

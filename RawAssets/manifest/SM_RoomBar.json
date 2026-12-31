@@ -1,0 +1,31 @@
+{
+ "name": "SM_RoomBar",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_RoomBar.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_RoomBar.glb",
+ "triangles": 5986,
+ "dimensions_m": [
+  6.64,
+  5.45,
+  2.97
+ ],
+ "materials": [
+  "M_StonePaving",
+  "M_Plaster",
+  "M_FacadeTile",
+  "M_WoodDark",
+  "M_PaperGlow",
+  "M_Chrome",
+  "M_MetalPainted",
+  "M_Emissive",
+  "M_WoodWarm",
+  "M_Gold",
+  "M_Plastic",
+  "M_Paper"
+ ],
+ "collisions": 6,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "Tanuki'nin Mahzeni'nin içi: tuğla mahzen, alçak kirişler, fıçılar, yarış tahtası"
+}

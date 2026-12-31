@@ -16,6 +16,8 @@ SND(vo_happy_f); SND(vo_happy_m); SND(vo_neutral_f); SND(vo_neutral_m); SND(vo_a
 void babble(Bus *b, double t, double dur, double f0, double tract, double gain, double p, Rng *g);   /* kalabalık uğultusu için tek konuşmacı */
 /* syn_music.c: çalgılar ve besteler */
 SND(mu_day); SND(mu_evening); SND(mu_menu); SND(mu_station_chime); SND(mu_ui_click); SND(mu_ui_open); SND(mu_ui_close); SND(mu_ui_error); SND(mu_ui_success); SND(mu_level_up); SND(mu_day_start); SND(mu_day_end); SND(mu_rain); SND(mu_busy); SND(mu_day_end_theme); SND(mu_test);
+/* syn_busk.c: sokak müzisyenleri, bar, rulet, fare yarışı */
+SND(mu_busk_guitar); SND(mu_busk_violin); SND(mu_busk_shamisen); SND(mu_busk_duo); SND(mu_bar); SND(mu_win); SND(fx_roulette); SND(fx_chip); SND(fx_mice); SND(fx_race_bell);
 void tone_bell(Bus *b, double t, double f, double gain, double t60, double p);
 /* döngülü gürültü yatağı: süzgeç zinciri, şiddet dalgası (derinlik, Hz), stereo genişliği */
 typedef struct { int type; double f, q, g; } Eq;

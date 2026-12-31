@@ -4,7 +4,7 @@
 python3 ses_denetle.py                      # ölçümler + kurallar
 python3 ses_denetle.py --pafta /tmp/aud     # ayrıca tayf paftaları: kisa.jpg, dongu.jpg (döngüler yarım tur kaydırılır: dikiş ortadadır)
 python3 ses_denetle.py --akort              # tel/ney/bas perdesini sentezleyiciden ölçer (cent)
-Kurallar: 48 kHz; süre kayıtla aynı; NaN/kırpılma/DC yok; kısa ses tepe -3 dBFS; ortam -26, müzik -18 LUFS; döngü dikişinde tık yok; toplam < 25 MB.
+Kurallar: 48 kHz; süre kayıtla aynı; NaN/kırpılma/DC yok; kısa ses tepe -3 dBFS; ortam -26, müzik -18 LUFS; döngü dikişinde tık yok; toplam < 30 MB.
 """
 import json
 import os
@@ -18,7 +18,7 @@ from scipy import signal
 
 from ses_uret import OUT, ROOT, SR, WORK, lufs
 
-LIMIT_MB = 25.0
+LIMIT_MB = 30.0      # 25 + sokak müzisyenleri, bar ve eğlence sesleri için 5
 
 
 def header(p):
@@ -95,7 +95,7 @@ def main():
     print(f"{'ad':20s} {'sn':>6s} {'KB':>5s} {'tepe':>6s} {'RMS':>6s} {'LUFS':>6s} {'ffmpeg':>6s} {'DC':>7s} dikiş(atlama/tık)  gain")
     for it in items:
         p = os.path.join(ROOT, it["file"]); err = []; sr, ch, n = header(p); x = load(p, ch); data[it["name"]] = x.astype(np.float32); kb = os.path.getsize(p) / 1024; total += os.path.getsize(p) / 1e6
-        flac = p.endswith(".flac"); mus, amb = it["category"] == "music", flac and it["loop"] and it["category"] != "music"
+        flac = p.endswith(".flac"); mus, amb = it["category"] in ("music", "busk"), flac and it["loop"] and it["category"] not in ("music", "busk")
         if sr != SR: err.append(f"{sr} Hz")
         if ch != it["channels"]: err.append("kanal")
         if abs(n / SR - it["duration"]) > .002 or len(x) != n: err.append("süre")

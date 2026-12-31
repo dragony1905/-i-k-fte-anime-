@@ -1,0 +1,21 @@
+{
+ "name": "SM_Mouse_3",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_Mouse_3.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_Mouse_3.glb",
+ "triangles": 594,
+ "dimensions_m": [
+  0.097,
+  0.055,
+  0.055
+ ],
+ "materials": [
+  "M_Plastic",
+  "M_Ceramic"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "yarış faresi Susam; yüzü +X, köken ayak altı ortası"
+}

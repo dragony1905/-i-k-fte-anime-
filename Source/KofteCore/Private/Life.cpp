@@ -11,6 +11,16 @@ constexpr FStoreInfo Stores[NumStores] = {
 	{"ramen", "Komorebi Ramen", "らーめん こもれび", "kapi_ramen", 11.0f, 22.0f, "SK_Cust_Musician", "Buyurun, suyumuz kaynıyor!", 3},
 	{"elektrik", "Mahalle Elektrikçisi", "まちの電器 ひかり", "kapi_elektrik", 10.0f, 19.0f, "SK_Cust_Grandpa", "Hoş geldin evlat. Bozulan mı var, yakılacak lamba mı?", 0},
 	{"camasir", "Çamaşırhane Şabon", "コインランドリー しゃぼん", "kapi_camasir", 6.0f, 24.0f, "SK_Cust_Grandma", "Üçüncü makine boş, hemen yıkarız.", 0},
+	{"bakkal", "Bereket Bakkal", "食料品店", "kapi_bakkal", 7.0f, 22.0f, "SK_Cust_TouristTR", "Hoş geldin komşu! Bulgur dün geldi, tam köftelik.", 3},
+	{"eczane", "Eczane", "薬局", "kapi_eczane", 9.0f, 20.0f, "SK_Cust_OfficeWoman", "Geçmiş olsun, nasıl yardımcı olabilirim?", 0},
+	{"kafe", "Kafe Mira", "喫茶ミラ", "kapi_kafe", 8.0f, 21.0f, "SK_Cust_StudentGirl", "Hoş geldiniz! Kahvenin suyu tam kıvamında.", 2},
+	{"restoran", "Hoşsofra Ocakbaşı", "トルコ料理 炭火焼", "kapi_restoran", 11.0f, 22.0f, "SK_Cust_OfficeMan", "Hoş geldiniz, köz tam kıvamında!", 4},
+	{"berber", "Berber", "床屋", "kapi_berber", 9.0f, 19.0f, "SK_Cust_Grandpa", "Koltuk boş, buyurun. Saç mı, sakal mı?", 0},
+	{"muzik", "Müzik Evi", "楽器店", "kapi_muzik", 10.0f, 20.0f, "SK_Cust_Musician", "Dokunabilirsin, çalgılar çalınmak için.", 0},
+	{"benzin", "Hoşino Petrol", "ほし石油", "kapi_benzin", 0.0f, 24.0f, "SK_Cust_Athlete", "Hoş geldiniz! Yola çıkmadan bir onigiri?", 3},
+	{"hastane", "Hoşino Hastanesi", "星野病院", "kapi_hastane", 0.0f, 24.0f, "SK_Cust_OfficeWoman", "Hoş geldiniz. Muayene için sıra yok, buyurun.", 0},
+	{"okul", "Okul Kantini", "星野小学校 売店", "kapi_okul", 8.0f, 17.0f, "SK_Cust_Mother", "Zil çalmadan alın, birazdan burası dolar!", 6},
+	{"bar", "Tanuki'nin Mahzeni", "たぬき穴", "kapi_gizli", 18.0f, 24.0f, "SK_Cust_Musician", "Şşş... Kapıyı bulduysan misafirimizsin.", 3},
 };
 using WareId = EIngredient;
 using KindId = EGoodKind;
@@ -38,6 +48,28 @@ constexpr FGoodInfo Goods[NumGoods] = {
 	{"el_feneri", "El feneri", "Dedeler pek sever", ShopId::Electric, KindId::Gift, 900, WareId::Lavash, 1.0f, "SM_Flashlight", "elektrik"},
 	{"onluk", "Önlüğünü yıkat", "Tertemiz önlük: dükkân temizliği artar", ShopId::Laundry, KindId::Service, 400, WareId::Lavash, 0.25f, "SM_KilimWall", "supur"},
 	{"ortu", "Örtüleri yıkat", "Masa örtüleri ve perdeler: temizlik çok artar", ShopId::Laundry, KindId::Service, 900, WareId::Lavash, 0.55f, "SM_LaundryFold", "supur"},
+	{"harc", "Yoğurma harcı, 1 kg", "İnce bulgur ve isot, hemen depoya girer", ShopId::Grocer, KindId::Stock, 860, WareId::KofteMix, 1000.0f, "SM_BulgurSack", "ekmek"},
+	{"salgam", "Şalgam, 4 şişe", "Adana'dan; hemen depoya girer", ShopId::Grocer, KindId::Stock, 700, WareId::Salgam, 4.0f, "SM_SalgamBottle", "su"},
+	{"gazoz", "Gazoz, 4 şişe", "Hemen depoya girer", ShopId::Grocer, KindId::Stock, 500, WareId::Gazoz, 4.0f, "SM_GazozBottle", "su"},
+	{"lokum", "Bir kutu lokum", "Güllü ve fıstıklı; her yaştan sevilir", ShopId::Grocer, KindId::Gift, 680, WareId::Lavash, 1.0f, "SM_LokumBox", "kalp"},
+	{"vitamin", "Vitamin", "Beş saat elin daha çabuk", ShopId::Pharmacy, KindId::Food, 780, WareId::Lavash, 300.0f, "SM_VitaminBottle", "limon"},
+	{"el_kremi", "El kremi", "Yuzu kokulu, ince bir hediye", ShopId::Pharmacy, KindId::Gift, 620, WareId::Lavash, 1.0f, "SM_HandCream", "cicek"},
+	{"kolonya", "Limon kolonyası", "Dükkânda ikram edilir: temizlik artar", ShopId::Pharmacy, KindId::Service, 560, WareId::Lavash, 0.32f, "SM_Cologne", "limon"},
+	{"kahve", "Süzme kahve", "Üç saat elin daha çabuk", ShopId::Cafe, KindId::Food, 480, WareId::Lavash, 180.0f, "SM_CoffeeCup", "sicaklik"},
+	{"cheesecake", "Bir dilim cheesecake", "Kutusunda, kurdeleli", ShopId::Cafe, KindId::Gift, 560, WareId::Lavash, 1.0f, "SM_CakeSlice", "kalp"},
+	{"mercimek", "Mercimek çorbası", "Karnın doyar: dört buçuk saat elin daha çabuk", ShopId::Eatery, KindId::Food, 780, WareId::Lavash, 270.0f, "SM_LentilSoup", "sicaklik"},
+	{"adana", "Adana kebap", "Karnın doyar: beş buçuk saat elin daha çabuk", ShopId::Eatery, KindId::Food, 1350, WareId::Lavash, 330.0f, "SM_KebabPlate", "sicaklik"},
+	{"tiras", "Saç ve sakal tıraşı", "Yedi gün: komşuların sana daha çabuk ısınır", ShopId::Barber, KindId::Service, 2200, WareId::Lavash, 7.0f, "SM_BarberKit", "kalp"},
+	{"mizika", "Mızıka", "Müzisyenlerin gözü parlar", ShopId::Music, KindId::Gift, 1600, WareId::Lavash, 1.0f, "SM_Harmonica", "kalp"},
+	{"plak", "Eski bir plak", "Dedelerin gençliğinden", ShopId::Music, KindId::Gift, 1200, WareId::Lavash, 1.0f, "SM_VinylRecord", "kalp"},
+	{"dukkan_plagi", "Dükkâna plak kirala", "Beş gün: dükkânının havası güzelleşir", ShopId::Music, KindId::Service, 1500, WareId::Lavash, 5.0f, "SM_RecordPlayer", "elektrik"},
+	{"onigiri", "Onigiri", "Yolda yenir: iki saat elin daha çabuk", ShopId::Fuel, KindId::Food, 220, WareId::Lavash, 120.0f, "SM_Onigiri", "ekmek"},
+	{"oto_kokusu", "Araba kokusu", "Çam kokulu; araba sevene", ShopId::Fuel, KindId::Gift, 340, WareId::Lavash, 1.0f, "SM_CarScent", "cicek"},
+	{"muayene", "Sağlık kontrolü", "On gün: yediklerin seni bir buçuk kat uzun tok tutar", ShopId::Clinic, KindId::Service, 3000, WareId::Lavash, 10.0f, "SM_CheckupKit", "kalp"},
+	{"tost", "Kantin tostu", "İki buçuk saat elin daha çabuk", ShopId::School, KindId::Food, 300, WareId::Lavash, 150.0f, "SM_Toast", "ekmek"},
+	{"origami", "Kâğıt turna", "Öğrenciler katladı; parası sınıf gezisine", ShopId::School, KindId::Gift, 200, WareId::Lavash, 1.0f, "SM_OrigamiCrane", "kalp"},
+	{"kokteyl", "Narlı mahzen kokteyli", "Alkolsüz; üç buçuk saat elin daha çabuk", ShopId::Bar, KindId::Food, 900, WareId::Lavash, 210.0f, "SM_Mocktail", "su"},
+	{"cerez", "Bir tabak çerez", "Fıstık ve leblebi: bir buçuk saat", ShopId::Bar, KindId::Food, 350, WareId::Lavash, 90.0f, "SM_NutBowl", "ekmek"},
 };
 
 bool IsYoung(EArchetype T) { return T == EArchetype::StudentGirl || T == EArchetype::StudentBoy || T == EArchetype::Musician || T == EArchetype::Athlete; }
@@ -70,6 +102,13 @@ float GiftWorth(EArchetype T, EGood G)
 	case EGood::RamenBox: return T == EArchetype::OfficeMan || T == EArchetype::Musician || T == EArchetype::Athlete ? 0.95f : 0.6f;
 	case EGood::Flashlight: return T == EArchetype::Grandpa ? 1.0f : T == EArchetype::Musician ? 0.55f : 0.35f;
 	case EGood::CatFood: return IsOld(T) ? 0.5f : 0.2f;
+	case EGood::Lokum: return IsOld(T) || T == EArchetype::TouristTR ? 0.9f : 0.6f;
+	case EGood::HandCream: return T == EArchetype::OfficeWoman || T == EArchetype::Mother ? 0.85f : 0.4f;
+	case EGood::Cheesecake: return T == EArchetype::StudentGirl || T == EArchetype::OfficeWoman ? 0.85f : 0.5f;
+	case EGood::Harmonica: return T == EArchetype::Musician ? 1.0f : IsYoung(T) ? 0.75f : 0.45f;
+	case EGood::Record: return T == EArchetype::Grandpa || T == EArchetype::Musician ? 1.0f : 0.5f;
+	case EGood::CarScent: return T == EArchetype::OfficeMan ? 0.6f : 0.25f;
+	case EGood::Origami: return T == EArchetype::Grandma || T == EArchetype::Mother ? 0.6f : 0.35f;
 	default: return 0.0f;
 	}
 }
@@ -108,6 +147,7 @@ void FGameSim::AddLove(int32_t Resident, float Amount, FTalkReply& Out)
 	FBondState& B = BondOf(Resident);
 	const EBond Before = Bond(Resident);
 	const float Old = B.Love;
+	if (Amount > 0.0f && Life.GroomedUntil >= Clock.Day) Amount *= 1.25f; // berberden yeni çıkmış
 	B.Love = Clamp(B.Love + Amount, 0.0f, 100.0f);
 	Out.Love += B.Love - Old;
 	FResident& R = Town.Residents[static_cast<size_t>(Resident)];
@@ -460,7 +500,7 @@ std::vector<int32_t> FGameSim::Shoppers(EStore V) const
 	std::vector<int32_t> Out;
 	const int32_t Node = FNavGraph::Get().Find(Info(V).Node);
 	for (const FResident& R : Town.Residents)
-		if (R.State == EAgentState::Hidden && R.AtNode == Node && (R.Doing == EActivity::Market || R.Doing == EActivity::Laundry || R.Doing == EActivity::Flower || R.Doing == EActivity::Bakery)) Out.push_back(R.Id);
+		if (R.State == EAgentState::Hidden && R.AtNode == Node && (R.Doing == EActivity::Market || R.Doing == EActivity::Laundry || R.Doing == EActivity::Flower || R.Doing == EActivity::Bakery || R.Doing == EActivity::Errand)) Out.push_back(R.Id);
 	return Out;
 }
 
@@ -490,10 +530,13 @@ ECommand FGameSim::Buy(EGood G)
 		++Life.Bag[Idx(G)];
 		break;
 	case EGoodKind::Food:
+	{
 		Book(ELedger::Personal, Price);
-		Life.FedUntil = std::max(Life.FedUntil, TotalMinutes()) + static_cast<double>(W.Amount);
-		Life.FedUntil = std::min(Life.FedUntil, TotalMinutes() + 360.0);
+		const double Fit = Life.HealthyUntil >= Clock.Day ? 1.5 : 1.0;
+		Life.FedUntil = std::max(Life.FedUntil, TotalMinutes()) + static_cast<double>(W.Amount) * Fit;
+		Life.FedUntil = std::min(Life.FedUntil, TotalMinutes() + 360.0 * Fit);
 		break;
+	}
 	case EGoodKind::Decor:
 	{
 		const size_t D = static_cast<size_t>(W.Amount);
@@ -507,6 +550,13 @@ ECommand FGameSim::Buy(EGood G)
 		{
 			if (Life.FlowersUntil >= Clock.Day + 2) return ECommand::Invalid;
 			Life.FlowersUntil = Clock.Day + static_cast<int32_t>(W.Amount) - 1;
+		}
+		else if (G == EGood::Haircut || G == EGood::Checkup || G == EGood::ShopTunes)
+		{
+			int32_t& Until = G == EGood::Haircut ? Life.GroomedUntil : G == EGood::Checkup ? Life.HealthyUntil : Life.TunesUntil;
+			const int32_t Days = static_cast<int32_t>(W.Amount);
+			if (Until >= Clock.Day + Days - 1) return ECommand::Invalid; // bugün zaten yapıldı
+			Until = Clock.Day + Days - 1;
 		}
 		else
 		{
@@ -552,5 +602,67 @@ ECommand FGameSim::SellTo(EStore V, size_t T, FYen* OutYen)
 	Tray.erase(Tray.begin() + static_cast<std::ptrdiff_t>(T));
 	if (OutYen) *OutYen = Offer;
 	return ECommand::Ok;
+}
+
+// ================================================================= gizli bar ve müzisyenler
+const std::vector<FBusStop>& BusStops()
+{
+	static const std::vector<FBusStop> S = {{"Büyük Cami", {60.2f, 4.6f}, 0.0f}, {"Çarşı", {135.0f, -48.9f}, 0.0f}, {"Okul ve Hastane", {153.0f, -57.0f}, 180.0f}, {"Benzinci", {81.3f, -57.1f}, 180.0f}};
+	return S;
+}
+
+ECommand FGameSim::RideBus()
+{
+	if (!IsBusRunning(Clock.Hour())) return ECommand::NotNow;
+	if (Cash < BusFare) return ECommand::NoMoney;
+	Book(ELedger::Personal, BusFare);
+	const double Until = TotalMinutes() + BusMinutes;
+	for (int I = 0; I < 2000 && TotalMinutes() < Until; ++I) Tick(0.1f); // dünya beklemez: müşteriler, teslimat, dükkân sürer
+	return ECommand::Ok;
+}
+
+void FGameSim::TickPlay(float RealSeconds)
+{
+	if (const FYen Won = Fun.Tick(Clamp(RealSeconds, 0.0f, 0.5f)).Yen; Won != 0) Book(ELedger::Play, -Won);
+}
+
+bool FGameSim::FindBar()
+{
+	if (Life.bBarFound) return false;
+	Life.bBarFound = true;
+	AddXp(40);
+	return true;
+}
+
+EBetResult FGameSim::BetRoulette(ERouletteBet K, int32_t Pick, FYen Yen) { return IsStoreOpen(EStore::Bar) ? Fun.BetRoulette(K, Pick, Yen, Cash, Clock.Day) : EBetResult::Invalid; }
+EBetResult FGameSim::RepeatRoulette() { return IsStoreOpen(EStore::Bar) ? Fun.RepeatRoulette(Cash, Clock.Day) : EBetResult::Invalid; }
+EBetResult FGameSim::BetMouse(int32_t Mouse, FYen Yen) { return IsStoreOpen(EStore::Bar) && Mouse >= 0 ? Fun.BetRace(static_cast<size_t>(Mouse), Yen, Cash, Clock.Day) : EBetResult::Invalid; }
+EBetResult FGameSim::NextMice() { return Fun.NextRace(Rng); }
+
+EBetResult FGameSim::SpinRoulette()
+{
+	FYen Stake = 0;
+	const EBetResult R = IsStoreOpen(EStore::Bar) ? Fun.Spin(Cash, Clock.Day, Rng, Stake) : EBetResult::Invalid;
+	if (R == EBetResult::Ok) Book(ELedger::Play, Stake);
+	return R;
+}
+
+EBetResult FGameSim::StartMice()
+{
+	FYen Stake = 0;
+	const EBetResult R = IsStoreOpen(EStore::Bar) ? Fun.StartRace(Cash, Clock.Day, Rng, Stake) : EBetResult::Invalid;
+	if (R == EBetResult::Ok) Book(ELedger::Play, Stake);
+	return R;
+}
+
+FTipReply FGameSim::TipMusician(int32_t Who, FYen Yen)
+{
+	if (Who < 0) return {};
+	const FTipReply R = Fun.Music.Tip(static_cast<size_t>(Who), Yen, Cash, Clock, Weather.Rain > 0.2f);
+	if (R.Result != EBetResult::Ok) return R;
+	Book(ELedger::Personal, R.Yen);
+	Reputation.WeightedStars += 5.0f * R.Fame;
+	Reputation.Weight += R.Fame;
+	return R;
 }
 } // namespace Kofte

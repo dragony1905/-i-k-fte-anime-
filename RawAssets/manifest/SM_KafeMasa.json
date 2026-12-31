@@ -1,0 +1,26 @@
+{
+ "name": "SM_KafeMasa",
+ "category": "Carsi",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Carsi/SM_KafeMasa.fbx",
+ "glb": "RawAssets/Meshes/Carsi/SM_KafeMasa.glb",
+ "triangles": 1108,
+ "dimensions_m": [
+  2.001,
+  0.73,
+  0.926
+ ],
+ "materials": [
+  "M_Ceramic",
+  "M_Gold",
+  "M_MetalPainted",
+  "M_WoodWarm",
+  "M_Food",
+  "M_GlassTint",
+  "M_LeafSolid"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "kafe terası: yuvarlak mermer masa, iki hasır sandalye, fincanlar; sandalyeler ±X"
+}

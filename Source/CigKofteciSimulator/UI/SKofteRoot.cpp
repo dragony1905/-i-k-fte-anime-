@@ -1,9 +1,12 @@
 #include "UI/SKofteRoot.h"
+#include "Audio/KofteAudio.h"
+#include "Core/KofteGameSubsystem.h"
 #include "Core/KofteUserSettings.h"
 #include "Cooking/KofteKitchen.h"
 #include "Player/KofteCharacter.h"
 #include "Player/KofteController.h"
 #include "UI/KofteStyle.h"
+#include "UI/SKofteCasino.h"
 #include "UI/SKofteCook.h"
 #include "UI/SKofteHud.h"
 #include "UI/SKofteMenu.h"
@@ -67,6 +70,7 @@ void SKofteRoot::Construct(const FArguments&, AKofteController* InPC)
 					]
 					+ SOverlay::Slot()[SNew(SBox).Visibility(Show({EKofteMode::Cook}))[SNew(SKofteCook, InPC)]]
 					+ SOverlay::Slot()[SNew(SBox).Visibility(Show({EKofteMode::Talk}))[SNew(SKofteTalk, InPC)]]
+					+ SOverlay::Slot()[SNew(SBox).Visibility(Show({EKofteMode::Casino}))[Casino()]]
 					+ SOverlay::Slot()[SNew(SBox).Visibility(Show({EKofteMode::Phone}))[SNew(SKoftePhone, InPC)]]
 					+ SOverlay::Slot()[SNew(SBox).Visibility(Show({EKofteMode::Menu, EKofteMode::Pause, EKofteMode::Summary}))[SNew(SKofteMenu, InPC)]]
 					+ SOverlay::Slot()[SNew(SBox).Visibility(Show({EKofteMode::Cine}))[Cine()]]
@@ -82,6 +86,32 @@ void SKofteRoot::Construct(const FArguments&, AKofteController* InPC)
 			]
 		]
 	];
+}
+
+// Gizli barın masaları: ekran yalnızca ister, kasayı ve kuralları FGameSim yürütür
+TSharedRef<SWidget> SKofteRoot::Casino()
+{
+	using namespace Kofte;
+	const TWeakObjectPtr<AKofteController> Me = PC;
+	auto Sim = [Me]() -> FGameSim* { return Me.IsValid() && Me->Game() && Me->Game()->HasGame() ? &Me->Game()->Sim() : nullptr; };
+	auto Ring = [Me](EBetResult R, const TCHAR* Sound) { if (R == EBetResult::Ok && Me.IsValid()) if (UKofteAudio* A = UKofteAudio::Get(Me.Get())) A->Play(Sound); return R; };
+	FKofteCasinoApi Api;
+	Api.Leisure = [Sim]() -> const FLeisure* { const FGameSim* S = Sim(); return S ? &S->Fun : nullptr; };
+	Api.Cash = [Sim]() -> int64 { const FGameSim* S = Sim(); return S ? S->Cash : 0; };
+	Api.Day = [Sim]() -> int32 { const FGameSim* S = Sim(); return S ? S->Clock.Day : 0; };
+	Api.Page = [Me]() -> int32 { return Me.IsValid() ? Me->CasinoPage() : 0; };
+	Api.BetRoulette = [Sim, Ring](ERouletteBet K, int32 Pick, int64 Yen) { FGameSim* S = Sim(); return S ? Ring(S->BetRoulette(K, Pick, Yen), TEXT("S_ChipPlace")) : EBetResult::Invalid; };
+	Api.Undo = [Sim]() { FGameSim* S = Sim(); return S ? S->Fun.UndoRoulette() : EBetResult::Invalid; };
+	Api.Clear = [Sim]() { FGameSim* S = Sim(); return S ? S->Fun.ClearRoulette() : EBetResult::Invalid; };
+	Api.Repeat = [Sim, Ring]() { FGameSim* S = Sim(); return S ? Ring(S->RepeatRoulette(), TEXT("S_ChipPlace")) : EBetResult::Invalid; };
+	Api.Spin = [Sim, Ring]() { FGameSim* S = Sim(); return S ? Ring(S->SpinRoulette(), TEXT("S_RouletteSpin")) : EBetResult::Invalid; };
+	Api.BetRace = [Sim, Ring](int32 Mouse, int64 Yen) { FGameSim* S = Sim(); return S ? Ring(S->BetMouse(Mouse, Yen), TEXT("S_ChipPlace")) : EBetResult::Invalid; };
+	Api.ClearRace = [Sim]() { FGameSim* S = Sim(); return S ? S->Fun.ClearRace() : EBetResult::Invalid; };
+	Api.StartRace = [Sim, Ring]() { FGameSim* S = Sim(); return S ? Ring(S->StartMice(), TEXT("S_RaceBell")) : EBetResult::Invalid; };
+	Api.NextRace = [Sim]() { FGameSim* S = Sim(); return S ? S->NextMice() : EBetResult::Invalid; };
+	Api.Close = [Me]() { if (Me.IsValid()) Me->Back(); };
+	Api.Context = Me.Get();
+	return SNew(SKofteCasino).Api(Api);
 }
 
 TSharedRef<SWidget> SKofteRoot::Cine()

@@ -1,0 +1,23 @@
+{
+ "name": "SM_CafeTable",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_CafeTable.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_CafeTable.glb",
+ "triangles": 1496,
+ "dimensions_m": [
+  0.7,
+  0.7,
+  0.957
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_MetalPainted",
+  "M_Ceramic",
+  "M_LeafSolid"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "yuvarlak kafe masası 0.70x0.74: vazo ve şekerlik"
+}

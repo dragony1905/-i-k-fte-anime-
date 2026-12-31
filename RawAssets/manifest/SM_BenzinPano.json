@@ -1,0 +1,23 @@
+{
+ "name": "SM_BenzinPano",
+ "category": "Carsi",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Carsi/SM_BenzinPano.fbx",
+ "glb": "RawAssets/Meshes/Carsi/SM_BenzinPano.glb",
+ "triangles": 2064,
+ "dimensions_m": [
+  2.0,
+  0.55,
+  5.35
+ ],
+ "materials": [
+  "M_Concrete",
+  "M_MetalPainted",
+  "M_PaperGlow",
+  "M_Plastic"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "fiyat panosu, 5,4 m, iki yüzü ışıklı"
+}

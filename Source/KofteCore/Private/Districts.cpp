@@ -18,6 +18,9 @@ const FCityMap& FCityMap::Get()
 		{"meydan", "Hoşino Meydanı", "meydan_layout", {46.0f, -22.0f, 124.0f, 33.0f}, {{45.0f, -5.6f, 92.6f, 5.6f}, {46.4f, 5.4f, 92.6f, 32.8f}, {92.4f, -21.4f, 123.0f, 32.4f}}, false},
 		// Meydanın doğusu: büyük park (Tools/Blender/park.py); giriş çitin 0-6 m arasındaki açıklığı
 		{"park", "Büyük Park", "park_layout", {124.0f, -22.0f, 190.0f, 33.0f}, {{122.8f, 0.47f, 125.4f, 5.43f}, {125.2f, -21.0f, 189.0f, 32.0f}}, false},
+		// Meydanın güneyi: çarşı (Tools/Blender/carsi.py), onun doğusu: okul ve hastane (Tools/Blender/okul.py)
+		{"carsi", "Çarşı", "carsi_layout", {66.0f, -84.0f, 150.0f, -22.0f}, {{104.4f, -22.6f, 109.6f, -21.2f}, {92.6f, -25.9f, 123.4f, -22.4f}, {101.3f, -48.0f, 112.7f, -25.7f}, {66.9f, -58.7f, 150.2f, -47.3f}, {68.0f, -47.5f, 91.2f, -36.2f}, {112.5f, -35.1f, 115.5f, -28.1f}, {112.5f, -37.9f, 122.9f, -35.5f}, {119.2f, -38.45f, 120.6f, -37.7f}, {77.0f, -61.4f, 84.5f, -58.5f}, {118.9f, -64.4f, 124.0f, -58.5f}, {131.6f, -47.5f, 138.4f, -45.4f}}, false},
+		{"okul", "Okul Yolu", "okul_layout", {150.0f, -84.0f, 232.0f, -22.0f}, {{149.0f, -58.35f, 228.3f, -47.65f}, {151.9f, -48.0f, 192.8f, -32.9f}, {192.6f, -48.0f, 228.8f, -23.7f}, {151.0f, -69.6f, 186.4f, -58.2f}, {151.0f, -82.8f, 157.8f, -58.2f}, {190.2f, -59.7f, 205.6f, -58.2f}, {205.9f, -63.0f, 220.1f, -58.2f}, {221.6f, -59.7f, 230.8f, -58.2f}}, false},
 	});
 	return Map;
 }

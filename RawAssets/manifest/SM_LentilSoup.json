@@ -1,0 +1,23 @@
+{
+ "name": "SM_LentilSoup",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_LentilSoup.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_LentilSoup.glb",
+ "triangles": 2332,
+ "dimensions_m": [
+  0.281,
+  0.312,
+  0.064
+ ],
+ "materials": [
+  "M_Ceramic",
+  "M_FoodWet",
+  "M_Food",
+  "M_Chrome"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "mercimek çorbası: çini kâse, tereyağlı biber, limon dilimi, ekmek"
+}

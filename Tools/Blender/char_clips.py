@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 from char_anim import HAND, HK, ax, clip, curls, curve, mixcurl, spring, sstep  # noqa: F401
+from mathutils import Matrix, Quaternion, Vector
 
 CZ = 0.95      # çalışma yüzeyi: ayak tabanından yükseklik (tezgâh 0.92 + tahta 0.03)
 CY = -0.455    # çalışma merkezinin köke uzaklığı
@@ -921,3 +922,193 @@ def cheer(c, r):
     c.k("hipr", [(0, b["hipr"]), (10, (20, 0, 0)), (17, (0, 0, 0)), (22, (-4, 0, 0)), (31, (12, 0, 0)), (38, (0, -3, 0)), (45, (0, 3, 0)), (54, (0, -3, 0)), (66, (0, 1, 1)), (84, b["hipr"])])
     c.k("chr", [(0, b["chr"]), (10, (26, 0, 0)), (16, (0, 0, 0)), (22, (-10, 0, 0)), (31, (6, 0, 0)), (38, (-6, 4, 0)), (45, (-6, -4, 0)), (54, (-6, 4, 0)), (66, (-2, 0, 0)), (84, b["chr"])], .5)
     c.k("hdr", [(0, b["hdr"]), (10, (12, 0, 0)), (17, (-12, 0, 0)), (23, (-18, 0, 0)), (31, (-4, 0, 0)), (39, (-8, 6, 0)), (46, (-8, -6, 0)), (55, (-8, 6, 0)), (68, (-2, 0, 0)), (84, b["hdr"])], .8)
+
+
+# ------------------------------------------------------------------ sokak müzisyenleri
+# Çalgı bir kemiğe bağlıdır (Chest ya da Hips); eller her karede çalgının kendi eksenlerinde verilen yere gider, gövde salınsa da telden kopmaz.
+# Çalgı modelleri (Tools/Blender/mahzen.py): köken gövde ortası, sap +X, teller -Y. Süreler müziğin ölçüsüne uyar (Tools/Audio/syn_busk.c).
+class Calgi:
+    def __init__(self, c, r, mesh, bone, at, x, front):
+        r.stat = {}
+        r._limit_hips(c.ch, c.n)          # çözümde kalça inecekse şimdi insin: çalgı gövdeyle aynı yerde olmalı
+        X = Vector(x).normalized()
+        F = Vector(front)
+        F = (F - X * F.dot(X)).normalized()
+        W0 = Matrix((X, -F, X.cross(-F))).transposed().to_4x4()
+        W0.translation = at
+        xf = []
+        for i in range(c.n + 1):
+            D, P = r.solve(c.ch, i)
+            xf.append(Matrix.Translation(P[bone]) @ D[bone].to_matrix().to_4x4() @ Matrix.Translation(-r.h[bone]))
+        self.rest = xf[0].inverted() @ W0       # dinlenme uzayında yeri: kemiğe göre sabittir
+        self.W = [m @ self.rest for m in xf]
+        self.c, self.r = c, r
+        c.calgi = getattr(c, "calgi", []) + [(mesh, bone, self.rest)]
+
+    def el(self, side, i, p, fingers, palm, ref, pole, curl):
+        """p, fingers, palm çalgı eksenlerinde; dirsek yönü (pole) dünyada."""
+        m = self.W[i]
+        q = m.to_3x3()
+        self.c.ch["h" + side[0]][i] = self.r.H(side, m @ Vector(p), q @ Vector(fingers), q @ Vector(palm), ref, pole, 0, curl).v
+
+
+def perde(base, press):
+    """Sol el parmakları: press[k] (0..1) k. parmağı (işaret..serçe) tele basar."""
+    v = np.array(base, float)
+    for k, a in enumerate(press):
+        v[5 + 3 * k:8 + 3 * k] += np.array([9, 13, 9]) * a
+    return v
+
+
+def dizi(c, keys):
+    return curve(c.n, keys, True)
+
+
+def nabiz(t, at, w, n):
+    """Döngüde at karesinde tepesi 1 olan yumuşak tümsek (yarı genişlik w)."""
+    d = np.abs((np.asarray(t, float) - at + n / 2) % n - n / 2)
+    return sstep(1 - d / w)
+
+
+@clip("PlayGuitar", 78, True, "ayakta gitar çalar: sağ el tıngırdatır, sol el sapta üç akor gezer; bir ölçü = 92 vuruş/dk (S_Busk0)")
+def play_guitar(c, r):
+    p = c.phase()
+    z = np.zeros_like(p)
+    c.add("hip", np.stack([.010 * np.sin(p), z, z - .004], 1))
+    c.add("hipr", np.stack([z, 1.4 * np.sin(p), 1.5 * np.sin(p)], 1))
+    c.ch["chr"] = np.stack([2.5 + .8 * np.cos(2 * p), -1.2 * np.sin(p), -3 + 1.5 * np.sin(p - .3)], 1)
+    c.ch["hdr"] = np.stack([9 + 2.2 * np.cos(2 * p - .4), -3 + 1.5 * np.sin(p), 14 + 5 * np.sin(p - .6)], 1)
+    c.breathe(1)
+    g = Calgi(c, r, "SM_Inst_0", "Chest", (-.075, -.178, .925), (.90, -.06, .43), (0, -.99, .12))
+    q = c.n / 8.0                           # sekizlik
+    # aşağı vuruşlar 0, 2, 6; yukarı vuruşlar 3, 5, 7 (sekizlik); arada el telin üstünden açıkta döner
+    zz = dizi(c, [(0 * q - 2, [.050]), (0 * q + 3, [-.052]), (2 * q - 3, [.050]), (2 * q + 2, [-.050]), (3 * q + 2, [.044]), (4 * q, [-.045]), (5 * q + 2, [.044]), (6 * q - 3, [.052]), (6 * q + 2, [-.050]), (7 * q + 2, [.040])])[:, 0]
+    off = .010 * nabiz(c.t, 1.3 * q, 5, c.n) + .012 * nabiz(c.t, 4.2 * q, 6, c.n)
+    lx = dizi(c, [(0, [.455]), (22, [.455]), (28, [.395]), (48, [.395]), (54, [.500]), (70, [.500])])[:, 0]
+    prs = dizi(c, [(0, (1, .4, 1, 0)), (22, (1, .4, 1, 0)), (25, (0, 0, 0, 0)), (28, (.3, 1, .6, 1)), (48, (.3, 1, .6, 1)), (51, (0, 0, 0, 0)), (54, (1, 1, .2, .6)), (70, (1, 1, .2, .6)), (74, (0, 0, 0, 0))])
+    for i in range(c.n + 1):
+        g.el("Right", i, (.040 - .10 * zz[i], -.070 - off[i], zz[i]), (.62, .10, -.74), (.12, .98, .05), "index", (-.85, .30, .10), "rub")
+        g.el("Left", i, (lx[i], -.028 - .012 * (1 - prs[i].max()), -.050), (-.30, -.28, .90), (.05, .93, .34), "palm", (.75, .20, -.85), perde(HAND["claw"], prs[i]))
+
+
+@clip("PlayViolin", 95, True, "ayakta keman çalar: keman çene altında (göğse bağlı), yay sağ elde; dört yay: iki uzun iki kısa, 76 vuruş/dk (S_Busk1)")
+def play_violin(c, r):
+    p = c.phase()
+    z = np.zeros_like(p)
+    c.add("hip", np.stack([.014 * np.sin(p), z, z - .004], 1))
+    c.add("hipr", np.stack([z, 1.8 * np.sin(p), 2.5 * np.sin(p)], 1))
+    c.ch["chr"] = np.stack([-1 + 1.2 * np.sin(p + .4), 1.5 * np.sin(p), 2 + 3 * np.sin(p - .2)], 1)
+    c.ch["hdr"] = c.ch["chr"] + np.array([7, 7, 20.])        # çene kemandan kalkmaz
+    c.breathe(1, .6)
+    g = Calgi(c, r, "SM_Inst_1", "Chest", (.182, -.150, 1.318), (.72, -.69, .06), (-.30, -.10, .95))
+    d = dizi(c, [(0, [.13]), (30, [.36]), (36, [.375]), (62, [.14]), (66, [.135]), (76, [.27]), (79, [.275]), (90, [.135])])[:, 0]
+    tilt = dizi(c, [(0, [2]), (33, [-4]), (64, [5]), (78, [-2]), (92, [2])])[:, 0]
+    prs = np.stack([.5 + .5 * np.sin(3 * p + k * 1.9) for k in range(4)], 1)
+    for i in range(c.n + 1):
+        m = g.W[i]
+        q = m.to_3x3()
+        up, nk = q @ Vector((0, -1, 0)), q @ Vector((1, 0, 0))
+        b = ax(nk, tilt[i]) @ (q @ Vector((-.06, 0, 1)))     # yay: ele yakın topuktan karşı omuza
+        b.normalize()
+        u = (up - b * up.dot(b)).normalized()                 # çubuk üstte, kıl altta
+        hit = m @ Vector((.014, -.0455, 0))
+        o = hit - b * d[i] + u * .0138
+        f = nk * .80 - b * .30 + u * .25
+        n = -u * .94 + nk * .25
+        c.ch["hR"][i] = r.H("Right", o, f, n, "pinch", (-.80, .10, -.55), 0, "pinch").v
+        if i == 0:
+            v = c.ch["hR"][0]
+            q0 = Quaternion(v[3:7])
+            wr = o - q0 @ Vector(v[7:10])
+            B = Matrix((b, u.cross(b), u)).transposed().to_4x4()
+            B.translation = o
+            rest = Matrix.Translation(r.h["RightHand"]) @ (Matrix.Translation(wr) @ q0.to_matrix().to_4x4()).inverted() @ B
+            c.calgi.append(("SM_Inst_1B", "RightHand", rest))
+        vb = .0035 * math.sin(2 * math.pi * 9 * i / c.n)
+        g.el("Left", i, (.252 + vb, .036, -.022), (.10, -.80, .55), (-.10, .45, .88), "palm", (.55, -.10, -.95), perde(curls((26, 48, 26), (28, 50, 28), (32, 50, 28), (36, 46, 26), (0, 6, 8, 6, 14), 5), prs[i]))
+
+
+def oturus(c, r):
+    use_pose(c, seat_pose(r))
+    c.props += ["chair"]
+
+
+@clip("PlayShamisen", 72, True, "taburede oturup shamisen çalar: gövde sağ uylukta, sağ el tele vurur, sol el sapta kayar; bir ölçü = 100 vuruş/dk (S_Busk2)")
+def play_shamisen(c, r):
+    oturus(c, r)
+    p = c.phase()
+    z = np.zeros_like(p)
+    c.ch["hipr"] = np.stack([-2 + z, z, -4 + z], 1)
+    c.ch["chr"] = np.stack([5 + 1.0 * np.cos(2 * p), -1.5 + .8 * np.sin(p), -8 + 1.5 * np.sin(p)], 1)
+    c.ch["hdr"] = np.stack([10 + 3 * np.cos(2 * p - .5), -3 + 2 * np.sin(p), 10 + 4 * np.sin(p - .5)], 1)
+    c.breathe(1, .7)
+    g = Calgi(c, r, "SM_Inst_2", "Chest", (-.115, .165, .700), (.82, -.14, .555), (.05, -.98, .18))
+    q = c.n / 8.0
+    hit = sum(a * nabiz(c.t, k * q, 4.5, c.n) for k, a in ((0, 1), (2, .8), (3, .6), (4, 1), (6, .8), (7, .5)))
+    lift = np.clip(1 - hit, 0, 1)
+    lx = dizi(c, [(0, [.40]), (16, [.40]), (24, [.47]), (34, [.47]), (42, [.33]), (56, [.33]), (66, [.40])])[:, 0]
+    prs = np.stack([.5 + .5 * np.cos(4 * p), .5 - .5 * np.cos(4 * p), .5 + .5 * np.sin(4 * p), z + .2], 1)
+    for i in range(c.n + 1):
+        g.el("Right", i, (-.030 + .010 * lift[i], -.066 - .020 * lift[i], -.018 + .062 * lift[i]), (.50, .12, -.84), (.15, .97, .12), "index", (-.90, .35, .05), "pinch")
+        g.el("Left", i, (lx[i], -.030, -.034), (-.30, -.30, .90), (.05, .93, .34), "palm", (.70, .10, -.85), perde(HAND["claw"], prs[i]))
+
+
+@clip("PlayDarbuka", 105, True, "taburede oturup darbuka çalar: davul sol uylukta, iki ölçü 9/8 (düm-tek-düm-tek-tek), S_Busk3 ile aynı hız")
+def play_darbuka(c, r):
+    oturus(c, r)
+    p = c.phase()
+    z = np.zeros_like(p)
+    e = c.n / 18.0                          # sekizlik
+    dum = np.clip(sum(nabiz(c.t, k * e, 3.4, c.n) for k in (0, 4, 9, 13)), 0, 1)
+    tek = np.clip(sum(nabiz(c.t, k * e, 3.2, c.n) for k in (2, 6, 8, 11, 15, 16, 17)), 0, 1)
+    ka = np.clip(sum(nabiz(c.t, k * e, 2.6, c.n) for k in (1, 3, 5, 7, 10, 12, 14, 15.5, 16.5)), 0, 1)
+    c.ch["hipr"] = np.stack([2 + z, z, z], 1)
+    c.ch["chr"] = np.stack([13 + 1.5 * np.cos(4 * p), 2 + 1.2 * np.sin(2 * p), 4 + 1.5 * np.sin(2 * p)], 1)
+    c.ch["hdr"] = np.stack([6 + 3.5 * np.cos(4 * p - .5), 3 * np.sin(2 * p), -6 + 6 * np.sin(p)], 1)
+    c.breathe(2, .5)
+    c.k("ftR", [(k * c.n / 8, (.016, -.045, 0, 0, 12 if k % 2 else 0, -5, 0)) for k in range(8)])      # sağ ayak ucu tempo tutar
+    g = Calgi(c, r, "SM_Inst_3", "Hips", (.165, .195, .690), (.78, -.62, 0), (-.62, -.78, .06))
+    for i in range(c.n + 1):
+        # çalgı eksenleri: deri düzlemi y = -.2075; +X karakterin soluna-öne, +Z yukarı
+        a, b = dum[i], tek[i]
+        k = max(a, b)
+        x, zz = -.030 * a - .070 * (1 - a), .000 * a + .020 * (1 - a)
+        g.el("Right", i, (x, -.212 - .060 * (1 - k), zz + .020 * (1 - k)), (.88, .30 * k + .12, -.32), (.10, .97, .12), "tips", (-.75, .15, -.60), "flat")
+        g.el("Left", i, (.030, -.212 - .028 * (1 - ka[i]), .072 + .012 * (1 - ka[i])), (-.42, -.42, -.80), (-.12, .92, -.38), "tips", (.90, .35, .20), curls((12, 16, 8), (12, 18, 10), (12, 18, 10), (14, 18, 10), (4, 6, 6, 4, 8), 5))
+
+
+@clip("PlayFlute", 105, True, "ayakta yan flüt üfler: flüt ağızdan sağa uzanır (başa bağlı), parmaklar perdelerde; iki ölçü 9/8 (S_Busk3)")
+def play_flute(c, r):
+    p = c.phase()
+    z = np.zeros_like(p)
+    c.add("hip", np.stack([.016 * np.sin(p), z, .003 * np.cos(4 * p) - .006], 1))
+    c.add("hipr", np.stack([z, 2.0 * np.sin(p), 2 * np.sin(p)], 1))
+    c.ch["chr"] = np.stack([-1 + 1.0 * np.cos(4 * p), 1.2 * np.sin(p), 5 + 3 * np.sin(p)], 1)
+    c.ch["hdr"] = np.stack([3 + 1.6 * np.cos(4 * p - .4), -4 + 1.5 * np.sin(p), 14 + 4 * np.sin(p - .3)], 1)
+    c.breathe(1, .7)
+    xa = Vector((.955, .06, .22)).normalized()
+    m = Vector(r.point(c, 0, "Head", (0, -.101, 1.372)))
+    g = Calgi(c, r, "SM_Inst_3B", "Head", m - xa * .245, xa, (0, -.45, .90))
+    base = curls((40, 44, 22), (40, 46, 24), (42, 46, 24), (44, 44, 22), (6, 10, 10, 16, 8), 4)
+    ps = [np.stack([sstep(.5 + 1.6 * np.sin(k1 * p + k * 1.7 + o)) for k in range(4)], 1) for k1, o in ((6, 0), (5, 2.2))]
+    for i in range(c.n + 1):
+        g.el("Right", i, (-.165, .022, -.040), (.10, -.62, .76), (.05, -.78, -.62), "palm", (-.55, .25, -.90), perde(base, ps[0][i]))
+        g.el("Left", i, (.045, .030, .040), (.12, -.88, -.42), (.05, .42, -.88), "palm", (.35, -.35, -.95), perde(base, ps[1][i]))
+
+
+@clip("Clap", 60, True, "dinleyici alkışı: göğüs önünde dört el çırpma")
+def clap(c, r):
+    H = r.H
+    p = c.phase()
+    z = np.zeros_like(p)
+    op = .5 - .5 * np.cos(4 * p)            # 0: eller bitişik (kare 0, 15, 30, 45)
+    op = op ** .8
+    c.add("hip", np.stack([.008 * np.sin(p), z, -.004 + .003 * np.cos(4 * p)], 1))
+    c.ch["chr"] = np.stack([1 + 1.2 * np.cos(4 * p - .3), 1.0 * np.sin(p), 1.5 * np.sin(p)], 1)
+    c.ch["hdr"] = np.stack([-2 + 1.6 * np.cos(4 * p - .7), 3 * np.sin(p), 3 * np.sin(p + .5)], 1)
+    c.breathe(1, .6)
+    for i in range(c.n + 1):
+        a = op[i]
+        c.ch["hR"][i] = H("Right", (-.004 - .085 * a, -.262 - .010 * a, 1.105 + .012 * a), (.34 - .10 * a, -.62, .70), (.93, .20 - .25 * a, .02), "palm", (-.80, .25, -.60), .6, "flat").v
+        c.ch["hL"][i] = H("Left", (.004 + .070 * a, -.262 - .006 * a, 1.100 - .016 * a), (-.12 + .06 * a, -.66, .74), (-.97, .05 - .20 * a, .02), "palm", (.80, .25, -.60), .6, "soft").v
+    c.events = dict(clap=[0, 15, 30, 45])

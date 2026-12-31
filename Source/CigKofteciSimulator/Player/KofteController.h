@@ -15,7 +15,7 @@ class UKofteGameSubsystem;
 struct FInputActionValue;
 
 UENUM()
-enum class EKofteMode : uint8 { Menu, Play, Cook, Phone, Pause, Summary, Cine, Photo, Talk };
+enum class EKofteMode : uint8 { Menu, Play, Cook, Phone, Pause, Summary, Cine, Photo, Talk, Casino };
 
 struct FKofteToast { FText Text; FName Icon; int32 Tone = 0; double Until = 0.0; }; // Tone: 0 bilgi, 1 iyi, 2 uyarı, 3 kötü
 
@@ -69,6 +69,9 @@ public:
 	// Komşu dükkâna giriş ve çıkış: ekran kararır, oda kurulur, aydınlanır
 	bool EnterStore(Kofte::EStore S);
 	void LeaveStore();
+	bool RideBus(int32 To);                       // duraktan durağa
+	bool OpenCasino(int32 Page);                  // gizli barın masaları: 0 rulet, 1 fare yarışı
+	int32 CasinoPage() const { return CasinoTab; }
 	bool Passing() const { return PassStep != 0; }
 	float Veil() const { return VeilNow; }
 
@@ -93,7 +96,7 @@ public:
 	AKofteKitchen* Kitchen() const { return KitchenActor; }
 	UKofteInteraction* Interaction() const { return Interact; }
 	UKofteGameSubsystem* Game() const;
-	int32 PhoneTab = 0;
+	int32 PhoneTab = 0, CasinoTab = 0;
 	bool DrinkMenu() const { return bDrinkMenu; } // içecek dolabı seçimi açık mı
 	void SetDrinkMenu(bool bOpen);       // açıkken fare serbesttir, sayı tuşları da seçer
 	static constexpr int32 NumDrinks = 6; // dört içecek, jelibon, suşi
@@ -137,6 +140,7 @@ private:
 	int64 PhotoSize = -1;
 	FKofteChat ChatNow;
 	TFunction<void()> PassDo;
+	float PassWait = 0.0f;
 	int32 PassStep = 0;                  // 0 yok, 1 kararıyor, 2 karanlık, 3 aydınlanıyor
 	float VeilNow = 0.0f;
 	float PhotoWait = 0.0f;

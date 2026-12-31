@@ -1,0 +1,24 @@
+{
+ "name": "SM_Inst_3",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_Inst_3.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_Inst_3.glb",
+ "triangles": 1320,
+ "dimensions_m": [
+  0.255,
+  0.417,
+  0.255
+ ],
+ "materials": [
+  "M_Ceramic",
+  "M_Plastic",
+  "M_Chrome",
+  "M_Paper",
+  "M_Gold"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "Bora'nın darbukası, boy 0.42, deri çapı 0.23; köken ortada, deri yüzü -Y (Mina'nın flütü SM_Inst_3B)"
+}

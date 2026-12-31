@@ -1,0 +1,25 @@
+{
+ "name": "SM_TowelShelf",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_TowelShelf.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_TowelShelf.glb",
+ "triangles": 3350,
+ "dimensions_m": [
+  1.52,
+  0.31,
+  1.785
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_Fabric",
+  "M_WoodCounter",
+  "M_Ceramic",
+  "M_Plastic",
+  "M_Paper"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "havlu ve şişe rafı 1.5x0.30x1.75"
+}

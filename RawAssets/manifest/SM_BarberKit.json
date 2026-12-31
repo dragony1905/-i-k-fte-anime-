@@ -1,0 +1,26 @@
+{
+ "name": "SM_BarberKit",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_BarberKit.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_BarberKit.glb",
+ "triangles": 1832,
+ "dimensions_m": [
+  0.302,
+  0.196,
+  0.073
+ ],
+ "materials": [
+  "M_Fabric",
+  "M_Chrome",
+  "M_Plastic",
+  "M_Gold",
+  "M_Ceramic",
+  "M_Food",
+  "M_WoodCounter"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "berber takımı: havlu, makas, tarak, fırça ve tas, ustura"
+}

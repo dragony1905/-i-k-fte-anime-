@@ -1,0 +1,38 @@
+{
+ "name": "SM_CarsiBakkal",
+ "category": "Carsi",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Carsi/SM_CarsiBakkal.fbx",
+ "glb": "RawAssets/Meshes/Carsi/SM_CarsiBakkal.glb",
+ "triangles": 11100,
+ "dimensions_m": [
+  7.84,
+  9.59,
+  7.482
+ ],
+ "materials": [
+  "M_Plaster",
+  "M_MetalPainted",
+  "M_Glass",
+  "M_Chrome",
+  "M_Emissive",
+  "M_TileFloor",
+  "M_SignsStreetGlow",
+  "M_WoodWarm",
+  "M_Fabric",
+  "M_Food",
+  "M_Plastic",
+  "M_Paper",
+  "M_PaperGlow",
+  "M_GlassDark",
+  "M_SignsStreet",
+  "M_RoofTile",
+  "M_Concrete",
+  "M_WoodDark",
+  "M_Trim"
+ ],
+ "collisions": 2,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "bakkal: yeşil beyaz tente, önünde basamaklı meyve sebze tezgâhı, dolu raflar"
+}

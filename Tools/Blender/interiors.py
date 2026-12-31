@@ -498,6 +498,10 @@ def yerlesim():
             M[n] = json.load(open(os.path.join(k.RAW, "manifest", n + ".json"), encoding="utf-8"))["dimensions_m"]
         return M[n]
     R = rooms()
+    for mod in ("dukkan_ici", "mahzen"):  # çarşı, okul yolu ve gizli bar odaları kendi dosyalarında: rooms() aynı biçimde
+        if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), mod + ".py")): R.update(__import__(mod).rooms())
+    USTUNDE = {("SM_CafeBack", "SM_CoffeeMachine"), ("SM_KitchenPass", "SM_Register"), ("SM_GrillRange", "SM_HoodVent"), ("SM_ReceptionDesk", "SM_Laptop"),  # kutusu arkalığı ya da
+               ("SM_ReceptionDesk", "SM_PhoneRetro"), ("SM_CanteenCounter", "SM_ToastPress"), ("SM_Table2", "SM_Stool")}  # rafı da sayar: eşya onun önünde/üstünde durur (çizimle bakıldı)
     bad = []
     for ad, r in R.items():
         B = []
@@ -512,6 +516,7 @@ def yerlesim():
         for i, a in enumerate(B):
             for b in B[i + 1:]:
                 o = [min(a[2], b[2]) - max(a[1], b[1]), min(a[4], b[4]) - max(a[3], b[3]), min(a[6], b[6]) - max(a[5], b[5])]
+                if (a[0], b[0]) in USTUNDE: continue
                 if min(o[:2]) > .035 and o[2] > .08: bad.append(f"{ad}: {a[0]} ile {b[0]} iç içe {[round(v, 2) for v in o]}")
         for ad2, p in [("çalışan", r["clerk"])] + [("müşteri", g) for g in r["guests"]] + [("giriş", dict(at=[0, 1.0]))]:
             x, y = p["at"]

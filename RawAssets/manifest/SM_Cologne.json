@@ -1,0 +1,26 @@
+{
+ "name": "SM_Cologne",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_Cologne.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_Cologne.glb",
+ "triangles": 1360,
+ "dimensions_m": [
+  0.156,
+  0.083,
+  0.227
+ ],
+ "materials": [
+  "M_GlassTint",
+  "M_LemonJuice",
+  "M_Gold",
+  "M_Paper",
+  "M_Plastic",
+  "M_LemonSkin",
+  "M_LeafSolid"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "limon kolonyası şişesi ve bir limon"
+}

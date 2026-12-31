@@ -41,6 +41,7 @@ public:
 	AKoftePerson* Find(int32 Resident) const;
 	int32 Shoppers() const { return ShopperNow.Num(); }
 	int32 Pieces() const { return Used; }
+	bool Piece(FName Mesh, FTransform& Out) const;            // kurulu odadaki eşyanın dünyadaki yeri
 	FLinearColor Glow() const { return Light; }               // odanın ışık rengi
 
 private:

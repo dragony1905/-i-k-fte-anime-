@@ -1,0 +1,26 @@
+{
+ "name": "SM_OkulKapi",
+ "category": "Okul",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Okul/SM_OkulKapi.fbx",
+ "glb": "RawAssets/Meshes/Okul/SM_OkulKapi.glb",
+ "triangles": 2727,
+ "dimensions_m": [
+  11.054,
+  0.884,
+  2.62
+ ],
+ "materials": [
+  "M_FacadeTile",
+  "M_Concrete",
+  "M_PaperGlow",
+  "M_MetalPainted",
+  "M_Gold",
+  "M_Rubber",
+  "M_MetalBrushed"
+ ],
+ "collisions": 3,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "okul bahçe kapısı: iki sütun, ad levhası, yana açılmış raylı kapı; açıklık 5 m, önü -Y"
+}

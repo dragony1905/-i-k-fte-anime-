@@ -1,0 +1,30 @@
+{
+ "name": "SM_BarShelf",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_BarShelf.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_BarShelf.glb",
+ "triangles": 8882,
+ "dimensions_m": [
+  2.66,
+  0.393,
+  2.39
+ ],
+ "materials": [
+  "M_WoodDark",
+  "M_Gold",
+  "M_WoodWarm",
+  "M_Emissive",
+  "M_Ceramic",
+  "M_Paper",
+  "M_WoodCounter",
+  "M_Plastic",
+  "M_MetalPainted",
+  "M_PaperGlow",
+  "M_LeafSolid"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "arka raf 2.6x0.36x2.44: şişeler (alkolsüz şerbet ve şuruplar), küçük fıçılar, tabela"
+}

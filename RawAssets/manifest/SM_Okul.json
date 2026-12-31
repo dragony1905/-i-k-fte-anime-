@@ -1,0 +1,34 @@
+{
+ "name": "SM_Okul",
+ "category": "Okul",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Okul/SM_Okul.fbx",
+ "glb": "RawAssets/Meshes/Okul/SM_Okul.glb",
+ "triangles": 11567,
+ "dimensions_m": [
+  38.8,
+  14.245,
+  18.125
+ ],
+ "materials": [
+  "M_Plaster",
+  "M_MetalPainted",
+  "M_GlassDark",
+  "M_Fabric",
+  "M_PaperGlow",
+  "M_Concrete",
+  "M_FacadeTile",
+  "M_Trim",
+  "M_Plastic",
+  "M_TileFloor",
+  "M_WoodWarm",
+  "M_Glass",
+  "M_Gold",
+  "M_RoofTile",
+  "M_Chrome"
+ ],
+ "collisions": 8,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "3 katlı ilkokul, 38 x 9 m; giriş çıkıntısı ve saat kulesi -Y'de, kapı önü y = -6.7"
+}

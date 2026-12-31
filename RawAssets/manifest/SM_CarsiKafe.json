@@ -1,0 +1,40 @@
+{
+ "name": "SM_CarsiKafe",
+ "category": "Carsi",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Carsi/SM_CarsiKafe.fbx",
+ "glb": "RawAssets/Meshes/Carsi/SM_CarsiKafe.glb",
+ "triangles": 5172,
+ "dimensions_m": [
+  8.251,
+  10.102,
+  7.577
+ ],
+ "materials": [
+  "M_Plaster",
+  "M_WoodWarm",
+  "M_Glass",
+  "M_Gold",
+  "M_FacadeTile",
+  "M_WoodDark",
+  "M_Chrome",
+  "M_Copper",
+  "M_Food",
+  "M_Plastic",
+  "M_Rubber",
+  "M_MetalPainted",
+  "M_Emissive",
+  "M_Fabric",
+  "M_SignsStreetGlow",
+  "M_LeavesGreen",
+  "M_PaperGlow",
+  "M_Siding",
+  "M_Concrete",
+  "M_WindowGlow",
+  "M_GlassDark"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "kafe: krem sıva ve ahşap, katlanır camlar, terasın üstünde geniş çizgili tente"
+}

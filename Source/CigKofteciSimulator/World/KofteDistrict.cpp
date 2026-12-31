@@ -6,6 +6,7 @@
 #include "Engine/AssetManager.h"
 #include "Engine/StreamableManager.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
 #include "HAL/IConsoleManager.h"
 #include "Kismet/GameplayStatics.h"
 #include "Misc/PackageName.h"
@@ -68,6 +69,17 @@ void AKofteCity::BeginPlay()
 		Parts.Add(D);
 	}
 	Now.assign(List.size(), false);
+}
+
+bool AKofteCity::ReadyAt(const UObject* Context, const FVector& At)
+{
+	const UWorld* W = Context ? Context->GetWorld() : nullptr;
+	const Kofte::FVec2 P = KofteUE::FromUE(At);
+	const std::vector<Kofte::FDistrict>& All = Kofte::FCityMap::Get().Districts();
+	if (W) for (TActorIterator<AKofteCity> It(W); It; ++It)
+		for (int32 I = 0; I < It->Parts.Num() && I < static_cast<int32>(All.size()); ++I)
+			if (It->Parts[I] && !All[static_cast<size_t>(I)].bAlways && All[static_cast<size_t>(I)].Bounds.Has(P) && !It->Parts[I]->IsReady()) return false;
+	return true;
 }
 
 void AKofteCity::Tick(float Dt)

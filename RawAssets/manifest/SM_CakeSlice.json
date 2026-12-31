@@ -1,0 +1,26 @@
+{
+ "name": "SM_CakeSlice",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_CakeSlice.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_CakeSlice.glb",
+ "triangles": 1304,
+ "dimensions_m": [
+  0.301,
+  0.205,
+  0.107
+ ],
+ "materials": [
+  "M_Ceramic",
+  "M_Food",
+  "M_FoodWet",
+  "M_LeafSolid",
+  "M_Chrome",
+  "M_Paper",
+  "M_Fabric"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "bir dilim çilekli cheesecake, kurdeleli kutusu"
+}

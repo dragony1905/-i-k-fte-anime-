@@ -1,0 +1,26 @@
+{
+ "name": "SM_CheckupKit",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_CheckupKit.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_CheckupKit.glb",
+ "triangles": 1621,
+ "dimensions_m": [
+  0.34,
+  0.24,
+  0.063
+ ],
+ "materials": [
+  "M_MetalBrushed",
+  "M_Plastic",
+  "M_Paper",
+  "M_Chrome",
+  "M_GlassDark",
+  "M_Emissive",
+  "M_Rubber"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "sağlık kontrolü: tansiyon aleti, stetoskop, kontrol kartı"
+}

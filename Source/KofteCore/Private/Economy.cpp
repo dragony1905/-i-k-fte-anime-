@@ -11,6 +11,7 @@ const char* LedgerNameTr(ELedger L)
 	case ELedger::BranchIncome: return "Şube geliri";
 	case ELedger::QuestReward: return "Görev ödülü";
 	case ELedger::Personal: return "Çarşı ve hediye";
+	case ELedger::Play: return "Mahzen oyunları";
 	case ELedger::Supplies: return "Malzeme alımı";
 	case ELedger::Rent: return "Kira";
 	case ELedger::Electricity: return "Elektrik";

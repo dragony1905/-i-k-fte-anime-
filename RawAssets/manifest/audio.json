@@ -838,5 +838,105 @@
   "category": "street",
   "source": "Tools/Audio/ses_uret.py",
   "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_Busk0",
+  "file": "RawAssets/Audio/S_Busk0.flac",
+  "seconds": 31.304,
+  "channels": 1,
+  "loop": true,
+  "category": "busk",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_Busk1",
+  "file": "RawAssets/Audio/S_Busk1.flac",
+  "seconds": 27.87,
+  "channels": 1,
+  "loop": true,
+  "category": "busk",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_Busk2",
+  "file": "RawAssets/Audio/S_Busk2.flac",
+  "seconds": 28.8,
+  "channels": 1,
+  "loop": true,
+  "category": "busk",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_Busk3",
+  "file": "RawAssets/Audio/S_Busk3.flac",
+  "seconds": 28.08,
+  "channels": 1,
+  "loop": true,
+  "category": "busk",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_BarMusic",
+  "file": "RawAssets/Audio/S_BarMusic.flac",
+  "seconds": 30.0,
+  "channels": 1,
+  "loop": true,
+  "category": "music",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_RouletteSpin",
+  "file": "RawAssets/Audio/S_RouletteSpin.flac",
+  "seconds": 7.821,
+  "channels": 1,
+  "loop": false,
+  "category": "shop",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_ChipPlace",
+  "file": "RawAssets/Audio/S_ChipPlace.wav",
+  "seconds": 0.167,
+  "channels": 1,
+  "loop": false,
+  "category": "shop",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_MiceRun",
+  "file": "RawAssets/Audio/S_MiceRun.wav",
+  "seconds": 2.4,
+  "channels": 1,
+  "loop": true,
+  "category": "shop",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_RaceBell",
+  "file": "RawAssets/Audio/S_RaceBell.wav",
+  "seconds": 1.919,
+  "channels": 1,
+  "loop": false,
+  "category": "shop",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_Win",
+  "file": "RawAssets/Audio/S_Win.flac",
+  "seconds": 2.196,
+  "channels": 1,
+  "loop": false,
+  "category": "shop",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
  }
 ]

@@ -1,0 +1,22 @@
+{
+ "name": "SM_OkulDuvar",
+ "category": "Okul",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Okul/SM_OkulDuvar.fbx",
+ "glb": "RawAssets/Meshes/Okul/SM_OkulDuvar.glb",
+ "triangles": 516,
+ "dimensions_m": [
+  2.2,
+  0.36,
+  1.58
+ ],
+ "materials": [
+  "M_Plaster",
+  "M_Concrete",
+  "M_MetalPainted"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "okul bahçe duvarı, 2,2 m: alçak duvar üstünde parmaklık; önü -Y"
+}

@@ -1,0 +1,26 @@
+{
+ "name": "SM_BusStop",
+ "category": "Carsi",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Carsi/SM_BusStop.fbx",
+ "glb": "RawAssets/Meshes/Carsi/SM_BusStop.glb",
+ "triangles": 1867,
+ "dimensions_m": [
+  4.3,
+  1.706,
+  2.85
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Glass",
+  "M_SignsStreetGlow",
+  "M_Plastic",
+  "M_WoodWarm",
+  "M_Emissive",
+  "M_Concrete"
+ ],
+ "collisions": 6,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "otobüs durağı: camlı, banklı, tarifeli; önü yola (-Y) bakar"
+}

@@ -1,0 +1,23 @@
+{
+ "name": "SM_RouletteWheel",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_RouletteWheel.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_RouletteWheel.glb",
+ "triangles": 2310,
+ "dimensions_m": [
+  0.513,
+  0.514,
+  0.135
+ ],
+ "materials": [
+  "M_Plastic",
+  "M_Gold",
+  "M_WoodDark",
+  "M_WoodCounter"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "dönen rulet çarkı; köken dönme ekseninde, alt yüzde; 0'ın gözü -Y'de, sıra üstten saat yönünde"
+}

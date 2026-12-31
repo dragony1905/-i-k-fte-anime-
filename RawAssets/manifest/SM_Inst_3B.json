@@ -1,0 +1,22 @@
+{
+ "name": "SM_Inst_3B",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_Inst_3B.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_Inst_3B.glb",
+ "triangles": 652,
+ "dimensions_m": [
+  0.671,
+  0.025,
+  0.025
+ ],
+ "materials": [
+  "M_Chrome",
+  "M_Gold",
+  "M_Plastic"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "Mina'nın flütü, 0.66 m; köken ortada, ağızlık +X ucuna yakın, delikler -Y"
+}

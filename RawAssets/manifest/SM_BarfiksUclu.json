@@ -1,0 +1,22 @@
+{
+ "name": "SM_BarfiksUclu",
+ "category": "Okul",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Okul/SM_BarfiksUclu.fbx",
+ "glb": "RawAssets/Meshes/Okul/SM_BarfiksUclu.glb",
+ "triangles": 804,
+ "dimensions_m": [
+  5.34,
+  0.24,
+  1.667
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Concrete",
+  "M_Chrome"
+ ],
+ "collisions": 7,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "üç boy barfiks demiri: 1,0 / 1,25 / 1,5 m"
+}

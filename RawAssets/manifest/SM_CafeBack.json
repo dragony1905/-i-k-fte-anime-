@@ -1,0 +1,28 @@
+{
+ "name": "SM_CafeBack",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_CafeBack.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_CafeBack.glb",
+ "triangles": 4504,
+ "dimensions_m": [
+  2.62,
+  0.538,
+  2.02
+ ],
+ "materials": [
+  "M_WoodDark",
+  "M_Rubber",
+  "M_WoodWarm",
+  "M_Gold",
+  "M_MetalPainted",
+  "M_Food",
+  "M_Ceramic",
+  "M_Paper",
+  "M_LeafSolid"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "kafe arka tezgâhı 2.6x0.52x0.90 ve üstünde iki raf: kahve kavanozları, fincanlar (2.05'e kadar)"
+}

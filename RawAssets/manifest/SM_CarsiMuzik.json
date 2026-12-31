@@ -1,0 +1,36 @@
+{
+ "name": "SM_CarsiMuzik",
+ "category": "Carsi",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Carsi/SM_CarsiMuzik.fbx",
+ "glb": "RawAssets/Meshes/Carsi/SM_CarsiMuzik.glb",
+ "triangles": 5595,
+ "dimensions_m": [
+  7.473,
+  8.673,
+  7.414
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_Glass",
+  "M_MetalPainted",
+  "M_Chrome",
+  "M_Emissive",
+  "M_Plaster",
+  "M_Fabric",
+  "M_CarPaint",
+  "M_WoodDark",
+  "M_Plastic",
+  "M_Gold",
+  "M_PaperGlow",
+  "M_Siding",
+  "M_SignsStreetGlow",
+  "M_GlassDark",
+  "M_SignsStreet",
+  "M_Trim"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "müzik dükkânı: erik moru cephe, piyano tuşlu kuşak, vitrinde gitarlar, bağlamalar ve davul"
+}

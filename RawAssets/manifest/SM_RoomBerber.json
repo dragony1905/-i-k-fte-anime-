@@ -1,0 +1,27 @@
+{
+ "name": "SM_RoomBerber",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_RoomBerber.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_RoomBerber.glb",
+ "triangles": 1787,
+ "dimensions_m": [
+  6.64,
+  5.45,
+  2.97
+ ],
+ "materials": [
+  "M_TileFloor",
+  "M_Plaster",
+  "M_WoodDark",
+  "M_PaperGlow",
+  "M_Chrome",
+  "M_MetalPainted",
+  "M_Emissive",
+  "M_Plastic"
+ ],
+ "collisions": 6,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "Berberin içi"
+}

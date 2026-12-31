@@ -1,0 +1,23 @@
+{
+ "name": "SM_KidArt",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_KidArt.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_KidArt.glb",
+ "triangles": 2429,
+ "dimensions_m": [
+  1.9,
+  0.038,
+  0.95
+ ],
+ "materials": [
+  "M_Fabric",
+  "M_WoodWarm",
+  "M_Paper",
+  "M_Plastic"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "öğrenci resimleri 1.9x0.03x0.95: mantar pano, sekiz çizim"
+}

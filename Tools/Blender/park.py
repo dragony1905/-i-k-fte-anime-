@@ -259,7 +259,6 @@ def yerlesim():
     for y in range(-21, 33, 2): add("SM_HedgeSeg", 189.7, y, .12, 90)
     B = "SM_Backdrop"
     for i, x in enumerate((143, 169, 195)): add(B + "BCA"[i], x, 54.5 + (i % 2) * 1.5, 0, 0, tag="arka")
-    for i, x in enumerate((156, 182)): add(B + "BA"[i], x, -31.5 - (i % 2) * 1.5, 0, 180, tag="arka")
     # --- yürünebilirlik: ağın bu bölgedeki kenarlarında 28 cm boşluk
     COL = {}
     import props_park_shrine as ps

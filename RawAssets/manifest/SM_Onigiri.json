@@ -1,0 +1,23 @@
+{
+ "name": "SM_Onigiri",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_Onigiri.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_Onigiri.glb",
+ "triangles": 796,
+ "dimensions_m": [
+  0.2,
+  0.12,
+  0.106
+ ],
+ "materials": [
+  "M_WoodDark",
+  "M_LeafSolid",
+  "M_Food",
+  "M_FoodWet"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "tabakta iki onigiri ve turşu"
+}

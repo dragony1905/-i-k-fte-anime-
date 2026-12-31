@@ -1,0 +1,25 @@
+{
+ "name": "SM_AmpSmall",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_AmpSmall.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_AmpSmall.glb",
+ "triangles": 936,
+ "dimensions_m": [
+  0.366,
+  0.242,
+  0.394
+ ],
+ "materials": [
+  "M_Fabric",
+  "M_Gold",
+  "M_MetalBrushed",
+  "M_Plastic",
+  "M_Emissive",
+  "M_Rubber"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "küçük sokak hoparlörü 0.36x0.24x0.38; önü -Y"
+}

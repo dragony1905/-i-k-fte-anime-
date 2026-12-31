@@ -1,0 +1,27 @@
+{
+ "name": "SM_Ambulans",
+ "category": "Okul",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Okul/SM_Ambulans.fbx",
+ "glb": "RawAssets/Meshes/Okul/SM_Ambulans.glb",
+ "triangles": 8026,
+ "dimensions_m": [
+  2.144,
+  5.0,
+  2.425
+ ],
+ "materials": [
+  "M_CarPaint",
+  "M_Rubber",
+  "M_GlassDark",
+  "M_Plastic",
+  "M_MetalBrushed",
+  "M_Chrome",
+  "M_Emissive",
+  "M_MetalPainted"
+ ],
+ "collisions": 2,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "özgün, markasız ambulans 4,9 m; burnu -Y"
+}

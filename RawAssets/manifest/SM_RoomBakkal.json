@@ -1,0 +1,27 @@
+{
+ "name": "SM_RoomBakkal",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_RoomBakkal.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_RoomBakkal.glb",
+ "triangles": 1855,
+ "dimensions_m": [
+  6.64,
+  5.45,
+  2.97
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_Plaster",
+  "M_WoodDark",
+  "M_PaperGlow",
+  "M_Chrome",
+  "M_MetalPainted",
+  "M_Emissive",
+  "M_Plastic"
+ ],
+ "collisions": 6,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "Bereket Bakkal'ın içi"
+}

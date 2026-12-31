@@ -1,0 +1,24 @@
+{
+ "name": "SM_ExamBed",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_ExamBed.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_ExamBed.glb",
+ "triangles": 1024,
+ "dimensions_m": [
+  1.925,
+  0.7,
+  0.893
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Rubber",
+  "M_Plastic",
+  "M_Paper",
+  "M_Fabric"
+ ],
+ "collisions": 2,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "muayene yatağı 1.9x0.70x0.95: kalkık baş, kâğıt örtü, yastık"
+}

@@ -1,6 +1,7 @@
 #pragma once
 #include "Kofte/Economy.h"
 #include "Kofte/Inventory.h"
+#include "Kofte/Leisure.h"
 #include "Kofte/Life.h"
 #include "Kofte/Neighborhood.h"
 #include "Kofte/SaveArchive.h"
@@ -8,7 +9,7 @@
 
 namespace Kofte
 {
-constexpr uint32_t SaveVersion = 3; // 2: cipsli tabak, jelibon, suşi; 3: dostluk, ricalar, komşu dükkânlar
+constexpr uint32_t SaveVersion = 4; // 2: cipsli tabak, jelibon, suşi; 3: dostluk, ricalar, komşu dükkânlar; 4: çarşı, okul yolu, gizli bar
 
 enum class EVisitState : uint8_t { Entering, Reading, Queuing, Ordering, Waiting, Eating, WantsToPay, Leaving, Done };
 
@@ -167,6 +168,17 @@ public:
 	bool FeedCat(int32_t Cat);
 	static constexpr FYen SnackPrice = 120;
 	bool IsSnackCartOpen() const { return Clock.Hour() >= 8.0f && Clock.Hour() < 19.0f; }
+	ECommand RideBus();                                          // bir durak: ücret ve yolda geçen süre
+	// --- gizli bar ve sokak müzisyenleri: yalnızca oyun parası
+	void TickPlay(float RealSeconds);                            // çark ve pist: her karede, sabit adımdan bağımsız (akıcı görünsün)
+	bool FindBar();                                              // kapıyı ilk bulduğunda true
+	EBetResult BetRoulette(ERouletteBet K, int32_t Pick, FYen Yen);
+	EBetResult RepeatRoulette();
+	EBetResult SpinRoulette();
+	EBetResult BetMouse(int32_t Mouse, FYen Yen);
+	EBetResult StartMice();
+	EBetResult NextMice();
+	FTipReply TipMusician(int32_t Who, FYen Yen);
 	ECommand BuySnack();                                         // meydandaki simitçi: bir saat eli çabuk tutar
 
 	// --- kayıt
@@ -200,6 +212,7 @@ public:
 	std::vector<FDayBook> History;
 	FStats Stats;
 	FLife Life;
+	FLeisure Fun;
 	FYen Cash = 120000;
 	static constexpr FYen RentPerDay = 6500;
 	static constexpr FYen CreditLimit = 20000; // tedarikçi, kasa bu kadar eksiye düşene dek veresiye verir

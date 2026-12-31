@@ -1,0 +1,25 @@
+{
+ "name": "SM_RouletteTable",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_RouletteTable.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_RouletteTable.glb",
+ "triangles": 3658,
+ "dimensions_m": [
+  1.9,
+  0.95,
+  0.936
+ ],
+ "materials": [
+  "M_WoodDark",
+  "M_WoodWarm",
+  "M_Fabric",
+  "M_WoodCounter",
+  "M_Gold",
+  "M_Plastic"
+ ],
+ "collisions": 2,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "rulet masası 1.9x0.95x0.92; çarkın yeri (-0.51, 0, 0.835), çuha 0.862; oyuncu -Y tarafında"
+}

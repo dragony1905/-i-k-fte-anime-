@@ -1,0 +1,21 @@
+{
+ "name": "SM_MiniKale",
+ "category": "Okul",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Okul/SM_MiniKale.fbx",
+ "glb": "RawAssets/Meshes/Okul/SM_MiniKale.glb",
+ "triangles": 952,
+ "dimensions_m": [
+  3.183,
+  1.07,
+  2.09
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Plastic"
+ ],
+ "collisions": 11,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "mini futbol kalesi 3,0 x 2,0 m, derinliği 1 m; köken kale çizgisinin ortası, sahaya bakan yön -Y"
+}

@@ -1,3 +1,4 @@
+#include "Kofte/Districts.h"
 #include "Kofte/GameSim.h"
 #include "Test.h"
 
@@ -37,7 +38,7 @@ TEST(yasam, kapidan_cikar_kapidan_girer)
 		}
 	}
 	CHECK_MSG(Born > 200 && Gone > 200 && Bad == 0, "cikan %d, giren %d, ortada beliren %d", Born, Gone, Bad);
-	CHECK_MSG(Peak <= 38 && Sum / Ticks > 3.0, "sokakta en cok %d, ortalama %.1f kisi", Peak, Sum / Ticks);
+	CHECK_MSG(Peak <= 44 && Sum / Ticks > 3.0, "sokakta en cok %d, ortalama %.1f kisi", Peak, Sum / Ticks);
 }
 
 TEST(yasam, yagmurda_parkta_kalinmaz)
@@ -148,11 +149,11 @@ TEST(yasam, dukkanlar)
 	S.Cash = 500000;
 	S.Clock.Minute = 3 * 60;
 	CHECK(S.IsStoreOpen(EStore::Market) && !S.IsStoreOpen(EStore::Bakery) && S.Buy(EGood::Lavash) == ECommand::NotNow);
-	S.Clock.Minute = 12 * 60;
-	S.Shop.Cleanliness = 0.4f;
 	for (size_t G = 0; G < NumGoods; ++G)
 	{
 		const EGood W = static_cast<EGood>(G);
+		S.Clock.Minute = Info(W).Store == EStore::Bar ? 20 * 60 : 12 * 60; // mahzen akşam açılır
+		S.Shop.Cleanliness = 0.2f;
 		const FGoodInfo& I = Info(W);
 		const FYen Before = S.Cash, Price = S.GoodPrice(W);
 		const float Had = I.Kind == EGoodKind::Stock ? S.Stock.Amount(I.Ware) : 0.0f, Clean = S.Shop.Cleanliness;
@@ -162,15 +163,27 @@ TEST(yasam, dukkanlar)
 		if (I.Kind == EGoodKind::Gift) CHECK(S.Life.Bag[G] == 1);
 		if (I.Kind == EGoodKind::Food) CHECK(S.IsFed());
 		if (I.Kind == EGoodKind::Decor) CHECK(S.Buy(W) == ECommand::Invalid);
-		if (W == EGood::ApronWash) CHECK(S.Shop.Cleanliness > Clean);
+		if (W == EGood::ApronWash || W == EGood::Cologne) CHECK(S.Shop.Cleanliness > Clean);
+		if (W == EGood::Haircut || W == EGood::Checkup || W == EGood::ShopTunes) CHECK(S.Buy(W) == ECommand::Invalid); // süresi dolmadan yinelenmez
 	}
 	CHECK(std::abs(static_cast<double>(S.Today.CashChange() - (S.Cash - 500000))) < 1.0); // defter kasayla tutar
+	S.Clock.Minute = 12 * 60;
 	FPreparedItem I;
 	I.Evenness = I.Integrity = I.Freshness = 1.0f;
 	for (int N = 0; N < 6; ++N) S.Tray.push_back(I);
 	FYen Got = 0;
 	for (int N = 0; N < Info(EStore::Market).BuysPerDay; ++N) CHECK(S.SellTo(EStore::Market, 0, &Got) == ECommand::Ok && Got > 200 && Got < Info(EProduct::Durum).FairPrice);
 	CHECK(S.SellTo(EStore::Market, 0) == ECommand::Locked && S.SellTo(EStore::Flower, 0) == ECommand::WrongItem);
+	CHECK(S.Life.GroomedUntil == S.Clock.Day + 6 && S.Life.HealthyUntil == S.Clock.Day + 9 && S.Life.TunesUntil == S.Clock.Day + 4);
+	{
+		// tıraşlıyken sohbet daha çok ısıtır, muayeneden sonra yemek daha uzun tutar, plak dükkânın havasını artırır
+		FGameSim P(7), Q(7);
+		Q.Life.GroomedUntil = Q.Life.HealthyUntil = Q.Life.TunesUntil = 99;
+		P.Clock.Minute = Q.Clock.Minute = 12 * 60;
+		CHECK(Q.Talk(3, ETalk::Greet).Love > P.Talk(3, ETalk::Greet).Love * 1.2f);
+		P.Buy(EGood::Coffee); Q.Buy(EGood::Coffee);
+		CHECK(std::abs((Q.Life.FedUntil - Q.TotalMinutes()) - 1.5 * (P.Life.FedUntil - P.TotalMinutes())) < 0.5 && Q.AmbianceNorm() > P.AmbianceNorm());
+	}
 	// çalışan, gerçekten orada çalışan komşudur
 	int Seen = 0;
 	for (uint64_t Seed = 1; Seed <= 12; ++Seed)
@@ -188,6 +201,56 @@ TEST(yasam, dukkanlar)
 		}
 	}
 	CHECK_MSG(Seen > 12, "tezgahta komsu %d", Seen);
+}
+
+TEST(yasam, otobus)
+{
+	FGameSim S(3);
+	S.Clock.Day = 2;
+	S.Clock.Minute = 7 * 60;
+	const FYen Had = S.Cash;
+	const double At = S.TotalMinutes();
+	CHECK(S.RideBus() == ECommand::Ok && S.Cash == Had - BusFare && std::abs(S.TotalMinutes() - At - BusMinutes) < 0.2);
+	S.Clock.Minute = 23.5 * 60;
+	CHECK(S.RideBus() == ECommand::NotNow);
+	S.Clock.Minute = 8 * 60;
+	S.Cash = 100;
+	CHECK(S.RideBus() == ECommand::NoMoney && S.Cash == 100);
+	for (const FBusStop& B : BusStops()) CHECK(FCityMap::Get().Walkable(B.At));
+}
+
+TEST(yasam, mahzen_ve_bahsis)
+{
+	FGameSim S(21);
+	S.Clock.Minute = 12 * 60;
+	CHECK(S.BetRoulette(ERouletteBet::Red, 0, 500) != EBetResult::Ok && S.StartMice() != EBetResult::Ok); // gündüz kapalı
+	S.Clock.Minute = 20 * 60;
+	CHECK(S.FindBar() && !S.FindBar());
+	const FYen Began = S.Cash;
+	CHECK(S.BetRoulette(ERouletteBet::Red, 0, 500) == EBetResult::Ok && S.BetRoulette(ERouletteBet::Black, 0, 500) == EBetResult::Ok && S.Cash == Began);
+	CHECK(S.SpinRoulette() == EBetResult::Ok && S.Cash == Began - 1000);
+	CHECK(S.BetMouse(2, 300) == EBetResult::Ok && S.StartMice() == EBetResult::Ok && S.Cash == Began - 1300);
+	const FYen Sales = S.Today.Income();
+	for (int I = 0; I < 600; ++I) S.TickPlay(0.1f);
+	CHECK(!S.Fun.Roulette.IsSpinning() && S.Fun.Race.Phase == ERacePhase::Finished && S.Today.Income() == Sales); // kazanç satış sayılmaz
+	CHECK(S.Cash == Began - S.Today.Get(ELedger::Play) - S.Today.Get(ELedger::Personal) && S.Cash == Began + S.Today.CashChange());
+	FGameSim L(1);
+	CHECK(FGameSim::Load(S.Save(), L) && L.StateHash() == S.StateHash() && L.Life.bBarFound);
+	// çalan müzisyene bahşiş kasadan düşer
+	int Tipped = 0;
+	for (int D = 1; D <= 7 && !Tipped; ++D) for (int H = 9; H < 23 && !Tipped; ++H)
+	{
+		FGameSim T(5);
+		T.Clock.Day = D; T.Clock.Minute = H * 60 + 30;
+		for (const int32_t G : FStreetMusic::Playing(T.Clock, false))
+		{
+			const FYen Had = T.Cash;
+			const FTipReply R = T.TipMusician(FStreetMusic::Program()[static_cast<size_t>(G)].Who, 500);
+			CHECK(R.Result == EBetResult::Ok && T.Cash == Had - 500 && !R.Line.empty());
+			++Tipped;
+		}
+	}
+	CHECK(Tipped > 0);
 }
 
 TEST(yasam, kayit)

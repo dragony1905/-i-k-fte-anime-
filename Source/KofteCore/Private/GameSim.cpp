@@ -1011,7 +1011,7 @@ float FGameSim::AmbianceNorm() const
 	float T = 0.0f, J = 0.0f, C = 0.0f;
 	for (size_t I = 0; I < NumDecor; ++I) if (Shop.Decor[I]) { const FDecorInfo& D = Info(static_cast<EDecor>(I)); T += D.Turkish; J += D.Japanese; C += D.Cozy; }
 	// İki kültür dengeliyse etki büyür
-	const float Points = 0.5f * (T + J) + 0.7f * C + 0.6f * std::min(T, J) + (Shop.Upgrade(EUpgrade::Speaker) > 0 ? 8.0f : 0.0f) + (Life.FlowersUntil >= Clock.Day ? 6.0f : 0.0f);
+	const float Points = 0.5f * (T + J) + 0.7f * C + 0.6f * std::min(T, J) + (Shop.Upgrade(EUpgrade::Speaker) > 0 ? 8.0f : 0.0f) + (Life.FlowersUntil >= Clock.Day ? 6.0f : 0.0f) + (Life.TunesUntil >= Clock.Day ? 6.0f : 0.0f);
 	return 0.18f + 0.82f * (1.0f - std::exp(-Points / 34.0f));
 }
 
@@ -1176,6 +1176,7 @@ template <class Ar> void FGameSim::SerializeAll(Ar& A)
 	QuestDone.resize(static_cast<size_t>(NumQuests()), false); // yeni sürümde görev eklenirse
 	A & Today & History & Stats & Cash;
 	if (A.GetVersion() >= 3) A & Life;
+	if (A.GetVersion() >= 4) A & Fun;
 	Life.Bonds.resize(Town.Residents.size());
 	A & PhaseV & Accumulator & OpenedHour & OpenHours & NextVisitId & NextGroupId & CookMass & CookFresh & CookQuality & CookCost & bLampState;
 }

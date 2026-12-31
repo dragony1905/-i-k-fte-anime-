@@ -10,6 +10,7 @@
 #include "Player/KofteInteraction.h"
 #include "UI/SKofteRoot.h"
 #include "World/KofteDirector.h"
+#include "World/KofteDistrict.h"
 #include "World/KofteInterior.h"
 #include "World/KofteShop.h"
 #include "World/KofteSky.h"
@@ -133,6 +134,7 @@ AKofteController::FTimeFlow AKofteController::TimeFlow(EKofteMode M, bool bDrink
 	case EKofteMode::Play: return bDrinkMenu ? FTimeFlow{true, 0.0f, 0.5f} : FTimeFlow{true, 1.0f, 1.0f};
 	case EKofteMode::Talk: return {true, 0.0f, 0.5f}; // konuşurken saat durur, sokak yaşar
 	case EKofteMode::Cook: return {true, 0.0f, 0.4f}; // saat durur, dükkân yaşamayı sürdürür, müşteri daha sabırlıdır
+	case EKofteMode::Casino: return {true, 0.5f, 0.4f}; // çark dönerken gece de ilerler
 	default: return {false, 0.0f, 0.0f};              // telefon, mola, menü, sinematik, fotoğraf, gün özeti: her şey durur
 	}
 }
@@ -302,7 +304,7 @@ void AKofteController::Back()
 	switch (ModeNow)
 	{
 	case EKofteMode::Play: if (bDrinkMenu) SetDrinkMenu(false); else SetMode(EKofteMode::Pause); break;
-	case EKofteMode::Cook: case EKofteMode::Phone: SetMode(EKofteMode::Play); break;
+	case EKofteMode::Cook: case EKofteMode::Phone: case EKofteMode::Casino: SetMode(EKofteMode::Play); break;
 	case EKofteMode::Talk: if (ChatNow.bGifts) ListOptions(); else SetMode(EKofteMode::Play); break;
 	case EKofteMode::Pause: SetMode(ModeBefore == EKofteMode::Cook ? EKofteMode::Cook : EKofteMode::Play); break;
 	case EKofteMode::Summary: NextMorning(); break;
@@ -615,14 +617,56 @@ void AKofteController::TickPass(float Dt)
 		VeilNow = FMath::Min(1.0f, VeilNow + Dt / 0.22f);
 		if (VeilNow >= 1.0f) { if (TFunction<void()> Do = MoveTemp(PassDo)) Do(); PassStep = 2; }
 	}
-	else if (PassStep == 2) PassStep = 3; // kamera yeni yerinde bir kare çizilsin
+	else if (PassStep == 2) // kamera yeni yerinde bir kare çizilsin; otobüsle gidilen bölge kurulana dek perde kapalı kalır, oyuncu boşlukta düşmez
+	{
+		PassWait += Dt;
+		AKofteCharacter* H = Hero();
+		const bool bReady = !H || AKofteCity::ReadyAt(this, H->GetActorLocation()) || PassWait > 20.0f;
+		if (H) H->GetCharacterMovement()->SetMovementMode(bReady ? MOVE_Walking : MOVE_None);
+		if (bReady) { PassStep = 3; PassWait = 0.0f; }
+	}
 	else if ((VeilNow = FMath::Max(0.0f, VeilNow - FMath::Min(Dt, 0.05f) / 0.35f)) <= 0.0f) PassStep = 0;
+}
+
+bool AKofteController::RideBus(int32 To)
+{
+	const std::vector<FBusStop>& Stops = BusStops();
+	if (!Game() || !Game()->HasGame() || !Hero() || Passing() || ModeNow != EKofteMode::Play || To < 0 || To >= static_cast<int32>(Stops.size())) return false;
+	const FGameSim& S = Game()->Sim();
+	if (!IsBusRunning(S.Clock.Hour())) { Notify(INVTEXT("Otobüsler 06.00 ile 23.00 arasında çalışır"), "saat", 2); return false; }
+	if (S.Cash < BusFare) { Notify(INVTEXT("Otobüs için paran yetmiyor"), "para", 2); return false; }
+	if (UKofteAudio* A = UKofteAudio::Get(this)) A->Play("S_DoorSlideOpen", 0.7f);
+	Pass([this, To]()
+	{
+		if (!Hero() || Game()->Sim().RideBus() != ECommand::Ok) return;
+		const FBusStop& B = BusStops()[static_cast<size_t>(To)];
+		const float Yaw = KofteUE::ActorYaw(B.Yaw);
+		Hero()->TeleportTo(KofteUE::ToUE(B.At, 0.12) + FVector(0, 0, 92.0), FRotator(0, Yaw, 0), false, true);
+		SetControlRotation(FRotator(-8, Yaw, 0));
+		Notify(FText::Format(INVTEXT("{0} durağı"), KofteUE::Txt(B.NameTr)), "konum", 1);
+	});
+	return true;
+}
+
+bool AKofteController::OpenCasino(int32 Page)
+{
+	const AKofteInterior* In = AKofteInterior::Get(this);
+	if (!In || !In->Inside() || In->Store() != EStore::Bar || Passing() || ModeNow != EKofteMode::Play) return false;
+	if (Hero()) Hero()->GetCharacterMovement()->StopMovementImmediately();
+	CasinoTab = FMath::Clamp(Page, 0, 1);
+	SetMode(EKofteMode::Casino);
+	return true;
 }
 
 bool AKofteController::EnterStore(EStore S)
 {
 	AKofteInterior* In = AKofteInterior::Get(this);
 	if (!In || In->Inside() || Passing() || ModeNow != EKofteMode::Play) return false;
+	if (S == EStore::Bar && !Game()->Sim().Life.bBarFound && !Game()->Sim().IsStoreOpen(S))
+	{
+		Notify(INVTEXT("Tık tık... İçeriden ses yok. Belki akşam."), "kilit");
+		return false;
+	}
 	if (!Game()->Sim().IsStoreOpen(S))
 	{
 		Notify(FText::Format(INVTEXT("{0} kapalı · {1}"), KofteUE::Txt(Info(S).NameTr), AKofteInterior::Hours(S)), "kapi_kapali", 2);
@@ -632,6 +676,11 @@ bool AKofteController::EnterStore(EStore S)
 	Pass([this, In, S]()
 	{
 		if (!In->Enter(S, Hero())) return;
+		if (S == EStore::Bar)
+		{
+			Game()->Sim().NextMice(); // her gelişte yeni yarış kartı
+			if (Game()->Sim().FindBar()) Notify(INVTEXT("Gizli bir mahzen buldun!"), "yildiz", 1);
+		}
 		if (UKofteAudio* A = UKofteAudio::Get(this)) A->Play("S_DoorChime", 0.7f);
 		if (AKoftePerson* C = In->Clerk()) { C->Speak(2.0f); C->Emote(EKofteFace::Smile, 4.0f); C->OneShot("Bow"); }
 		Notify(FText::Format(INVTEXT("{0}: “{1}”"), KofteUE::Txt(Info(S).NameTr), KofteUE::Txt(Info(S).HelloTr)), "dukkan");

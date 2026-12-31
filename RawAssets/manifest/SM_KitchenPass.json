@@ -1,0 +1,29 @@
+{
+ "name": "SM_KitchenPass",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_KitchenPass.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_KitchenPass.glb",
+ "triangles": 2526,
+ "dimensions_m": [
+  3.24,
+  0.66,
+  2.282
+ ],
+ "materials": [
+  "M_WoodDark",
+  "M_WoodWarm",
+  "M_Fabric",
+  "M_Rubber",
+  "M_Gold",
+  "M_Emissive",
+  "M_Ceramic",
+  "M_Food",
+  "M_MetalPainted",
+  "M_Chrome"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "açık mutfak tezgâhı 3.2x0.62x1.05: servis zili, ısı lambaları, kırmızı kareli etek"
+}

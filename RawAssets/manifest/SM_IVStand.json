@@ -1,0 +1,25 @@
+{
+ "name": "SM_IVStand",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_IVStand.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_IVStand.glb",
+ "triangles": 798,
+ "dimensions_m": [
+  0.426,
+  0.445,
+  1.78
+ ],
+ "materials": [
+  "M_Chrome",
+  "M_Rubber",
+  "M_GlassTint",
+  "M_Plastic",
+  "M_Paper",
+  "M_Emissive"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "serum askısı 0.46x0.46x1.80"
+}

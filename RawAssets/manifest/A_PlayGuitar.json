@@ -1,0 +1,18 @@
+{
+ "name": "A_PlayGuitar",
+ "category": "Animations",
+ "type": "animation",
+ "fbx": "RawAssets/Animations/A_PlayGuitar.fbx",
+ "clip": "PlayGuitar",
+ "frames": 78,
+ "fps": 30,
+ "loop": true,
+ "root_speed_m_s": 0.0,
+ "bones": 57,
+ "triangles": 0,
+ "materials": [],
+ "skeleton": "SK_Player",
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "Tools/Blender/char_export_anims.py (char_anim.py, char_clips.py)",
+ "note": "ayakta gitar çalar: sağ el tıngırdatır, sol el sapta üç akor gezer; bir ölçü = 92 vuruş/dk (S_Busk0)"
+}

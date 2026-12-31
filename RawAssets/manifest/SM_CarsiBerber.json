@@ -1,0 +1,35 @@
+{
+ "name": "SM_CarsiBerber",
+ "category": "Carsi",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Carsi/SM_CarsiBerber.fbx",
+ "glb": "RawAssets/Meshes/Carsi/SM_CarsiBerber.glb",
+ "triangles": 4275,
+ "dimensions_m": [
+  6.415,
+  8.037,
+  7.45
+ ],
+ "materials": [
+  "M_WoodWarm",
+  "M_Glass",
+  "M_MetalPainted",
+  "M_Chrome",
+  "M_Emissive",
+  "M_TileWhite",
+  "M_TileFloor",
+  "M_Plaster",
+  "M_Gold",
+  "M_Plastic",
+  "M_Fabric",
+  "M_PaperGlow",
+  "M_SignsStreetGlow",
+  "M_GlassDark",
+  "M_Trim",
+  "M_Concrete"
+ ],
+ "collisions": 2,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "berber: lacivert ahşap cephe, iki koltuk, duvarda dönen direk (direğin şeridi ayrı model: SM_BerberSarmal)"
+}

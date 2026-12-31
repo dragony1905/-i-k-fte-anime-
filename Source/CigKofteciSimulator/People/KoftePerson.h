@@ -39,6 +39,8 @@ public:
 	void OneShot(FName Clip, float Blend = 0.18f);            // Bow, Happy, Angry, Wave...
 	void Emote(EKofteFace Face, float Seconds) { Face_.Set(Face, Seconds); }
 	void Speak(float Seconds) { Face_.Talk(Seconds); }
+	void Hang(class UStaticMeshComponent* C, FName Bone, const FTransform& At, const FVector& Root) const; // çalgı: iskeletin dinlenme uzayındaki yeri kemiğe bağlanır
+	void Perform(FName Clip);                                 // çalgı çalma, alkış: başka duruma geçene dek döner
 	void Hold(FName MeshName);                                // sağ ele eşya; boş ad bırakır
 
 	int32 Key = -1;
@@ -56,6 +58,6 @@ private:
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Umbrella;
 	UPROPERTY(Transient) FKofteFaceRig Face_;
 	UPROPERTY(Transient) TObjectPtr<UKofteAnimInstance> Anim;
-	FName HeldName, Worn;
+	FName HeldName, Worn, Doing;
 	float OneShotLeft = 0.0f;
 };

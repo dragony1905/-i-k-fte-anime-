@@ -1,0 +1,23 @@
+{
+ "name": "SM_GrocerScale",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_GrocerScale.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_GrocerScale.glb",
+ "triangles": 1324,
+ "dimensions_m": [
+  0.33,
+  0.33,
+  0.52
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Plastic",
+  "M_Chrome",
+  "M_Gold"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "bakkal kantarı 0.34x0.30x0.52: kadran, pirinç kefe"
+}

@@ -1,0 +1,26 @@
+{
+ "name": "SM_GroundCarsi",
+ "category": "Carsi",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Carsi/SM_GroundCarsi.fbx",
+ "glb": "RawAssets/Meshes/Carsi/SM_GroundCarsi.glb",
+ "triangles": 4048,
+ "dimensions_m": [
+  84.0,
+  62.0,
+  0.24
+ ],
+ "materials": [
+  "M_Asphalt",
+  "M_Concrete",
+  "M_MetalPainted",
+  "M_Sidewalk",
+  "M_RoadPaint",
+  "M_Grass",
+  "M_StonePaving"
+ ],
+ "collisions": 29,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "çarşının zemini: iki yol, oluk, kaldırım, geçitler, parseller; köken dünyada (66, 0)"
+}

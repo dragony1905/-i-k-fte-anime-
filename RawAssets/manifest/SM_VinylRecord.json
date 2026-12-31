@@ -1,0 +1,23 @@
+{
+ "name": "SM_VinylRecord",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_VinylRecord.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_VinylRecord.glb",
+ "triangles": 1706,
+ "dimensions_m": [
+  0.41,
+  0.187,
+  0.32
+ ],
+ "materials": [
+  "M_Paper",
+  "M_Plastic",
+  "M_Chrome",
+  "M_WoodWarm"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "eski plak: kapağından çıkmış, küçük sehpada"
+}

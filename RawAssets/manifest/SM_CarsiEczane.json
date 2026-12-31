@@ -1,0 +1,33 @@
+{
+ "name": "SM_CarsiEczane",
+ "category": "Carsi",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Carsi/SM_CarsiEczane.fbx",
+ "glb": "RawAssets/Meshes/Carsi/SM_CarsiEczane.glb",
+ "triangles": 3062,
+ "dimensions_m": [
+  7.16,
+  8.841,
+  6.625
+ ],
+ "materials": [
+  "M_TileWhite",
+  "M_MetalPainted",
+  "M_Glass",
+  "M_Chrome",
+  "M_Emissive",
+  "M_Plaster",
+  "M_TileFloor",
+  "M_Plastic",
+  "M_Paper",
+  "M_WoodWarm",
+  "M_PaperGlow",
+  "M_SignsStreetGlow",
+  "M_Trim",
+  "M_Concrete"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "eczane: beyaz karo cephe, tam boy cam, yeşil ışıklı artılar; sol yanı köşeye bakar"
+}

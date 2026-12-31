@@ -1,0 +1,24 @@
+{
+ "name": "SM_DrumSet",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_DrumSet.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_DrumSet.glb",
+ "triangles": 6245,
+ "dimensions_m": [
+  1.494,
+  1.139,
+  1.199
+ ],
+ "materials": [
+  "M_CarPaint",
+  "M_Plastic",
+  "M_Chrome",
+  "M_Gold",
+  "M_WoodWarm"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "davul takımı 1.55x1.25x1.25"
+}

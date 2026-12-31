@@ -1,0 +1,24 @@
+{
+ "name": "SM_Toast",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_Toast.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_Toast.glb",
+ "triangles": 1484,
+ "dimensions_m": [
+  0.23,
+  0.229,
+  0.086
+ ],
+ "materials": [
+  "M_Ceramic",
+  "M_Paper",
+  "M_Lavash",
+  "M_FoodWet",
+  "M_Pickle"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "kantin tostu: ikiye kesilmiş kaşarlı sucuklu tost, kâğıdında"
+}

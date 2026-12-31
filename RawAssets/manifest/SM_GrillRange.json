@@ -1,0 +1,30 @@
+{
+ "name": "SM_GrillRange",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_GrillRange.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_GrillRange.glb",
+ "triangles": 2856,
+ "dimensions_m": [
+  2.2,
+  0.755,
+  1.71
+ ],
+ "materials": [
+  "M_MetalBrushed",
+  "M_Plastic",
+  "M_GlassDark",
+  "M_Chrome",
+  "M_Rubber",
+  "M_Emissive",
+  "M_MetalPainted",
+  "M_WoodDark",
+  "M_Food",
+  "M_Copper",
+  "M_FoodWet"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "yōshoku ocağı 2.2x0.70: tavalar, tencere, fırın kapağı, asılı kepçeler (1.75'e kadar)"
+}

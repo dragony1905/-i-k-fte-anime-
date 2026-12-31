@@ -1,0 +1,24 @@
+{
+ "name": "SM_LokumBox",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_LokumBox.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_LokumBox.glb",
+ "triangles": 2033,
+ "dimensions_m": [
+  0.23,
+  0.212,
+  0.155
+ ],
+ "materials": [
+  "M_Paper",
+  "M_FoodWet",
+  "M_Food",
+  "M_Gold",
+  "M_Plastic"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "açık lokum kutusu: güllü ve fıstıklı"
+}

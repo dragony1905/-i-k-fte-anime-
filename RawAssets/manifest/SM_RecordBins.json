@@ -1,0 +1,23 @@
+{
+ "name": "SM_RecordBins",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_RecordBins.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_RecordBins.glb",
+ "triangles": 1462,
+ "dimensions_m": [
+  1.4,
+  0.612,
+  0.893
+ ],
+ "materials": [
+  "M_WoodDark",
+  "M_WoodWarm",
+  "M_Paper",
+  "M_Plastic"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "plak kasaları 1.4x0.60x0.95: dört göz, renkli plak kapakları"
+}

@@ -1,0 +1,20 @@
+{
+ "name": "SM_RouletteBall",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_RouletteBall.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_RouletteBall.glb",
+ "triangles": 224,
+ "dimensions_m": [
+  0.019,
+  0.02,
+  0.02
+ ],
+ "materials": [
+  "M_Ceramic"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "rulet bilyesi, yarıçap 1 cm, köken merkezinde"
+}

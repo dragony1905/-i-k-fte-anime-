@@ -1,0 +1,25 @@
+{
+ "name": "SM_TipBox",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_TipBox.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_TipBox.glb",
+ "triangles": 1370,
+ "dimensions_m": [
+  0.92,
+  0.534,
+  0.454
+ ],
+ "materials": [
+  "M_Fabric",
+  "M_Gold",
+  "M_Rubber",
+  "M_Chrome",
+  "M_Paper",
+  "M_Plastic"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "açık çalgı kutusu 0.92x0.36; içinde madeni paralar ve teşekkür kartı"
+}

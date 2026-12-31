@@ -1,0 +1,25 @@
+{
+ "name": "SM_OilShelf",
+ "category": "Interior",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Interior/SM_OilShelf.fbx",
+ "glb": "RawAssets/Meshes/Interior/SM_OilShelf.glb",
+ "triangles": 5694,
+ "dimensions_m": [
+  1.5,
+  0.51,
+  1.78
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Rubber",
+  "M_Chrome",
+  "M_Paper",
+  "M_Plastic",
+  "M_Fabric"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "oto bakım rafı 1.5x0.42x1.75: yağ bidonları, cam suyu, bez, altta lastikler"
+}
