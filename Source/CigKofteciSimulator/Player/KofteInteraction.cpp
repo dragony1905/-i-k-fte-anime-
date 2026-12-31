@@ -13,6 +13,7 @@
 #include "World/KofteParticles.h"
 #include "World/KofteShop.h"
 #include "World/KofteStreet.h"
+#include "World/KofteVehicles.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 
@@ -51,6 +52,15 @@ void UKofteInteraction::Scan()
 	AKofteCharacter* Hero = PC ? PC->Hero() : nullptr;
 	UKofteGameSubsystem* Game = PC ? PC->Game() : nullptr;
 	const AKoftePlayground* Yard = AKoftePlayground::Get(this);
+	const AKofteVehicles* Garage = AKofteVehicles::Get(this);
+	if (Hero && PC->Mode() == EKofteMode::Play && Garage && Garage->IsDriving()) // sürerken: korna; yavaşlayınca inmek
+	{
+		const FVector At = Hero->GetActorLocation();
+		if (Garage->CanLeave()) Offer(EKofteUse::LeaveRide, 0, At, 100.0, 1.0, INVTEXT("İn"), FText::GetEmpty(), "kapi_acik");
+		Offer(EKofteUse::Horn, 1, At, 100.0, 1.6, Garage->Kind() == ERide::Car ? INVTEXT("Korna") : INVTEXT("Zil"), INVTEXT("Boşluk: fren"), "bilgi");
+		Rank();
+		return;
+	}
 	if (Hero && PC->Mode() == EKofteMode::Play && Yard && Yard->IsRiding()) // salıncakta: tek iş inmek
 	{
 		if (Yard->Swinging()) Offer(EKofteUse::GetOff, 0, Hero->GetActorLocation(), 100.0, 1.0, INVTEXT("Atla"), INVTEXT("Öne giderken ileri, geri giderken geri bas: yükselirsin"), "yukari");
@@ -213,6 +223,14 @@ void UKofteInteraction::Scan()
 		for (const AKoftePlayground::FSpot& P : Toys)
 			P.bSlide ? Add(EKofteUse::Slide, P.Id, P.At, 125.0, 0.8, INVTEXT("Kaydıraktan kay"), FText::GetEmpty(), "ruzgar") : Add(EKofteUse::Swing, P.Id, P.At, 120.0, 0.85, INVTEXT("Salıncağa bin"), INVTEXT("İleri ve geri basarak hızlan"), "ruzgar");
 	}
+	// --- paylaşımlı otomobil ve oyuncunun bisikleti
+	if (Garage)
+	{
+		FVector RideAt;
+		const int32 Id = Garage->Near(Me, RideAt);
+		if (Id >= 0 && Garage->KindOf(Id) == ERide::Car) Add(EKofteUse::Drive, Id, RideAt, 260.0, 0.8, INVTEXT("Otomobili sür"), Garage->IsPaid(S.Clock.Day) ? INVTEXT("Bugünkü kirası ödendi") : FText::Format(INVTEXT("Paylaşımlı araç · günlük {0}"), KofteUE::YenText(CarRent)), "kamyon");
+		else if (Id >= 0) Add(EKofteUse::Drive, Id, RideAt, 170.0, 0.85, INVTEXT("Bisiklete bin"), INVTEXT("Senin bisikletin"), "ruzgar");
+	}
 	// --- otobüs durağı: halka hattın iki komşu durağı
 	for (int32 I = 0, N = static_cast<int32>(BusStops().size()); I < N; ++I)
 	{
@@ -359,7 +377,7 @@ void UKofteInteraction::Perform(const FKofteTarget& T)
 	UKofteAudio* Audio = UKofteAudio::Get(this);
 	if (!Hero || !Game) return;
 	FGameSim& S = Game->Sim();
-	if (T.Use != EKofteUse::Aim && T.Use != EKofteUse::KickAim && T.Use != EKofteUse::Kick && T.Use != EKofteUse::Shoot && T.Use != EKofteUse::DropBall && T.Use != EKofteUse::GetOff && T.Use != EKofteUse::Swing && T.Use != EKofteUse::Slide) Hero->LookAtPoint(T.At + FVector(0, 0, T.Use == EKofteUse::Cat ? 0 : 60), 2.0f);
+	if (T.Use != EKofteUse::Aim && T.Use != EKofteUse::KickAim && T.Use != EKofteUse::Kick && T.Use != EKofteUse::Shoot && T.Use != EKofteUse::DropBall && T.Use != EKofteUse::GetOff && T.Use != EKofteUse::Swing && T.Use != EKofteUse::Slide && T.Use != EKofteUse::Drive && T.Use != EKofteUse::LeaveRide && T.Use != EKofteUse::Horn) Hero->LookAtPoint(T.At + FVector(0, 0, T.Use == EKofteUse::Cat ? 0 : 60), 2.0f);
 	switch (T.Use)
 	{
 	case EKofteUse::Greet: if (S.Greet(T.Id) == ECommand::Ok) { Hero->Gesture("Wave"); Hero->Emote(EKofteFace::Smile, 2.5f); Hero->Speak(1.0f); } break;
@@ -468,6 +486,21 @@ void UKofteInteraction::Perform(const FKofteTarget& T)
 	case EKofteUse::Aim: if (AKoftePlayground* Yard = AKoftePlayground::Get(this)) Yard->StartAim(); break;
 	case EKofteUse::Shoot: if (AKoftePlayground* Yard = AKoftePlayground::Get(this)) Yard->Release(); break;
 	case EKofteUse::DropBall: if (AKoftePlayground* Yard = AKoftePlayground::Get(this)) Yard->DropBall(); break;
+	case EKofteUse::Drive:
+		if (AKofteVehicles* Garage = AKofteVehicles::Get(this))
+		{
+			if (Garage->KindOf(T.Id) == ERide::Car && !Garage->IsPaid(S.Clock.Day))
+			{
+				if (!PC->ReportCommand(S.RentCar())) break;
+				Garage->SetPaid(S.Clock.Day);
+				PC->Notify(FText::Format(INVTEXT("Otomobil bugün senin · −{0}"), KofteUE::YenText(CarRent)), "para", 1);
+				if (Audio) Audio->Play("S_Coins", 0.6f);
+			}
+			if (Garage->Ride(T.Id, Hero)) Hero->Emote(EKofteFace::Smile, 4.0f);
+		}
+		break;
+	case EKofteUse::LeaveRide: if (AKofteVehicles* Garage = AKofteVehicles::Get(this)) Garage->GetOff(); break;
+	case EKofteUse::Horn: if (AKofteVehicles* Garage = AKofteVehicles::Get(this)) Garage->Honk(); break;
 	case EKofteUse::Swing:
 	case EKofteUse::Slide:
 		if (AKoftePlayground* Yard = AKoftePlayground::Get(this); Yard && Yard->Ride(T.Id, Hero)) Hero->Emote(EKofteFace::Smile, 6.0f);

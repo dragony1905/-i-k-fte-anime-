@@ -18,6 +18,8 @@
 #include "World/KofteShop.h"
 #include "World/KofteSky.h"
 #include "World/KofteStreet.h"
+#include "World/KofteTraffic.h"
+#include "World/KofteVehicles.h"
 #include "Engine/World.h"
 #include "HAL/PlatformMisc.h"
 #include "Misc/CommandLine.h"
@@ -53,6 +55,8 @@ void AKofteGameMode::StartPlay()
 	W->SpawnActor<AKofteCasino>();
 	W->SpawnActor<AKofteBuskers>();
 	W->SpawnActor<AKofteFootball>();
+	W->SpawnActor<AKofteVehicles>();
+	W->SpawnActor<AKofteTraffic>();
 	W->SpawnActor<AKofteContact>();
 	W->SpawnActor<AKofteParticles>();
 	if (UKofteGameSubsystem* G = UKofteGameSubsystem::Get(this)) G->OnEvent.AddUObject(this, &AKofteGameMode::Forward);

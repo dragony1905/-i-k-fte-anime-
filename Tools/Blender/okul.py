@@ -548,6 +548,7 @@ def yerlesim():
     add("SM_TrashBins", 207.4, -46.7, .12, 180)
     # hastane
     add("SM_Hastane", *HAST, .12, 180); add("SM_Ambulans", 183.7, -65.7, .12, 180); add("SM_HastaneTabela", 176.0, -59.4, .12, 180)
+    add("SM_CarSpot", 163.25, -69.15, .12, 0)                    # paylaşımlı araç (vehicles.json "hastane")
     light("interior", 172, -68.4, 3.0, "#EAF6F2", 7, 1.1); light("interior", 182, -66.8, 3.0, "#FFF3DC", 8, 1.2); light("sign", 182, -63.4, 3.8, "#FFB070", 4, .6)
     for i in range(3):
         for s in (-.45, .45): add("SM_WheelStop", 160.75 + 2.5 * i + s, -68.7, .12, 0)

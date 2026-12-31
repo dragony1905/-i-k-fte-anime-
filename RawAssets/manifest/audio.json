@@ -470,6 +470,26 @@
   "license": "Özgün (bu proje için kodla sentezlendi)"
  },
  {
+  "name": "S_CarHorn",
+  "file": "RawAssets/Audio/S_CarHorn.wav",
+  "seconds": 0.823,
+  "channels": 1,
+  "loop": false,
+  "category": "street",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_EngineLoop",
+  "file": "RawAssets/Audio/S_EngineLoop.wav",
+  "seconds": 2.0,
+  "channels": 1,
+  "loop": true,
+  "category": "street",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
   "name": "S_CrossingBell",
   "file": "RawAssets/Audio/S_CrossingBell.wav",
   "seconds": 1.84,

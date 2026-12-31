@@ -457,7 +457,7 @@ void FTraffic::Drive(float Dt, const std::vector<FRoadUser>& Users)
 				bool bStop = false;
 				if (Lamp != ELamp::Green)
 				{
-					if (V * V / (2.0f * (Lamp == ELamp::Yellow ? 3.5f : 6.0f)) > D + 0.05f && V > 1.0f) C.Committed = C.Lane;
+					if (V * V / (2.0f * (Lamp == ELamp::Yellow ? 3.5f : 0.97f * TrfMaxBrake)) > D + 0.05f && V > 1.0f) C.Committed = C.Lane;
 					else bStop = true;
 				}
 				// kesişen dönüş doluysa ya da çıkışta yer yoksa kavşağa girilmez

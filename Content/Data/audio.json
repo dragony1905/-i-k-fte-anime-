@@ -426,6 +426,24 @@
    "channels": 1
   },
   {
+   "name": "S_CarHorn",
+   "file": "RawAssets/Audio/S_CarHorn.wav",
+   "loop": false,
+   "category": "street",
+   "gain": 0.38,
+   "duration": 0.823,
+   "channels": 1
+  },
+  {
+   "name": "S_EngineLoop",
+   "file": "RawAssets/Audio/S_EngineLoop.wav",
+   "loop": true,
+   "category": "street",
+   "gain": 0.3,
+   "duration": 2.0,
+   "channels": 1
+  },
+  {
    "name": "S_CrossingBell",
    "file": "RawAssets/Audio/S_CrossingBell.wav",
    "loop": true,

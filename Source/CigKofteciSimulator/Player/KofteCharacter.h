@@ -44,6 +44,9 @@ public:
 	void RidePose(FName Pose);
 	void RideAt(const FVector& Root, const FQuat& Turn, float StepSpeed = 0.0f); // Root: ayak hizası; Turn: aktörün yönü
 	void EndRide(const FVector& Velocity);
+	void RideView(float Distance, float Eye) { RideArm = Distance; RideEye = Eye; } // sürerken kameranın uzaklığı ve 1. şahısta göz yüksekliği (ayaktan, cm)
+	float TakeRideTurn() { const float V = RideTurn; RideTurn = 0.0f; return V; }   // sağa/sola, -1..1
+	double LookedAt() const { return LastLook; }    // oyuncunun kamerayı son çevirdiği an
 	float TakeRideInput() { const float V = RideAxis; RideAxis = 0.0f; return V; } // ileri/geri itiş, -1..1
 	void StopGlide();                               // yarım kalan yer değiştirmeyi bırakır, çarpışmayı açar
 	void PetCat(const FVector& Cat);                // kedinin yanına çömelip sırtını okşar; kedi oyuncuya yan durur
@@ -90,7 +93,8 @@ private:
 	FVector GlideFrom = FVector::ZeroVector, GlideTo = FVector::ZeroVector, SatFrom = FVector::ZeroVector;
 	float GlideLeft = 0.0f, GlideTime = 0.0f, GlideYawFrom = 0.0f, GlideYaw = 0.0f, PetLeft = 0.0f, Pace = 215.0f;
 	bool bFirst = false, bRun = false, bSprint = false, bHeadHidden = false;
-	float RideAxis = 0.0f, RideStep = 0.0f;
+	float RideAxis = 0.0f, RideTurn = 0.0f, RideStep = 0.0f, RideArm = 0.0f, RideEye = 0.0f;
+	double LastLook = -100.0;
 	float ArmWanted = 270.0f, LookLeft = 0.0f, TrayTimer = 0.0f, StandLock = 0.0f, IdleFor = 0.0f;
 	int32 LastSteps = 0;
 	uint32 TrayHash = 0;

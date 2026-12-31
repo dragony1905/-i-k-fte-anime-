@@ -222,6 +222,17 @@ SND(fx_vending_buy) {
     burst(b, 1.30, .002, .012, BP, 900, .9, .16, 0, g); thump(b, 1.30, 130, 100, .01, .06, .18, 0); room(b, .55, .4, .26);
 }
 SND(fx_bicycle_bell) { (void)v; for (int r = 0; r < 2; r++) for (int k = 0; k < 9; k++) { double t = .004 + r * .56 + k * .0435 + rng_r(g, 0, .003), a = (k & 1 ? .62 : 1) * (k < 2 ? .7 : 1) * (k > 6 ? .7 : 1); strike(b, t, BIKE, 6, .24 * a, 1, 1, .07, 0, g); } room(b, .6, .5, .10); }
+SND(fx_car_horn) {   /* küçük otomobil: iki kısa basış, iki borulu korna (415 + 523 Hz) */
+    (void)v; (void)g; static const double T0[2] = { .01, .27 }, D[2] = { .17, .34 };
+    for (int k = 0; k < 2; k++) { int n = (int)(D[k] * SR);
+        for (int i = 0; i < n; i++) { double t = (double)i / SR, y = 0, e = smooth(0, .010, t) * smooth(D[k], D[k] - .035, t); for (int h = 1; h <= 9; h++) { double a = (h & 1 ? 1 : .7) / pow(h, .9); y += a * (sin(TAU * 415 * h * t) + .85 * sin(TAU * 523.3 * h * t + h)); } y = tanh(y * .55) * .5 * e; bus_add(b, (long)(T0[k] * SR) + i, y, y); } }
+    bus_filter(b, HP, 330, .7, 0); bus_filter(b, PEAK, 2100, 1.1, 5); bus_filter(b, LP, 5200, .7, 0); room(b, .8, .45, .14);
+}
+SND(fx_engine) {   /* küçük motorun rölantiden biraz yukarısı; bütün frekanslar döngüye tam sığar (0,5 Hz katları) */
+    (void)v; int n = b->n; double T = (double)n / SR, f0 = floor(27 * T + .5) / T;
+    for (int i = 0; i < n; i++) { double t = (double)i / SR, y = 0, wob = 1 + .10 * sin(TAU * t * 3 / T) + .06 * sin(TAU * t * 7 / T + 1); for (int h = 1; h <= 22; h++) { double a = (h % 3 == 0 ? 1.0 : h % 3 == 1 ? .42 : .30) / pow(h, .75); y += a * sin(TAU * f0 * h * t + h * h * .7); } y = tanh(y * .5) * .5 * wob; bus_add(b, i, y, y); }
+    static const Eq E[2] = { { BP, 900, .6, 0 }, { LP, 2600, .7, 0 } }; bed(b, E, 2, .10, .4, 3, 0, g); bus_filter(b, LP, 1900, .7, 0);
+}
 SND(fx_crossing_bell) {   /* 4 vuruş, dairesel; iki yandaki çan dönüşümlü çalar */
     (void)v; double P = (double)b->n / SR / 4; for (int k = 0; k < 4; k++) { double f = k & 1 ? 694 : 733, t = k * P + .002; strike(b, t, XING, 6, .5, f, 1, .16, 0, g); burst(b, t, .0004, .003, BP, 2600, 1, .10, 0, g); }
     bus_filter(b, HP, 420, .7, 0); bus_filter(b, LP, 5200, .7, 0); bus_filter(b, PEAK, 1500, .8, 4); Bus o = bus_new_n(b->n, 1); Rev r = { .8, .7, 3800, .012, .8, 300 }; reverb(b, &o, r, .16); bus_mix(b, &o, 1); bus_free(&o);

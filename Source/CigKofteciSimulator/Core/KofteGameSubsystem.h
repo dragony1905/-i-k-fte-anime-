@@ -1,5 +1,6 @@
 #pragma once
 #include "Core/KofteTypes.h"
+#include "Kofte/Traffic.h"
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "Tickable.h"
 #include "KofteGameSubsystem.generated.h"
@@ -36,6 +37,8 @@ public:
 	// Son sabit adım ile sonraki arasındaki oran (0..1): görsel katman konumları bununla yumuşatır.
 	float Alpha() const { return FMath::Clamp(Accumulator / StepSeconds, 0.0f, 1.0f); }
 	static constexpr float StepSeconds = 0.1f;
+
+	Kofte::FTraffic Roads;                    // araçlar ve ışıkların saati (World/KofteTraffic ilerletir); kaydedilmez
 
 	FOnKofteEvent OnEvent;
 	FSimpleMulticastDelegate OnBeforeStep;    // eski konumlar saklanır

@@ -57,6 +57,8 @@ void UKofteGameSubsystem::NewGame(uint64 Seed)
 {
 	Game = MakeUnique<Kofte::FGameSim>(Seed ? Seed : static_cast<uint64>(FDateTime::UtcNow().GetTicks()));
 	Accumulator = 0.0f;
+	Roads.Clear();
+	Game->Town.Lights = &Roads; // komşular yaya ışığına uyar
 	OnReset.Broadcast();
 	bRunning = true;
 }
@@ -86,6 +88,8 @@ bool UKofteGameSubsystem::LoadGame()
 	}
 	Game = MoveTemp(Loaded);
 	Accumulator = 0.0f;
+	Roads.Clear();
+	Game->Town.Lights = &Roads; // komşular yaya ışığına uyar
 	OnReset.Broadcast();
 	bRunning = true;
 	return true;

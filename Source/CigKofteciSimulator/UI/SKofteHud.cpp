@@ -1,5 +1,6 @@
 #include "UI/SKofteHud.h"
 #include "World/KofteFootball.h"
+#include "World/KofteVehicles.h"
 #include "World/KoftePlayground.h"
 #include "Core/KofteGameSubsystem.h"
 #include "People/KofteCrowd.h"
@@ -273,6 +274,14 @@ TSharedRef<SWidget> SKofteHud::Bottom()
 					[
 						// basketbol ve futbol: şut gücü; futbolda işaretli yer yok, güç yüksekliği de belirler
 						SNew(SOverlay)
+						+ SOverlay::Slot()
+						[
+							SNew(SBox).Visibility_Lambda([this]() { const AKofteVehicles* Garage = PC.IsValid() ? AKofteVehicles::Get(PC.Get()) : nullptr; return Garage && Garage->IsDriving() ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+							[
+								Ui::Panel(SNew(STextBlock).Font(Ui::Font(20, 2)).ColorAndOpacity(Ui::Colors().Accent)
+									.Text_Lambda([this]() { const AKofteVehicles* Garage = PC.IsValid() ? AKofteVehicles::Get(PC.Get()) : nullptr; return FText::Format(INVTEXT("{0} km/sa"), KofteUE::Num(Garage ? FMath::Abs(Garage->Speed()) * 3.6f : 0.0f)); }), FMargin(16, 7), 14)
+							]
+						]
 						+ SOverlay::Slot()
 						[
 							SNew(SBox).Visibility_Lambda([this]() { const AKoftePlayground* Yard = PC.IsValid() ? AKoftePlayground::Get(PC.Get()) : nullptr; return Yard && Yard->Aiming() ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })

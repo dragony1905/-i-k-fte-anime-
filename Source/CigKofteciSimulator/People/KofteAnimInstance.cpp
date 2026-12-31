@@ -13,6 +13,7 @@ const FName BoneNeck("Neck"), BoneHead("Head"), Hair[FKofteAnimProxy::HairBones]
 // Bunların üstündeki her kemik (omurga, kollar, baş) jesti yürürken de oynar
 const FName LegBones[10] = {FName("root"), FName("Hips"), FName("LeftUpperLeg"), FName("LeftLowerLeg"), FName("LeftFoot"), FName("LeftToes"), FName("RightUpperLeg"), FName("RightLowerLeg"), FName("RightFoot"), FName("RightToes")};
 const FName Arm[2][3] = {{FName("RightUpperArm"), FName("RightLowerArm"), FName("RightHand")}, {FName("LeftUpperArm"), FName("LeftLowerArm"), FName("LeftHand")}};
+const FName Leg[2][3] = {{FName("RightUpperLeg"), FName("RightLowerLeg"), FName("RightFoot")}, {FName("LeftUpperLeg"), FName("LeftLowerLeg"), FName("LeftFoot")}};
 // Yürüyüş basamakları: klibin hızı (animations.json: root_speed_m_s) ve bir döngüsünün süresi. Aradaki hızlar iki komşu klibi karıştırır
 struct FGait { FName Clip; float Speed, Cycle; };
 const FGait Gaits[4] = {{FName("Walk"), 1.15f, 26.0f / 30.0f}, {FName("WalkBrisk"), 1.95f, 22.0f / 30.0f}, {FName("Run"), 3.4f, 20.0f / 30.0f}, {FName("Sprint"), 6.6f, 14.0f / 30.0f}};
@@ -79,7 +80,7 @@ bool FKofteAnimProxy::Evaluate(FPoseContext& Output)
 	}
 
 	const bool bLookOn = !Look.IsNearlyZero(0.2f), bSway = !Sway[0].IsNearlyZero(0.15f) || !Sway[HairBones - 1].IsNearlyZero(0.15f);
-	if (!bLookOn && !bSway && HandWeight[0] <= 0.01f && HandWeight[1] <= 0.01f && GripCurl <= 0.02f) return true;
+	if (!bLookOn && !bSway && HandWeight[0] <= 0.01f && HandWeight[1] <= 0.01f && FootWeight <= 0.01f && GripCurl <= 0.02f) return true;
 
 	const FBoneContainer& Bones = Output.Pose.GetBoneContainer();
 	auto Index = [&Bones](FName Name)
@@ -107,6 +108,16 @@ bool FKofteAnimProxy::Evaluate(FPoseContext& Output)
 	if (bSway)
 	{
 		for (int32 I = 0; I < HairBones; ++I) Rotate(Index(Hair[I]), Turn(Sway[I].X, Sway[I].Y)); // açılar birikir: uç, kökten çok savrulur
+	}
+	if (FootWeight > 0.01f) for (int32 F = 0; F < 2; ++F)
+	{
+		const FCompactPoseBoneIndex Upper = Index(Leg[F][0]), Lower = Index(Leg[F][1]), Foot = Index(Leg[F][2]);
+		if (!Upper.IsValid() || !Lower.IsValid() || !Foot.IsValid()) continue;
+		TArray<FBoneTransform, TInlineAllocator<3>> Chain = {
+			FBoneTransform(Upper, Pose.GetComponentSpaceTransform(Upper)), FBoneTransform(Lower, Pose.GetComponentSpaceTransform(Lower)), FBoneTransform(Foot, Pose.GetComponentSpaceTransform(Foot))};
+		const FVector Knee = Chain[0].Transform.GetLocation() + FVector(F == 0 ? -6.0 : 6.0, 70.0, 10.0); // diz öne bakar
+		AnimationCore::SolveTwoBoneIK(Chain[0].Transform, Chain[1].Transform, Chain[2].Transform, Knee, FootTarget[F], false, 1.0, 1.0);
+		Pose.LocalBlendCSBoneTransforms(Chain, FootWeight);
 	}
 	for (int32 H = 0; H < 2; ++H)
 	{
@@ -284,6 +295,10 @@ void UKofteAnimInstance::NativeUpdateAnimation(float Dt)
 		Proxy.HandWeight[H] = ReachNow[H];
 		Proxy.HandTarget[H] = Mesh->GetComponentTransform().InverseTransformPosition(ReachWorld[H]);
 	}
+
+	TreadNow = Damp(TreadNow, TreadWeight, 12.0f, Dt);
+	Proxy.FootWeight = TreadNow;
+	for (int32 F = 0; F < 2; ++F) Proxy.FootTarget[F] = Mesh->GetComponentTransform().InverseTransformPosition(TreadWorld[F]);
 
 	if (!HoldThumb.IsNearlyZero()) { LastThumb = HoldThumb; LastPalm = HoldPalm; }
 	CurlNow = Damp(CurlNow, HoldCurl, 16.0f, Dt);

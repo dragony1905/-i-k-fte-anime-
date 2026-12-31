@@ -611,6 +611,13 @@ const std::vector<FBusStop>& BusStops()
 	return S;
 }
 
+ECommand FGameSim::RentCar()
+{
+	if (Cash < CarRent) return ECommand::NoMoney;
+	Book(ELedger::Personal, CarRent);
+	return ECommand::Ok;
+}
+
 ECommand FGameSim::RideBus()
 {
 	if (!IsBusRunning(Clock.Hour())) return ECommand::NotNow;

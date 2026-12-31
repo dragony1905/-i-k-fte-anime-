@@ -9,6 +9,7 @@
 #include "World/KoftePlayground.h"
 #include "World/KofteShop.h"
 #include "World/KofteStreet.h"
+#include "World/KofteVehicles.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -91,7 +92,7 @@ void AKofteCharacter::MoveInput(FVector2D Axis)
 {
 	if (Axis.IsNearlyZero(0.05)) return;
 	if (StanceNow == EKofteStance::Seated) { if (StandLock <= 0.0f) Stand(); return; }
-	if (StanceNow == EKofteStance::Riding) { RideAxis = static_cast<float>(FMath::Clamp(Axis.Y, -1.0, 1.0)); return; }
+	if (StanceNow == EKofteStance::Riding) { RideAxis = static_cast<float>(FMath::Clamp(Axis.Y, -1.0, 1.0)); RideTurn = static_cast<float>(FMath::Clamp(Axis.X, -1.0, 1.0)); return; }
 	if (StanceNow != EKofteStance::Free || StandLock > 0.0f || GlideLeft > 0.0f || PetLeft > 0.0f || !Controller) return;
 	const FRotator Yaw(0, Controller->GetControlRotation().Yaw, 0);
 	AddMovementInput(Yaw.RotateVector(FVector::ForwardVector), Axis.Y);
@@ -101,6 +102,7 @@ void AKofteCharacter::MoveInput(FVector2D Axis)
 void AKofteCharacter::LookInput(FVector2D Degrees)
 {
 	if (!Controller || StanceNow == EKofteStance::Working) return;
+	if (!Degrees.IsNearlyZero(0.02)) LastLook = GetWorld()->GetTimeSeconds();
 	FRotator R = Controller->GetControlRotation();
 	R.Yaw += Degrees.X;
 	R.Pitch = FMath::Clamp(FRotator::NormalizeAxis(R.Pitch + Degrees.Y), bFirst ? -78.0 : -62.0, bFirst ? 75.0 : 42.0);
@@ -109,6 +111,7 @@ void AKofteCharacter::LookInput(FVector2D Degrees)
 
 void AKofteCharacter::TryJump()
 {
+	if (AKofteVehicles* Garage = AKofteVehicles::Get(this); Garage && Garage->IsDriving()) { Garage->Brake(); return; }
 	if (StanceNow == EKofteStance::Seated || StanceNow == EKofteStance::Riding) { Stand(); return; }
 	if (StanceNow == EKofteStance::Free && StandLock <= 0.0f && GlideLeft <= 0.0f && PetLeft <= 0.0f && !Tray->IsVisible()) Jump();
 }
@@ -207,6 +210,7 @@ void AKofteCharacter::ShowHead(bool bShow)
 void AKofteCharacter::Stand()
 {
 	if (StanceNow == EKofteStance::Free) return;
+	if (AKofteVehicles* Garage = AKofteVehicles::Get(this); Garage && Garage->IsDriving()) { Garage->GetOff(); return; }
 	if (StanceNow == EKofteStance::Riding) { if (AKoftePlayground* Yard = AKoftePlayground::Get(this)) Yard->GetOff(); if (StanceNow == EKofteStance::Riding) EndRide(FVector::ZeroVector); return; }
 	const bool bSeated = StanceNow == EKofteStance::Seated;
 	StanceNow = EKofteStance::Free;
@@ -279,7 +283,7 @@ void AKofteCharacter::BeginRide(FName Pose)
 	GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	bUseControllerRotationYaw = false;
 	StanceNow = EKofteStance::Riding;
-	RideAxis = RideStep = 0.0f;
+	RideAxis = RideTurn = RideStep = RideArm = 0.0f;
 	RidePose(Pose);
 }
 
@@ -291,6 +295,7 @@ void AKofteCharacter::RidePose(FName Pose)
 void AKofteCharacter::RideAt(const FVector& Root, const FQuat& Turn, float StepSpeed)
 {
 	RideStep = StepSpeed;
+	bUseControllerRotationYaw = false; // sürerken 1. şahsa geçilmiş olabilir
 	SetActorLocationAndRotation(Root + Turn.GetUpVector() * HalfHeight, Turn);
 }
 
@@ -300,6 +305,7 @@ void AKofteCharacter::EndRide(const FVector& Velocity)
 	StanceNow = EKofteStance::Free;
 	StandLock = 0.25f;
 	RideStep = 0.0f;
+	if (RideArm > 0.0f) { RideArm = 0.0f; SetFirstPerson(bFirst); }
 	if (UKofteAnimInstance* A = Anim()) A->StopAction(0.2f);
 	const FRotator Level(0, GetActorRotation().Yaw, 0);
 	FVector At = GetActorLocation();
@@ -413,8 +419,9 @@ void AKofteCharacter::Tick(float Dt)
 	if (!bFirst)
 	{
 		const float Goal = (bInsideShop ? FMath::Min(ArmWanted, IndoorCameraDistance) : ArmWanted) + 25.0f * FMath::Clamp((Speed2D - 2.2f) / 2.0f, 0.0f, 1.0f) + 30.0f * FMath::Clamp((Speed2D - 4.6f) / 2.0f, 0.0f, 1.0f);
-		Arm->TargetArmLength = FMath::FInterpTo(Arm->TargetArmLength, Goal, Dt, 4.0f);
+		Arm->TargetArmLength = FMath::FInterpTo(Arm->TargetArmLength, RideArm > 0.0f ? RideArm + (ArmWanted - 270.0f) : Goal, Dt, 4.0f);
 	}
+	else if (RideArm > 0.0f) Arm->TargetOffset = FVector(0, 0, RideEye - HalfHeight);
 	// Deparda görüş açısı genişler: hız hissi
 	Camera->SetFieldOfView(FMath::FInterpTo(Camera->FieldOfView, (bFirst ? 82.0f : 68.0f) + 9.0f * FMath::Clamp((Speed2D - 4.5f) / 2.1f, 0.0f, 1.0f), Dt, 5.0f));
 	UpdateCloth(Dt);

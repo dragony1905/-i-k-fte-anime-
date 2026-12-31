@@ -27,6 +27,8 @@
 #include "World/KofteShop.h"
 #include "World/KofteSky.h"
 #include "World/KofteStreet.h"
+#include "World/KofteTraffic.h"
+#include "World/KofteVehicles.h"
 #include "ActiveSound.h"
 #include "AudioDevice.h"
 #include "AudioThread.h"
@@ -972,6 +974,7 @@ bool AKofteSmoke::RunCity()
 		int32 Tried = 0;
 		FCollisionQueryParams Q;
 		Q.AddIgnoredActor(Hero);
+		if (AKofteTraffic* Cars = AKofteTraffic::Get(this)) Q.AddIgnoredActor(Cars); // geçen araçlar
 		if (Crowd) for (const AKoftePerson* P : Crowd->People()) if (P) Q.AddIgnoredActor(P); // o an oradan geçen komşu engel sayılmaz
 		const FNavGraph& G = FNavGraph::Get();
 		for (int32 I = 0; I < G.Num(); ++I)
@@ -1318,8 +1321,65 @@ bool AKofteSmoke::RunCity()
 		Go();
 		return true;
 	}
+	AKofteTraffic* Flow = AKofteTraffic::Get(this);
+	AKofteVehicles* Garage = AKofteVehicles::Get(this);
+	if (City == 17) // trafik: araçlar akar, her ışıkta tek lamba yanar, geçilen kırmızı ve iç içe araç olmaz
+	{
+		FTraffic& T = UKofteGameSubsystem::Get(this)->Roads;
+		if (CityAge == 1) { S.Clock.Minute = 11.0 * 60.0; S.Weather.Rain = 0.0f; Put({44.0f, 4.6f}, 60.0f); RideTop = 0.0f; RideOff = T.Seconds; bRideShot = false; RideSeen = TEXT(""); return true; }
+		if (!Flow || !Garage) { Check(TEXT("trafik"), false, TEXT("yok")); City = 20; CityAge = 0; return true; }
+		for (const FCar& C : T.Cars)
+		{
+			RideTop = FMath::Max(RideTop, C.Speed);
+			for (const FCar& O : T.Cars) if (O.Id > C.Id && (O.Pos - C.Pos).Len() < 1.4f && RideSeen.IsEmpty()) RideSeen = FString::Printf(TEXT("IC ICE: %d ve %d; "), C.Id, O.Id);
+		}
+		if (Age < 12.0) return true;
+		if (!bRideShot) { bRideShot = true; ShootFrom(KofteUE::ToUE(FVec2(40.0f, 4.4f), 2.4), KofteUE::ToUE(FVec2(52.0f, -5.0f), 1.2), 74.0f, TEXT("trafik")); Wait = 5; return true; }
+		PC->SetViewTarget(Hero);
+		Check(TEXT("trafik"), RideSeen.IsEmpty() && T.Cars.size() >= 3 && Flow->NumShown() >= 1 && RideTop > 4.0f && Flow->NumPoles() == 10 && Flow->NumLit() == 10 && T.Seconds - RideOff > 5.0, RideSeen + FString::Printf(TEXT("%d arac, %d gorunen, en hizli %.1f m/sn, %d direk, %d lamba"), static_cast<int32>(T.Cars.size()), Flow->NumShown(), RideTop, Flow->NumPoles(), Flow->NumLit()));
+		Go();
+		return true;
+	}
+	if (City == 18 || City == 19) // otomobil ve bisiklet: tuşla binilir, sürülür, frenlenir, inilir
+	{
+		const bool bCar = City == 18;
+		const int32 Id = bCar ? 0 : 3;
+		const TCHAR* Name = bCar ? TEXT("otomobil") : TEXT("bisiklet");
+		if (CityAge < 14) { Put(bCar ? FVec2(49.4f, 7.6f) : FVec2(9.0f, 4.9f), 180.0f); CashBefore = S.Cash; RideSeen = TEXT(""); RideTop = 0.0f; bRideShot = false; return true; }
+		if (CityAge == 14) { if (!TapFor(Offered(EKofteUse::Drive))) RideSeen = TEXT("ONERILMEDI; "); return true; }
+		if (CityAge < 20) return true;
+		if (CityAge == 20)
+		{
+			if (!Garage->IsDriving()) { Check(Name, false, RideSeen + TEXT("binilemedi")); Go(); return true; }
+			RideOff = Garage->Drive(Id).Travelled;
+			StoodAt = Hero->GetActorLocation();
+			return true;
+		}
+		const FTransform At = Garage->Place(Id);
+		if (CityAge == 40) { ShootFrom(At.TransformPosition(FVector(330, 210, 170)), At.TransformPosition(FVector(0, 0, 70)), 58.0f, bCar ? TEXT("otomobil") : TEXT("bisiklet")); Wait = 5; return true; }
+		if (CityAge < 48) return true;
+		if (CityAge == 48) { PC->SetViewTarget(Hero); HeldMinute = Now; Press(EKeys::W, true); return true; }
+		RideTop = FMath::Max(RideTop, Garage->Speed());
+		const double Gone = Garage->Drive(Id).Travelled - RideOff;
+		if (Garage->IsDriving() && Gone < 9.0 && Now - HeldMinute < 14.0)
+		{
+			if (!bRideShot && Gone > 4.0) { bRideShot = true; Shoot(bCar ? TEXT("otomobil_surus") : TEXT("bisiklet_surus")); }
+			return true;
+		}
+		Press(EKeys::W, false);
+		Press(EKeys::SpaceBar, true);
+		if (Garage->IsDriving() && FMath::Abs(Garage->Speed()) > 0.2f && Now - HeldMinute < 20.0) return true;
+		Press(EKeys::SpaceBar, false);
+		if (Garage->IsDriving() && Now - HeldMinute < 24.0) { if (CityAge % 8 == 0) TapFor(Offered(EKofteUse::LeaveRide)); return true; }
+		const double Foot = Hero->GetActorLocation().Z - 82.0;
+		Check(Name, RideSeen.IsEmpty() && Gone >= 9.0 && RideTop > 2.0f && !Garage->IsDriving() && Hero->Stance() == EKofteStance::Free && Foot > -5.0 && Foot < 45.0 && (!bCar || CashBefore - S.Cash >= CarRent), RideSeen + FString::Printf(TEXT("%.1f m, en hizli %.1f m/sn, %d carpma, ayak %.0f cm, %s"), Gone, RideTop, Garage->Bumps(), Foot, Garage->IsDriving() ? TEXT("INEMEDI") : TEXT("indi")));
+		if (Garage->IsDriving()) Garage->GetOff();
+		Go();
+		return true;
+	}
 	// görüntüler
 	static const FShot Views[] = {
+		{TEXT("kavsak"), 14.0f, 0.3f, 0.0f, {41.0f, 9.5f, 6.5f}, {52.0f, -8.0f, 0.6f}, 70.0f}, {TEXT("baglanti"), 15.0f, 0.3f, 0.0f, {50.5f, -27.0f, 3.2f}, {58.0f, -50.0f, 0.8f}, 74.0f}, {TEXT("kavsak_gece"), 21.0f, 0.2f, 0.0f, {41.0f, 9.5f, 6.5f}, {52.0f, -8.0f, 0.6f}, 70.0f},
 		{TEXT("carsi"), 10.5f, 0.3f, 0.0f, {107.0f, -20.5f, 2.2f}, {106.0f, -50.0f, 2.0f}, 72.0f}, {TEXT("carsi_kose"), 13.0f, 0.3f, 0.0f, {117.0f, -55.5f, 2.2f}, {101.0f, -38.0f, 2.6f}, 74.0f}, {TEXT("okul"), 10.0f, 0.3f, 0.0f, {164.0f, -56.5f, 2.2f}, {174.0f, -36.0f, 4.0f}, 74.0f},
 		{TEXT("hastane"), 14.0f, 0.3f, 0.0f, {162.0f, -48.2f, 2.2f}, {173.0f, -70.0f, 4.5f}, 74.0f}, {TEXT("benzin"), 15.0f, 0.3f, 0.0f, {92.5f, -52.0f, 2.2f}, {78.0f, -40.0f, 2.2f}, 74.0f}, {TEXT("saha"), 15.5f, 0.3f, 0.0f, {194.5f, -46.0f, 4.5f}, {212.0f, -34.0f, 0.8f}, 74.0f},
 		{TEXT("sahil"), 12.0f, 0.3f, 0.0f, {128.0f, -91.0f, 3.2f}, {100.0f, -118.0f, 0.0f}, 76.0f}, {TEXT("iskele"), 11.0f, 0.3f, 0.0f, {131.0f, -135.0f, 2.3f}, {104.0f, -98.0f, 1.0f}, 74.0f}, {TEXT("sahil_aksam"), 18.4f, 0.3f, 0.0f, {96.0f, -90.0f, 2.2f}, {132.0f, -124.0f, 0.4f}, 74.0f},
