@@ -28,6 +28,8 @@
 #include "World/KofteSky.h"
 #include "World/KofteStreet.h"
 #include "World/KofteTraffic.h"
+#include "World/KofteRail.h"
+#include "Engine/OverlapResult.h"
 #include "World/KofteVehicles.h"
 #include "ActiveSound.h"
 #include "AudioDevice.h"
@@ -975,7 +977,7 @@ bool AKofteSmoke::RunCity()
 		FCollisionQueryParams Q;
 		Q.AddIgnoredActor(Hero);
 		if (AKofteTraffic* Cars = AKofteTraffic::Get(this)) Q.AddIgnoredActor(Cars); // geçen araçlar
-		if (Crowd) for (const AKoftePerson* P : Crowd->People()) if (P) Q.AddIgnoredActor(P); // o an oradan geçen komşu engel sayılmaz
+		for (TActorIterator<AKoftePerson> P(GetWorld()); P; ++P) Q.AddIgnoredActor(*P); // o an oradan geçen komşu engel sayılmaz
 		const FNavGraph& G = FNavGraph::Get();
 		for (int32 I = 0; I < G.Num(); ++I)
 		{
@@ -985,7 +987,11 @@ bool AKofteSmoke::RunCity()
 			FHitResult H;
 			const FVector P = KofteUE::ToUE(N.At, 1.6);
 			if (!GetWorld()->LineTraceSingleByObjectType(H, P, P - FVector(0, 0, 220), FCollisionObjectQueryParams(ECC_WorldStatic), Q)) { Bad += KofteUE::Str(N.Id) + TEXT(" altinda zemin yok, "); continue; }
-			if (H.ImpactPoint.Z > 45.0 || H.ImpactPoint.Z < -4.0 || GetWorld()->OverlapBlockingTestByChannel(H.ImpactPoint + FVector(0, 0, 88), FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(22.0f, 80.0f), Q)) Bad += FString::Printf(TEXT("%s dolu (%.0f cm), "), *KofteUE::Str(N.Id), H.ImpactPoint.Z);
+			const bool bCoast = N.At.Y < -84.0f; // kumsal denize doğru alçalır, iskele yerden yüksektir
+			if (H.ImpactPoint.Z > (bCoast ? 60.0 : 45.0) || H.ImpactPoint.Z < (bCoast ? -30.0 : -4.0)) { Bad += FString::Printf(TEXT("%s zemini %.0f cm, "), *KofteUE::Str(N.Id), H.ImpactPoint.Z); continue; }
+			TArray<FOverlapResult> In;
+			GetWorld()->OverlapMultiByChannel(In, H.ImpactPoint + FVector(0, 0, 88), FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(22.0f, 80.0f), Q);
+			for (const FOverlapResult& O : In) if (O.bBlockingHit) { Bad += FString::Printf(TEXT("%s dolu (%.0f cm, %s), "), *KofteUE::Str(N.Id), H.ImpactPoint.Z, *GetNameSafe(O.GetComponent())); break; }
 		}
 		return Tried;
 	};
@@ -1446,8 +1452,56 @@ bool AKofteSmoke::RunCity()
 		Go();
 		return true;
 	}
+	if (City == 21) // tren: istasyona yürünür, perondan tuşla binilir, koltukta gidilir, sahil istasyonunda inilir
+	{
+		AKofteRail* Rail = AKofteRail::Get(this);
+		const FRailStop& Here = RailStop(0);
+		const FRailStop& There = RailStop(1);
+		if (!Rail) { Check(TEXT("tren"), false, TEXT("yok")); Go(); return true; }
+		if (CityAge < 6) { S.Clock.Minute = 11.0 * 60.0; S.Town.Train.NextMinute = 1.0e6; Put({-32.4f, 32.6f}, -90.0f); CashBefore = S.Cash; RideSeen = TEXT(""); bRideShot = false; RideTop = 0.0f; HeldMinute = Now; return true; }
+		if (CityAge == 6) { Press(EKeys::W, true); return true; }
+		if (CityAge < 100) // turnikenin yanından geçip basamaklardan perona
+		{
+			if (KofteUE::FromUE(Hero->GetActorLocation()).Y < 38.0f && Now - HeldMinute < 12.0) { CityAge = 7; return true; }
+			Press(EKeys::W, false);
+			if (AKofteRail::PlatformAt(Hero->GetActorLocation()) != 0) RideSeen += FString::Printf(TEXT("PERONA CIKILAMADI (%.1f, ayak %.0f cm); "), KofteUE::FromUE(Hero->GetActorLocation()).Y, Hero->GetActorLocation().Z - 82.0);
+			Hero->SetActorLocationAndRotation(KofteUE::ToUE(Here.Stand, Here.RailZ + TrainPlatformH + 0.9), FRotator(0, -90, 0), false, nullptr, ETeleportType::ResetPhysics);
+			PC->SetControlRotation(FRotator(-8, -90, 0));
+			CityAge = 100;
+			return true;
+		}
+		if (CityAge < 110) return true;
+		if (CityAge == 110) { if (Offered(EKofteUse::TrainInfo) < 0) RideSeen += TEXT("TARIFE GORUNMEDI; "); S.Town.Train.NextMinute = S.Clock.Minute; HeldMinute = Now; return true; }
+		if (HeldMinute > 0.0 && !Rail->IsRiding())
+		{
+			if (Now - HeldMinute > 45.0) { Check(TEXT("tren"), false, RideSeen + TEXT("binilemedi")); Go(); return true; }
+			if (!S.Town.Train.IsBoarding(Here)) { CityAge = 111; return true; }
+			if (CityAge == 116) { ShootFrom(KofteUE::ToUE(FVec2(-20.0f, 38.0f), 3.0), KofteUE::ToUE(FVec2(-34.0f, 40.6f), 2.2), 70.0f, TEXT("tren_peronda")); Wait = 5; return true; }
+			if (CityAge == 118) PC->SetViewTarget(Hero);
+			if (CityAge >= 124 && CityAge % 8 == 0) TapFor(Offered(EKofteUse::Train));
+			return true;
+		}
+		if (HeldMinute > 0.0) { HeldMinute = -Now; CityAge = 200; return true; }
+		if (Rail->IsRiding() && Now + HeldMinute < 90.0)
+		{
+			RideTop = FMath::Max(RideTop, FMath::Abs(S.Town.Train.X - Here.StopX));
+			if (!bRideShot && RideTop > 20.0f && !PC->Passing()) { bRideShot = true; Shoot(TEXT("tren_ici")); Wait = 3; }
+			CityAge = 201;
+			return true;
+		}
+		if (CityAge < 216) return true;
+		const FVector At = Hero->GetActorLocation();
+		if (CityAge == 216) { ShootFrom(KofteUE::ToUE(FVec2(50.0f, -86.2f), 3.2), KofteUE::ToUE(FVec2(35.0f, -84.4f), 2.2), 74.0f, TEXT("sahil_istasyonu")); Wait = 5; return true; }
+		PC->SetViewTarget(Hero);
+		Check(TEXT("tren"), RideSeen.IsEmpty() && bRideShot && Rail->Trips() > 0 && !Rail->IsRiding() && Hero->Stance() == EKofteStance::Free && AKofteRail::PlatformAt(At) == 1 && CashBefore - S.Cash == TrainFare && Town->Districts()[5]->IsReady(),
+			RideSeen + FString::Printf(TEXT("%.1f,%.1f; ayak %.0f cm; %.0f m gidince karardi; %d yen; %s"), KofteUE::FromUE(At).X, KofteUE::FromUE(At).Y, At.Z - 82.0, RideTop, static_cast<int32>(CashBefore - S.Cash), KofteUE::Str(There.NameTr).GetCharArray().GetData()));
+		Rail->Abandon();
+		Go();
+		return true;
+	}
 	// görüntüler
 	static const FShot Views[] = {
+		{TEXT("sahil_istasyon"), 13.0f, 0.3f, 0.0f, {52.0f, -101.0f, 5.0f}, {35.0f, -88.0f, 2.4f}, 74.0f},
 		{TEXT("kavsak"), 14.0f, 0.3f, 0.0f, {41.0f, 9.5f, 6.5f}, {52.0f, -8.0f, 0.6f}, 70.0f}, {TEXT("baglanti"), 15.0f, 0.3f, 0.0f, {50.5f, -27.0f, 3.2f}, {58.0f, -50.0f, 0.8f}, 74.0f}, {TEXT("kavsak_gece"), 21.0f, 0.2f, 0.0f, {41.0f, 9.5f, 6.5f}, {52.0f, -8.0f, 0.6f}, 70.0f},
 		{TEXT("carsi"), 10.5f, 0.3f, 0.0f, {107.0f, -20.5f, 2.2f}, {106.0f, -50.0f, 2.0f}, 72.0f}, {TEXT("carsi_kose"), 13.0f, 0.3f, 0.0f, {117.0f, -55.5f, 2.2f}, {101.0f, -38.0f, 2.6f}, 74.0f}, {TEXT("okul"), 10.0f, 0.3f, 0.0f, {164.0f, -56.5f, 2.2f}, {174.0f, -36.0f, 4.0f}, 74.0f},
 		{TEXT("hastane"), 14.0f, 0.3f, 0.0f, {162.0f, -48.2f, 2.2f}, {173.0f, -70.0f, 4.5f}, 74.0f}, {TEXT("benzin"), 15.0f, 0.3f, 0.0f, {92.5f, -52.0f, 2.2f}, {78.0f, -40.0f, 2.2f}, 74.0f}, {TEXT("saha"), 15.5f, 0.3f, 0.0f, {194.5f, -46.0f, 4.5f}, {212.0f, -34.0f, 0.8f}, 74.0f},

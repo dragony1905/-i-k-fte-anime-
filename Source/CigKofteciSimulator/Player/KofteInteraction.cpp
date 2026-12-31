@@ -13,6 +13,7 @@
 #include "World/KofteParticles.h"
 #include "World/KofteShop.h"
 #include "World/KofteStreet.h"
+#include "World/KofteRail.h"
 #include "World/KofteVehicles.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
@@ -242,6 +243,15 @@ void UKofteInteraction::Scan()
 			Add(EKofteUse::Bus, To, At + FVector(D * 30.0, 0, 90.0), 230.0, 0.75 - 0.1 * D, FText::Format(INVTEXT("Otobüs: {0}"), KofteUE::Txt(BusStops()[static_cast<size_t>(To)].NameTr)), IsBusRunning(S.Clock.Hour()) ? KofteUE::YenText(BusFare) : INVTEXT("Seferler 06.00-23.00"), "kamyon");
 		}
 	}
+	// --- peron: tren kapıdayken binilir, yoksa tarife görünür
+	if (const int32 Stop = AKofteRail::PlatformAt(Me); Stop >= 0)
+	{
+		const FRailStop& R = RailStop(Stop);
+		const FVec2 P = KofteUE::FromUE(Me);
+		const FVector Side = KofteUE::ToUE(FVec2(P.X, R.TrackY - 1.6f), R.RailZ + 2.1);
+		if (S.Town.TrainAt(Stop).IsBoarding(R)) Add(EKofteUse::Train, Stop, Side, 330.0, 0.5, FText::Format(INVTEXT("Trene bin: {0}"), KofteUE::Txt(RailStop(1 - Stop).NameTr)), KofteUE::YenText(TrainFare), "kapi_acik");
+		else Add(EKofteUse::TrainInfo, Stop, Side, 330.0, 1.6, AKofteRail::NextTrain(S, Stop), FText::Format(INVTEXT("Yön: {0} · {1}"), KofteUE::Txt(RailStop(1 - Stop).NameTr), KofteUE::YenText(TrainFare)), "saat");
+	}
 	// --- sokak müzisyeni
 	if (const AKofteBuskers* Band = AKofteBuskers::Get(this); Band && Band->Gig() >= 0)
 	{
@@ -455,6 +465,8 @@ void UKofteInteraction::Perform(const FKofteTarget& T)
 	case EKofteUse::Talk: PC->StartTalk(T.Id); break;
 	case EKofteUse::EnterStore: PC->EnterStore(static_cast<EStore>(T.Id)); break;
 	case EKofteUse::LeaveStore: PC->LeaveStore(); break;
+	case EKofteUse::Train: if (AKofteRail* Rail = AKofteRail::Get(this)) Rail->Board(T.Id, Hero); break;
+	case EKofteUse::TrainInfo: PC->Notify(INVTEXT("Tren her istasyona 20 dakikada bir gelir. Kapılar açılınca bin."), "saat"); break;
 	case EKofteUse::HomeDoor: PC->EnterHome(); break;
 	case EKofteUse::HomeEdit: PC->OpenPhone(AKofteController::HomeTab); break;
 	case EKofteUse::HomeSleep: PC->EndDay(true); break;

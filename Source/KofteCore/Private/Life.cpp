@@ -618,6 +618,23 @@ ECommand FGameSim::RentCar()
 	return ECommand::Ok;
 }
 
+ECommand FGameSim::BoardTrain(int32_t Stop)
+{
+	FTrain& T = Town.TrainAt(Stop);
+	if (Stop < 0 || Stop >= NumRailStops || !T.IsBoarding(RailStop(Stop))) return ECommand::NotNow;
+	if (Cash < TrainFare) return ECommand::NoMoney;
+	Book(ELedger::Personal, TrainFare);
+	T.DwellLeft = 2.2f; // yolcu oturur oturmaz kapılar kapanır
+	return ECommand::Ok;
+}
+
+void FGameSim::TrainTrip(int32_t To)
+{
+	const double Until = TotalMinutes() + TrainMinutes;
+	for (int I = 0; I < 400 && TotalMinutes() < Until; ++I) Tick(0.1f);
+	Town.Meet(To);
+}
+
 ECommand FGameSim::RideBus()
 {
 	if (!IsBusRunning(Clock.Hour())) return ECommand::NotNow;

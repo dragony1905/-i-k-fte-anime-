@@ -170,6 +170,8 @@ public:
 	static constexpr FYen SnackPrice = 120;
 	bool IsSnackCartOpen() const { return Clock.Hour() >= 8.0f && Clock.Hour() < 19.0f; }
 	ECommand RentCar();                                          // paylaşımlı otomobilin günlük kirası (CarRent)
+	ECommand BoardTrain(int32_t Stop);                           // kapıdaki trene bilet; tren kalkar
+	void TrainTrip(int32_t To);                                  // yol: süre işler, tren karşı istasyona girer
 	ECommand RideBus();                                          // bir durak: ücret ve yolda geçen süre
 	// --- gizli bar ve sokak müzisyenleri: yalnızca oyun parası
 	void TickPlay(float RealSeconds);                            // çark ve pist: her karede, sabit adımdan bağımsız (akıcı görünsün)

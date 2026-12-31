@@ -1,0 +1,23 @@
+{
+ "name": "SM_GroundSahilYol",
+ "category": "Sahil",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Sahil/SM_GroundSahilYol.fbx",
+ "glb": "RawAssets/Meshes/Sahil/SM_GroundSahilYol.glb",
+ "triangles": 222,
+ "dimensions_m": [
+  170.0,
+  15.45,
+  1.1
+ ],
+ "materials": [
+  "M_StonePaving",
+  "M_Concrete",
+  "M_Gravel",
+  "M_MetalPainted"
+ ],
+ "collisions": 3,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "sahil istasyonunun zemini: kordonun uzantısı, istasyon altlığı, çakıllı ray yatağı ve ray sonu takozu; köken dünyada (66, 0)"
+}

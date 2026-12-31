@@ -263,3 +263,70 @@ TEST(yasam, kayit)
 	CHECK(FGameSim::Load(S.Save(), L));
 	CHECK(L.StateHash() == S.StateHash() && L.Love(4) == S.Love(4) && L.Life.Favors.size() == 1 && L.Life.Bag[Idx(EGood::Melonpan)] == 1);
 }
+
+TEST(yasam, tren_yolculugu)
+{
+	FGameSim S(11);
+	S.Clock.Day = 2;
+	// peron ile vagonun tabanı her istasyonda aynı farktadır; inilen yer gezilebilir alandadır
+	for (int32_t I = 0; I < NumRailStops; ++I)
+	{
+		const FRailStop& R = RailStop(I);
+		CHECK(FCityMap::Get().Walkable(R.Stand, 0.25f));
+		CHECK(R.TrackY - R.Stand.Y > 2.0f && R.TrackY - R.Stand.Y < 3.5f);
+	}
+	// her iki istasyona da gün boyu tren gelir, durur ve gider
+	int Came[2] = {0, 0}, Left[2] = {0, 0};
+	bool bWas[2] = {false, false};
+	float Stood[2] = {0, 0};
+	S.Clock.Minute = 8.0 * 60.0;
+	const double From = S.TotalMinutes();
+	for (int N = 0; N < 200000 && S.TotalMinutes() < From + 240.0; ++N)
+	{
+		S.Tick(0.1f);
+		for (int32_t I = 0; I < 2; ++I)
+		{
+			const FTrain& T = S.Town.TrainAt(I);
+			if (T.bVisible && !bWas[I]) ++Came[I];
+			if (!T.bVisible && bWas[I]) ++Left[I];
+			bWas[I] = T.bVisible;
+			if (T.IsBoarding(RailStop(I))) { Stood[I] += 0.1f; CHECK(std::abs(T.X - RailStop(I).StopX) < 0.06f); }
+		}
+	}
+	for (int I = 0; I < 2; ++I) { CHECK(Came[I] >= 9 && Came[I] <= 13); CHECK(std::abs(Came[I] - Left[I]) <= 1); CHECK(Stood[I] > 8.0f * static_cast<float>(Came[I] - 1)); }
+	// bilet: tren yokken satılmaz, varken bir kez kesilir; tren kalkar, süre işler, karşıda tren durağa girer
+	S.Town.Train = FTrain();
+	S.Town.Train.NextMinute = 1.0e6;
+	CHECK(S.BoardTrain(0) == ECommand::NotNow);
+	S.Town.Meet(0);
+	CHECK(S.BoardTrain(0) == ECommand::NotNow); // daha durmadı
+	for (int N = 0; N < 400 && !S.Town.Train.IsBoarding(RailStop(0)); ++N) S.Tick(0.1f);
+	S.Cash = 100;
+	CHECK(S.BoardTrain(0) == ECommand::NoMoney && S.Cash == 100);
+	S.Cash = 5000;
+	CHECK(S.BoardTrain(0) == ECommand::Ok && S.Cash == 5000 - TrainFare);
+	int Wait = 0;
+	while (Wait < 100 && !S.Town.Train.IsLeaving()) { S.Tick(0.1f); ++Wait; }
+	CHECK(Wait < 40);
+	const double At = S.TotalMinutes();
+	S.TrainTrip(1);
+	CHECK(std::abs(S.TotalMinutes() - At - TrainMinutes) < 0.3);
+	CHECK(S.Town.Beach.bVisible && S.Town.Beach.X == RailStop(1).In);
+	for (int N = 0; N < 400 && !S.Town.Beach.IsBoarding(RailStop(1)); ++N) S.Tick(0.1f);
+	CHECK(S.Town.Beach.IsBoarding(RailStop(1)));
+	// ertesi gün tarife yeniden başlar
+	S.Clock.Minute = 12.0 * 60.0;
+	S.Tick(0.1f);
+	S.Clock.Minute = 23.9 * 60.0;
+	for (int N = 0; N < 600; ++N) S.Tick(0.1f);
+	S.Clock.Minute = 7.0 * 60.0;
+	int Again = 0;
+	for (int N = 0; N < 1200; ++N) { S.Tick(0.1f); Again += S.Town.Beach.IsBoarding(RailStop(1)) ? 1 : 0; }
+	CHECK(Again > 20);
+	// ilk sabah saat 11.00'de oyuncuyu beklerken de tren gelir
+	FGameSim F(4);
+	F.Clock.Minute = 11.5 * 60.0;
+	int First = 0;
+	for (int N = 0; N < 1500; ++N) { F.Tick(0.1f); First += F.Town.Train.IsBoarding(RailStop(0)) ? 1 : 0; }
+	CHECK(First > 80);
+}

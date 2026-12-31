@@ -109,7 +109,7 @@ def rsp(mods, name, game=False):
         inc += [E + "/Source/Editor", E + "/Source/Developer"]
     f = f"{OUT}/{name}{'.oyun' if game else ''}.rsp"
     defs = DEFS if not game else [d for d in DEFS if d.split("=")[0] not in GAME] + [f"{k}={v}" for k, v in GAME.items()]
-    flags = ["-std=c++20", "-fsyntax-only", "-fno-rtti", "-fno-exceptions", "-fms-extensions", "-fsigned-char", "-fno-delete-null-pointer-checks", "-Wall", "-Wno-everything" if False else "-Wshadow",
+    flags = ["-std=c++20", "-fsyntax-only", "-fno-rtti", "-fno-exceptions", "-fms-extensions", "-fsigned-char", "-fno-delete-null-pointer-checks", "-Wall", "-Wshadow", "-Werror=shadow",
              "-Wno-unused-local-typedef", "-Wno-switch", "-Wno-unknown-pragmas", "-Wno-unknown-warning-option", "-Wno-invalid-offsetof", "-Wno-gnu-string-literal-operator-template", "-Wno-inconsistent-missing-override",
              "-Wno-undefined-bool-conversion", "-Wno-tautological-compare", "-Wno-deprecated-declarations", "-Wno-unused-function", "-Wno-unused-variable", "-ferror-limit=60", "-fno-caret-diagnostics" if False else "-fdiagnostics-color=never",
              "-DIMPLEMENT_ENCRYPTION_KEY_REGISTRATION()=", "-DIMPLEMENT_SIGNING_KEY_REGISTRATION()=", f'-DUE_MODULE_NAME=\\"{name}\\"', '-DUE_PLUGIN_NAME=\\"\\"']

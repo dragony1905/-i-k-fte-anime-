@@ -671,33 +671,53 @@ void FNeighborhood::UpdateChats(float Dt, FRng& Rng)
 	}
 }
 
+const FRailStop& RailStop(int32_t I)
+{
+	static const FRailStop Stops[NumRailStops] = {
+		{"Hoshinodai", {-32.8f, 38.3f}, 41.2f, -27.0f, 90.0f, -90.0f, 0.0f, 0.0f},
+		{"Sahil", {37.2f, -86.35f}, -83.45f, 43.0f, -62.0f, -62.0f, 0.15f, 10.0f}, // Tools/Blender/sahil.py: IST
+	};
+	return Stops[I == 1 ? 1 : 0];
+}
+
+bool FTrain::Step(const FRailStop& S, float Dt, double Minute)
+{
+	const double Base = First + S.Offset;
+	auto Next = [Base](double M) { return Base + 20.0 * std::max(0.0, std::floor((M - Base) / 20.0) + 1.0); };
+	if (!bVisible)
+	{
+		if (NextMinute > Minute + 40.0 && NextMinute > Base) NextMinute = Next(Minute); // yeni gün ya da ileri alınmış saat
+		Idle += Dt;
+		if (Minute < First || Minute > 24 * 60 || (Minute < NextMinute && Idle < 45.0f)) return false; // saat oyuncuyu beklerken (ilk sabah) tren yine de gelir
+		bVisible = true;
+		Idle = 0.0f;
+		X = S.In;
+		DwellLeft = DwellFor;
+		bAnnounced = false;
+		return true;
+	}
+	const float Off = std::fabs(X - S.StopX), Pace = std::min(Cruise, 0.6f + std::sqrt(2.0f * Brake * (Off + (DwellLeft > 0.0f ? 0.0f : 0.05f))));
+	if (DwellLeft > 0.0f)
+	{
+		if (Off > 0.05f) X += (X < S.StopX ? 1.0f : -1.0f) * std::min(Off, Pace * Dt); // yumuşak fren
+		else DwellLeft -= Dt;
+		return false;
+	}
+	const float Way = S.Out < S.StopX ? -1.0f : 1.0f;
+	X += Way * Pace * Dt;
+	if ((X - S.Out) * Way > 0.0f)
+	{
+		bVisible = false;
+		NextMinute = Next(Minute);
+	}
+	return false;
+}
+
 void FNeighborhood::UpdateTrain(float Dt, const FGameClock& Clock, bool& bOutArriving)
 {
-	constexpr float StopX = -27.0f, Far = 90.0f, Cruise = 16.0f;
-	if (!Train.bVisible)
-	{
-		if (Clock.Minute < 5.5 * 60 || Clock.Minute > 24 * 60) return;
-		if (Clock.Minute >= Train.NextMinute)
-		{
-			Train.bVisible = true;
-			Train.X = Far;
-			Train.DwellLeft = 9.0f;
-			Train.bAnnounced = false;
-			bOutArriving = true;
-		}
-		return;
-	}
-	if (Train.DwellLeft > 0.0f)
-	{
-		const float D = Train.X - StopX;
-		if (D > 0.05f) Train.X -= std::min(D, std::min(Cruise, 0.6f + std::sqrt(2.0f * 1.6f * D)) * Dt); // yumuşak fren
-		else Train.DwellLeft -= Dt;
-	}
-	else
-	{
-		Train.X -= std::min(Cruise, 0.6f + std::sqrt(2.0f * 1.6f * (StopX - Train.X + 0.05f))) * Dt;
-		if (Train.X < -Far) { Train.bVisible = false; Train.NextMinute += 20.0; while (Train.NextMinute < Clock.Minute) Train.NextMinute += 20.0; }
-	}
+	bOutArriving = Train.Step(RailStop(0), Dt, Clock.Minute) || bOutArriving;
+	if (Beach.NextMinute <= 0.0) Beach.NextMinute = std::ceil(Clock.Minute / 20.0) * 20.0; // yeni oyun ya da kayıt
+	Beach.Step(RailStop(1), Dt, Clock.Minute);
 }
 
 int32_t FNeighborhood::VisibleCount() const

@@ -110,13 +110,34 @@ struct FCat
 
 struct FBenchSeat { const char* Node; FVec2 At; float Yaw; };
 
+// Trenin durduğu iki istasyon. İkisinde de peron hattın güneyindedir; sahil hattın son durağıdır, tren geldiği yöne döner.
+struct FRailStop
+{
+	const char* NameTr;
+	FVec2 Stand;               // inilen yer (peron)
+	float TrackY, StopX;       // hattın ekseni ve trenin orta noktasının durduğu yer
+	float In, Out;             // trenin göründüğü ve gözden kaybolduğu x
+	float RailZ;               // ray üstünün dünyadaki yüksekliği (m)
+	float Offset;              // tarife: her 20 dakikada bir, bu kadar kaydırılır
+};
+constexpr int32_t NumRailStops = 2;
+constexpr float TrainPlatformH = 1.10f;
+KOFTECORE_API const FRailStop& RailStop(int32_t I); // 0 Hoshinodai, 1 Sahil
+
 struct FTrain
 {
+	static constexpr float Cruise = 16.0f, Brake = 1.6f, DwellFor = 9.0f;
+	static constexpr float First = 5.5f * 60.0f;  // günün ilk treni
 	bool bVisible = false;
 	float X = 0.0f;            // tren ortasının x'i (m)
 	float DwellLeft = 0.0f;
 	double NextMinute = 0.0;   // gün içi dakika
 	bool bAnnounced = false;
+	float Idle = 0.0f;         // görünmediği gerçek süre; kaydedilmez
+	// Tren görünür, yavaşlar, bekler, hızlanıp gider. O karede geliyorsa true döner
+	KOFTECORE_API bool Step(const FRailStop& S, float Dt, double Minute);
+	bool IsBoarding(const FRailStop& S) const { return bVisible && DwellLeft > 0.0f && std::fabs(X - S.StopX) < 0.06f; }
+	bool IsLeaving() const { return bVisible && DwellLeft <= 0.0f; }
 	template <class Ar> void Serialize(Ar& A) { A & bVisible & X & DwellLeft & NextMinute & bAnnounced; }
 };
 
@@ -148,6 +169,10 @@ public:
 	std::vector<FResident> Residents;
 	std::vector<FCat> Cats;
 	FTrain Train;
+	FTrain Beach;              // sahil istasyonundaki tren; kaydedilmez, tarifeden yeniden kurulur
+	void Meet(int32_t Stop) { FTrain& T = TrainAt(Stop); T = FTrain(); T.bVisible = true; T.X = RailStop(Stop).In; T.DwellLeft = FTrain::DwellFor; T.NextMinute = 0.0; } // yolcunun treni durağa giriyor
+	FTrain& TrainAt(int32_t Stop) { return Stop == 0 ? Train : Beach; }
+	const FTrain& TrainAt(int32_t Stop) const { return Stop == 0 ? Train : Beach; }
 	template <class Ar> void Serialize(Ar& A) { A & Residents & Cats & Train & ChatTick; }
 
 private:

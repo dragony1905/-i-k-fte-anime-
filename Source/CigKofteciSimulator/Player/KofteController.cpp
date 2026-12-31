@@ -627,7 +627,7 @@ void AKofteController::TickPass(float Dt)
 		PassWait += Dt;
 		AKofteCharacter* H = Hero();
 		const bool bReady = !H || AKofteCity::ReadyAt(this, H->GetActorLocation()) || PassWait > 20.0f;
-		if (H) H->GetCharacterMovement()->SetMovementMode(bReady ? MOVE_Walking : MOVE_None);
+		if (H && H->Stance() != EKofteStance::Riding) H->GetCharacterMovement()->SetMovementMode(bReady ? MOVE_Walking : MOVE_None);
 		if (bReady) { PassStep = 3; PassWait = 0.0f; }
 	}
 	else if ((VeilNow = FMath::Max(0.0f, VeilNow - FMath::Min(Dt, 0.05f) / 0.35f)) <= 0.0f) PassStep = 0;

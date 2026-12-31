@@ -2,11 +2,9 @@
 #include "World/KofteSet.h"
 #include "KofteStreet.generated.h"
 
-class UAudioComponent;
 class UBoxComponent;
-class UStaticMeshComponent;
 
-// Mahalle: binalar, sokaklar, eşyalar, kablolar ve istasyondan geçen tren
+// Mahalle: binalar, sokaklar, eşyalar, kablolar
 UCLASS(NotPlaceable)
 class CIGKOFTECISIMULATOR_API AKofteStreet : public AKofteSet
 {
@@ -26,8 +24,4 @@ private:
 	uint64 LitterSeed = 0;
 	int32 LitterMonth = 0, LitterCount = 0;
 	float LitterIn = 0.5f;
-	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Cars;
-	UPROPERTY(Transient) TObjectPtr<UAudioComponent> TrainSound;
-	float TrainX = 0.0f;
-	bool bTrainOn = false;
 };

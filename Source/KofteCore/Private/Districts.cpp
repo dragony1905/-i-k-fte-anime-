@@ -13,7 +13,7 @@ float DistanceTo(const FRect& R, FVec2 P)
 const FCityMap& FCityMap::Get()
 {
 	static const FCityMap Map({
-		{"hoshino", "Hoshinodai", "neighborhood_layout", {-46.0f, -17.0f, 46.0f, 44.0f}, {{-45.3f, -15.4f, 45.3f, 34.35f}, {-41.8f, 34.0f, -26.2f, 37.3f}}, true},
+		{"hoshino", "Hoshinodai", "neighborhood_layout", {-46.0f, -17.0f, 46.0f, 44.0f}, {{-45.3f, -15.4f, 45.3f, 34.35f}, {-41.8f, 34.0f, -26.2f, 37.35f}, {-45.7f, 37.2f, -8.3f, 39.15f}}, true},
 		// Caddenin doğusu: büyük cami, avlusu ve şehir meydanı (Tools/Blender/meydan.py)
 		{"meydan", "Hoşino Meydanı", "meydan_layout", {46.0f, -22.0f, 124.0f, 33.0f}, {{45.0f, -5.6f, 92.6f, 5.6f}, {46.4f, 5.4f, 92.6f, 32.8f}, {92.4f, -21.4f, 123.0f, 32.4f}, {45.6f, -22.4f, 55.7f, -5.4f}}, false},
 		// Meydanın doğusu: büyük park (Tools/Blender/park.py); giriş çitin 0-6 m arasındaki açıklığı
@@ -21,8 +21,8 @@ const FCityMap& FCityMap::Get()
 		// Meydanın güneyi: çarşı (Tools/Blender/carsi.py), onun doğusu: okul ve hastane (Tools/Blender/okul.py)
 		{"carsi", "Çarşı", "carsi_layout", {66.0f, -84.0f, 150.0f, -22.0f}, {{104.4f, -22.6f, 109.6f, -21.2f}, {92.6f, -25.9f, 123.4f, -22.4f}, {101.3f, -48.0f, 112.7f, -25.7f}, {66.9f, -58.7f, 150.2f, -47.3f}, {68.0f, -47.5f, 91.2f, -36.2f}, {112.5f, -35.1f, 115.5f, -28.1f}, {112.5f, -37.9f, 122.9f, -35.5f}, {119.2f, -38.45f, 120.6f, -37.7f}, {77.0f, -61.4f, 84.5f, -58.5f}, {119.15f, -84.6f, 123.45f, -58.5f}, {131.6f, -47.5f, 138.4f, -45.4f}}, false},
 		{"okul", "Okul Yolu", "okul_layout", {150.0f, -84.0f, 232.0f, -22.0f}, {{149.0f, -58.35f, 228.3f, -47.65f}, {151.9f, -48.0f, 192.8f, -32.9f}, {192.6f, -48.0f, 228.8f, -23.7f}, {151.0f, -69.6f, 186.4f, -58.2f}, {151.0f, -82.8f, 157.8f, -58.2f}, {190.2f, -59.7f, 205.6f, -58.2f}, {205.9f, -63.0f, 220.1f, -58.2f}, {221.6f, -59.7f, 230.8f, -58.2f}}, false},
-		// Çarşının güneyi: kordon, kumsal ve iskele (Tools/Blender/sahil.py)
-		{"sahil", "Sahil", "sahil_layout", {66.0f, -150.0f, 150.0f, -84.0f}, {{119.15f, -85.2f, 123.45f, -84.0f}, {66.6f, -95.65f, 149.4f, -84.6f}, {96.2f, -97.9f, 101.8f, -95.4f}, {119.0f, -97.9f, 123.6f, -95.4f}, {67.8f, -121.6f, 148.3f, -97.4f}, {130.95f, -135.0f, 133.05f, -113.0f}, {129.65f, -138.7f, 134.35f, -134.7f}}, false},
+		// Çarşının güneyi: istasyon, kordon, kumsal ve iskele (Tools/Blender/sahil.py). Alan batıda hattı da kapsar: trenle gelirken kurulu olur
+		{"sahil", "Sahil", "sahil_layout", {-70.0f, -150.0f, 150.0f, -80.0f}, {{26.4f, -95.65f, 66.9f, -90.3f}, {28.2f, -90.65f, 43.8f, -87.35f}, {24.3f, -87.45f, 61.7f, -85.5f}, {119.15f, -85.2f, 123.45f, -84.0f}, {66.6f, -95.65f, 149.4f, -84.6f}, {96.2f, -97.9f, 101.8f, -95.4f}, {119.0f, -97.9f, 123.6f, -95.4f}, {67.8f, -121.6f, 148.3f, -97.4f}, {130.95f, -135.0f, 133.05f, -113.0f}, {129.65f, -138.7f, 134.35f, -134.7f}}, false},
 		// Caddeyi çarşıya bağlayan yol (Tools/Blender/baglanti.py); araçla da gidilir
 		{"baglanti", "Bağlantı Yolu", "baglanti_layout", {38.0f, -64.0f, 66.0f, -22.0f}, {{45.6f, -46.0f, 55.7f, -22.0f}, {46.4f, -52.0f, 57.0f, -45.0f}, {48.6f, -56.4f, 62.0f, -50.0f}, {54.0f, -58.1f, 67.4f, -47.8f}}, false},
 	});

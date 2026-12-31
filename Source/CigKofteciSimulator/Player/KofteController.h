@@ -74,6 +74,7 @@ public:
 	bool RideBus(int32 To);                       // duraktan durağa
 	bool OpenCasino(int32 Page);                  // gizli barın masaları: 0 rulet, 1 fare yarışı
 	int32 CasinoPage() const { return CasinoTab; }
+	void Pass(TFunction<void()> Do);              // ekran kararır, Do yapılır, bölge kurulunca aydınlanır
 	bool Passing() const { return PassStep != 0; }
 	float Veil() const { return VeilNow; }
 
@@ -117,7 +118,6 @@ private:
 	void OnZoom(const FInputActionValue& V);
 	void OnEvent(const Kofte::FEvent& E);
 	void Welcome();
-	void Pass(TFunction<void()> Do);
 	void TickPass(float Dt);
 	void TickTalk(float Dt);
 	void Say(const Kofte::FTalkReply& R, Kofte::ETalk What);

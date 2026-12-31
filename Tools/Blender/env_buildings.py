@@ -1379,9 +1379,17 @@ def _():
 
 # ================================================================= 星野台駅 istasyon binası + peron
 @bld("SM_BldStation")
-def _():
-    """Küçük mahalle istasyonu. Köken: istasyon parselinin ortası, asfalt kotu (z=0). Peron üstü 1,10 m."""
-    m = Bld("SM_BldStation", 33)
+def _(): return station("SM_BldStation")
+
+
+@bld("SM_BldStationSahil")
+def _(): return station("SM_BldStationSahil", sahil=True)
+
+
+def station(name, sahil=False):
+    """Küçük mahalle istasyonu. Köken: istasyon parselinin ortası, asfalt kotu (z=0). Peron üstü 1,10 m. sahil: aynı yapı, sahil hattının adıyla."""
+    m = Bld(name, 33)
+    if sahil: from carsi import yazi                     # tabela dokusu yalnızca Hoshinodai içindir: burada harfler geometridir
     W, y0, yp, PH = 15.4, -1.40, 1.75, 1.10; D = yp - y0; cy = (y0 + yp) / 2; H = 3.55
     navy, mint, white, fr = "#2B4A6E", "#5FB8A6", "#F5F1E6", "#5E686E"
     F = m.faces(W, D, 0, 0, cy); S, E, N, Wt = F["S"], F["E"], F["N"], F["W"]
@@ -1415,7 +1423,9 @@ def _():
     # çatı + saatli orta kalkan
     e.gable_roof(m, W, D, H, 27, .75, .55, "x", "#52708A", "seam", "#5E686E", ("M_WoodWarm", "#E6CDA6"), ("M_WoodDark", "#D9BFA0"), ("M_Siding", white), y=cy)
     dw_, dd_ = 5.0, 2.4; gy = y0 - .95; e.gable_roof(m, dw_, dd_, H - .02, 31, .34, .24, "y", "#52708A", "seam", "#5E686E", ("M_WoodWarm", "#E6CDA6"), ("M_WoodDark", "#D9BFA0"), ("M_Siding", white), y=gy + dd_ / 2, vent_=False, gutters=False)
-    G = Face(m, -dw_ / 2, gy, 0); G.box(0, 2.82, dw_, H - .03, -.12, 0, "M_WoodDark", "#D9BFA0", c=.012, skip=""); G.signbox(dw_ / 2, 3.18, 4.62, 4.6 / e.aspect("sign_station") + .01, "sign_station", 0, .06, navy, border=.01); m.lamp("sign", G.p(dw_ / 2, 3.1, 1.0), "#E8F2FF", 6.0, .8)
+    G = Face(m, -dw_ / 2, gy, 0); G.box(0, 2.82, dw_, H - .03, -.12, 0, "M_WoodDark", "#D9BFA0", c=.012, skip=""); hs_ = 4.6 / e.aspect("sign_station") + .01
+    if sahil: G.box(dw_ / 2 - 2.31, 3.18 - hs_ / 2, dw_ / 2 + 2.31, 3.18 + hs_ / 2, 0, .06, "M_MetalPainted", "#2F8FBF", c=.01, skip="b"); yazi(G, "海浜駅", dw_ / 2 - 1.25, 3.18, .46, .064, "#FFFFFF", "ja", True); yazi(G, "Sahil İstasyonu", dw_ / 2 + .75, 3.18, .34, .064, "#FFFFFF", "tr", True, 2.6)
+    else: G.signbox(dw_ / 2, 3.18, 4.62, hs_, "sign_station", 0, .06, navy, border=.01); m.lamp("sign", G.p(dw_ / 2, 3.1, 1.0), "#E8F2FF", 6.0, .8)
     G.disc(dw_ / 2, H + .62, .40, 0, .07, "M_MetalPainted", navy, 20); r_ = sg("clock"); m.push([G.p(dw_ / 2 + .35 * math.cos(math.pi * q / 10), H + .62 + .35 * math.sin(math.pi * q / 10), .075) for q in range(20)], [tuple(range(20))], "M_SignsStreetGlow", uvs=[(r_[0] + (r_[2] - r_[0]) * (.5 + .49 * math.cos(math.pi * q / 10)), r_[1] + (r_[3] - r_[1]) * (.5 + .49 * math.sin(math.pi * q / 10))) for q in range(20)])
     for x in (.12, dw_ - .12): G.box(x - .09, 0, x + .09, 2.82, -.18, 0, "M_WoodDark", "#D9BFA0", c=.012, skip="dt"); G.box(x - .14, 0, x + .14, .30, -.23, .05, "M_StonePaving", "#C9C2B4", c=.012, skip="d")
     # --- peron
@@ -1437,11 +1447,15 @@ def _():
         x = cx0 + 1.2 + q * (cl - 2.4) / 6; m.cyl(.075, zc - PH, (x, yc, PH), "M_MetalPainted", navy, segs=10, base="bottom"); m.cyl(.14, .10, (x, yc, PH), "M_Concrete", "#BDBAB0", segs=10, base="bottom")
         for s in (-1, 1): m.tube([(x, yc, zc - .55), (x, yc + s * 1.15, zc + .22)], .035, "M_MetalPainted", navy, 6)
         if q % 2 == 0: f.striplight(x - cx0 + .6, x - cx0 + 1.9, zc - .02, -.02, .16, "#F6FAFF", lamp=True, power=.6, radius=6.0)
+    def isim(g, v, h_):
+        if not sahil: return g.sign(.95, v, 1.82, h_, .004, "sign_platform", True)
+        g.box(.04, v - h_ / 2, 1.86, v + h_ / 2, 0, .004, "M_PaperGlow", "#FBFBF6", c=0, skip="b"); g.box(.04, v - h_ * .20, 1.86, v - h_ * .08, .004, .007, "M_PaperGlow", "#2F8FBF", c=0, skip="b")
+        yazi(g, "海浜", .95, v + h_ * .20, h_ * .36, .008, "#20303A", "ja"); yazi(g, "Sahil", .95, v - h_ * .34, h_ * .22, .008, "#20303A")
     for x in (-3.8, 12.2, 21.5):                        # istasyon adı levhaları
         h_ = 1.8 / e.aspect("sign_platform")
         for s in (-.82, .82): m.cyl(.03, 2.35, (x + s, 2.02, PH), "M_MetalPainted", fr, segs=6, base="bottom")
         q = Face(m, x - .95, 1.98, 0); q2 = Face(m, x + .95, 2.06, 180)
-        for g in (q, q2): g.box(0, PH + 1.45, 1.9, PH + 1.49 + h_, -.04, 0, "M_MetalPainted", "#D3D8DA", c=.006, skip="b"); g.sign(.95, PH + 1.47 + h_ / 2, 1.82, h_, .004, "sign_platform", True)
+        for g in (q, q2): g.box(0, PH + 1.45, 1.9, PH + 1.49 + h_, -.04, 0, "M_MetalPainted", "#D3D8DA", c=.006, skip="b"); isim(g, PH + 1.47 + h_ / 2, h_)
     g = Face(m, 1.2, 2.55, 0); g.box(0, 3.62, 1.5, 4.04, -.05, .05, "M_MetalPainted", navy, c=.006, skip=""); g.sign(.75, 3.83, 1.44, .40, .054, "st_track", True); Face(m, 2.7, 2.60, 180).sign(.75, 3.83, 1.44, .40, .008, "st_track", True)
     m.sock("SM_StationBench", (-6.4, 2.10, PH), 180); m.sock("SM_StationBench", (6.2, 2.10, PH), 180); m.sock("SM_StationBench", (16.4, 2.10, PH), 180); m.sock("SM_VendingMachineC", (9.4, 2.16, PH), 180); m.sock("SM_TrashBins", (10.9, 2.08, PH), 180)
     # çarpışma

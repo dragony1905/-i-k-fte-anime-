@@ -23,6 +23,9 @@ X0, X1, Y0, Y1 = 66.0, 150.0, -150.0, -84.0
 KY, SY, DY = -96.0, -122.0, -0.25                  # kordonun güney kenarı, kıyı çizgisi, su yüzü
 RAMPA = [(96.0, 102.0), (118.8, 123.8)]            # kordondan kuma inişler
 GECIT = (119.0, 123.6)                             # çarşıdan gelen geçit
+IST = (70.0, -124.65, .15)                         # sahil istasyonu: Hoshinodai istasyonunun yerleşimi bu kadar ötelenir (tren zemini ile peron aynı farkta kalır)
+IST_X = (26.0, 66.0)                               # istasyon meydanı: kordonun batıya uzantısı
+RAY_Y = 41.2 + IST[1]
 SERIT = (-91.6, -89.4)                             # bisiklet yolu
 ADA_X = (74.0, 86.0, 109.0, 128.5, 143.5)          # kordonun önündeki palmiye adaları
 ISKELE = (132.0, -113.0)                           # iskelenin kara ucu; 26 m güneye
@@ -175,6 +178,24 @@ def _(b):
         dik(b, (a, SY), (c, SY), -.75, -.02, "M_Concrete", "#B8AE98")
         ust(b, a, SY, c, SY + .6, -.012, "M_Concrete", "#D9CFB6")
     b.V = [(v[0] - X0, v[1], v[2]) for v in b.V]
+
+
+@sahil("SM_GroundSahilYol", "sahil istasyonunun zemini: kordonun uzantısı, istasyon altlığı, çakıllı ray yatağı ve ray sonu takozu; köken dünyada (66, 0)")
+def _(b):
+    import env_ground as g
+    a, c = IST_X; tas = ("M_StonePaving", "#FFF0D4")
+    g.field(b, g.lin(a, c, 10), g.lin(-95.45, -90.5, 5), lambda x, y: .12, *tas)
+    ust(b, a, KY, c, -95.45, .12, "M_Concrete", "#F1E6CE"); dik(b, (a, KY), (c, KY), -.08, .12, "M_Concrete", "#CFC2A6"); dik(b, (a, -90.5), (a, KY), -.08, .12, "M_Concrete", "#CFC2A6")
+    b.bx((a - 2.2, -90.75, -.06), (c - .02, -84.9, IST[2] + .006), "M_Concrete", "#E7DFCC", skip="d")
+    # ray yatağı: çimden yükselen çakıl sırtı
+    xs = g.lin(-104.0, 64.6, 10); prof = {RAY_Y - 2.9: -.03, RAY_Y - 1.75: IST[2] - .15, RAY_Y + 1.75: IST[2] - .15, RAY_Y + 2.9: -.03}
+    g.field(b, xs, list(prof), lambda x, y: prof[y], "M_Gravel", "#F0EAE0")
+    x = 63.2                                             # ray sonu takozu
+    b.bx((x, RAY_Y - 1.1, 0), (x + 1.0, RAY_Y + 1.1, .55), "M_Concrete", "#D8D3C6"); b.bx((x - .12, RAY_Y - 1.25, .62), (x + .10, RAY_Y + 1.25, 1.02), "M_MetalPainted", "#E2574A")
+    for i in range(4): b.bx((x - .13, RAY_Y - 1.15 + i * .62, .64), (x - .121, RAY_Y - .85 + i * .62, 1.0), "M_MetalPainted", BEYAZ)
+    for y in (RAY_Y - .55, RAY_Y + .55): b.bx((x + .05, y - .09, .5), (x + .8, y + .09, .8), "M_MetalPainted", "#8A2F28")
+    b.V = [(v[0] - X0, v[1], v[2]) for v in b.V]
+    b.collide((c - a, -90.4 - KY, .4), ((a + c) / 2 - X0, (KY - 90.4) / 2, -.08)); b.collide((c - a + 2.2, 5.9, .4), ((a - 2.2 + c) / 2 - X0, -87.8, IST[2] + .006 - .2)); b.collide((168, 7, .3), (-19.7 - X0, RAY_Y, -.17))
 
 
 # ================================================================= büfe ve dondurma arabası
@@ -612,7 +633,7 @@ ZINCIR = [(["crs_gecit_g", "shl_gecit", "shl_r2k", "shl_r2"], False),
           (["shl_s2", "shl_voley", "shl_kiyi_b", "shl_kiyi1", "shl_kiyi2", "shl_kule", "shl_orta", "shl_s3"], False), (["shl_r1", "shl_kale", "shl_kiyi1"], False),
           (["shl_s4", "shl_isk_bas", "shl_isk", "shl_isk_uc"], False)]
 # gezilebilir dikdörtgenler: x0, y0, x1, y1 (su yok)
-WALK = [(119.15, -85.2, 123.45, -84.0), (66.6, -95.65, 149.4, -84.6), (96.2, -97.9, 101.8, -95.4), (119.0, -97.9, 123.6, -95.4), (67.8, -121.6, 148.3, -97.4),
+WALK = [(IST_X[0] + .4, -95.65, 66.9, -90.3), (-41.8 + IST[0], -90.65, -26.2 + IST[0], -87.35), (-45.7 + IST[0], -87.45, -8.3 + IST[0], -85.5), (119.15, -85.2, 123.45, -84.0), (66.6, -95.65, 149.4, -84.6), (96.2, -97.9, 101.8, -95.4), (119.0, -97.9, 123.6, -95.4), (67.8, -121.6, 148.3, -97.4),
         (130.95, -135.0, 133.05, -113.0), (129.65, -138.7, 134.35, -134.7)]
 
 
@@ -639,7 +660,7 @@ def yerlesim():
         for t, p, c, r, pw in LAMPS.get(mesh, ()): light(t, x + p[0] * math.cos(a) - p[1] * math.sin(a), y + p[0] * math.sin(a) + p[1] * math.cos(a), z + p[2], c, r, pw)
     def kumda(mesh, x, y, yaw=0, scale=1.0, dz=0.0, tag=None): add(mesh, x, y, round(kum(y) + dz, 3), yaw, scale, tag)
     R = random.Random(21)
-    add("SM_GroundSahil", X0, 0, 0); add("SM_GroundDeniz", X0, 0, 0)
+    add("SM_GroundSahil", X0, 0, 0); add("SM_GroundDeniz", X0, 0, 0); add("SM_GroundSahilYol", X0, 0, 0)
     # --- kordon
     add("SM_SahilTak", 121.3, -84.45, .12, 0)
     for x in (119.35, 123.25): light("lantern", x, -84.45, 3.5, "#FFD79A", 6.0, .8)
@@ -667,7 +688,25 @@ def yerlesim():
         for i in range(n): add("SM_KordonKorkuluk", a + (c - a) * (i + .5) / n, y, .12, 0, ((c - a) / n / 2.0, 1.0, 1.0))
     for a, c in ((66.4, RAMPA[0][0]), (RAMPA[0][1], RAMPA[1][0]), (RAMPA[1][1], 149.6)): korkuluk(a, c, -95.8)
     for x in (66.3, 149.7):
-        for i in range(6): add("SM_FenceWood", x, -85.0 - i * 1.98, .12, 90)
+        for i in range(6 if x > 100 else 0): add("SM_FenceWood", x, -85.0 - i * 1.98, .12, 90)
+    # --- sahil istasyonu ve hat (batı)
+    def ist(mesh, x, y, z=0.0, yaw=0, scale=1.0): add(mesh, x + IST[0], y + IST[1], z + IST[2], yaw, scale)
+    ist("SM_BldStationSahil", -34.0, 35.65); ist("SM_StationGate", -34.0, 35.2, .12)
+    for x in (-40.4, -27.8, -17.6): ist("SM_StationBench", x, 37.75, 1.1, 180)
+    ist("SM_VendingMachineC", -24.68, 37.671, 1.1, 180); ist("SM_TrashBins", -23.1, 37.73, 1.1, 180)
+    for i in range(27): add("SM_TrackSeg", 60.0 - i * 6.0, RAY_Y, IST[2] - .24, 0)
+    for i in range(7): add("SM_CatenaryPole", 51.0 - i * 22.5, RAY_Y + 2.15, IST[2] - .05, 180)
+    korkuluk(IST_X[0] + .1, 66.4, -95.8)
+    for i in range(3): add("SM_FenceWood", IST_X[0] + .2, -91.4 - i * 1.98, .12, 90)
+    for i in range(9): add("SM_HedgeSeg", 45.4 + i * 1.75, -89.6, IST[2], 0)
+    for x in (31.0, 46.0, 59.0): add("SM_StreetLamp", x, -95.3, .12, 180)
+    for x in (50.0, 56.5): add("SM_BenchPark", x, -90.95, .12, 0)
+    for i, x in enumerate((29.0, 47.5, 53.2, 62.5)): add("SM_Palmiye", x, -94.2, .12, i * 97, (1.0, .92, 1.08)[i % 3])
+    add("SM_PlanterBoxA", 40.5, -91.0, .12, 0); add("SM_BikeCity", 30.4, -91.3, .12, 8)
+    for i, x in enumerate((22.0, -8.0, -38.0, -68.0)): add(("SM_BackdropA", "SM_BackdropC", "SM_BackdropB")[i % 3], x, -70.5 - (i % 2), 0, 180, 1.0, "arka")
+    for i in range(12):                                  # hattın iki yanında çamlar: denize bakan pencere aralık aralık açılır
+        add("SM_SahilCami", 17.0 - i * 9.0 - (i % 3), -99.5 - (i * 5 % 13), -.02, i * 75, 1.0 + .06 * (i % 4))
+        if i % 2: add("SM_ShrubA" if i % 4 == 1 else "SM_ShrubB", 14.0 - i * 9.0, -88.5 - i % 3, -.02, i * 50)
     # --- kumsal
     for i, (x, y) in enumerate(SEMSIYE):
         kumda(("SM_SemsiyeA", "SM_SemsiyeB", "SM_SemsiyeC")[i % 3], x, y, i * 23)
@@ -706,6 +745,7 @@ def yerlesim():
         if "Backdrop" in n or "Ground" in n: return out
         s_ = i["scale"] if isinstance(i["scale"], (list, tuple)) else (i["scale"],) * 3
         cols = COL.get(n)
+        if cols is None and n.startswith("SM_Bld"): cols = [(c["at"], c["size"], c["yaw"]) for c in mani(n)["collision_boxes"]]
         if cols is None:
             d = mani(n)["dimensions_m"]
             w = .24 if n == "SM_StreetLamp" else .45 if n.startswith("SM_Tree") else 0
@@ -754,6 +794,7 @@ def yerlesim():
     for i, (na, a, ca) in enumerate(BX):
         for nb, b, cb in BX[i + 1:]:
             if na == nb or na >= len(INST) and nb >= len(INST) or a.startswith(SIRA) and b.startswith(SIRA) or math.hypot(ca[0] - cb[0], ca[1] - cb[1]) > 16: continue
+            if "SM_BldStationSahil" in (a, b) and {a, b} & {"SM_StationGate", "SM_VendingMachineC", "SM_TrashBins", "SM_StationBench"}: continue   # istasyonun kendi eşyası
             if "SM_Iskele" in (a, b) and {a, b} & {"SM_IskeleFeneri", "SM_BenchPark"}: continue
             if min(ca[6], cb[6]) - max(ca[5], cb[5]) <= .05: continue
             if keser(kose(ca), kose(cb)): bad.add(f"çakışma: {a} ({ca[0]:.1f}, {ca[1]:.1f}) / {b} ({cb[0]:.1f}, {cb[1]:.1f})")

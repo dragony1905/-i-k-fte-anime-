@@ -131,9 +131,9 @@ void AKofteCrowd::AfterStep()
 		else
 		{
 			static const FVec2 Stops[5] = {{-1.9f, 1.4f}, {-1.9f, 3.0f}, {0.6f, 2.9f}, {2.7f, 1.6f}, {0.2f, 1.0f}};
-			const double Leg = Minutes / 9.0;
-			const int32 A = static_cast<int32>(Leg) % 5, B = (A + 1) % 5;
-			const float F = FMath::SmoothStep(0.72f, 1.0f, static_cast<float>(FMath::Frac(Leg)));
+			const double Round = Minutes / 9.0;
+			const int32 A = static_cast<int32>(Round) % 5, B = (A + 1) % 5;
+			const float F = FMath::SmoothStep(0.72f, 1.0f, static_cast<float>(FMath::Frac(Round)));
 			P = Stops[A] + (Stops[B] - Stops[A]) * F;
 			const FVec2 D = Stops[B] - Stops[A];
 			Yaw = FMath::RadiansToDegrees(FMath::Atan2(D.X, -D.Y));
