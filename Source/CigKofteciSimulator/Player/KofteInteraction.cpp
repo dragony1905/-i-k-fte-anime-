@@ -8,6 +8,7 @@
 #include "World/KoftePlayground.h"
 #include "World/KofteBuskers.h"
 #include "World/KofteCasino.h"
+#include "World/KofteFootball.h"
 #include "World/KofteInterior.h"
 #include "World/KofteParticles.h"
 #include "World/KofteShop.h"
@@ -192,6 +193,12 @@ void UKofteInteraction::Scan()
 			else if (I.Mesh == "SM_OfferBox") Add(EKofteUse::Shrine, 0, At, 150.0, 0.7, INVTEXT("Dua et"), INVTEXT("Küçük tapınak"), "tapinak");
 		}
 	}
+	if (const AKofteFootball* Pitch = AKofteFootball::Get(this))
+	{
+		FVector BallAt;
+		if (Pitch->Aiming()) Add(EKofteUse::Kick, 0, Me, 100.0, 1.4, INVTEXT("Vur!"), INVTEXT("Az güç yerden, çok güç üstten gider"), "yukari");
+		else if (Pitch->BallNear(Me, BallAt)) Add(EKofteUse::KickAim, 0, BallAt, 180.0, 0.9, INVTEXT("Şut çek"), Pitch->Scored() > 0 ? FText::Format(INVTEXT("Toplam {0} gol"), KofteUE::Num(Pitch->Scored())) : INVTEXT("Koşarak da sürebilirsin"), "yukari");
+	}
 	if (Yard)
 	{
 		FVector BallAt;
@@ -347,7 +354,7 @@ void UKofteInteraction::Perform(const FKofteTarget& T)
 	UKofteAudio* Audio = UKofteAudio::Get(this);
 	if (!Hero || !Game) return;
 	FGameSim& S = Game->Sim();
-	if (T.Use != EKofteUse::Aim && T.Use != EKofteUse::Shoot && T.Use != EKofteUse::DropBall && T.Use != EKofteUse::GetOff && T.Use != EKofteUse::Swing && T.Use != EKofteUse::Slide) Hero->LookAtPoint(T.At + FVector(0, 0, T.Use == EKofteUse::Cat ? 0 : 60), 2.0f);
+	if (T.Use != EKofteUse::Aim && T.Use != EKofteUse::KickAim && T.Use != EKofteUse::Kick && T.Use != EKofteUse::Shoot && T.Use != EKofteUse::DropBall && T.Use != EKofteUse::GetOff && T.Use != EKofteUse::Swing && T.Use != EKofteUse::Slide) Hero->LookAtPoint(T.At + FVector(0, 0, T.Use == EKofteUse::Cat ? 0 : 60), 2.0f);
 	switch (T.Use)
 	{
 	case EKofteUse::Greet: if (S.Greet(T.Id) == ECommand::Ok) { Hero->Gesture("Wave"); Hero->Emote(EKofteFace::Smile, 2.5f); Hero->Speak(1.0f); } break;
@@ -451,6 +458,8 @@ void UKofteInteraction::Perform(const FKofteTarget& T)
 		PC->Notify(INVTEXT("Buz gibi! Ağzının suyunu sil"), "damla");
 		break;
 	case EKofteUse::TakeBall: if (AKoftePlayground* Yard = AKoftePlayground::Get(this); Yard && Yard->TakeBall(Hero)) Hero->Emote(EKofteFace::Smile, 2.0f); break;
+	case EKofteUse::KickAim: if (AKofteFootball* Pitch = AKofteFootball::Get(this)) Pitch->StartAim(); break;
+	case EKofteUse::Kick: if (AKofteFootball* Pitch = AKofteFootball::Get(this)) Pitch->Kick(Hero); break;
 	case EKofteUse::Aim: if (AKoftePlayground* Yard = AKoftePlayground::Get(this)) Yard->StartAim(); break;
 	case EKofteUse::Shoot: if (AKoftePlayground* Yard = AKoftePlayground::Get(this)) Yard->Release(); break;
 	case EKofteUse::DropBall: if (AKoftePlayground* Yard = AKoftePlayground::Get(this)) Yard->DropBall(); break;

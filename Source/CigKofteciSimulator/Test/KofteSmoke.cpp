@@ -16,6 +16,7 @@
 #include "World/KofteDistrict.h"
 #include "World/KofteBuskers.h"
 #include "World/KofteCasino.h"
+#include "World/KofteFootball.h"
 #include "World/KofteInterior.h"
 #include "World/KofteParticles.h"
 #include "Audio/KofteAudio.h"
@@ -1196,6 +1197,7 @@ bool AKofteSmoke::RunCity()
 		return true;
 	}
 	AKofteInterior* Cellar = AKofteInterior::Get(this);
+	AKofteFootball* Pitch = AKofteFootball::Get(this);
 	AKofteCasino* Play = AKofteCasino::Get(this);
 	if (City == 13) // gizli kapı: akşam duvarın dibinden tuşla girilir
 	{
@@ -1273,7 +1275,48 @@ bool AKofteSmoke::RunCity()
 		Go();
 		return true;
 	}
-	if (City == 16) { S.Clock.Minute = 11.0 * 60.0; CityAge = 0; City = 17; return true; }
+	if (City == 16) // futbol: top sürülür, güç göstergesiyle köşeye vurulur
+	{
+		if (CityAge == 1) { S.Clock.Minute = 11.0 * 60.0; Put({209.0f, -36.0f}, 0.0f); RideSeen = TEXT(""); RideTop = 0.0f; RideOff = 0.0; bRideShot = false; return true; }
+		if ((!Pitch || !Pitch->IsReady() || !Pitch->HasKeeper()) && Age < 40.0) return true;
+		if (!Pitch || !Pitch->IsReady()) { Check(TEXT("futbol"), false, TEXT("saha kurulmadi")); City = 17; CityAge = 0; return true; }
+		if (CityAge < 8) { Put({209.0f, -36.0f}, 0.0f); return true; }
+		if (RideTop == 0.0f) // sürme: topun üstüne yürünür
+		{
+			if (CityAge == 8) Press(EKeys::W, true);
+			if (Age < 4.0) return true;
+			Press(EKeys::W, false);
+			const FVec2 B = Pitch->BallAt(), H = KofteUE::FromUE(Hero->GetActorLocation());
+			RideTop = B.X > 212.0f && B.X > H.X - 0.3f ? 1.0f : -1.0f;
+			RideSeen = FString::Printf(TEXT("top %.1f, oyuncu %.1f; "), B.X, H.X);
+			return true;
+		}
+		if (Pitch->Scored() < 1 && Age < 70.0)
+		{
+			FVector BallAt;
+			if (Pitch->Aiming())
+			{
+				if (Pitch->Power() > 0.50f && Pitch->Power() < 0.62f) { TapFor(Offered(EKofteUse::Kick)); ++RideOff; }
+			}
+			else if (CityAge % 24 == 0 && Pitch->BallNear(Hero->GetActorLocation(), BallAt) && Offered(EKofteUse::KickAim) >= 0 && Offered(EKofteUse::KickAim) < 2)
+			{
+				// oyuncu topun arkasına geçer, uzaktaki kalenin köşesine bakar
+				const FVec2 B = Pitch->BallAt();
+				const FGoal& G = (Pitch->Nets()[0].At - B).Len() > (Pitch->Nets()[1].At - B).Len() ? Pitch->Nets()[0] : Pitch->Nets()[1];
+				const FVec2 Way = G.At + FVec2(0.0f, static_cast<int32>(RideOff) % 2 ? 1.2f : -1.2f) - B;
+				PC->SetControlRotation(FRotator(-6, FMath::RadiansToDegrees(FMath::Atan2(-Way.Y, Way.X)), 0));
+				TapFor(Offered(EKofteUse::KickAim));
+			}
+			else if (CityAge % 90 == 0) { const FVec2 B = Pitch->BallAt(); Put(B + FVec2(-0.8f, 0.0f), 0.0f); }
+			if (!bRideShot && RideOff > 0.0 && !Pitch->Aiming()) { bRideShot = true; const FVector P = Hero->GetActorLocation(); ShootFrom(P + FVector(-330, 200, 90), P + FVector(260, -20, -20), 66.0f, TEXT("futbol")); Wait = 5; }
+			else if (bRideShot && CityAge % 10 == 0) PC->SetViewTarget(Hero);
+			return true;
+		}
+		PC->SetViewTarget(Hero);
+		Check(TEXT("futbol"), Pitch->Scored() > 0 && RideTop > 0.0f, RideSeen + FString::Printf(TEXT("%.0f vurus, %d gol, %d kurtaris, %.0f sn"), RideOff, Pitch->Scored(), Pitch->Saved(), Age));
+		Go();
+		return true;
+	}
 	// görüntüler
 	static const FShot Views[] = {
 		{TEXT("carsi"), 10.5f, 0.3f, 0.0f, {107.0f, -20.5f, 2.2f}, {106.0f, -50.0f, 2.0f}, 72.0f}, {TEXT("carsi_kose"), 13.0f, 0.3f, 0.0f, {117.0f, -55.5f, 2.2f}, {101.0f, -38.0f, 2.6f}, 74.0f}, {TEXT("okul"), 10.0f, 0.3f, 0.0f, {164.0f, -56.5f, 2.2f}, {174.0f, -36.0f, 4.0f}, 74.0f},
@@ -1284,6 +1327,7 @@ bool AKofteSmoke::RunCity()
 		{TEXT("cami_meydandan"), 10.5f, 0.3f, 0.0f, {108.0f, 13.5f, 1.9f}, {72.0f, 19.0f, 9.5f}, 66.0f}, {TEXT("cami_caddeden"), 15.5f, 0.3f, 0.0f, {22.0f, -1.6f, 1.8f}, {76.0f, 12.0f, 8.5f}, 48.0f},
 		{TEXT("cami_avlu"), 14.0f, 0.3f, 0.0f, {88.6f, 13.3f, 1.8f}, {74.0f, 21.0f, 5.2f}, 82.0f}, {TEXT("meydan"), 16.2f, 0.3f, 0.0f, {94.2f, -12.5f, 5.2f}, {110.0f, 6.0f, 0.8f}, 74.0f},
 		{TEXT("cami_gece"), 21.0f, 0.2f, 0.0f, {106.0f, 10.0f, 1.9f}, {72.0f, 19.0f, 9.5f}, 66.0f}, {TEXT("meydan_kusbakisi"), 14.0f, 0.3f, 0.0f, {132.0f, -34.0f, 34.0f}, {74.0f, 12.0f, 4.0f}, 52.0f}};
+	if (CityAge == 1) { Hero->SetActorHiddenInGame(false); S.Clock.Minute = 11.0 * 60.0; }
 	const int32 K = (CityAge - 1) / 2;
 	if (K >= (bBrief ? 3 : static_cast<int32>(UE_ARRAY_COUNT(Views)))) { Sky->Unfreeze(); City = CityDone; return false; }
 	const FShot& X = Views[K];

@@ -12,6 +12,7 @@
 #include "World/KoftePlayground.h"
 #include "World/KofteBuskers.h"
 #include "World/KofteCasino.h"
+#include "World/KofteFootball.h"
 #include "World/KofteInterior.h"
 #include "World/KofteParticles.h"
 #include "World/KofteShop.h"
@@ -51,6 +52,7 @@ void AKofteGameMode::StartPlay()
 	W->SpawnActor<AKofteInterior>();
 	W->SpawnActor<AKofteCasino>();
 	W->SpawnActor<AKofteBuskers>();
+	W->SpawnActor<AKofteFootball>();
 	W->SpawnActor<AKofteContact>();
 	W->SpawnActor<AKofteParticles>();
 	if (UKofteGameSubsystem* G = UKofteGameSubsystem::Get(this)) G->OnEvent.AddUObject(this, &AKofteGameMode::Forward);

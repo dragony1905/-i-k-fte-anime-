@@ -1010,6 +1010,22 @@
    }
   },
   {
+   "name": "Kick",
+   "file": "RawAssets/Animations/A_Kick.fbx",
+   "frames": 30,
+   "fps": 30,
+   "duration_s": 1.0,
+   "loop": false,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "futbol vuruşu: sol ayak basar, sağ bacak geriden savrulur; ayak topa 8. karede değer, kollar dengeler",
+   "start_pose": "Idle",
+   "check": {
+    "sole_min_mm": -0.0,
+    "slip_mm_per_frame": 3.05
+   }
+  },
+  {
    "name": "Cat_Idle",
    "file": "RawAssets/Animations/A_Cat_Idle.fbx",
    "frames": 120,

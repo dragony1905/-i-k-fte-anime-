@@ -1,0 +1,18 @@
+{
+ "name": "A_Kick",
+ "category": "Animations",
+ "type": "animation",
+ "fbx": "RawAssets/Animations/A_Kick.fbx",
+ "clip": "Kick",
+ "frames": 30,
+ "fps": 30,
+ "loop": false,
+ "root_speed_m_s": 0.0,
+ "bones": 57,
+ "triangles": 0,
+ "materials": [],
+ "skeleton": "SK_Player",
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "Tools/Blender/char_export_anims.py (char_anim.py, char_clips.py)",
+ "note": "futbol vuruşu: sol ayak basar, sağ bacak geriden savrulur; ayak topa 8. karede değer, kollar dengeler"
+}

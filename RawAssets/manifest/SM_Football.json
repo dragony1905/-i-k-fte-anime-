@@ -1,0 +1,20 @@
+{
+ "name": "SM_Football",
+ "category": "Okul",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Okul/SM_Football.fbx",
+ "glb": "RawAssets/Meshes/Okul/SM_Football.glb",
+ "triangles": 2160,
+ "dimensions_m": [
+  0.22,
+  0.22,
+  0.22
+ ],
+ "materials": [
+  "M_Plastic"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "futbol topu, çapı 22 cm; köken ortası: beyaz deri, on iki koyu beşgen"
+}

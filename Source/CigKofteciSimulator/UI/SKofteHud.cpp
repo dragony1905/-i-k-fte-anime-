@@ -1,4 +1,5 @@
 #include "UI/SKofteHud.h"
+#include "World/KofteFootball.h"
 #include "World/KoftePlayground.h"
 #include "Core/KofteGameSubsystem.h"
 #include "People/KofteCrowd.h"
@@ -270,12 +271,25 @@ TSharedRef<SWidget> SKofteHud::Bottom()
 					]
 					+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 9, 0, 0)
 					[
-						// basketbol: şut gücü
-						SNew(SBox).Visibility_Lambda([this]() { const AKoftePlayground* Yard = PC.IsValid() ? AKoftePlayground::Get(PC.Get()) : nullptr; return Yard && Yard->Aiming() ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+						// basketbol ve futbol: şut gücü; futbolda işaretli yer yok, güç yüksekliği de belirler
+						SNew(SOverlay)
+						+ SOverlay::Slot()
 						[
-							Ui::Panel(SNew(SKofteBar).Width(240).Height(14).bNeedle(true).ZoneMin(FBall::Sweet - 0.05f).ZoneMax(FBall::Sweet + 0.05f)
-								.Color_Lambda([]() { return Ui::Colors().Accent; })
-								.Value_Lambda([this]() { const AKoftePlayground* Yard = PC.IsValid() ? AKoftePlayground::Get(PC.Get()) : nullptr; return Yard ? Yard->Power() : 0.0f; }), FMargin(12, 9), 14)
+							SNew(SBox).Visibility_Lambda([this]() { const AKoftePlayground* Yard = PC.IsValid() ? AKoftePlayground::Get(PC.Get()) : nullptr; return Yard && Yard->Aiming() ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+							[
+								Ui::Panel(SNew(SKofteBar).Width(240).Height(14).bNeedle(true).ZoneMin(FBall::Sweet - 0.05f).ZoneMax(FBall::Sweet + 0.05f)
+									.Color_Lambda([]() { return Ui::Colors().Accent; })
+									.Value_Lambda([this]() { const AKoftePlayground* Yard = PC.IsValid() ? AKoftePlayground::Get(PC.Get()) : nullptr; return Yard ? Yard->Power() : 0.0f; }), FMargin(12, 9), 14)
+							]
+						]
+						+ SOverlay::Slot()
+						[
+							SNew(SBox).Visibility_Lambda([this]() { const AKofteFootball* Pitch = PC.IsValid() ? AKofteFootball::Get(PC.Get()) : nullptr; return Pitch && Pitch->Aiming() ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+							[
+								Ui::Panel(SNew(SKofteBar).Width(240).Height(14).bNeedle(true).ZoneMin(0.45f).ZoneMax(0.72f)
+									.Color_Lambda([]() { return Ui::Colors().Accent; })
+									.Value_Lambda([this]() { const AKofteFootball* Pitch = PC.IsValid() ? AKofteFootball::Get(PC.Get()) : nullptr; return Pitch ? Pitch->Power() : 0.0f; }), FMargin(12, 9), 14)
+							]
 						]
 					]
 				]

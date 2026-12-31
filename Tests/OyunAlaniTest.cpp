@@ -139,3 +139,48 @@ TEST(oyunalani, top_durur)
 	CHECK(Bounces >= 3);
 	CHECK(T < 12.0f);
 }
+
+namespace
+{
+const std::vector<FGoal> Pitch = {{FVec2(197, -36), FVec2(1, 0)}, {FVec2(225, -36), FVec2(-1, 0)}};
+EKickEvent Fire(FVec2 From, FVec2 To, float Power, bool bKeeper, float Dt = 1.0f / 60.0f)
+{
+	FKickBall B;
+	FKeeper K;
+	B.Pos = {From.X, From.Y, FKickBall::Radius};
+	B.Kick(To - From, Power);
+	EKickEvent Top = EKickEvent::None;
+	for (float T = 0; T < 6.0f; T += Dt)
+	{
+		if (bKeeper) K.Step(Dt, B, Pitch[1]);
+		const EKickEvent E = B.Step(Dt, Pitch, {194, -46.8f}, {228, -24.2f}, 0.0f, bKeeper ? 1 : -1, K.At);
+		if (static_cast<int>(E) > static_cast<int>(Top)) Top = E;
+		if (!(B.Pos.X > 193.5f && B.Pos.X < 228.5f && B.Pos.Y > -47.5f && B.Pos.Y < -23.5f && B.Pos.Z > 0.0f)) return EKickEvent::None;
+	}
+	return Top;
+}
+}
+
+TEST(oyunalani, futbol_gol_direk_aut)
+{
+	CHECK(Fire({216, -36}, {225, -36}, 0.5f, false) == EKickEvent::Goal);
+	CHECK(Fire({216, -36}, {225, -34.45f}, 0.5f, false) == EKickEvent::Post);
+	CHECK(Fire({216, -36}, {225, -32.0f}, 0.5f, false) != EKickEvent::Goal);
+	CHECK(Fire({205, -36}, {197, -36.8f}, 0.5f, false) == EKickEvent::Goal); // öteki kale
+	CHECK(Fire({216, -36}, {225, -36}, 1.0f, false) != EKickEvent::Goal);     // tam güç üstten aşar
+	CHECK(Fire({216, -36}, {225, -36}, 0.5f, true) == EKickEvent::Save);      // ortaya vurulan kurtarılır
+	int Goals = 0, Saves = 0;
+	for (int I = 0; I < 40; ++I) { const EKickEvent E = Fire({214.0f, -38.0f + 0.1f * static_cast<float>(I)}, {225, -37.3f + 0.065f * static_cast<float>(I)}, 0.55f, true); Goals += E == EKickEvent::Goal; Saves += E == EKickEvent::Save; }
+	std::printf("   kaleciye karşı 40 şut: %d gol, %d kurtarış\n", Goals, Saves);
+	CHECK(Goals >= 8 && Saves >= 8);                                            // köşeler gol, orta kurtarış
+	for (const float Dt : {1.0f / 20.0f, 1.0f / 144.0f}) CHECK(Fire({216, -36}, {225, -35.2f}, 0.5f, false, Dt) == EKickEvent::Goal);
+}
+
+TEST(oyunalani, futbol_top_surme)
+{
+	FKickBall B;
+	B.Pos = {205, -36, FKickBall::Radius};
+	FVec2 Me(204, -36);
+	for (int I = 0; I < 300; ++I) { Me.X += 3.6f / 60.0f; B.Push(Me, {3.6f, 0}, 1.0f / 60.0f); B.Step(1.0f / 60.0f, Pitch, {194, -46.8f}, {228, -24.2f}, 0.0f); }
+	CHECK(B.Pos.X > Me.X && B.Pos.X - Me.X < 2.2f && std::fabs(B.Pos.Y + 36.0f) < 0.2f); // top önünde kalır
+}

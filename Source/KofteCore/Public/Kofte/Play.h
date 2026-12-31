@@ -62,6 +62,30 @@ struct KOFTECORE_API FBall
 	static int32_t Points(FVec2 From, const FHoop& H) { return (From - H.At).Len() > 5.8f ? 3 : 2; }
 };
 
+// Mini futbol: kaleler, yerde yuvarlanan top ve çizgide gidip gelen kaleci
+struct FGoal { static constexpr float Half = 1.5f, High = 2.0f, Deep = 0.85f; FVec2 At, Face; }; // Face: sahaya bakan yön
+enum class EKickEvent : uint8_t { None, Bounce, Post, Save, Goal };
+
+struct KOFTECORE_API FKickBall
+{
+	static constexpr float Radius = 0.11f;
+	FVec3 Pos, Vel;
+	int32_t InNet = -1;                                   // gol olduktan sonra içinde kaldığı kale
+
+	// KeeperIn: kalecinin durduğu kale (-1 yok); KeeperAt: kale ortasından sağa sola kayması (m)
+	EKickEvent Step(float Dt, const std::vector<FGoal>& Goals, FVec2 Low, FVec2 High, float Floor, int32_t KeeperIn = -1, float KeeperAt = 0.0f);
+	void Kick(FVec2 Way, float Power);                    // Power 0..1: yerden pas ... üstten aşan sert vuruş
+	void Push(FVec2 Runner, FVec2 RunnerVel, float Dt);   // ayağa değen top oyuncunun önünde gider (sürme)
+	bool IsStill(float Floor) const { return Vel.Len() < 0.12f && Pos.Z < Floor + Radius + 0.02f; }
+};
+
+struct KOFTECORE_API FKeeper
+{
+	static constexpr float Reach = 0.36f, Speed = 1.9f, React = 0.36f, Jump = 1.95f;
+	float At = 0.0f, Saw = 0.0f;                          // Saw: şutu fark edeli geçen süre
+	void Step(float Dt, const FKickBall& Ball, const FGoal& G);
+};
+
 // Parktaki ördek: havuzun içinde kendi halinde yüzer
 struct KOFTECORE_API FDuck
 {
