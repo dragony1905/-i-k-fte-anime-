@@ -40,6 +40,13 @@ private:
 	bool Click(AKofteKitchen::ESpot Kind, Kofte::EIngredient What);
 	int32 TapAge = 0;
 	double StockBefore = 0.0;
+	bool RunTea();                      // canlı tabelalar ve çay içme; sürüyorsa true
+	int32 TeaAge = 0, SignOpen = 0, SignLate = 0;
+	double TeaBegan = 0.0;
+	int64 TeaPrice[2] = {};
+	float TeaNear = 1000.0f, TeaStock = 0.0f;
+	bool bTeaShot = false;
+	FString TeaSeen;
 	bool RunMove();                     // depar, konuşarak yürüme, banka oturma; sürüyorsa true
 	void Press(const FKey& Key, bool bDown);
 	void ShootFrom(const FVector& From, const FVector& At, float Fov, const TCHAR* Name);

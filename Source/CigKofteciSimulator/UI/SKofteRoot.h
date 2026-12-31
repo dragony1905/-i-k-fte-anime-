@@ -23,6 +23,7 @@ private:
 	TWeakObjectPtr<AKofteController> PC;
 	TSharedPtr<SVerticalBox> Toasts;
 	uint32 ToastHash = 0;
+	float ToastTop = 118.0f;
 	float Scale = 1.0f;
 };
 

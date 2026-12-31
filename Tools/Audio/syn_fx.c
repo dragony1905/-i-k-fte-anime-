@@ -247,6 +247,14 @@ SND(fx_eat) {
     for (int k = 0; k < 3; k++) { double t = T[(v - 1) & 1][k] + rng_r(g, -.01, .01), a = pow(.80, k); squish(b, t, .13, 420, 850, 520, 1.6, .5, .26 * a, 5, g); crackle(b, t, .10, 380 - 90 * k, 900, 4200, 1.6, .24 * a, 0, g, .6); burst(b, t + .02, .008, .022, LP, 420, .8, .26 * a, 0, g); }
     bus_filter(b, LP, 4300, .7, 0); room(b, .26, .16, .10);
 }
+SND(fx_sip) {   /* sıcak çaydan höpürtülü yudum, yutkunma, memnun nefes */
+    (void)v; Svf s = { 0 }, h = { 0 }; double a = 0, ta = 0; int n = (int)(.46 * SR);
+    for (int i = 0; i < n; i++) { double x = (double)i / n; if (i % 520 == 0) ta = rng_w(g); a += (ta - a) * .012; double e = smooth(0, .18, x) * smooth(1, .80, x) * (1 + .75 * a), nz = rng_w(g); svf(&s, nz, 1250 + 1500 * x, 3.2); svf(&h, nz, 4200, .8); double y = (s.bp * .62 + h.bp * .20) * e * .42; bus_add(b, i, y, y); }
+    double t = .03; while ((t += rng_e(g, 70)) < .44) bubble(b, t, rng_r(g, 1.3, 2.8), rng_r(g, .02, .07), .10, 0, g);
+    thump(b, .62, 240, 130, .010, .045, .30, 0); burst(b, .625, .004, .016, LP, 700, .8, .16, 0, g);
+    Svf q = { 0 }; int o = (int)(.80 * SR), m = (int)(.42 * SR); for (int i = 0; i < m; i++) { double x = (double)i / m; svf(&q, rng_w(g), 1500 - 500 * x, .9); double y = q.bp * smooth(0, .15, x) * smooth(1, .25, x) * .10; bus_add(b, o + i, y, y); }
+    room(b, .26, .16, .10);
+}
 SND(fx_cat_purr) {   /* 25 Hz gırtlak darbeleri; nefes alıp verme ile şiddeti değişir (iki tam nefes) */
     (void)v; int N = 80; double T = (double)b->n / SR;
     for (int k = 0; k < N; k++) { double t = (k + rng_r(g, -.10, .10)) * T / N, br = fmod(t / T * 2, 1), a = br < .52 ? .60 + .40 * sin(PI * br / .52) : .34 + .36 * sin(PI * (br - .52) / .48); double fc = br < .52 ? 1 : 1.22; thump(b, t, 92 * fc, 62 * fc, .008, .055, .42 * a, 0); burst(b, t + .002, .003, .0085, BP, 310 * fc, .9, .42 * a, 0, g); burst(b, t + .003, .002, .005, BP, 1150 * fc, .8, .060 * a, 0, g); }

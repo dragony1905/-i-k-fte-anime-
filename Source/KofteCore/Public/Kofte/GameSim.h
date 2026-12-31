@@ -183,6 +183,7 @@ public:
 	EBetResult StartMice();
 	EBetResult NextMice();
 	FTipReply TipMusician(int32_t Who, FYen Yen);
+	ECommand DrinkTea();                                         // tepsideki çayı oyuncu içer: yarım saat eli çabuk tutar
 	ECommand BuySnack();                                         // meydandaki simitçi: bir saat eli çabuk tutar
 
 	// --- oyuncunun evi (Home.cpp). Yerleştirme: Home.Check / Home.Place / Home.Store

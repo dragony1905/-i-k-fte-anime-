@@ -1,4 +1,5 @@
 #include "Kofte/GameSim.h"
+#include <algorithm>
 
 namespace Kofte
 {
@@ -570,6 +571,15 @@ ECommand FGameSim::Buy(EGood G)
 	const int32_t C = Clerk(W.Store);
 	FTalkReply None;
 	if (C >= 0) AddLove(C, 0.8f, None); // düzenli müşteriyi çalışan da tanır
+	return ECommand::Ok;
+}
+
+ECommand FGameSim::DrinkTea()
+{
+	const auto Cup = std::find_if(Tray.begin(), Tray.end(), [](const FPreparedItem& I) { return I.Kind == EItemKind::Drink && I.Drink == EProduct::Tea; });
+	if (Cup == Tray.end()) return ECommand::Invalid;
+	Tray.erase(Cup); // stoktan ve hesaptan bardak doldurulurken düşmüştü
+	Life.FedUntil = std::min(std::max(Life.FedUntil, TotalMinutes()) + 30.0, std::max(Life.FedUntil, TotalMinutes() + 360.0));
 	return ECommand::Ok;
 }
 

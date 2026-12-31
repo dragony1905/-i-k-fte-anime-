@@ -498,6 +498,15 @@
    "channels": 1
   },
   {
+   "name": "S_Sip",
+   "file": "RawAssets/Audio/S_Sip.wav",
+   "loop": false,
+   "category": "character",
+   "gain": 0.45,
+   "duration": 1.212,
+   "channels": 1
+  },
+  {
    "name": "S_Eat1",
    "file": "RawAssets/Audio/S_Eat1.wav",
    "loop": false,

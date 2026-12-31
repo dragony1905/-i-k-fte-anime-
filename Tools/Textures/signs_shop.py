@@ -448,6 +448,9 @@ def chalk(im, seed, k=.24):
     return Image.fromarray(np.clip(a + dust * np.array([1, .97, .92]), 0, 255).astype(np.uint8))
 
 
+PRICE_W = 112  # "¥1,080" kadar yer
+
+
 def menu_panel(title_tr, title_ja, rows, art, seed, w=680, h=420):
     p = Pen(w, h, "#2B2723")
     c = p.c
@@ -462,7 +465,7 @@ def menu_panel(title_tr, title_ja, rows, art, seed, w=680, h=420):
     dense = len(rows) > 4  # sık panelde Japonca ad aynı satırda
     y = 98 + (h - 98 - 30) / (len(rows) * 2) + (10 if dense else 3)
     step = (h - 98 - 34) / len(rows)
-    for i, (tr, ja, price, hot, xr) in enumerate(rows):
+    for i, (tr, ja, hot, xr) in enumerate(rows):
         yy = y + step * i
         x0, wn, _ = p.text(tr, 46, yy + 2, 36, SANS, CREAM, maxw=xr - 160)
         lead = 46 + wn + 14 + hot * 27
@@ -473,10 +476,9 @@ def menu_panel(title_tr, title_ja, rows, art, seed, w=680, h=420):
             lead = 204 + wj + 12
         else:
             p.text(ja, 47, yy + 28, 22, JP, TURQ_L)
-        p.font(SERIFB, 37); pw = p.width("¥" + format(price, ",d"))
-        if xr - pw - 14 - lead > 12:
-            c.new_path(); c.move_to(lead, yy - 2); c.line_to(xr - pw - 14, yy - 2); p.stroke(CREAM_D, 2.4, .6, dash=[.1, 8])
-        p.text("¥" + format(price, ",d"), xr, yy + 4, 37, SERIFB, GOLD_L, "r")
+        # fiyat burada basılmaz: oyun, ekonomideki gerçek fiyatı üstüne yazar (World/KofteBoards.cpp); yeri xr'de biter
+        if xr - PRICE_W - lead > 12:
+            c.new_path(); c.move_to(lead, yy - 2); c.line_to(xr - PRICE_W, yy - 2); p.stroke(CREAM_D, 2.4, .6, dash=[.1, 8])
     return chalk(p.img(), seed)
 
 
@@ -486,7 +488,7 @@ def _():
         wrap_art(p, 572, 268, 236, -56, line="#1A1512", lw=3)
         p.text("人気", 494, 88, 25, JPX, RED_L, "c"); p.text("No.1", 494, 110, 19, SANS, RED_L, "c")
         p.circ(494, 92, 35); p.stroke(RED_L, 2.6); p.circ(494, 92, 31); p.stroke(RED_L, 1)
-    return menu_panel("DÜRÜM", "ドゥルム", [("Çiğ Köfte Dürüm", "チーキョフテ・ドゥルム", 780, 0, 456), ("Acılı Dürüm", "激辛ドゥルム", 780, 3, 456), ("Mega Dürüm", "メガ・ドゥルム", 1080, 0, 456)], art, 11)
+    return menu_panel("DÜRÜM", "ドゥルム", [("Çiğ Köfte Dürüm", "チーキョフテ・ドゥルム", 0, 456), ("Acılı Dürüm", "激辛ドゥルム", 3, 456), ("Mega Dürüm", "メガ・ドゥルム", 0, 456)], art, 11)
 
 
 @region("menu_b", 680, 420)
@@ -524,7 +526,6 @@ def _():
     p.text("Porsiyon Tabak", 46, 158, 37, SANS, CREAM)
     p.text("チーキョフテ皿（6個・レタス・レモン付き）", 47, 188, 21, JP, TURQ_L, maxw=375)
     p.text("Marul, limon ve maydanozla", 47, 222, 20, SANS, CREAM_D, bold=False)
-    p.text("¥980", 47, 272, 48, SERIFB, GOLD_L)
     p.c.new_path(); p.c.move_to(46, 292); p.c.line_to(634, 292); p.stroke(GOLD, 1.6, .6, dash=[10, 7])
     return chalk(p.img(), 12)
 
@@ -540,7 +541,7 @@ def _():
         p.text("ayran", 565, 327, 23, SERIF, WHITE, "c")
         for i in range(7):
             p.circ(526 + i * 13, 258, 8, WHITE)
-    return menu_panel("İÇECEK", "お飲みもの", [("Ayran", "アイラン", 250, 0, 470), ("Şalgam", "シャルガム", 320, 0, 470), ("Gazoz", "ガゾズ", 280, 0, 470), ("Çay", "チャイ", 180, 0, 470), ("Su", "お水", 130, 0, 470)], art, 13)
+    return menu_panel("İÇECEK", "お飲みもの", [("Ayran", "アイラン", 0, 470), ("Şalgam", "シャルガム", 0, 470), ("Gazoz", "ガゾズ", 0, 470), ("Çay", "チャイ", 0, 470), ("Su", "お水", 0, 470)], art, 13)
 
 
 @region("noren", 860, 270)
@@ -609,7 +610,6 @@ def _():
     chili(p, 74, 196, 62, -50, RED_L, RED, GREEN, "#FFC0A8"); chili(p, 292, 344, 56, 150, RED_L, RED, GREEN, "#FFC0A8")
     p.text("Çiğ Köfte Dürüm", w / 2, 412, 36, SANS, CREAM, "c", maxw=300)
     p.text("チーキョフテ・ドゥルム", w / 2, 443, 25, JP, TURQ_L, "c", maxw=300)
-    p.text("¥780", w / 2, 506, 58, SERIFB, GOLD_L, "c")
     p.mixed("100% bitkisel ・ ヴィーガンOK", w / 2, 546, 20, JP, "#A9D27A", "c", maxw=290)
     return chalk(p.img(), 21, .24)
 
@@ -1098,7 +1098,7 @@ for _i, (_t, _j, _c) in enumerate((("İSOT", "イソット", "#5E1A16"), ("PUL B
     R[f"jar_{_i}"] = (140, 78, _mk)
 
 
-for _i, (_t, _j) in enumerate((("ÇİĞ KÖFTE", "チーキョフテ"), ("MARUL", "レタス"), ("MAYDANOZ", "パセリ"), ("LİMON", "レモン"), ("TURŞU", "ピクルス"), ("PORSİYON", "ひと皿 ¥980"))):
+for _i, (_t, _j) in enumerate((("ÇİĞ KÖFTE", "チーキョフテ"), ("MARUL", "レタス"), ("MAYDANOZ", "パセリ"), ("LİMON", "レモン"), ("TURŞU", "ピクルス"), ("PORSİYON", "ひと皿"))):
     def _mk(t=_t, j=_j, s=80 + _i):
         def d(p, w, h):
             p.rect(0, 0, w, 9, RED); p.text(t, w / 2, 44, 25, SERIFB, RED_D, "c", maxw=w - 14); p.text(j, w / 2, 71, 18, JP, INK, "c", maxw=w - 14)

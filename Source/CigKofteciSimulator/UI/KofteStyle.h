@@ -144,6 +144,7 @@ public:
 	SLATE_END_ARGS()
 	void Construct(const FArguments& A);
 	virtual void Tick(const FGeometry& G, const double Time, const float Dt) override;
+	virtual int32 OnPaint(const FPaintArgs& Args, const FGeometry& G, const FSlateRect& Clip, FSlateWindowElementList& Out, int32 Layer, const FWidgetStyle& Style, bool bEnabled) const override;
 
 private:
 	TAttribute<bool> bOn;

@@ -1,0 +1,22 @@
+{
+ "name": "SM_TeaGlassHand",
+ "category": "Kitchen",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Kitchen/SM_TeaGlassHand.fbx",
+ "glb": "RawAssets/Meshes/Kitchen/SM_TeaGlassHand.glb",
+ "triangles": 912,
+ "dimensions_m": [
+  0.05,
+  0.05,
+  0.086
+ ],
+ "materials": [
+  "M_Glass",
+  "M_Ceramic",
+  "M_Gold"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "elde tutulan ince belli çay bardağı (tabaksız)"
+}

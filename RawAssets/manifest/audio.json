@@ -550,6 +550,16 @@
   "license": "Özgün (bu proje için kodla sentezlendi)"
  },
  {
+  "name": "S_Sip",
+  "file": "RawAssets/Audio/S_Sip.wav",
+  "seconds": 1.212,
+  "channels": 1,
+  "loop": false,
+  "category": "character",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
   "name": "S_Eat1",
   "file": "RawAssets/Audio/S_Eat1.wav",
   "seconds": 0.855,

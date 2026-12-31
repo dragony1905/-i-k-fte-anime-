@@ -54,6 +54,10 @@ public:
 	bool IsPetting() const { return PetLeft > 0.0f; }
 	FVector PalmLocation() const;                   // sağ avuç (test: el kediye değiyor mu)
 	EKofteStance Stance() const { return StanceNow; }
+	void DrinkTea();                                // elindeki bardaktan yudum yudum içer; yürürken ve otururken sürer, eli dolunca bekler
+	bool IsDrinkingTea() const { return TeaLeft > 0.0f; }
+	int32 Sips() const { return SipCount; }         // test: alınan yudum
+	float GlassToMouth() const;                     // test: bardağın ağzı dudağa ne kadar yakın (cm); bardak görünmüyorsa büyük sayı
 
 	void Gesture(FName Clip) ;                       // Interact, Serve, Bow, Wave, CashRegister...
 	void Emote(EKofteFace Face, float Seconds) { FaceRig.Set(Face, Seconds); }
@@ -79,6 +83,12 @@ private:
 	int32 Rescued = 0;
 	float SafeIn = 0.0f;
 	void UpdateTray();
+	void TickTea(float Dt);
+	FVector Mouth() const;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Glass;
+	float TeaLeft = 0.0f;
+	int32 SipCount = 0;
+	bool bGlassHeld = false;
 	UPROPERTY(VisibleAnywhere) TObjectPtr<USpringArmComponent> Arm;
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UCameraComponent> Camera;
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Tray;

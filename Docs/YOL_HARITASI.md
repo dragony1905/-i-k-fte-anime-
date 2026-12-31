@@ -37,7 +37,7 @@ boyuta göre. Şehri büyütmeden önce haritanın bölgelere ayrılıp uzaktaki
 | **6** | **Ulaşım** | trafikte duran araçlar, geçen tren | yapılacak: trafik, otomobil, bisiklet, ev, tren yolculuğu, sahil |
 | **7** | **Görüntü** | bulut, HDRI, saçılma var; üç sıra uzak dağ, yaprak kartlarını koruyan sade modeller ve üst üste binen kaplamaların düzeltmesi yazıldı (`Tools/Kontrol/cakisan_yuzey.py` bütün şehri tarar), oyunda görülmedi | ray tracing (Lumen, sorgu ışınları) Windows paketine eklendi, gerçek kartta denenmedi. DLSS: motorda yok, NVIDIA eklentisi NVIDIA'nın sitesinden lisans kabulüyle iniyor ve herkese açık depoya konamaz; kullanıcı kararı bekliyor |
 | **8** | **Ayarlar** | tema, kalite, ses, hassasiyet, arayüz boyutu | dört sayfa yazıldı: grafik başlıkları, çizim çözünürlüğü, FPS sınırı, V-Sync, pencere, parlaklık, görüş açısı; dört ses; hassasiyet, tuş atama, dokunmatik düzeni; alt yazı, ilk ayarlara dönüş. Derleme denetiminden geçti, oyunda denenmedi |
-| **9** | **Çay ve tabelalar** | çay stoğu ve müşteriye ikram var | yapılacak: oyuncunun içmesi, canlı fiyat tabelası, AÇIK/KAPALI tabelası |
+| **9** | **Çay ve tabelalar** | çay stoğu ve müşteriye ikram var | yazıldı: oyuncu çayını bardaktan yudum yudum içer (stok, gider, ses, yarım saat el çabukluğu); menü panosu ve ayaklı pano gerçek fiyatı gösterir; vitrinde AÇIK/KAPALI levhası var. Bulutta denenmedi |
 | **10** | **Performans ve son test** | çizim yükü ve oyun içi test her gönderimde | sürekli |
 
 ## 1. aşamanın sonucu (30 Aralık 2026)

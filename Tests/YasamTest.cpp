@@ -184,6 +184,18 @@ TEST(yasam, dukkanlar)
 		P.Buy(EGood::Coffee); Q.Buy(EGood::Coffee);
 		CHECK(std::abs((Q.Life.FedUntil - Q.TotalMinutes()) - 1.5 * (P.Life.FedUntil - P.TotalMinutes())) < 0.5 && Q.AmbianceNorm() > P.AmbianceNorm());
 	}
+	{
+		// oyuncunun kendi çayı: bardak doldurulurken stok ve gider bir kez işlenir, içince tepsi boşalır ve karnı tok sayılır
+		FGameSim T(7);
+		T.Stock.Add(EIngredient::Tea, 5.0f, 1.0f, 0.8f, 9.0f);
+		const float Had = T.Stock.Amount(EIngredient::Tea);
+		CHECK(T.DrinkTea() == ECommand::Invalid);
+		CHECK(T.GrabDrink(EProduct::Ayran) == ECommand::Ok && T.DrinkTea() == ECommand::Invalid && T.Tray.size() == 1);
+		CHECK(T.GrabDrink(EProduct::Tea) == ECommand::Ok && std::abs(Had - 1.0f - T.Stock.Amount(EIngredient::Tea)) < 0.01f);
+		const FYen Cash = T.Cash;
+		CHECK(!T.IsFed() && T.DrinkTea() == ECommand::Ok && T.Tray.size() == 1 && T.Tray[0].Drink == EProduct::Ayran);
+		CHECK(T.IsFed() && std::abs(T.Life.FedUntil - T.TotalMinutes() - 30.0) < 0.01 && T.Cash == Cash && std::abs(Had - 1.0f - T.Stock.Amount(EIngredient::Tea)) < 0.01f);
+	}
 	// çalışan, gerçekten orada çalışan komşudur
 	int Seen = 0;
 	for (uint64_t Seed = 1; Seed <= 12; ++Seed)

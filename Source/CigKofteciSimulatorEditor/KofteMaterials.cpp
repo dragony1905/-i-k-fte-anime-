@@ -785,6 +785,26 @@ return c * light;)"), CMOT_Float3, {{"Uv", G.Node<UMaterialExpressionTextureCoor
 	return M;
 }
 
+// Tabelaların üstüne oyunun yazdığı metin (World/KofteBoards.cpp): Slate'in çizdiği doku önceden çarpılmış saydamlıkla gelir,
+// ışığı parçacıklarla aynı kuraldan alır. Doku parametresinin adını UWidgetComponent belirler.
+UMaterial* FKofteMaterials::LiveText()
+{
+	UMaterial* M = NewMaterial(TEXT("M_CanliYazi"), Made);
+	FGraph G{M, Params};
+	M->SetShadingModel(MSM_Unlit);
+	M->BlendMode = BLEND_AlphaComposite;
+	M->bUseTranslucencyVertexFog = false;
+	auto* E = G.Hlsl(TEXT("Yazı"), TEXT(R"(
+float in_ = saturate(-max(max(abs(WP.x) - 440.0, abs(WP.y + 1000.0) - 420.0), WP.z - 330.0) / 22.0) * saturate(Room.a * 4.0 - 3.0);
+float3 light = lerp(Horizon.rgb * 0.62 + Zenith.rgb * 0.38 + SunCol.rgb * 0.35 * (1.0 - SunDr.a), Room.rgb * 1.1, in_);
+Alpha = T.a;
+return T.rgb * light;)"), CMOT_Float3, {{"T", G.Tex(TEXT("SlateUI"), TEXT("T_SignsShop_BC")), 5}, {"WP", G.Node<UMaterialExpressionWorldPosition>()}, {"Room", G.World(TEXT("Room"))}, {"Horizon", G.World(TEXT("Horizon"))}, {"Zenith", G.World(TEXT("Zenith"))}, {"SunCol", G.World(TEXT("SunColor"))}, {"SunDr", G.World(TEXT("SunDir"))}}, {{"Alpha", CMOT_Float1}});
+	G.To(E, TEXT("return"), MP_EmissiveColor);
+	G.To(E, TEXT("Alpha"), MP_Opacity);
+	Finish(M);
+	return M;
+}
+
 // Döşenen doku takımlarını üç doku dizisinde toplar (renk, normal, ORM). 0. dilim dokusuz malzemeler içindir.
 void FKofteMaterials::BuildArrays(const FString& RawDir)
 {
@@ -974,6 +994,7 @@ void FKofteMaterials::BuildAll(const FString& RawDir, bool bArrays, bool bVolume
 	Instances.Add(TEXT("M_Sky"), SkyI);
 	Instances.Add(TEXT("M_Rain"), NewInstance(TEXT("M_Rain"), RainMaster, Made));
 	Instances.Add(TEXT("M_Parcacik"), NewInstance(TEXT("M_Parcacik"), Mote(), Made));
+	Instances.Add(TEXT("M_CanliYazi"), NewInstance(TEXT("M_CanliYazi"), LiveText(), Made));
 	Instances.Add(TEXT("M_Contact"), NewInstance(TEXT("M_Contact"), Contact(), Made));
 	for (const bool bTwo : {false, true})
 	{

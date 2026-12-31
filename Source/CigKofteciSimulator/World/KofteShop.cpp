@@ -31,6 +31,7 @@ void AKofteShop::BeginPlay()
 		DoorParts.Add(C);
 	}
 	Noren = Part("SM_ShopNoren");
+	BuildBoards();
 	Game = UKofteGameSubsystem::Get(this);
 	if (!Game) return;
 	Game->OnEvent.AddUObject(this, &AKofteShop::OnEvent);
@@ -129,6 +130,7 @@ void AKofteShop::Tick(float Dt)
 {
 	Super::Tick(Dt);
 	if (!Game || !Game->HasGame()) return;
+	UpdateBoards();
 
 	// yükseltme ya da dekor alındıysa görünürlüğü yenile
 	float Sum = 0.0f;

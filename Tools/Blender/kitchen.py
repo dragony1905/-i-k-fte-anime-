@@ -319,12 +319,8 @@ def _(m):
     loft(m, [oval(a - .40 * b, b * .60, n, 0), oval(a - .2 * b, b * .8, n, .0105)], "M_Ceramic", "#EFEBDF", cap0=True)
 
 
-@kitchen("SM_TeaGlass", "ince belli bardakta çay, tabak, kaşık, iki kesme şeker", sharp=45)
-def _(m):
-    sg = 24
-    m.lathe([(0, .0030), (.022, .0024), (.030, 0), (.034, .0010), (.0535, .0085), (.0555, .0112), (.0545, .0120), (.034, .0050), (.030, .0040), (0, .0040)], mat="M_Ceramic", tint="#FFFFFF", segs=sg)
-    m.lathe([(.0500, .0099), (.0538, .0122), (.0548, .0124), (.0556, .0113)], mat="M_Ceramic", tint=RED, segs=sg)
-    m.lathe([(.0455, .0091), (.0470, .0097)], mat="M_Gold", segs=sg)
+def tea_glass(m, sg=24):
+    """İnce belli bardak, tabaksız; tabanı z = .005."""
     # dolu kısım: cam yüzeyinde opak demli çay (iç içe saydam yüzeyden kaçınılır); üstü ve tabanı cam
     m.lathe([(0, .0050), (.0165, .0050), (.0195, .0070), (.0215, .0115)], mat="M_Glass", segs=sg)
     p = Part(m)
@@ -333,6 +329,20 @@ def _(m):
     m.lathe([(.0222, .0797), (0, .0797)], mat="M_Ceramic", tint="#B8470F", segs=sg)
     m.lathe([(.0227, .0800), (.0240, .0860), (.0246, .0905), (.0236, .0905), (.0229, .0858), (.0218, .0800)], mat="M_Glass", segs=sg)
     m.lathe([(.0238, .0896), (.0250, .0903), (.0249, .0915), (.0236, .0912)], mat="M_Gold", segs=sg)
+
+
+@kitchen("SM_TeaGlassHand", "elde tutulan ince belli çay bardağı (tabaksız)", sharp=45)
+def _(m):
+    tea_glass(m)
+
+
+@kitchen("SM_TeaGlass", "ince belli bardakta çay, tabak, kaşık, iki kesme şeker", sharp=45)
+def _(m):
+    sg = 24
+    m.lathe([(0, .0030), (.022, .0024), (.030, 0), (.034, .0010), (.0535, .0085), (.0555, .0112), (.0545, .0120), (.034, .0050), (.030, .0040), (0, .0040)], mat="M_Ceramic", tint="#FFFFFF", segs=sg)
+    m.lathe([(.0500, .0099), (.0538, .0122), (.0548, .0124), (.0556, .0113)], mat="M_Ceramic", tint=RED, segs=sg)
+    m.lathe([(.0455, .0091), (.0470, .0097)], mat="M_Gold", segs=sg)
+    tea_glass(m, sg)
     # kaşık
     q = Part(m)
     m.sphere(.0085, (0, 0, 0), "M_Chrome", scale=(1.35, .9, .22), segs=10, rings=6)

@@ -166,7 +166,7 @@ TSharedRef<SWidget> SKofteCook::WrapTools()
 	return SNew(SVerticalBox)
 		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 0, 0, 12)
 		[
-			SNew(SBox).Visibility_Lambda([this]() { return PC.IsValid() && PC->Kitchen()->Tool() == EKofteTool::Roll ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+			SNew(SBox).Visibility_Lambda([this]() { const FGameSim* S = Sim(); return S && PC->Kitchen()->Tool() == EKofteTool::Roll && (S->Wrap.Stage() == EWrapStage::Lavash || S->Wrap.Stage() == EWrapStage::Rolling) ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
 			[
 				Ui::Panel(SNew(SHorizontalBox)
 					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 12, 0)[Ui::Text(INVTEXT("Çekme gücü"), 13, 1)]

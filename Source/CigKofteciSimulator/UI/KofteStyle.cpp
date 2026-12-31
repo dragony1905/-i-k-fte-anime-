@@ -356,11 +356,22 @@ void SKofteSwitch::Construct(const FArguments& A)
 	[
 		SNew(SButton).ButtonStyle(&Bare).ContentPadding(0).IsFocusable(false).OnClicked_Lambda([Toggle = A._OnToggle]() { if (Toggle) Toggle(); return FReply::Handled(); })
 		[
-			SNew(SBorder).BorderImage_Lambda([this]() { return KofteUI::Box(bOn.Get() ? EKofteBox::Accent : EKofteBox::Field, 17.0f); }).Padding_Lambda([this]() { return FMargin(4.0f + 26.0f * Knob, 4.0f, 4.0f + 26.0f * (1.0f - Knob), 4.0f); })
-			[
-				SNew(SBox).WidthOverride(26).HeightOverride(26)[SNew(SBorder).BorderImage(KofteUI::Box(EKofteBox::Field, 13.0f)).BorderBackgroundColor(FLinearColor(30, 30, 30, 10))]
-			]
+			SNew(SBox).WidthOverride(60).HeightOverride(34)
 		]
 	];
 }
 void SKofteSwitch::Tick(const FGeometry&, const double, const float Dt) { Knob = FMath::FInterpTo(Knob, bOn.Get() ? 1.0f : 0.0f, Dt, 16.0f); }
+
+// Kapalıyken de belirgin: yazı renginden koyu oluk ve beyaz topuz (açık temalarda alan rengi zeminden ayırt edilmiyordu)
+int32 SKofteSwitch::OnPaint(const FPaintArgs& Args, const FGeometry& G, const FSlateRect& Clip, FSlateWindowElementList& Out, int32 Layer, const FWidgetStyle& Style, bool bEnabled) const
+{
+	const FKoftePalette& P = KofteUI::Colors();
+	const FVector2f S = G.GetLocalSize();
+	const float Y = S.Y * 0.5f, X = 17.0f + (S.X - 34.0f) * Knob;
+	FLinearColor Off = P.Text;
+	Off.A = 0.42f;
+	DrawRound(Out, Layer, G, FVector2f(0, Y - 17), FVector2f(S.X, 34), FMath::Lerp(Off, P.Accent, Knob), 17);
+	DrawRound(Out, Layer + 1, G, FVector2f(X - 14, Y - 13), FVector2f(28, 28), FLinearColor(0, 0, 0, 0.20f), 14);
+	DrawRound(Out, Layer + 2, G, FVector2f(X - 13, Y - 13), FVector2f(26, 26), FLinearColor::White, 13);
+	return SCompoundWidget::OnPaint(Args, G, Clip, Out, Layer + 3, Style, bEnabled);
+}

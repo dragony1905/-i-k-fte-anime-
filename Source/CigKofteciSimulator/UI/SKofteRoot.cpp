@@ -91,7 +91,7 @@ void SKofteRoot::Construct(const FArguments&, AKofteController* InPC)
 								*S->KeyText("Walk").ToString(), *S->KeyText("Run").ToString(), *S->KeyText("Jump").ToString(), *S->KeyText("Use").ToString(), *S->KeyText("UseOther").ToString(), *S->KeyText("Phone").ToString(), *S->KeyText("View").ToString()));
 						}), 12.5f, 0, EKofteInk::Dim), FMargin(16, 9), 16)]
 					]
-					+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Top).Padding(0, 118, 0, 0)[SAssignNew(Toasts, SVerticalBox)]
+					+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Top).Padding(TAttribute<FMargin>::CreateLambda([this]() { return FMargin(0, ToastTop, 0, 0); }))[SAssignNew(Toasts, SVerticalBox)]
 				]
 			]
 		]
@@ -208,7 +208,11 @@ void SKofteRoot::Tick(const FGeometry& G, const double Time, const float Dt)
 	const float H = FMath::Max(1.0f, static_cast<float>(G.GetLocalSize().Y));
 	Scale = FMath::Clamp(H / 1080.0f, 0.4f, 3.0f) * (PC->bTouch ? 1.28f : 1.0f) * UKofteUserSettings::Get()->UiScale;
 
-	uint32 Hash = 1;
+	// Dar ekranda ya da büyütülmüş arayüzde ortadaki bildirim soldaki görev kartının üstüne binmesin: kartın altına iner
+	const float Wide = static_cast<float>(G.GetLocalSize().X) / Scale, Wrap = FMath::Clamp(Wide - 130.0f, 240.0f, 620.0f);
+	ToastTop = Wide * 0.5f - (Wrap + 75.0f) * 0.5f < 410.0f ? 236.0f : 118.0f;
+
+	uint32 Hash = static_cast<uint32>(FMath::RoundToInt(Wrap));
 	for (const FKofteToast& T : PC->GetToasts()) Hash = HashCombine(Hash, GetTypeHash(T.Text.ToString()));
 	if (Hash == ToastHash) return;
 	ToastHash = Hash;
@@ -220,7 +224,7 @@ void SKofteRoot::Tick(const FGeometry& G, const double Time, const float Dt)
 		[
 			Ui::Panel(SNew(SHorizontalBox)
 				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 11, 0)[Ui::Picture(T.Icon, 22, Ink)]
-				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Ui::Text(T.Text, 15, 1, EKofteInk::Text, 620)], FMargin(18, 11), 22)
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Ui::Text(T.Text, 15, 1, EKofteInk::Text, Wrap)], FMargin(18, 11), 22)
 		];
 	}
 	Toasts->SlatePrepass(G.Scale * Scale);

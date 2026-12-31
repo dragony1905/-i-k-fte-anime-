@@ -74,6 +74,9 @@ void UKofteInteraction::Scan()
 		if (Yard->Swinging()) Offer(EKofteUse::GetOff, 0, Hero->GetActorLocation(), 100.0, 1.0, INVTEXT("Atla"), INVTEXT("Öne giderken ileri, geri giderken geri bas: yükselirsin"), "yukari");
 		return;
 	}
+	// Elinde yalnız çay varsa oturduğu yerde de içebilir
+	const bool bMyTea = Hero && Game && Game->HasGame() && PC->Mode() == EKofteMode::Play && !Hero->IsDrinkingTea() && Game->Sim().Tray.size() == 1 && Game->Sim().Tray[0].Kind == EItemKind::Drink && Game->Sim().Tray[0].Drink == EProduct::Tea;
+	if (bMyTea && Hero->Stance() == EKofteStance::Seated) { Offer(EKofteUse::DrinkTea, 0, Hero->GetActorLocation(), 100.0, 1.0, INVTEXT("Çayını iç"), INVTEXT("Yarım saat elin çabuk olur"), "cay"); return; }
 	if (!Hero || !Game || !Game->HasGame() || PC->Mode() != EKofteMode::Play || Hero->Stance() != EKofteStance::Free || Hero->IsPetting()) return;
 	FGameSim& S = Game->Sim();
 	const FVector Me = Hero->GetActorLocation();
@@ -120,6 +123,8 @@ void UKofteInteraction::Scan()
 		default: break;
 		}
 	}
+
+	if (bMyTea) Offer(EKofteUse::DrinkTea, 0, Me, 100.0, 2.2, INVTEXT("Çayını iç"), INVTEXT("Yarım saat elin çabuk olur"), "cay"); // teslim ve tezgâh önce gelir
 
 	// --- dükkândaki noktalar
 	const bool bServing = Found.ContainsByPredicate([](const FKofteTarget& T) { return T.Use == EKofteUse::Deliver; }); // elde sahibi belli ürün varken tezgâh ikinci sıraya iner
@@ -474,6 +479,12 @@ void UKofteInteraction::Perform(const FKofteTarget& T)
 	}
 	case EKofteUse::Knead: PC->OpenKitchen(EKofteBoard::Knead); break;
 	case EKofteUse::Drinks: PC->SetDrinkMenu(!PC->DrinkMenu()); break;
+	case EKofteUse::DrinkTea:
+		if (!PC->ReportCommand(S.DrinkTea())) break;
+		Hero->DrinkTea();
+		PC->Notify(INVTEXT("Afiyet olsun! Tavşan kanı çay."), "cay", 1);
+		if (Audio) Audio->Play("S_TeaStir", 0.8f);
+		break;
 	case EKofteUse::TeaPot: if (PC->ReportCommand(S.GrabDrink(EProduct::Tea))) { Hero->Gesture("Interact"); if (Audio) Audio->Play("S_PourDrink"); } break;
 	case EKofteUse::Storage: PC->OpenPhone(0); break;
 	case EKofteUse::Supplier: PC->OpenPhone(0); if (Audio) Audio->Play("S_PhoneRing", 0.5f); break;

@@ -559,6 +559,70 @@ void AKofteSmoke::ShootFrom(const FVector& From, const FVector& At, float Fov, c
 	Shoot(Name);
 }
 
+// Canlı tabelalar (gerçek fiyat, AÇIK/KAPALI) ve oyuncunun kendi çayı; sürüyorsa true
+bool AKofteSmoke::RunTea()
+{
+	AKofteController* PC = Cast<AKofteController>(GetWorld()->GetFirstPlayerController());
+	AKofteCharacter* Hero = PC ? PC->Hero() : nullptr;
+	const AKofteShop* Shop = FindOne<AKofteShop>(GetWorld());
+	AKofteDirector* Director = FindOne<AKofteDirector>(GetWorld());
+	AKofteSky* Sky = FindOne<AKofteSky>(GetWorld());
+	if (!Hero || !Shop || !Director || !Sky) { Check(TEXT("cay_icme"), false, TEXT("sahne eksik")); return false; }
+	FGameSim& S = UKofteGameSubsystem::Get(this)->Sim();
+	auto View = [&](FVec3 From, FVec3 At, float Fov) { Director->Shot(KofteUE::ToUE(From), KofteUE::ToUE(At), Fov); PC->SetViewTarget(Director); };
+	const double Now = GetWorld()->GetTimeSeconds();
+	if (++TeaAge == 1)
+	{
+		TeaPrice[0] = S.Shop.Price[Idx(EProduct::Durum)];
+		TeaPrice[1] = S.Shop.Price[Idx(EProduct::Ayran)];
+		S.SetPrice(EProduct::Durum, 890);
+		S.SetPrice(EProduct::Ayran, 1265);
+		Sky->Freeze(10.2f, 0.3f, 0.0f);
+		View({2.5f, 2.6f, 1.55f}, {2.5f, 5.7f, 1.45f}, 58.0f);
+	}
+	else if (TeaAge == 24)
+	{
+		Shoot(TEXT("canli_tabela"));
+		Check(TEXT("acik_kapali"), SignOpen > 0 && SignLate <= 1 && Shop->SaysOpen() == (S.Phase() == EDayPhase::Open), FString::Printf(TEXT("gunduz %d karede ACIK, %d karede gec; simdi %s"), SignOpen, SignLate, Shop->SaysOpen() ? TEXT("ACIK") : TEXT("KAPALI")));
+		TeaSeen = FString::Printf(TEXT("ayakli pano %lld, "), static_cast<long long>(Shop->ShownPrice(EProduct::Durum)));
+		View({-0.6f, 7.7f, 1.9f}, {-0.6f, 10.85f, 2.9f}, 66.0f);
+	}
+	else if (TeaAge == 48)
+	{
+		Shoot(TEXT("canli_menu"));
+		Check(TEXT("fiyat_tabelasi"), TeaSeen.StartsWith(TEXT("ayakli pano 890,")) && Shop->ShownPrice(EProduct::Ayran) == 1265, TeaSeen + FString::Printf(TEXT("menudeki ayran %lld (890 ve 1265 beklenir)"), static_cast<long long>(Shop->ShownPrice(EProduct::Ayran))));
+		S.SetPrice(EProduct::Durum, TeaPrice[0]);
+		S.SetPrice(EProduct::Ayran, TeaPrice[1]);
+		while (!S.Tray.empty()) S.TrashTray(0);
+		Hero->StopGlide();
+		Hero->SetActorLocationAndRotation(KofteUE::ToUE(FVec2(0.6f, 3.2f), 1.0), FRotator(0, 90, 0), false, nullptr, ETeleportType::ResetPhysics);
+		PC->SetControlRotation(FRotator(-8, 90, 0));
+		if (S.Stock.Amount(EIngredient::Tea) < 1.0f) S.Stock.Add(EIngredient::Tea, 10.0f, 1.0f, 0.8f, 9.0f);
+		TeaStock = S.Stock.Amount(EIngredient::Tea);
+		TeaSeen = S.GrabDrink(EProduct::Tea) == ECommand::Ok ? TEXT("") : TEXT("BARDAK DOLMADI; ");
+	}
+	else if (TeaAge == 62)
+	{
+		const FVector Chest = Hero->GetActorLocation() + FVector(0, 0, 42), Front = Hero->GetActorForwardVector(), Right = Hero->GetActorRightVector();
+		Director->Shot(Chest + Front * 105.0 + Right * 62.0 + FVector(0, 0, 14), Chest + FVector(0, 0, 4), 44.0f);
+		PC->SetViewTarget(Director);
+		const int32 I = PC->Interaction()->Targets().IndexOfByPredicate([](const FKofteTarget& T) { return T.Use == EKofteUse::DrinkTea; });
+		if (I >= 0 && I < 2) Tap(I == 0 ? EKeys::E : EKeys::R); else TeaSeen += TEXT("ONERILMEDI; ");
+		TeaBegan = Now;
+	}
+	else if (TeaAge > 62)
+	{
+		TeaNear = FMath::Min(TeaNear, Hero->GlassToMouth());
+		if (!bTeaShot && Hero->Sips() == 1 && Hero->GlassToMouth() < 3.0f) { bTeaShot = true; Shoot(TEXT("cay_icme")); }
+		if (Hero->Sips() < 2 && Now - TeaBegan < 25.0) return true;
+		Check(TEXT("cay_icme"), Hero->Sips() >= 2 && TeaNear < 3.0f && S.Tray.empty() && S.IsFed() && FMath::Abs(TeaStock - 1.0f - S.Stock.Amount(EIngredient::Tea)) < 0.01f,
+			TeaSeen + FString::Printf(TEXT("%d yudum, bardak dudaga %.1f cm, cay stogu %.0f -> %.0f"), Hero->Sips(), TeaNear, TeaStock, S.Stock.Amount(EIngredient::Tea)));
+		PC->SetViewTarget(Hero);
+		return false;
+	}
+	return true;
+}
+
 // Hareket: gerçek tuşlarla depar, konuşarak yürüme, parktaki banka oturup kalkma, bankta oturan komşular
 bool AKofteSmoke::RunMove()
 {
@@ -1925,6 +1989,7 @@ void AKofteSmoke::Tick(float Dt)
 		{
 			if (RunTry()) return;
 			S.SetTimeFlow(1.0f, 1.0f);
+			if (const AKofteShop* Shop = FindOne<AKofteShop>(GetWorld()); Shop && S.Phase() == EDayPhase::Open) (Shop->SaysOpen() ? SignOpen : SignLate) += 1; // gün boyunca levha AÇIK mı
 			for (int32 I = 0; I < 110; ++I) { S.Tick(0.1f); Serve(); }
 			G->Flush();
 			if (Served >= 3 && !ShotServe) { ShotServe = true; Shoot(TEXT("servis")); Wait = 3; }
@@ -2129,7 +2194,8 @@ void AKofteSmoke::Tick(float Dt)
 			Set->SetFpsLimit(FMath::RoundToInt(Limit));
 			Next(4);
 		}
-		else if (K == 45) { PC->bShowSettings = false; PC->SettingsTab = 0; Next(2); }
+		else if (K == 45) { PC->bShowSettings = false; PC->SettingsTab = 0; PC->SetMode(EKofteMode::Play); Next(2); }
+		else if (K == 46) { if (!RunTea()) Next(2); }
 		else Finish();
 	}
 }

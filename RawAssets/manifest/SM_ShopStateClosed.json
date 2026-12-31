@@ -1,0 +1,22 @@
+{
+ "name": "SM_ShopStateClosed",
+ "category": "Shop",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Shop/SM_ShopStateClosed.fbx",
+ "glb": "RawAssets/Meshes/Shop/SM_ShopStateClosed.glb",
+ "triangles": 302,
+ "dimensions_m": [
+  0.71,
+  0.042,
+  0.482
+ ],
+ "materials": [
+  "M_WoodDark",
+  "M_SignsShop",
+  "M_Gold"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "vitrin önündeki KAPALI levhası; ışıksız"
+}

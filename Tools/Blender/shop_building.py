@@ -325,11 +325,7 @@ def front_ground(m):
     for n, x, z, w in (("poster_vegan", -1.42, 1.52, .36), ("hours", 1.33, 1.36, .21)):
         h = w / aspect(n)
         m.quad([(x + w / 2, .0375, z - h / 2), (x - w / 2, .0375, z - h / 2), (x - w / 2, .0375, z + h / 2), (x + w / 2, .0375, z + h / 2)], "M_Paper", "#F4EFE4", uv=(0, 0, .6, .8))
-    # dikmelerde: AÇIK levhası ve küçük nazar
-    q = Part(m)
-    m.box((.155, .012, .078), (0, -.006, 0), "M_WoodDark", "#7A6A5E", bevel=.003)
-    decal(m, "open", .145, .145 / aspect("open"), (0, -.0126, 0))
-    moved(m, q, (.890, -.066, 1.62))
+    # dikmede küçük nazar (AÇIK/KAPALI levhası ayrı model: SM_ShopStateOpen, SM_ShopStateClosed)
     m.lathe([(.040, 0), (.040, .006), (.036, .010), (.026, .012)], (-.890, -.066, 1.66), "M_Ceramic", COB, rot=(90, 0, 0), segs=16)
     m.lathe([(.026, .012), (.017, .0130)], (-.890, -.066, 1.66), "M_Ceramic", "#FFFFFF", rot=(90, 0, 0), segs=16)
     m.lathe([(.017, .0130), (.009, .0138)], (-.890, -.066, 1.66), "M_Ceramic", "#5DB4E4", rot=(90, 0, 0), segs=16)
@@ -918,6 +914,24 @@ def building(m):
 
 
 REGISTRY["SM_ShopBuilding"] = ("Shop", building, "ana dükkân binası, iç mekânıyla; köken cephe ortası, kaldırım kotu. UE5: Max Lumen Mesh Cards 64+ önerilir", None)
+
+def state_sign(m, region, glow):
+    """Vitrinin önünde zincirle asılı levha; köken iki kancanın ortası (üstte), önü -Y."""
+    w = .66
+    h = w / aspect(region)
+    zc = -.13 - h / 2
+    m.box((w + .05, .030, h + .05), (0, 0, zc), "M_WoodDark", "#7A6A5E", bevel=.006)
+    decal(m, region, w, h, (0, -.0156, zc), mat="M_SignsShopGlow" if glow else "M_SignsShop")
+    for sx in (-1, 1):
+        x = sx * (w / 2 - .07)
+        m.tube([(x, 0, 0), (x, 0, -.13 + .025)], .0040, "M_Gold", segs=6)
+        m.sphere(.010, (x, 0, 0), "M_Gold", segs=8, rings=5)
+        m.box((.030, .040, .012), (x, .006, -.100), "M_Gold", bevel=.002)
+
+
+REGISTRY["SM_ShopStateOpen"] = ("Shop", lambda m: state_sign(m, "open", True), "vitrin önündeki AÇIK levhası; akşam ışıldar", None)
+REGISTRY["SM_ShopStateClosed"] = ("Shop", lambda m: state_sign(m, "closed", False), "vitrin önündeki KAPALI levhası; ışıksız", None)
+
 
 if __name__ == "__main__":
     cli(REGISTRY)

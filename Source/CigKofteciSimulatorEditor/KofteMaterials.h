@@ -34,6 +34,7 @@ private:
 	UMaterial* Sky();
 	UMaterial* Rain();
 	UMaterial* Mote();
+	UMaterial* LiveText();                                // tabelaya oyunun yazdığı fiyat
 	UMaterial* Contact();                                 // ayak altındaki temas gölgesi
 	void BuildArrays(const FString& RawDir);
 	UVolumeTexture* Volume(const FString& RawDir, const TCHAR* Name, bool bSRGB, bool bRebuild);

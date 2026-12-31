@@ -23,6 +23,11 @@
 #include "GameFramework/SpringArmComponent.h"
 
 constexpr float HalfHeight = 82.0f, EyeHeight = 143.0f;
+// Çay: her yudum bir tur; bardağın yarı boyu ve ağız yarıçapı SM_TeaGlassHand'den (cm)
+constexpr float SipTime = 4.4f, GlassHalf = 4.3f, GlassRim = 2.4f;
+constexpr int32 SipsPerGlass = 4;
+// animations.json -> sockets.grip_r (Unreal'da Y ters): tutulan eşyanın merkezi, başparmak ve avuç yönü, el kemiği uzayında
+const FVector GripCenter(2.81, -6.21, -2.92), GripThumb(-0.6, 0.0, -0.8), GripPalm(0.8, 0.0, -0.6);
 
 AKofteCharacter::AKofteCharacter()
 {
@@ -71,6 +76,11 @@ AKofteCharacter::AKofteCharacter()
 	HandProp->SetRelativeLocation(FVector(1.49, -7.88, -3.6)); // sockets.phone_r
 	HandProp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	HandProp->SetVisibility(false);
+	Glass = CreateDefaultSubobject<UStaticMeshComponent>("Glass");
+	Glass->SetupAttachment(GetMesh());
+	Glass->SetRelativeLocationAndRotation(GripCenter - GripThumb * (GlassHalf + 0.5), FRotationMatrix::MakeFromZX(GripThumb, GripPalm).Rotator());
+	Glass->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Glass->SetVisibility(false);
 }
 
 UKofteAnimInstance* AKofteCharacter::Anim() const { return Cast<UKofteAnimInstance>(GetMesh()->GetAnimInstance()); }
@@ -83,6 +93,8 @@ void AKofteCharacter::BeginPlay()
 		GetMesh()->SetSkeletalMeshAsset(Assets->Character("SK_Player"));
 		Tray->AttachToComponent(GetMesh(), FAttachmentTransformRules::KeepRelativeTransform, "Chest");
 		HandProp->AttachToComponent(GetMesh(), FAttachmentTransformRules::KeepRelativeTransform, "RightHand");
+		Glass->AttachToComponent(GetMesh(), FAttachmentTransformRules::KeepRelativeTransform, "RightHand");
+		Glass->SetStaticMesh(Assets->Mesh("SM_TeaGlassHand"));
 		Tray->SetStaticMesh(Assets->Mesh("SM_ServingTray"));
 	}
 	FaceRig.Init(GetMesh(), TEXT("Player"));
@@ -334,6 +346,74 @@ void AKofteCharacter::Gesture(FName Clip)
 	if (UKofteAnimInstance* A = Anim()) A->Play(Clip, false, 0.15f);
 }
 
+void AKofteCharacter::DrinkTea()
+{
+	TeaLeft = SipTime * SipsPerGlass;
+	SipCount = 0;
+	IdleFor = 0.0f;
+}
+
+// Dudağın dünyadaki yeri: duruş pozundaki ağız noktası (char_clips.py: önde 9,2 cm, yerden 137,9 cm) baş kemiğiyle taşınır
+FVector AKofteCharacter::Mouth() const
+{
+	const USkeletalMesh* M = GetMesh()->GetSkeletalMeshAsset();
+	if (!M) return GetActorLocation();
+	const FReferenceSkeleton& Ref = M->GetRefSkeleton();
+	FTransform Rest = FTransform::Identity;
+	for (int32 B = Ref.FindBoneIndex("Head"); B != INDEX_NONE; B = Ref.GetParentIndex(B)) Rest = Rest * Ref.GetRefBonePose()[B];
+	return GetMesh()->GetSocketTransform("Head").TransformPosition(Rest.InverseTransformPosition(FVector(0.0, 9.2, 137.9)));
+}
+
+float AKofteCharacter::GlassToMouth() const
+{
+	if (!Glass->IsVisible()) return 1000.0f;
+	const FTransform T = Glass->GetComponentTransform();
+	const FVector Top = T.TransformPosition(FVector(0, 0, 0.5 + 2.0 * GlassHalf)), Lips = Mouth();
+	const FVector Across = FVector::VectorPlaneProject(Lips - Top, T.GetUnitAxis(EAxis::Z)).GetSafeNormal();
+	return static_cast<float>(FVector::Dist(Top + Across * GlassRim, Lips));
+}
+
+void AKofteCharacter::TickTea(float Dt)
+{
+	UKofteAnimInstance* A = Anim();
+	if (!A || (TeaLeft <= 0.0f && !bGlassHeld)) return;
+	const bool bHandFree = TeaLeft > 0.0f && !Tray->IsVisible() && !bBall && StandLock <= 0.0f && GlideLeft <= 0.0f && PetLeft <= 0.0f && !GetCharacterMovement()->IsFalling()
+		&& (StanceNow == EKofteStance::Seated || (StanceNow == EKofteStance::Free && !A->IsActing()));
+	if (bHandFree != bGlassHeld)
+	{
+		bGlassHeld = bHandFree;
+		Glass->SetVisibility(bHandFree);
+		if (!bHandFree) { A->Reach(0, GetActorLocation(), 0.0f); A->Hold(0.0f); }
+	}
+	if (!bHandFree) return;
+	IdleFor = 0.0f; // içerken çevresine bakınma klibi araya girmez
+	const float Was = SipTime * SipsPerGlass - TeaLeft;
+	TeaLeft = FMath::Max(0.0f, TeaLeft - Dt);
+	const float Now = SipTime * SipsPerGlass - TeaLeft, In = FMath::Fmod(Now, SipTime);
+	const float Lift = FMath::SmoothStep(1.3f, 2.1f, In) * (1.0f - FMath::SmoothStep(3.1f, 3.9f, In));
+	if (FMath::FloorToInt((Was - 2.2f) / SipTime) != FMath::FloorToInt((Now - 2.2f) / SipTime))
+	{
+		++SipCount;
+		if (UKofteAudio* Audio = UKofteAudio::Get(this)) Audio->PlayAt("S_Sip", Mouth());
+	}
+	// Bardak göğüs hizasında bekler, dudağa kalkarken yüze doğru yatar; çay azaldıkça daha çok
+	const FVector Fwd = GetActorForwardVector(), Side = GetActorRightVector(), Up = FVector::UpVector;
+	const double Tip = FMath::DegreesToRadians(Lift * (24.0 + 9.0 * SipCount)), Turn = FMath::DegreesToRadians(FMath::Lerp(20.0, 58.0, static_cast<double>(Lift)));
+	const FVector Axis = Up * FMath::Cos(Tip) - Fwd * FMath::Sin(Tip), Face = -Fwd * FMath::Cos(Tip) - Up * FMath::Sin(Tip);
+	const FVector Wait = GetActorLocation() + Fwd * 27.0 + Side * 12.0 + Up * (StanceNow == EKofteStance::Seated ? 30.0 : 24.0);
+	const FVector Sip = Mouth() + Fwd * 0.4 - Axis * GlassHalf - Face * GlassRim;
+	A->Reach(0, FMath::Lerp(Wait, Sip, static_cast<double>(Lift)), 1.0f);
+	A->Hold(0.62f, Axis, (Face * FMath::Sin(Turn) - Side * FMath::Cos(Turn)).GetSafeNormal());
+	if (TeaLeft <= 0.0f)
+	{
+		bGlassHeld = false;
+		Glass->SetVisibility(false);
+		A->Reach(0, GetActorLocation(), 0.0f);
+		A->Hold(0.0f);
+		Emote(EKofteFace::HappyClosed, 2.0f);
+	}
+}
+
 // Tepside ne varsa elinde görünür
 void AKofteCharacter::UpdateTray()
 {
@@ -414,6 +494,7 @@ void AKofteCharacter::Tick(float Dt)
 	if (Audio) Audio->bInside = bInsideShop;
 
 	if ((TrayTimer -= Dt) <= 0.0f) { TrayTimer = 0.1f; UpdateTray(); }
+	TickTea(Dt);
 	const bool bCarry = Tray->IsVisible() || bBall;
 	const float Speed2D = StanceNow == EKofteStance::Riding ? RideStep : FMath::Max(GlideSpeed, static_cast<float>(GetVelocity().Size2D()) / 100.0f);
 	// Dükkânın içi dar: orada yürünür, depar düğmesi yalnızca koşturur. Hız bir anda değil, ivmeyle değişir
