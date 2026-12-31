@@ -9,3 +9,14 @@ Kullanıcının tarayıcıdaki ChatGPT hesabıyla (ücretsiz plan) yapıldı. He
 | İç içe girme, kilitlenme, sıfıra bölme, geçersiz dizin | Kesin hata bulunmadı |
 
 İnceleme yalnızca kod okumasıdır; oyun çalıştırılmadı.
+
+## 31 Aralık 2026: yüzme, voleybol, basketbol, futbol kuralları
+Aynı hesapla, `asama-5` dalındaki `Beach.cpp` ve `Play.cpp` okutuldu.
+
+| Bulgu | Karar |
+|---|---|
+| `FSwim::Step` uzun karede yalnız 0,1 sn hesaplıyor, yüzücü yavaş kalıyor | Doğru. Uzun kare 0,1 sn'lik adımlara bölündü, test eklendi |
+| Topların adımı 0,25 sn ile sınırlı | Bilerek: 4 karenin altında top kaçmasın diye. Değiştirilmedi |
+| `Seconds` ya da `Rope` sıfırsa bölme hatası | Oyunda ikisi de sabit ve sıfırdan büyük. Değiştirilmedi |
+
+İnceleme yalnızca kod okumasıdır; oyun çalıştırılmadı.

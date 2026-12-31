@@ -24,7 +24,7 @@ void FSwim::Enter(FVec2 At)
 
 void FSwim::Step(float Dt, FVec2 Wish, bool bFast)
 {
-	Dt = std::min(Dt, 0.1f);
+	for (Dt = std::min(Dt, 0.5f); Dt > 0.1f; Dt -= 0.1f) Step(0.1f, Wish, bFast); // düşük karede de aynı yolu alır
 	const float Want = std::min(1.0f, Wish.Len());
 	if (Want > 0.05f)
 	{

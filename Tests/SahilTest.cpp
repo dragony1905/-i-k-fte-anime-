@@ -81,3 +81,13 @@ TEST(sahil, voleybol_zamanlama)
 	for (int I = 0; I < 600 && (E == EVolleyEvent::None || E == EVolleyEvent::MyHit); ++I) { E = V.Step(1.0f / 60.0f, V.Land, Rng); bHit |= E == EVolleyEvent::MyHit; }
 	CHECK(!bHit && E == EVolleyEvent::FoePoint && V.Theirs == 1);
 }
+
+TEST(sahil, yuzme_dusuk_karede_ayni_yol)
+{
+	FSwim A, B;
+	A.Enter({120.0f, -108.0f});
+	B.Enter({120.0f, -108.0f});
+	for (int I = 0; I < 30; ++I) A.Step(0.1f, {0.0f, -1.0f}, false);
+	for (int I = 0; I < 10; ++I) B.Step(0.3f, {0.0f, -1.0f}, false);
+	CHECK(std::fabs(A.Travelled - B.Travelled) < 0.05f && A.Travelled > 1.0f);
+}

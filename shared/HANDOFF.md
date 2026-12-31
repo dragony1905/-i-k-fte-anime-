@@ -13,3 +13,5 @@ Bulut makinesinde kurulum: depo `/home/claude/-i-k-fte-anime-` altında (ya da o
 - Sonuçlar `kanit` dalında. Canlı makine durmuşsa `ue5-canli.yml`, ref `asama-5` ile başlatılır.
 - Sonra: `main` ile birleştirme, web denemesi, Windows/Android/UE proje paketleri, aşama 5 belgeleri, aşama 10.
 - Kullanıcı isteği: Claude limiti azalıyor; inceleme ve taslak işleri tarayıcıdaki GPT ve Gemini'ye verilir, sonuçları doğrulanır.
+- Işık hesabı bitti (kavşak duvarındaki hücreler 1-17'den 130-170'e çıktı); oyun içi görüntüyle henüz doğrulanmadı.
+- `FSwim::Step` uzun kareyi küçük adımlara bölüyor (GPT bulgusu, test eklendi).
