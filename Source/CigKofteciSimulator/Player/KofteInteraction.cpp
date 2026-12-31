@@ -6,6 +6,7 @@
 #include "Player/KofteCharacter.h"
 #include "Player/KofteController.h"
 #include "World/KofteInterior.h"
+#include "World/KofteParticles.h"
 #include "World/KofteShop.h"
 #include "World/KofteStreet.h"
 #include "Engine/World.h"
@@ -50,7 +51,6 @@ void UKofteInteraction::Scan()
 	const FVector Me = Hero->GetActorLocation();
 	const AKofteCrowd* Crowd = First<AKofteCrowd>(GetWorld());
 	const AKofteShop* Shop = First<AKofteShop>(GetWorld());
-	const AKofteStreet* Street = First<AKofteStreet>(GetWorld());
 
 	if (PC->Passing()) return;
 	if (const AKofteInterior* In = AKofteInterior::Get(this); In && In->Inside()) { ScanStore(*In); Rank(); return; }
@@ -137,11 +137,18 @@ void UKofteInteraction::Scan()
 		if (Cat >= 0) Add(EKofteUse::Cat, Cat, CatAt, 130.0, 0.8, INVTEXT("Kediyi sev"), FText::GetEmpty(), "kedi");
 		if (Cat >= 0 && S.Life.Bag[Idx(EGood::CatFood)] > 0) Add(EKofteUse::Feed, Cat, CatAt, 130.0, 1.1, INVTEXT("Mama ver"), FText::Format(INVTEXT("Çantanda {0} kutu var"), KofteUE::Num(S.Life.Bag[Idx(EGood::CatFood)])), "kedi");
 	}
-	if (Street)
+	for (TActorIterator<AKofteSet> Set(GetWorld()); Set; ++Set) // mahalle ve kurulu bölgeler
 	{
-		for (const FKofteItem& I : Street->GetLayout().Items)
+		if (Set->IsA<AKofteShop>()) continue;
+		for (const FKofteItem& I : Set->GetLayout().Items)
 		{
 			const FVector At = I.Transform.GetLocation();
+			if (I.Mesh == "SM_Sadirvan") // çevresindeki en yakın musluk
+			{
+				const FVector Way = (Me - At).GetSafeNormal2D();
+				Add(EKofteUse::Wash, 0, At + Way * 135.0, 150.0, 0.9, INVTEXT("Elini yüzünü yıka"), INVTEXT("Şadırvan"), "damla");
+				continue;
+			}
 			if (FVector::DistSquared2D(At, Me) > 22500.0) continue;
 			if (I.Mesh == "SM_BenchWood" || I.Mesh == "SM_BenchPark" || I.Mesh == "SM_StationBench")
 			{
@@ -158,6 +165,11 @@ void UKofteInteraction::Scan()
 					if (!bTaken && D < Near) { Near = D; Best = Spot; }
 				}
 				if (Near < 1.0e9) Add(EKofteUse::Sit, -1, Best, 120.0, 1.2, INVTEXT("Otur"), FText::GetEmpty(), "koltuk", 0, static_cast<float>(-I.Transform.Rotator().Yaw));
+			}
+			else if (I.Mesh == "SM_Simitci")
+			{
+				if (S.IsSnackCartOpen()) Add(EKofteUse::Snack, 0, At, 150.0, 0.8, FText::Format(INVTEXT("Simit al · {0}"), KofteUE::YenText(FGameSim::SnackPrice)), INVTEXT("Bir saat elin daha çabuk"), "ekmek");
+				else Add(EKofteUse::Snack, 0, At, 150.0, 1.4, INVTEXT("Simitçi kapalı"), INVTEXT("08.00-19.00"), "ekmek");
 			}
 			else if (I.Mesh == "SM_OfferBox") Add(EKofteUse::Shrine, 0, At, 150.0, 0.7, INVTEXT("Dua et"), INVTEXT("Küçük tapınak"), "tapinak");
 		}
@@ -344,6 +356,21 @@ void UKofteInteraction::Perform(const FKofteTarget& T)
 		if (const AKofteInterior* In = AKofteInterior::Get(this)) if (AKoftePerson* P = In->Clerk()) { P->Speak(1.4f); P->Emote(EKofteFace::HappyClosed, 2.5f); P->OneShot("Happy"); }
 		break;
 	}
+	case EKofteUse::Snack:
+		if (!S.IsSnackCartOpen()) { PC->Notify(INVTEXT("Simitçi 08.00-19.00 arasında burada"), "ekmek", 2); break; }
+		if (!PC->ReportCommand(S.BuySnack())) break;
+		Hero->Gesture("Interact");
+		Hero->Emote(EKofteFace::HappyClosed, 2.5f);
+		PC->Notify(FText::Format(INVTEXT("Sıcacık simit · −{0}"), KofteUE::YenText(FGameSim::SnackPrice)), "ekmek", 1);
+		if (Audio) { Audio->Play("S_Coins", 0.7f); Audio->Play("S_Eat1"); }
+		break;
+	case EKofteUse::Wash:
+		Hero->Gesture("Interact");
+		Hero->Emote(EKofteFace::HappyClosed, 2.0f);
+		if (Audio) Audio->Play("S_PourDrink", 0.8f);
+		if (AKofteParticles* Motes = AKofteParticles::Get(this)) Motes->Burst(EKofteMote::Speck, T.At + FVector(0, 0, -2), 10, 6.0f, 0.0f);
+		PC->Notify(INVTEXT("Buz gibi su, içini serinletti"), "damla");
+		break;
 	case EKofteUse::Feed:
 		if (!S.FeedCat(T.Id)) break;
 		Hero->Gesture("Interact");

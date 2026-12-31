@@ -1,0 +1,25 @@
+{
+ "name": "SM_Minare",
+ "category": "Meydan",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Meydan/SM_Minare.fbx",
+ "glb": "RawAssets/Meshes/Meydan/SM_Minare.glb",
+ "triangles": 2564,
+ "dimensions_m": [
+  3.1,
+  3.1,
+  33.21
+ ],
+ "materials": [
+  "M_Plaster",
+  "M_Concrete",
+  "M_GlassDark",
+  "M_WoodDark",
+  "M_MetalPainted",
+  "M_Gold"
+ ],
+ "collisions": 2,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "iki şerefeli minare, 31 m"
+}

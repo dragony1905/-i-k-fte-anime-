@@ -1,0 +1,26 @@
+{
+ "name": "SM_Simitci",
+ "category": "Meydan",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Meydan/SM_Simitci.fbx",
+ "glb": "RawAssets/Meshes/Meydan/SM_Simitci.glb",
+ "triangles": 8316,
+ "dimensions_m": [
+  1.663,
+  0.92,
+  1.682
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_WoodWarm",
+  "M_Gold",
+  "M_Glass",
+  "M_Lavash",
+  "M_Chrome",
+  "M_Rubber"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "camekânlı simit arabası"
+}

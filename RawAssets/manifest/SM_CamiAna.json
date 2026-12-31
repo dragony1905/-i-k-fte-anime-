@@ -1,0 +1,27 @@
+{
+ "name": "SM_CamiAna",
+ "category": "Meydan",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Meydan/SM_CamiAna.fbx",
+ "glb": "RawAssets/Meshes/Meydan/SM_CamiAna.glb",
+ "triangles": 41128,
+ "dimensions_m": [
+  22.6,
+  26.25,
+  23.851
+ ],
+ "materials": [
+  "M_Concrete",
+  "M_Plaster",
+  "M_WindowGlow",
+  "M_MetalPainted",
+  "M_Gold",
+  "M_StonePaving",
+  "M_WoodDark",
+  "M_TileIznik"
+ ],
+ "collisions": 12,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "büyük caminin ana mekânı: dört yarım kubbe, 12 m çaplı ana kubbe, son cemaat yeri; giriş -Y"
+}

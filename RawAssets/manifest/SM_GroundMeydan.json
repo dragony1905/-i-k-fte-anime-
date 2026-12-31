@@ -1,0 +1,26 @@
+{
+ "name": "SM_GroundMeydan",
+ "category": "Meydan",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Meydan/SM_GroundMeydan.fbx",
+ "glb": "RawAssets/Meshes/Meydan/SM_GroundMeydan.glb",
+ "triangles": 2546,
+ "dimensions_m": [
+  78.0,
+  55.0,
+  0.26
+ ],
+ "materials": [
+  "M_Asphalt",
+  "M_Concrete",
+  "M_MetalPainted",
+  "M_Sidewalk",
+  "M_RoadPaint",
+  "M_StonePaving",
+  "M_Grass"
+ ],
+ "collisions": 18,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "meydan bölgesinin zemini: caddenin devamı, cami çevresi ve taş meydan; köken dünyada (46, 0)"
+}

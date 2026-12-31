@@ -7,6 +7,7 @@
 #include "PhysicsEngine/BodySetup.h"
 #include "Player/KofteCharacter.h"
 #include "Player/KofteController.h"
+#include "Kofte/Districts.h"
 #include "World/KofteBatch.h"
 #include "World/KofteShop.h"
 #include "World/KofteSky.h"
@@ -459,15 +460,23 @@ void Chunk(const KofteBatch::FChunk& C, const FKofteLayout& L, FKofteMaterials& 
 	}
 }
 
+// Dükkân ve şehrin bütün bölgeleri (Kofte/Districts.h)
+TArray<FString> Layouts()
+{
+	TArray<FString> Out{TEXT("shop_layout")};
+	for (const Kofte::FDistrict& D : Kofte::FCityMap::Get().Districts()) Out.Add(KofteUE::Str(D.Layout));
+	return Out;
+}
+
 void Chunks(FKofteMaterials& Mats)
 {
 	int64 Triangles = 0;
 	int32 Made = 0, Items = 0;
-	for (const bool bShop : {false, true})
+	for (const FString& Name : Layouts())
 	{
 		FKofteLayout L;
-		if (!L.Load(bShop ? TEXT("shop_layout") : TEXT("neighborhood_layout"), bShop ? AKofteShop::Origin : Kofte::FVec3(0, 0, 0))) { Fail(TEXT("Yerleşim okunamadı")); return; }
-		for (const KofteBatch::FChunk& C : KofteBatch::Plan(L, bShop)) { Items += C.Items.Num(); Chunk(C, L, Mats, Triangles, Made); }
+		if (!L.Load(Name, Name.StartsWith(TEXT("shop")) ? AKofteShop::Origin : Kofte::FVec3(0, 0, 0))) { Fail(TEXT("Yerleşim okunamadı: ") + Name); return; }
+		for (const KofteBatch::FChunk& C : KofteBatch::Plan(L, KofteBatch::Prefix(Name))) { Items += C.Items.Num(); Chunk(C, L, Mats, Triangles, Made); }
 	}
 	UE_LOG(LogKofteImport, Display, TEXT("Bölge parçaları: %d eşya -> %d model, %lld üçgen"), Items, Made, Triangles);
 }
@@ -486,12 +495,12 @@ void Roots()
 	};
 	for (const TCHAR* Dir : {TEXT("Source/CigKofteciSimulator"), TEXT("Source/KofteCore")}) for (const TCHAR* Ext : {TEXT("*.cpp"), TEXT("*.h")}) for (const FString& F : Files(FPaths::ProjectDir() / Dir, Ext)) Scan(F);
 	for (const FString& F : Files(FPaths::ProjectContentDir() / TEXT("Data"), TEXT("*.json"))) if (!F.Contains(TEXT("_layout")) && !F.EndsWith(TEXT("audio.json"))) Scan(F);
-	for (const bool bShop : {false, true}) // yerleşimde parçalara girmeyenler ve kapılar
+	for (const FString& Name : Layouts()) // yerleşimde parçalara girmeyenler ve kapılar
 	{
 		FKofteLayout L;
-		L.Load(bShop ? TEXT("shop_layout") : TEXT("neighborhood_layout"), {0, 0, 0});
+		L.Load(Name, {0, 0, 0});
 		TBitArray<> Merged;
-		KofteBatch::Plan(L, bShop, &Merged);
+		KofteBatch::Plan(L, KofteBatch::Prefix(Name), &Merged);
 		for (int32 K = 0; K < L.Items.Num(); ++K) if (!Merged[K]) Names.Add(L.Items[K].Mesh.ToString());
 		for (const FKofteDoor& D : L.Doors) Names.Add(D.Mesh.ToString());
 	}

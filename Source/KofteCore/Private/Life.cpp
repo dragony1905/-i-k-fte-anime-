@@ -523,6 +523,15 @@ ECommand FGameSim::Buy(EGood G)
 	return ECommand::Ok;
 }
 
+ECommand FGameSim::BuySnack()
+{
+	if (!IsSnackCartOpen()) return ECommand::NotNow;
+	if (Cash < SnackPrice) return ECommand::NoMoney;
+	Book(ELedger::Personal, SnackPrice);
+	Life.FedUntil = std::min(std::max(Life.FedUntil, TotalMinutes()) + 60.0, TotalMinutes() + 360.0);
+	return ECommand::Ok;
+}
+
 FYen FGameSim::OfferFor(EStore V, const FPreparedItem& Item) const
 {
 	if (Info(V).BuysPerDay <= 0 || Item.Kind == EItemKind::Drink) return 0;

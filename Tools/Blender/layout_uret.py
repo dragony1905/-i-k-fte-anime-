@@ -167,13 +167,13 @@ for i in range(36): add("SM_FenceWire", -24.9 + i * 2.0, 34.62, .06, 0) if -24.9
 for x in (-45.0, -43.2): add("SM_FenceWire", x, 34.62, .06, 0)
 # harita uçları: yol çalışması + arka plan
 for s_ in (-1, 1):
-    for y in (-1.35, 1.35, 30.25, 32.75): add("SM_EdgeBarrier", s_ * 45.7, y, .02, 90 if s_ < 0 else 270)
-    for y in (-2.72, 0, 2.72, 29.1, 31.5, 33.9): add("SM_TrafficCone", s_ * 45.35, y, .02)
-    for y in (4.2, -4.2, 28.5): add("SM_FenceWire", s_ * 46.0, y, SW, 90)
+    for y in (-1.35, 1.35, 30.25, 32.75)[2 if s_ > 0 else 0:]: add("SM_EdgeBarrier", s_ * 45.7, y, .02, 90 if s_ < 0 else 270)
+    for y in (-2.72, 0, 2.72, 29.1, 31.5, 33.9)[3 if s_ > 0 else 0:]: add("SM_TrafficCone", s_ * 45.35, y, .02)
+    for y in (4.2, -4.2, 28.5)[2 if s_ > 0 else 0:]: add("SM_FenceWire", s_ * 46.0, y, SW, 90)
 B = "SM_Backdrop"
 for i, x in enumerate((-65, -39, -13, 13, 39, 65)): add(B + "CABCAB"[i], x, 53.5 + (i % 2) * 2, 0, 0, tag="arka")
 for i, x in enumerate((-52, -26, 0, 26, 52)): add(B + "BCABC"[i], x, -24.4 - (i % 2) * 1.5, 0, 180, tag="arka")
-for s_ in (-1, 1):
+for s_ in (-1,):                                         # doğu ufku meydan bölgesinde (meydan.py)
     add(B + ("A" if s_ < 0 else "C"), s_ * 61, 14.6, 0, 0, tag="arka"); add(B + ("C" if s_ < 0 else "A"), s_ * 61, -14.6, 0, 180, tag="arka"); add(B + "B", s_ * 88, 3.0, 0, 90 if s_ < 0 else 270, tag="arka"); add(B + ("B" if s_ > 0 else "C"), s_ * 88, 31.0, 0, 90 if s_ < 0 else 270, tag="arka"); add(B + "A", s_ * 62, 24.0 - .8, 0, 180, tag="arka")
 add("SM_BackdropHills", 0, 14, 0, 0, tag="arka")
 

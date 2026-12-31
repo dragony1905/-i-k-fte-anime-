@@ -1,5 +1,7 @@
 #include "Kofte/Districts.h"
+#include "Kofte/GameSim.h"
 #include "Test.h"
+#include <cstdio>
 #include <cmath>
 
 using namespace Kofte;
@@ -83,7 +85,46 @@ TEST(sehir, eski_mahalle_ayni)
 	const FCityMap& M = FCityMap::Get();
 	CHECK(M.At({0.1f, 3.6f}) == 0);
 	CHECK(M.Walkable({45.2f, 0.0f}));
-	CHECK(!M.Walkable({45.9f, 0.0f}, 0.25f));
+	CHECK(!M.Walkable({45.9f, 12.0f}, 0.25f));
+	CHECK(M.Walkable({50.0f, 0.0f}));      // cadde artık meydana sürer
+	CHECK(M.At({107.0f, 3.0f}) == 1);
 	CHECK(M.Walkable({-34.0f, 37.0f}));
 	CHECK(!M.Walkable({0.0f, 35.0f}, 0.25f));
+}
+
+// Cami avlusuna ve meydana yürünür; öğlen camiye giden olur, namazdan sonra yine kapıdan çıkar
+TEST(sehir, meydan_ve_cami_yasar)
+{
+	const FNavGraph& G = FNavGraph::Get();
+	const int32_t Mosque = G.Find("kapi_cami"), Home = G.Find("kapi_dukkan");
+	CHECK(Mosque >= 0 && G.Path(Home, Mosque).size() > 4);
+	CHECK(G.Length(G.Path(Home, Mosque)) < 130.0f);
+	int Prayed = 0, Left = 0, OnSquare = 0, Outside = 0;
+	for (uint64_t Seed : {3u, 11u, 27u})
+	{
+		FGameSim S(Seed);
+		S.Clock.Day = 2;
+		std::vector<bool> In(S.Town.Residents.size(), false);
+		while (S.Clock.Hour() < 20.0f)
+		{
+			S.Tick(0.1f);
+			if (S.IsWaitingToOpen() && S.Clock.Hour() > 8.0f) S.OpenShop();
+			for (const FResident& R : S.Town.Residents)
+			{
+				const size_t I = static_cast<size_t>(R.Id);
+				const bool Now = R.State == EAgentState::Hidden && R.Doing == EActivity::Mosque;
+				Prayed += Now && !In[I];
+				if (In[I] && !Now) { ++Left; CHECK(FNeighborhood::InDoorway(R.Body.Pos)); }
+				In[I] = Now;
+				if (R.State == EAgentState::Hidden || R.State == EAgentState::InShop) continue;
+				OnSquare += R.Body.Pos.X > 92.0f;
+				Outside += !FCityMap::Get().Walkable(R.Body.Pos, 3.0f) && !FNeighborhood::InDoorway(R.Body.Pos) && R.Body.Pos.Y < 34.0f;
+			}
+		}
+	}
+	std::printf("   camiye giren %d, çıkan %d; meydanda geçen kişi-adım %d\n", Prayed, Left, OnSquare);
+	CHECK(Prayed >= 3);
+	CHECK(Left >= Prayed - 1);
+	CHECK(OnSquare > 2000);
+	CHECK(Outside == 0);
 }

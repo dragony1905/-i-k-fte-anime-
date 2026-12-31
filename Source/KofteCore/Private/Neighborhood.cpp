@@ -225,7 +225,8 @@ void FNeighborhood::Generate(FRng& Rng)
 void FNeighborhood::BuildPlan(FResident& R, const FGameClock& Clock, FRng& Rng)
 {
 	const FNavGraph& G = FNavGraph::Get();
-	const std::vector<int32_t> Benches = G.OfKind("bank"), Toys = G.OfKind("oyun");
+	const std::vector<int32_t> Benches = G.OfKind("bank"), Toys = G.OfKind("oyun"), Taps = G.OfKind("sadirvan"), Square = G.OfKind("meydan");
+	const int32_t Mosque = G.Find("kapi_cami");
 	R.Plan.clear();
 	R.PlanPos = 0;
 	auto Add = [&](float Hour, float JitterMin, int32_t Node, EActivity What, float Stay)
@@ -265,6 +266,7 @@ void FNeighborhood::BuildPlan(FResident& R, const FGameClock& Clock, FRng& Rng)
 		Add(6.7f, 14.0f, Shrine, EActivity::Shrine, 6.0f);
 		Add(9.1f, 22.0f, Market, EActivity::Market, 14.0f);
 		Add(10.4f, 20.0f, Rng.Pick(Benches), EActivity::Park, 55.0f);
+		if (Rng.Chance(0.3f)) { const int32_t Sq = Rng.Pick(Square); Add(12.4f, 25.0f, Sq, EActivity::Stroll, 20.0f); } // meydanda hava alır
 		if (Rng.Chance(0.5f)) Add(14.2f, 30.0f, Laundry, EActivity::Laundry, 22.0f); else Add(14.2f, 30.0f, Flower, EActivity::Flower, 12.0f);
 		Add(17.2f, 25.0f, R.Home, EActivity::Home, 0.0f);
 		break;
@@ -275,7 +277,15 @@ void FNeighborhood::BuildPlan(FResident& R, const FGameClock& Clock, FRng& Rng)
 		Add(21.0f, 25.0f, R.Home, EActivity::Home, 0.0f);
 		break;
 	case EArchetype::TouristTR:
-		Add(9.3f, 15.0f, R.WorkNode, EActivity::Work, 60.0f * 8.2f);
+		Add(9.3f, 15.0f, R.WorkNode, EActivity::Work, 60.0f * 2.6f);
+		// Öğle: şadırvanda abdest, camide namaz, sonra işe dönüş. Hafta sonu ikindide de uğrar
+		{
+			const float Noon = 12.0f + Rng.Range(0.0f, 0.35f);
+			const int32_t Tap = Rng.Pick(Taps);
+			Add(Noon, 0.0f, Tap, EActivity::Stroll, 4.0f);
+			Add(Noon + 0.9f, 0.0f, Mosque, EActivity::Mosque, 24.0f);
+			Add(Noon + 1.6f, 0.0f, bWeekend ? Rng.Pick(Benches) : R.WorkNode, bWeekend ? EActivity::Park : EActivity::Work, bWeekend ? 40.0f : 60.0f * 4.0f);
+		}
 		if (Rng.Chance(0.5f)) Add(18.6f, 20.0f, Rng.Pick(Benches), EActivity::Park, 25.0f);
 		Add(22.0f, 25.0f, R.Home, EActivity::Home, 0.0f);
 		break;
@@ -330,11 +340,11 @@ constexpr FDoor Doors[] = {
 	{"kapi_market", {-32.5f, 5.8f}, {0, 1}}, {"kapi_camasir", {-14.4f, 5.7f}, {0, 1}}, {"kapi_cicek", {-8.2f, 5.7f}, {0, 1}}, {"kapi_ramen", {14.2f, 5.7f}, {0, 1}},
 	{"kapi_heights", {25.7f, 6.4f}, {0, 1}}, {"kapi_evc", {39.75f, 6.2f}, {0, 1}}, {"kapi_evd", {-40.5f, -5.9f}, {0, -1}}, {"kapi_izakaya", {-31.25f, -5.7f}, {0, -1}},
 	{"kapi_klinik", {-21.75f, -5.9f}, {0, -1}}, {"kapi_elektrik", {-12.0f, -5.7f}, {0, -1}}, {"kapi_maison", {1.0f, -6.4f}, {0, -1}}, {"kapi_firin", {13.75f, -5.7f}, {0, -1}},
-	{"kapi_eve", {23.5f, -6.0f}, {0, -1}}, {"kapi_evf", {34.5f, -6.0f}, {0, -1}}, {"kapi_eva", {-27.5f, 21.5f}, {-1, 0}}, {"kapi_machiya", {-13.25f, 27.0f}, {0, -1}}, {"kapi_evb", {-4.25f, 27.0f}, {0, -1}}};
+	{"kapi_eve", {23.5f, -6.0f}, {0, -1}}, {"kapi_evf", {34.5f, -6.0f}, {0, -1}}, {"kapi_eva", {-27.5f, 21.5f}, {-1, 0}}, {"kapi_machiya", {-13.25f, 27.0f}, {0, -1}}, {"kapi_evb", {-4.25f, 27.0f}, {0, -1}}, {"kapi_cami", {73.0f, 19.5f}, {-1, 0}}};
 constexpr float DoorDepth = 1.3f; // cephe 0,3 m içeridedir: bu kadar yürüyen, duvarın arkasında kalır
 bool IsIndoor(EActivity A)
 {
-	return A == EActivity::Home || A == EActivity::Work || A == EActivity::Market || A == EActivity::Laundry || A == EActivity::Flower || A == EActivity::Bakery || A == EActivity::EatOut;
+	return A == EActivity::Home || A == EActivity::Work || A == EActivity::Market || A == EActivity::Laundry || A == EActivity::Flower || A == EActivity::Bakery || A == EActivity::EatOut || A == EActivity::Mosque;
 }
 } // namespace
 
@@ -411,11 +421,15 @@ void FNeighborhood::LeaveShop(FResident& R, const FGameClock& Clock)
 		SendTo(R, R.WorkNode >= 0 && Clock.Hour() < 16.0f && !Clock.IsWeekend() ? R.WorkNode : R.Home, R.WorkNode >= 0 && Clock.Hour() < 16.0f ? EActivity::Work : EActivity::Home, 120.0f, Clock);
 }
 
-// Parktaki iki bankın ikişer yeri. Konum, oturanın ayaklarının yeridir (oturağın 37 cm önü); yön 0: güneye bakar.
+// Parkta iki, meydanda beş bankın ikişer yeri. Konum, oturanın ayaklarının yeridir (oturağın 37 cm önü); yön 0: güneye bakar.
 // Yerleşim dosyasındaki SM_BenchPark ile aynı kalmalı: Tools/Kontrol/varlik_denetle.py karşılaştırır
 const std::vector<FBenchSeat>& FNeighborhood::BenchSeats()
 {
-	static const std::vector<FBenchSeat> S = {{"bank_1", {17.64f, 25.55f}, 0.0f}, {"bank_1", {18.36f, 25.55f}, 0.0f}, {"bank_2", {26.48f, 26.03f}, 0.0f}, {"bank_2", {27.20f, 26.03f}, 0.0f}};
+	static const std::vector<FBenchSeat> S = {{"bank_1", {17.64f, 25.55f}, 0.0f}, {"bank_1", {18.36f, 25.55f}, 0.0f}, {"bank_2", {26.48f, 26.03f}, 0.0f}, {"bank_2", {27.20f, 26.03f}, 0.0f},
+		// meydan (Tools/Blender/meydan.py, BENCH)
+		{"bank_3", {106.64f, 13.00f}, 0.0f}, {"bank_3", {107.36f, 13.00f}, 0.0f}, {"bank_4", {106.64f, -7.00f}, 180.0f}, {"bank_4", {107.36f, -7.00f}, 180.0f},
+		{"bank_5", {117.00f, 2.64f}, 270.0f}, {"bank_5", {117.00f, 3.36f}, 270.0f}, {"bank_6", {99.14f, 18.60f}, 0.0f}, {"bank_6", {99.86f, 18.60f}, 0.0f},
+		{"bank_7", {114.14f, -11.80f}, 180.0f}, {"bank_7", {114.86f, -11.80f}, 180.0f}};
 	return S;
 }
 

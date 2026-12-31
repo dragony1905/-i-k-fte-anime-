@@ -1251,6 +1251,230 @@
      23.2
     ],
     "kind": "oyun"
+   },
+   {
+    "id": "cami_bati",
+    "at": [
+     58,
+     4.1
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "cami_onu",
+    "at": [
+     81.7,
+     4.1
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "cw5_k",
+    "at": [
+     87.4,
+     4.1
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "meydan_bk",
+    "at": [
+     96.5,
+     6.0
+    ],
+    "kind": "meydan"
+   },
+   {
+    "id": "gn_evler",
+    "at": [
+     63,
+     -4.1
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "cw5_g",
+    "at": [
+     87.4,
+     -4.1
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "meydan_bg",
+    "at": [
+     97.5,
+     -5.0
+    ],
+    "kind": "meydan"
+   },
+   {
+    "id": "cami_kapi_g",
+    "at": [
+     81.7,
+     7.0
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "sadirvan_g",
+    "at": [
+     81.7,
+     15.7
+    ],
+    "kind": "sadirvan"
+   },
+   {
+    "id": "avlu_bati",
+    "at": [
+     77.3,
+     19.5
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "kapi_cami",
+    "at": [
+     74.2,
+     19.5
+    ],
+    "kind": "cami"
+   },
+   {
+    "id": "avlu_gd",
+    "at": [
+     84.7,
+     16.2
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "sadirvan_d",
+    "at": [
+     85.6,
+     19.5
+    ],
+    "kind": "sadirvan"
+   },
+   {
+    "id": "cami_kapi_d",
+    "at": [
+     92.0,
+     19.5
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "meydan_bd",
+    "at": [
+     94.6,
+     16.6
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "avlu_kb",
+    "at": [
+     78.4,
+     22.8
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "sadirvan_k",
+    "at": [
+     81.7,
+     23.3
+    ],
+    "kind": "sadirvan"
+   },
+   {
+    "id": "meydan_k1",
+    "at": [
+     101.0,
+     9.3
+    ],
+    "kind": "meydan"
+   },
+   {
+    "id": "meydan_k",
+    "at": [
+     107,
+     11.2
+    ],
+    "kind": "meydan"
+   },
+   {
+    "id": "meydan_kd",
+    "at": [
+     113.0,
+     9.0
+    ],
+    "kind": "meydan"
+   },
+   {
+    "id": "meydan_d",
+    "at": [
+     115.4,
+     3.0
+    ],
+    "kind": "meydan"
+   },
+   {
+    "id": "meydan_gd",
+    "at": [
+     113.0,
+     -3.0
+    ],
+    "kind": "meydan"
+   },
+   {
+    "id": "meydan_g",
+    "at": [
+     107,
+     -5.3
+    ],
+    "kind": "meydan"
+   },
+   {
+    "id": "bank_3",
+    "at": [
+     107,
+     12.4
+    ],
+    "kind": "bank"
+   },
+   {
+    "id": "bank_4",
+    "at": [
+     107,
+     -6.3
+    ],
+    "kind": "bank"
+   },
+   {
+    "id": "bank_5",
+    "at": [
+     116.4,
+     3.0
+    ],
+    "kind": "bank"
+   },
+   {
+    "id": "bank_6",
+    "at": [
+     99.5,
+     17.9
+    ],
+    "kind": "bank"
+   },
+   {
+    "id": "bank_7",
+    "at": [
+     114.5,
+     -11.1
+    ],
+    "kind": "bank"
    }
   ],
   "edges": [
@@ -1562,6 +1786,166 @@
    {
     "a": "bank_2",
     "b": "salincak",
+    "cross": false
+   },
+   {
+    "a": "kn_dogu",
+    "b": "cami_bati",
+    "cross": false
+   },
+   {
+    "a": "cami_bati",
+    "b": "cami_onu",
+    "cross": false
+   },
+   {
+    "a": "cami_onu",
+    "b": "cw5_k",
+    "cross": false
+   },
+   {
+    "a": "cw5_k",
+    "b": "meydan_bk",
+    "cross": false
+   },
+   {
+    "a": "gn_dogu",
+    "b": "gn_evler",
+    "cross": false
+   },
+   {
+    "a": "gn_evler",
+    "b": "cw5_g",
+    "cross": false
+   },
+   {
+    "a": "cw5_g",
+    "b": "meydan_bg",
+    "cross": false
+   },
+   {
+    "a": "cw5_k",
+    "b": "cw5_g",
+    "cross": true
+   },
+   {
+    "a": "cami_onu",
+    "b": "cami_kapi_g",
+    "cross": false
+   },
+   {
+    "a": "cami_kapi_g",
+    "b": "sadirvan_g",
+    "cross": false
+   },
+   {
+    "a": "sadirvan_g",
+    "b": "avlu_bati",
+    "cross": false
+   },
+   {
+    "a": "avlu_bati",
+    "b": "kapi_cami",
+    "cross": false
+   },
+   {
+    "a": "sadirvan_g",
+    "b": "avlu_gd",
+    "cross": false
+   },
+   {
+    "a": "avlu_gd",
+    "b": "sadirvan_d",
+    "cross": false
+   },
+   {
+    "a": "sadirvan_d",
+    "b": "cami_kapi_d",
+    "cross": false
+   },
+   {
+    "a": "cami_kapi_d",
+    "b": "meydan_bd",
+    "cross": false
+   },
+   {
+    "a": "meydan_bd",
+    "b": "meydan_bk",
+    "cross": false
+   },
+   {
+    "a": "avlu_bati",
+    "b": "avlu_kb",
+    "cross": false
+   },
+   {
+    "a": "avlu_kb",
+    "b": "sadirvan_k",
+    "cross": false
+   },
+   {
+    "a": "meydan_bk",
+    "b": "meydan_k1",
+    "cross": false
+   },
+   {
+    "a": "meydan_k1",
+    "b": "meydan_k",
+    "cross": false
+   },
+   {
+    "a": "meydan_k",
+    "b": "meydan_kd",
+    "cross": false
+   },
+   {
+    "a": "meydan_kd",
+    "b": "meydan_d",
+    "cross": false
+   },
+   {
+    "a": "meydan_d",
+    "b": "meydan_gd",
+    "cross": false
+   },
+   {
+    "a": "meydan_gd",
+    "b": "meydan_g",
+    "cross": false
+   },
+   {
+    "a": "meydan_g",
+    "b": "meydan_bg",
+    "cross": false
+   },
+   {
+    "a": "meydan_k",
+    "b": "bank_3",
+    "cross": false
+   },
+   {
+    "a": "meydan_g",
+    "b": "bank_4",
+    "cross": false
+   },
+   {
+    "a": "meydan_d",
+    "b": "bank_5",
+    "cross": false
+   },
+   {
+    "a": "meydan_k1",
+    "b": "bank_6",
+    "cross": false
+   },
+   {
+    "a": "meydan_gd",
+    "b": "bank_7",
+    "cross": false
+   },
+   {
+    "a": "meydan_bk",
+    "b": "meydan_bg",
     "cross": false
    }
   ]

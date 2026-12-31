@@ -20,6 +20,8 @@ from embreex.mesh_construction import TriangleMesh
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LO, HI = np.array([-46.0, -17.0, 0.0]), np.array([46.0, 44.0, 8.0])   # metre, plan ekseni (+Y kuzey)
 N = np.array([368, 244, 20])
+# Meydan bölgesi aynı dokunun alt bölümünde, 50 cm'lik hücrelerle durur (KofteMaterials.cpp, "Hacim" ile aynı): sütun 0-155, satır 246-355
+LOB, HIB, NB, ROWS = np.array([46.0, -22.0, 0.0]), np.array([124.0, 33.0, 8.0]), np.array([156, 110, 20]), 356
 LO2, HI2, N2 = np.array([-4.6, 5.6, 0.0]), np.array([4.6, 14.4, 3.4]), np.array([92, 88, 34])   # dükkânın içi
 EMAX = 6.0                                                             # dokudaki 1,0 kaç lüks
 MATS = json.load(open(os.path.join(ROOT, "RawAssets/materials.json"), encoding="utf-8"))["materials"]
@@ -72,7 +74,7 @@ def load(name):                                      # GLB -> {tür: üçgenler 
 
 def world():
     tris = {0: [], 1: []}; col = {0: [], 1: []}; lights = []; indoor = []
-    for f in ("neighborhood_layout", "shop_layout"):
+    for f in ("neighborhood_layout", "shop_layout", "meydan_layout"):
         s = json.load(open(os.path.join(ROOT, "Content/Data", f + ".json"), encoding="utf-8")); o = np.array(s.get("origin_world", [0, 0, 0]), float)
         for i in s["instances"]:
             t = i.get("tag") or ""
@@ -209,6 +211,17 @@ def main():
     sc = {k: scene(v) for k, v in tris.items() if len(v)}
     a2 = shop(sc, alb, indoor, t0)
     if "--yalniz-dukkan" in sys.argv: cv2.imwrite("/tmp/isik_ic.png", cv2.resize(np.hstack([cv2.cvtColor(a2[z * N2[1]:(z + 1) * N2[1], :, :3], cv2.COLOR_RGB2BGR) for z in (1, 9, 20, 30)] + [cv2.cvtColor(a2[9 * N2[1]:10 * N2[1], :, 3], cv2.COLOR_GRAY2BGR)]), None, fx=4, fy=4)); return
+    A, B = zone(sc, alb, lights, LO, HI, N, t0), zone(sc, alb, lights, LOB, HIB, NB, t0); out = []
+    for a, b in zip(A, B):                           # iki bölge tek dokuda: üstte mahalle, altta meydan; arada iki boş satır
+        c = np.zeros((N[0], ROWS, N[2], 4)); c[..., :3] = 0.5; c[:, ROWS - N[1]:] = a; c[:NB[0], :NB[1]] = b; c[:NB[0], NB[1]] = b[:, -1]; c[NB[0], :NB[1]] = b[-1]; c[:, ROWS - N[1] - 1] = a[:, 0]; out.append(c)
+    a8, l8 = write("V_Sky", out[0]), write("V_Lamp", out[1]); print(f"{time.time() - t0:.0f} sn")
+    if "--onizle" in sys.argv:                       # insan gözüyle denetim: 0. ve 3. dilim
+        tile = lambda im, z: im[z * ROWS:(z + 1) * ROWS]
+        g = lambda z: cv2.cvtColor(tile(a8, z)[..., 3], cv2.COLOR_GRAY2BGR); m = lambda z: cv2.cvtColor(tile(l8, z)[..., :3], cv2.COLOR_RGB2BGR)
+        im = np.vstack([np.hstack([g(0), m(0)]), np.hstack([g(3), m(3)])]); cv2.imwrite("/tmp/isik.png", cv2.resize(im, None, fx=1.6, fy=1.6, interpolation=cv2.INTER_CUBIC))
+
+
+def zone(sc, alb, lights, LO, HI, N, t0):            # bir bölgenin gökyüzü ve lamba hacmi (kodlanmış)
     P = cells(LO, HI, N); M = len(P); ok = solid(sc, P); print(f"katı içi {100 * (1 - ok.mean()):.1f} %  {time.time() - t0:.0f} sn")
     # --- gökyüzü açıklığı: üst yarımkürede 128 yön
     S = 128; v0 = np.zeros(M, np.float32); v1 = np.zeros((M, 3), np.float32); far = np.full(M, 60.0)
@@ -225,11 +238,7 @@ def main():
     sky = np.stack([2 * v1[:, 0], 2 * v1[:, 1], v1[:, 2] - 0.5 * v0, s0], 1).astype(np.float64)
     sky, _ = dilate(sky.reshape(shp), o3, 12); lamp, _ = dilate(lamp.reshape(shp), o3, 12); smooth(sky, 0.55); smooth(lamp, 0.55)
     enc = np.concatenate([sky[..., :3] + 0.5, sky[..., 3:]], -1); q = srgb(np.clip(lamp / EMAX, 0, 1)); q[..., 3] = np.sqrt(np.clip(lamp[..., 3] / EMAX, 0, 1))
-    a8, l8 = write("V_Sky", enc), write("V_Lamp", q); print(f"{time.time() - t0:.0f} sn")
-    if "--onizle" in sys.argv:                       # insan gözüyle denetim: 0. ve 3. dilim
-        tile = lambda im, z: im[z * N[1]:(z + 1) * N[1]]
-        g = lambda z: cv2.cvtColor(tile(a8, z)[..., 3], cv2.COLOR_GRAY2BGR); m = lambda z: cv2.cvtColor(tile(l8, z)[..., :3], cv2.COLOR_RGB2BGR)
-        im = np.vstack([np.hstack([g(0), m(0)]), np.hstack([g(3), m(3)]), np.hstack([g(9), m(9)])]); cv2.imwrite("/tmp/isik.png", cv2.resize(im, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC))
+    return enc, q
 
 
 NG_SIGN = 1.0

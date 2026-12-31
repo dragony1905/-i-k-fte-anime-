@@ -25,6 +25,7 @@ public:
 	USoundWave* Sound(FName Name);         // "S_DoorChime"
 	UMaterialInterface* Material(FName Name);
 	UTexture2D* Texture(FName Name, bool bQuiet = false);
+	void Forget(const FString& Path) { Cache.Remove(Path); } // kaldırılan bölgenin varlığı bellekte tutulmasın
 	const TSet<FString>& Missing() const { return MissingNames; }
 
 	// Data/<Ad>.json okur

@@ -356,7 +356,7 @@ def _(m):
 def _(m):
     g = ("M_Grass", "#C3C6B0")
     for a in ((-160, 47, 160, 170), (-160, -140, 160, -17), (-160, -17, B0, 34.6), (B1, -17, 160, 34.6), (-160, 34.6, -75, 47), (75, 34.6, 160, 47)): field(m, lin(a[0], a[2], 80), lin(a[1], a[3], 60), lambda x, y: -.02, *g)
-    for s in (-1, 1):                                     # kapalı yolun uzantısı: boşluk görünmez
+    for s in (-1,):                                       # kapalı yolun uzantısı: boşluk görünmez (doğuda SM_GroundMeydan)
         a, b = sorted((s * 46, s * 92)); xs = lin(a, b, 11.5)
         field(m, xs, [-2.75, 0, 2.75], z_main, "M_Asphalt", ASPH); field(m, xs, [29.25, 31.5, 33.75], z_ray, "M_Asphalt", ASPH)
         for y0, y1, z in ((2.75, 3.05, .002), (-3.05, -2.75, .002)): flat(m, a, y0, b, y1, z, "M_Concrete", CONC)
@@ -365,7 +365,7 @@ def _(m):
         for y0, y1 in ((5.2, 9.5), (-9.5, -5.2), (24.5, 27.6)): flat(m, a, y0, b, y1, .10, "M_Concrete", "#BFBBB0")
         for i in range(8): paint(m, a + 1.2 + i * 5.6, -.07, a + 3.6 + i * 5.6, .07, z_main)
         for y in (2.4, -2.52): paint(m, a, y, b, y + .12, z_main)
-    m.collide((40, 40, .3), (-66, 8, -.17)); m.collide((40, 40, .3), (66, 8, -.17))
+    m.collide((40, 40, .3), (-66, 8, -.17))
 
 
 def main(names):

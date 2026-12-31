@@ -1,0 +1,26 @@
+{
+ "name": "SM_Sadirvan",
+ "category": "Meydan",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Meydan/SM_Sadirvan.fbx",
+ "glb": "RawAssets/Meshes/Meydan/SM_Sadirvan.glb",
+ "triangles": 5836,
+ "dimensions_m": [
+  6.24,
+  6.24,
+  6.43
+ ],
+ "materials": [
+  "M_Concrete",
+  "M_Plaster",
+  "M_Water",
+  "M_TileIznik",
+  "M_Gold",
+  "M_WoodWarm",
+  "M_MetalPainted"
+ ],
+ "collisions": 11,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "sekizgen şadırvan: mermer hazne, musluklar, tabureler, sekiz sütun ve kubbe"
+}

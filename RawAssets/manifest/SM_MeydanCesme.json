@@ -1,0 +1,22 @@
+{
+ "name": "SM_MeydanCesme",
+ "category": "Meydan",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Meydan/SM_MeydanCesme.fbx",
+ "glb": "RawAssets/Meshes/Meydan/SM_MeydanCesme.glb",
+ "triangles": 3028,
+ "dimensions_m": [
+  8.0,
+  8.0,
+  2.9
+ ],
+ "materials": [
+  "M_Concrete",
+  "M_Water",
+  "M_Plaster"
+ ],
+ "collisions": 4,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "meydanın fıskiyeli havuzu, çapı 8 m"
+}

@@ -3,6 +3,7 @@
 #include "Core/KofteGameMode.h"
 #include "Core/KofteGameSubsystem.h"
 #include "Core/KofteUserSettings.h"
+#include "Kofte/Districts.h"
 #include "Cooking/KofteKitchen.h"
 #include "People/KofteAnimInstance.h"
 #include "People/KofteCrowd.h"
@@ -11,6 +12,7 @@
 #include "Player/KofteController.h"
 #include "World/KofteContact.h"
 #include "World/KofteDirector.h"
+#include "World/KofteDistrict.h"
 #include "World/KofteInterior.h"
 #include "World/KofteParticles.h"
 #include "Audio/KofteAudio.h"
@@ -344,9 +346,18 @@ void AKofteSmoke::CheckWalls()
 	auto Blocked = [&](FVec2 From, FVec2 To, double Z) { FHitResult H; return GetWorld()->SweepSingleByChannel(H, KofteUE::ToUE(From, Z), KofteUE::ToUE(To, Z), FQuat::Identity, ECC_Pawn, Body, Q); };
 	int32 Tried = 0;
 	TArray<FString> Open;
-	auto Out = [&](FVec2 P, FVec2 Dir) { for (const double Z : {1.0, 2.2, 5.0}) { ++Tried; if (!Blocked(P, P + Dir * 4.0f, Z)) Open.Add(FString::Printf(TEXT("%.0f,%.0f (%.0f m)"), P.X, P.Y, Z)); } };
-	for (float X = -45.0f; X <= 45.0f; X += 1.5f) { Out({X, -14.6f}, {0, -1}); if (X < -42.5f || X > -25.5f) Out({X, 33.6f}, {0, 1}); else if (X > -41.0f && X < -27.0f) Out({X, 36.6f}, {0, 1}); }
-	for (float Y = -14.5f; Y <= 33.8f; Y += 1.5f) { Out({-44.6f, Y}, {-1, 0}); Out({44.6f, Y}, {1, 0}); }
+	// Bölge listesinin bütün dış kenarları boyunca, her 1,5 m'de üç yükseklikte dışarı itilir
+	for (const Kofte::FEdge& E : FCityMap::Get().Edges())
+	{
+		const FVec2 Along = E.B - E.A;
+		const int32 Steps = FMath::Max(1, FMath::CeilToInt32(Along.Len() / 1.5f));
+		for (int32 K = 0; K <= Steps; ++K)
+		{
+			const FVec2 P = E.A + Along * ((K + 0.0f) / Steps) - E.Out * 0.7f;
+			if (!FCityMap::Get().Walkable(P)) continue; // köşenin dışı
+			for (const double Z : {1.0, 2.2, 5.0}) { ++Tried; if (!Blocked(P, P + E.Out * 4.0f, Z)) Open.Add(FString::Printf(TEXT("%.0f,%.0f (%.0f m)"), P.X, P.Y, Z)); }
+		}
+	}
 	Check(TEXT("harita_siniri"), Open.Num() == 0, Open.Num() ? TEXT("acik yerler: ") + FString::Join(Open, TEXT("; ")).Left(300) : FString::Printf(TEXT("%d noktadan disari cikma denendi, hepsi engellendi"), Tried));
 
 	Tried = 0;
@@ -933,6 +944,119 @@ bool AKofteSmoke::RunSide()
 	return true;
 }
 
+// Şehir: caddenin doğusundaki meydan
+bool AKofteSmoke::RunCity()
+{
+	AKofteController* PC = Cast<AKofteController>(GetWorld()->GetFirstPlayerController());
+	AKofteCharacter* Hero = PC ? PC->Hero() : nullptr;
+	AKofteCity* Town = FindOne<AKofteCity>(GetWorld());
+	AKofteSky* Sky = FindOne<AKofteSky>(GetWorld());
+	AKofteDirector* Director = FindOne<AKofteDirector>(GetWorld());
+	const AKofteCrowd* Crowd = FindOne<AKofteCrowd>(GetWorld());
+	FGameSim& S = UKofteGameSubsystem::Get(this)->Sim();
+	if (City > 7 || !Hero || !Town || !Sky || !Director || Town->Districts().Num() < 2) return false;
+	AKofteDistrict* Square = Town->Districts()[1];
+	const double Now = GetWorld()->GetTimeSeconds();
+	auto Go = [&]() { ++City; CityAge = 0; };
+	auto Put = [&](FVec2 P, float Yaw) { Hero->StopGlide(); Hero->SetActorLocationAndRotation(KofteUE::ToUE(P, 1.0), FRotator(0, Yaw, 0), false, nullptr, ETeleportType::ResetPhysics); PC->SetControlRotation(FRotator(-8, Yaw, 0)); };
+	if (++CityAge == 1) CityBegan = Now;
+	const double Age = Now - CityBegan;
+	if (City == 0) // uzaklaşınca kalkar
+	{
+		if (CityAge == 1) { PC->SetMode(EKofteMode::Play); PC->SetViewTarget(Hero); Put({40.0f, -4.1f}, 0.0f); S.Weather.Rain = 0.0f; Faraway = FVector(-60000.0, 0.0, 200.0); }
+		if (!Square->IsReady() && Age < 40.0) return true;
+		TrySeen = FString::Printf(TEXT("%d varlik, %d parca kuruldu"), Square->Pending(), Square->NumParts());
+		if (!Square->IsReady()) { Check(TEXT("bolge_kurulur"), false, TEXT("meydan 40 sn icinde kurulamadi")); City = 8; return false; }
+		Town->Pretend = &Faraway;
+		Go();
+		return true;
+	}
+	if (City == 1) // yaklaşınca yeniden kurulur
+	{
+		if (Square->IsReady() && Age < 20.0) return true;
+		const bool bGone = !Square->IsReady() && Square->NumParts() == 0;
+		if (Town->Pretend) { Town->Pretend = nullptr; HeldMinute = bGone ? 1.0 : 0.0; CityAge = 0; CityBegan = Now; }
+		if (HeldMinute == 1.0) { HeldMinute = 2.0; return true; }
+		Go();
+		return true;
+	}
+	if (City == 2)
+	{
+		if (!Square->IsReady() && Age < 40.0) return true;
+		Check(TEXT("bolge_kurulur"), HeldMinute > 0.0 && Square->IsReady(), TrySeen + FString::Printf(TEXT("; uzaklasinca %s, donunce %.1f sn'de geri geldi"), HeldMinute > 0.0 ? TEXT("kalkti") : TEXT("KALKMADI"), Age));
+		// yürüme ağının meydandaki her düğümünde ayakta durulabilmeli
+		TArray<FString> Bad;
+		int32 Tried = 0;
+		FCollisionQueryParams Q;
+		Q.AddIgnoredActor(Hero);
+		const FNavGraph& G = FNavGraph::Get();
+		for (int32 I = 0; I < G.Num(); ++I)
+		{
+			const FNavNode& N = G.Node(I);
+			if (N.At.X < 47.0f) continue;
+			++Tried;
+			FHitResult H;
+			const FVector P = KofteUE::ToUE(N.At, 1.6);
+			if (!GetWorld()->LineTraceSingleByObjectType(H, P, P - FVector(0, 0, 220), FCollisionObjectQueryParams(ECC_WorldStatic), Q)) { Bad.Add(KofteUE::Str(N.Id) + TEXT(" altinda zemin yok")); continue; }
+			if (H.ImpactPoint.Z > 34.0 || H.ImpactPoint.Z < -4.0 || GetWorld()->OverlapBlockingTestByChannel(H.ImpactPoint + FVector(0, 0, 88), FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(22.0f, 80.0f), Q)) Bad.Add(FString::Printf(TEXT("%s dolu (%.0f cm)"), *KofteUE::Str(N.Id), H.ImpactPoint.Z));
+		}
+		Check(TEXT("meydan_gezilir"), Tried > 20 && Bad.Num() == 0, FString::Printf(TEXT("%d nokta; "), Tried) + FString::Join(Bad, TEXT(", ")).Left(300));
+		Go();
+		return true;
+	}
+	if (City == 3) // caddeden avluya gerçekten yürünür: yan kapıdan şadırvana
+	{
+		if (CityAge == 1) { Put({81.7f, 5.0f}, -90.0f); return true; }
+		if (CityAge == 4) Press(EKeys::W, true);
+		const FVec2 At = KofteUE::FromUE(Hero->GetActorLocation());
+		if (At.Y < 15.0f && Age < 12.0) return true;
+		Press(EKeys::W, false);
+		Check(TEXT("avluya_yurunur"), At.Y >= 15.0f, FString::Printf(TEXT("%.1f,%.1f noktasina kadar, %.1f sn"), At.X, At.Y, Age));
+		Go();
+		return true;
+	}
+	if (City == 4) // şadırvan ve simitçi, tuşla
+	{
+		if (CityAge < 14) { Put({81.7f, 16.4f}, -90.0f); return true; }
+		const TArray<FKofteTarget>& L = PC->Interaction()->Targets();
+		if (CityAge == 14)
+		{
+			const int32 I = L.IndexOfByPredicate([](const FKofteTarget& T) { return T.Use == EKofteUse::Wash; });
+			TrySeen = I == 0 || I == 1 ? TEXT("sadirvan onerildi") : TEXT("SADIRVAN ONERILMEDI");
+			if (I == 0 || I == 1) Tap(I == 0 ? EKeys::E : EKeys::R);
+			return true;
+		}
+		if (CityAge < 20) return true;
+		if (CityAge == 20) TrySeen += PC->GetToasts().ContainsByPredicate([](const FKofteToast& T) { return T.Icon == "damla"; }) ? TEXT(", yikandi; ") : TEXT(", YIKANMADI; ");
+		if (CityAge < 34) { Put({97.1f, 11.3f}, -45.0f); return true; }
+		if (CityAge == 34)
+		{
+			const int32 I = L.IndexOfByPredicate([](const FKofteTarget& T) { return T.Use == EKofteUse::Snack; });
+			CashBefore = S.Cash;
+			if (I == 0 || I == 1) Tap(I == 0 ? EKeys::E : EKeys::R);
+			return true;
+		}
+		if (CityAge < 42) return true;
+		Check(TEXT("meydan_isleri"), TrySeen.Contains(TEXT(", yikandi")) && CashBefore - S.Cash == FGameSim::SnackPrice, TrySeen + FString::Printf(TEXT("simit icin kasadan %lld yen cikti"), static_cast<long long>(CashBefore - S.Cash)));
+		int32 Here = 0;
+		for (const FResident& R : S.Town.Residents) Here += R.State != EAgentState::Hidden && R.State != EAgentState::InShop && R.Body.Pos.X > 46.0f;
+		UE_LOG(LogKofte, Display, TEXT("OLCUM meydanda %d komsu"), Here);
+		Go();
+		return true;
+	}
+	// görüntüler
+	static const FShot Views[] = {
+		{TEXT("cami_meydandan"), 10.5f, 0.3f, 0.0f, {108.0f, 13.5f, 1.9f}, {72.0f, 19.0f, 9.5f}, 66.0f}, {TEXT("cami_caddeden"), 15.5f, 0.3f, 0.0f, {22.0f, -1.6f, 1.8f}, {76.0f, 12.0f, 8.5f}, 48.0f},
+		{TEXT("cami_avlu"), 14.0f, 0.3f, 0.0f, {88.6f, 13.3f, 1.8f}, {74.0f, 21.0f, 5.2f}, 82.0f}, {TEXT("meydan"), 16.2f, 0.3f, 0.0f, {94.2f, -12.5f, 5.2f}, {110.0f, 6.0f, 0.8f}, 74.0f},
+		{TEXT("cami_gece"), 21.0f, 0.2f, 0.0f, {106.0f, 10.0f, 1.9f}, {72.0f, 19.0f, 9.5f}, 66.0f}, {TEXT("meydan_kusbakisi"), 14.0f, 0.3f, 0.0f, {132.0f, -34.0f, 34.0f}, {74.0f, 12.0f, 4.0f}, 52.0f}};
+	const int32 K = (CityAge - 1) / 2;
+	if (K >= (bBrief ? 1 : static_cast<int32>(UE_ARRAY_COUNT(Views)))) { Sky->Unfreeze(); City = 8; return false; }
+	const FShot& X = Views[K];
+	if (CityAge % 2) { Sky->Freeze(X.Hour, X.Cloud, X.Rain); Director->Shot(KofteUE::ToUE(X.From), KofteUE::ToUE(X.At), X.Fov); PC->SetViewTarget(Director); Wait = Sky->SettleFrames(); }
+	else { Shoot(X.Name); Wait = 4; }
+	return true;
+}
+
 // Mahalle yaşamı: konuşma ekranı gerçek tuşlarla kullanılır, komşu dükkânların hepsine girilip çıkılır
 bool AKofteSmoke::RunLife()
 {
@@ -1336,7 +1460,7 @@ void AKofteSmoke::Tick(float Dt)
 		}
 		else if (K == 17)
 		{
-			if (RunSide() || RunMove() || RunLife()) return;
+			if (RunSide() || RunMove() || RunLife() || RunCity()) return;
 			Director->Release();
 			PC->SetViewTarget(PC->GetPawn());
 			PC->SetControlRotation(AKofteGameMode::HomeTransform().Rotator());

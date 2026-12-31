@@ -1,0 +1,27 @@
+{
+ "name": "SM_SaatKulesi",
+ "category": "Meydan",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Meydan/SM_SaatKulesi.fbx",
+ "glb": "RawAssets/Meshes/Meydan/SM_SaatKulesi.glb",
+ "triangles": 3168,
+ "dimensions_m": [
+  2.3,
+  2.3,
+  10.399
+ ],
+ "materials": [
+  "M_Concrete",
+  "M_Plaster",
+  "M_WindowGlow",
+  "M_Gold",
+  "M_PaperGlow",
+  "M_Plastic",
+  "M_WoodDark",
+  "M_RoofTile"
+ ],
+ "collisions": 1,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "meydan saat kulesi, 9,6 m: dört yüzü saatli, kiremit çatılı"
+}

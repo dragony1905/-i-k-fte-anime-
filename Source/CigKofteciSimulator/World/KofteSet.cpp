@@ -30,7 +30,7 @@ void AKofteSet::Build(const FString& LayoutName, Kofte::FVec3 Origin)
 
 	// 1) Bölge parçaları: içe aktarıcının önceden birleştirdiği modeller (World/KofteBatch.h)
 	TBitArray<> Merged;
-	for (const KofteBatch::FChunk& C : KofteBatch::Plan(Layout, LayoutName.StartsWith(TEXT("shop")), &Merged))
+	for (const KofteBatch::FChunk& C : KofteBatch::Plan(Layout, KofteBatch::Prefix(LayoutName), &Merged))
 	{
 		for (const TCHAR* Suffix : {TEXT(""), TEXT("_ek")}) // "_ek": saydam ve kesmeli yüzeyler; her bölgede olmayabilir
 		{
@@ -91,6 +91,16 @@ void AKofteSet::Build(const FString& LayoutName, Kofte::FVec3 Origin)
 	BuildCables();
 	RefreshTags();
 	UpdateLamps();
+}
+
+void AKofteSet::Clear()
+{
+	for (UPrimitiveComponent* P : Parts) if (P) P->DestroyComponent();
+	Parts.Reset();
+	Tagged.Reset();
+	for (UPointLightComponent* L : Lights) if (L) L->SetVisibility(false);
+	NumChunks = 0;
+	Layout = FKofteLayout();
 }
 
 UPrimitiveComponent* AKofteSet::Part(FName Mesh) const

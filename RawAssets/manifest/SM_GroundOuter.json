@@ -4,7 +4,7 @@
  "type": "static",
  "fbx": "RawAssets/Meshes/Environment/SM_GroundOuter.fbx",
  "glb": "RawAssets/Meshes/Environment/SM_GroundOuter.glb",
- "triangles": 368,
+ "triangles": 204,
  "dimensions_m": [
   320.0,
   310.0,
@@ -17,7 +17,7 @@
   "M_Sidewalk",
   "M_RoadPaint"
  ],
- "collisions": 2,
+ "collisions": 1,
  "license": "Özgün (bu proje için kodla üretildi)",
  "source": "Tools/Blender/env_ground.py",
  "note": "mahalle zemini",
@@ -27,19 +27,6 @@
   {
    "at": [
     -66.0,
-    -7.0,
-    -0.17
-   ],
-   "size": [
-    40,
-    40,
-    0.3
-   ],
-   "yaw": 0.0
-  },
-  {
-   "at": [
-    66.0,
     -7.0,
     -0.17
    ],

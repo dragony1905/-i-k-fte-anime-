@@ -14,6 +14,8 @@ const FCityMap& FCityMap::Get()
 {
 	static const FCityMap Map({
 		{"hoshino", "Hoshinodai", "neighborhood_layout", {-46.0f, -17.0f, 46.0f, 44.0f}, {{-45.3f, -15.4f, 45.3f, 34.35f}, {-41.8f, 34.0f, -26.2f, 37.3f}}, true},
+		// Caddenin doğusu: büyük cami, avlusu ve şehir meydanı (Tools/Blender/meydan.py)
+		{"meydan", "Hoşino Meydanı", "meydan_layout", {46.0f, -22.0f, 124.0f, 33.0f}, {{45.0f, -5.6f, 92.6f, 5.6f}, {46.4f, 5.4f, 92.6f, 32.8f}, {92.4f, -21.4f, 123.0f, 32.4f}}, false},
 	});
 	return Map;
 }

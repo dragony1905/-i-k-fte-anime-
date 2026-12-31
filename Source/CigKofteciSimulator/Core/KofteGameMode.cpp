@@ -8,6 +8,7 @@
 #include "Test/KofteSmoke.h"
 #include "Misc/Paths.h"
 #include "World/KofteContact.h"
+#include "World/KofteDistrict.h"
 #include "World/KofteInterior.h"
 #include "World/KofteParticles.h"
 #include "World/KofteShop.h"
@@ -40,6 +41,7 @@ void AKofteGameMode::StartPlay()
 	UWorld* W = GetWorld();
 	W->SpawnActor<AKofteSky>(SkyClass);
 	W->SpawnActor<AKofteStreet>(StreetClass);
+	W->SpawnActor<AKofteCity>();
 	W->SpawnActor<AKofteShop>(ShopClass);
 	W->SpawnActor<AKofteCrowd>(CrowdClass);
 	W->SpawnActor<AKofteInterior>();

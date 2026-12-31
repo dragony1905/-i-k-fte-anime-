@@ -44,7 +44,7 @@ struct KOFTECORE_API FWalker
 	template <class Ar> void Serialize(Ar& A) { A & Pos & Yaw & Speed & Path & At; }
 };
 
-enum class EActivity : uint8_t { Home, Work, Market, Laundry, Flower, Bakery, Park, Play, Shrine, Vending, Stroll, EatOut, Count };
+enum class EActivity : uint8_t { Home, Work, Market, Laundry, Flower, Bakery, Park, Play, Shrine, Vending, Stroll, EatOut, Mosque, Count }; // yenileri sona eklenir: kayıtlar sayıyı saklar
 enum class EAgentState : uint8_t { Hidden, Walking, Standing, Sitting, Chatting, InShop };
 
 struct FPlanItem

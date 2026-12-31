@@ -165,6 +165,9 @@ public:
 	FYen OfferFor(EStore S, const FPreparedItem& Item) const;    // o dükkânın bu ürüne vereceği para; 0: almaz
 	bool IsFed() const { return TotalMinutes() < Life.FedUntil; }
 	bool FeedCat(int32_t Cat);
+	static constexpr FYen SnackPrice = 120;
+	bool IsSnackCartOpen() const { return Clock.Hour() >= 8.0f && Clock.Hour() < 19.0f; }
+	ECommand BuySnack();                                         // meydandaki simitçi: bir saat eli çabuk tutar
 
 	// --- kayıt
 	std::vector<uint8_t> Save() const;

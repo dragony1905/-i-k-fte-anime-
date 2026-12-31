@@ -1,0 +1,26 @@
+{
+ "name": "SM_CamiAvlu",
+ "category": "Meydan",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Meydan/SM_CamiAvlu.fbx",
+ "glb": "RawAssets/Meshes/Meydan/SM_CamiAvlu.glb",
+ "triangles": 17250,
+ "dimensions_m": [
+  22.92,
+  15.199,
+  6.27
+ ],
+ "materials": [
+  "M_Plaster",
+  "M_Concrete",
+  "M_GlassDark",
+  "M_MetalPainted",
+  "M_TileIznik",
+  "M_StonePaving",
+  "M_Sidewalk"
+ ],
+ "collisions": 32,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "caminin revaklı avlusu; ana kapı -Y, yan kapılar ±X"
+}
