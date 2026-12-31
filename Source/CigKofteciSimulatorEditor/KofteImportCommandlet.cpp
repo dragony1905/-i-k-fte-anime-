@@ -185,7 +185,7 @@ void AddLods(UStaticMesh* Mesh, int32 Triangles)
 	FStaticMeshOperations::FindOverlappingCorners(Corners, Base, UE_THRESH_POINTS_ARE_SAME);
 	Mesh->SetAutoComputeLODScreenSize(false);
 	Mesh->GetSourceModel(0).ScreenSize.Default = 1.0f;
-	for (int32 I = 0; I < 3 && Triangles * Keep[I] >= 150.0f; ++I)
+	for (int32 I = 0; I < 3 && Triangles * Keep[I] >= 60.0f; ++I)
 	{
 		FMeshDescription Out;
 		FStaticMeshAttributes(Out).Register();
@@ -282,7 +282,7 @@ void Meshes(const FString& Raw, FKofteMaterials& Mats)
 		M->SetNumSourceModels(1);
 		Before += M->GetStaticMaterials().Num();
 		const int32 Tris = M->GetMeshDescription(0)->Triangles().Num();
-		if (Tris > 600 && !Name.StartsWith(TEXT("SM_Ground")) && !Name.StartsWith(TEXT("SM_Shop"))) AddLods(M, Tris); // yer ve dükkân hep yakındır
+		if (Tris > 240 && !Name.StartsWith(TEXT("SM_Ground")) && (!Name.StartsWith(TEXT("SM_Shop")) || Name == TEXT("SM_ShopBuilding") || Name == TEXT("SM_ShopSignMain"))) AddLods(M, Tris); // yer hep yakındır; dükkânın yapısı ve tabelası karşı kaldırımdan sadeleşir
 		if (Name != TEXT("SM_SauceDrop") && Name != TEXT("SM_SkyDome") && Name != TEXT("SM_RainStreak")) MergeOpaque(M, Mats); // bunların malzemesini oyun değiştirir
 		AssignMaterials(M, Mats);
 		After += M->GetStaticMaterials().Num();
@@ -366,9 +366,10 @@ void Chunk(const KofteBatch::FChunk& C, const FKofteLayout& L, FKofteMaterials& 
 				if ((R < 25.0 && Far > 2500.0) || (R < 80.0 && Far > 5500.0)) continue;
 				int32 Use = 0;
 				while (Use + 1 < M->GetNumSourceModels() && Use < 3 && 1.66 * R / Far < ItemScreen[Use]) ++Use;
-				// Üçgen bütçesi: uzak basamakta eşya en az basamak numarası kadar sadeleşir (%50, %22, %8). 10 m'den büyük yapı (cami) ayrıntısını korur: ilk iki basamak aslı, sonrası %50
-				Use = FMath::Max(Use, FMath::Min(R > 1000.0 ? Lod / 2 : Lod, M->GetNumSourceModels() - 1));
-				Use = R > 1000.0 ? FMath::Min(Use, 1) : Use;
+				// Üçgen bütçesi: uzak basamakta eşya en az basamak numarası kadar sadeleşir (%50, %22, %8). Cami her yerden göründüğü için ayrıntısını korur: ilk iki basamak aslı, sonrası %50
+				const bool bLandmark = M->GetName().StartsWith(TEXT("SM_Cami"));
+				Use = FMath::Max(Use, FMath::Min(bLandmark ? Lod / 2 : Lod, M->GetNumSourceModels() - 1));
+				if (bLandmark) Use = FMath::Min(Use, 1);
 				while (Use > 0 && !M->GetMeshDescription(Use)) --Use;
 				FMeshDescription D = *M->GetMeshDescription(Use);
 				TArray<FPolygonGroupID> Drop;
