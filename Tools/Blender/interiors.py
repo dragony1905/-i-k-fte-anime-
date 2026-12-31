@@ -483,7 +483,7 @@ def rooms():
             clerk=P(.35, 3.95, 0), guests=[P(-1.95, 2.35, 160), P(1.95, 2.3, 200)]),
         elektrik=dict(shell="SM_RoomElectric", light=[1.10, 1.00, .84],
             items=[I("SM_StoreCounter", 2.15, 3.00, -90), I("SM_Register", 2.12, 3.45, 90, c), I("SM_ElecShelf", -2.96, 1.55, 90), I("SM_ElecShelf", -2.96, 3.40, 90), I("SM_ElecShelf", -.95, 4.96), I("SM_ElecShelf", .85, 4.96), I("SM_Table2", -.6, 2.35), I("SM_Table2", .35, 2.35), I("SM_RadioOld", -.6, 2.35, 10, .745), I("SM_Flashlight", .35, 2.35, 20, .745), I("SM_BoxCardboard", 2.75, .55, -15), I("SM_BoxCardboard", -1.9, .45, 20), I("SM_WallClock", 2.3, 5.17, 0, 2.05)],
-            goods=[G("mozaik", -.6, 2.35, 2.05), G("fenerler", .35, 2.35, 2.05, s=.8), G("sans_kedisi", 2.02, 2.35, c, -90), G("el_feneri", 2.02, 2.72, c, -90)],
+            goods=[G("mozaik", -.6, 2.35, 2.72), G("fenerler", .35, 2.35, 2.72, s=.9), G("sans_kedisi", 2.02, 2.35, c, -90), G("el_feneri", 2.02, 2.72, c, -90)],
             clerk=P(2.80, 3.05, -90), guests=[P(-2.2, 2.4, -90), P(.0, 4.1, 180)]),
         camasir=dict(shell="SM_RoomLaundry", light=[.98, 1.06, 1.12],
             items=[I("SM_Washer", -2.80, .95 + i * .76, 90) for i in range(5)] + [I("SM_Washer", -1.6 + i * .76, 4.80) for i in range(3)] + [I("SM_StoreCounter", 2.15, 3.35, -90), I("SM_Register", 2.12, 3.80, 90, c), I("SM_StaffBench", .1, 2.75, 90), I("SM_VendingMachineA", 2.40, 1.15, -90), I("SM_WallClock", 1.6, 5.17, 0, 2.05), I("SM_PotPlantC", 2.75, 4.7)],

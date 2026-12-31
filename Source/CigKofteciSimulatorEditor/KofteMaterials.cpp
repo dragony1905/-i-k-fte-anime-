@@ -165,7 +165,7 @@ if (WP.y > 15000.0)
 	}
 	float near_ = min(min(320.0 - abs(off_.x), min(-off_.y, 520.0 + off_.y)), min(off_.z, 275.0 - off_.z)); // köşeler ve eşya altları loş
 	float dark_ = 0.70 + 0.30 * saturate(near_ / 26.0);
-	fill_ = Store.rgb * ((0.40 + 1.30 * lit_) * dark_ * Store.a);
+	fill_ = Store.rgb * ((0.33 + 1.42 * lit_) * dark_ * Store.a);
 	sky_ = lerp(sky_, 0.14, saturate(Store.a * 4.0 - 3.0));
 	raw_ = 1.0; // içeride ıslaklık ve kar olmaz
 }
@@ -212,7 +212,7 @@ if (rin_ > 0.01)
 	}
 	refl_ = (env_ + dot(Room.rgb, 0.3333) * float3(1.10, 1.0, 0.86) * min(glint_ * 0.72, 18.0)) * brdf_ * rin_;
 }
-if (WP.y > 15000.0) refl_ += Store.rgb * lerp(float3(0.26, 0.21, 0.16), float3(1.05, 1.02, 0.96), smoothstep(-0.30, 0.85, ray_.z)) * brdf_ * saturate(Store.a * 4.0 - 3.0); // komşu dükkânın odası
+if (WP.y > 15000.0) refl_ += Store.rgb * lerp(float3(0.16, 0.13, 0.10), float3(0.66, 0.64, 0.61), smoothstep(-0.30, 0.90, ray_.z)) * brdf_ * saturate(Store.a * 4.0 - 3.0); // komşu dükkânın odası
 )");
 
 // Caddedeki parlak yüzeyler (vitrin camı, su birikintisi, ıslak asfalt, araba boyası) karşı kaldırımı yansıtır. Telefon ve tarayıcı çizicisinin

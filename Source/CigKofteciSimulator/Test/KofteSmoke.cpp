@@ -967,7 +967,7 @@ bool AKofteSmoke::RunLife()
 		{
 			for (FResident& R : S.Town.Residents)
 			{
-				if (R.State != EAgentState::Hidden || R.bGoingToPlayer || R.P.Chatty < 0.4f || R.Doing == EActivity::Work) continue;
+				if (R.State != EAgentState::Hidden || R.bGoingToPlayer || R.P.Chatty < 0.4f || R.Doing == EActivity::Work || SideTried.Contains(R.Id)) continue;
 				LifeId = R.Id;
 				R.State = EAgentState::Standing;
 				R.Doing = EActivity::Stroll;
@@ -981,6 +981,15 @@ bool AKofteSmoke::RunLife()
 			return true;
 		}
 		if (LifeAge < 14) return true;
+		if (!PC->Person(LifeId) && SideTried.Num() < 12) // yakında aynı modelden biri varken ikizi çizilmez: bir başkasını dene
+		{
+			SideTried.Add(LifeId);
+			S.Town.Residents[static_cast<size_t>(LifeId)].State = EAgentState::Hidden;
+			LifeId = -1;
+			LifeAge = 2;
+			return true;
+		}
+		SideTried.Reset();
 		const bool bOpen = PC->StartTalk(LifeId);
 		LifeSeen = FString::Printf(TEXT("%s: "), LifeId >= 0 ? *KofteUE::Str(S.Town.Residents[static_cast<size_t>(LifeId)].Name) : TEXT("kimse"));
 		if (!bOpen || PC->Mode() != EKofteMode::Talk) { Check(TEXT("sohbet_dostluk"), false, LifeSeen + TEXT("konusma acilmadi")); Go(3); return true; }
@@ -1069,13 +1078,15 @@ bool AKofteSmoke::RunLife()
 		if (!Who || Who->IsHidden() || FMath::Abs(Feet) > 6.0 || bStuck || In->Spots().Num() < 2 || !Hero->bInsideShop) LifeBad.Add(FString::Printf(TEXT("%s: calisan %d, ayak %.0f cm, %s, %d urun"), *Id, Who && !Who->IsHidden() ? 1 : 0, Feet, bStuck ? TEXT("sikismis") : TEXT("serbest"), In->Spots().Num()));
 		LifeSeen += FString::Printf(TEXT("%s: %d esya, %d urun, calisan %s, %d musteri; "), *Id, In->Pieces(), In->Spots().Num(), In->ClerkId() >= 0 ? TEXT("komsu") : TEXT("kendi"), In->Shoppers());
 		const FVector Mid = In->ExitAt();
+		Hero->SetActorHiddenInGame(true); // oda çekimi: önünde kendisi durmasın
 		ShootFrom(Mid + FVector(0, -18, 92), Mid + FVector(0, -360, -6), 88.0f, *FString::Printf(TEXT("ic_%s"), *Id));
 		Go(LifeStore == 0 ? 6 : 8);
+		Wait = 3;
 		return true;
 	}
 	if (Life == 6) // market: rafın önünden tuşla satın alma
 	{
-		if (LifeAge == 1) { PC->SetViewTarget(Hero); }
+		if (LifeAge == 1) { PC->SetViewTarget(Hero); Hero->SetActorHiddenInGame(false); }
 		const FVector At = In->Spots()[1].At;
 		if (LifeAge < 12) { Put(FVector(At.X + 72.0, At.Y, 84.0), 180.0f); return true; }
 		if (LifeAge == 12)
@@ -1120,7 +1131,7 @@ bool AKofteSmoke::RunLife()
 	}
 	if (Life == 8) // kapıdan sokağa
 	{
-		if (LifeAge == 1) PC->SetViewTarget(Hero);
+		if (LifeAge == 1) { PC->SetViewTarget(Hero); Hero->SetActorHiddenInGame(false); }
 		if (LifeAge < 12) { Put(FVector(In->ExitAt().X, In->ExitAt().Y - 75.0, 84.0), 90.0f); return true; }
 		if (LifeAge == 12)
 		{
