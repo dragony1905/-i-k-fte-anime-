@@ -1194,16 +1194,16 @@ bool AKofteSmoke::RunCity()
 	}
 	if (City == 8) // basketbol: top tuşla alınır, gösterge yeşildeyken atılır, sayı yazılır
 	{
-		// yavaş makinede güç göstergesi bir karede yeşili atlıyordu: bu bölümde oyun zamanı kare başına en çok 0,09 sn ilerler
-		UGameplayStatics::SetGlobalTimeDilation(this, FMath::Clamp(0.09f / FMath::Max(0.001f, static_cast<float>(FApp::GetDeltaTime())), 0.05f, 1.0f));
+		// yavaş makinede güç göstergesi bir karede yeşili atlıyordu: bu bölümde oyun zamanı kare başına en çok 0,04 sn ilerler, atış göstergenin tam ortasına denk gelir
+		UGameplayStatics::SetGlobalTimeDilation(this, FMath::Clamp(0.04f / FMath::Max(0.001f, static_cast<float>(FApp::GetDeltaTime())), 0.02f, 1.0f));
 		if (CityAge < 12) { Put({182.0f, 15.5f}, 90.0f); RideSeen = TEXT(""); bRideShot = false; return true; }
 		if (CityAge == 12) { if (!TapFor(Offered(EKofteUse::TakeBall))) RideSeen = TEXT("TOP ONERILMEDI; "); return true; }
 		if (CityAge < 18) return true;
-		if (Yard && Yard->Score() == 0 && Age < 60.0)
+		if (Yard && Yard->Score() == 0 && Age < 45.0)
 		{
 			const float Next = Yard->Power() + static_cast<float>(GetWorld()->GetDeltaSeconds()) / 0.95f;
 			FVector BallAt;
-			if (Yard->Aiming()) { if (Next > 0.70f && Next < 0.80f) { TapFor(Offered(EKofteUse::Shoot)); ++RideOff; } }
+			if (Yard->Aiming()) { if (Next > 0.728f && Next < 0.775f) { TapFor(Offered(EKofteUse::Shoot)); ++RideOff; } }
 			else if (Yard->CanShoot() && CityAge % 6 == 0) { Put({181.0f, 14.6f}, 90.0f); TapFor(Offered(EKofteUse::Aim)); }
 			else if (Yard->HasBall() && !bRideShot && RideOff > 0) { bRideShot = true; const FVector P = Hero->GetActorLocation(); ShootFrom(P + FVector(-260, 190, 60), P + FVector(30, -40, 45), 62.0f, TEXT("basket_sut")); Wait = 2; }
 			else if (!Yard->HasBall()) { PC->SetViewTarget(Hero); if (Yard->BallNear(Hero->GetActorLocation(), BallAt)) { if (CityAge % 5 == 0) TapFor(Offered(EKofteUse::TakeBall)); } else if (CityAge % 25 == 0) { const FVec2 B = Yard->BallAt(); Put(B + FVec2(0.0f, 0.9f), 90.0f); } }
