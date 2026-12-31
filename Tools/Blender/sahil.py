@@ -285,7 +285,7 @@ def _(m):
         m.box((.06, 1.55, .07), (x, -.12, .27), "M_WoodWarm", AHSAP, bevel=.008)
         for y in (-.78, .46): m.box((.06, .08, .30), (x, y, 0), "M_WoodWarm", KOYU, base="bottom", bevel=.006)
         m.box((.06, .78, .06), (x, .88, .55), "M_WoodWarm", AHSAP, (38, 0, 0), .008)
-        m.box((.05, .05, .50), (x, .92, .24), "M_WoodWarm", KOYU, (-28, 0, 0), .006)
+        m.box((.05, .05, .68), (x, 1.085, .33), "M_WoodWarm", KOYU, (6, 0, 0), .006)  # sırtlığı arkadan taşıyan ayak
     n = 5
     for i in range(n):
         x = -.31 + i * .124 + .062; c = "#FFFFFF" if i % 2 else "#3E9FC8"

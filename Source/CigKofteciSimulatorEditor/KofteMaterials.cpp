@@ -153,7 +153,7 @@ float3 fill_ = Room.rgb * bake_ * in_ * (0.80 + 0.20 * RN.z) + (VLamp.rgb * Lamp
 fill_ += SunCol.rgb * (0.12 * VSky.a * edge_ * Vol * (1.0 - raw_) * (1.0 - 0.96 * SunDr.a) * (0.65 - 0.35 * RN.z));
 // Komşu dükkânların odası (World/KofteInterior, haritanın 200 m güneyinde; o an yalnızca biri kurulu): dört tavan lambası burada hesaplanır
 BRANCH
-if (WP.y > 15000.0)
+if (abs(WP.y - 20000.0) < 3000.0 && abs(WP.x) < 1500.0 && WP.z < 2500.0) // güneydeki uzak dağlar da bu hizada: yalnız odanın kendisi
 {
 	float3 at_ = WP - float3(0.0, 20000.0, 0.0);
 	float3 off_ = at_ + RN * 26.0;
@@ -213,7 +213,7 @@ if (rin_ > 0.01)
 	}
 	refl_ = (env_ + dot(Room.rgb, 0.3333) * float3(1.10, 1.0, 0.86) * min(glint_ * 0.72, 18.0)) * brdf_ * rin_;
 }
-if (WP.y > 15000.0) refl_ += Store.rgb * lerp(float3(0.16, 0.13, 0.10), float3(0.66, 0.64, 0.61), smoothstep(-0.30, 0.90, ray_.z)) * brdf_ * saturate(Store.a * 4.0 - 3.0); // komşu dükkânın odası
+if (abs(WP.y - 20000.0) < 3000.0 && abs(WP.x) < 1500.0 && WP.z < 2500.0) refl_ += Store.rgb * lerp(float3(0.16, 0.13, 0.10), float3(0.66, 0.64, 0.61), smoothstep(-0.30, 0.90, ray_.z)) * brdf_ * saturate(Store.a * 4.0 - 3.0); // komşu dükkânın odası
 )");
 
 // Caddedeki parlak yüzeyler (vitrin camı, su birikintisi, ıslak asfalt, araba boyası) karşı kaldırımı yansıtır. Telefon ve tarayıcı çizicisinin
@@ -374,7 +374,7 @@ UMaterial* FKofteMaterials::Surface(const TCHAR* Name, int32 Kind)
 		auto* E = G.Hlsl(TEXT("Yüzey"), Colour + FString(RoomCode) + TEXT(R"(
 // Büyük ölçekli hafif renk oynaması döşeme tekrarını gizler
 float3 w = WP * 0.0042;
-c *= 1.0 + 0.055 * sin(w.x * 1.7 + sin(w.y * 1.3)) * sin(w.y * 1.9 + sin(w.z * 2.1 + w.x));
+c *= 1.0 + 0.055 * saturate(2.0 - length(Cam - WP) / 9000.0) * sin(w.x * 1.7 + sin(w.y * 1.3)) * sin(w.y * 1.9 + sin(w.z * 2.1 + w.x));
 Rough = ORM.g * RoughK;
 Metal = ORM.b * MetalK;
 Ao = lerp(1.0, ORM.r, 0.85);
