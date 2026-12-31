@@ -1,4 +1,4 @@
 # GEMINI raporu
 
 ## 31 Aralık 2026
-Kullanılmadı. Tarayıcı bağlantısı ve kullanıcının oturumu gerekiyor; hiçbir bulgu Gemini'ye ait değildir.
+Tarayıcıda oturum açık (Plus). Kullanıcı oyunun test görüntülerinin yüklenmesine kalıcı onay verdi. Henüz görüntü gönderilmedi; yeni sürümün görüntüleri bekleniyor.

@@ -1,16 +1,13 @@
 # Durum
 
-Güncelleyen: Claude Opus, 31 Aralık 2026, 19.55 (Türkiye). Dal `asama-5`, başlangıç commit'i `1200dd7`; paketler main `17e994d` üzerinden.
+Güncelleyen: Claude Opus, 31 Aralık 2026, 20.50 (Türkiye). Dal `asama-5`; paketler main `17e994d` üzerinden.
 
-| İş | Koşu | Durum |
-|---|---|---|
-| Android paketi | 53000633141 | derleme bitti, paketleme sürüyor |
-| Tarayıcı paketi | 53000636598 | derleme bitti, paketleme sürüyor |
-| Windows paketi | 53000640458 | motor hazırlanıyor |
-| Oyun içi test, main 17e994d (sahil dahil) | 53000577798 | sürüyor |
-| Oyun içi test, asama-5 | 52990095866 | sürüyor (e3b5490, futbol dahil) |
-| Son biten oyun içi test (5fbe11a) | 52990095866 | 84 denetimin 82'si geçti; kalan iki denetimin düzeltmesi yeni koşuda görülecek |
-| Çekirdek testleri, 1200dd7 | bulut makinesi | 119 test, 0 hata |
-| Varlık ve modül denetimi, 1200dd7 | bulut makinesi | temiz |
+| İş | Durum |
+|---|---|
+| Android, tarayıcı, Windows paketleri (17e994d) | sürüyor (53000633141, 53000636598, 53000640458) |
+| Oyun içi test, main 17e994d (sahil dahil) | sürüyor (53000577798) |
+| Oyun içi test, asama-5 f025c4c | sürüyor (52990095866) |
+| Son biten oyun içi test (e3b5490) | 85 denetimin 82'si geçti. Kalan: `meydan_isleri` (testin saati, düzeltildi), `futbol` (kaleci, düzeltildi), `gecersiz_piksel` (tek parlak nokta, izleniyor) |
+| 6. aşama: trafik, ışık, otomobil, bisiklet (32bfd0a) | kod bağlı; 130 çekirdek testi ve derleme denetimi geçti. Unreal'da henüz çalıştırılmadı |
 
-5. aşama henüz kapanmadı: sahil ve futbol Unreal içinde daha görülmedi.
+5. aşama henüz kapanmadı: hastane duvarı, tabelalar ve fare pistinin düzeltmesi yeni görüntülerle doğrulanacak.
