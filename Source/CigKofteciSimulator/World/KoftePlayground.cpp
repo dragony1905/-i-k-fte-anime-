@@ -11,21 +11,21 @@ using namespace Kofte;
 
 namespace
 {
-constexpr double HangZ = 222.5, SeatTop = 48.5;                  // SM_Swing: askı ve oturağın üstü (cm)
-constexpr double Half = 82.0;                                   // kapsülün yarı boyu
-constexpr double SeatRootZ = 45.0, SeatRootY = 37.0;             // oturma klipleri: kök, oturağın 37 cm önünde ve 45 cm altında (animations.json, contact)
+constexpr double YardHangZ = 222.5, YardSeatTop = 48.5;                  // SM_Swing: askı ve oturağın üstü (cm)
+constexpr double YardHalf = 82.0;                                   // kapsülün yarı boyu
+constexpr double YardRootZ = 45.0, YardRootY = 37.0;             // oturma klipleri: kök, oturağın 37 cm önünde ve 45 cm altında (animations.json, contact)
 const FVec2 PondAt(160.0f, 16.0f);                               // Tools/Blender/park.py ile aynı
 constexpr float PondX = 9.0f, PondY = 6.5f, PondZ = 0.30f;
 
 // Kanalın orta çizgisi (ileri, yukarı), m; modelleri kuran betiklerle aynı
-const std::vector<FVec2>& SlidePath(int32 Kind)
+const std::vector<FVec2>& YardPath(int32 Kind)
 {
 	static const std::vector<FVec2> Small = {{-0.76f, 1.500f}, {-0.60f, 1.475f}, {-0.42f, 1.360f}, {0.28f, 0.900f}, {1.00f, 0.425f}, {1.24f, 0.300f}, {1.46f, 0.262f}, {1.68f, 0.262f}};
 	static const std::vector<FVec2> Big = {{-0.20f, 2.41f}, {0.5f, 2.38f}, {0.95f, 2.18f}, {2.4f, 1.30f}, {2.75f, 1.17f}, {3.15f, 1.10f}, {3.6f, 0.93f}, {4.6f, 0.47f}, {5.2f, 0.36f}, {5.9f, 0.34f}};
 	return Kind ? Big : Small;
 }
-FVector Lift(FVec2 P) { return FVector(0.0, P.X * 100.0, P.Y * 100.0); } // modelin önü +Y
-const FQuat Facing(FVector::UpVector, UE_HALF_PI);                      // aktörün önü +X, aletin önü +Y
+FVector YardLift(FVec2 P) { return FVector(0.0, P.X * 100.0, P.Y * 100.0); } // modelin önü +Y
+const FQuat YardFacing(FVector::UpVector, UE_HALF_PI);                      // aktörün önü +X, aletin önü +Y
 }
 
 AKoftePlayground::AKoftePlayground()
@@ -89,7 +89,7 @@ void AKoftePlayground::Refresh()
 		{
 			FRide& R = Rides.AddDefaulted_GetRef();
 			R.Item = F.At;
-			R.Pivot = FVector(X, 0.0, HangZ);
+			R.Pivot = FVector(X, 0.0, YardHangZ);
 			R.Swing.Angle = Rng.Range(-0.12f, 0.12f); // rüzgârda hafif salınır, sonra durur
 			R.Seat = AddPart("SM_SwingSeat");
 			PlaceSeat(R);
@@ -113,7 +113,7 @@ void AKoftePlayground::PlaceSeat(FRide& R) const
 void AKoftePlayground::SeatHero(const FRide& R)
 {
 	const FQuat Turn = R.Item.GetRotation() * FQuat(FVector::ForwardVector, R.Swing.Angle);
-	Rider->RideAt(R.Item.TransformPosition(R.Pivot) + Turn.RotateVector(FVector(0.0, SeatRootY, SeatTop - SeatRootZ - HangZ)), Turn * Facing);
+	Rider->RideAt(R.Item.TransformPosition(R.Pivot) + Turn.RotateVector(FVector(0.0, YardRootY, YardSeatTop - YardRootZ - YardHangZ)), Turn * YardFacing);
 }
 
 void AKoftePlayground::Near(const FVector& Me, TArray<FSpot>& Out) const
@@ -127,7 +127,7 @@ void AKoftePlayground::Near(const FVector& Me, TArray<FSpot>& Out) const
 		{
 			// Merdivenin dibi ya da kulenin tepesi: hangisi yakınsa
 			const FVector Foot = R.Item.TransformPosition(FVector(0.0, R.Slide ? -395.0 : -205.0, 0.0)), Top = R.Item.TransformPosition(FVector(0.0, R.Slide ? -60.0 : -107.0, 0.0));
-			const bool bUp = Me.Z - Half - R.Item.GetLocation().Z > 120.0;
+			const bool bUp = Me.Z - YardHalf - R.Item.GetLocation().Z > 120.0;
 			Out.Add({I, true, bUp ? Top : Foot});
 		}
 	}
@@ -149,9 +149,9 @@ bool AKoftePlayground::Ride(int32 Id, AKofteCharacter* Hero)
 		SeatHero(R);
 		return true;
 	}
-	Run = FSlideRun(SlidePath(R.Slide));
+	Run = FSlideRun(YardPath(R.Slide));
 	Run.Start();
-	const FVector Feet = Hero->GetActorLocation() - FVector(0, 0, Half);
+	const FVector Feet = Hero->GetActorLocation() - FVector(0, 0, YardHalf);
 	Hero->BeginRide(NAME_None);
 	Climb.Add(Feet);
 	const FVector2D Deck = R.Slide ? FVector2D(-70.0, 240.0) : FVector2D(-100.0, 147.5); // platformda ayakta durulan yer
@@ -220,14 +220,14 @@ void AKoftePlayground::TickSlide(FRide& R, float Dt)
 	const FVec2 P = Run.At();
 	const FQuat Turn = R.Item.GetRotation() * FQuat(FVector::ForwardVector, -Run.Slope());
 	// Oturak noktası yolun üstünde; kök, eğimle birlikte dönmüş çerçevede önde ve aşağıda
-	const FVector Goal = R.Item.TransformPosition(Lift(P)) + Turn.RotateVector(FVector(0.0, SeatRootY, 2.0 - SeatRootZ));
-	const FVector Feet = Hero->GetActorLocation() - Hero->GetActorUpVector() * Half;
+	const FVector Goal = R.Item.TransformPosition(YardLift(P)) + Turn.RotateVector(FVector(0.0, YardRootY, 2.0 - YardRootZ));
+	const FVector Feet = Hero->GetActorLocation() - Hero->GetActorUpVector() * YardHalf;
 	const double Settle = FMath::Clamp(Run.Along / 0.45, 0.0, 1.0); // ayakta duruştan oturuşa yumuşak geçiş
-	Hero->RideAt(FMath::Lerp(Feet, Goal, FMath::Max(Settle, 1.0 - FMath::Exp(-10.0 * Dt))), FQuat::Slerp(Hero->GetActorQuat(), Turn * Facing, FMath::Max(Settle, 1.0 - FMath::Exp(-10.0 * Dt))));
+	Hero->RideAt(FMath::Lerp(Feet, Goal, FMath::Max(Settle, 1.0 - FMath::Exp(-10.0 * Dt))), FQuat::Slerp(Hero->GetActorQuat(), Turn * YardFacing, FMath::Max(Settle, 1.0 - FMath::Exp(-10.0 * Dt))));
 	if (!bDone) return;
 	// Yola devam eder gibi kalkar: kanalın ucundan yarım metre ileride
-	const FVector End = R.Item.TransformPosition(Lift(P) + FVector(0.0, 60.0, 0.0));
-	Hero->RideAt(FVector(End.X, End.Y, R.Item.GetLocation().Z), R.Item.GetRotation() * Facing);
+	const FVector End = R.Item.TransformPosition(YardLift(P) + FVector(0.0, 60.0, 0.0));
+	Hero->RideAt(FVector(End.X, End.Y, R.Item.GetLocation().Z), R.Item.GetRotation() * YardFacing);
 	GetOff();
 	Hero->Emote(EKofteFace::HappyClosed, 2.5f);
 }
