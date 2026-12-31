@@ -261,7 +261,7 @@ animasyon; Blender 5.3 ile kaydedildi, dokuları `RawAssets/Characters/Textures`
 ## Projeyi açmak
 
 En kolayı hazır paket: [CigKofteciSimulator-UE5-proje.zip](https://github.com/dragony1905/-i-k-fte-anime-/releases/download/gelisim/CigKofteciSimulator-UE5-proje.zip)
-içinde bütün Unreal varlıkları var, içe aktarma gerekmez (30 Aralık tarihli, son aşamaları içermez). Depodan açmak için:
+içinde bütün Unreal varlıkları var, içe aktarma gerekmez (31 Aralık tarihli: meydan, cami ve park var; çarşı, okul ve sahil yok). Depodan açmak için:
 
 1. Unreal Engine 5.9'u kur, `CigKofteciSimulator.uproject` dosyasını aç (C++ modülleri derlenir).
 2. Ham varlıkları bir kez içe aktar:
