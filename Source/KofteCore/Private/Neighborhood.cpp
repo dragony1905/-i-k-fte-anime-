@@ -492,6 +492,7 @@ void FNeighborhood::Update(float Dt, const FGameClock& Clock, float FootTraffic,
 		{
 			if (!R.Body.Step(Dt)) continue;
 			if (R.bGoingToPlayer) { R.AtNode = R.GoalNode; R.State = EAgentState::Standing; R.Timer = 2.0f; OutAtDoor.push_back(R.Id); continue; }
+			if (bRain && R.Doing == EActivity::Park) { R.AtNode = R.GoalNode; R.State = EAgentState::Standing; continue; } // yolda yağmura yakalanan ıslak banka oturmaz, az sonra eve döner
 			Arrive(R, Clock);
 			continue;
 		}
