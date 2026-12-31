@@ -53,6 +53,7 @@ public:
 	int32 Level(Kofte::EIngredient What) const;                           // 0..3; yolda olan tutam da sayılır
 	float Grams(Kofte::EIngredient What) const;
 	bool IsTossing() const { return Tosses.Num() > 0; }
+	FVector BottleGrip() const { return HandAt.IsZero() ? FVector::ZeroVector : GetActorTransform().TransformPosition(HandAt); } // elin şişeyi tuttuğu yer (test)
 	Kofte::EProduct Product = Kofte::EProduct::Durum;                     // miktarların hangi ürüne göre olduğu; arayüz siparişe göre yazar
 	void LayLavash();
 	void Pack(Kofte::EPackaging Type);

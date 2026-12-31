@@ -830,6 +830,22 @@ bool AKofteSmoke::RunSide()
 				const double Cost = FVector::Dist2D(P->GetActorLocation(), Hero->GetActorLocation()) + (R.Body.IsMoving() ? 1.0e6 : 0.0);
 				if (R.State != EAgentState::InShop && Cost < Best) { Best = Cost; SideId = P->Key; }
 			}
+			if (SideId < 0 && SideAge <= 6) // sabahın altısında sokak boş olabilir: bir komşu evinden çıkar
+			{
+				bool bOut = false;
+				for (const FResident& R : S.Town.Residents) bOut |= R.State == EAgentState::Walking && R.Timer == 77.0f;
+				if (!bOut) for (FResident& R : S.Town.Residents)
+				{
+					if (R.State != EAgentState::Hidden || R.bGoingToPlayer) continue;
+					R.State = EAgentState::Walking;
+					R.Doing = EActivity::Stroll;
+					R.GoalNode = R.AtNode = FNavGraph::Get().Find("kapi_dukkan");
+					R.Timer = 77.0f;
+					R.Body.Pos = FVec2(-6.0f, 4.1f);
+					R.Body.Go({FVec2(6.0f, 4.1f)});
+					break;
+				}
+			}
 			S.Town.HoldTalk(SideId, KofteUE::FromUE(Hero->GetActorLocation()), 2.0f); // yavaş makinede bir kare bir saniyeyi bulur: yanına varana dek beklesin
 			if (const AKoftePerson* P = SideId >= 0 ? Crowd->Find(SideId) : nullptr) { Goal = P->GetActorLocation(); Z = Goal.Z + 4.0; }
 			Gap = 110.0;
@@ -1024,8 +1040,15 @@ void AKofteSmoke::Tick(float Dt)
 		else if (K == 6) { Click(AKofteKitchen::ESpot::Bottle, EIngredient::HotSauce); TapAge = 0; Next(1); }
 		else if (K == 7) // şişe eldeyken: ağzı lavaşın üstünde, damlalar düşüyor
 		{
-			if (PC->Kitchen()->IsTossing() && S.Wrap.GramsOf(EIngredient::HotSauce) <= 0.0f && ++TapAge < 200) return;
+			AKofteKitchen* Desk = PC->Kitchen();
+			if (Desk->IsActorTickEnabled() && Desk->IsTossing() && S.Wrap.GramsOf(EIngredient::HotSauce) <= 0.0f && ++TapAge < 200) return;
+			// Bu makinede bir kare 0,3 sn sürer: an dondurulur ki el, hedefine yetişmiş hâliyle ölçülsün
+			if (Desk->IsActorTickEnabled()) { Desk->SetActorTickEnabled(false); TapAge = 1000; return; }
+			if (++TapAge < 1008) return;
+			const double Off = FVector::Dist(PC->Hero()->PalmLocation(), Desk->BottleGrip());
+			Check(TEXT("sise_elde"), !Desk->BottleGrip().IsZero() && Off < 9.0, FString::Printf(TEXT("avuc ile sise arasi %.1f cm"), Off));
 			Shoot(TEXT("sos"));
+			Desk->SetActorTickEnabled(true);
 			Next(20);
 		}
 		else if (K == 8) // yoğurma: su, düğmenin kendisine basılı tutunca akar
