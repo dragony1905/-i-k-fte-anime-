@@ -381,7 +381,7 @@ void AKofteKitchen::Close()
 	bDirty = true;
 	Present(NAME_None);
 	if (UKofteAudio* A = UKofteAudio::Get(this)) A->Loop("S_SaucePour", 0.0f);
-	if (Chef) { Chef->GetMesh()->SetCastShadow(true); Chef->Stand(); }
+	if (Chef) { Chef->GetMesh()->SetCastShadow(true); if (UKofteAnimInstance* Pose = Chef->Anim()) Pose->Hold(0.0f); Chef->Stand(); }
 	if (APlayerController* PC = GetWorld()->GetFirstPlayerController()) PC->SetViewTargetWithBlend(PC->GetPawn(), 0.35f, VTBlend_Cubic);
 }
 
@@ -914,7 +914,8 @@ void AKofteKitchen::PlaceTool(float Dt)
 		const FVector Up = FVector(0.30, -0.954, 0.0) * FMath::Sin(Turn) + FVector(0, 0, FMath::Cos(Turn)); // dibinden ağzına
 		Mouth = At + FMath::Lerp(FVector(0, 2.5, 21.0), FVector(0, 0, 5.0), static_cast<double>(ToolTilt)) + FVector(0, 0, Ground) + (bPress ? FVector::ZeroVector : Lift * 0.5);
 		ToolMesh->SetRelativeLocationAndRotation(Mouth - Up * Long, FRotationMatrix::MakeFromZX(Up, FVector::ForwardVector).Rotator());
-		HandAt = Mouth - Up * (Long * 0.62) + FVector(-1.0, 2.5, 0.0);
+		HandAt = Mouth - Up * (Long * 0.60); // gövdenin ortası avucun içinde
+		GripUp = Up;
 	}
 	else
 	{
@@ -993,8 +994,14 @@ void AKofteKitchen::Tick(float Dt)
 		const bool bToss = Tosses.Num() > 0;
 		const float On = bToss ? 1.0f : A->Action() == "WrapLay" ? 0.0f : bDown ? 1.0f : 0.35f;
 		const FVector Palm = World + FVector(0, 0, bToss ? TossLift + 1.5f : bDown ? 5.5f : 10.0f);
-		if (!HandAt.IsZero() && !bBoth) A->Reach(0, GetActorTransform().TransformPosition(HandAt), 1.0f); // sağ el şişeyi tutar
-		else A->Reach(0, Palm + Right * (bBoth ? 8.0 : 1.5), On);
+		if (!HandAt.IsZero() && !bBoth) // sağ el şişeyi kavrar: dikken yandan, eğikken üstten; başparmak ağza bakar
+		{
+			const FVector Side = FMath::Lerp(FVector(0.25, -1.0, 0.0), FVector(0.0, 0.0, -1.0), static_cast<double>(ToolTilt));
+			A->Reach(0, GetActorTransform().TransformPosition(HandAt), 1.0f);
+			A->Hold(0.85f, GetActorTransform().TransformVectorNoScale(GripUp), GetActorTransform().TransformVectorNoScale((Side - GripUp * (Side | GripUp)).GetSafeNormal()));
+		}
+		else A->Hold(bToss && !bAutoPour && Tosses[0].Age > ReachT + GrabT * 0.4f ? 0.7f : 0.0f); // kaptan alınan tutam avuçta, bırakırken el açılır
+		if (HandAt.IsZero() || bBoth) A->Reach(0, Palm + Right * (bBoth ? 8.0 : 1.5), On);
 		A->Reach(1, Palm - Right * 8.0, bBoth ? On : 0.0f);
 		if (A->Action() != "WrapLay" || bToss) A->Play("WrapIdle", true, 0.25f);
 	}

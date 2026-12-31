@@ -126,6 +126,7 @@ private:
 	float DropTimer = 0.0f, SoundTimer = 0.0f, GripNow = 0.0f, RollPressure = 0.0f, RollLead = 0.0f, FoldStart = 0.0f, LavashIn = 0.0f, DoughSpin = 0.0f, DoughSquash = 0.0f, BitDebt = 0.0f;
 	double LastTouched = 0.0;
 	float PourTime = 0.0f, ToolTilt = 0.0f; // 0 şişe elde dik, 1 ağzı aşağıda
+	FVector GripUp = FVector::UpVector;     // eldeki şişenin dibinden ağzına yönü (tahtaya göre)
 	FVector HandAt = FVector::ZeroVector;   // sağ elin tuttuğu yer (tahtaya göre); sıfırsa el imleci izler
 	float DoneAge = -1.0f;
 	FRotator DoneTurn = FRotator::ZeroRotator;

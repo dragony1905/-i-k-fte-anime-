@@ -1045,8 +1045,8 @@ void AKofteSmoke::Tick(float Dt)
 			// Bu makinede bir kare 0,3 sn sürer: an dondurulur ki el, hedefine yetişmiş hâliyle ölçülsün
 			if (Desk->IsActorTickEnabled()) { Desk->SetActorTickEnabled(false); TapAge = 1000; return; }
 			if (++TapAge < 1008) return;
-			const double Off = FVector::Dist(PC->Hero()->PalmLocation(), Desk->BottleGrip());
-			Check(TEXT("sise_elde"), !Desk->BottleGrip().IsZero() && Off < 9.0, FString::Printf(TEXT("avuc ile sise arasi %.1f cm"), Off));
+			const double Off = FVector::Dist(PC->Hero()->GetMesh()->GetSocketTransform("RightHand").TransformPosition(FVector(2.81, -6.21, -2.92)), Desk->BottleGrip());
+			Check(TEXT("sise_elde"), !Desk->BottleGrip().IsZero() && Off < 2.5, FString::Printf(TEXT("avucun ici ile sise arasi %.1f cm"), Off));
 			Shoot(TEXT("sos"));
 			Desk->SetActorTickEnabled(true);
 			Next(20);

@@ -27,6 +27,8 @@ struct FKofteAnimProxy : public FAnimInstanceProxy
 	FVector2f Look = FVector2f::ZeroVector;           // derece: sağa/sola, yukarı/aşağı
 	FVector HandTarget[2] = {FVector::ZeroVector, FVector::ZeroVector}; // 0 sağ, 1 sol (bileşen uzayı)
 	float HandWeight[2] = {0.0f, 0.0f};
+	FVector GripThumb = FVector::ZeroVector, GripPalm = FVector::ZeroVector; // sağ el: başparmağın ve avcun baktığı yön (bileşen uzayı)
+	float GripCurl = 0.0f, GripTurn = 0.0f;           // parmakların kapanması; bileğin eşyaya göre dönmesi
 	static constexpr int32 HairBones = 5;
 	FVector2f Sway[HairBones] = {};                   // saçın her halkasının geride kalması (derece)
 	float ActionWeight = 0.0f, Legs = 0.0f;           // eylemin ağırlığı; yürürken bacakların ne kadarı yürüyüşte kalsın
@@ -56,6 +58,8 @@ public:
 	void LookAt(const FVector& World) { LookTarget = World; bLook = true; }
 	void ClearLook() { bLook = false; }
 	void Reach(int32 Hand, const FVector& World, float Weight) { ReachWorld[Hand] = World; ReachWeight[Hand] = Weight; }
+	// Sağ el eşyayı kavrar. Yön verilirse (dünya) bilek döner ve Reach'in hedefi bilek değil, avucun içi olur
+	void Hold(float Curl, const FVector& Thumb = FVector::ZeroVector, const FVector& Palm = FVector::ZeroVector) { HoldCurl = Curl; HoldThumb = Thumb; HoldPalm = Palm; }
 	void SetCrowdPhase(float Seconds) { IdleTime = Seconds; }
 	float MotionSpeed() const { return SmoothSpeed; }
 	float LegWeight() const { return LegsNow; } // test: jest sırasında bacaklar yürüyüşte mi
@@ -77,5 +81,7 @@ private:
 	bool bAir = false, bCarry = false, bLook = false;
 	FVector LookTarget = FVector::ZeroVector, ReachWorld[2] = {FVector::ZeroVector, FVector::ZeroVector}, LastPos = FVector::ZeroVector, LastVel = FVector::ZeroVector;
 	FVector2f LookNow = FVector2f::ZeroVector, SwayNow[FKofteAnimProxy::HairBones] = {}, SwayVel[FKofteAnimProxy::HairBones] = {};
+	FVector HoldThumb = FVector::ZeroVector, HoldPalm = FVector::ZeroVector, LastThumb = FVector::UpVector, LastPalm = FVector::ForwardVector;
+	float HoldCurl = 0.0f, CurlNow = 0.0f, TurnNow = 0.0f;
 	float ReachWeight[2] = {0.0f, 0.0f}, ReachNow[2] = {0.0f, 0.0f}, LastYaw = 0.0f;
 };

@@ -79,7 +79,7 @@ bool FKofteAnimProxy::Evaluate(FPoseContext& Output)
 	}
 
 	const bool bLookOn = !Look.IsNearlyZero(0.2f), bSway = !Sway[0].IsNearlyZero(0.15f) || !Sway[HairBones - 1].IsNearlyZero(0.15f);
-	if (!bLookOn && !bSway && HandWeight[0] <= 0.01f && HandWeight[1] <= 0.01f) return true;
+	if (!bLookOn && !bSway && HandWeight[0] <= 0.01f && HandWeight[1] <= 0.01f && GripCurl <= 0.02f) return true;
 
 	const FBoneContainer& Bones = Output.Pose.GetBoneContainer();
 	auto Index = [&Bones](FName Name)
@@ -117,8 +117,32 @@ bool FKofteAnimProxy::Evaluate(FPoseContext& Output)
 			FBoneTransform(Upper, Pose.GetComponentSpaceTransform(Upper)), FBoneTransform(Lower, Pose.GetComponentSpaceTransform(Lower)), FBoneTransform(Hand, Pose.GetComponentSpaceTransform(Hand))};
 		// Dirsek dışarı ve aşağı bakar
 		const FVector Elbow = Chain[1].Transform.GetLocation() + FVector(H == 0 ? 20.0 : -20.0, -12.0, -18.0);
-		AnimationCore::SolveTwoBoneIK(Chain[0].Transform, Chain[1].Transform, Chain[2].Transform, Elbow, HandTarget[H], false, 1.0, 1.0);
+		FVector Target = HandTarget[H];
+		FQuat Wrist = FQuat::Identity;
+		const bool bGrip = H == 0 && GripTurn > 0.01f && !GripThumb.IsNearlyZero();
+		if (bGrip)
+		{
+			// animations.json -> sockets.grip_r (Unreal'da Y ters): tutulan eşyanın merkezi, başparmak ve avuç yönü, el kemiği uzayında
+			const FVector Center(2.81, -6.21, -2.92), Thumb(-0.6, 0.0, -0.8), Palm(0.8, 0.0, -0.6);
+			const FQuat Want = FRotationMatrix::MakeFromXZ(GripThumb, GripPalm).ToQuat() * FRotationMatrix::MakeFromXZ(Thumb, Palm).ToQuat().Inverse();
+			Wrist = FQuat::Slerp(Chain[2].Transform.GetRotation(), Want, GripTurn).GetNormalized();
+			Target -= Wrist.RotateVector(Center) * GripTurn;
+		}
+		AnimationCore::SolveTwoBoneIK(Chain[0].Transform, Chain[1].Transform, Chain[2].Transform, Elbow, Target, false, 1.0, 1.0);
+		if (bGrip) Chain[2].Transform.SetRotation(Wrist);
 		Pose.LocalBlendCSBoneTransforms(Chain, HandWeight[H]);
+	}
+	if (GripCurl > 0.02f) // parmaklar avuca doğru kapanır
+	{
+		const FCompactPoseBoneIndex Hand = Index("RightHand");
+		if (Hand.IsValid())
+		{
+			const FQuat Turned = Pose.GetComponentSpaceTransform(Hand).GetRotation();
+			const FVector Hinge = Turned.RotateVector(FVector::CrossProduct(FVector(0, -1, 0), FVector(0.8, 0.0, -0.6))).GetSafeNormal();
+			static const FName Fingers[4][3] = {{"RightIndexProximal", "RightIndexIntermediate", "RightIndexDistal"}, {"RightMiddleProximal", "RightMiddleIntermediate", "RightMiddleDistal"}, {"RightRingProximal", "RightRingIntermediate", "RightRingDistal"}, {"RightLittleProximal", "RightLittleIntermediate", "RightLittleDistal"}};
+			static const float Bend[3] = {46.0f, 52.0f, 30.0f};
+			for (int32 F = 0; F < 4; ++F) for (int32 J = 0; J < 3; ++J) Rotate(Index(Fingers[F][J]), FQuat(Hinge, FMath::DegreesToRadians(Bend[J] * GripCurl)));
+		}
 	}
 	FCSPose<FCompactPose>::ConvertComponentPosesToLocalPosesSafe(Pose, Output.Pose);
 	return true;
@@ -260,6 +284,14 @@ void UKofteAnimInstance::NativeUpdateAnimation(float Dt)
 		Proxy.HandWeight[H] = ReachNow[H];
 		Proxy.HandTarget[H] = Mesh->GetComponentTransform().InverseTransformPosition(ReachWorld[H]);
 	}
+
+	if (!HoldThumb.IsNearlyZero()) { LastThumb = HoldThumb; LastPalm = HoldPalm; }
+	CurlNow = Damp(CurlNow, HoldCurl, 16.0f, Dt);
+	TurnNow = Damp(TurnNow, HoldThumb.IsNearlyZero() ? 0.0f : 1.0f, 14.0f, Dt);
+	Proxy.GripCurl = CurlNow;
+	Proxy.GripTurn = TurnNow;
+	Proxy.GripThumb = Mesh->GetComponentTransform().InverseTransformVectorNoScale(LastThumb).GetSafeNormal();
+	Proxy.GripPalm = Mesh->GetComponentTransform().InverseTransformVectorNoScale(LastPalm).GetSafeNormal();
 
 	// --- saç: beş halkalı yay zinciri. Hızlanma, dönüş ve adım sarsıntısı kökten girer, her halka bir öncekini gecikmeyle izler
 	const FVector Pos = Mesh->GetComponentLocation();
