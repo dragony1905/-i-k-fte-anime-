@@ -275,7 +275,7 @@ void AKofteBeach::Tick(float Dt)
 	AKofteCharacter* Hero = PC ? PC->Hero() : nullptr;
 	if (!bNet || !Hero || !Game || !Game->HasGame()) return;
 	if (Holds() && Hero->Stance() != EKofteStance::Riding) { State = EDoing::None; Rider = nullptr; }
-	if (IsSwimming()) TickSwim(Hero, FMath::Min(Dt, 0.1f));
+	if (IsSwimming()) TickSwim(Hero, FMath::Min(Dt, 0.5f));
 	const FVec2 Me = KofteUE::FromUE(Hero->GetActorLocation());
 	const double Hour = Game->Sim().Clock.Minute / 60.0;
 	// Rakip gündüz, hava açıkken sahada bekler

@@ -51,6 +51,7 @@
 #include "HAL/PlatformMisc.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
+#include "Misc/App.h"
 #include "MaterialShared.h"
 #include "Materials/MaterialInterface.h"
 #include "Misc/CommandLine.h"
@@ -1192,6 +1193,8 @@ bool AKofteSmoke::RunCity()
 	}
 	if (City == 8) // basketbol: top tuşla alınır, gösterge yeşildeyken atılır, sayı yazılır
 	{
+		// yavaş makinede güç göstergesi bir karede yeşili atlıyordu: bu bölümde oyun zamanı kare başına en çok 0,09 sn ilerler
+		UGameplayStatics::SetGlobalTimeDilation(this, FMath::Clamp(0.09f / FMath::Max(0.001f, static_cast<float>(FApp::GetDeltaTime())), 0.05f, 1.0f));
 		if (CityAge < 12) { Put({182.0f, 15.5f}, 90.0f); RideSeen = TEXT(""); bRideShot = false; return true; }
 		if (CityAge == 12) { if (!TapFor(Offered(EKofteUse::TakeBall))) RideSeen = TEXT("TOP ONERILMEDI; "); return true; }
 		if (CityAge < 18) return true;
@@ -1206,6 +1209,7 @@ bool AKofteSmoke::RunCity()
 			return true;
 		}
 		PC->SetViewTarget(Hero);
+		UGameplayStatics::SetGlobalTimeDilation(this, 1.0f);
 		Check(TEXT("basket_atilir"), Yard && Yard->Score() >= 2, RideSeen + FString::Printf(TEXT("%.0f atista %d sayi, %.0f sn"), RideOff, Yard ? Yard->Score() : 0, Age));
 		if (Yard && Yard->HasBall()) Yard->DropBall();
 		Go();
@@ -1431,18 +1435,19 @@ bool AKofteSmoke::RunCity()
 		if (CityAge < 48) return true;
 		if (CityAge == 48) { PC->SetViewTarget(Hero); HeldMinute = Now; Press(EKeys::W, true); return true; }
 		RideTop = FMath::Max(RideTop, Garage->Speed());
+		const double Limit = bCar ? 14.0 : 45.0; // bisiklet kaldırımdadır: önünden geçen yaya beklenir
 		const double Gone = Garage->Drive(Id).Travelled - RideOff;
-		if (Garage->IsDriving() && Gone < 9.0 && Now - HeldMinute < 14.0)
+		if (Garage->IsDriving() && Gone < 9.0 && Now - HeldMinute < Limit)
 		{
 			if (!bRideShot && Gone > 4.0) { bRideShot = true; Shoot(bCar ? TEXT("otomobil_surus") : TEXT("bisiklet_surus")); }
 			return true;
 		}
 		// aynı karede basıp bırakmak motorda tuşu basılı bırakır: yalnız durumu değişince gönderilir
 		if (PC->IsInputKeyDown(EKeys::W)) Press(EKeys::W, false);
-		const bool bStop = Garage->IsDriving() && FMath::Abs(Garage->Speed()) > 0.2f && Now - HeldMinute < 20.0;
+		const bool bStop = Garage->IsDriving() && FMath::Abs(Garage->Speed()) > 0.2f && Now - HeldMinute < Limit + 6.0;
 		if (PC->IsInputKeyDown(EKeys::SpaceBar) != bStop) Press(EKeys::SpaceBar, bStop);
 		if (bStop) return true;
-		if (Garage->IsDriving() && Now - HeldMinute < 24.0) { if (CityAge % 8 == 0) TapFor(Offered(EKofteUse::LeaveRide)); return true; }
+		if (Garage->IsDriving() && Now - HeldMinute < Limit + 10.0) { if (CityAge % 8 == 0) TapFor(Offered(EKofteUse::LeaveRide)); return true; }
 		const double Foot = Hero->GetActorLocation().Z - 82.0;
 		Check(Name, RideSeen.IsEmpty() && Gone >= 9.0 && RideTop > 2.0f && !Garage->IsDriving() && Hero->Stance() == EKofteStance::Free && Foot > -5.0 && Foot < 45.0 && (!bCar || CashBefore - S.Cash >= CarRent), RideSeen + FString::Printf(TEXT("%.1f m, en hizli %.1f m/sn, %d carpma, ayak %.0f cm, %s"), Gone, RideTop, Garage->Bumps(), Foot, Garage->IsDriving() ? TEXT("INEMEDI") : TEXT("indi")));
 		if (Garage->IsDriving()) Garage->GetOff();
@@ -1635,8 +1640,8 @@ bool AKofteSmoke::RunCity()
 	}
 	if (City == 23) // plaj voleybolu: tuşla başlar, topun ineceği yere koşulup vurulur
 	{
-		if (CityAge < 20) { Put({76.0f, -114.8f}, 0.0f); RideSeen = TEXT(""); bRideShot = false; CashBefore = Coast->Hits(); return true; }
-		if (CityAge == 20) { if (!TapFor(Offered(EKofteUse::VolleyPlay))) RideSeen += TEXT("MAC ONERILMEDI; "); HeldMinute = Now; return true; }
+		if (CityAge < 20) { S.Weather.Rain = 0.0f; S.Clock.Minute = 13.0 * 60.0; Put({76.0f, -114.8f}, 0.0f); RideSeen = TEXT(""); bRideShot = false; CashBefore = Coast->Hits(); return true; }
+		if (CityAge == 20) { if (!TapFor(Offered(EKofteUse::VolleyPlay))) { if (Age < 20.0) { CityAge = 14; return true; } RideSeen += TEXT("MAC ONERILMEDI; "); } HeldMinute = Now; return true; }
 		if (CityAge < 26) return true;
 		const int32 Hits = Coast->Hits() - static_cast<int32>(CashBefore);
 		const FVolley& V = Coast->Volley();

@@ -5,7 +5,7 @@ Güncelleyen: Claude Opus, 31 Aralık 2026, 23.35 (Türkiye). Dal `asama-5`; pak
 | İş | Durum |
 |---|---|
 | Android paketi (17e994d) | derlendi (303 MB). Bulutta emülatörde 74 geçti, 4 kaldı: `park_kurulur`, `basket_atilir`, `carsi_okul_kurulur`, `futbol`. Gerçek telefonda denenmedi |
-| Tarayıcı paketi (de16adc) | derlendi ve yayınlandı (250 MB); tarayıcı denemesi sürüyor (53030922892) |
+| Tarayıcı paketi (de16adc) | derlendi ve yayınlandı (250 MB); kısa oyun testi Linux ve Windows tarayıcısında geçti (53030922892), ekran kartlı bilgisayarda denenmedi |
 | Windows paketi (17e994d) | derlendi ve yayınlandı (492 MB). Bulutta gerçek Windows'ta açılıp oynatıldı: 75 geçti, 3 kaldı (`park_kurulur`, `basket_atilir`, `carsi_okul_kurulur`; üçü de 8a2acf9'da düzeldi). Renk denetiminin iki uyarısı loş gizli bardan geliyordu, görüntü sağlam. RTX kartlı bilgisayarda denenmedi |
 | Unreal proje paketi | yayındaki eski sürüm; çarşı ve sahilli paket henüz yok. Windows Unreal Editor'de doğrulanmadı |
 | Oyun içi test (17e994d, sahil dahil) | 83 geçti, 2 kaldı: `park_kurulur` (yeri tutanın ne olduğu bilinmiyor, test artık adını yazıyor), `carsi_okul_kurulur` (testin yükseklik sınırı kumsala uymuyordu, düzeltildi) |
