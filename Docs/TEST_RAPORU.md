@@ -6,11 +6,11 @@ Son güncelleme: 31 Aralık 2026. Aşağıdaki her satır gerçekten çalıştı
 
 | Ne sınandı | Nerede | Sonuç |
 |---|---|---|
-| Oyun kuralları (çekirdek) | GitHub Actions: clang, gcc ve bellek/tanımsız davranış denetimi | **85 test, 441.392 denetim, 0 hata** |
+| Oyun kuralları (çekirdek) | GitHub Actions: clang, gcc ve bellek/tanımsız davranış denetimi | **92 test, 863.778 denetim, 0 hata** |
 | 30 günlük denge benzetimi | GitHub Actions ve sohbet makinesi | acemi, orta ve usta oyuncuda dükkân ayakta kalıyor (tablo altta) |
-| Varlık bütünlüğü | GitHub Actions | 212 model, 13 karakter, 41 animasyon, 387 doku, 81 ses; eksik ya da bozuk dosya yok |
-| Unreal 5.9 editörüne içe aktarma | GitHub Actions, gerçek editör | **856 varlık, 0 hata** |
-| Oyunun kendisi, telefon çizicisi | GitHub Actions, ekran kartsız (Mesa lavapipe) | **62 denetimin 62'si geçti**, 32 görüntüde bozuk piksel yok |
+| Varlık bütünlüğü | GitHub Actions | 236 model, 13 karakter, 41 animasyon, 387 doku, 81 ses; eksik ya da bozuk dosya yok |
+| Unreal 5.9 editörüne içe aktarma | GitHub Actions, gerçek editör | **991 varlık, 0 hata** |
+| Oyunun kendisi, telefon çizicisi | GitHub Actions, ekran kartsız (Mesa lavapipe) | **69 denetimin 69'u geçti**, 42 görüntüde bozuk piksel yok |
 | Android paketi (yayındaki APK) | Android 14 sanal telefon, ARM çevirisiyle | açılıyor, dokunma çalışıyor; oyun kendi testinde tam bir iş gününü oynadı: **32 denetimin 32'si geçti** |
 | Tarayıcı paketi | Linux ve gerçek Windows (`BASLAT.bat`), Chrome | ikisinde de açılıyor; kısa testin 9 denetimi geçti, bozuk piksel yok |
 | Tarayıcıda elle oynama | Chrome; fare, klavye ve dokunma | dükkân açma, sipariş, içecek, sarma, paketleme, teslim ve ödeme döngüsü tamamlandı (+780 ¥, %79 memnuniyet); yoğurma, tedarikçiye sipariş ve fotoğraf modu denendi. Bulunan hatalar altta, hepsi düzeltildi |
@@ -23,7 +23,7 @@ göstermezler.
 
 `-KofteSmoke` seçeneği gerçek oyunu açar ve bir günü oyuncunun komutlarıyla baştan sona oynar: dünya kurulur, yeni oyun
 başlar, dükkân açılır, müşteriler gelir, siparişler gerçek tezgâh sınıfında hazırlanıp teslim edilir, ödeme alınır, gün
-kapanır, ertesi sabah başlar. Son koşuda 17 müşteri geldi, 19.580 ¥ satış yapıldı.
+kapanır, ertesi sabah başlar. Son koşuda 21 müşteri geldi, 21.700 ¥ satış yapıldı.
 
 Her teknik oyunun içinde tek tek kapatılıp görüntünün ışığının ne kadar değiştiği ölçüldü:
 
@@ -57,6 +57,9 @@ geçti ve gölgeler geldi (görüntünün ışığı %14,9 değişti).
 | `kayit_yukleme` | kaydedip yükleyince oyunun durumu birebir aynı (durum özeti eşit) |
 | `gun_ozeti`, `yeni_sabah`, `kalabalik` | gün kapanıyor, sabah geliyor, sokakta insanlar var |
 | `kedi_tusu`, `sohbet_tusu`, `otur_tusu`, `temizlik_tusu` | kediyi sevme, komşuyla konuşma, oturup kalkma ve temizlik gerçek tuşla çalışıyor |
+| `sohbet_dostluk`, `sohbette_saat_durur`, `sohbet_biter` | selam, sohbet, soru, hediye ve rica dostluğu artırıyor; konuşurken saat duruyor, vedalaşınca ekran kapanıyor |
+| `dukkanlara_girilir`, `kapali_dukkan` | altı dükkâna tuşla girilip çıkılıyor, çalışan ve ürünler yerinde; saati gelmemiş dükkâna girilemiyor |
+| `satin_alma`, `dukkana_satis` | raftan alınan malzeme depoya giriyor, markete çiğ köfte satılıyor; kasa doğru değişiyor |
 | `susmayan_ses` | gün boyunca başlayan döngülü seslerden hiçbiri başıboş kalmıyor |
 | `harita_siniri` | 555 noktadan mahallenin dışına çıkılmaya çalışıldı, hepsi engellendi |
 | `komsu_kapilari` | komşu binaların kapılarından içeri girme 85 kez denendi, hiçbiri geçmedi |

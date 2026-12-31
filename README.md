@@ -39,11 +39,13 @@ tıkla, Mac ve Linux'ta `python3 sunucu.py` çalıştır; oyun Chrome ya da Edge
 
 **Son sürümde:**
 
+- Altı komşu dükkâna girilebiliyor: market, fırın, çiçekçi, ramenci, elektrikçi ve çamaşırhane. 22 ürün, çalışanlar, açılış saatleri; markete, fırına ve ramenciye çiğ köfte satabiliyorsun.
+- Komşularla sohbet: selam, soru, davet, hediye ve ricalar. Yabancıdan dosta dört basamak; dostlar indirim yapıyor, yardım ediyor.
 - Oyun saati üç kat yavaşladı (bir saat 2 dakika, ayarlardan değişir); telefonda ve menülerde zaman, tezgâhta saat duruyor.
 - İlk gün saat, dükkânı açmanı bekliyor; malzemeler daha geç bozuluyor, para bitince tedarikçi veresiye veriyor.
 - "Siparişi al" ilk dokunuşta çalışıyor; ayar paneli küçük ekranda kayıyor. Sıradakiler: [yol haritası](Docs/YOL_HARITASI.md).
 - Üç yeni ürün: cipsli çiğ köfte tabağı, jelibon ve suşi kutusu.
-- Mahallenin dışına çıkılamıyor, komşu dükkânların kapılarından içeri geçilemiyor.
+- Mahallenin dışına çıkılamıyor.
 - Çiğ köftenin bulguru modelde görünüyor; buhar, uçuşan taç yaprağı, yağmur sıçraması ve sokakta dökülmüş yapraklar var.
 - Dükkânın içi ve gece caddesi önceden hesaplanmış, bir kez sekmiş ışıkla aydınlanıyor; gökyüzünün rengi güneşin açısından geliyor.
 - Çizim çağrısı gündüz caddesinde 1.213'ten 741'e, dükkânın içinde 1.252'den 570'e indi
@@ -204,6 +206,7 @@ animasyon; Blender 5.3 ile kaydedildi, dokuları `RawAssets/Characters/Textures`
 | Dolaptan içecek | `1` `2` `3` `4` ya da fare | ekrandaki düğmeler |
 | Tezgâhta malzeme | kabına tıkla ya da `1`-`7`; bir basış az, iki orta, üç çok | kabına dokun |
 | Tezgâhta katla / sar | `8` / `9` | alttaki düğmeler |
+| Konuşurken seçenek | `1`-`9` ya da fare | ekrandaki düğmeler |
 | Zıpla | `Boşluk` | ekrandaki düğme |
 | Telefon | `Tab` | telefon simgesi |
 | Kamera | `V` | kamera simgesi |

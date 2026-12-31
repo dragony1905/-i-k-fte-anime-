@@ -30,9 +30,9 @@ boyuta göre. Şehri büyütmeden önce haritanın bölgelere ayrılıp uzaktaki
 | 10 | Çarpışma | harita sınırı ve komşu kapıları kapalıydı | tamam: çarpışma kutuları modellerle karşılaştırıldı, kamera 56 bakışta duvara girmedi. Dükkânın kendi kapısı bilerek çarpışmasız |
 | **3** | **Yeni hazırlama tezgâhı** | malzeme alttaki düğmelerden seçiliyordu | tamam: malzemenin kabına, şişesine, lavaşa ve kâğıda doğrudan dokunulur; 1/2/3 dokunuş az/orta/çok |
 | **4** | **İnsanlar ve dükkânlar** | | |
-| 11 | Yoğunluk ve doğma | kişiler kapı ve harita ucundan çıkıyor | denetlenecek |
-| 12 | İletişim | tek "Konuş" seçeneği | yapılacak |
-| 13 | Başka dükkânlar | dışarıdan görünüyor, girilmiyor | yapılacak |
+| 11 | Yoğunluk ve doğma | kişiler kapının önünde birden beliriyordu | tamam: binadan çıkan eşiğin içinden yürür, içeri giren eşiğin içinde kaybolur; sokakta ortalama 14, en çok 38 kişi; 90 m'den uzaktakiler çizilmez |
+| 12 | İletişim | tek "Konuş" seçeneği | tamam: selam, sohbet, soru, davet, hediye, rica alma ve yerine getirme, yardım isteme; dört dostluk basamağı; söze göre yüz ve beden |
+| 13 | Başka dükkânlar | dışarıdan görünüyor, girilmiyordu | tamam: market, fırın, çiçekçi, ramenci, elektrikçi, çamaşırhane; 22 ürün, saatler, çalışanlar, çiğ köfte satışı |
 | **5** | **Şehir** | park, küçük tapınak, istasyon, market, kafe var | yapılacak: bölge altyapısı, meydan ve cami, parklar, okul, hastane, sahalar, gizli bar ve rulet, fare yarışı, müzisyenler |
 | **6** | **Ulaşım** | trafikte duran araçlar, geçen tren | yapılacak: trafik, otomobil, bisiklet, ev, tren yolculuğu, sahil |
 | **7** | **Görüntü** | bulut, HDRI, saçılma var | yapılacak: uzak dağlar, yaprakların kaybolması, üst üste binen kaplamalar |
@@ -77,6 +77,21 @@ boyuta göre. Şehri büyütmeden önce haritanın bölgelere ayrılıp uzaktaki
 - **Performans:** dükkân içi 576, gündüz caddesi 818 çizim çağrısı; önceki aşamayla aynı düzeyde.
 - **Eksik kalan:** gerçek telefonda dokunma denemesi. Paketleme, katlama ve sarma alttaki küçük çubukta duruyor. Kaptaki yığın
   aldıkça azalmaz.
+
+## 4. aşamanın sonucu (31 Aralık 2026)
+
+- **Değişen dosyalar:** `Life.h/.cpp` (dostluk, sohbet, ricalar, dükkânlar), `GameSim`, `Neighborhood`, `Economy`, `Quests` (kurallar);
+  `KofteInterior`, `SKofteTalk` (yeni); `KofteController`, `KofteInteraction`, `KofteCrowd`, `KofteCharacter`, `KofteSky`, `SKofteHud`,
+  `SKoftePhone`, `KofteMaterials` (oyun); `interiors.py` ve `interiors.json` (24 yeni model, altı oda); testler.
+- **Derleme:** Unreal editöründe ve telefon çizicisinde temiz.
+- **Testler:** çekirdekte 92 testin 92'si; oyunun içinde 69 denetimin 69'u; 42 görüntüde bozuk renk yok.
+- **Yolda kalan ve düzeltilen denetimler:** ilk koşuda sohbet denemesi kaldı (seçilen komşunun ikizi yakındaydı, kendisi çizilmiyordu;
+  hata denemedeydi). Yağmurda banka gelen komşular ayakta kalıyordu; artık yağmurda eve dönerler. Aynı markette üç ikiz görünüyordu.
+- **Çalışanlar:** o saatte orada işi olan komşu tezgâhta durur ve dostun olursa yüzde on indirim yapar; kimse yoksa dükkânın kendi
+  çalışanı bakar. Raflardaki müşteriler gerçekten alışverişe çıkmış komşulardır.
+- **Performans:** dükkân içleri 326-387, gündüz caddesi 758, gece 831 çizim çağrısı. Aynı anda yalnız girilen dükkân kuruludur.
+- **Eksik kalan:** gerçek telefonda deneme. Kapıdan girince ekran kısa süre kararır; odalar dışarıdan camdan görünen vitrinle aynı
+  değildir. Konuşmalar yazılıdır, seslendirme kısa tepki sesleridir. Dükkânlar arası fiyat değişmez.
 
 ## Kurallar
 
