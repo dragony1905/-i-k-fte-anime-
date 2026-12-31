@@ -10,7 +10,7 @@ on:
 permissions:
   contents: write   # yalnızca sonuçları "kanit" dalına koymak için
 concurrency:
-  group: ue5-canli
+  group: ue5-canli-${{ github.ref_name }}   # dallar birbirini kesmesin
   cancel-in-progress: true
 defaults:
   run:

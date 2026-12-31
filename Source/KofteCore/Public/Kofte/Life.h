@@ -102,7 +102,7 @@ constexpr size_t MaxFavors = 3;
 
 // Otobüs: duraklar halka hattıdır; iki yöne de binilir
 struct FBusStop { const char* NameTr; FVec2 At; float Yaw; }; // At: inen yolcunun yeri; Yaw: yola bakan yön (plan)
-const std::vector<FBusStop>& BusStops();
+KOFTECORE_API const std::vector<FBusStop>& BusStops();
 constexpr FYen BusFare = 210;
 constexpr float BusMinutes = 5.0f; // bir durak arası
 constexpr bool IsBusRunning(float Hour) { return Hour >= 6.0f && Hour < 23.0f; }
