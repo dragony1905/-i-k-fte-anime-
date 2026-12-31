@@ -184,3 +184,14 @@ TEST(oyunalani, futbol_top_surme)
 	for (int I = 0; I < 300; ++I) { Me.X += 3.6f / 60.0f; B.Push(Me, {3.6f, 0}, 1.0f / 60.0f); B.Step(1.0f / 60.0f, Pitch, {194, -46.8f}, {228, -24.2f}, 0.0f); }
 	CHECK(B.Pos.X > Me.X && B.Pos.X - Me.X < 2.2f && std::fabs(B.Pos.Y + 36.0f) < 0.2f); // top önünde kalır
 }
+
+TEST(oyunalani, futbol_dusuk_karede_top_surme)
+{
+	// saniyede 3,5 kare: koşucu bir karede bir metre yol alır, yine de topu atlayıp geçmez
+	FKickBall B;
+	B.Pos = {200, -36, FKickBall::Radius};
+	FVec2 Me(199, -36);
+	const float Dt = 0.28f;
+	for (int I = 0; I < 14; ++I) { Me.X += 3.6f * Dt; B.Push(Me, {3.6f, 0}, Dt); B.Step(Dt, Pitch, {194, -46.8f}, {228, -24.2f}, 0.0f); }
+	CHECK(B.Pos.X > Me.X - 0.5f && B.Pos.X - Me.X < 3.0f && std::fabs(B.Pos.Y + 36.0f) < 0.2f);
+}

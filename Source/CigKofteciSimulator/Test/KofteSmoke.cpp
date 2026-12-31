@@ -1437,10 +1437,11 @@ bool AKofteSmoke::RunCity()
 			if (!bRideShot && Gone > 4.0) { bRideShot = true; Shoot(bCar ? TEXT("otomobil_surus") : TEXT("bisiklet_surus")); }
 			return true;
 		}
-		Press(EKeys::W, false);
-		Press(EKeys::SpaceBar, true);
-		if (Garage->IsDriving() && FMath::Abs(Garage->Speed()) > 0.2f && Now - HeldMinute < 20.0) return true;
-		Press(EKeys::SpaceBar, false);
+		// aynı karede basıp bırakmak motorda tuşu basılı bırakır: yalnız durumu değişince gönderilir
+		if (PC->IsInputKeyDown(EKeys::W)) Press(EKeys::W, false);
+		const bool bStop = Garage->IsDriving() && FMath::Abs(Garage->Speed()) > 0.2f && Now - HeldMinute < 20.0;
+		if (PC->IsInputKeyDown(EKeys::SpaceBar) != bStop) Press(EKeys::SpaceBar, bStop);
+		if (bStop) return true;
 		if (Garage->IsDriving() && Now - HeldMinute < 24.0) { if (CityAge % 8 == 0) TapFor(Offered(EKofteUse::LeaveRide)); return true; }
 		const double Foot = Hero->GetActorLocation().Z - 82.0;
 		Check(Name, RideSeen.IsEmpty() && Gone >= 9.0 && RideTop > 2.0f && !Garage->IsDriving() && Hero->Stance() == EKofteStance::Free && Foot > -5.0 && Foot < 45.0 && (!bCar || CashBefore - S.Cash >= CarRent), RideSeen + FString::Printf(TEXT("%.1f m, en hizli %.1f m/sn, %d carpma, ayak %.0f cm, %s"), Gone, RideTop, Garage->Bumps(), Foot, Garage->IsDriving() ? TEXT("INEMEDI") : TEXT("indi")));
@@ -1541,7 +1542,7 @@ bool AKofteSmoke::RunCity()
 		{
 			if (Now - HeldMinute > 45.0) { Check(TEXT("tren"), false, RideSeen + TEXT("binilemedi")); Go(); return true; }
 			if (!S.Town.Train.IsBoarding(Here)) { CityAge = 111; return true; }
-			if (CityAge == 116) { ShootFrom(KofteUE::ToUE(FVec2(-20.0f, 38.0f), 3.0), KofteUE::ToUE(FVec2(-34.0f, 40.6f), 2.2), 70.0f, TEXT("tren_peronda")); Wait = 5; return true; }
+			if (CityAge == 116) { ShootFrom(KofteUE::ToUE(FVec2(-41.0f, 38.4f), 3.0), KofteUE::ToUE(FVec2(-27.0f, 40.4f), 2.2), 70.0f, TEXT("tren_peronda")); Wait = 5; return true; }
 			if (CityAge == 118) PC->SetViewTarget(Hero);
 			if (CityAge >= 124 && CityAge % 8 == 0) TapFor(Offered(EKofteUse::Train));
 			return true;

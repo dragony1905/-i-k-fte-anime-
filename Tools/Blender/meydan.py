@@ -451,6 +451,11 @@ def _(m):
     kutu(YX - 3.05, -22.0, YX + 3.05, -2.75, .025)                                                    # bağlantı asfaltı
     kutu(YX - 5.1, -22.0, YX - 3.05, -5.55, .12); kutu(YX + 3.05, -22.0, YX + 5.2, -5.55, .12)          # kaldırımları
     kutu(45.5, -5.55, 46.6, -3.2, .085); kutu(55.0, -5.55, JE, -3.2, .085)                              # köşeler
+    # yuvarlatılmış köşeler: yayın içi kaldırım, dışı asfalt; aralarında boşluk kalırsa oyuncu düşer
+    kutu(45.5, -5.6, JE, -2.7, .02)
+    for i in range(5):
+        y0, y1 = -5.55 + i * .5, -5.05 + i * .5; w = math.sqrt(1 - ((y0 + .25 + 5.55) / 2.5) ** 2)
+        kutu(45.9, y0, 46.0 + 1.55 * w, y1, .085); kutu(JE - 2.5 * w, y0, JE, y1, .085)
     m.collide((PX - X0, 27.8, .4), ((PX - X0) / 2, 19.1, -.08)); kutu(YX + 5.2, -22.0, PX, -5.2, .12)
     m.collide((X1 - PX - 2, PY1 - PY0, .4), ((X1 + PX + 2) / 2 - X0, (PY0 + PY1) / 2, -.08))
     for y0, y1 in ((PY0, -5.2), (5.2, PY1)): m.collide((2.0, y1 - y0, .4), (PX + 1 - X0, (y0 + y1) / 2, -.08))

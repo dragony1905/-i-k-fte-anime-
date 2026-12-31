@@ -144,10 +144,14 @@ void FKickBall::Kick(FVec2 Way, float Power)
 
 void FKickBall::Push(FVec2 Runner, FVec2 RunnerVel, float Dt)
 {
-	const FVec2 Off(Pos.X - Runner.X, Pos.Y - Runner.Y);
-	const float D = Off.Len(), Go = RunnerVel.Len();
-	if (InNet >= 0 || D > 0.48f || Go < 0.3f || Pos.Z > 0.6f || Dt <= 0.0f) return;
+	const float Go = RunnerVel.Len();
+	if (InNet >= 0 || Go < 0.3f || Pos.Z > 0.6f || Dt <= 0.0f) return;
 	const FVec2 Way = RunnerVel * (1.0f / Go);
+	// kare hızı düşükken koşucu bir karede topu atlayabilir: bu karede geçtiği yolun topa en yakın yeri sayılır
+	const float Back = std::min(std::max(0.0f, (Runner.X - Pos.X) * Way.X + (Runner.Y - Pos.Y) * Way.Y), Go * std::min(Dt, 0.4f));
+	const FVec2 Off(Pos.X - Runner.X + Way.X * Back, Pos.Y - Runner.Y + Way.Y * Back);
+	const float D = Off.Len();
+	if (D > 0.48f) return;
 	if (D > 0.01f && Off.X * Way.X + Off.Y * Way.Y < -0.1f) return; // arkasında kalan topa değmez
 	const float Out = Go * 1.28f + 0.4f;
 	const FVec2 Aim = Way + (D > 0.01f ? Off * (0.25f / D) : FVec2());
