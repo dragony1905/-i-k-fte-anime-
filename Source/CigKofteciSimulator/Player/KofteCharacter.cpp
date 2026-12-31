@@ -9,6 +9,7 @@
 #include "World/KoftePlayground.h"
 #include "World/KofteShop.h"
 #include "World/KofteStreet.h"
+#include "World/KofteBeach.h"
 #include "World/KofteRail.h"
 #include "World/KofteVehicles.h"
 #include "Camera/CameraComponent.h"
@@ -114,6 +115,7 @@ void AKofteCharacter::TryJump()
 {
 	if (AKofteVehicles* Garage = AKofteVehicles::Get(this); Garage && Garage->IsDriving()) { Garage->Brake(); return; }
 	if (const AKofteRail* Rail = AKofteRail::Get(this); Rail && Rail->IsRiding()) return; // giden trenden inilmez
+	if (const AKofteBeach* Beach = AKofteBeach::Get(this); Beach && Beach->IsSwimming()) return;
 	if (StanceNow == EKofteStance::Seated || StanceNow == EKofteStance::Riding) { Stand(); return; }
 	if (StanceNow == EKofteStance::Free && StandLock <= 0.0f && GlideLeft <= 0.0f && PetLeft <= 0.0f && !Tray->IsVisible()) Jump();
 }
@@ -214,6 +216,7 @@ void AKofteCharacter::Stand()
 	if (StanceNow == EKofteStance::Free) return;
 	if (AKofteVehicles* Garage = AKofteVehicles::Get(this); Garage && Garage->IsDriving()) { Garage->GetOff(); return; }
 	if (AKofteRail* Rail = AKofteRail::Get(this); Rail && Rail->IsRiding()) { Rail->Abandon(); return; }
+	if (AKofteBeach* Beach = AKofteBeach::Get(this); Beach && Beach->Holds()) { Beach->Leave(); return; }
 	if (StanceNow == EKofteStance::Riding) { if (AKoftePlayground* Yard = AKoftePlayground::Get(this)) Yard->GetOff(); if (StanceNow == EKofteStance::Riding) EndRide(FVector::ZeroVector); return; }
 	const bool bSeated = StanceNow == EKofteStance::Seated;
 	StanceNow = EKofteStance::Free;

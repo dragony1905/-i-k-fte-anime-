@@ -13,6 +13,7 @@
 #include "World/KofteParticles.h"
 #include "World/KofteShop.h"
 #include "World/KofteStreet.h"
+#include "World/KofteBeach.h"
 #include "World/KofteRail.h"
 #include "World/KofteVehicles.h"
 #include "Engine/World.h"
@@ -60,6 +61,12 @@ void UKofteInteraction::Scan()
 		if (Garage->CanLeave()) Offer(EKofteUse::LeaveRide, 0, At, 100.0, 1.0, INVTEXT("İn"), FText::GetEmpty(), "kapi_acik");
 		Offer(EKofteUse::Horn, 1, At, 100.0, 1.6, Garage->Kind() == ERide::Car ? INVTEXT("Korna") : INVTEXT("Zil"), INVTEXT("Boşluk: fren"), "bilgi");
 		Rank();
+		return;
+	}
+	const AKofteBeach* Beach = AKofteBeach::Get(this);
+	if (Hero && PC->Mode() == EKofteMode::Play && Beach && Beach->IsLounging())
+	{
+		Offer(EKofteUse::LoungeUp, 0, Hero->GetActorLocation(), 100.0, 1.0, INVTEXT("Kalk"), INVTEXT("Dalgaları dinle"), "yukari");
 		return;
 	}
 	if (Hero && PC->Mode() == EKofteMode::Play && Yard && Yard->IsRiding()) // salıncakta: tek iş inmek
@@ -208,6 +215,18 @@ void UKofteInteraction::Scan()
 			else if (I.Mesh == "SM_DrinkFountain") Add(EKofteUse::Drink, 0, At, 130.0, 0.95, INVTEXT("Su iç"), INVTEXT("Park çeşmesi"), "damla");
 			else if (I.Mesh == "SM_OfferBox") Add(EKofteUse::Shrine, 0, At, 150.0, 0.7, INVTEXT("Dua et"), INVTEXT("Küçük tapınak"), "tapinak");
 		}
+	}
+	if (Beach)
+	{
+		FVector At;
+		if (Beach->Playing())
+		{
+			Add(EKofteUse::VolleyHit, 0, Me, 100.0, 1.4, INVTEXT("Vur!"), INVTEXT("İşaretli yere koş, top inerken bas"), "yukari");
+			Add(EKofteUse::VolleyStop, 0, Me, 100.0, 0.3, INVTEXT("Maçı bırak"), FText::GetEmpty(), "kapat");
+		}
+		else if (Beach->VolleyNear(Me)) Add(EKofteUse::VolleyPlay, 0, Me, 100.0, 0.9, INVTEXT("Plaj voleybolu oyna"), INVTEXT("5 sayı alan kazanır"), "yildiz_dolu");
+		if (const int32 Bed = Beach->LoungerNear(Me, At); Bed >= 0) Add(EKofteUse::Lounge, Bed, At, 170.0, 0.8, INVTEXT("Şezlonga uzan"), FText::GetEmpty(), "yatak");
+		if (FSwim::CanEnter(KofteUE::FromUE(Me)) && Beach->IsReady()) Add(EKofteUse::Swim, 0, Me, 100.0, 0.85, INVTEXT("Denize gir"), INVTEXT("Shift: hızlı yüz; kıyıya yüzünce çıkarsın"), "su");
 	}
 	if (const AKofteFootball* Pitch = AKofteFootball::Get(this))
 	{
@@ -465,6 +484,12 @@ void UKofteInteraction::Perform(const FKofteTarget& T)
 	case EKofteUse::Talk: PC->StartTalk(T.Id); break;
 	case EKofteUse::EnterStore: PC->EnterStore(static_cast<EStore>(T.Id)); break;
 	case EKofteUse::LeaveStore: PC->LeaveStore(); break;
+	case EKofteUse::Lounge: if (AKofteBeach* B = AKofteBeach::Get(this)) B->Lie(T.Id, Hero); break;
+	case EKofteUse::LoungeUp: if (AKofteBeach* B = AKofteBeach::Get(this)) B->Leave(); break;
+	case EKofteUse::Swim: if (AKofteBeach* B = AKofteBeach::Get(this)) B->Dive(Hero); break;
+	case EKofteUse::VolleyPlay: if (AKofteBeach* B = AKofteBeach::Get(this)) B->StartMatch(Hero); break;
+	case EKofteUse::VolleyHit: if (AKofteBeach* B = AKofteBeach::Get(this)) B->Swing(Hero); break;
+	case EKofteUse::VolleyStop: if (AKofteBeach* B = AKofteBeach::Get(this)) B->StopMatch(); break;
 	case EKofteUse::Train: if (AKofteRail* Rail = AKofteRail::Get(this)) Rail->Board(T.Id, Hero); break;
 	case EKofteUse::TrainInfo: PC->Notify(INVTEXT("Tren her istasyona 20 dakikada bir gelir. Kapılar açılınca bin."), "saat"); break;
 	case EKofteUse::HomeDoor: PC->EnterHome(); break;

@@ -28,6 +28,7 @@
 #include "World/KofteSky.h"
 #include "World/KofteStreet.h"
 #include "World/KofteTraffic.h"
+#include "World/KofteBeach.h"
 #include "World/KofteRail.h"
 #include "Engine/OverlapResult.h"
 #include "World/KofteVehicles.h"
@@ -1496,6 +1497,98 @@ bool AKofteSmoke::RunCity()
 		Check(TEXT("tren"), RideSeen.IsEmpty() && bRideShot && Rail->Trips() > 0 && !Rail->IsRiding() && Hero->Stance() == EKofteStance::Free && AKofteRail::PlatformAt(At) == 1 && CashBefore - S.Cash == TrainFare && Town->Districts()[5]->IsReady(),
 			RideSeen + FString::Printf(TEXT("%.1f,%.1f; ayak %.0f cm; %.0f m gidince karardi; %d yen; %s"), KofteUE::FromUE(At).X, KofteUE::FromUE(At).Y, At.Z - 82.0, RideTop, static_cast<int32>(CashBefore - S.Cash), KofteUE::Str(There.NameTr).GetCharArray().GetData()));
 		Rail->Abandon();
+		Go();
+		return true;
+	}
+	AKofteBeach* Coast = AKofteBeach::Get(this);
+	if (City == 22) // şezlong ve deniz: tuşla uzanılır, kalkılır; suya girilir, yüzülür, kıyıya yüzünce çıkılır
+	{
+		if (!Coast) { Check(TEXT("sahil_yuzme"), false, TEXT("yok")); City = 24; CityAge = 0; return true; }
+		if (CityAge == 1) { S.Clock.Minute = 13.0 * 60.0; S.Weather.Rain = 0.0f; RideSeen = TEXT(""); bRideShot = false; RideTop = 0.0f; }
+		if (CityAge < 14 || (!Coast->IsReady() && Age < 40.0)) { Put({94.6f, -107.6f}, 90.0f); CityAge = FMath::Min(CityAge, 13); if (Coast->IsReady() && Age > 1.0) CityAge = 14; return true; }
+		if (CityAge == 16) { Put({94.6f, -107.6f}, 90.0f); return true; }
+		if (CityAge < 24) return true;
+		if (CityAge == 24) { if (!TapFor(Offered(EKofteUse::Lounge))) RideSeen += TEXT("SEZLONG ONERILMEDI; "); return true; }
+		if (CityAge < 60) return true;
+		if (CityAge == 60)
+		{
+			if (!Coast->IsLounging()) RideSeen += TEXT("UZANMADI; ");
+			const FVector At = Hero->GetActorLocation();
+			ShootFrom(At + FVector(190, 210, 60), At + FVector(0, 0, -45), 62.0f, TEXT("sezlong"));
+			Wait = 5;
+			return true;
+		}
+		if (CityAge == 62) { PC->SetViewTarget(Hero); return true; }
+		if (CityAge == 66) { TapFor(Offered(EKofteUse::LoungeUp)); return true; }
+		if (CityAge < 74) return true;
+		if (CityAge == 74)
+		{
+			if (Coast->Holds() || Hero->Stance() != EKofteStance::Free) RideSeen += TEXT("KALKMADI; ");
+			const double Foot = Hero->GetActorLocation().Z - 82.0;
+			if (Foot < -25.0 || Foot > 25.0) RideSeen += FString::Printf(TEXT("AYAK %.0f cm; "), Foot);
+			Put({104.0f, -120.6f}, 90.0f);
+			return true;
+		}
+		if (CityAge < 84) return true;
+		if (CityAge == 84) { if (!TapFor(Offered(EKofteUse::Swim))) RideSeen += TEXT("DENIZ ONERILMEDI; "); return true; }
+		if (CityAge < 90) return true;
+		if (CityAge == 90)
+		{
+			if (!Coast->IsSwimming()) { Check(TEXT("sahil_yuzme"), false, RideSeen + TEXT("suya girilemedi")); Go(); return true; }
+			PC->SetControlRotation(FRotator(-10, 90, 0));
+			Press(EKeys::W, true);
+			HeldMinute = Now;
+			return true;
+		}
+		if (HeldMinute > 0.0) // açığa
+		{
+			if (Coast->Swimmer().Travelled < 9.0f && Now - HeldMinute < 25.0) { CityAge = 91; return true; }
+			if (!bRideShot)
+			{
+				bRideShot = true;
+				RideTop = Coast->Swimmer().Travelled;
+				const FVector At = KofteUE::ToUE(Coast->Swimmer().Pos, -0.2);
+				ShootFrom(At + FVector(300, 60, 130), At, 56.0f, TEXT("yuzme"));
+				Wait = 4;
+				return true;
+			}
+			PC->SetViewTarget(Hero);
+			PC->SetControlRotation(FRotator(-10, -90, 0)); // geri: kıyıya
+			HeldMinute = -Now;
+			CityAge = 200;
+			return true;
+		}
+		if (Coast->IsSwimming() && Now + HeldMinute < 30.0) { CityAge = 201; return true; }
+		Press(EKeys::W, false);
+		if (CityAge < 212) return true;
+		const FVector At = Hero->GetActorLocation();
+		const double Foot = At.Z - 82.0;
+		Check(TEXT("sahil_yuzme"), RideSeen.IsEmpty() && RideTop >= 9.0f && !Coast->Holds() && Hero->Stance() == EKofteStance::Free && Foot > -35.0 && Foot < 15.0, RideSeen + FString::Printf(TEXT("%.1f m yuzdu; cikista %.1f,%.1f, ayak %.0f cm"), RideTop, KofteUE::FromUE(At).X, KofteUE::FromUE(At).Y, Foot));
+		if (Coast->Holds()) Coast->Leave();
+		Go();
+		return true;
+	}
+	if (City == 23) // plaj voleybolu: tuşla başlar, topun ineceği yere koşulup vurulur
+	{
+		if (CityAge < 20) { Put({76.0f, -114.8f}, 0.0f); RideSeen = TEXT(""); bRideShot = false; CashBefore = Coast->Hits(); return true; }
+		if (CityAge == 20) { if (!TapFor(Offered(EKofteUse::VolleyPlay))) RideSeen += TEXT("MAC ONERILMEDI; "); HeldMinute = Now; return true; }
+		if (CityAge < 26) return true;
+		const int32 Hits = Coast->Hits() - static_cast<int32>(CashBefore);
+		const FVolley& V = Coast->Volley();
+		if (Coast->Playing() && Hits < 4 && Now - HeldMinute < 60.0)
+		{
+			const FVec2 Me = KofteUE::FromUE(Hero->GetActorLocation()), To = V.Incoming() ? V.Land : FVec2(V.Mid.X - 4.4f, V.Mid.Y), Way = To - Me;
+			if (Way.Len() > 0.35f) { PC->SetControlRotation(FRotator(-10, FMath::RadiansToDegrees(FMath::Atan2(-Way.Y, Way.X)), 0)); Press(EKeys::W, true); }
+			else { Press(EKeys::W, false); PC->SetControlRotation(FRotator(-10, 0, 0)); }
+			if (V.CanReach(Me) && V.Ball.Z - V.Floor < 1.6f) TapFor(Offered(EKofteUse::VolleyHit));
+			if (!bRideShot && Hits == 1) { bRideShot = true; ShootFrom(KofteUE::ToUE(FVec2(73.0f, -121.0f), 2.6), KofteUE::ToUE(FVec2(80.0f, -114.6f), 1.2), 72.0f, TEXT("voleybol")); Wait = 3; return true; }
+			if (bRideShot) PC->SetViewTarget(Hero);
+			return true;
+		}
+		Press(EKeys::W, false);
+		PC->SetViewTarget(Hero);
+		Check(TEXT("voleybol"), RideSeen.IsEmpty() && Hits >= 2 && bRideShot, RideSeen + FString::Printf(TEXT("%d vurus, sayi %d-%d, en uzun ralli %d"), Hits, V.Mine, V.Theirs, FMath::Max(V.BestRally, V.Rally)));
+		Coast->StopMatch();
 		Go();
 		return true;
 	}

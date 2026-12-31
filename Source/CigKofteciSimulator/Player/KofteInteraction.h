@@ -6,7 +6,7 @@
 class AKofteController;
 
 UENUM()
-enum class EKofteUse : uint8 { None, Greet, TakeOrder, Deliver, OfferTea, Pay, OpenShop, CloseShop, Wrap, Knead, Drinks, TeaPot, Storage, Office, Supplier, Sleep, Clean, Trash, Sit, Talk, Cat, Shrine, Feed, EnterStore, LeaveStore, Buy, Sell, Snack, Wash, Swing, Slide, GetOff, Drink, TakeBall, Aim, Shoot, DropBall, Roulette, Mice, Tip, Bus, KickAim, Kick, Drive, LeaveRide, Horn, HomeDoor, HomeEdit, HomeSleep, HomeMove, HomePut, HomeTurn, HomeCancel, Train, TrainInfo };
+enum class EKofteUse : uint8 { None, Greet, TakeOrder, Deliver, OfferTea, Pay, OpenShop, CloseShop, Wrap, Knead, Drinks, TeaPot, Storage, Office, Supplier, Sleep, Clean, Trash, Sit, Talk, Cat, Shrine, Feed, EnterStore, LeaveStore, Buy, Sell, Snack, Wash, Swing, Slide, GetOff, Drink, TakeBall, Aim, Shoot, DropBall, Roulette, Mice, Tip, Bus, KickAim, Kick, Drive, LeaveRide, Horn, HomeDoor, HomeEdit, HomeSleep, HomeMove, HomePut, HomeTurn, HomeCancel, Train, TrainInfo, Lounge, LoungeUp, Swim, VolleyPlay, VolleyHit, VolleyStop };
 
 struct FKofteTarget
 {

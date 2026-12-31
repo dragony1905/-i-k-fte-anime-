@@ -30,6 +30,7 @@ public:
 	void SetRunning(bool bInRun) { bRun = bInRun; }     // yürüme ya da koşma
 	void SetSprint(bool bInSprint) { bSprint = bInSprint; } // basılı tutulduğu sürece depar
 	bool IsSprinting() const { return bSprint && StanceNow == EKofteStance::Free; }
+	bool WantsSprint() const { return bSprint; }
 	void TryJump();
 	void Zoom(float Steps) { ArmWanted = FMath::Clamp(ArmWanted + Steps * 30.0f, 130.0f, 420.0f); }
 

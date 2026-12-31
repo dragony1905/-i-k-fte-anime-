@@ -1127,3 +1127,83 @@ def kick(c, r):
     back = H("Right", (-.330, .160, .930), (-.45, .50, -.74), (.80, .10, -.55), "palm", (-.60, .70, -.40), 0, "soft")
     fwd = H("Right", (-.300, -.200, 1.000), (-.20, -.70, -.68), (.85, -.10, -.50), "palm", (-.80, .45, -.40), 0, "soft")
     c.hand("Right", [(0, r.relaxR), (5, fwd), (12, back), (22, r.relaxR), (30, r.relaxR)])
+
+
+# ------------------------------------------------------------------ sahil
+@clip("Lounge", 120, True, "şezlongda uzanır: sırt geride, bir bacak düz, öteki dizden kırık; bir el uyluğunda, öteki yanında")
+def lounge(c, r):
+    use_pose(c, seat_pose(r))
+    c.props += ["chair"]
+    p = c.phase()
+    s, z = .5 - .5 * np.cos(p), np.zeros(c.n + 1)
+    c.ch["hipr"] = np.stack([z - 58, z, z], 1)
+    c.ch["chr"] = np.stack([-5 + .8 * s, z, z], 1)
+    c.ch["hdr"] = np.stack([22 + 1.2 * np.sin(p), 2 * np.sin(p), 4 * np.sin(p)], 1)
+    g = r.H("Right", (-.125, .130, .690), (.12, -.98, -.10), (.10, -.12, -.98), "palm", (-.85, .45, -.25), 0, "soft")
+    c.ch["hR"] = np.repeat(g.v[None], c.n + 1, 0)
+    c.ch["hR"][:, 1] -= .003 * s
+    c.ch["hR"][:, 2] += .005 * s
+    g = r.H("Left", (.285, .400, .535), (.10, -.95, -.10), (0, -.10, -.99), "palm", (.85, .50, .10), 0, "soft")
+    c.ch["hL"] = np.repeat(g.v[None], c.n + 1, 0)
+    c.ch["ftR"] = np.stack([z + .015, z - .560, z + .430, z, 62 + 3 * s, z - 6, z], 1)
+    c.ch["ftL"] = np.stack([z - .01, z - .270, z + .400, z, z, z + 4, z], 1)
+    c.breathe(2, .8)
+
+
+def _yuz(r, sd, a):
+    """Kurbağalama el yolu, a: 0..1. Gövde diktir; suda oyun gövdeyi öne yatırır (yukarı = ileri, ön = aşağı)."""
+    x = 1 if sd == "Left" else -1
+    up, out, pal = (.05 * x, -.10, .99), (.55 * x, -.45, .70), (.10 * x, -.90, .42)
+    keys = [(0.0, (.060, -.090, 1.800), up, (.15 * x, -.98, -.08)), (.28, (.420, -.170, 1.560), out, (.50 * x, -.75, -.42)),
+            (.50, (.290, -.330, 1.170), pal, (-.30 * x, -.30, -.90)), (.66, (.090, -.290, 1.130), (-.10 * x, -.55, .83), (-.20 * x, -.80, -.55)), (1.0, (.060, -.090, 1.800), up, (.15 * x, -.98, -.08))]
+    return [(k, r.H(sd, (p[0] * x, p[1], p[2]), f, n, "palm", (.85 * x, .10, -.40), 0, "flat")) for k, p, f, n in keys]
+
+
+@clip("Swim", 48, True, "kurbağalama: gövde dik yazılır, suda oyun öne yatırır; kollar yana açılıp göğüste toplanır, bacaklar kurbağa gibi iter")
+def swim(c, r):
+    n = c.n
+    p = c.phase()
+    z = np.zeros(n + 1)
+    c.ch["hip"] = np.stack([z, z + .004, z - .030], 1)
+    c.ch["hipr"] = np.stack([z - 4, z, z], 1)
+    c.ch["chr"] = np.stack([-9 - 6 * np.exp(-((np.arange(n + 1) / n - .52) / .14) ** 2), z, z], 1)
+    c.ch["hdr"] = np.stack([-24 - 5 * np.sin(p - .6), z, z], 1)
+    c.ch["wL"], c.ch["wR"] = np.ones((n + 1, 1)), np.ones((n + 1, 1))
+    for sd in ("Left", "Right"):
+        c.hand(sd, [(round(k * n), h) for k, h in _yuz(r, sd, 0)])
+    ken = [(0, (.0, .10, -.13, 60, 0, 0, 0)), (24, (.0, .10, -.13, 60, 0, 0, 0)), (34, (.110, .160, .330, 30, 0, 22, 0)), (39, (.250, .030, .190, 0, 0, 42, 0)), (44, (.120, .060, -.06, 45, 0, 14, 0)), (48, (.0, .10, -.13, 60, 0, 0, 0))]
+    c.k("ftL", ken)
+    c.k("ftR", [(f, (-v[0], v[1], v[2], v[3], v[4], -v[5], v[6])) for f, v in ken])
+
+
+@clip("SwimIdle", 60, True, "suda dik durur: eller önde sağa sola süpürür, bacaklar sırayla çevirir")
+def swim_idle(c, r):
+    n = c.n
+    p = c.phase()
+    z = np.zeros(n + 1)
+    c.ch["hip"] = np.stack([z, z, -.05 + .008 * np.sin(2 * p)], 1)
+    c.ch["hipr"] = np.stack([z + 6, 2 * np.sin(p), z], 1)
+    c.ch["chr"] = np.stack([z + 4, z, 3 * np.sin(p)], 1)
+    c.ch["hdr"] = np.stack([z - 10, z, 3 * np.sin(p + 1)], 1)
+    c.ch["wL"], c.ch["wR"] = np.ones((n + 1, 1)), np.ones((n + 1, 1))
+    for sd, x in (("Right", -1), ("Left", 1)):
+        a = .5 - .5 * np.cos(2 * p)
+        c.ch["h" + sd[0]] = np.stack([r.H(sd, ((.200 + .150 * k) * x, -.300 + .050 * k, 1.060), (.25 * x + .30 * k * x, -.90, .0), ((-.35 + .7 * k) * x, 0, -.93), "palm", (.80 * x, .35, -.45), 0, "flat").v for k in a])
+    for k, f in (("ftL", 0), ("ftR", np.pi)):
+        q = p + f
+        c.ch[k] = np.stack([z + (.05 if k == "ftL" else -.05), -.02 + .14 * np.sin(q), .20 + .10 * np.cos(q), 25 + 15 * np.sin(q), z, z, z], 1)
+
+
+@clip("VolleyPass", 26, False, "plaj voleybolu: dizler kırık, kollar önde birleşip topu alttan karşılar; top 7. karede ön kollara değer")
+def volley_pass(c, r):
+    b, H = r.base, r.H
+    c.k("hip", [(0, b["hip"]), (4, (0, .070, -.130)), (8, (0, .020, -.050)), (14, (0, .010, -.020)), (26, b["hip"])])
+    c.k("hipr", [(0, b["hipr"]), (4, (20, 0, 0)), (8, (10, 0, 0)), (14, (6, 0, 0)), (26, b["hipr"])])
+    c.k("chr", [(0, b["chr"]), (4, (14, 0, 0)), (8, (4, 0, 0)), (14, (1, 0, 0)), (26, b["chr"])], .5)
+    c.k("hdr", [(0, b["hdr"]), (4, (-26, 0, 0)), (9, (-24, 0, 0)), (16, (-18, 0, 0)), (26, b["hdr"])], .4)
+    lo = H("Right", (-.030, -.420, .800), (.10, -.72, -.68), (.55, -.60, .58), "palm", (-.85, .10, -.50), 0, "fist")
+    up = H("Right", (-.030, -.462, 1.080), (.10, -.97, -.18), (.60, -.10, .79), "palm", (-.85, .10, -.50), 0, "fist")
+    c.hand("Right", [(0, r.relaxR), (4, lo), (8, up), (13, up.but(move=(0, .01, .03))), (26, r.relaxR)])
+    c.hand("Left", [(0, r.relaxL), (4, r.mirror(lo)), (8, r.mirror(up)), (13, r.mirror(up).but(move=(0, .01, .03))), (26, r.relaxL)])
+    c.ch["ftL"][:] = b["ftL"]
+    c.step("L", [(0, 4, (.030, -.090, 0, 0, 0, 10, 0)), (16, 23, b["ftL"])], .03)

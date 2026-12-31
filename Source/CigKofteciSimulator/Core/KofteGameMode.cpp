@@ -19,6 +19,7 @@
 #include "World/KofteSky.h"
 #include "World/KofteStreet.h"
 #include "World/KofteTraffic.h"
+#include "World/KofteBeach.h"
 #include "World/KofteRail.h"
 #include "World/KofteVehicles.h"
 #include "Engine/World.h"
@@ -58,6 +59,7 @@ void AKofteGameMode::StartPlay()
 	W->SpawnActor<AKofteFootball>();
 	W->SpawnActor<AKofteVehicles>();
 	W->SpawnActor<AKofteRail>();
+	W->SpawnActor<AKofteBeach>();
 	W->SpawnActor<AKofteTraffic>();
 	W->SpawnActor<AKofteContact>();
 	W->SpawnActor<AKofteParticles>();
