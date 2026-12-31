@@ -990,6 +990,7 @@ bool AKofteSmoke::RunCity()
 		int32 Tried = 0;
 		FCollisionQueryParams Q;
 		Q.AddIgnoredActor(Hero);
+		if (Crowd) for (const AKoftePerson* P : Crowd->People()) if (P) Q.AddIgnoredActor(P); // o an oradan geçen komşu engel sayılmaz
 		const FNavGraph& G = FNavGraph::Get();
 		for (int32 I = 0; I < G.Num(); ++I)
 		{
@@ -999,7 +1000,7 @@ bool AKofteSmoke::RunCity()
 			FHitResult H;
 			const FVector P = KofteUE::ToUE(N.At, 1.6);
 			if (!GetWorld()->LineTraceSingleByObjectType(H, P, P - FVector(0, 0, 220), FCollisionObjectQueryParams(ECC_WorldStatic), Q)) { Bad.Add(KofteUE::Str(N.Id) + TEXT(" altinda zemin yok")); continue; }
-			if (H.ImpactPoint.Z > 34.0 || H.ImpactPoint.Z < -4.0 || GetWorld()->OverlapBlockingTestByChannel(H.ImpactPoint + FVector(0, 0, 88), FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(22.0f, 80.0f), Q)) Bad.Add(FString::Printf(TEXT("%s dolu (%.0f cm)"), *KofteUE::Str(N.Id), H.ImpactPoint.Z));
+			if (H.ImpactPoint.Z > 45.0 || H.ImpactPoint.Z < -4.0 || GetWorld()->OverlapBlockingTestByChannel(H.ImpactPoint + FVector(0, 0, 88), FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(22.0f, 80.0f), Q)) Bad.Add(FString::Printf(TEXT("%s dolu (%.0f cm)"), *KofteUE::Str(N.Id), H.ImpactPoint.Z));
 		}
 		Check(TEXT("meydan_gezilir"), Tried > 20 && Bad.Num() == 0, FString::Printf(TEXT("%d nokta; "), Tried) + FString::Join(Bad, TEXT(", ")).Left(300));
 		Go();

@@ -146,7 +146,7 @@ void UKofteInteraction::Scan()
 			if (I.Mesh == "SM_Sadirvan") // çevresindeki en yakın musluk
 			{
 				const FVector Way = (Me - At).GetSafeNormal2D();
-				Add(EKofteUse::Wash, 0, At + Way * 135.0, 150.0, 0.9, INVTEXT("Elini yüzünü yıka"), INVTEXT("Şadırvan"), "damla");
+				Add(EKofteUse::Wash, 0, At + Way * 215.0, 160.0, 0.9, INVTEXT("Elini yüzünü yıka"), INVTEXT("Şadırvan"), "damla");
 				continue;
 			}
 			if (FVector::DistSquared2D(At, Me) > 22500.0) continue;

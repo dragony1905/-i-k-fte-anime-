@@ -366,6 +366,7 @@ void Chunk(const KofteBatch::FChunk& C, const FKofteLayout& L, FKofteMaterials& 
 				if ((R < 25.0 && Far > 2500.0) || (R < 80.0 && Far > 5500.0)) continue;
 				int32 Use = 0;
 				while (Use + 1 < M->GetNumSourceModels() && Use < 3 && 1.66 * R / Far < ItemScreen[Use]) ++Use;
+				if (Lod == 3) Use = FMath::Max(Use, FMath::Min(1, M->GetNumSourceModels() - 1)); // çok büyük yapı da en uzak basamakta bir kademe sadeleşir
 				while (Use > 0 && !M->GetMeshDescription(Use)) --Use;
 				FMeshDescription D = *M->GetMeshDescription(Use);
 				TArray<FPolygonGroupID> Drop;
@@ -426,6 +427,7 @@ void Chunk(const KofteBatch::FChunk& C, const FKofteLayout& L, FKofteMaterials& 
 			// Motor ekran boyunu yatay ve dikey izdüşümün büyüğüyle ölçer (16:9 ve 62 derecede 2,96); telefon ayarı 1,4 ve FOV/90 ile çarpar: 2,96 / (1,4 x 0,69) = 3,07
 			FStaticMeshSourceModel& Model = M->GetSourceModel(Lod);
 			Model.BuildSettings = Source[0]->GetSourceModel(0).BuildSettings;
+			Model.ReductionSettings = FMeshReductionSettings(); // SetNumSourceModels basamaklara %50, %25, %12 yazar; motor birleşmiş parçayı kendisi de sadeleştirip kemer ve pencereleri bozuyordu
 			Model.BuildSettings.bRecomputeNormals = false;
 			Model.BuildSettings.bGenerateLightmapUVs = false;
 			Model.ScreenSize.Default = Lod == 0 ? 1.0f : static_cast<float>(FMath::Min(2.0, 3.07 * Radius / (Radius * 0.75 + Steps[Lod])));
