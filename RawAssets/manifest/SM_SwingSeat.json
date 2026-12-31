@@ -1,0 +1,22 @@
+{
+ "name": "SM_SwingSeat",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_SwingSeat.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_SwingSeat.glb",
+ "triangles": 896,
+ "dimensions_m": [
+  0.52,
+  0.185,
+  1.742
+ ],
+ "materials": [
+  "M_Chrome",
+  "M_Rubber",
+  "M_Plastic"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": ""
+}

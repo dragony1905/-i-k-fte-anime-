@@ -1,0 +1,22 @@
+{
+ "name": "SM_SlideBig",
+ "category": "Park",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Park/SM_SlideBig.fbx",
+ "glb": "RawAssets/Meshes/Park/SM_SlideBig.glb",
+ "triangles": 1844,
+ "dimensions_m": [
+  1.81,
+  9.778,
+  4.967
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Plastic",
+  "M_WoodWarm"
+ ],
+ "collisions": 20,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "büyük kaydırak: merdivenli kule, dalgalı kanal; platform 2,4 m"
+}

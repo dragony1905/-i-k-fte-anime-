@@ -75,7 +75,7 @@ TEST(npc, gun_boyu_yasam)
 			if (R.State == EAgentState::Walking && LastS[I] == EAgentState::Walking && (R.Body.Pos - Last[I]).Len() > 0.35f) bJump = true; // ışınlanma yok
 			if (R.State == EAgentState::Chatting && LastS[I] != EAgentState::Chatting) ++Chats;
 			if (R.State == EAgentState::Sitting) ++Sat;
-			if (R.State != EAgentState::Hidden && R.State != EAgentState::InShop) CHECK(R.Body.Pos.X > -47.0f && R.Body.Pos.X < 122.0f && R.Body.Pos.Y > (R.Body.Pos.X < 90.0f ? -8.0f : -14.0f) && R.Body.Pos.Y < 40.5f);
+			if (R.State != EAgentState::Hidden && R.State != EAgentState::InShop) CHECK(R.Body.Pos.X > -47.0f && R.Body.Pos.X < 188.0f && R.Body.Pos.Y > (R.Body.Pos.X < 90.0f ? -8.0f : R.Body.Pos.X < 124.0f ? -14.0f : -20.5f) && R.Body.Pos.Y < 40.5f);
 			Last[I] = R.Body.Pos;
 			LastS[I] = R.State;
 		}

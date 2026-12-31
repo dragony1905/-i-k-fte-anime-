@@ -1475,6 +1475,222 @@
      -11.1
     ],
     "kind": "bank"
+   },
+   {
+    "id": "park_kapi_b",
+    "at": [
+     119.6,
+     5.0
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "park_giris",
+    "at": [
+     124.4,
+     3.0
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "pk_oyun",
+    "at": [
+     141.0,
+     3.0
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "pk_bank",
+    "at": [
+     150.0,
+     3.6
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "pk_orta",
+    "at": [
+     160.0,
+     3.0
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "pk_dogu",
+    "at": [
+     174.0,
+     3.0
+    ],
+    "kind": "park_yer"
+   },
+   {
+    "id": "pk_uc",
+    "at": [
+     185.5,
+     3.0
+    ],
+    "kind": "park_yer"
+   },
+   {
+    "id": "oyun_kapi",
+    "at": [
+     141.0,
+     -4.6
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "oyun_salincak",
+    "at": [
+     136.3,
+     -9.6
+    ],
+    "kind": "park_oyun"
+   },
+   {
+    "id": "oyun_bank",
+    "at": [
+     141.0,
+     -17.6
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "oyun_kum",
+    "at": [
+     147.0,
+     -13.4
+    ],
+    "kind": "park_oyun"
+   },
+   {
+    "id": "oyun_kaydirak",
+    "at": [
+     146.0,
+     -6.0
+    ],
+    "kind": "park_oyun"
+   },
+   {
+    "id": "bank_8",
+    "at": [
+     150.0,
+     4.9
+    ],
+    "kind": "park_bank"
+   },
+   {
+    "id": "bank_10",
+    "at": [
+     141.0,
+     -19.1
+    ],
+    "kind": "park_bank"
+   },
+   {
+    "id": "hv_g",
+    "at": [
+     160.0,
+     7.7
+    ],
+    "kind": "park_yer"
+   },
+   {
+    "id": "hv_gd",
+    "at": [
+     167.6,
+     10.1
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "hv_d",
+    "at": [
+     170.8,
+     16.0
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "hv_kd",
+    "at": [
+     167.6,
+     21.9
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "hv_k",
+    "at": [
+     160.0,
+     24.3
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "hv_kb",
+    "at": [
+     152.4,
+     21.9
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "hv_b",
+    "at": [
+     149.2,
+     16.0
+    ],
+    "kind": "park_yer"
+   },
+   {
+    "id": "hv_gb",
+    "at": [
+     152.4,
+     10.1
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "bank_9",
+    "at": [
+     160.0,
+     25.2
+    ],
+    "kind": "park_bank"
+   },
+   {
+    "id": "bank_11",
+    "at": [
+     171.8,
+     16.0
+    ],
+    "kind": "park_bank"
+   },
+   {
+    "id": "pk_guney",
+    "at": [
+     160.0,
+     -10.0
+    ],
+    "kind": "yol"
+   },
+   {
+    "id": "kameriye",
+    "at": [
+     170.6,
+     -10.0
+    ],
+    "kind": "park_yer"
+   },
+   {
+    "id": "pk_gun",
+    "at": [
+     160.0,
+     -18.6
+    ],
+    "kind": "park_yer"
    }
   ],
   "edges": [
@@ -1946,6 +2162,146 @@
    {
     "a": "meydan_bk",
     "b": "meydan_bg",
+    "cross": false
+   },
+   {
+    "a": "meydan_kd",
+    "b": "park_kapi_b",
+    "cross": false
+   },
+   {
+    "a": "park_kapi_b",
+    "b": "park_giris",
+    "cross": false
+   },
+   {
+    "a": "park_giris",
+    "b": "pk_oyun",
+    "cross": false
+   },
+   {
+    "a": "pk_oyun",
+    "b": "pk_bank",
+    "cross": false
+   },
+   {
+    "a": "pk_bank",
+    "b": "pk_orta",
+    "cross": false
+   },
+   {
+    "a": "pk_orta",
+    "b": "pk_dogu",
+    "cross": false
+   },
+   {
+    "a": "pk_dogu",
+    "b": "pk_uc",
+    "cross": false
+   },
+   {
+    "a": "pk_oyun",
+    "b": "oyun_kapi",
+    "cross": false
+   },
+   {
+    "a": "oyun_kapi",
+    "b": "oyun_salincak",
+    "cross": false
+   },
+   {
+    "a": "oyun_kapi",
+    "b": "oyun_bank",
+    "cross": false
+   },
+   {
+    "a": "oyun_bank",
+    "b": "oyun_kum",
+    "cross": false
+   },
+   {
+    "a": "oyun_kapi",
+    "b": "oyun_kaydirak",
+    "cross": false
+   },
+   {
+    "a": "pk_bank",
+    "b": "bank_8",
+    "cross": false
+   },
+   {
+    "a": "oyun_bank",
+    "b": "bank_10",
+    "cross": false
+   },
+   {
+    "a": "pk_orta",
+    "b": "hv_g",
+    "cross": false
+   },
+   {
+    "a": "hv_g",
+    "b": "hv_gd",
+    "cross": false
+   },
+   {
+    "a": "hv_gd",
+    "b": "hv_d",
+    "cross": false
+   },
+   {
+    "a": "hv_d",
+    "b": "hv_kd",
+    "cross": false
+   },
+   {
+    "a": "hv_kd",
+    "b": "hv_k",
+    "cross": false
+   },
+   {
+    "a": "hv_k",
+    "b": "hv_kb",
+    "cross": false
+   },
+   {
+    "a": "hv_kb",
+    "b": "hv_b",
+    "cross": false
+   },
+   {
+    "a": "hv_b",
+    "b": "hv_gb",
+    "cross": false
+   },
+   {
+    "a": "hv_gb",
+    "b": "hv_g",
+    "cross": false
+   },
+   {
+    "a": "hv_k",
+    "b": "bank_9",
+    "cross": false
+   },
+   {
+    "a": "hv_d",
+    "b": "bank_11",
+    "cross": false
+   },
+   {
+    "a": "pk_orta",
+    "b": "pk_guney",
+    "cross": false
+   },
+   {
+    "a": "pk_guney",
+    "b": "kameriye",
+    "cross": false
+   },
+   {
+    "a": "pk_guney",
+    "b": "pk_gun",
     "cross": false
    }
   ]

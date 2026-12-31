@@ -10,7 +10,7 @@ class USpringArmComponent;
 class UStaticMeshComponent;
 
 UENUM()
-enum class EKofteStance : uint8 { Free, Seated, Working, Phone };
+enum class EKofteStance : uint8 { Free, Seated, Working, Phone, Riding }; // Riding: salıncak ve kaydırak (World/KoftePlayground)
 
 // Oyuncu karakteri: dükkân sahibi. Hareket, kamera (3./1. şahıs), oturma, tepsi taşıma, yüz ve bakış.
 UCLASS()
@@ -39,6 +39,12 @@ public:
 	void Stand();
 	void Work(const FVector& Root, float PlanYaw);  // tezgâh başına geç
 	void UsePhone(bool bOn);
+	// Oyun aleti: binişte gövdeyi KoftePlayground yürütür, inince verilen hızla (salıncaktan atlayınca havada) serbest kalır
+	void BeginRide(FName Pose);
+	void RidePose(FName Pose);
+	void RideAt(const FVector& Root, const FQuat& Turn, float StepSpeed = 0.0f); // Root: ayak hizası; Turn: aktörün yönü
+	void EndRide(const FVector& Velocity);
+	float TakeRideInput() { const float V = RideAxis; RideAxis = 0.0f; return V; } // ileri/geri itiş, -1..1
 	void StopGlide();                               // yarım kalan yer değiştirmeyi bırakır, çarpışmayı açar
 	void PetCat(const FVector& Cat);                // kedinin yanına çömelip sırtını okşar; kedi oyuncuya yan durur
 	bool IsPetting() const { return PetLeft > 0.0f; }
@@ -82,6 +88,7 @@ private:
 	FVector GlideFrom = FVector::ZeroVector, GlideTo = FVector::ZeroVector, SatFrom = FVector::ZeroVector;
 	float GlideLeft = 0.0f, GlideTime = 0.0f, GlideYawFrom = 0.0f, GlideYaw = 0.0f, PetLeft = 0.0f, Pace = 215.0f;
 	bool bFirst = false, bRun = false, bSprint = false, bHeadHidden = false;
+	float RideAxis = 0.0f, RideStep = 0.0f;
 	float ArmWanted = 270.0f, LookLeft = 0.0f, TrayTimer = 0.0f, StandLock = 0.0f, IdleFor = 0.0f;
 	int32 LastSteps = 0;
 	uint32 TrayHash = 0;

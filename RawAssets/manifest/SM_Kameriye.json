@@ -1,0 +1,23 @@
+{
+ "name": "SM_Kameriye",
+ "category": "Park",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Park/SM_Kameriye.fbx",
+ "glb": "RawAssets/Meshes/Park/SM_Kameriye.glb",
+ "triangles": 2356,
+ "dimensions_m": [
+  5.451,
+  5.451,
+  4.4
+ ],
+ "materials": [
+  "M_StonePaving",
+  "M_WoodWarm",
+  "M_RoofTile",
+  "M_PaperGlow"
+ ],
+ "collisions": 17,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "sekiz köşeli ahşap kameriye, içinde çepeçevre sedir; çapı 5 m"
+}

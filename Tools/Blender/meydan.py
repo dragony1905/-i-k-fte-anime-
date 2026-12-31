@@ -480,14 +480,14 @@ def yerlesim():
         for i, (dx, dy) in enumerate(((-3.6, 1.8), (.9, -2.2), (3.4, -1.9), (-1.2, .3))): add(("SM_ShrubA", "SM_GrassClump")[i % 2], cx + dx, cy + dy, .16, i * 70)
     for b in BENCH: add("SM_BenchPark", b[1], b[2], .12, b[3])
     for x, y in ((92.6, 12.6), (119.6, -8.0), (119.6, 14.0)): add("SM_TrashBins", x, y, .12, 90)
-    for x, y, yw in ((121.4, 3.0, 270), (121.4, 6.0, 270)): add("SM_VendingMachineA" if y < 5 else "SM_VendingMachineB", x, y, .12, yw)
+    for x, y, yw in ((121.4, 10.6, 270), (121.4, 12.2, 270)): add("SM_VendingMachineA" if y < 11 else "SM_VendingMachineB", x, y, .12, yw)
     for y in range(-21, 33, 2):                                                                  # meydanın doğu kenarı: çit
-        add("SM_HedgeSeg", 123.4, y, .12, 90)
+        if not 0 < y < 6: add("SM_HedgeSeg", 123.4, y, .12, 90)                                  # 0-6 arası büyük parkın girişi (park.py)
     for i in range(20):
         for y in (-21.7, 32.7): add("SM_HedgeSeg", 93.2 + i * 1.5, y, .12, 0)
     # ufuk
     B = "SM_Backdrop"
-    for i, y in enumerate((-22, 4, 30)): add(B + "BCA"[i], 137, y, 0, 270, tag="arka")
+    for i, y in enumerate((-22, 4, 30)): add(B + "BCA"[i], 203, y, 0, 270, tag="arka")          # büyük parkın arkası: park kurulu değilken de ufuk kapalı
     for i, x in enumerate((78, 104, 130)): add(B + "ACB"[i], x, -31.5 - (i % 2) * 1.5, 0, 180, tag="arka")
     for i, x in enumerate((91, 117)): add(B + "AC"[i], x, 54.5 + (i % 2) * 1.5, 0, 0, tag="arka")
     # --- yürünebilirlik: yürüme ağının bu bölgedeki kenarlarında 30 cm boşluk

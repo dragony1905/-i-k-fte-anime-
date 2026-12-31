@@ -226,6 +226,7 @@ void FNeighborhood::BuildPlan(FResident& R, const FGameClock& Clock, FRng& Rng)
 {
 	const FNavGraph& G = FNavGraph::Get();
 	const std::vector<int32_t> Benches = G.OfKind("bank"), Toys = G.OfKind("oyun"), Taps = G.OfKind("sadirvan"), Square = G.OfKind("meydan");
+	const std::vector<int32_t> FarBench = G.OfKind("park_bank"), FarToys = G.OfKind("park_oyun"), FarSpots = G.OfKind("park_yer"); // büyük park: uzun yürüyüş, yaşlılar gitmez
 	const int32_t Mosque = G.Find("kapi_cami");
 	R.Plan.clear();
 	R.PlanPos = 0;
@@ -247,7 +248,7 @@ void FNeighborhood::BuildPlan(FResident& R, const FGameClock& Clock, FRng& Rng)
 	case EArchetype::OfficeMan:
 	case EArchetype::OfficeWoman:
 		if (!bWeekend) Add(7.5f, 22.0f, R.WorkNode, EActivity::Work, 60.0f * 10.4f);
-		else { Stroll(10.0f); Add(11.0f, 40.0f, Market, EActivity::Market, 12.0f); Add(15.5f, 45.0f, Rng.Pick(Benches), EActivity::Park, 35.0f); }
+		else { Stroll(10.0f); Add(11.0f, 40.0f, Market, EActivity::Market, 12.0f); const bool bFar = Rng.Chance(0.5f); const int32_t Bench = Rng.Pick(bFar ? FarBench : Benches); Add(bFar ? 14.5f : 15.5f, 45.0f, Bench, EActivity::Park, bFar ? 60.0f : 35.0f); }
 		if (Rng.Chance(0.45f)) Add(18.9f, 30.0f, Market, EActivity::Market, 9.0f);
 		if (Rng.Chance(0.35f)) Add(20.2f, 30.0f, Vending, EActivity::Vending, 2.0f);
 		Add(21.6f, 35.0f, R.Home, EActivity::Home, 0.0f);
@@ -255,7 +256,7 @@ void FNeighborhood::BuildPlan(FResident& R, const FGameClock& Clock, FRng& Rng)
 	case EArchetype::StudentGirl:
 	case EArchetype::StudentBoy:
 		if (!bWeekend) Add(7.9f, 9.0f, R.WorkNode, EActivity::Work, 60.0f * 7.4f);
-		else { Stroll(11.0f); Add(14.0f, 30.0f, Rng.Pick(Toys), EActivity::Play, 50.0f); }
+		else { Stroll(11.0f); const bool bFar = Rng.Chance(0.6f); const int32_t Toy = Rng.Pick(bFar ? FarToys : Toys); Add(bFar ? 13.2f : 14.0f, 30.0f, Toy, EActivity::Play, bFar ? 80.0f : 50.0f); }
 		if (Rng.Chance(0.6f)) { const int32_t Bench = Rng.Pick(Benches); Add(16.4f, 20.0f, Bench, EActivity::Park, 22.0f); }
 		else Add(16.4f, 20.0f, Vending, EActivity::Vending, 3.0f);
 		if (Rng.Chance(0.4f)) Add(17.6f, 20.0f, Market, EActivity::Market, 8.0f);
@@ -271,7 +272,8 @@ void FNeighborhood::BuildPlan(FResident& R, const FGameClock& Clock, FRng& Rng)
 		Add(17.2f, 25.0f, R.Home, EActivity::Home, 0.0f);
 		break;
 	case EArchetype::Athlete:
-		Stroll(6.6f); Stroll(6.9f);
+		{ const int32_t Lap = Rng.Pick(FarSpots); Add(6.6f, 15.0f, Lap, EActivity::Stroll, 6.0f); } // sabah koşusu büyük parka
+		Stroll(7.6f);
 		if (!bWeekend) Add(9.0f, 20.0f, R.WorkNode, EActivity::Work, 60.0f * 8.0f);
 		Stroll(17.8f); Stroll(18.3f);
 		Add(21.0f, 25.0f, R.Home, EActivity::Home, 0.0f);
@@ -291,7 +293,7 @@ void FNeighborhood::BuildPlan(FResident& R, const FGameClock& Clock, FRng& Rng)
 		break;
 	case EArchetype::Musician:
 		Stroll(12.6f);
-		Add(14.5f, 30.0f, Rng.Pick(Benches), EActivity::Park, 80.0f);
+		{ const int32_t Bench = Rng.Pick(Rng.Chance(0.5f) ? FarBench : Benches); Add(14.5f, 30.0f, Bench, EActivity::Park, 80.0f); }
 		Add(16.8f, 25.0f, Vending, EActivity::Vending, 2.0f);
 		Stroll(19.0f);
 		Add(23.2f, 20.0f, R.Home, EActivity::Home, 0.0f);
@@ -299,7 +301,7 @@ void FNeighborhood::BuildPlan(FResident& R, const FGameClock& Clock, FRng& Rng)
 	default: // Anne
 		Add(8.1f, 8.0f, Bakery, EActivity::Bakery, 8.0f);
 		Add(10.1f, 20.0f, Market, EActivity::Market, 16.0f);
-		Add(15.4f, 18.0f, Rng.Pick(Toys), EActivity::Play, 55.0f);
+		{ const bool bFar = Rng.Chance(0.4f); const int32_t Toy = Rng.Pick(bFar ? FarToys : Toys); Add(bFar ? 13.8f : 15.4f, 18.0f, Toy, EActivity::Play, bFar ? 70.0f : 55.0f); }
 		Add(17.6f, 20.0f, R.Home, EActivity::Home, 0.0f);
 		break;
 	}
@@ -429,7 +431,10 @@ const std::vector<FBenchSeat>& FNeighborhood::BenchSeats()
 		// meydan (Tools/Blender/meydan.py, BENCH)
 		{"bank_3", {106.64f, 13.00f}, 0.0f}, {"bank_3", {107.36f, 13.00f}, 0.0f}, {"bank_4", {106.64f, -7.00f}, 180.0f}, {"bank_4", {107.36f, -7.00f}, 180.0f},
 		{"bank_5", {117.00f, 2.64f}, 270.0f}, {"bank_5", {117.00f, 3.36f}, 270.0f}, {"bank_6", {99.14f, 18.60f}, 0.0f}, {"bank_6", {99.86f, 18.60f}, 0.0f},
-		{"bank_7", {114.14f, -11.80f}, 180.0f}, {"bank_7", {114.86f, -11.80f}, 180.0f}};
+		{"bank_7", {114.14f, -11.80f}, 180.0f}, {"bank_7", {114.86f, -11.80f}, 180.0f},
+		// büyük park (Tools/Blender/park.py, BENCH)
+		{"bank_8", {149.64f, 5.50f}, 0.0f}, {"bank_8", {150.36f, 5.50f}, 0.0f}, {"bank_9", {159.64f, 25.80f}, 0.0f}, {"bank_9", {160.36f, 25.80f}, 0.0f},
+		{"bank_10", {140.64f, -19.70f}, 180.0f}, {"bank_10", {141.36f, -19.70f}, 180.0f}, {"bank_11", {172.40f, 15.64f}, 270.0f}, {"bank_11", {172.40f, 16.36f}, 270.0f}};
 	return S;
 }
 

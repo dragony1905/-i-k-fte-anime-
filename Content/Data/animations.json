@@ -846,6 +846,44 @@
    }
   },
   {
+   "name": "SwingSit",
+   "file": "RawAssets/Animations/A_SwingSit.fbx",
+   "frames": 60,
+   "fps": 30,
+   "duration_s": 2.0,
+   "loop": true,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "salıncakta oturur, elleri zincirlerde; dizler hafifçe açılıp kapanır (sallanma açısını oyun verir)",
+   "start_pose": "Idle",
+   "props": [
+    "chair"
+   ],
+   "check": {
+    "sole_min_mm": 49.8,
+    "slip_mm_per_frame": 0.0
+   }
+  },
+  {
+   "name": "SlideSit",
+   "file": "RawAssets/Animations/A_SlideSit.fbx",
+   "frames": 60,
+   "fps": 30,
+   "duration_s": 2.0,
+   "loop": true,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "kaydırakta oturur: bacaklar öne uzanmış, eller iki yanda kenarda, gövde hafif geride",
+   "start_pose": "Idle",
+   "props": [
+    "chair"
+   ],
+   "check": {
+    "sole_min_mm": 434.9,
+    "slip_mm_per_frame": 0.0
+   }
+  },
+  {
    "name": "Cat_Idle",
    "file": "RawAssets/Animations/A_Cat_Idle.fbx",
    "frames": 120,

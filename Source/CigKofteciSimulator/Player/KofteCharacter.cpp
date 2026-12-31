@@ -6,6 +6,7 @@
 #include "Core/KofteUserSettings.h"
 #include "People/KofteAnimInstance.h"
 #include "World/KofteInterior.h"
+#include "World/KoftePlayground.h"
 #include "World/KofteShop.h"
 #include "World/KofteStreet.h"
 #include "Camera/CameraComponent.h"
@@ -90,6 +91,7 @@ void AKofteCharacter::MoveInput(FVector2D Axis)
 {
 	if (Axis.IsNearlyZero(0.05)) return;
 	if (StanceNow == EKofteStance::Seated) { if (StandLock <= 0.0f) Stand(); return; }
+	if (StanceNow == EKofteStance::Riding) { RideAxis = static_cast<float>(FMath::Clamp(Axis.Y, -1.0, 1.0)); return; }
 	if (StanceNow != EKofteStance::Free || StandLock > 0.0f || GlideLeft > 0.0f || PetLeft > 0.0f || !Controller) return;
 	const FRotator Yaw(0, Controller->GetControlRotation().Yaw, 0);
 	AddMovementInput(Yaw.RotateVector(FVector::ForwardVector), Axis.Y);
@@ -107,7 +109,7 @@ void AKofteCharacter::LookInput(FVector2D Degrees)
 
 void AKofteCharacter::TryJump()
 {
-	if (StanceNow == EKofteStance::Seated) { Stand(); return; }
+	if (StanceNow == EKofteStance::Seated || StanceNow == EKofteStance::Riding) { Stand(); return; }
 	if (StanceNow == EKofteStance::Free && StandLock <= 0.0f && GlideLeft <= 0.0f && PetLeft <= 0.0f && !Tray->IsVisible()) Jump();
 }
 
@@ -205,6 +207,7 @@ void AKofteCharacter::ShowHead(bool bShow)
 void AKofteCharacter::Stand()
 {
 	if (StanceNow == EKofteStance::Free) return;
+	if (StanceNow == EKofteStance::Riding) { if (AKoftePlayground* Yard = AKoftePlayground::Get(this)) Yard->GetOff(); if (StanceNow == EKofteStance::Riding) EndRide(FVector::ZeroVector); return; }
 	const bool bSeated = StanceNow == EKofteStance::Seated;
 	StanceNow = EKofteStance::Free;
 	StandLock = bSeated ? 1.6f : 0.15f;
@@ -258,6 +261,51 @@ void AKofteCharacter::UsePhone(bool bOn)
 	}
 }
 
+void AKofteCharacter::BeginRide(FName Pose)
+{
+	StopGlide();
+	GetCharacterMovement()->StopMovementImmediately();
+	GetCharacterMovement()->DisableMovement();
+	GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	bUseControllerRotationYaw = false;
+	StanceNow = EKofteStance::Riding;
+	RideAxis = RideStep = 0.0f;
+	RidePose(Pose);
+}
+
+void AKofteCharacter::RidePose(FName Pose)
+{
+	if (UKofteAnimInstance* A = Anim()) Pose.IsNone() ? A->StopAction(0.2f) : A->Play(Pose, true, 0.25f);
+}
+
+void AKofteCharacter::RideAt(const FVector& Root, const FQuat& Turn, float StepSpeed)
+{
+	RideStep = StepSpeed;
+	SetActorLocationAndRotation(Root + Turn.GetUpVector() * HalfHeight, Turn);
+}
+
+void AKofteCharacter::EndRide(const FVector& Velocity)
+{
+	if (StanceNow != EKofteStance::Riding) return;
+	StanceNow = EKofteStance::Free;
+	StandLock = 0.25f;
+	RideStep = 0.0f;
+	if (UKofteAnimInstance* A = Anim()) A->StopAction(0.2f);
+	const FRotator Level(0, GetActorRotation().Yaw, 0);
+	FVector At = GetActorLocation();
+	FHitResult H;
+	FCollisionQueryParams Q;
+	Q.AddIgnoredActor(this);
+	// Ayaklar yerin içinde kalmasın: basılan yer, inilen noktanın altındaki zemindir
+	if (GetWorld()->LineTraceSingleByObjectType(H, At + FVector(0, 0, 40), At - FVector(0, 0, HalfHeight + 30.0), FCollisionObjectQueryParams(ECC_WorldStatic), Q)) At.Z = FMath::Max(At.Z, H.ImpactPoint.Z + HalfHeight + 2.0);
+	SetActorLocationAndRotation(At, Level, false, nullptr, ETeleportType::ResetPhysics);
+	GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+	const bool bFly = Velocity.Size() > 60.0;
+	GetCharacterMovement()->SetMovementMode(bFly ? MOVE_Falling : MOVE_Walking);
+	GetCharacterMovement()->Velocity = bFly ? Velocity : FVector::ZeroVector;
+	bUseControllerRotationYaw = bFirst;
+}
+
 void AKofteCharacter::Gesture(FName Clip)
 {
 	if (StanceNow != EKofteStance::Free) return;
@@ -307,7 +355,7 @@ void AKofteCharacter::Tick(float Dt)
 	{
 		if ((SafeIn -= Dt) <= 0.0f && StanceNow == EKofteStance::Free && GlideLeft <= 0.0f && PetLeft <= 0.0f && !GetCharacterMovement()->IsFalling()) { SafeIn = 0.5f; Safe = GetActorLocation(); }
 	}
-	else
+	else if (StanceNow != EKofteStance::Riding)
 	{
 		SetActorLocation(Safe.IsZero() ? AKofteGameMode::HomeTransform().GetLocation() : Safe, false, nullptr, ETeleportType::ResetPhysics);
 		GetCharacterMovement()->StopMovementImmediately();
@@ -345,7 +393,7 @@ void AKofteCharacter::Tick(float Dt)
 
 	if ((TrayTimer -= Dt) <= 0.0f) { TrayTimer = 0.1f; UpdateTray(); }
 	const bool bCarry = Tray->IsVisible();
-	const float Speed2D = FMath::Max(GlideSpeed, static_cast<float>(GetVelocity().Size2D()) / 100.0f);
+	const float Speed2D = StanceNow == EKofteStance::Riding ? RideStep : FMath::Max(GlideSpeed, static_cast<float>(GetVelocity().Size2D()) / 100.0f);
 	// Dükkânın içi dar: orada yürünür, depar düğmesi yalnızca koşturur. Hız bir anda değil, ivmeyle değişir
 	const float WantPace = bCarry ? (bSprint || (bRun && !bInsideShop) ? CarryRunSpeed : CarryWalkSpeed) : bInsideShop ? (bSprint ? 340.0f : IndoorSpeed) : bSprint ? SprintSpeed : bRun ? RunSpeed : WalkSpeed;
 	Pace = FMath::FInterpConstantTo(Pace, WantPace, Dt, WantPace > Pace ? 700.0f : 1100.0f);

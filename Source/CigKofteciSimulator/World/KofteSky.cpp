@@ -61,6 +61,7 @@ AKofteSky::AKofteSky()
 	Dome->SetMobility(EComponentMobility::Movable);
 	Dome->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	Dome->SetCastShadow(false);
+	Dome->SetRelativeScale3D(FVector(1.5)); // tepeler halkası şehirle büyüdü: kubbe onların arkasında kalır
 	RainDrops = CreateDefaultSubobject<UInstancedStaticMeshComponent>("RainDrops");
 	RainDrops->SetupAttachment(RootComponent);
 	RainDrops->SetMobility(EComponentMobility::Movable);

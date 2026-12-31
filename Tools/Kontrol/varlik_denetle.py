@@ -45,7 +45,7 @@ for ad, yol in ses.items():
     b = open(yol, "rb").read(12); ok(b[:4] == b"fLaC" or (b[:4] == b"RIFF" and b[8:12] == b"WAVE"), f"{yol}: ses dosyası değil")
 
 # 2) yerleşimler
-for dosya in ("neighborhood_layout", "shop_layout", "meydan_layout"):
+for dosya in ("neighborhood_layout", "shop_layout", "meydan_layout", "park_layout"):
     d = js(f"Content/Data/{dosya}.json"); eksik = {}
     for i in d["instances"] + d.get("doors", []): 
         if i["mesh"] not in fbx: eksik[i["mesh"]] = eksik.get(i["mesh"], 0) + 1
@@ -61,10 +61,10 @@ for ad in sorted(set(re.findall(r'"(S_[A-Z][A-Za-z0-9]+)"', kod))): ok(ad in ses
 for ad, s in sesler.items(): ok(os.path.exists(s["file"]), f"{ad}: {s['file']} yok")
 import re as _re
 _kod = open("Source/KofteCore/Private/Neighborhood.cpp", encoding="utf-8").read()
-_yer = [(float(x), float(y)) for x, y in _re.findall(r'\{"bank_\d", \{([\d.]+)f, (-?[\d.]+)f\}', _kod)]
+_yer = [(float(x), float(y)) for x, y in _re.findall(r'\{"bank_\d+", \{([\d.]+)f, (-?[\d.]+)f\}', _kod)]
 import math as _m
-_bank = [(i["at"], _m.radians(i["yaw"])) for f in ("neighborhood", "meydan") for i in js(f"Content/Data/{f}_layout.json")["instances"] if i["mesh"] == "SM_BenchPark"]
-ok(len(_yer) == 14, "bank oturma yerleri koddan okunamadı")
+_bank = [(i["at"], _m.radians(i["yaw"])) for f in ("neighborhood", "meydan", "park") for i in js(f"Content/Data/{f}_layout.json")["instances"] if i["mesh"] == "SM_BenchPark"]
+ok(len(_yer) == 22, "bank oturma yerleri koddan okunamadı")
 for x, y in _yer: ok(any(_m.dist((x, y), (b[0] + s * .36 * _m.cos(a) + .40 * _m.sin(a), b[1] + s * .36 * _m.sin(a) - .40 * _m.cos(a))) < .03 for b, a in _bank for s in (-1, 1)), f"oturma yeri hiçbir bankla örtüşmüyor: {x}, {y}")
 klip = {c["name"]: c for c in js("Content/Data/animations.json")["clips"]}
 for ad in klip: ok("A_" + ad in animasyon, f"animasyon dosyası yok: {ad}")

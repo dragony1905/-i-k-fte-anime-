@@ -355,7 +355,7 @@ def _(m):
 @tile("SM_GroundOuter")
 def _(m):
     g = ("M_Grass", "#C3C6B0")
-    for a in ((-160, 47, 160, 170), (-160, -140, 160, -17), (-160, -17, B0, 34.6), (B1, -17, 160, 34.6), (-160, 34.6, -75, 47), (75, 34.6, 160, 47)): field(m, lin(a[0], a[2], 80), lin(a[1], a[3], 60), lambda x, y: -.02, *g)
+    for a in ((-160, 47, 300, 235), (-160, -215, 300, -17), (-160, -17, B0, 34.6), (B1, -17, 300, 34.6), (-160, 34.6, -75, 47), (75, 34.6, 300, 47)): field(m, lin(a[0], a[2], 80), lin(a[1], a[3], 60), lambda x, y: -.02, *g)
     for s in (-1,):                                       # kapalı yolun uzantısı: boşluk görünmez (doğuda SM_GroundMeydan)
         a, b = sorted((s * 46, s * 92)); xs = lin(a, b, 11.5)
         field(m, xs, [-2.75, 0, 2.75], z_main, "M_Asphalt", ASPH); field(m, xs, [29.25, 31.5, 33.75], z_ray, "M_Asphalt", ASPH)

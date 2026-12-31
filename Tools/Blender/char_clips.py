@@ -623,6 +623,39 @@ def sit_eat(c, r):
     c.events = dict(bite=[40])
 
 
+# ------------------------------------------------------------------ oyun alanı
+@clip("SwingSit", 60, True, "salıncakta oturur, elleri zincirlerde; dizler hafifçe açılıp kapanır (sallanma açısını oyun verir)")
+def swing_sit(c, r):
+    use_pose(c, seat_pose(r))
+    c.props += ["chair"]
+    s = .5 - .5 * np.cos(c.phase())
+    z = np.zeros_like(s)
+    c.k("hipr", [(0, (-9, 0, 0)), (59, (-9, 0, 0))])
+    c.k("hdr", [(0, (-2, 0, 0)), (59, (-2, 0, 0))])
+    g = r.H("Right", (-.232, .345, 1.000), (.10, -.80, .30), (.98, .10, .05), "palm", (-.75, .35, -.55), 0, "fist")
+    c.ch["hR"] = np.repeat(g.v[None], c.n + 1, 0)
+    c.ch["hL"] = np.repeat(r.mirror(g).v[None], c.n + 1, 0)
+    for k, dx in (("ftL", -.016), ("ftR", .016)):
+        c.ch[k] = np.stack([z + dx, -.10 - .13 * s, .05 + .06 * s, z, 8 + 16 * s, z, z], 1)
+    c.breathe(1)
+
+
+@clip("SlideSit", 60, True, "kaydırakta oturur: bacaklar öne uzanmış, eller iki yanda kenarda, gövde hafif geride")
+def slide_sit(c, r):
+    use_pose(c, seat_pose(r))
+    c.props += ["chair"]
+    s = .5 - .5 * np.cos(c.phase())
+    z = np.zeros_like(s)
+    c.k("hipr", [(0, (-20, 0, 0)), (59, (-20, 0, 0))])
+    c.k("chr", [(0, (8, 0, 0)), (59, (8, 0, 0))])
+    c.k("hdr", [(0, (8, 0, 0)), (59, (8, 0, 0))])
+    g = r.H("Right", (-.262, .300, .600), (.05, -.92, -.35), (.20, -.30, -.93), "palm", (-.70, .70, -.10), 0, "soft")
+    c.ch["hR"] = np.repeat(g.v[None], c.n + 1, 0)
+    c.ch["hL"] = np.repeat(r.mirror(g).v[None], c.n + 1, 0)
+    for k, dx in (("ftL", -.02), ("ftR", .02)):
+        c.ch[k] = np.stack([z + dx, -.395 + .006 * s, z + .455, z, 62 + 4 * s, z, z], 1)
+
+
 @clip("StandUp", 42, False, "öne eğilip dizden güç alarak kalkar; ilk kare SitIdle, son kare Idle")
 def stand_up(c, r):
     H = r.H

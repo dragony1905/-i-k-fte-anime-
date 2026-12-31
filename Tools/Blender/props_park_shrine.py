@@ -100,14 +100,22 @@ def swing(m):
             m.tube([(s * 1.55, q * .74, 0), (s * 1.46, q * .045, 2.22)], .032, MP, b, 8); m.lathe([(.085, 0), (.08, .025), (.036, .045)], (s * 1.55, q * .74, 0), CO, "#B5B2A9", segs=9); m.band(.0325, .0, .03, .003, (s * 1.512, q * .445, .94), MP, y, 8, m.aim((s * -.09, q * -.695, 2.22)))
         m.tube([(s * 1.516, -.476, .84), (s * 1.516, .476, .84)], .020, MP, y, 7, cap=False); m.sphere(.052, (s * 1.46, 0, 2.225), MP, y, 9, 6)
     m.tube([(-1.46, 0, 2.225), (1.46, 0, 2.225)], .040, MP, y, 9, cap=False)
-    for x0, dy, rot in ((-.66, 0, 0), (.66, -.20, 5)):  # iki oturak; sağdaki hafif sallanıyor
-        z = .470 + dy * dy * .30
+    for x0 in (-.66, .66):                                 # askı halkaları; oturaklar ayrı model (SM_SwingSeat): oyunda gerçekten sallanır
         for q in (-1, 1):
-            x = x0 + q * .225; m.band(.040, 0, .055, .004, (x, 0, 2.225), MB, GALV, 9, (0, 90, 0)); m.torus(.020, .0055, (x, 0, 2.172), "X", CH, "#D3D8DB", 9, 4); chain(m, (x, 0, 2.155), (x, dy, z + .030)); m.box((.030, .030, .050), (x, dy, z + .012), CH, "#D3D8DB", (rot, 0, 0), bevel=.004)
-        m.rbox((.520, .185, .030), .045, (x0, dy, z), RB, "#FFFFFF", (rot, 0, 0), bevel=.009, seg=2); m.rbox((.440, .130, .006), .035, (x0, dy, z + .0165), PL, "#33383C", (rot, 0, 0), bevel=.002, seg=2)
+            m.band(.040, 0, .055, .004, (x0 + q * .225, 0, 2.225), MB, GALV, 9, (0, 90, 0))
     m.dirt(.3, .82)
     for s in (-1, 1):
-        m.collide((.14, 1.56, 1.0), (s * 1.53, 0, .5)); m.collide((.52, .20, .10), (s * .66, 0, .47))
+        m.collide((.14, 1.56, 1.0), (s * 1.53, 0, .5))
+
+
+@park("SM_SwingSeat")
+def swing_seat(m):
+    """Zincirleriyle bir salıncak oturağı. Köken askı noktasıdır; oturağın üstü 1,74 m aşağıdadır (Kofte/Play.h, FSwing::Rope)."""
+    z = -1.755
+    for q in (-1, 1):
+        x = q * .225; m.torus(.020, .0055, (x, 0, -.053), "X", CH, "#D3D8DB", 9, 4); chain(m, (x, 0, -.070), (x, 0, z + .030)); m.box((.030, .030, .050), (x, 0, z + .012), CH, "#D3D8DB", bevel=.004)
+    m.rbox((.520, .185, .030), .045, (0, 0, z), RB, "#FFFFFF", bevel=.009, seg=2); m.rbox((.440, .130, .006), .035, (0, 0, z + .0165), PL, "#33383C", bevel=.002, seg=2)
+    m.dirt(.3, .9)
 
 
 @park("SM_Slide")

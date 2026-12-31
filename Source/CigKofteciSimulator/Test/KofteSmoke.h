@@ -44,6 +44,10 @@ private:
 	void Press(const FKey& Key, bool bDown);
 	void ShootFrom(const FVector& From, const FVector& At, float Fov, const TCHAR* Name);
 	bool RunCity();                     // meydan: kurulma, kaldırılma, gezilebilirlik, simitçi, şadırvan; sürüyorsa true
+	FString RideSeen;                   // salıncak ve kaydırak
+	float RideTop = 0.0f;
+	double RideOff = 0.0;
+	bool bRideShot = false;
 	int32 City = 0, CityAge = 0;
 	double CityBegan = 0.0;
 	FVector Faraway = FVector::ZeroVector;

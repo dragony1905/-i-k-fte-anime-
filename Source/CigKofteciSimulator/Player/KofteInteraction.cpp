@@ -5,6 +5,7 @@
 #include "People/KoftePerson.h"
 #include "Player/KofteCharacter.h"
 #include "Player/KofteController.h"
+#include "World/KoftePlayground.h"
 #include "World/KofteInterior.h"
 #include "World/KofteParticles.h"
 #include "World/KofteShop.h"
@@ -46,6 +47,12 @@ void UKofteInteraction::Scan()
 	AKofteController* PC = Owner();
 	AKofteCharacter* Hero = PC ? PC->Hero() : nullptr;
 	UKofteGameSubsystem* Game = PC ? PC->Game() : nullptr;
+	const AKoftePlayground* Yard = AKoftePlayground::Get(this);
+	if (Hero && PC->Mode() == EKofteMode::Play && Yard && Yard->IsRiding()) // salıncakta: tek iş inmek
+	{
+		if (Yard->Swinging()) Offer(EKofteUse::GetOff, 0, Hero->GetActorLocation(), 100.0, 1.0, INVTEXT("Atla"), INVTEXT("Öne giderken ileri, geri giderken geri bas: yükselirsin"), "yukari");
+		return;
+	}
 	if (!Hero || !Game || !Game->HasGame() || PC->Mode() != EKofteMode::Play || Hero->Stance() != EKofteStance::Free || Hero->IsPetting()) return;
 	FGameSim& S = Game->Sim();
 	const FVector Me = Hero->GetActorLocation();
@@ -171,8 +178,16 @@ void UKofteInteraction::Scan()
 				if (S.IsSnackCartOpen()) Add(EKofteUse::Snack, 0, At, 150.0, 0.8, FText::Format(INVTEXT("Simit al · {0}"), KofteUE::YenText(FGameSim::SnackPrice)), INVTEXT("Bir saat elin daha çabuk"), "ekmek");
 				else Add(EKofteUse::Snack, 0, At, 150.0, 1.4, INVTEXT("Simitçi kapalı"), INVTEXT("08.00-19.00"), "ekmek");
 			}
+			else if (I.Mesh == "SM_DrinkFountain") Add(EKofteUse::Drink, 0, At, 130.0, 0.95, INVTEXT("Su iç"), INVTEXT("Park çeşmesi"), "damla");
 			else if (I.Mesh == "SM_OfferBox") Add(EKofteUse::Shrine, 0, At, 150.0, 0.7, INVTEXT("Dua et"), INVTEXT("Küçük tapınak"), "tapinak");
 		}
+	}
+	if (Yard)
+	{
+		TArray<AKoftePlayground::FSpot> Toys;
+		Yard->Near(Me, Toys);
+		for (const AKoftePlayground::FSpot& P : Toys)
+			P.bSlide ? Add(EKofteUse::Slide, P.Id, P.At, 125.0, 0.8, INVTEXT("Kaydıraktan kay"), FText::GetEmpty(), "ruzgar") : Add(EKofteUse::Swing, P.Id, P.At, 120.0, 0.85, INVTEXT("Salıncağa bin"), INVTEXT("İleri ve geri basarak hızlan"), "ruzgar");
 	}
 	// --- komşu dükkânların kapıları
 	for (size_t I = 0; I < NumStores; ++I)
@@ -288,7 +303,7 @@ void UKofteInteraction::Perform(const FKofteTarget& T)
 	UKofteAudio* Audio = UKofteAudio::Get(this);
 	if (!Hero || !Game) return;
 	FGameSim& S = Game->Sim();
-	Hero->LookAtPoint(T.At + FVector(0, 0, T.Use == EKofteUse::Cat ? 0 : 60), 2.0f);
+	if (T.Use != EKofteUse::GetOff && T.Use != EKofteUse::Swing && T.Use != EKofteUse::Slide) Hero->LookAtPoint(T.At + FVector(0, 0, T.Use == EKofteUse::Cat ? 0 : 60), 2.0f);
 	switch (T.Use)
 	{
 	case EKofteUse::Greet: if (S.Greet(T.Id) == ECommand::Ok) { Hero->Gesture("Wave"); Hero->Emote(EKofteFace::Smile, 2.5f); Hero->Speak(1.0f); } break;
@@ -370,6 +385,25 @@ void UKofteInteraction::Perform(const FKofteTarget& T)
 		if (Audio) Audio->Play("S_PourDrink", 0.8f);
 		if (AKofteParticles* Motes = AKofteParticles::Get(this)) Motes->Burst(EKofteMote::Speck, T.At + FVector(0, 0, -2), 10, 6.0f, 0.0f);
 		PC->Notify(INVTEXT("Buz gibi su, içini serinletti"), "damla");
+		break;
+	case EKofteUse::Drink:
+		Hero->Gesture("Interact");
+		Hero->Emote(EKofteFace::HappyClosed, 2.0f);
+		if (Audio) Audio->Play("S_PourDrink", 0.7f, 1.2f);
+		PC->Notify(INVTEXT("Buz gibi! Ağzının suyunu sil"), "damla");
+		break;
+	case EKofteUse::Swing:
+	case EKofteUse::Slide:
+		if (AKoftePlayground* Yard = AKoftePlayground::Get(this); Yard && Yard->Ride(T.Id, Hero)) Hero->Emote(EKofteFace::Smile, 6.0f);
+		break;
+	case EKofteUse::GetOff:
+		if (AKoftePlayground* Yard = AKoftePlayground::Get(this))
+		{
+			const FSwing* On = Yard->Swinging();
+			const int32 Top = On ? FMath::RoundToInt(FSwing::Rope * (1.0f - FMath::Cos(On->Best)) * 100.0f) : 0;
+			Yard->GetOff();
+			if (Top >= 15) PC->Notify(FText::Format(INVTEXT("En yüksek salınışın: {0} cm"), KofteUE::Num(Top)), "yildiz", Top >= 70 ? 1 : 0);
+		}
 		break;
 	case EKofteUse::Feed:
 		if (!S.FeedCat(T.Id)) break;

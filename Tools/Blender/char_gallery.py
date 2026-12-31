@@ -124,7 +124,7 @@ def sheet():
     L.setup(rig)
     cells, q = [], (160, 232)
     for nm, n, loop, note, fn in A.CLIPS:
-        f, az = BEST[nm]
+        f, az = BEST.get(nm, (n // 2, -45))
         c, act = A.bake_action(rig, nm)
         C.assign_action(arm, act)
         bpy.context.scene.frame_set(f)

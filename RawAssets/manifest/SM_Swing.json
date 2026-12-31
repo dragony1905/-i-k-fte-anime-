@@ -4,7 +4,7 @@
  "type": "static",
  "fbx": "RawAssets/Meshes/Environment/SM_Swing.fbx",
  "glb": "RawAssets/Meshes/Environment/SM_Swing.glb",
- "triangles": 2410,
+ "triangles": 618,
  "dimensions_m": [
   3.265,
   1.647,
@@ -13,12 +13,9 @@
  "materials": [
   "M_MetalPainted",
   "M_Concrete",
-  "M_MetalBrushed",
-  "M_Chrome",
-  "M_Rubber",
-  "M_Plastic"
+  "M_MetalBrushed"
  ],
- "collisions": 4,
+ "collisions": 2,
  "license": "Özgün (bu proje için kodla üretildi)",
  "source": "",
  "note": ""

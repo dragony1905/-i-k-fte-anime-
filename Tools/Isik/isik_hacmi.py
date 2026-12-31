@@ -22,6 +22,8 @@ LO, HI = np.array([-46.0, -17.0, 0.0]), np.array([46.0, 44.0, 8.0])   # metre, p
 N = np.array([368, 244, 20])
 # Meydan bölgesi aynı dokunun alt bölümünde, 50 cm'lik hücrelerle durur (KofteMaterials.cpp, "Hacim" ile aynı): sütun 0-155, satır 246-355
 LOB, HIB, NB, ROWS = np.array([46.0, -22.0, 0.0]), np.array([124.0, 33.0, 8.0]), np.array([156, 110, 20]), 356
+# Büyük park, meydanın sağında: sütun 158-289, aynı satırlar
+LOC, HIC, NC, COLC = np.array([124.0, -22.0, 0.0]), np.array([190.0, 33.0, 8.0]), np.array([132, 110, 20]), 158
 LO2, HI2, N2 = np.array([-4.6, 5.6, 0.0]), np.array([4.6, 14.4, 3.4]), np.array([92, 88, 34])   # dükkânın içi
 EMAX = 6.0                                                             # dokudaki 1,0 kaç lüks
 MATS = json.load(open(os.path.join(ROOT, "RawAssets/materials.json"), encoding="utf-8"))["materials"]
@@ -74,7 +76,7 @@ def load(name):                                      # GLB -> {tür: üçgenler 
 
 def world():
     tris = {0: [], 1: []}; col = {0: [], 1: []}; lights = []; indoor = []
-    for f in ("neighborhood_layout", "shop_layout", "meydan_layout"):
+    for f in ("neighborhood_layout", "shop_layout", "meydan_layout", "park_layout"):
         s = json.load(open(os.path.join(ROOT, "Content/Data", f + ".json"), encoding="utf-8")); o = np.array(s.get("origin_world", [0, 0, 0]), float)
         for i in s["instances"]:
             t = i.get("tag") or ""
@@ -211,9 +213,9 @@ def main():
     sc = {k: scene(v) for k, v in tris.items() if len(v)}
     a2 = shop(sc, alb, indoor, t0)
     if "--yalniz-dukkan" in sys.argv: cv2.imwrite("/tmp/isik_ic.png", cv2.resize(np.hstack([cv2.cvtColor(a2[z * N2[1]:(z + 1) * N2[1], :, :3], cv2.COLOR_RGB2BGR) for z in (1, 9, 20, 30)] + [cv2.cvtColor(a2[9 * N2[1]:10 * N2[1], :, 3], cv2.COLOR_GRAY2BGR)]), None, fx=4, fy=4)); return
-    A, B = zone(sc, alb, lights, LO, HI, N, t0), zone(sc, alb, lights, LOB, HIB, NB, t0); out = []
-    for a, b in zip(A, B):                           # iki bölge tek dokuda: üstte mahalle, altta meydan; arada iki boş satır
-        c = np.zeros((N[0], ROWS, N[2], 4)); c[..., :3] = 0.5; c[:, ROWS - N[1]:] = a; c[:NB[0], :NB[1]] = b; c[:NB[0], NB[1]] = b[:, -1]; c[NB[0], :NB[1]] = b[-1]; c[:, ROWS - N[1] - 1] = a[:, 0]; out.append(c)
+    A, B = zone(sc, alb, lights, LO, HI, N, t0), zone(sc, alb, lights, LOB, HIB, NB, t0); out = []; C = zone(sc, alb, lights, LOC, HIC, NC, t0)
+    for a, b, p in zip(A, B, C):                           # iki bölge tek dokuda: üstte mahalle, altta meydan; arada iki boş satır
+        c = np.zeros((N[0], ROWS, N[2], 4)); c[..., :3] = 0.5; c[:, ROWS - N[1]:] = a; c[:NB[0], :NB[1]] = b; c[:NB[0], NB[1]] = b[:, -1]; c[NB[0], :NB[1]] = b[-1]; e = COLC + NC[0]; c[COLC:e, :NC[1]] = p; c[COLC - 1, :NC[1]] = p[0]; c[e, :NC[1]] = p[-1]; c[COLC:e, NC[1]] = p[:, -1]; c[:, ROWS - N[1] - 1] = a[:, 0]; out.append(c)
     a8, l8 = write("V_Sky", out[0]), write("V_Lamp", out[1]); print(f"{time.time() - t0:.0f} sn")
     if "--onizle" in sys.argv:                       # insan gözüyle denetim: 0. ve 3. dilim
         tile = lambda im, z: im[z * ROWS:(z + 1) * ROWS]

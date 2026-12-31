@@ -50,7 +50,7 @@ TEST(sehir, sinir_kapali_gecit_acik)
 					float Out = 0.0f;
 					while (M->Walkable(FVec2(X + Way.X * Out, Y + Way.Y * Out)) && Out < 500.0f) Out += 0.05f;
 					if (!Hits(E, {X, Y}, Way, Out + 0.1f)) ++Leaks;
-					if (Out > 0.3f && Hits(E, {X, Y}, Way, Out - 0.2f)) ++Wrong; // yolun ortasında duvar
+					if (Out > 0.3f && Hits(E, {X, Y}, Way, Out - 0.2f)) { if (!Wrong++) std::printf("   yolun ortasinda duvar: %.2f,%.2f yon %.0f,%.0f mesafe %.1f\n", X, Y, Way.X, Way.Y, Out); }
 				}
 		CHECK(Tried > 1000);
 		CHECK(Leaks == 0);

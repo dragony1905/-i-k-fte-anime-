@@ -10,6 +10,7 @@
 #include "People/KoftePerson.h"
 #include "Player/KofteCharacter.h"
 #include "Player/KofteController.h"
+#include "World/KoftePlayground.h"
 #include "World/KofteContact.h"
 #include "World/KofteDirector.h"
 #include "World/KofteDistrict.h"
@@ -40,6 +41,7 @@
 #include "EngineUtils.h"
 #include "HAL/FileManager.h"
 #include "HAL/PlatformMisc.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "MaterialShared.h"
 #include "Materials/MaterialInterface.h"
@@ -955,11 +957,33 @@ bool AKofteSmoke::RunCity()
 	AKofteDirector* Director = FindOne<AKofteDirector>(GetWorld());
 	const AKofteCrowd* Crowd = FindOne<AKofteCrowd>(GetWorld());
 	FGameSim& S = UKofteGameSubsystem::Get(this)->Sim();
-	if (City > 7 || !Hero || !Town || !Sky || !Director || Town->Districts().Num() < 2) return false;
+	if (City > 8 || !Hero || !Town || !Sky || !Director || Town->Districts().Num() < 3) return false;
 	AKofteDistrict* Square = Town->Districts()[1];
 	const double Now = GetWorld()->GetTimeSeconds();
 	auto Go = [&]() { ++City; CityAge = 0; };
 	auto Put = [&](FVec2 P, float Yaw) { Hero->StopGlide(); Hero->SetActorLocationAndRotation(KofteUE::ToUE(P, 1.0), FRotator(0, Yaw, 0), false, nullptr, ETeleportType::ResetPhysics); PC->SetControlRotation(FRotator(-8, Yaw, 0)); };
+	auto Stroll = [&](float From, float To, FString& Bad)
+	{
+		int32 Tried = 0;
+		FCollisionQueryParams Q;
+		Q.AddIgnoredActor(Hero);
+		if (Crowd) for (const AKoftePerson* P : Crowd->People()) if (P) Q.AddIgnoredActor(P); // o an oradan geçen komşu engel sayılmaz
+		const FNavGraph& G = FNavGraph::Get();
+		for (int32 I = 0; I < G.Num(); ++I)
+		{
+			const FNavNode& N = G.Node(I);
+			if (N.At.X < From || N.At.X >= To) continue;
+			++Tried;
+			FHitResult H;
+			const FVector P = KofteUE::ToUE(N.At, 1.6);
+			if (!GetWorld()->LineTraceSingleByObjectType(H, P, P - FVector(0, 0, 220), FCollisionObjectQueryParams(ECC_WorldStatic), Q)) { Bad += KofteUE::Str(N.Id) + TEXT(" altinda zemin yok, "); continue; }
+			if (H.ImpactPoint.Z > 45.0 || H.ImpactPoint.Z < -4.0 || GetWorld()->OverlapBlockingTestByChannel(H.ImpactPoint + FVector(0, 0, 88), FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(22.0f, 80.0f), Q)) Bad += FString::Printf(TEXT("%s dolu (%.0f cm), "), *KofteUE::Str(N.Id), H.ImpactPoint.Z);
+		}
+		return Tried;
+	};
+	auto Offered = [&](EKofteUse Use) { return PC->Interaction()->Targets().IndexOfByPredicate([Use](const FKofteTarget& T) { return T.Use == Use; }); };
+	auto TapFor = [&](int32 I) { if (I >= 0 && I < 2) Tap(I == 0 ? EKeys::E : EKeys::R); return I >= 0 && I < 2; };
+	AKoftePlayground* Yard = AKoftePlayground::Get(this);
 	if (++CityAge == 1) CityBegan = Now;
 	const double Age = Now - CityBegan;
 	if (City == 0) // uzaklaşınca kalkar
@@ -967,7 +991,7 @@ bool AKofteSmoke::RunCity()
 		if (CityAge == 1) { PC->SetMode(EKofteMode::Play); PC->SetViewTarget(Hero); Put({40.0f, -4.1f}, 0.0f); S.Weather.Rain = 0.0f; Faraway = FVector(-60000.0, 0.0, 200.0); }
 		if (!Square->IsReady() && Age < 40.0) return true;
 		TrySeen = FString::Printf(TEXT("%d varlik, %d parca kuruldu"), Square->Pending(), Square->NumParts());
-		if (!Square->IsReady()) { Check(TEXT("bolge_kurulur"), false, TEXT("meydan 40 sn icinde kurulamadi")); City = 8; return false; }
+		if (!Square->IsReady()) { Check(TEXT("bolge_kurulur"), false, TEXT("meydan 40 sn icinde kurulamadi")); City = 9; return false; }
 		Town->Pretend = &Faraway;
 		Go();
 		return true;
@@ -985,24 +1009,9 @@ bool AKofteSmoke::RunCity()
 	{
 		if (!Square->IsReady() && Age < 40.0) return true;
 		Check(TEXT("bolge_kurulur"), HeldMinute > 0.0 && Square->IsReady(), TrySeen + FString::Printf(TEXT("; uzaklasinca %s, donunce %.1f sn'de geri geldi"), HeldMinute > 0.0 ? TEXT("kalkti") : TEXT("KALKMADI"), Age));
-		// yürüme ağının meydandaki her düğümünde ayakta durulabilmeli
-		TArray<FString> Bad;
-		int32 Tried = 0;
-		FCollisionQueryParams Q;
-		Q.AddIgnoredActor(Hero);
-		if (Crowd) for (const AKoftePerson* P : Crowd->People()) if (P) Q.AddIgnoredActor(P); // o an oradan geçen komşu engel sayılmaz
-		const FNavGraph& G = FNavGraph::Get();
-		for (int32 I = 0; I < G.Num(); ++I)
-		{
-			const FNavNode& N = G.Node(I);
-			if (N.At.X < 47.0f) continue;
-			++Tried;
-			FHitResult H;
-			const FVector P = KofteUE::ToUE(N.At, 1.6);
-			if (!GetWorld()->LineTraceSingleByObjectType(H, P, P - FVector(0, 0, 220), FCollisionObjectQueryParams(ECC_WorldStatic), Q)) { Bad.Add(KofteUE::Str(N.Id) + TEXT(" altinda zemin yok")); continue; }
-			if (H.ImpactPoint.Z > 45.0 || H.ImpactPoint.Z < -4.0 || GetWorld()->OverlapBlockingTestByChannel(H.ImpactPoint + FVector(0, 0, 88), FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(22.0f, 80.0f), Q)) Bad.Add(FString::Printf(TEXT("%s dolu (%.0f cm)"), *KofteUE::Str(N.Id), H.ImpactPoint.Z));
-		}
-		Check(TEXT("meydan_gezilir"), Tried > 20 && Bad.Num() == 0, FString::Printf(TEXT("%d nokta; "), Tried) + FString::Join(Bad, TEXT(", ")).Left(300));
+		FString Bad;
+		const int32 Tried = Stroll(47.0f, 124.0f, Bad); // yürüme ağının meydandaki her düğümünde ayakta durulabilmeli
+		Check(TEXT("meydan_gezilir"), Tried > 20 && Bad.IsEmpty(), FString::Printf(TEXT("%d nokta; "), Tried) + Bad.Left(300));
 		Go();
 		return true;
 	}
@@ -1046,13 +1055,70 @@ bool AKofteSmoke::RunCity()
 		Go();
 		return true;
 	}
+	if (City == 5) // büyük park: kurulur, gezilir, aletleri ve ördekleri yerinde
+	{
+		if (CityAge == 1) { Put({141.0f, 3.0f}, 90.0f); return true; }
+		AKofteDistrict* Park = Town->Districts()[2];
+		if ((!Park->IsReady() || !Yard || Yard->NumDucks() < 4) && Age < 40.0) return true;
+		if (CityAge < 20) return true;
+		FString Bad;
+		const int32 Tried = Stroll(124.0f, 200.0f, Bad);
+		Check(TEXT("park_kurulur"), Park->IsReady() && Yard && Yard->NumRides() == 8 && Yard->NumDucks() == 4 && Tried > 20 && Bad.IsEmpty(), FString::Printf(TEXT("%d parca, %d alet, %d ordek; %d nokta; "), Park->NumParts(), Yard ? Yard->NumRides() : 0, Yard ? Yard->NumDucks() : 0, Tried) + Bad.Left(300));
+		Go();
+		return true;
+	}
+	if (City == 6) // salıncak: tuşla binilir, doğru anda itince yükselir, atlayınca ayakta iner
+	{
+		if (CityAge < 12) { Put({134.86f, -12.1f}, 90.0f); RideSeen = TEXT(""); bRideShot = false; return true; }
+		if (CityAge == 12) { if (!TapFor(Offered(EKofteUse::Swing))) RideSeen = TEXT("SALINCAK ONERILMEDI; "); return true; }
+		const FSwing* On = Yard ? Yard->Swinging() : nullptr;
+		if (CityAge < 18) return true;
+		if (On && Age < 16.0)
+		{
+			Press(EKeys::W, On->Speed >= 0.0f);
+			Press(EKeys::S, On->Speed < 0.0f);
+			RideTop = On->Best;
+			if (!bRideShot && On->Best > 0.75f && On->Angle > 0.45f) { bRideShot = true; const FVector P = Hero->GetActorLocation(); ShootFrom(P + FVector(-330, -300, 10), P + FVector(0, 30, 0), 58.0f, TEXT("salincak")); Wait = 4; }
+			return true;
+		}
+		if (On) { Press(EKeys::W, false); Press(EKeys::S, false); PC->SetViewTarget(Hero); if (On->Angle > 0.1f || Age > 22.0) TapFor(Offered(EKofteUse::GetOff)); RideOff = Now; return true; }
+		if (Now - RideOff < 2.5) return true;
+		const FVec2 At = KofteUE::FromUE(Hero->GetActorLocation());
+		const bool bUp = Hero->Stance() == EKofteStance::Free && FMath::Abs(Hero->GetActorRotation().Pitch) < 1.0 && !Hero->GetCharacterMovement()->IsFalling() && Hero->GetCapsuleComponent()->GetCollisionEnabled() == ECollisionEnabled::QueryAndPhysics;
+		const double Foot = Hero->GetActorLocation().Z - 82.0;
+		Check(TEXT("salincak_sallanir"), RideTop > 0.75f && bUp && Foot > 5.0 && Foot < 45.0 && FCityMap::Get().Walkable(At), RideSeen + FString::Printf(TEXT("en cok %.0f derece; inince %s, %.1f,%.1f, ayak %.0f cm"), RideTop * 57.3f, bUp ? TEXT("ayakta") : TEXT("AYAKTA DEGIL"), At.X, At.Y, Foot));
+		Go();
+		return true;
+	}
+	if (City == 7) // büyük kaydırak: merdivenden çıkılır, kanaldan kayılır, ucunda ayağa kalkılır
+	{
+		if (CityAge < 12) { Put({141.4f, -9.0f}, 0.0f); RideSeen = TEXT(""); bRideShot = false; RideTop = 0.0f; return true; }
+		if (CityAge == 12) { if (!TapFor(Offered(EKofteUse::Slide))) RideSeen = TEXT("KAYDIRAK ONERILMEDI; "); return true; }
+		if (CityAge < 18) return true;
+		if (Yard && Yard->OnSlide() && Age < 25.0)
+		{
+			RideTop = FMath::Max(RideTop, static_cast<float>(Hero->GetActorLocation().Z));
+			if (!bRideShot && Yard->SlideDone() > 0.3f) { bRideShot = true; const FVector P = Hero->GetActorLocation(); ShootFrom(P + FVector(230, 330, 40), P + FVector(0, 0, -10), 60.0f, TEXT("kaydirak")); Wait = 4; }
+			RideOff = Now;
+			return true;
+		}
+		PC->SetViewTarget(Hero);
+		if (Now - RideOff < 1.0) return true;
+		const FVec2 At = KofteUE::FromUE(Hero->GetActorLocation());
+		const bool bUp = Hero->Stance() == EKofteStance::Free && FMath::Abs(Hero->GetActorRotation().Pitch) < 1.0 && Hero->GetCapsuleComponent()->GetCollisionEnabled() == ECollisionEnabled::QueryAndPhysics;
+		Check(TEXT("kaydiraktan_kayar"), RideTop > 300.0f && bUp && (At - FVec2(152.1f, -9.0f)).Len() < 1.2f, RideSeen + FString::Printf(TEXT("en yuksek %.0f cm; inince %s, %.1f,%.1f"), RideTop, bUp ? TEXT("ayakta") : TEXT("AYAKTA DEGIL"), At.X, At.Y));
+		Go();
+		return true;
+	}
 	// görüntüler
 	static const FShot Views[] = {
+		{TEXT("park"), 10.5f, 0.3f, 0.0f, {126.5f, 1.6f, 2.4f}, {150.0f, 4.5f, 1.2f}, 72.0f}, {TEXT("park_oyun"), 10.0f, 0.25f, 0.0f, {131.0f, -2.6f, 2.8f}, {143.5f, -12.0f, 1.2f}, 70.0f}, {TEXT("park_havuz"), 11.0f, 0.3f, 0.0f, {157.5f, 6.4f, 2.0f}, {161.0f, 18.0f, 0.4f}, 70.0f},
+		{TEXT("park_kusbakisi"), 14.0f, 0.3f, 0.0f, {118.0f, -36.0f, 34.0f}, {162.0f, 6.0f, 0.0f}, 56.0f}, {TEXT("park_gece"), 21.0f, 0.2f, 0.0f, {126.5f, 1.6f, 2.4f}, {150.0f, 4.5f, 1.2f}, 72.0f},
 		{TEXT("cami_meydandan"), 10.5f, 0.3f, 0.0f, {108.0f, 13.5f, 1.9f}, {72.0f, 19.0f, 9.5f}, 66.0f}, {TEXT("cami_caddeden"), 15.5f, 0.3f, 0.0f, {22.0f, -1.6f, 1.8f}, {76.0f, 12.0f, 8.5f}, 48.0f},
 		{TEXT("cami_avlu"), 14.0f, 0.3f, 0.0f, {88.6f, 13.3f, 1.8f}, {74.0f, 21.0f, 5.2f}, 82.0f}, {TEXT("meydan"), 16.2f, 0.3f, 0.0f, {94.2f, -12.5f, 5.2f}, {110.0f, 6.0f, 0.8f}, 74.0f},
 		{TEXT("cami_gece"), 21.0f, 0.2f, 0.0f, {106.0f, 10.0f, 1.9f}, {72.0f, 19.0f, 9.5f}, 66.0f}, {TEXT("meydan_kusbakisi"), 14.0f, 0.3f, 0.0f, {132.0f, -34.0f, 34.0f}, {74.0f, 12.0f, 4.0f}, 52.0f}};
 	const int32 K = (CityAge - 1) / 2;
-	if (K >= (bBrief ? 1 : static_cast<int32>(UE_ARRAY_COUNT(Views)))) { Sky->Unfreeze(); City = 8; return false; }
+	if (K >= (bBrief ? 3 : static_cast<int32>(UE_ARRAY_COUNT(Views)))) { Sky->Unfreeze(); City = 9; return false; }
 	const FShot& X = Views[K];
 	if (CityAge % 2) { Sky->Freeze(X.Hour, X.Cloud, X.Rain); Director->Shot(KofteUE::ToUE(X.From), KofteUE::ToUE(X.At), X.Fov); PC->SetViewTarget(Director); Wait = Sky->SettleFrames(); }
 	else { Shoot(X.Name); Wait = 4; }

@@ -4,10 +4,10 @@
  "type": "static",
  "fbx": "RawAssets/Meshes/Environment/SM_GroundOuter.fbx",
  "glb": "RawAssets/Meshes/Environment/SM_GroundOuter.glb",
- "triangles": 204,
+ "triangles": 252,
  "dimensions_m": [
-  320.0,
-  310.0,
+  460.0,
+  450.0,
   0.14
  ],
  "materials": [
@@ -26,8 +26,8 @@
  "collision_boxes": [
   {
    "at": [
-    -66.0,
-    -7.0,
+    -136.0,
+    -2.0,
     -0.17
    ],
    "size": [
@@ -39,8 +39,8 @@
   }
  ],
  "world_at": [
-  0.0,
-  15.0,
+  70.0,
+  10.0,
   0
  ]
 }

@@ -1,0 +1,24 @@
+{
+ "name": "SM_GroundBuyukPark",
+ "category": "Park",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Park/SM_GroundBuyukPark.fbx",
+ "glb": "RawAssets/Meshes/Park/SM_GroundBuyukPark.glb",
+ "triangles": 992,
+ "dimensions_m": [
+  66.0,
+  55.0,
+  0.41
+ ],
+ "materials": [
+  "M_Grass",
+  "M_StonePaving",
+  "M_Concrete",
+  "M_WoodWarm",
+  "M_Water"
+ ],
+ "collisions": 21,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "büyük parkın zemini, yolları, oyun alanı ve havuzu; köken dünyada (124, 0)"
+}

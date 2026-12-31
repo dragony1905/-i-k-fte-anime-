@@ -175,7 +175,7 @@ for i, x in enumerate((-65, -39, -13, 13, 39, 65)): add(B + "CABCAB"[i], x, 53.5
 for i, x in enumerate((-52, -26, 0, 26, 52)): add(B + "BCABC"[i], x, -24.4 - (i % 2) * 1.5, 0, 180, tag="arka")
 for s_ in (-1,):                                         # doğu ufku meydan bölgesinde (meydan.py)
     add(B + ("A" if s_ < 0 else "C"), s_ * 61, 14.6, 0, 0, tag="arka"); add(B + ("C" if s_ < 0 else "A"), s_ * 61, -14.6, 0, 180, tag="arka"); add(B + "B", s_ * 88, 3.0, 0, 90 if s_ < 0 else 270, tag="arka"); add(B + ("B" if s_ > 0 else "C"), s_ * 88, 31.0, 0, 90 if s_ < 0 else 270, tag="arka"); add(B + "A", s_ * 62, 24.0 - .8, 0, 180, tag="arka")
-add("SM_BackdropHills", 0, 14, 0, 0, tag="arka")
+add("SM_BackdropHills", 72, 8, 0, 0, 1.45, tag="arka")    # halka şehrin bütün bölgelerini çevreler: x -145..289
 
 
 # ------------------------------------------------------------------ yürünebilirlik denetimi
