@@ -910,7 +910,7 @@ bool AKofteSmoke::RunSide()
 			// Kameranın önü boş olan yan seçilir
 			const FVector Mid = Crowd->CatBack(SideId), R = Hero->GetActorRightVector(), F = Hero->GetActorForwardVector();
 			FVector Beside = R * 150.0 + F * 45.0;
-			for (const FVector& B : {R * 150.0 + F * 45.0, R * -150.0 + F * 45.0, F * 160.0 + R * 40.0, R * 120.0 - F * 90.0})
+			for (const FVector& B : {R * 150.0 + F * 45.0, R * -150.0 + F * 45.0, F * 160.0 + R * 40.0, R * 120.0 - F * 90.0, R * -120.0 - F * 90.0, R * 100.0 + F * 30.0, R * -100.0 + F * 30.0, R * 80.0 - F * 70.0, R * -80.0 - F * 70.0})
 			{
 				FHitResult H;
 				if (!GetWorld()->SweepSingleByObjectType(H, Mid + FVector(0, 0, 25), Mid + B + FVector(0, 0, 45), FQuat::Identity, FCollisionObjectQueryParams(ECC_WorldStatic), FCollisionShape::MakeSphere(18.0f))) { Beside = B; break; }

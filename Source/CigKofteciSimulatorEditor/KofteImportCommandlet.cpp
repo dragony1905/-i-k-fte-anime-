@@ -366,7 +366,9 @@ void Chunk(const KofteBatch::FChunk& C, const FKofteLayout& L, FKofteMaterials& 
 				if ((R < 25.0 && Far > 2500.0) || (R < 80.0 && Far > 5500.0)) continue;
 				int32 Use = 0;
 				while (Use + 1 < M->GetNumSourceModels() && Use < 3 && 1.66 * R / Far < ItemScreen[Use]) ++Use;
-				if (Lod == 3) Use = FMath::Max(Use, FMath::Min(1, M->GetNumSourceModels() - 1)); // çok büyük yapı da en uzak basamakta bir kademe sadeleşir
+				// Üçgen bütçesi: uzak basamakta eşya en az basamak numarası kadar sadeleşir (%50, %22, %8). 10 m'den büyük yapı (cami) ayrıntısını korur: ilk iki basamak aslı, sonrası %50
+				Use = FMath::Max(Use, FMath::Min(R > 1000.0 ? Lod / 2 : Lod, M->GetNumSourceModels() - 1));
+				Use = R > 1000.0 ? FMath::Min(Use, 1) : Use;
 				while (Use > 0 && !M->GetMeshDescription(Use)) --Use;
 				FMeshDescription D = *M->GetMeshDescription(Use);
 				TArray<FPolygonGroupID> Drop;
