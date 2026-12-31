@@ -1179,6 +1179,8 @@ template <class Ar> void FGameSim::SerializeAll(Ar& A)
 	if (A.GetVersion() >= 4) A & Fun;
 	Life.Bonds.resize(Town.Residents.size());
 	A & PhaseV & Accumulator & OpenedHour & OpenHours & NextVisitId & NextGroupId & CookMass & CookFresh & CookQuality & CookCost & bLampState;
+	if (A.GetVersion() >= 5) A & Home; // yeni alanlar hep sona
+	if (A.IsLoading()) Home.Sanitize();
 }
 
 std::vector<uint8_t> FGameSim::Save() const

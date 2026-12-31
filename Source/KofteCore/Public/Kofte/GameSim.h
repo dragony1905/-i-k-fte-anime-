@@ -1,5 +1,6 @@
 #pragma once
 #include "Kofte/Economy.h"
+#include "Kofte/Home.h"
 #include "Kofte/Inventory.h"
 #include "Kofte/Leisure.h"
 #include "Kofte/Life.h"
@@ -9,7 +10,7 @@
 
 namespace Kofte
 {
-constexpr uint32_t SaveVersion = 4; // 2: cipsli tabak, jelibon, suşi; 3: dostluk, ricalar, komşu dükkânlar; 4: çarşı, okul yolu, gizli bar
+constexpr uint32_t SaveVersion = 5; // 2: cipsli tabak, jelibon, suşi; 3: dostluk, ricalar, komşu dükkânlar; 4: çarşı, okul yolu, gizli bar; 5: oyuncunun evi
 
 enum class EVisitState : uint8_t { Entering, Reading, Queuing, Ordering, Waiting, Eating, WantsToPay, Leaving, Done };
 
@@ -182,6 +183,16 @@ public:
 	FTipReply TipMusician(int32_t Who, FYen Yen);
 	ECommand BuySnack();                                         // meydandaki simitçi: bir saat eli çabuk tutar
 
+	// --- oyuncunun evi (Home.cpp). Yerleştirme: Home.Check / Home.Place / Home.Store
+	ECommand BuyHome();                                          // bir kez; alınmadan eve girilmez (Home.bOwned)
+	ECommand BuyFurniture(EFurniture Kind, int32_t* OutUid = nullptr); // depoya girer
+	EPlaceResult SellFurniture(int32_t Uid);                     // yarı fiyat
+	ECommand WardrobePut(EGood G);                               // çantadan dolaba bir adet
+	ECommand WardrobeTake(EGood G);
+	ECommand SleepAtHome();                                      // EndDay + ertesi gün dinlenmiş; yatak ya da futon ister
+	bool IsRested() const { return Home.RestedDay == Clock.Day; }
+	float RestBoost() const { return IsRested() ? 1.0f + FHome::MaxRestBonus * Home.RestLevel : 1.0f; } // el çabukluğu çarpanı
+
 	// --- kayıt
 	std::vector<uint8_t> Save() const;
 	static bool Load(const std::vector<uint8_t>& Data, FGameSim& Out, std::string* Error = nullptr);
@@ -214,6 +225,7 @@ public:
 	FStats Stats;
 	FLife Life;
 	FLeisure Fun;
+	FHome Home;
 	FYen Cash = 120000;
 	static constexpr FYen RentPerDay = 6500;
 	static constexpr FYen CreditLimit = 20000; // tedarikçi, kasa bu kadar eksiye düşene dek veresiye verir
