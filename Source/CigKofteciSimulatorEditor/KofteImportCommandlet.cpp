@@ -282,7 +282,7 @@ void Meshes(const FString& Raw, FKofteMaterials& Mats)
 		M->SetNumSourceModels(1);
 		Before += M->GetStaticMaterials().Num();
 		const int32 Tris = M->GetMeshDescription(0)->Triangles().Num();
-		if (Tris > 240 && !Name.StartsWith(TEXT("SM_Ground")) && (!Name.StartsWith(TEXT("SM_Shop")) || Name == TEXT("SM_ShopBuilding") || Name == TEXT("SM_ShopSignMain"))) AddLods(M, Tris); // yer hep yakındır; dükkânın yapısı ve tabelası karşı kaldırımdan sadeleşir
+		if (Tris > 240 && !Name.StartsWith(TEXT("SM_Ground")) && !Name.StartsWith(TEXT("SM_Backdrop")) && (!Name.StartsWith(TEXT("SM_Shop")) || Name == TEXT("SM_ShopBuilding") || Name == TEXT("SM_ShopSignMain"))) AddLods(M, Tris); // yer hep yakındır, ufuk evleri zaten en sade hâlinde (pencereleri silinmesin); dükkânın yapısı ve tabelası karşı kaldırımdan sadeleşir
 		if (Name != TEXT("SM_SauceDrop") && Name != TEXT("SM_SkyDome") && Name != TEXT("SM_RainStreak")) MergeOpaque(M, Mats); // bunların malzemesini oyun değiştirir
 		AssignMaterials(M, Mats);
 		After += M->GetStaticMaterials().Num();
