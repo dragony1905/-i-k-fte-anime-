@@ -55,9 +55,11 @@ for IMAJ in "${IMAJLAR[@]}"; do  # (dışarıdan gelen IMAJ listesi yukarıda ok
   adb shell settings put secure immersive_mode_confirmations confirmed; adb shell pm list features 2>/dev/null | grep -iE "vulkan|opengles" | tr -d '\r' | sed 's/^/  /'
   adb shell cmd gpu vkjson 2>/dev/null | tr -d '\r' | grep -E '"(apiVersion|deviceName|driverVersion)"' | sort -u | head -4
   SINIR=600 adb install -r -g --abi "$IST" "$APK" 2>&1 | tail -2; adb shell pm path $P | grep -q package || { not "kurulamadı"; kapat; continue; }
-  # TEST içinde "gl": Vulkan'ın kapalı olduğu telefon gibi OpenGL ES ile açılır (motor bu dosyayı Shipping'de de okur)
-  case " ${TEST:-} " in *" gl "*) G=/sdcard/Android/data/$P/files/UnrealGame/CigKofteciSimulator; echo '-project="../../../CigKofteciSimulator/CigKofteciSimulator.uproject" -opengl' > /tmp/UECommandLine.txt
-    adb shell mkdir -p $G; adb push /tmp/UECommandLine.txt $G/UECommandLine.txt 2>&1 | tail -1; adb shell "chmod -R 777 /sdcard/Android/data/$P/files/UnrealGame; cat $G/UECommandLine.txt"; adb shell dumpsys SurfaceFlinger | grep -m1 GLES | cut -c1-200;; esac
+  # TEST içinde "gl": Vulkan'ın kapalı olduğu telefon gibi OpenGL ES ile açılır. Shipping'de motor komut dosyasını yalnız iç klasörden okur, oraya
+  # yazmak kök yetkisi ister: "google_apis" görüntüsü gerekir ("playstore" olan kök vermez). "Parsing commandline" satırında -opengl görünmeli
+  case " ${TEST:-} " in *" gl "*) D=/data/data/$P/files; G=$D/UnrealGame/CigKofteciSimulator; echo '-project="../../../CigKofteciSimulator/CigKofteciSimulator.uproject" -opengl' > /tmp/UECommandLine.txt
+    adb push /tmp/UECommandLine.txt /data/local/tmp/UECommandLine.txt 2>&1 | tail -1; K=$(adb shell stat -c %u /data/data/$P | tr -d '\r')
+    adb shell "id -u; mkdir -p $G && cp /data/local/tmp/UECommandLine.txt $G/ && chown -R $K:$K $D && restorecon -R $D; cat $G/UECommandLine.txt"; adb shell dumpsys SurfaceFlinger | grep -iE "GLES:|OpenGL ES|ANGLE" | head -4 | cut -c1-200;; esac
   sleep 20; M=""; adb logcat -c; ac > /dev/null; not "açıldı"; ilet "$AD: açıldı"
   for i in $(seq 1 ${ACILIS:-14}); do sleep 15; bekle_de; cek "${AD}_$(printf %02d $i)"; [ $i = 3 ] && { M=$(metin); echo "$M"; echo "$M" | grep -qE "Unable to run|No Vulkan driver" && { not "bu sanal aygıtın grafik desteği yetmiyor"; break; }; }; calisiyor || { not "süreç kapandı ($((i*15)) sn)"; break; }; [ $((i % 6)) = 0 ] && { adb logcat -d > "$CIK/logcat_$AD.txt"; ilet "$AD: açılış $((i*15)) sn"; }; done
   adb logcat -d > "$CIK/logcat_$AD.txt"; ozet "$CIK/logcat_$AD.txt" 45
