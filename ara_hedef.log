@@ -1,0 +1,229 @@
+Log file: /ue/Engine/Programs/UnrealBuildTool/Log.txt
+Determining max actions to execute in parallel (2 physical cores, 4 logical cores)
+  Executing up to 2 processes, one per physical core
+Using 'git status' to determine working set for adaptive non-unity build (/ue).
+Using 'git status' to determine working set for adaptive non-unity build (/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-).
+UbaStorageServer - FileMapping backing: memfd
+UbaServer - Listening on 0.0.0.0:1345
+Creating makefile for CigKofteciSimulator (command line arguments changed)
+Android (12470979, +pgo, +bolt, +lto, +mlgo, based on r522817c) clang version 18.0.3 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin
+NDK toolchain: r27c, NDK version: 270300, ClangVersion: 18.0.3
+Compiling Native 64-bit code with NDK API 'android-26'
+Waiting for 'git status' command to complete
+Link: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --gcc-toolchain="/usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64" --sysroot="/usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot" -static-libstdc++ -no-canonical-prefixes -shared -Wl,-Bsymbolic -Wl,--no-undefined -Wl,--gc-sections -Wl,--strip-debug --target=aarch64-none-linux-android26 -DANDROID=1 -march=armv8-a-Wl,--icf=all -Wl,-O3 -Wl,-no-pie -fuse-ld=lld -Wl,-soname,libUnreal.so -Wl,--version-script="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/ExportSymbols.ldscript" -Wl,--build-id=sha1 -Wl,--pack-dyn-relocs=android+relr,--use-android-relr-tags -Wl,--hash-style=gnu -z max-page-size=16384 -fdiagnostics-absolute-paths -fdiagnostics-color -o "/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Binaries/Android/CigKofteciSimulator-Android-Shipping-arm64.so" @"/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/CigKofteciSimulator-Android-Shipping-arm64.so.rsp"
+Building CigKofteciSimulator...
+===== Toolchain Information =====
+Using ISPC compiler (/ue/Engine/Source/ThirdParty/Intel/ISPC/bin/Linux/ispc)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20240919, LLVM 18.1.6)
+Using Clang compiler 18.0.3 (/usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++)
+  Android (12470979, +pgo, +bolt, +lto, +mlgo, based on r522817c) clang version 18.0.3 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262) Target: x86_64-unknown-linux-gnu Thread model: posix InstalledDir: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin
+Using Clang archiver (/usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-ar)
+  LLVM (http://llvm.org/):   LLVM version 18.0.3   Optimized build.
+[Adaptive Build] Excluded from VulkanRHI unity file: VulkanRHI.cpp
+===== End Toolchain Information =====
+Using Unreal Build Accelerator local executor to run 2 action(s)
+  CPU 2 physical cores, 4 logical cores
+  Memory 15.61 GB physical, 2.74 GB/10.8 GB committed
+  UBA Storage capacity 40 GB
+[1/2] clang++ CigKofteciSimulator-Android-Shipping-arm64.so
+[2/2] WriteMetadata CigKofteciSimulator-Android-Shipping.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 3.55 seconds
+Output binary: /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Binaries/Android/CigKofteciSimulator-Android-Shipping-arm64.so
+Deploying CigKofteciSimulator Android Shipping...
+AndroidPlugin: Plugins/Runtime/AndroidPermission/Source/AndroidPermission/AndroidPermission_APL.xml
+AndroidPlugin: Source/Runtime/Core/Core_APL.xml
+AndroidPlugin: Source/ThirdParty/vkquality/VKQuality_UPL.xml
+UPL: ../Plugins/Runtime/AndroidPermission/Source/AndroidPermission/AndroidPermission_APL.xml
+UPL: ../Source/Runtime/Core/Core_APL.xml
+UPL: ../Source/ThirdParty/vkquality/VKQuality_UPL.xml
+Using package name: 'com.dragony1905.cigkofteci'
+GotStoreVersion found v3. (bUseChangeListAsStoreVersion=False IsBuildMachine=False EngineChangeList=0)
+Writing packageInfo pkgName:com.dragony1905.cigkofteci storeVersion:3 versionDisplayName:0.1.2 to /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Binaries/Android/packageInfo.txt
+
+====01/01/2027 10:36:02====PREPARING TO MAKE APK=================================================================
+bBuildForES31: true
+bSupportsVulkan: true
+Requires at least SDK API level 36, currently set to 'android-35'
+Gradle will attempt to download SDK API level 36
+Building Java with SDK API level 'android-36'
+Building with Build Tools version '37.0.0'
+Looking for OBB.
+
+==== Writing to OBB data file /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Build/Android/src/com/dragony1905/cigkofteci/OBBData.java ====
+
+==== OBB data file up to date so not writing. ====
+
+==== Writing to shim file /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Build/Android/src/com/epicgames/unreal/DownloadShim.java ====
+
+==== Shim data file up to date so not writing. ====
+
+==== Writing to template target file /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Build/Android/src/com/dragony1905/cigkofteci/DownloaderActivity.java ====
+
+==== Template target file up to date so not writing. ====
+
+==== Writing to template target file /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Build/Android/src/com/dragony1905/cigkofteci/AlarmReceiver.java ====
+
+==== Template target file up to date so not writing. ====
+
+==== Writing to template target file /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Build/Android/src/com/dragony1905/cigkofteci/OBBDownloaderService.java ====
+
+==== Template target file up to date so not writing. ====
+Cleaning up files based on template dir /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Build/Android/src/com/dragony1905/cigkofteci
+bDontBundleLibrariesInAPK is set to false, due to not called from MSBuild or UAT (bFromMSBuild=False, bIsFromUAT=False), use "-ForceDontBundleLibrariesInAPK=true" to override.
+Previous .apk file(s) were made with different build settings, forcing repackage.
+UPL Init: arm64-v8a
+Android Permission Plugin Init
+Core UPL init
+VKQuality init
+
+====01/01/2027 10:36:02====PREPARING NATIVE CODE=====arm64============================================================
+bPackageDataInsideApk = True
+Obb location /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/StagedBuilds/Android.obb
+Obb destination location /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Android/arm64/assets
+Added repository: /usr/local/lib/android/sdk/extras/google/m2repository
+Added repository: /usr/local/lib/android/sdk/extras/android/m2repository
+AARImports: com.google.android.gms, play-services-auth, 20.7.0
+AARImports: com.google.android.gms, play-services-games-v2, 19.0.0
+Copying permission_library directory to staging before build
+
+Directory ../Source/ThirdParty/AndroidPermission/permission_library copied to /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Android/arm64/JavaLibs/permission_library (True)
+
+==== Writing to OBB data file /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Android/arm64/src/com/dragony1905/cigkofteci/OBBData.java ====
+
+==== OBB data file up to date so not writing. ====
+Compile SDK is 35+, adding Android Profiler access.
+File ../Source/Runtime/Core/Private/Android/Java/ProfilerAccessor.java copied to /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Android/arm64/src/com/epicgames/unreal/androidprofiling/ProfilerAccessor.java
+File /ue/Engine/Source/ThirdParty/vkquality/libs/arm64-v8a/libvkquality.so copied to /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Android/arm64/libs/arm64-v8a/libvkquality.so
+Copying libvkquality.so
+File /ue/Engine/Source/ThirdParty/vkquality/vkq_library/vkquality/src/main/assets/vkqualitydata.vkq copied to /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Android/arm64/assets/vkqualitydata.vkq
+Copying vkqualitydata.vkq
+
+====01/01/2027 10:36:02====PERFORMING FINAL APK PACKAGE OPERATION=====arm64===========================================
+Copying /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Android/arm64/AndroidManifest.xml to /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Android/arm64/gradle/app/src/main/AndroidManifest.xml
+Deleting unneeded file /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Android/arm64/gradle/app/src/main/assets/UECommandLine.txt.
+Fix gradlew permissions
+Making .apk with Gradle...
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:compileDebugAidl UP-TO-DATE
+> Task :app:generateDebugBuildConfig
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :downloader_library:preBuild UP-TO-DATE
+> Task :downloader_library:preDebugBuild UP-TO-DATE
+> Task :downloader_library:writeDebugAarMetadata UP-TO-DATE
+> Task :permission_library:preBuild UP-TO-DATE
+> Task :permission_library:preDebugBuild UP-TO-DATE
+> Task :permission_library:writeDebugAarMetadata UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :downloader_library:processDebugNavigationResources UP-TO-DATE
+> Task :permission_library:processDebugNavigationResources UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :downloader_library:generateDebugResValues UP-TO-DATE
+> Task :downloader_library:generateDebugResources UP-TO-DATE
+> Task :downloader_library:packageDebugResources UP-TO-DATE
+> Task :permission_library:generateDebugResValues UP-TO-DATE
+> Task :permission_library:generateDebugResources UP-TO-DATE
+> Task :permission_library:packageDebugResources UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :downloader_library:extractDeepLinksDebug UP-TO-DATE
+> Task :downloader_library:processDebugManifest UP-TO-DATE
+> Task :permission_library:extractDeepLinksDebug UP-TO-DATE
+> Task :permission_library:processDebugManifest UP-TO-DATE
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :downloader_library:compileDebugLibraryResources UP-TO-DATE
+> Task :downloader_library:parseDebugLocalResources UP-TO-DATE
+> Task :downloader_library:generateDebugRFile UP-TO-DATE
+> Task :permission_library:compileDebugLibraryResources UP-TO-DATE
+> Task :permission_library:parseDebugLocalResources UP-TO-DATE
+> Task :permission_library:generateDebugRFile UP-TO-DATE
+> Task :downloader_library:javaPreCompileDebug UP-TO-DATE
+> Task :downloader_library:compileDebugJavaWithJavac UP-TO-DATE
+> Task :downloader_library:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :permission_library:javaPreCompileDebug UP-TO-DATE
+> Task :permission_library:compileDebugJavaWithJavac UP-TO-DATE
+> Task :permission_library:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :app:mergeDebugShaders UP-TO-DATE
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :downloader_library:mergeDebugShaders UP-TO-DATE
+> Task :downloader_library:compileDebugShaders NO-SOURCE
+> Task :downloader_library:generateDebugAssets UP-TO-DATE
+> Task :downloader_library:mergeDebugAssets UP-TO-DATE
+> Task :permission_library:mergeDebugShaders UP-TO-DATE
+> Task :permission_library:compileDebugShaders NO-SOURCE
+> Task :permission_library:generateDebugAssets UP-TO-DATE
+> Task :permission_library:mergeDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:processDebugManifestForPackage
+> Task :app:compressDebugAssets
+> Task :app:l8DexDesugarLibDebug UP-TO-DATE
+> Task :permission_library:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :downloader_library:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :app:desugarDebugFileDependencies UP-TO-DATE
+> Task :downloader_library:processDebugJavaRes NO-SOURCE
+> Task :permission_library:processDebugJavaRes NO-SOURCE
+> Task :app:checkDebugDuplicateClasses UP-TO-DATE
+> Task :app:mergeExtDexDebug UP-TO-DATE
+> Task :permission_library:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :downloader_library:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :app:processDebugResources
+> Task :app:mergeDebugJniLibFolders
+> Task :app:compileDebugJavaWithJavac
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics UP-TO-DATE
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:mergeDebugJavaResource UP-TO-DATE
+> Task :app:mergeLibDexDebug UP-TO-DATE
+> Task :downloader_library:mergeDebugJniLibFolders UP-TO-DATE
+> Task :downloader_library:mergeDebugNativeLibs NO-SOURCE
+> Task :downloader_library:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :permission_library:mergeDebugJniLibFolders UP-TO-DATE
+> Task :permission_library:mergeDebugNativeLibs NO-SOURCE
+> Task :permission_library:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :app:validateSigningDebug UP-TO-DATE
+> Task :app:writeDebugAppMetadata UP-TO-DATE
+> Task :app:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :app:mergeProjectDexDebug
+> Task :app:mergeDebugNativeLibs
+> Task :app:stripDebugDebugSymbols
+> Task :app:ueCleanDebugAPK
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+> Task :app:ueCompleteDebug
+
+[Incubating] Problems report is available at: file:///home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Android/arm64/gradle/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 19s
+80 actionable tasks: 18 executed, 62 up-to-date
+Writing symbols to /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Binaries/Android/CigKofteciSimulator_Symbols_v3/CigKofteciSimulatorarm64/libUnreal.so
+
+====01/01/2027 10:36:22====COMPLETED MAKE APK=======================================================================
+================================================================================================================================
+Non-default apk(s) have been made: If you are debugging, you will need to manually select one to run in the debugger properties!
+================================================================================================================================
+
+Result: Succeeded
+Trace written to file /ue/Engine/Programs/UnrealBuildTool/Trace.uba with size 8.4kb

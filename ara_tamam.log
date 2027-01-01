@@ -1,0 +1,37 @@
+Log file: /ue/Engine/Programs/UnrealBuildTool/Log.txt
+Determining max actions to execute in parallel (2 physical cores, 4 logical cores)
+  Executing up to 2 processes, one per physical core
+Using 'git status' to determine working set for adaptive non-unity build (/ue).
+Using 'git status' to determine working set for adaptive non-unity build (/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-).
+UbaStorageServer - FileMapping backing: memfd
+UbaServer - Listening on 0.0.0.0:1345
+Creating makefile for CigKofteciSimulator (command line arguments changed)
+Android (12470979, +pgo, +bolt, +lto, +mlgo, based on r522817c) clang version 18.0.3 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin
+NDK toolchain: r27c, NDK version: 270300, ClangVersion: 18.0.3
+Compiling Native 64-bit code with NDK API 'android-26'
+Waiting for 'git status' command to complete
+Terminating git child process due to timeout
+Building CigKofteciSimulator...
+===== Toolchain Information =====
+Using ISPC compiler (/ue/Engine/Source/ThirdParty/Intel/ISPC/bin/Linux/ispc)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20240919, LLVM 18.1.6)
+Using Clang compiler 18.0.3 (/usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++)
+  Android (12470979, +pgo, +bolt, +lto, +mlgo, based on r522817c) clang version 18.0.3 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262) Target: x86_64-unknown-linux-gnu Thread model: posix InstalledDir: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin
+Using Clang archiver (/usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-ar)
+  LLVM (http://llvm.org/):   LLVM version 18.0.3   Optimized build.
+===== End Toolchain Information =====
+Using Unreal Build Accelerator local executor to run 2 action(s)
+  CPU 2 physical cores, 4 logical cores
+  Memory 15.61 GB physical, 2.76 GB/10.8 GB committed
+  UBA Storage capacity 40 GB
+[1/2] Compile [arm64] Module.AndroidDPSRT.cpp
+[2/2] Compile [arm64] Module.AndroidDPS.cpp
+
+Total time in Unreal Build Accelerator local executor: 2.51 seconds
+Output binary: /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Binaries/Android/CigKofteciSimulator-Android-Shipping-arm64.so
+
+Result: Succeeded
+Trace written to file /ue/Engine/Programs/UnrealBuildTool/Trace.uba with size 7.2kb

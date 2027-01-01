@@ -1,0 +1,304 @@
+ '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_WoodCounter01A2D0B97C517D7185035755EEFB1147.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_WoodCounter.uasset'
+[2027.01.01-10.09.06:643][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Plaster
+[2027.01.01-10.09.06:643][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Plaster01A2D0B97C527268936905B59A624780.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Plaster.uasset'
+[2027.01.01-10.09.06:644][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Concrete
+[2027.01.01-10.09.06:644][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Concrete01A2D0B97C53797DB72902B6551B045C.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Concrete.uasset'
+[2027.01.01-10.09.06:645][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Siding
+[2027.01.01-10.09.06:645][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Siding01A2D0B97C547C7A8315FEE948EB8802.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Siding.uasset'
+[2027.01.01-10.09.06:646][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_FacadeTile
+[2027.01.01-10.09.06:646][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_FacadeTile01A2D0B97C567E78845C2A2D537370FF.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_FacadeTile.uasset'
+[2027.01.01-10.09.06:648][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_TileWhite
+[2027.01.01-10.09.06:648][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_TileWhite01A2D0B97C5774FF8390EC726C831AFA.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_TileWhite.uasset'
+[2027.01.01-10.09.06:649][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_TileIznik
+[2027.01.01-10.09.06:649][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_TileIznik01A2D0B97C5877A984FC7F69E82FB49E.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_TileIznik.uasset'
+[2027.01.01-10.09.06:650][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_TileFloor
+[2027.01.01-10.09.06:650][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_TileFloor01A2D0B97C59759F88CC3C1296A4F094.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_TileFloor.uasset'
+[2027.01.01-10.09.06:651][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Asphalt
+[2027.01.01-10.09.06:651][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Asphalt01A2D0B97C5A7255B83BCB249418E5FC.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Asphalt.uasset'
+[2027.01.01-10.09.06:652][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Sidewalk
+[2027.01.01-10.09.06:652][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Sidewalk01A2D0B97C5B79C19B9E86B2AEC8F28D.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Sidewalk.uasset'
+[2027.01.01-10.09.06:653][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_StonePaving
+[2027.01.01-10.09.06:653][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_StonePaving01A2D0B97C5D7C578664D5442CDDF8A1.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_StonePaving.uasset'
+[2027.01.01-10.09.06:654][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Grass
+[2027.01.01-10.09.06:654][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Grass01A2D0B97C5E7780B81FDCD78CE3BB78.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Grass.uasset'
+[2027.01.01-10.09.06:656][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Soil
+[2027.01.01-10.09.06:656][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Soil01A2D0B97C5F75E58B12983FC438DB56.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Soil.uasset'
+[2027.01.01-10.09.06:657][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Gravel
+[2027.01.01-10.09.06:657][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Gravel01A2D0B97C607D8B98470331CD0BA0F4.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Gravel.uasset'
+[2027.01.01-10.09.06:658][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_RoadPaint
+[2027.01.01-10.09.06:658][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_RoadPaint01A2D0B97C6179E28CCDB530FA3C4917.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_RoadPaint.uasset'
+[2027.01.01-10.09.06:659][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_RoofTile
+[2027.01.01-10.09.06:659][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_RoofTile01A2D0B97C627F888E5D6D36F7EA46EC.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_RoofTile.uasset'
+[2027.01.01-10.09.06:660][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_MetalPainted
+[2027.01.01-10.09.06:660][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_MetalPainted01A2D0B97C63766081077EDC4BD6C459.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_MetalPainted.uasset'
+[2027.01.01-10.09.06:661][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_MetalBrushed
+[2027.01.01-10.09.06:661][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_MetalBrushed01A2D0B97C6573959203C8EB804652C9.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_MetalBrushed.uasset'
+[2027.01.01-10.09.06:663][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_MetalCorrugated
+[2027.01.01-10.09.06:663][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_MetalCorrugated01A2D0B97C6671BD92BB72487C792C96.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_MetalCorrugated.uasset'
+[2027.01.01-10.09.06:664][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Copper
+[2027.01.01-10.09.06:664][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Copper01A2D0B97C677FF7A390EE680D103228.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Copper.uasset'
+[2027.01.01-10.09.06:665][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Chrome
+[2027.01.01-10.09.06:665][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Chrome01A2D0B97C687745B44A54CAC8043EB2.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Chrome.uasset'
+[2027.01.01-10.09.06:666][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Plastic
+[2027.01.01-10.09.06:666][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Plastic01A2D0B97C6974C2BA3A82463D83842C.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Plastic.uasset'
+[2027.01.01-10.09.06:667][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Rubber
+[2027.01.01-10.09.06:667][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Rubber01A2D0B97C6A76C4AD28C0CC56824D9E.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Rubber.uasset'
+[2027.01.01-10.09.06:668][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Fabric
+[2027.01.01-10.09.06:668][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Fabric01A2D0B97C6B7790BC11F9E847F712B0.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Fabric.uasset'
+[2027.01.01-10.09.06:669][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Kilim
+[2027.01.01-10.09.06:669][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Kilim01A2D0B97C6C78E88CDC4B4E17F19E8E.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Kilim.uasset'
+[2027.01.01-10.09.06:671][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Paper
+[2027.01.01-10.09.06:671][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Paper01A2D0B97C6E7ABE872AA4F7D6038870.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Paper.uasset'
+[2027.01.01-10.09.06:672][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_PaperGlow
+[2027.01.01-10.09.06:672][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_PaperGlow01A2D0B97C6F7A19A41A60C60D0C8433.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_PaperGlow.uasset'
+[2027.01.01-10.09.06:673][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Glass
+[2027.01.01-10.09.06:673][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Glass01A2D0B97C70767BA5D5664AEECB7388.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Glass.uasset'
+[2027.01.01-10.09.06:674][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_GlassDark
+[2027.01.01-10.09.06:674][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_GlassDark01A2D0B97C717EA7A406E148C607E5BA.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_GlassDark.uasset'
+[2027.01.01-10.09.06:675][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_WindowGlow
+[2027.01.01-10.09.06:675][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_WindowGlow01A2D0B97C7279ED86E8ACE0A115FB13.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_WindowGlow.uasset'
+[2027.01.01-10.09.06:676][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Emissive
+[2027.01.01-10.09.06:676][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Emissive01A2D0B97C7372B7A6065DD0A2579549.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Emissive.uasset'
+[2027.01.01-10.09.06:677][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Water
+[2027.01.01-10.09.06:677][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Water01A2D0B97C7478F7A0C9CB52E843F110.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Water.uasset'
+[2027.01.01-10.09.06:678][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Bark
+[2027.01.01-10.09.06:678][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Bark01A2D0B97C757607BB7DAB3671C864B9.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Bark.uasset'
+[2027.01.01-10.09.06:679][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_LeavesGreen
+[2027.01.01-10.09.06:679][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_LeavesGreen01A2D0B97C767A4EB6126CE518A90A33.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_LeavesGreen.uasset'
+[2027.01.01-10.09.06:680][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_LeavesSakura
+[2027.01.01-10.09.06:680][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_LeavesSakura01A2D0B97C7774C19447B3C2D58A93D9.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_LeavesSakura.uasset'
+[2027.01.01-10.09.06:681][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Hedge
+[2027.01.01-10.09.06:681][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Hedge01A2D0B97C78780895BE2EEA8A32BAF2.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Hedge.uasset'
+[2027.01.01-10.09.06:682][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_SignsStreet
+[2027.01.01-10.09.06:682][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_SignsStreet01A2D0B97C797379956D1935DD8977C2.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_SignsStreet.uasset'
+[2027.01.01-10.09.06:683][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_SignsStreetGlow
+[2027.01.01-10.09.06:683][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_SignsStreetGlow01A2D0B97C7A7DF39BBCF6A8FC928A19.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_SignsStreetGlow.uasset'
+[2027.01.01-10.09.06:684][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_SignsShop
+[2027.01.01-10.09.06:684][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_SignsShop01A2D0B97C7C7B96B5F76B668DDAD571.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_SignsShop.uasset'
+[2027.01.01-10.09.06:685][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_SignsShopGlow
+[2027.01.01-10.09.06:685][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_SignsShopGlow01A2D0B97C7D7486BBCBCB07D32C0EAF.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_SignsShopGlow.uasset'
+[2027.01.01-10.09.06:687][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_CigKofte
+[2027.01.01-10.09.06:687][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_CigKofte01A2D0B97C7E75C392EAFE04A5DBAA49.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_CigKofte.uasset'
+[2027.01.01-10.09.06:688][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Lavash
+[2027.01.01-10.09.06:688][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Lavash01A2D0B97C7F70609FC8C8EF05E5B389.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Lavash.uasset'
+[2027.01.01-10.09.06:689][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Lettuce
+[2027.01.01-10.09.06:689][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Lettuce01A2D0B97C807D199A566FED4DA605D0.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Lettuce.uasset'
+[2027.01.01-10.09.06:690][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Parsley
+[2027.01.01-10.09.06:690][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Parsley01A2D0B97C817AF5A8BA9258C90D5F2A.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Parsley.uasset'
+[2027.01.01-10.09.06:691][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_LemonSkin
+[2027.01.01-10.09.06:691][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_LemonSkin01A2D0B97C82755AA58DF9AC116D15FF.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_LemonSkin.uasset'
+[2027.01.01-10.09.06:692][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Pickle
+[2027.01.01-10.09.06:692][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Pickle01A2D0B97C83737C9C57FDDA0DCEFF68.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Pickle.uasset'
+[2027.01.01-10.09.06:693][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Food
+[2027.01.01-10.09.06:693][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Food01A2D0B97C857B2E96B17A4B4F85945D.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Food.uasset'
+[2027.01.01-10.09.06:694][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_SaucePomegranate
+[2027.01.01-10.09.06:694][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_SaucePomegranate01A2D0B97C867FA08CFAF685D9162AFC.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_SaucePomegranate.uasset'
+[2027.01.01-10.09.06:695][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_SauceHot
+[2027.01.01-10.09.06:695][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_SauceHot01A2D0B97C8776748A07D8C165E606B6.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_SauceHot.uasset'
+[2027.01.01-10.09.06:697][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_SignsProps
+[2027.01.01-10.09.06:697][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_SignsProps01A2D0B97C887565BF20F9E7DBF46AF8.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_SignsProps.uasset'
+[2027.01.01-10.09.06:698][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_SignsPropsGlow
+[2027.01.01-10.09.06:698][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_SignsPropsGlow01A2D0B97C89787DB3FD45DE186E2D4E.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_SignsPropsGlow.uasset'
+[2027.01.01-10.09.06:699][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Ceramic
+[2027.01.01-10.09.06:699][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Ceramic01A2D0B97C8A74CCA8608EEEA5797F0B.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Ceramic.uasset'
+[2027.01.01-10.09.06:700][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Gold
+[2027.01.01-10.09.06:700][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Gold01A2D0B97C8B78A398046F99FAD10D0E.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Gold.uasset'
+[2027.01.01-10.09.06:701][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_FoodWet
+[2027.01.01-10.09.06:701][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_FoodWet01A2D0B97C8C767CB0BECB01C9F66EFC.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_FoodWet.uasset'
+[2027.01.01-10.09.06:702][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_LeafSolid
+[2027.01.01-10.09.06:702][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_LeafSolid01A2D0B97C8D7566AA8CD95F20170E3F.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_LeafSolid.uasset'
+[2027.01.01-10.09.06:703][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_SignsShopCloth
+[2027.01.01-10.09.06:703][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_SignsShopCloth01A2D0B97C8E7FF2888080EA930884B0.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_SignsShopCloth.uasset'
+[2027.01.01-10.09.06:704][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Tea
+[2027.01.01-10.09.06:704][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Tea01A2D0B97C8F757891EC01DCABE7C5A4.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Tea.uasset'
+[2027.01.01-10.09.06:705][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_GlassTint
+[2027.01.01-10.09.06:705][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_GlassTint01A2D0B97C907A148A3550BC406B924D.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_GlassTint.uasset'
+[2027.01.01-10.09.06:706][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_LemonJuice
+[2027.01.01-10.09.06:706][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_LemonJuice01A2D0B97C9176278177D808DA0BF91D.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_LemonJuice.uasset'
+[2027.01.01-10.09.06:707][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Trim
+[2027.01.01-10.09.06:707][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Trim01A2D0B97C9272C492B8F49B9F82CA1A.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Trim.uasset'
+[2027.01.01-10.09.06:708][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_CarPaint
+[2027.01.01-10.09.06:708][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_CarPaint01A2D0B97C937C4085F9FE21A9E96769.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_CarPaint.uasset'
+[2027.01.01-10.09.06:709][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Player_Body
+[2027.01.01-10.09.06:709][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Player_Body01A2D0B97C9476BBB74C579686F81A4A.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Player_Body.uasset'
+[2027.01.01-10.09.06:710][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Player_Face
+[2027.01.01-10.09.06:710][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Player_Face01A2D0B97C9576119E492DBBEA75DBF7.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Player_Face.uasset'
+[2027.01.01-10.09.06:711][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Player_Outfit
+[2027.01.01-10.09.06:711][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Player_Outfit01A2D0B97C967597B088E356135C5317.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Player_Outfit.uasset'
+[2027.01.01-10.09.06:712][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Player_Hair
+[2027.01.01-10.09.06:712][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Player_Hair01A2D0B97C9770CBB36CB44500B8FB10.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Player_Hair.uasset'
+[2027.01.01-10.09.06:713][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cat_Fur
+[2027.01.01-10.09.06:713][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cat_Fur01A2D0B97C9876E78260FE5ABBE56758.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cat_Fur.uasset'
+[2027.01.01-10.09.06:714][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_Athlete_Body
+[2027.01.01-10.09.06:714][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_Athlete_Body01A2D0B97C997800ACB7E916B96FB69B.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_Athlete_Body.uasset'
+[2027.01.01-10.09.06:715][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_Athlete_Face
+[2027.01.01-10.09.06:715][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_Athlete_Face01A2D0B97C9A7F33965EE869132F2521.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_Athlete_Face.uasset'
+[2027.01.01-10.09.06:716][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_Athlete_Hair
+[2027.01.01-10.09.06:716][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_Athlete_Hair01A2D0B97C9B75EF8C801210A9417F7C.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_Athlete_Hair.uasset'
+[2027.01.01-10.09.06:717][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_Grandma_Body
+[2027.01.01-10.09.06:717][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_Grandma_Body01A2D0B97C9C7B50A9FDCAD82105D3FC.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_Grandma_Body.uasset'
+[2027.01.01-10.09.06:717][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_Grandma_Face
+[2027.01.01-10.09.06:717][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_Grandma_Face01A2D0B97C9D7FAA874ED684DA05871F.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_Grandma_Face.uasset'
+[2027.01.01-10.09.06:718][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_Grandma_Hair
+[2027.01.01-10.09.06:718][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_Grandma_Hair01A2D0B97C9E7B63A63AF6F54BFF08D5.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_Grandma_Hair.uasset'
+[2027.01.01-10.09.06:719][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_Grandpa_Body
+[2027.01.01-10.09.06:719][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_Grandpa_Body01A2D0B97C9F7497BC638815F3B1B579.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_Grandpa_Body.uasset'
+[2027.01.01-10.09.06:720][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_Grandpa_Face
+[2027.01.01-10.09.06:720][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_Grandpa_Face01A2D0B97CA07B0890BF75E0A473BCD1.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_Grandpa_Face.uasset'
+[2027.01.01-10.09.06:721][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_Grandpa_Hair
+[2027.01.01-10.09.06:721][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_Grandpa_Hair01A2D0B97CA17EFF8E74F3269135BEA4.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_Grandpa_Hair.uasset'
+[2027.01.01-10.09.06:722][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_Mother_Body
+[2027.01.01-10.09.06:722][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_Mother_Body01A2D0B97CA17B2FB1B22C4FB5CFEF71.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_Mother_Body.uasset'
+[2027.01.01-10.09.06:723][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_Mother_Face
+[2027.01.01-10.09.06:723][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_Mother_Face01A2D0B97CA279998B54D51425B0A3FE.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_Mother_Face.uasset'
+[2027.01.01-10.09.06:724][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_Mother_Hair
+[2027.01.01-10.09.06:724][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_Mother_Hair01A2D0B97CA37DC7AD5C20958791A5A5.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_Mother_Hair.uasset'
+[2027.01.01-10.09.06:725][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_Musician_Body
+[2027.01.01-10.09.06:725][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_Musician_Body01A2D0B97CA47D95BF1FEC911EF80F81.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_Musician_Body.uasset'
+[2027.01.01-10.09.06:726][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_Musician_Face
+[2027.01.01-10.09.06:726][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_Musician_Face01A2D0B97CA5745883B17CD0E8EAD435.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_Musician_Face.uasset'
+[2027.01.01-10.09.06:727][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_Musician_Hair
+[2027.01.01-10.09.06:727][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_Musician_Hair01A2D0B97CA67714A327B9E0C6792BD7.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_Musician_Hair.uasset'
+[2027.01.01-10.09.06:728][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_OfficeMan_Body
+[2027.01.01-10.09.06:728][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_OfficeMan_Body01A2D0B97CA77A938A0002F87C24F8BC.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_OfficeMan_Body.uasset'
+[2027.01.01-10.09.06:729][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_OfficeMan_Face
+[2027.01.01-10.09.06:729][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_OfficeMan_Face01A2D0B97CA87D39A5AC5AF1B468449C.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_OfficeMan_Face.uasset'
+[2027.01.01-10.09.06:730][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_OfficeMan_Hair
+[2027.01.01-10.09.06:730][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_OfficeMan_Hair01A2D0B97CA97037A43E2F5132B51975.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_OfficeMan_Hair.uasset'
+[2027.01.01-10.09.06:730][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_OfficeWoman_Body
+[2027.01.01-10.09.06:730][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_OfficeWoman_Body01A2D0B97CAA741098A27C771A4F7EB7.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_OfficeWoman_Body.uasset'
+[2027.01.01-10.09.06:731][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_OfficeWoman_Face
+[2027.01.01-10.09.06:731][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_OfficeWoman_Face01A2D0B97CAB733A849BD91E9726CECB.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_OfficeWoman_Face.uasset'
+[2027.01.01-10.09.06:732][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_OfficeWoman_Hair
+[2027.01.01-10.09.06:732][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_OfficeWoman_Hair01A2D0B97CAC7DD385D0D7C1D38FC4B3.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_OfficeWoman_Hair.uasset'
+[2027.01.01-10.09.06:733][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_Rider_Body
+[2027.01.01-10.09.06:733][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_Rider_Body01A2D0B97CAD7A59ABBA4C86279C0885.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_Rider_Body.uasset'
+[2027.01.01-10.09.06:734][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_Rider_Face
+[2027.01.01-10.09.06:734][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_Rider_Face01A2D0B97CAD7CBEBAA7FD853D77EDA9.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_Rider_Face.uasset'
+[2027.01.01-10.09.06:735][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_Rider_Hair
+[2027.01.01-10.09.06:735][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_Rider_Hair01A2D0B97CAE74069EF7FD616AF2CDA0.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_Rider_Hair.uasset'
+[2027.01.01-10.09.06:736][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_StudentBoy_Body
+[2027.01.01-10.09.06:736][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_StudentBoy_Body01A2D0B97CAF7A0B850C595DCD0E3EA1.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_StudentBoy_Body.uasset'
+[2027.01.01-10.09.06:737][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_StudentBoy_Face
+[2027.01.01-10.09.06:737][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_StudentBoy_Face01A2D0B97CB073B99FF7BC82380FBCCD.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_StudentBoy_Face.uasset'
+[2027.01.01-10.09.06:738][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_StudentBoy_Hair
+[2027.01.01-10.09.06:738][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_StudentBoy_Hair01A2D0B97CB1762193CD169C7AF4BC35.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_StudentBoy_Hair.uasset'
+[2027.01.01-10.09.06:739][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_StudentGirl_Body
+[2027.01.01-10.09.06:739][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_StudentGirl_Body01A2D0B97CB27524AE44BD7C795B9DC1.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_StudentGirl_Body.uasset'
+[2027.01.01-10.09.06:740][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_StudentGirl_Face
+[2027.01.01-10.09.06:740][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_StudentGirl_Face01A2D0B97CB37F8A9C6353A2499D0742.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_StudentGirl_Face.uasset'
+[2027.01.01-10.09.06:741][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_StudentGirl_Hair
+[2027.01.01-10.09.06:741][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_StudentGirl_Hair01A2D0B97CB47849837F8A61407AC6B2.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_StudentGirl_Hair.uasset'
+[2027.01.01-10.09.06:742][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_TouristTR_Body
+[2027.01.01-10.09.06:742][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_TouristTR_Body01A2D0B97CB57479BD07662B7201A020.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_TouristTR_Body.uasset'
+[2027.01.01-10.09.06:742][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_TouristTR_Face
+[2027.01.01-10.09.06:742][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_TouristTR_Face01A2D0B97CB67D8F8A99BBB63E8FCFC6.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_TouristTR_Face.uasset'
+[2027.01.01-10.09.06:743][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Materials/M_Cust_TouristTR_Hair
+[2027.01.01-10.09.06:743][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/M_Cust_TouristTR_Hair01A2D0B97CB77A6BB6EE6CF9F6F96512.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Materials/M_Cust_TouristTR_Hair.uasset'
+[2027.01.01-10.09.06:757][  0]LogKofte: shop_layout: 126 eşya, 34 ışık, 0 kablo, 18 nokta
+[2027.01.01-10.09.06:763][  0]LogKofte: neighborhood_layout: 570 eşya, 89 ışık, 95 kablo, 0 nokta
+[2027.01.01-10.09.06:766][  0]LogKofte: meydan_layout: 132 eşya, 23 ışık, 0 kablo, 0 nokta
+[2027.01.01-10.09.06:768][  0]LogKofte: park_layout: 197 eşya, 14 ışık, 0 kablo, 0 nokta
+[2027.01.01-10.09.06:773][  0]LogKofte: carsi_layout: 336 eşya, 69 ışık, 26 kablo, 0 nokta
+[2027.01.01-10.09.06:776][  0]LogKofte: okul_layout: 238 eşya, 23 ışık, 0 kablo, 0 nokta
+[2027.01.01-10.09.06:781][  0]LogKofte: sahil_layout: 364 eşya, 21 ışık, 0 kablo, 0 nokta
+[2027.01.01-10.09.06:783][  0]LogKofte: baglanti_layout: 93 eşya, 9 ışık, 17 kablo, 0 nokta
+[2027.01.01-10.09.06:807][  0]LogSavePackage: Moving output files for package: /Game/Kofte/Kok/Kokler
+[2027.01.01-10.09.06:807][  0]LogSavePackage: Moving '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Kokler01A2D0B97CF17A6B8E3FDEFA9C14E502.tmp' to '../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte/Kok/Kokler.uasset'
+[2027.01.01-10.09.06:808][  0]LogKofteImport: Display: Kökler: 1075 varlık pakete girer; adıyla istenmeyen 419 varlık yalnızca bir başkası kullanıyorsa girer: S_BottleClink S_CrossingBell S_Eat2 S_KnifeChop1 S_KnifeChop2 S_KnifeChop3 S_VendingBuy M_Asphalt M_Bark M_Birlesik M_Birlesik_Iki M_CarPaint M_Cat_Fur M_Ceramic M_Chrome M_Concrete M_Copper M_Cust_Athlete_Body M_Cust_Athlete_Face M_Cust_Athlete_Hair M_Cust_Grandma_Body M_Cust_Grandma_Face M_Cust_Grandma_Hair M_Cust_Grandpa_Body M_Cust_Grandpa_Face M_Cust_Grandpa_Hair M_Cust_Mother_Body M_Cust_Mother_Face M_Cust_Mother_Hair M_Cust_Musician_Body M_Cust_Musician_Face M_Cust_Musician_Hair M_Cust_OfficeMan_Body M_Cust_OfficeMan_Face M_Cust_OfficeMan_Hair M_Cust_OfficeWoman_Body M_Cust_OfficeWoman_Face M_Cust_OfficeWoman_Hair M_Cust_Rider_Body M_Cust_Rider_Face M_Cust_Rider_Hair M_Cust_StudentBoy_Body M_Cust_StudentBoy_Face M_Cust_StudentBoy_Hair M_Cust_StudentGirl_Body M_Cust_StudentGirl_Face M_Cust_StudentGirl_Hair M_Cust_TouristTR_Body M_Cust_TouristTR_Face M_Cust_TouristTR_Hair M_Emissive M_Fabric M_FacadeTile M_Food M_FoodWet M_Gold M_Grass M_Gravel M_Hedge M_Kilim M_LeavesGreen M_LeavesSakura M_LemonSkin M_Lettuce M_MetalBrushed M_MetalCorrugated M_MetalPainted M_Paper M_PaperGlow M_Parsley M_Pickle M_Plaster M_Plastic M_Player_Body M_Player_Face M_Player_Hair M_Player_Outfit M_RoadPaint M_RoofTile M_Sidewalk M_Siding M_SignsProps M_SignsPropsGlow M_SignsShop M_SignsShopCloth M_SignsShopGlow M_SignsStreet M_SignsStreetGlow M_Soil M_StonePaving M_Tea M_TileFloor M_TileIznik M_TileWhite M_Trim M_Water M_WindowGlow M_WoodCounter M_WoodDark M_WoodWarm MPC_Kofte SM_Ambulans SM_BackCounter SM_BackdropA SM_BackdropAda SM_BackdropB SM_BackdropC SM_BackdropDalgakiran SM_BarfiksUclu SM_BenchOutdoor SM_BenzinKanopi SM_BenzinMarket SM_BenzinPano SM_BenzinPompa SM_BikeCity SM_BikeRack SM_BikeSport SM_BldApartment SM_BldBakery SM_BldClinic SM_BldElectronics SM_BldFlower SM_BldHouseA1 SM_BldHouseA2 SM_BldHouseB1 SM_BldHouseB2 SM_BldHouseC SM_BldIzakaya SM_BldLaundry SM_BldMachiya1 SM_BldMachiya2 SM_BldMaison SM_BldMarket SM_BldRamen SM_BldStation SM_BldStationSahil SM_BlockWall SM_Bollard SM_Broom SM_BusStop SM_CamiAna SM_CamiAvlu SM_CankurtaranKulesi SM_CarsiBakkal SM_CarsiBerber SM_CarsiEczane SM_CarsiKafe SM_CarsiMuzik SM_CarsiRestoran SM_CashTray SM_CatenaryPole SM_ChiliString SM_Counter SM_CuttingBoard SM_DenizKabuklari SM_DishRack SM_DurumOpen SM_EdgeBarrier SM_FoxStatue SM_GarbageNet SM_GizliKapi SM_GloveBox SM_Guardrail SM_Hastane SM_HastaneTabela SM_Havlu SM_Iskele SM_IskeleFeneri SM_KafeMasa SM_Kameriye SM_KayikA SM_KayikB SM_KeiCar SM_KeiVan SM_KneadingTray SM_KnifeChef SM_KofteSpread SM_KumKalesi SM_LaundryPole SM_LavashFlat SM_Mailbox SM_ManholeCover SM_MeydanCesme SM_Minare SM_NazarBead SM_NoticeBoard SM_Okul SM_OkulBayrak SM_OkulKapi SM_Palmiye SM_ParkBay SM_ParkingMeter SM_ParkingSign SM_PetalsGround SM_PlanterBoxA SM_PlanterBoxB SM_RoadSign30 SM_RoadSignCrosswalk SM_SaatKulesi SM_SahilTak SM_Sandbox SM_SandwichBoardA SM_SandwichBoardB SM_Scooter SM_SemsiyeA SM_SemsiyeB SM_SemsiyeC SM_Shelf SM_ShopBuilding SM_ShopGlassLeft SM_ShopGlassRight SM_ShopSignMain SM_ShrineSmall SM_Spatula SM_SpiceJars SM_SpringRider SM_StationGate SM_StoneLantern SM_StopSign SM_TeaPotDouble SM_TirmanmaCubugu SM_Tongs SM_ToriiSmall SM_TrafficCone SM_TrafficMirror SM_TrashBins SM_VendingMachineB SM_VendingMachineC SM_Vitrine SM_WheelStop T_Asphalt_BC T_Asphalt_N T_Asphalt_ORM T_Bark_BC T_Bark_N T_Bark_ORM T_CigKofte_BC T_CigKofte_N T_CigKofte_ORM T_CloudPanorama T_Concrete_BC T_Concrete_N T_Concrete_ORM T_Cust_Athlete_Body_BC T_Cust_Athlete_Body_N T_Cust_Athlete_Body_ORM T_Cust_Athlete_Hair_BC T_Cust_Athlete_Iris_BC T_Cust_Grandma_Body_BC T_Cust_Grandma_Body_N T_Cust_Grandma_Body_ORM T_Cust_Grandma_Hair_BC T_Cust_Grandma_Iris_BC T_Cust_Grandpa_Body_BC T_Cust_Grandpa_Body_N T_Cust_Grandpa_Body_ORM T_Cust_Grandpa_Hair_BC T_Cust_Grandpa_Iris_BC T_Cust_Mother_Body_BC T_Cust_Mother_Body_N T_Cust_Mother_Body_ORM T_Cust_Mother_Hair_BC T_Cust_Mother_Iris_BC T_Cust_Musician_Body_BC T_Cust_Musician_Body_N T_Cust_Musician_Body_ORM T_Cust_Musician_Hair_BC T_Cust_Musician_Iris_BC T_Cust_OfficeMan_Body_BC T_Cust_OfficeMan_Body_N T_Cust_OfficeMan_Body_ORM T_Cust_OfficeMan_Hair_BC T_Cust_OfficeMan_Iris_BC T_Cust_OfficeWoman_Body_BC T_Cust_OfficeWoman_Body_N T_Cust_OfficeWoman_Body_ORM T_Cust_OfficeWoman_Hair_BC T_Cust_OfficeWoman_Iris_BC T_Cust_Rider_Body_BC T_Cust_Rider_Body_N T_Cust_Rider_Body_ORM T_Cust_Rider_Hair_BC T_Cust_Rider_Iris_BC T_Cust_StudentBoy_Body_BC T_Cust_StudentBoy_Body_N T_Cust_StudentBoy_Body_ORM T_Cust_StudentBoy_Hair_BC T_Cust_StudentBoy_Iris_BC T_Cust_StudentGirl_Body_BC T_Cust_StudentGirl_Body_N T_Cust_StudentGirl_Body_ORM T_Cust_StudentGirl_Hair_BC T_Cust_StudentGirl_Iris_BC T_Cust_TouristTR_Body_BC T_Cust_TouristTR_Body_N T_Cust_TouristTR_Body_ORM T_Cust_TouristTR_Hair_BC T_Cust_TouristTR_Iris_BC T_CustHair_N T_CustHair_ORM T_Fabric_BC T_Fabric_N T_Fabric_ORM T_FacadeTile_BC T_FacadeTile_N T_FacadeTile_ORM T_Grass_BC T_Grass_N T_Grass_ORM T_Gravel_BC T_Gravel_N T_Gravel_ORM T_Hdri T_Kilim_BC T_Kilim_N T_Kilim_ORM T_Lavash_BC T_Lavash_N T_Lavash_ORM T_LeavesGreen_BC T_LeavesGreen_N T_LeavesGreen_ORM T_LeavesSakura_BC T_LeavesSakura_N T_LeavesSakura_ORM T_LemonSkin_BC T_LemonSkin_N T_LemonSkin_ORM T_Lettuce_BC T_Lettuce_N T_Lettuce_ORM T_MetalBrushed_BC T_MetalBrushed_N T_MetalBrushed_ORM T_MetalCorrugated_BC T_MetalCorrugated_N T_MetalCorrugated_ORM T_MetalPainted_BC T_MetalPainted_N T_MetalPainted_ORM T_Paper_BC T_Paper_N T_Paper_ORM T_Parsley_BC T_Parsley_N T_Parsley_ORM T_Pickle_BC T_Pickle_N T_Pickle_ORM T_Plaster_BC T_Plaster_N T_Plaster_ORM T_Player_Body_BC T_Player_Body_N T_Player_Body_ORM T_Player_Hair_BC T_Player_Hair_N T_Player_Hair_ORM T_Player_Iris_BC T_Player_Outfit_BC T_Player_Outfit_N T_Player_Outfit_ORM T_RoadPaint_BC T_RoadPaint_N T_RoadPaint_ORM T_RoofTile_BC T_RoofTile_N T_RoofTile_ORM T_Sidewalk_BC T_Sidewalk_N T_Sidewalk_ORM T_Siding_BC T_Siding_N T_Siding_ORM T_SignsProps_BC T_SignsProps_N T_SignsProps_ORM T_SignsShop_BC T_SignsShop_ORM T_SignsStreet_BC T_SignsStreet_N T_SignsStr
+[2027.01.01-10.09.06:812][  0]LogKofteImport: Display: KOFTE AKTARIM: 1509 varlık kaydedildi, 0 hata, 2332 sn
+[2027.01.01-10.09.06:812][  0]LogCore: Engine exit requested (reason: Commandlet KofteImportCommandlet_0 finished execution (result 0))
+[2027.01.01-10.09.06:812][  0]LogInit: Display: 
+[2027.01.01-10.09.06:812][  0]LogInit: Display: Warning/Error Summary (Unique only)
+[2027.01.01-10.09.06:812][  0]LogInit: Display: -----------------------------------
+[2027.01.01-10.09.06:813][  0]LogInit: Display: LogTemp: Warning: KofteImport: M_SignsShop dokusu yok: T_SignsShop_N
+[2027.01.01-10.09.06:813][  0]LogInit: Display: LogTemp: Warning: KofteImport: M_SignsShopCloth dokusu yok: T_SignsShop_N
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_CarsiBakkal has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_CarsiBakkal has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_CarsiKafe has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_CarsiKafe has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_CarsiRestoran has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_CarsiRestoran has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_GizliKapi has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_GizliKapi has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_RadioOld has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_RadioOld has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_ACUnit has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_BikeCity has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_BikeCity has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_BikeCrank has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_BikeCrank has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_BikeFrame has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_BikeFrame has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_BldApartment has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_BldApartment has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_BldBakery has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_BldBakery has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_BldElectronics has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_BldElectronics has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_BldFlower has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_BldFlower has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_BldHouseA1 has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_BldHouseA1 has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_BldHouseA2 has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_BldHouseA2 has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_BldHouseB1 has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_BldHouseB1 has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_BldHouseB2 has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_BldHouseB2 has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_BldIzakaya has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_BldIzakaya has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_BldMaison has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_BldMaison has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_BldRamen has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_BldRamen has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_LaundryPole has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_LaundryPole has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_Mailbox has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_Mailbox has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_SandwichBoardB has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_SandwichBoardB has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_SpringRider has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_SpringRider has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: FBXImport: Warning: SM_TrainCar has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: NOTE: Only first 50 warnings displayed.
+[2027.01.01-10.09.06:813][  0]LogInit: Display: 
+[2027.01.01-10.09.06:813][  0]LogInit: Display: Success - 0 error(s), 119 warning(s)
+[2027.01.01-10.09.06:813][  0]LogInit: Display: 
+Execution of commandlet took:  38m 51s (2331.91 seconds), PeakPhysMemoryMB=8673 MB, PeakVirtMemoryMB=13900 MB
+[2027.01.01-10.09.06:813][  0]LogCore: Engine exit requested (reason: EngineExit() was called; note: exit was already requested)
+[2027.01.01-10.09.06:813][  0]LogStaticMesh: Abandoning remaining async distance field tasks for shutdown
+[2027.01.01-10.09.06:813][  0]LogStaticMesh: Abandoning remaining async card representation tasks for shutdown
+[2027.01.01-10.09.06:815][  0]LogMovieScene: USequencerBakeSubsystem subsystem deinitialized.
+[2027.01.01-10.09.06:822][  0]LogExit: Preparing to exit.
+[2027.01.01-10.09.06:827][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 0 .ref files found, 0 referenced binaries
+[2027.01.01-10.09.06:827][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 0 total binaries, 0 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+[2027.01.01-10.09.06:850][  0]LogDemo: Cleaned up 0 splitscreen connections, owner deletion: enabled
+[2027.01.01-10.09.06:856][  0]LogExit: Editor shut down
+[2027.01.01-10.09.07:156][  0]LogExit: Object subsystem successfully closed.
+[2027.01.01-10.09.07:174][  0]LogShaderCompilers: Display: Exiting ShaderCompilingThread
+[2027.01.01-10.09.07:199][  0]LogChaosDD: Chaos Debug Draw Shutdown
+[2027.01.01-10.09.07:201][  0]LogPakFile: Destroying PakPlatformFile
+[2027.01.01-10.09.07:203][  0]LogExit: Exiting.
+Opening shared memory
+Shared memory doesn't exist, checking legacy lock file
+Checking for a '/tmp/UnrealTraceServer.pid' lock file
+Forking process
+Opening shared memory
+Starting the store
+Reading settings from '/home/runner/UnrealEngine/UnrealTrace/Settings.ini'
+
+Unable to open settings file /home/runner/UnrealEngine/UnrealTrace/Settings.ini.
+
+Store settings (/home/runner/UnrealEngine/UnrealTrace/Settings.ini):
+ - Store port: 1989
+ - Recorder port: 1981
+ - Thread count: 0
+ - Sponsored mode: 1
+ - Directory: '/home/runner/UnrealEngine/UnrealTrace/Store/001'
+Signalling parent 7926
+Terminating server, no sponsors or connections active.
+Listening cancelled, closing port...
+Listening cancelled, closing port...
+Received signal 15
+Daemon is exiting without errors.

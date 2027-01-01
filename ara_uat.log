@@ -1,0 +1,662 @@
+reUObject' ('/ue/Engine/Binaries/Linux/libUnrealPak-CoreUObject.so')
+OodleDataCompression: Display: Oodle v2.9.16 format for pak/iostore with method=Mermaid, level=4=Normal
+LogInit: Session CrashGUID >====================================================
+         Session CrashGUID >   UECC-Linux-01A2D0D2FB637405BE4B31EA2A12E26D
+         Session CrashGUID >====================================================
+LogConfig: No local boot hotfix file found at: [../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/PersistentDownloadDir/HotfixForNextBoot.txt]
+LogInit: Running DelayedAutoRegister Phase IniSystemReady
+LogInit: Running DelayedAutoRegister Phase EarliestPossiblePluginsLoaded
+LogInit: ExecutableName: UnrealPak
+LogInit: Build: UE5-CL-0
+LogInit: Platform=LinuxEditor
+LogInit: MachineId=01d90ca254244b75ab4d73c541983009-000003e9
+LogInit: DeviceId=
+LogInit: Engine Version: 5.9.0-0+UE5
+LogInit: Compatible Engine Version: 5.9.0-0+UE5
+LogInit: Net CL: 0
+LogInit: OS: Ubuntu 26.04.1 LTS (7.0.0-1024-azure), CPU: AMD EPYC 7763 64-Core Processor, GPU: UnknownVendor
+LogInit: CPU Model ID: 19011, microcode revision: ffffffff
+LogInit: Compiled (64-bit): Dec 26 2026 20:37:26
+LogInit: Architecture: x64
+LogInit: Compiled with Clang: 20.1.8 (github.com/llvm/llvm-project 87f0227cb60147a26a1eeb4fb06e3b505e9c7261)
+LogInit: Build Configuration: Development
+LogInit: Branch Name: UE5
+LogInit: Command Line: -cryptokeys=/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Android_ASTC/CigKofteciSimulator/Metadata/Crypto.json -unattended -patchpaddingalign=0 -AlignForMemoryMapping=16 -compressionformats=Oodle -compresslevel=4 -compressmethod=Mermaid -platform=Android -CreateMultiple="/home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/PakCommands.txt" -nopak
+LogInit: Base Directory: /ue/Engine/Binaries/Linux/
+LogInit: Allocator: Mimalloc
+LogInit: Installed Engine Build: 0
+LogInit: This binary is optimized with LTO: no, PGO: no, instrumented for PGO data collection: no
+LogDevObjectVersion: Number of dev versions registered: 35
+LogDevObjectVersion:   Dev-Blueprints (B0D832E4-1F89-4F0D-ACCF-7EB736FD4AA2): 10
+LogDevObjectVersion:   Dev-Build (E1C64328-A22C-4D53-A36C-8E866417BD8C): 0
+LogDevObjectVersion:   Dev-Core (375EC13C-06E4-48FB-B500-84F0262A717E): 4
+LogDevObjectVersion:   Dev-Editor (E4B068ED-F494-42E9-A231-DA0B2E46BB41): 40
+LogDevObjectVersion:   Dev-Framework (CFFC743F-43B0-4480-9391-14DF171D2073): 37
+LogDevObjectVersion:   Dev-Mobile (B02B49B5-BB20-44E9-A304-32B752E40360): 3
+LogDevObjectVersion:   Dev-Networking (A4E4105C-59A1-49B5-A7C5-40C4547EDFEE): 0
+LogDevObjectVersion:   Dev-Online (39C831C9-5AE6-47DC-9A44-9C173E1C8E7C): 0
+LogDevObjectVersion:   Dev-Physics (78F01B33-EBEA-4F98-B9B4-84EACCB95AA2): 20
+LogDevObjectVersion:   Dev-Platform (6631380F-2D4D-43E0-8009-CF276956A95A): 0
+LogDevObjectVersion:   Dev-Rendering (12F88B9F-8875-4AFC-A67C-D90C383ABD29): 49
+LogDevObjectVersion:   Dev-Sequencer (7B5AE74C-D270-4C10-A958-57980B212A5A): 13
+LogDevObjectVersion:   Dev-VR (D7296918-1DD6-4BDD-9DE2-64A83CC13884): 3
+LogDevObjectVersion:   Dev-LoadTimes (C2A15278-BFE7-4AFE-6C17-90FF531DF755): 1
+LogDevObjectVersion:   Private-Geometry (6EACA3D4-40EC-4CC1-B786-8BED09428FC5): 3
+LogDevObjectVersion:   Dev-AnimPhys (29E575DD-E0A3-4627-9D10-D276232CDCEA): 17
+LogDevObjectVersion:   Dev-Anim (AF43A65D-7FD3-4947-9873-3E8ED9C1BB05): 15
+LogDevObjectVersion:   Dev-ReflectionCapture (6B266CEC-1EC7-4B8F-A30B-E4D90942FC07): 1
+LogDevObjectVersion:   Dev-Automation (0DF73D61-A23F-47EA-B727-89E90C41499A): 1
+LogDevObjectVersion:   FortniteMain (601D1886-AC64-4F84-AA16-D3DE0DEAC7D6): 273
+LogDevObjectVersion:   FortniteValkyrie (8DBC2C5B-54A7-43E0-A768-FCBB7DA29060): 8
+LogDevObjectVersion:   FortniteSeason (5B4C06B7-2463-4AF8-805B-BF70CDF5D0DD): 15
+LogDevObjectVersion:   FortniteRelease (E7086368-6B23-4C58-8439-1B7016265E91): 21
+LogDevObjectVersion:   Dev-Enterprise (9DFFBCD6-494F-0158-E221-12823C92A888): 11
+LogDevObjectVersion:   Dev-Niagara (F2AED0AC-9AFE-416F-8664-AA7FFA26D6FC): 1
+LogDevObjectVersion:   Dev-Destruction (174F1F0B-B4C6-45A5-B13F-2EE8D0FB917D): 10
+LogDevObjectVersion:   Dev-Physics-Ext (35F94A83-E258-406C-A318-09F59610247C): 41
+LogDevObjectVersion:   Dev-PhysicsMaterial-Chaos (B68FC16E-8B1B-42E2-B453-215C058844FE): 1
+LogDevObjectVersion:   Dev-CineCamera (B2E18506-4273-CFC2-A54E-F4BB758BBA07): 1
+LogDevObjectVersion:   Dev-VirtualProduction (64F58936-FD1B-42BA-BA96-7289D5D0FA4E): 1
+LogDevObjectVersion:   UE5-Main (697DD581-E64F-41AB-AA4A-51ECBEB7B628): 127
+LogDevObjectVersion:   UE5-Release (D89B5E42-24BD-4D46-8412-ACA8DF641779): 68
+LogDevObjectVersion:   UE5-SpecialProject (59DA5D52-1232-4948-B878-597870B8E98B): 9
+LogDevObjectVersion:   Dev-MediaFramework (6F0ED827-A609-4895-9C91-998D90180EA4): 2
+LogDevObjectVersion:   Dev-NaniteResearch (30D58BE3-95EA-4282-A6E3-B159D8EBB06A): 1
+LogInit: Presizing for max 100000 objects, including 0 objects not considered by GC.
+LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: false, Async Post Load: false, Multithreaded: false
+LogInit: Object subsystem initialized
+LogConfig: Applying CVar settings from Section [Startup] File [../../../Engine/Config/ConsoleVariables.ini]
+LogConfig: CVar [[p.chaos.AllowCreatePhysxBodies:1]] deferred - dummy variable created
+LogConfig: CVar [[fx.SkipVectorVMBackendOptimizations:1]] deferred - dummy variable created
+LogConfig: Applying CVar settings from Section [Startup_Linux] File [../../../Engine/Config/ConsoleVariables.ini]
+[2027.01.01-10.36.57:637][  0]LogConfig: Applying CVar settings from Section [ConsoleVariables] File [Engine]
+[2027.01.01-10.36.57:637][  0]LogConfig: Set CVar [[g.TimeoutForBlockOnRenderFence:60000]]
+[2027.01.01-10.36.57:638][  0]LogConfig: Set CVar [[memory.MemoryPressureCriticalThresholdPercent:10]]
+[2027.01.01-10.36.57:638][  0]LogInit: Unix hardware info:
+[2027.01.01-10.36.57:638][  0]LogInit:  - we are the first instance of this executable
+[2027.01.01-10.36.57:638][  0]LogInit:  - this process' id (pid) is 22533, parent process' id (ppid) is 21863
+[2027.01.01-10.36.57:638][  0]LogInit:  - we are not running under debugger
+[2027.01.01-10.36.57:638][  0]LogInit:  - machine network name is 'runnervmtxfie'
+[2027.01.01-10.36.57:638][  0]LogInit:  - user name is 'runner' (runner)
+[2027.01.01-10.36.57:638][  0]LogInit:  - we're logged in locally
+[2027.01.01-10.36.57:638][  0]LogInit:  - we're running with rendering
+[2027.01.01-10.36.57:638][  0]LogInit:  - CPU: AuthenticAMD 'AMD EPYC 7763 64-Core Processor' (signature: 0xA00F11)
+[2027.01.01-10.36.57:638][  0]LogInit:  - Number of physical cores available for the process: 2
+[2027.01.01-10.36.57:638][  0]LogInit:  - Number of logical cores available for the process: 4
+[2027.01.01-10.36.57:638][  0]LogInit:  - GPU Brand Info: UnknownVendor
+[2027.01.01-10.36.57:638][  0]LogInit:  - Memory allocator used: Mimalloc
+[2027.01.01-10.36.57:638][  0]LogInit:  - This is an internal build.
+[2027.01.01-10.36.57:638][  0]LogCore: Skipped benchmarking clocks because the engine is running in a standalone program mode - CLOCK_MONOTONIC will be used.
+[2027.01.01-10.36.57:638][  0]LogInit: Unix-specific commandline switches:
+[2027.01.01-10.36.57:638][  0]LogInit:  -ansimalloc - use malloc()/free() from libc (useful for tools like valgrind and electric fence)
+[2027.01.01-10.36.57:638][  0]LogInit:  -jemalloc - use jemalloc for all memory allocation
+[2027.01.01-10.36.57:638][  0]LogInit:  -binnedmalloc - use binned malloc  for all memory allocation
+[2027.01.01-10.36.57:638][  0]LogInit:  -filemapcachesize=NUMBER - set the size for case-sensitive file mapping cache
+[2027.01.01-10.36.57:638][  0]LogInit:  -useksm - uses kernel same-page mapping (KSM) for mapped memory (OFF)
+[2027.01.01-10.36.57:638][  0]LogInit:  -ksmmergeall - marks all mmap'd memory pages suitable for KSM (OFF)
+[2027.01.01-10.36.57:638][  0]LogInit:  -preloadmodulesymbols - Loads the main module symbols file into memory (OFF)
+[2027.01.01-10.36.57:638][  0]LogInit:  -sigdfl=SIGNAL - Allows a specific signal to be set to its default handler rather then ignoring the signal
+[2027.01.01-10.36.57:638][  0]LogInit:  -crashhandlerstacksize - Allows setting crash handler stack sizes (204800)
+[2027.01.01-10.36.57:638][  0]LogInit:  -noexclusivelockonwrite - disables marking files created by the engine as exclusive locked while the engine has them opened
+[2027.01.01-10.36.57:638][  0]LogInit:  -httpproxy=ADDRESS:PORT - redirects HTTP requests to a proxy (only supported if compiled with libcurl)
+[2027.01.01-10.36.57:638][  0]LogInit:  -reuseconn - allow libcurl to reuse HTTP connections (only matters if compiled with libcurl)
+[2027.01.01-10.36.57:638][  0]LogInit:  -virtmemkb=NUMBER - sets process virtual memory (address space) limit (overrides VirtualMemoryLimitInKB value from .ini)
+[2027.01.01-10.36.57:638][  0]LogInit:  -allowsyscallfilterfile=PATH_TO_FILE - sets up a system call filter allow list. any invalid syscall in this list *will* cause a crash
+[2027.01.01-10.36.57:638][  0]LogInit:  - Physical RAM available (not considering process quota): 16 GB (15983 MB, 16366600 KB, 16759398400 bytes)
+[2027.01.01-10.36.57:638][  0]LogInit:  - VirtualMemoryAllocator pools will grow at scale 1
+[2027.01.01-10.36.57:638][  0]LogInit:  - MemoryRangeDecommit() will be a no-op (re-run with -vmapoolevict to change)
+[2027.01.01-10.36.57:638][  0]LogInit:  - PageSize 4096
+[2027.01.01-10.36.57:638][  0]LogInit:  - BinnedPageSize 65536
+[2027.01.01-10.36.57:638][  0]LogInit: Using OS detected language ().
+[2027.01.01-10.36.57:638][  0]LogInit: Using OS detected locale ().
+[2027.01.01-10.36.57:638][  0]LogTextLocalizationManager: No localization for '' exists, so 'en' will be used for the language.
+[2027.01.01-10.36.57:638][  0]LogTextLocalizationManager: No localization for '' exists, so 'en' will be used for the locale.
+[2027.01.01-10.36.57:638][  0]LogInit: Using OS detected language ().
+[2027.01.01-10.36.57:638][  0]LogInit: Using OS detected locale ().
+[2027.01.01-10.36.57:638][  0]LogTextLocalizationManager: No localization for '' exists, so 'en' will be used for the language.
+[2027.01.01-10.36.57:638][  0]LogTextLocalizationManager: No localization for '' exists, so 'en' will be used for the locale.
+[2027.01.01-10.36.57:650][  0]LogAssetRegistry: ActiveMountsLoading is disabled.
+[2027.01.01-10.36.57:650][  0]LogAssetRegistry: FAssetRegistry took 0.0001 seconds to start up
+[2027.01.01-10.36.57:650][  0]LogModuleManager: InternalLoadLibrary: 'TelemetryUtils' ('/ue/Engine/Binaries/Linux/libUnrealPak-TelemetryUtils.so')
+[2027.01.01-10.36.57:650][  0]LogUObjectArray: 1011 objects as part of root set at end of initial load.
+[2027.01.01-10.36.57:650][  0]LogUObjectArray: CloseDisregardForGC: 0/0 objects in disregard for GC pool
+[2027.01.01-10.36.57:651][  0]LogPakFile: Display: ProjectDir: ../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/
+[2027.01.01-10.36.57:651][  0]LogPakFile: Display: Parsing crypto keys from a crypto key cache file
+[2027.01.01-10.36.57:651][  0]LogPakFile: Engine only spawned 2 worker threads, bumping up to 3!
+[2027.01.01-10.36.57:651][  0]LogPakFile: Display: CompressionFormats in priority order: Oodle, Zlib
+[2027.01.01-10.36.57:651][  0]LogPakFile: Display: Oodle enabled on 'NoPluginCompression' files
+[2027.01.01-10.36.57:652][  0]LogPakFile: Display: Loading response file /ue/Engine/Programs/AutomationTool/Saved/ResponseFiles/PakList_CigKofteciSimulator-Android_ASTC.txt
+[2027.01.01-10.36.57:655][  0]LogPakFile: Display: Added 1767 entries to add to pak file.
+[2027.01.01-10.36.57:655][  0]LogPakFile: Display: Collecting files to add to pak file...
+[2027.01.01-10.36.57:663][  0]LogPakFile: Display: Collected 1767 files in 0.01s.
+[2027.01.01-10.36.57:664][  0]LogPakFile: Display: Creating pak /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/StagedBuilds/Android_ASTC/CigKofteciSimulator/Content/Paks/CigKofteciSimulator-Android_ASTC.pak.
+[2027.01.01-10.36.57:860][  0]LogPakFile: Display: Created pak file: /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/StagedBuilds/Android_ASTC/CigKofteciSimulator/Content/Paks/CigKofteciSimulator-Android_ASTC.pak
+[2027.01.01-10.36.57:871][  0]LogPakFile: Display: CompressionFormat 0 [Oodle] : 361 files, 17961867 -> 7517274 bytes
+[2027.01.01-10.36.57:871][  0]LogPakFile: Display: CompressionFormat 2 [None] : 1406 files, 1276332 -> 1276332 bytes
+[2027.01.01-10.36.57:871][  0]LogPakFile: Display: Added 1767 files, 9002046 bytes total
+[2027.01.01-10.36.57:871][  0]LogPakFile: Display: PrimaryIndex size: 23790 bytes
+[2027.01.01-10.36.57:871][  0]LogPakFile: Display: PathHashIndex size: 37051 bytes
+[2027.01.01-10.36.57:871][  0]LogPakFile: Display: FullDirectoryIndex size: 43019 bytes
+[2027.01.01-10.36.57:871][  0]LogPakFile: Display: Compression summary: 41.85% of original size. Compressed Size 7517274 bytes, Original Size 17961867 bytes.
+[2027.01.01-10.36.57:871][  0]LogPakFile: Display: Encryption - DISABLED
+[2027.01.01-10.36.57:871][  0]LogPakFile: Display:
+[2027.01.01-10.36.57:871][  0]LogPakFile: Display: Writer and Compression Threads exited.
+[2027.01.01-10.36.57:871][  0]LogPakFile: Display: UnrealPak executed in 0.220621 seconds
+[2027.01.01-10.36.57:873][  0]LogCore: Engine exit requested (reason: UnrealPak Exiting)
+[2027.01.01-10.36.57:873][  0]LogExit: Preparing to exit.
+[2027.01.01-10.36.57:875][  0]LogExit: Object subsystem successfully closed.
+[2027.01.01-10.36.57:875][  0]LogPakFile: Destroying PakPlatformFile
+[2027.01.01-10.36.57:875][  0]LogExit: Exiting.
+Took 0.42s to run UnrealPak, ExitCode=0
+Running UnrealPak with arguments: "/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/CigKofteciSimulator.uproject" /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/CigKofteciSimulator.uproject -CreateGlobalContainer="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/StagedBuilds/Android_ASTC/CigKofteciSimulator/Content/Paks/global.utoc" -PackageStoreManifest="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Android_ASTC/CigKofteciSimulator/Metadata/packagestore.manifest" -CookedDirectory="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Android_ASTC" -Commands="/home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/IoStoreCommands.txt" -ScriptObjects="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Android_ASTC/CigKofteciSimulator/Metadata/scriptobjects.bin" -patchpaddingalign=0 -AlignForMemoryMapping=16 -compressionformats=Oodle -compresslevel=4 -compressmethod=Mermaid   -cryptokeys="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Android_ASTC/CigKofteciSimulator/Metadata/Crypto.json" -compressionMinBytesSaved=1024 -compressionMinPercentSaved=5 -WriteBackMetadataToAssetRegistry=Disabled -platform=Android  -unattended
+Running: /ue/Engine/Binaries/Linux/UnrealPak "/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/CigKofteciSimulator.uproject" /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/CigKofteciSimulator.uproject -CreateGlobalContainer="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/StagedBuilds/Android_ASTC/CigKofteciSimulator/Content/Paks/global.utoc" -PackageStoreManifest="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Android_ASTC/CigKofteciSimulator/Metadata/packagestore.manifest" -CookedDirectory="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Android_ASTC" -Commands="/home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/IoStoreCommands.txt" -ScriptObjects="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Android_ASTC/CigKofteciSimulator/Metadata/scriptobjects.bin" -patchpaddingalign=0 -AlignForMemoryMapping=16 -compressionformats=Oodle -compresslevel=4 -compressmethod=Mermaid   -cryptokeys="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Android_ASTC/CigKofteciSimulator/Metadata/Crypto.json" -compressionMinBytesSaved=1024 -compressionMinPercentSaved=5 -WriteBackMetadataToAssetRegistry=Disabled -platform=Android  -unattended
+LogInit: Running DelayedAutoRegister Phase StartOfEnginePreInit
+LogTrace: Initializing trace...
+LogTrace: Finished trace initialization.
+LogTrace: Display: Control listening on port 1985
+LogModuleManager: InternalLoadLibrary: 'PakFile' ('/ue/Engine/Binaries/Linux/libUnrealPak-PakFile.so')
+LogModuleManager: InternalLoadLibrary: 'RSA' ('/ue/Engine/Binaries/Linux/libUnrealPak-RSA.so')
+LogModuleManager: InternalLoadLibrary: 'SandboxFile' ('/ue/Engine/Binaries/Linux/libUnrealPak-SandboxFile.so')
+LogInit: Running DelayedAutoRegister Phase FileSystemReady
+LogInit: Running DelayedAutoRegister Phase TaskGraphSystemReady
+LogInit: Running DelayedAutoRegister Phase StatSystemReady
+LogModuleManager: InternalLoadLibrary: 'CoreUObject' ('/ue/Engine/Binaries/Linux/libUnrealPak-CoreUObject.so')
+OodleDataCompression: Display: Oodle v2.9.16 format for pak/iostore with method=Mermaid, level=4=Normal
+LogInit: Session CrashGUID >====================================================
+         Session CrashGUID >   UECC-Linux-01A2D0D2FD0371B9B13D453D4EE61FF7
+         Session CrashGUID >====================================================
+LogConfig: No local boot hotfix file found at: [../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/PersistentDownloadDir/HotfixForNextBoot.txt]
+LogInit: Running DelayedAutoRegister Phase IniSystemReady
+LogInit: Running DelayedAutoRegister Phase EarliestPossiblePluginsLoaded
+LogInit: ExecutableName: UnrealPak
+LogInit: Build: UE5-CL-0
+LogInit: Platform=LinuxEditor
+LogInit: MachineId=01d90ca254244b75ab4d73c541983009-000003e9
+LogInit: DeviceId=
+LogInit: Engine Version: 5.9.0-0+UE5
+LogInit: Compatible Engine Version: 5.9.0-0+UE5
+LogInit: Net CL: 0
+LogInit: OS: Ubuntu 26.04.1 LTS (7.0.0-1024-azure), CPU: AMD EPYC 7763 64-Core Processor, GPU: UnknownVendor
+LogInit: CPU Model ID: 19011, microcode revision: ffffffff
+LogInit: Compiled (64-bit): Dec 26 2026 20:37:26
+LogInit: Architecture: x64
+LogInit: Compiled with Clang: 20.1.8 (github.com/llvm/llvm-project 87f0227cb60147a26a1eeb4fb06e3b505e9c7261)
+LogInit: Build Configuration: Development
+LogInit: Branch Name: UE5
+LogInit: Command Line: /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/CigKofteciSimulator.uproject -CreateGlobalContainer=/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/StagedBuilds/Android_ASTC/CigKofteciSimulator/Content/Paks/global.utoc -PackageStoreManifest=/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Android_ASTC/CigKofteciSimulator/Metadata/packagestore.manifest -CookedDirectory=/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Android_ASTC -Commands="/home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/IoStoreCommands.txt" -ScriptObjects=/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Android_ASTC/CigKofteciSimulator/Metadata/scriptobjects.bin -patchpaddingalign=0 -AlignForMemoryMapping=16 -compressionformats=Oodle -compresslevel=4 -compressmethod=Mermaid -cryptokeys=/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Android_ASTC/CigKofteciSimulator/Metadata/Crypto.json -compressionMinBytesSaved=1024 -compressionMinPercentSaved=5 -WriteBackMetadataToAssetRegistry=Disabled -platform=Android -unattended -nopak
+LogInit: Base Directory: /ue/Engine/Binaries/Linux/
+LogInit: Allocator: Mimalloc
+LogInit: Installed Engine Build: 0
+LogInit: This binary is optimized with LTO: no, PGO: no, instrumented for PGO data collection: no
+LogDevObjectVersion: Number of dev versions registered: 35
+LogDevObjectVersion:   Dev-Blueprints (B0D832E4-1F89-4F0D-ACCF-7EB736FD4AA2): 10
+LogDevObjectVersion:   Dev-Build (E1C64328-A22C-4D53-A36C-8E866417BD8C): 0
+LogDevObjectVersion:   Dev-Core (375EC13C-06E4-48FB-B500-84F0262A717E): 4
+LogDevObjectVersion:   Dev-Editor (E4B068ED-F494-42E9-A231-DA0B2E46BB41): 40
+LogDevObjectVersion:   Dev-Framework (CFFC743F-43B0-4480-9391-14DF171D2073): 37
+LogDevObjectVersion:   Dev-Mobile (B02B49B5-BB20-44E9-A304-32B752E40360): 3
+LogDevObjectVersion:   Dev-Networking (A4E4105C-59A1-49B5-A7C5-40C4547EDFEE): 0
+LogDevObjectVersion:   Dev-Online (39C831C9-5AE6-47DC-9A44-9C173E1C8E7C): 0
+LogDevObjectVersion:   Dev-Physics (78F01B33-EBEA-4F98-B9B4-84EACCB95AA2): 20
+LogDevObjectVersion:   Dev-Platform (6631380F-2D4D-43E0-8009-CF276956A95A): 0
+LogDevObjectVersion:   Dev-Rendering (12F88B9F-8875-4AFC-A67C-D90C383ABD29): 49
+LogDevObjectVersion:   Dev-Sequencer (7B5AE74C-D270-4C10-A958-57980B212A5A): 13
+LogDevObjectVersion:   Dev-VR (D7296918-1DD6-4BDD-9DE2-64A83CC13884): 3
+LogDevObjectVersion:   Dev-LoadTimes (C2A15278-BFE7-4AFE-6C17-90FF531DF755): 1
+LogDevObjectVersion:   Private-Geometry (6EACA3D4-40EC-4CC1-B786-8BED09428FC5): 3
+LogDevObjectVersion:   Dev-AnimPhys (29E575DD-E0A3-4627-9D10-D276232CDCEA): 17
+LogDevObjectVersion:   Dev-Anim (AF43A65D-7FD3-4947-9873-3E8ED9C1BB05): 15
+LogDevObjectVersion:   Dev-ReflectionCapture (6B266CEC-1EC7-4B8F-A30B-E4D90942FC07): 1
+LogDevObjectVersion:   Dev-Automation (0DF73D61-A23F-47EA-B727-89E90C41499A): 1
+LogDevObjectVersion:   FortniteMain (601D1886-AC64-4F84-AA16-D3DE0DEAC7D6): 273
+LogDevObjectVersion:   FortniteValkyrie (8DBC2C5B-54A7-43E0-A768-FCBB7DA29060): 8
+LogDevObjectVersion:   FortniteSeason (5B4C06B7-2463-4AF8-805B-BF70CDF5D0DD): 15
+LogDevObjectVersion:   FortniteRelease (E7086368-6B23-4C58-8439-1B7016265E91): 21
+LogDevObjectVersion:   Dev-Enterprise (9DFFBCD6-494F-0158-E221-12823C92A888): 11
+LogDevObjectVersion:   Dev-Niagara (F2AED0AC-9AFE-416F-8664-AA7FFA26D6FC): 1
+LogDevObjectVersion:   Dev-Destruction (174F1F0B-B4C6-45A5-B13F-2EE8D0FB917D): 10
+LogDevObjectVersion:   Dev-Physics-Ext (35F94A83-E258-406C-A318-09F59610247C): 41
+LogDevObjectVersion:   Dev-PhysicsMaterial-Chaos (B68FC16E-8B1B-42E2-B453-215C058844FE): 1
+LogDevObjectVersion:   Dev-CineCamera (B2E18506-4273-CFC2-A54E-F4BB758BBA07): 1
+LogDevObjectVersion:   Dev-VirtualProduction (64F58936-FD1B-42BA-BA96-7289D5D0FA4E): 1
+LogDevObjectVersion:   UE5-Main (697DD581-E64F-41AB-AA4A-51ECBEB7B628): 127
+LogDevObjectVersion:   UE5-Release (D89B5E42-24BD-4D46-8412-ACA8DF641779): 68
+LogDevObjectVersion:   UE5-SpecialProject (59DA5D52-1232-4948-B878-597870B8E98B): 9
+LogDevObjectVersion:   Dev-MediaFramework (6F0ED827-A609-4895-9C91-998D90180EA4): 2
+LogDevObjectVersion:   Dev-NaniteResearch (30D58BE3-95EA-4282-A6E3-B159D8EBB06A): 1
+LogInit: Presizing for max 100000 objects, including 0 objects not considered by GC.
+LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: false, Async Post Load: false, Multithreaded: false
+LogInit: Object subsystem initialized
+LogConfig: Applying CVar settings from Section [Startup] File [../../../Engine/Config/ConsoleVariables.ini]
+LogConfig: CVar [[p.chaos.AllowCreatePhysxBodies:1]] deferred - dummy variable created
+LogConfig: CVar [[fx.SkipVectorVMBackendOptimizations:1]] deferred - dummy variable created
+LogConfig: Applying CVar settings from Section [Startup_Linux] File [../../../Engine/Config/ConsoleVariables.ini]
+LogConfig: Applying CVar settings from Section [ConsoleVariables] File [Engine]
+[2027.01.01-10.36.58:053][  0]LogConfig: Set CVar [[g.TimeoutForBlockOnRenderFence:60000]]
+[2027.01.01-10.36.58:053][  0]LogConfig: Set CVar [[memory.MemoryPressureCriticalThresholdPercent:10]]
+[2027.01.01-10.36.58:053][  0]LogInit: Unix hardware info:
+[2027.01.01-10.36.58:053][  0]LogInit:  - we are the first instance of this executable
+[2027.01.01-10.36.58:053][  0]LogInit:  - this process' id (pid) is 22552, parent process' id (ppid) is 21863
+[2027.01.01-10.36.58:053][  0]LogInit:  - we are not running under debugger
+[2027.01.01-10.36.58:053][  0]LogInit:  - machine network name is 'runnervmtxfie'
+[2027.01.01-10.36.58:053][  0]LogInit:  - user name is 'runner' (runner)
+[2027.01.01-10.36.58:053][  0]LogInit:  - we're logged in locally
+[2027.01.01-10.36.58:053][  0]LogInit:  - we're running with rendering
+[2027.01.01-10.36.58:053][  0]LogInit:  - CPU: AuthenticAMD 'AMD EPYC 7763 64-Core Processor' (signature: 0xA00F11)
+[2027.01.01-10.36.58:053][  0]LogInit:  - Number of physical cores available for the process: 2
+[2027.01.01-10.36.58:053][  0]LogInit:  - Number of logical cores available for the process: 4
+[2027.01.01-10.36.58:053][  0]LogInit:  - GPU Brand Info: UnknownVendor
+[2027.01.01-10.36.58:053][  0]LogInit:  - Memory allocator used: Mimalloc
+[2027.01.01-10.36.58:053][  0]LogInit:  - This is an internal build.
+[2027.01.01-10.36.58:053][  0]LogCore: Skipped benchmarking clocks because the engine is running in a standalone program mode - CLOCK_MONOTONIC will be used.
+[2027.01.01-10.36.58:053][  0]LogInit: Unix-specific commandline switches:
+[2027.01.01-10.36.58:053][  0]LogInit:  -ansimalloc - use malloc()/free() from libc (useful for tools like valgrind and electric fence)
+[2027.01.01-10.36.58:053][  0]LogInit:  -jemalloc - use jemalloc for all memory allocation
+[2027.01.01-10.36.58:053][  0]LogInit:  -binnedmalloc - use binned malloc  for all memory allocation
+[2027.01.01-10.36.58:053][  0]LogInit:  -filemapcachesize=NUMBER - set the size for case-sensitive file mapping cache
+[2027.01.01-10.36.58:053][  0]LogInit:  -useksm - uses kernel same-page mapping (KSM) for mapped memory (OFF)
+[2027.01.01-10.36.58:053][  0]LogInit:  -ksmmergeall - marks all mmap'd memory pages suitable for KSM (OFF)
+[2027.01.01-10.36.58:053][  0]LogInit:  -preloadmodulesymbols - Loads the main module symbols file into memory (OFF)
+[2027.01.01-10.36.58:053][  0]LogInit:  -sigdfl=SIGNAL - Allows a specific signal to be set to its default handler rather then ignoring the signal
+[2027.01.01-10.36.58:053][  0]LogInit:  -crashhandlerstacksize - Allows setting crash handler stack sizes (204800)
+[2027.01.01-10.36.58:053][  0]LogInit:  -noexclusivelockonwrite - disables marking files created by the engine as exclusive locked while the engine has them opened
+[2027.01.01-10.36.58:053][  0]LogInit:  -httpproxy=ADDRESS:PORT - redirects HTTP requests to a proxy (only supported if compiled with libcurl)
+[2027.01.01-10.36.58:053][  0]LogInit:  -reuseconn - allow libcurl to reuse HTTP connections (only matters if compiled with libcurl)
+[2027.01.01-10.36.58:053][  0]LogInit:  -virtmemkb=NUMBER - sets process virtual memory (address space) limit (overrides VirtualMemoryLimitInKB value from .ini)
+[2027.01.01-10.36.58:054][  0]LogInit:  -allowsyscallfilterfile=PATH_TO_FILE - sets up a system call filter allow list. any invalid syscall in this list *will* cause a crash
+[2027.01.01-10.36.58:054][  0]LogInit:  - Physical RAM available (not considering process quota): 16 GB (15983 MB, 16366600 KB, 16759398400 bytes)
+[2027.01.01-10.36.58:054][  0]LogInit:  - VirtualMemoryAllocator pools will grow at scale 1
+[2027.01.01-10.36.58:054][  0]LogInit:  - MemoryRangeDecommit() will be a no-op (re-run with -vmapoolevict to change)
+[2027.01.01-10.36.58:054][  0]LogInit:  - PageSize 4096
+[2027.01.01-10.36.58:054][  0]LogInit:  - BinnedPageSize 65536
+[2027.01.01-10.36.58:054][  0]LogInit: Using OS detected language ().
+[2027.01.01-10.36.58:054][  0]LogInit: Using OS detected locale ().
+[2027.01.01-10.36.58:054][  0]LogTextLocalizationManager: No localization for '' exists, so 'en' will be used for the language.
+[2027.01.01-10.36.58:054][  0]LogTextLocalizationManager: No localization for '' exists, so 'en' will be used for the locale.
+[2027.01.01-10.36.58:054][  0]LogInit: Using OS detected language ().
+[2027.01.01-10.36.58:054][  0]LogInit: Using OS detected locale ().
+[2027.01.01-10.36.58:054][  0]LogTextLocalizationManager: No localization for '' exists, so 'en' will be used for the language.
+[2027.01.01-10.36.58:054][  0]LogTextLocalizationManager: No localization for '' exists, so 'en' will be used for the locale.
+[2027.01.01-10.36.58:066][  0]LogAssetRegistry: ActiveMountsLoading is disabled.
+[2027.01.01-10.36.58:066][  0]LogAssetRegistry: FAssetRegistry took 0.0001 seconds to start up
+[2027.01.01-10.36.58:066][  0]LogModuleManager: InternalLoadLibrary: 'TelemetryUtils' ('/ue/Engine/Binaries/Linux/libUnrealPak-TelemetryUtils.so')
+[2027.01.01-10.36.58:066][  0]LogUObjectArray: 1011 objects as part of root set at end of initial load.
+[2027.01.01-10.36.58:066][  0]LogUObjectArray: CloseDisregardForGC: 0/0 objects in disregard for GC pool
+[2027.01.01-10.36.58:066][  0]LogPakFile: Display: ProjectDir: ../../../../home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/
+[2027.01.01-10.36.58:066][  0]LogIoStore: Display: ==================== IoStore Utils ====================
+[2027.01.01-10.36.58:067][  0]LogIoStore: Display: Parsing crypto keys from a crypto key cache file '/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Android_ASTC/CigKofteciSimulator/Metadata/Crypto.json'
+[2027.01.01-10.36.58:067][  0]LogIoStore: Display: Container signing - DISABLED
+[2027.01.01-10.36.58:068][  0]LogIoStore: Display: Directory index - ENABLED
+[2027.01.01-10.36.58:068][  0]LogIoStore: Display: Using compression format 'Oodle'
+[2027.01.01-10.36.58:091][  0]LogConfig: Display: Read in platform Android ini files took 0.02 seconds
+[2027.01.01-10.36.58:091][  0]LogIoStore: Display: Using memory mapping alignment '16'
+[2027.01.01-10.36.58:091][  0]LogIoStore: Display: Using compression block size '65536'
+[2027.01.01-10.36.58:091][  0]LogIoStore: Display: Using compression block alignment '0'
+[2027.01.01-10.36.58:091][  0]LogIoStore: Display: Using compression min bytes saved '1024'
+[2027.01.01-10.36.58:091][  0]LogIoStore: Display: Using compression min percent saved '5'
+[2027.01.01-10.36.58:091][  0]LogIoStore: Display: Using max partition size '0'
+[2027.01.01-10.36.58:091][  0]LogIoStore: Display: Not using DDC for compression
+[2027.01.01-10.36.58:091][  0]LogIoStore: Display: Container metadata disabled
+[2027.01.01-10.36.58:091][  0]LogIoStore: Display: Using command list file: '/home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/IoStoreCommands.txt'
+[2027.01.01-10.36.58:098][  0]LogIoStore: Display: Selected Oodle level 4 (Normal) from command line for shaders
+[2027.01.01-10.36.58:099][  0]LogIoStore: Display: Fetched 1434 oplog items from Manifest in 0.00 seconds
+[2027.01.01-10.36.58:104][  0]LogIoStore: Display: Parsed 1434 oplog items 0.01 seconds, 2610 chunks
+[2027.01.01-10.36.58:107][  0]LogIoStore: Display: Using input asset registry: /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Android_ASTC/CigKofteciSimulator/Metadata/DevelopmentAssetRegistry.bin
+[2027.01.01-10.36.58:115][  0]LogIoStore: Display: Loaded 1122 chunk hashes from AssetRegistry in 0.01 seconds, 1122 hashes updated in 0.00 seconds
+[2027.01.01-10.36.58:117][  0]LogIoStore: Display: Searching for cooked assets in folder '/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Android_ASTC'
+[2027.01.01-10.36.58:142][  0]LogIoStore: Display: Found '4051' files
+[2027.01.01-10.36.58:150][  0]LogIoStore: Display: Creating container targets...
+[2027.01.01-10.36.58:238][  0]LogIoStore: Display: Parsing packages...
+[2027.01.01-10.36.58:238][  0]LogIoStore: Display: Reading package assets...
+[2027.01.01-10.36.58:267][  0]LogIoStore: Display: Reading 1000/1428: '/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Android_ASTC/CigKofteciSimulator/Content/Kofte/Audio/S_Birds.uasset'
+[2027.01.01-10.36.58:280][  0]LogIoStore: Display: Packages read 1,428 files in 0.04 seconds, 2,463,745 total bytes, 59,659,954 bytes per second
+[2027.01.01-10.36.58:299][  0]LogIoStore: Display: Processing shader libraries, compressing with Oodle Mermaid, level 4 (Normal)
+[2027.01.01-10.36.58:302][  0]LogIoStore: Display: Shader library chunk override is disabled
+[2027.01.01-10.36.58:312][  0]LogShaderLibrary: Display: Created IoStoreShaderArchive header: shaders grouped in 148 groups (68 of them didn't need new indices), average uncompressed size 145889 bytes, min 493 bytes, max 1002087 bytes (r.ShaderCodeLibrary.MaxShaderGroupSize=1048576)
+[2027.01.01-10.36.58:507][  0]LogIoStore: Display: Global-SF_VULKAN_ES31_ANDROID(VULKAN_ES3_1_ANDROID): Recompressed 1498 shaders as 148 groups. Library size changed from 5679 KB (3.71 : 1 ratio) to 3680 KB (5.73 : 1 ratio), 64.81% of previous.
+[2027.01.01-10.36.58:507][  0]LogIoStore: Display: Save IoStoreShaderCodeArchive 'Global-SF_VULKAN_ES31_ANDROID-VULKAN_ES3_1_ANDROID' with ChunkId '646fdc45f8f6945c00000008' into container 'CigKofteciSimulator-Android_ASTC' for target file '/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Android_ASTC/CigKofteciSimulator/Content/ShaderArchive-Global-SF_VULKAN_ES31_ANDROID-VULKAN_ES3_1_ANDROID.ushaderbytecode'
+[2027.01.01-10.36.58:512][  0]LogShaderLibrary: Display: Created IoStoreShaderArchive header: shaders grouped in 87 groups (45 of them didn't need new indices), average uncompressed size 38975 bytes, min 585 bytes, max 920585 bytes (r.ShaderCodeLibrary.MaxShaderGroupSize=1048576)
+[2027.01.01-10.36.58:540][  0]LogIoStore: Display: CigKofteciSimulator-SF_VULKAN_ES31_ANDROID(VULKAN_ES3_1_ANDROID): Recompressed 293 shaders as 87 groups. Library size changed from 1012 KB (3.27 : 1 ratio) to 733 KB (4.52 : 1 ratio), 72.40% of previous.
+[2027.01.01-10.36.58:540][  0]LogIoStore: Display: Save IoStoreShaderCodeArchive 'CigKofteciSimulator-SF_VULKAN_ES31_ANDROID-VULKAN_ES3_1_ANDROID' with ChunkId '04a49507efaf4fec00000008' into container 'CigKofteciSimulator-Android_ASTC' for target file '/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Android_ASTC/CigKofteciSimulator/Content/ShaderArchive-CigKofteciSimulator-SF_VULKAN_ES31_ANDROID-VULKAN_ES3_1_ANDROID.ushaderbytecode'
+[2027.01.01-10.36.58:549][  0]LogShaderLibrary: Display: Created IoStoreShaderArchive header: shaders grouped in 144 groups (71 of them didn't need new indices), average uncompressed size 135561 bytes, min 232 bytes, max 1032025 bytes (r.ShaderCodeLibrary.MaxShaderGroupSize=1048576)
+[2027.01.01-10.36.58:636][  0]LogIoStore: Display: Global-GLSL_ES3_1_ANDROID(OPENGL_ES3_1_ANDROID): Recompressed 1462 shaders as 144 groups. Library size changed from 4463 KB (4.27 : 1 ratio) to 1695 KB (11.24 : 1 ratio), 37.99% of previous.
+[2027.01.01-10.36.58:636][  0]LogIoStore: Display: Save IoStoreShaderCodeArchive 'Global-GLSL_ES3_1_ANDROID-OPENGL_ES3_1_ANDROID' with ChunkId '0a6755d1ee6c5c4800000008' into container 'CigKofteciSimulator-Android_ASTC' for target file '/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Android_ASTC/CigKofteciSimulator/Content/ShaderArchive-Global-GLSL_ES3_1_ANDROID-OPENGL_ES3_1_ANDROID.ushaderbytecode'
+[2027.01.01-10.36.58:638][  0]LogShaderLibrary: Display: Created IoStoreShaderArchive header: shaders grouped in 83 groups (42 of them didn't need new indices), average uncompressed size 28453 bytes, min 650 bytes, max 660874 bytes (r.ShaderCodeLibrary.MaxShaderGroupSize=1048576)
+[2027.01.01-10.36.58:651][  0]LogIoStore: Display: CigKofteciSimulator-GLSL_ES3_1_ANDROID(OPENGL_ES3_1_ANDROID): Recompressed 278 shaders as 83 groups. Library size changed from 770 KB (2.99 : 1 ratio) to 377 KB (6.11 : 1 ratio), 48.99% of previous.
+[2027.01.01-10.36.58:651][  0]LogIoStore: Display: Save IoStoreShaderCodeArchive 'CigKofteciSimulator-GLSL_ES3_1_ANDROID-OPENGL_ES3_1_ANDROID' with ChunkId '336f45221634435100000008' into container 'CigKofteciSimulator-Android_ASTC' for target file '/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/Cooked/Android_ASTC/CigKofteciSimulator/Content/ShaderArchive-CigKofteciSimulator-GLSL_ES3_1_ANDROID-OPENGL_ES3_1_ANDROID.ushaderbytecode'
+[2027.01.01-10.36.58:653][  0]LogIoStore: Display: Shaders processed in 0.35 seconds
+[2027.01.01-10.36.58:653][  0]LogIoStore: Display: Initialized WriteRequestManager with MaxConcurrentSourceReads=4 (4 cores), MaxSourceBufferMemory=3072MiB
+[2027.01.01-10.36.58:657][  0]LogIoStore: Display: Processing redirects...
+[2027.01.01-10.36.58:657][  0]LogIoStore: Display: Creating disk layout...
+[2027.01.01-10.36.58:659][  0]LogIoStore: Display: Ordered 1428 packages using fallback bundle order
+[2027.01.01-10.36.58:829][  0]LogIoStore: Display: Disabled WriteRequestManager memory throttling, MaxConcurrentSourceReads=4 (4 cores)
+[2027.01.01-10.36.58:829][  0]LogIoStore: Display: Writing container(s)...
+[2027.01.01-10.37.00:831][  0]LogIoStore: Display: Writing chunks 1507/3073... [1108 compressed] [2783 compression tasks] [Scheduled: 381 MiB] [Physical: 1046 MiB, Virtual: 5830 MiB]
+[2027.01.01-10.37.02:587][  0]LogIoStore: Display: Writing and compressing took 3.76 seconds, writes to disk took 0.23 seconds for 270,954,208 bytes @ 1,184,219,716 bytes per second.
+[2027.01.01-10.37.02:587][  0]LogIoStore: Display: global: Found perfect hashmap for 1 items.
+[2027.01.01-10.37.02:588][  0]LogIoStore: Display: CigKofteciSimulator-Android_ASTC: Found perfect hashmap for 3072 items.
+[2027.01.01-10.37.02:594][  0]LogIoStore: Display: Finalize took 0.0 seconds for 2 writers to write 420,865 bytes, 59,871,197 bytes per second
+[2027.01.01-10.37.02:594][  0]LogIoStore: Display: Writing tocs... [Physical: 1076 MiB, Virtual: 5721 MiB]
+[2027.01.01-10.37.02:594][  0]LogIoStore: Display: 1,122 / 3,073 hashes were loaded from the hash database, by type:
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:     BulkData                   1,122
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display: 2,550 / 3,073 chunks attempted to compress, by type:
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:     ExportBundleData           1,428 / 1,428
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:     BulkData                   1,122 / 1,122
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:     MemoryMappedBulkData       0 / 55
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:     ScriptObjects              0 / 1
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:     ContainerHeader            0 / 1
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:     ShaderCodeLibrary          0 / 4
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:     ShaderCode                 0 / 462
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display: Source bytes read:
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:     Zen:                                  0
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:     Loose File:               1,126,948,367
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:         ExportBundleData        827,242,596 bytes over 2,856 reads
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:         BulkData                297,920,915 bytes over 1,122 reads
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:         MemoryMappedBulkData      1,784,856 bytes over 110 reads
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:     Memory:                      13,492,828
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:         ShaderCodeLibrary           207,400 bytes over 8 reads
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:         ShaderCode               13,285,428 bytes over 924 reads
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display: Calculating stats...
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display: Container Summary
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display: ==================
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:                                Container      Flags      Chunk(s) #       TOC (KiB)       Raw Size (MiB)           Size (MiB)
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display: -----------------------------------------------------------------------------------------------------------------------------
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:                                   global  -/-/-/-/-               1            0.48                 1.55                 1.55 -
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:         CigKofteciSimulator-Android_ASTC  C/-/-/I/-            3072          410.52               687.21               256.85 (62.62% Oodle)
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display: -----------------------------------------------------------------------------------------------------------------------------
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:                                    Total                       3073          411.00               688.76               258.40
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display: ** Flags: (C)ompressed / (E)ncrypted / (S)igned) / (I)ndexed) / (O)nDemand **
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display: Compression block padding:     0.00 MiB
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display: Container Directory Index
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display: ==========================
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:                                Container      Size (KiB)
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display: --------------------------------------------------------
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:                                   global            0.00
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:         CigKofteciSimulator-Android_ASTC          108.96
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display: Container Patch Report
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display: ========================
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:                                Container          Total #       Modified #          Added #   Modified (MiB)      Added (MiB)
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display: -----------------------------------------------------------------------------------------------------------------------------
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:                                   global                1                0                0             0.00             0.00
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:         CigKofteciSimulator-Android_ASTC             3072                0             3072             0.00           256.85
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display: -----------------------------------------------------------------------------------------------------------------------------
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display: PackageStore
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display: =============
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:                                Container      Size (KiB)      Packages #     Localized #
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display: ----------------------------------------------------------------------------------------
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:         CigKofteciSimulator-Android_ASTC              49            1428               0
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display: ----------------------------------------------------------------------------------------
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:                                    Total              49            1428               0
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display: Input:      1428 Packages
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display: Input:    394.46 MiB UExp
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display: Input:      2.35 MiB UAsset
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display: Input:    284.97 MiB UBulk
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display: Input:      5.25 MiB for 292 Global shaders
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display: Input:    191.61 KiB for 68 Shared shaders
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display: Input:      6.47 KiB for 6 Unique shaders
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display: Input:    912.20 KiB for 96 Inline shaders
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display:
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display: Output:    10764 Name map entries
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display: Output:     3289 Imported package entries
+[2027.01.01-10.37.02:595][  0]LogIoStore: Display: Output:      518 Packages without imports
+[2027.01.01-10.37.02:596][  0]LogIoStore: Display: Output:        0 Public runtime script objects
+[2027.01.01-10.37.02:596][  0]LogIoStore: Display: Output:     1.28 MiB HeaderData
+[2027.01.01-10.37.02:596][  0]LogIoStore: Display: Output:     1.55 MiB InitialLoadData
+[2027.01.01-10.37.02:596][  0]LogIoStore: Display:
+[2027.01.01-10.37.02:596][  0]LogIoStore: Display: Success
+[2027.01.01-10.37.02:604][  0]LogPakFile: Display: UnrealPak executed in 4.537439 seconds
+[2027.01.01-10.37.02:605][  0]LogCore: Engine exit requested (reason: UnrealPak Exiting)
+[2027.01.01-10.37.02:605][  0]LogExit: Preparing to exit.
+[2027.01.01-10.37.02:606][  0]LogExit: Object subsystem successfully closed.
+[2027.01.01-10.37.02:607][  0]LogPakFile: Destroying PakPlatformFile
+[2027.01.01-10.37.02:608][  0]LogExit: Exiting.
+Took 4.86s to run UnrealPak, ExitCode=0
+DumpManifest: /home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/FinalCopyAndroid_UFSFiles.txt, NumItems: 5815
+DumpManifest: /home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/FinalCopyAndroid_NonUFSFiles.txt, NumItems: 4
+DumpManifest: /home/runner/Library/Logs/Unreal Engine/LocalBuildLogs/FinalCopyAndroid_NonUFSFilesDebug.txt, NumItems: 2
+Copying NonUFSFiles to staging directory: /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/StagedBuilds/Android_ASTC
+Stage command time: 6.04 s
+********** STAGE COMMAND COMPLETED **********
+********** PACKAGE COMMAND STARTED **********
+GetDeploymentArchitectures: not UnrealGame
+BaseApkName = /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Binaries/Android/CigKofteciSimulator-Android-Shipping.apk
+Creating /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/StagedBuilds/Android_ASTC.obb from /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/StagedBuilds/Android_ASTC
+[1/7] Adding Engine/Content/Renderer/TessellationTable.bin to OBB
+[2/7] Adding Engine/Config/StagedBuild_CigKofteciSimulator.ini to OBB
+[3/7] Adding CigKofteciSimulator/Content/Paks/CigKofteciSimulator-Android_ASTC.utoc to OBB
+[4/7] Adding CigKofteciSimulator/Content/Paks/global.ucas to OBB
+[5/7] Adding CigKofteciSimulator/Content/Paks/CigKofteciSimulator-Android_ASTC.ucas to OBB
+[6/7] Adding CigKofteciSimulator/Content/Paks/global.utoc to OBB
+[7/7] Adding CigKofteciSimulator/Content/Paks/CigKofteciSimulator-Android_ASTC.pak to OBB
+AndroidPlugin: Plugins/Runtime/AndroidPermission/Source/AndroidPermission/AndroidPermission_APL.xml
+AndroidPlugin: Source/Runtime/Core/Core_APL.xml
+AndroidPlugin: Source/ThirdParty/vkquality/VKQuality_UPL.xml
+UPL: Engine/Plugins/Runtime/AndroidPermission/Source/AndroidPermission/AndroidPermission_APL.xml
+UPL: Engine/Source/Runtime/Core/Core_APL.xml
+UPL: Engine/Source/ThirdParty/vkquality/VKQuality_UPL.xml
+Target SDK Version 35
+Android (12470979, +pgo, +bolt, +lto, +mlgo, based on r522817c) clang version 18.0.3 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin
+Using package name: 'com.dragony1905.cigkofteci'
+GotStoreVersion found v3. (bUseChangeListAsStoreVersion=False IsBuildMachine=False EngineChangeList=0)
+Writing packageInfo pkgName:com.dragony1905.cigkofteci storeVersion:3 versionDisplayName:0.1.2 to /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Binaries/Android/packageInfo.txt
+
+====01/01/2027 10:37:03====PREPARING TO MAKE APK=================================================================
+bBuildForES31: true
+bSupportsVulkan: true
+Requires at least SDK API level 36, currently set to 'android-35'
+Gradle will attempt to download SDK API level 36
+Building Java with SDK API level 'android-36'
+Building with Build Tools version '37.0.0'
+On build machine.
+
+==== Writing to OBB data file /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Build/Android/src/com/dragony1905/cigkofteci/OBBData.java ====
+
+==== OBB data file up to date so not writing. ====
+
+==== Writing to shim file /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Build/Android/src/com/epicgames/unreal/DownloadShim.java ====
+
+==== Shim data file up to date so not writing. ====
+
+==== Writing to template target file /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Build/Android/src/com/dragony1905/cigkofteci/DownloaderActivity.java ====
+
+==== Template target file up to date so not writing. ====
+
+==== Writing to template target file /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Build/Android/src/com/dragony1905/cigkofteci/AlarmReceiver.java ====
+
+==== Template target file up to date so not writing. ====
+
+==== Writing to template target file /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Build/Android/src/com/dragony1905/cigkofteci/OBBDownloaderService.java ====
+
+==== Template target file up to date so not writing. ====
+Cleaning up files based on template dir /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Build/Android/src/com/dragony1905/cigkofteci
+bDontBundleLibrariesInAPK is set to false, due to a shipping build.
+Previous .apk file(s) were made with different build settings, forcing repackage.
+UPL Init: arm64-v8a
+Android Permission Plugin Init
+Core UPL init
+VKQuality init
+Copying /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/StagedBuilds/Android_ASTC/UECommandLine.txt to /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Android/UECommandLine.txt
+
+====01/01/2027 10:37:03====PREPARING NATIVE CODE=====arm64============================================================
+bPackageDataInsideApk = True
+Obb location /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/StagedBuilds/Android_ASTC.obb
+Obb destination location /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Android/arm64/assets
+Obb file exists...
+Copying /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/StagedBuilds/Android_ASTC.obb to /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Android/arm64/assets/main.obb.png
+UnrealCommandLine.txt exists...
+Copying /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Saved/StagedBuilds/Android_ASTC/UECommandLine.txt to /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Android/arm64/assets/UECommandLine.txt
+Added repository: /usr/local/lib/android/sdk/extras/google/m2repository
+Added repository: /usr/local/lib/android/sdk/extras/android/m2repository
+AARImports: com.google.android.gms, play-services-auth, 20.7.0
+AARImports: com.google.android.gms, play-services-games-v2, 19.0.0
+Copying permission_library directory to staging before build
+
+Directory /ue/Engine/Source/ThirdParty/AndroidPermission/permission_library copied to /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Android/arm64/JavaLibs/permission_library (True)
+
+==== Writing to OBB data file /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Android/arm64/src/com/dragony1905/cigkofteci/OBBData.java ====
+
+==== OBB data file up to date so not writing. ====
+Compile SDK is 35+, adding Android Profiler access.
+File /ue/Engine/Source/Runtime/Core/Private/Android/Java/ProfilerAccessor.java copied to /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Android/arm64/src/com/epicgames/unreal/androidprofiling/ProfilerAccessor.java
+File /ue/Engine/Source/ThirdParty/vkquality/libs/arm64-v8a/libvkquality.so copied to /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Android/arm64/libs/arm64-v8a/libvkquality.so
+Copying libvkquality.so
+File /ue/Engine/Source/ThirdParty/vkquality/vkq_library/vkquality/src/main/assets/vkqualitydata.vkq copied to /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Android/arm64/assets/vkqualitydata.vkq
+Copying vkqualitydata.vkq
+
+====01/01/2027 10:37:03====PERFORMING FINAL APK PACKAGE OPERATION=====arm64===========================================
+Copying /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Android/arm64/AndroidManifest.xml to /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Android/arm64/gradle/app/src/main/AndroidManifest.xml
+Copied file /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Android/arm64/gradle/app/src/main/assets/main.obb.png.
+Copied file /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Android/arm64/gradle/app/src/main/assets/UECommandLine.txt.
+Fix gradlew permissions
+Making .apk with Gradle...
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:compileDebugAidl UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :downloader_library:preBuild UP-TO-DATE
+> Task :downloader_library:preDebugBuild UP-TO-DATE
+> Task :downloader_library:writeDebugAarMetadata UP-TO-DATE
+> Task :permission_library:preBuild UP-TO-DATE
+> Task :permission_library:preDebugBuild UP-TO-DATE
+> Task :permission_library:writeDebugAarMetadata UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :downloader_library:processDebugNavigationResources UP-TO-DATE
+> Task :permission_library:processDebugNavigationResources UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :downloader_library:generateDebugResValues UP-TO-DATE
+> Task :downloader_library:generateDebugResources UP-TO-DATE
+> Task :downloader_library:packageDebugResources UP-TO-DATE
+> Task :permission_library:generateDebugResValues UP-TO-DATE
+> Task :permission_library:generateDebugResources UP-TO-DATE
+> Task :permission_library:packageDebugResources UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :downloader_library:extractDeepLinksDebug UP-TO-DATE
+> Task :downloader_library:processDebugManifest UP-TO-DATE
+> Task :permission_library:extractDeepLinksDebug UP-TO-DATE
+> Task :permission_library:processDebugManifest UP-TO-DATE
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :downloader_library:compileDebugLibraryResources UP-TO-DATE
+> Task :downloader_library:parseDebugLocalResources UP-TO-DATE
+> Task :downloader_library:generateDebugRFile UP-TO-DATE
+> Task :permission_library:compileDebugLibraryResources UP-TO-DATE
+> Task :permission_library:parseDebugLocalResources UP-TO-DATE
+> Task :permission_library:generateDebugRFile UP-TO-DATE
+> Task :downloader_library:javaPreCompileDebug UP-TO-DATE
+> Task :downloader_library:compileDebugJavaWithJavac UP-TO-DATE
+> Task :downloader_library:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :permission_library:javaPreCompileDebug UP-TO-DATE
+> Task :permission_library:compileDebugJavaWithJavac UP-TO-DATE
+> Task :permission_library:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :app:mergeDebugShaders UP-TO-DATE
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :downloader_library:mergeDebugShaders UP-TO-DATE
+> Task :downloader_library:compileDebugShaders NO-SOURCE
+> Task :downloader_library:generateDebugAssets UP-TO-DATE
+> Task :downloader_library:mergeDebugAssets UP-TO-DATE
+> Task :permission_library:mergeDebugShaders UP-TO-DATE
+> Task :permission_library:compileDebugShaders NO-SOURCE
+> Task :app:processDebugManifestForPackage
+> Task :permission_library:generateDebugAssets UP-TO-DATE
+> Task :permission_library:mergeDebugAssets UP-TO-DATE
+> Task :app:processDebugResources
+> Task :app:mergeDebugAssets
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:l8DexDesugarLibDebug UP-TO-DATE
+> Task :permission_library:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :downloader_library:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :app:desugarDebugFileDependencies UP-TO-DATE
+> Task :app:dexBuilderDebug UP-TO-DATE
+> Task :app:mergeDebugGlobalSynthetics UP-TO-DATE
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :downloader_library:processDebugJavaRes NO-SOURCE
+> Task :permission_library:processDebugJavaRes NO-SOURCE
+> Task :app:mergeDebugJavaResource UP-TO-DATE
+> Task :app:checkDebugDuplicateClasses UP-TO-DATE
+> Task :app:mergeExtDexDebug UP-TO-DATE
+> Task :permission_library:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :downloader_library:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :app:mergeProjectDexDebug UP-TO-DATE
+> Task :app:mergeDebugJniLibFolders UP-TO-DATE
+> Task :app:mergeLibDexDebug UP-TO-DATE
+> Task :downloader_library:mergeDebugJniLibFolders UP-TO-DATE
+> Task :downloader_library:mergeDebugNativeLibs NO-SOURCE
+> Task :downloader_library:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :permission_library:mergeDebugJniLibFolders UP-TO-DATE
+> Task :permission_library:mergeDebugNativeLibs NO-SOURCE
+> Task :permission_library:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :app:compressDebugAssets
+> Task :app:mergeDebugNativeLibs UP-TO-DATE
+> Task :app:stripDebugDebugSymbols UP-TO-DATE
+> Task :app:ueCleanDebugAPK SKIPPED
+> Task :app:validateSigningDebug UP-TO-DATE
+> Task :app:writeDebugAppMetadata UP-TO-DATE
+> Task :app:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect UP-TO-DATE
+> Task :app:assembleDebug
+> Task :app:ueCompleteDebug
+
+[Incubating] Problems report is available at: file:///home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Android/arm64/gradle/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 21s
+79 actionable tasks: 8 executed, 71 up-to-date
+Writing symbols to /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Binaries/Android/CigKofteciSimulator_Symbols_v3/CigKofteciSimulatorarm64/libUnreal.so
+
+====01/01/2027 10:37:25====COMPLETED MAKE APK=======================================================================
+Using this aapt: /usr/local/lib/android/sdk/build-tools/37.0.0/aapt
+GetPackageInfo ReturnValue: com.dragony1905.cigkofteci
+Writing shell script for install with data in APK
+Writing shell script for uninstall with data in APK
+Writing shell script for symbolize with data in APK
+GetPackageInfo ReturnValue: 3
+Package command time: 21.98 s
+********** PACKAGE COMMAND COMPLETED **********
+********** ARCHIVE COMMAND STARTED **********
+Archiving to /tmp/cikti
+GetDeploymentArchitectures: not UnrealGame
+GetPackageInfo ReturnValue: com.dragony1905.cigkofteci
+GetPackageInfo ReturnValue: 3
+GetPackageInfo ReturnValue: com.dragony1905.cigkofteci
+GetPackageInfo ReturnValue: 3
+GetPackageInfo ReturnValue: 3
+Archive command time: 0.59 s
+********** ARCHIVE COMMAND COMPLETED **********
+BuildCookRun time: 55.90 s
+BUILD SUCCESSFUL
+AutomationTool executed for 0h 0m 57s
+AutomationTool exiting with ExitCode=0 (Success)

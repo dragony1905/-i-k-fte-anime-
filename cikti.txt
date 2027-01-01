@@ -1,0 +1,141 @@
+::group::Editör ve oyun modülleri
+10:34:39
+Total time in Unreal Build Accelerator local executor: 0.18 seconds
+Using Unreal Build Accelerator local executor to run 0 action(s)
+derlenen: 0 | bağlanan: 0
+Total time in Unreal Build Accelerator local executor: 0.18 seconds
+Output binary: /ue/Engine/Binaries/Linux/UnrealEditor
+
+Result: Succeeded
+Trace written to file /ue/Engine/Programs/UnrealBuildTool/Trace.uba with size 6.1kb
+yeniden derlenecek motor eylemi: 32
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PBDBendingConstraints.ispc.generated.dummy.h /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PBDBendingConstraints.ispc.
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PBDAxialSpringConstraints.ispc.generated.dummy.h /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PBDAxialSpringConstrain
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PBDCollisionSolver.ispc.generated.dummy.h /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PBDCollisionSolver.ispc.txt
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PBDEvolution.ispc.generated.dummy.h /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PBDEvolution.ispc.txt
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PBDCollisionConstraints.ispc.generated.dummy.h /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PBDCollisionConstraints.i
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PBDJointSolverGaussSeidel.ispc.generated.dummy.h /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PBDJointSolverGaussSeid
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PBDLongRangeConstraints.ispc.generated.dummy.h /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PBDLongRangeConstraints.i
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PBDMinEvolution.ispc.generated.dummy.h /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PBDMinEvolution.ispc.txt
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PBDPlanarConstraints.ispc.generated.dummy.h /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PBDPlanarConstraints.ispc.tx
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PBDSoftBodyCollisionConstraint_Complex.ispc.generated.dummy.h /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PBDSoftBod
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PBDSoftBodyCollisionConstraint_Simple.ispc.generated.dummy.h /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PBDSoftBody
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PBDSphericalConstraint.ispc.generated.dummy.h /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PBDSphericalConstraint.isp
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PBDSpringConstraints.ispc.generated.dummy.h /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PBDSpringConstraints.ispc.tx
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PerParticleDampVelocity.ispc.generated.dummy.h /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PerParticleDampVelocity.i
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PerParticlePBDCollisionConstraint.ispc.generated.dummy.h /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PerParticlePBDC
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PerParticlePBDCollisionConstraintISPCDataVerification.ispc.generated.dummy.h /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/C
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/SoftsMultiResConstraints.ispc.generated.dummy.h /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/SoftsMultiResConstraints
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/TriangleMesh.ispc.generated.dummy.h /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/TriangleMesh.ispc.txt
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/VelocityField.ispc.generated.dummy.h /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/VelocityField.ispc.txt
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/XPBDAnisotropicBendingConstraints.ispc.generated.dummy.h /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/XPBDAnisotropic
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/XPBDAnisotropicSpringConstraints.ispc.generated.dummy.h /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/XPBDAnisotropicS
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/XPBDBendingConstraints.ispc.generated.dummy.h /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/XPBDBendingConstraints.isp
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/XPBDEmbeddedSpringConstraints.ispc.generated.dummy.h /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/XPBDEmbeddedSpringC
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/XPBDSpringConstraints.ispc.generated.dummy.h /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/XPBDSpringConstraints.ispc.
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/XPBDStretchBiasElementConstraints.ispc.generated.dummy.h /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/XPBDStretchBias
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PBDKinematicTriangleMeshCollisions.ispc.generated.dummy.h /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Chaos/PBDKinematicTr
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Engine/SharedPCH.Engine.Project.ValApi.ValExpApi.Cpp20.h.d /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Engine/SharedPCH.Engine.P
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/ChaosCore/AABB.ispc.generated.dummy.h /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/ChaosCore/AABB.ispc.txt
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/GeometryCollectionEngine/GeometryCollectionSceneProxy.ispc.generated.dummy.h /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Geometr
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/GeometryCollectionEngine/GeometryCollectionComponent.ispc.generated.dummy.h /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Geometry
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/SignalProcessing/ConvertDeinterleave.ispc.generated.dummy.h /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/SignalProcessing/Convert
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/SignalProcessing/FloatArrayMath.ispc.generated.dummy.h /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/SignalProcessing/FloatArrayMa
+::endgroup::
+motor .so sayısı: 662
+-rwxr-xr-x 1 runner runner 948096 Dec 27 07:53 /ue/Engine/Binaries/Linux/UnrealEditor
+-rwxr-xr-x 1 runner runner 948096 Dec 27 07:53 /ue/Engine/Binaries/Linux/UnrealEditor-Cmd
+-rw-r--r-- 1 runner runner     11 Dec 27 07:53 /ue/Engine/Binaries/Linux/UnrealEditor-Cmd.debug
+-rw-r--r-- 1 runner runner 193504 Dec 27 07:53 /ue/Engine/Binaries/Linux/UnrealEditor-Cmd.sym
+-rw-r--r-- 1 runner runner     11 Dec 27 07:53 /ue/Engine/Binaries/Linux/UnrealEditor.debug
+-rw-r--r-- 1 runner runner  27284 Dec 27 07:54 /ue/Engine/Binaries/Linux/UnrealEditor.modules
+-rw-r--r-- 1 runner runner 193504 Dec 27 07:53 /ue/Engine/Binaries/Linux/UnrealEditor.sym
+-rw-r--r-- 1 runner runner 436585 Dec 27 07:54 /ue/Engine/Binaries/Linux/UnrealEditor.uclasses
+-rw-r--r-- 1 runner runner    230 Dec 27 07:54 /ue/Engine/Binaries/Linux/UnrealEditor.version
+/dev/root       145G   92G   53G  64% /
+::group::Parçalar
+10:35:00
+467
+::endgroup::
+::group::Parçalarda kalmamış motor modülleri
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/AndroidDPS/Module.AndroidDPS.cpp.d /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/AndroidDP
+/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/AndroidDPSRT/Module.AndroidDPSRT.cpp.d /home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/Andro
+tamamlanacak: AndroidDeviceProfileSelector+AndroidDeviceProfileSelectorRuntime
+::endgroup::
+::group::Android Shipping bağlama
+10:35:45
+
+real	0m37.604s
+user	1m1.465s
+sys	0m8.878s
+Link: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --gcc-toolchain="/usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64" --sysroot="/usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot" -static-libstdc++ -no-canonical-prefixes -shared -Wl,-Bsymbolic -Wl,--no-undefined -Wl,--gc-sections -Wl,--strip-debug --target=aarch64-none-linux-android26 -DANDROID=1 -march=armv8-a-Wl,--icf=all -Wl,-O3 -Wl,-no-pie -fuse-ld=lld -Wl,-soname,libUnreal.so -Wl,--version-script="/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/ExportSymbols.ldscript" -Wl,--build-id=sha1 -Wl,--pack-dyn-relocs=android+relr,--use-android-relr-tags -Wl,--hash-style=gnu -z max-page-size=16384 -fdiagnostics-absolute-paths -fdiagnostics-color -o "/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Binaries/Android/CigKofteciSimulator-Android-Shipping-arm64.so" @"/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Intermediate/Build/Android/a/CigKofteciSimulator/Shipping/CigKofteciSimulator-Android-Shipping-arm64.so.rsp"
+Total time in Unreal Build Accelerator local executor: 3.55 seconds
+derlenen: 0 | bağlanan: 0
+================================================================================================================================
+
+Result: Succeeded
+Trace written to file /ue/Engine/Programs/UnrealBuildTool/Trace.uba with size 8.4kb
+total 489912
+drwxr-xr-x 4 runner runner      4096 Jan  1 10:36 .
+drwxr-xr-x 4 runner runner      4096 Jan  1 10:09 ..
+-rw-r--r-- 1 runner runner 334514189 Jan  1 10:36 CigKofteciSimulator-Android-Shipping-arm64.apk
+-rwxr-xr-x 1 runner runner 167034128 Jan  1 10:36 CigKofteciSimulator-Android-Shipping-arm64.so
+-rw-r--r-- 1 runner runner     83622 Jan  1 10:36 CigKofteciSimulator-Android-Shipping.target
+drwxr-xr-x 3 runner runner      4096 Jan  1 10:13 CigKofteciSimulator_Symbols_v2
+drwxr-xr-x 3 runner runner      4096 Jan  1 10:36 CigKofteciSimulator_Symbols_v3
+-rwxr-xr-x 1 runner runner      2155 Jan  1 10:17 Install_CigKofteciSimulator-Android-Shipping-arm64.sh
+-rwxr-xr-x 1 runner runner       357 Jan  1 10:17 SymbolizeCrashDump_CigKofteciSimulator-Android-Shipping-arm64.sh
+::endgroup::
+::group::Pişir ve paketle
+10:36:22
+Mem:           15983        1591        1093          40       13683       14391
+10:37:25
+      1 LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Wasm'
+      1 LogEditorDomain: Display: Failed to connect to ZenServer; EditorDomain oplog is unavailable.
+      1 LogCook: Display: Packages Cooked: 1433, Packages Incrementally Skipped: 0, Packages Skipped by Platform: 1, Total Packages: 1434
+      1 LogCook: Display: Cooked packages 610 Packages Remain 824 Total 1434
+      1 LogCook: Display: Cooked packages 361 Packages Remain 1073 Total 1434
+      1 LogCook: Display: Cooked packages 180 Packages Remain 1254 Total 1434
+      1 LogCook: Display: Cooked packages 1434 Packages Remain 0 Total 1434
+      1 LogCook: Display: Cooked packages 1072 Packages Remain 362 Total 1434
+      1 LogCook: Display: Cooked packages 0 Packages Remain 190 Total 190
+      1 Failed to stage 'Engine' localization target as the directory does not exist! Full path: /ue/Engine/Content/Localization/Engine
+      1 Failed to find game directory: /ue/CigKofteciSimulator/Binaries
+      1 BUILD SUCCESSFUL in 21s
+      1 BUILD SUCCESSFUL
+      1 AutomationTool exiting with ExitCode=0 (Success)
+::endgroup::
+/tmp/cikti
+/tmp/cikti/Android_ASTC
+/tmp/cikti/Android_ASTC/CigKofteciSimulator_Symbols_v3
+/tmp/cikti/Android_ASTC/CigKofteciSimulator_Symbols_v3/CigKofteciSimulatorarm64
+/tmp/cikti/Android_ASTC/CigKofteciSimulator_Symbols_v3/CigKofteciSimulatorarm64/libUnreal.so
+/tmp/cikti/Android_ASTC/Uninstall_CigKofteciSimulator-Android-Shipping-arm64.sh
+/tmp/cikti/Android_ASTC/SymbolizeCrashDump_CigKofteciSimulator-Android-Shipping-arm64.sh
+/tmp/cikti/Android_ASTC/CigKofteciSimulator-Android-Shipping-arm64.apk
+/tmp/cikti/Android_ASTC/Install_CigKofteciSimulator-Android-Shipping-arm64.sh
+479M	/tmp/cikti
+/dev/root       145G   93G   53G  64% /
+paket rc=0
+-rw-r--r-- 1 runner runner 334515995 Jan  1 10:37 /tmp/cikti/Android_ASTC/CigKofteciSimulator-Android-Shipping-arm64.apk
+package: name='com.dragony1905.cigkofteci' versionCode='3' versionName='0.1.2' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+sdkVersion:'28'
+targetSdkVersion:'35'
+application-label:'Çiğ Köfteci'
+launchable-activity: name='com.epicgames.unreal.SplashActivity'  label='Çiğ Köfteci' icon=''
+  uses-gl-es: '0x30002'
+native-code: 'arm64-v8a'
+393303137                     577 files
+280638036  1981-01-01 01:01   assets/main.obb.png
+ 98306024  1981-01-01 01:01   lib/arm64-v8a/libUnreal.so
+  9670588  1981-01-01 01:01   classes.dex
+   879810  1981-01-01 01:01   res/drawable/splashscreen_landscape.png
+   542640  1981-01-01 01:01   lib/arm64-v8a/libswappy.so
+   432908  1981-01-01 01:01   resources.arsc
+   409824  1981-01-01 01:01   lib/arm64-v8a/libvkquality.so
+   334796  1981-01-01 01:01   classes14.dex
+   288336  1981-01-01 01:01   lib/arm64-v8a/libpsoservice.so
+   249399  1981-01-01 01:01   res/drawable-xxxhdpi-v4/ic_launcher_background.png
+   203200  1981-01-01 01:01   classes4.dex
+APK yayında: d074cc0 334515995 bayt 0313a5f9a6c05eb8
+https://github.com/dragony1905/-i-k-fte-anime-/actions/runs/53126697002
