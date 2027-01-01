@@ -46,6 +46,7 @@
 #include "Engine/StaticMesh.h"
 #include "Engine/TextureRenderTarget2D.h"
 #include "Engine/World.h"
+#include "GameFramework/WorldSettings.h"
 #include "EngineUtils.h"
 #include "HAL/FileManager.h"
 #include "HAL/PlatformMisc.h"
@@ -1203,8 +1204,8 @@ bool AKofteSmoke::RunCity()
 	{
 		// Kare süresi çok oynak olan makinede gösterge yeşili atlıyordu: bu bölümde her kare sabit 0,05 sn, yeşile yaklaşınca 0,01 sn sayılır
 		const bool bFine = Yard && Yard->Aiming() && FMath::Abs(Yard->Power() - 0.75f) < 0.10f;
-		FApp::SetFixedDeltaTime(bFine ? 0.01 : 0.05);
-		FApp::SetUseFixedTimeStep(true);
+		// (FApp'in sabit adımı aktör içinden verilince işlemiyordu; dünyanın kendi alt ve üst sınırı kullanılır)
+		if (AWorldSettings* Pace = GetWorld()->GetWorldSettings()) Pace->MinUndilatedFrameTime = Pace->MaxUndilatedFrameTime = bFine ? 0.01f : 0.05f;
 		if (CityAge < 12) { Put({182.0f, 15.5f}, 90.0f); RideSeen = TEXT(""); bRideShot = false; RideOff = HeldMinute = RideTop = 0.0f; return true; }
 		if (CityAge == 12) { if (!TapFor(Offered(EKofteUse::TakeBall))) RideSeen = TEXT("TOP ONERILMEDI; "); return true; }
 		if (CityAge < 18) return true;
@@ -1219,7 +1220,7 @@ bool AKofteSmoke::RunCity()
 			return true;
 		}
 		PC->SetViewTarget(Hero);
-		FApp::SetUseFixedTimeStep(false);
+		if (AWorldSettings* Pace = GetWorld()->GetWorldSettings()) { const AWorldSettings* First = GetDefault<AWorldSettings>(); Pace->MinUndilatedFrameTime = First->MinUndilatedFrameTime; Pace->MaxUndilatedFrameTime = First->MaxUndilatedFrameTime; }
 		Check(TEXT("basket_atilir"), Yard && Yard->Score() >= 2, RideSeen + FString::Printf(TEXT("%.0f atista %d sayi, %.0f sn; %d kare, %.0f kare nisan, en cok guc %.2f, top %s"), static_cast<double>(RideOff), Yard ? Yard->Score() : 0, Age, CityAge, static_cast<double>(HeldMinute), static_cast<double>(RideTop), Yard && Yard->HasBall() ? TEXT("elde") : TEXT("yerde")));
 		if (Yard && Yard->HasBall()) Yard->DropBall();
 		Go();
