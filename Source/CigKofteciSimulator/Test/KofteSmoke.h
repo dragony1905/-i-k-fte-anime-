@@ -53,6 +53,7 @@ private:
 	bool RunCity();                     // meydan: kurulma, kaldırılma, gezilebilirlik, simitçi, şadırvan; sürüyorsa true
 	FString RideSeen;                   // salıncak ve kaydırak
 	float RideTop = 0.0f;
+	int32 TalkSlips = 0; // tuşun yoldan geçen komşuya gittiği kez
 	double RideOff = 0.0;
 	bool bRideShot = false;
 	int32 City = 0, CityAge = 0;

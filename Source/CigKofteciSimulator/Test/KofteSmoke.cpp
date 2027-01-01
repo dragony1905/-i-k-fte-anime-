@@ -1065,6 +1065,13 @@ bool AKofteSmoke::RunCity()
 	auto Offered = [&](EKofteUse Use) { return PC->Interaction()->Targets().IndexOfByPredicate([Use](const FKofteTarget& T) { return T.Use == Use; }); };
 	auto TapFor = [&](int32 I) { if (I >= 0 && I < 2) Tap(I == 0 ? EKeys::E : EKeys::R); return I >= 0 && I < 2; };
 	AKoftePlayground* Yard = AKoftePlayground::Get(this);
+	// Basılan tuş o an yanından geçen komşuyu konuşturabilir; konuşma açık kalınca sonraki bölümler de düşüyordu: kapatılır, iş baştan denenir
+	if (PC->Mode() == EKofteMode::Talk)
+	{
+		PC->Back();
+		if (CityAge < 30 && ++TalkSlips <= 8) CityAge = City == 20 ? 1 : 0; // ev yalnız bir kez satın alınır
+		UE_LOG(LogKofte, Display, TEXT("bolum %d: tus komsuya gitti (%d)"), City, TalkSlips);
+	}
 	if (++CityAge == 1) CityBegan = Now;
 	const double Age = Now - CityBegan;
 	if (City == 0) // uzaklaşınca kalkar
