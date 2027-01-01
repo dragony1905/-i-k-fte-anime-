@@ -1,0 +1,217 @@
+::group::Bağlanmış motor önbellekten açılıyor
+02:56:56
+-rw-r--r-- 1 runner runner 1027160782 Jan  1 00:57 /tmp/birlesik.tar.zst
+::endgroup::
+::group::ShaderCompileWorker
+02:57:25
+
+real	0m27.309s
+user	0m17.466s
+sys	0m4.738s
+derlenen: 0 | bağlanan: 0
+
+Result: Succeeded
+Trace written to file /ue/Engine/Programs/UnrealBuildTool/Trace.uba with size 6.5kb
+::endgroup::
+::group::UnrealPak
+02:57:53
+
+real	0m20.802s
+user	0m11.335s
+sys	0m3.798s
+derlenen: 0 | bağlanan: 0
+
+Result: Succeeded
+Trace written to file /ue/Engine/Programs/UnrealBuildTool/Trace.uba with size 6.0kb
+::endgroup::
+::group::Parçalarda kalmamış motor modülleri
+02:58:13
+yeniden derlenecek motor eylemi: 1
+Linux/x64/UnrealEditor/Development/UnrealEd/SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.h.gch
+::endgroup::
+::group::Editör ve oyun modülleri
+02:58:34
+Total time in Unreal Build Accelerator local executor: 63.72 seconds
+Using Unreal Build Accelerator local executor to run 39 action(s)
+derlenen: 33 | bağlanan: 3
+Total time in Unreal Build Accelerator local executor: 63.72 seconds
+Output binary: /ue/Engine/Binaries/Linux/UnrealEditor
+
+Result: Succeeded
+Trace written to file /ue/Engine/Programs/UnrealBuildTool/Trace.uba with size 17.2kb
+yeniden derlenecek motor eylemi: 1
+Linux/x64/UnrealEditor/Development/UnrealEd/SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.h.gch
+::endgroup::
+motor .so sayısı: 662
+-rwxr-xr-x 1 runner runner 948096 Dec 27 07:53 /ue/Engine/Binaries/Linux/UnrealEditor
+-rwxr-xr-x 1 runner runner 948096 Dec 27 07:53 /ue/Engine/Binaries/Linux/UnrealEditor-Cmd
+-rw-r--r-- 1 runner runner     11 Dec 27 07:53 /ue/Engine/Binaries/Linux/UnrealEditor-Cmd.debug
+-rw-r--r-- 1 runner runner 193504 Dec 27 07:53 /ue/Engine/Binaries/Linux/UnrealEditor-Cmd.sym
+-rw-r--r-- 1 runner runner     11 Dec 27 07:53 /ue/Engine/Binaries/Linux/UnrealEditor.debug
+-rw-r--r-- 1 runner runner  27284 Dec 27 07:54 /ue/Engine/Binaries/Linux/UnrealEditor.modules
+-rw-r--r-- 1 runner runner 193504 Dec 27 07:53 /ue/Engine/Binaries/Linux/UnrealEditor.sym
+-rw-r--r-- 1 runner runner 436585 Dec 27 07:54 /ue/Engine/Binaries/Linux/UnrealEditor.uclasses
+-rw-r--r-- 1 runner runner    230 Dec 27 07:54 /ue/Engine/Binaries/Linux/UnrealEditor.version
+/dev/root       145G   63G   82G  44% /
+02:59:49
+03:34:22
+çıkış kodu: 0
+LogKofteImport: Display: Dokular: 388 dosya
+LogKofteImport: Display: Modeller: 422 dosya, 1048117 üçgen, malzeme bölümü 2318 -> 982
+LogKofteImport: Display: Bölge parçaları: 947 eşya -> 398 model, 1594657 üçgen
+LogKofteImport: Display: Karakterler: 11 kişi + oyuncu + kedi, 55 animasyon
+LogKofteImport: Display: Sesler: 97
+LogKofteImport: Display: Blueprint: 7 sınıf
+LogKofteImport: Display: Harita: /Game/Kofte/Maps/Mahalle
+LogKofteImport: Display: Kökler: 1075 varlık pakete girer; adıyla istenmeyen 419 varlık yalnızca bir başkası kullanıyorsa girer: S_BottleClink S_CrossingBell S_Eat2 S_KnifeChop1 S_KnifeChop2 S_KnifeChop3 S_VendingBuy M_Asphalt M_Bark M_Birlesik M_Birlesik_Iki M_CarPaint M_Cat_Fur M_Ceramic M_Chrome M_Concrete M_Copper M_Cust_Athlete_Body M_Cust_Athlete_Face M_Cust_Athlete_Hair M_Cust_Grandma_Body M_Cust_Grandma_Face M_Cust_Grandma_Hair M_Cust_Grandpa_Body M_Cust_Grandpa_Face M_Cust_Grandpa_Hair M_Cust_Mother_Body M_Cust_Mother_Face M_Cust_Mother_Hair M_Cust_Musician_Body M_Cust_Musician_Face M_Cust_Musician_Hair M_Cust_OfficeMan_Body M_Cust_OfficeMan_Face M_Cust_OfficeMan_Hair M_Cust_OfficeWoman_Body M_Cust_OfficeWoman_Face M_Cust_OfficeWoman_Hair M_Cust_Rider_Body M_Cust_Rider_Face M_Cust_Rider_Hair M_Cust_StudentBoy_Body M_Cust_StudentBoy_Face M_Cust_StudentBoy_Hair M_Cust_StudentGirl_Body M_Cust_StudentGirl_Face M_Cust_StudentGirl_Hair M_Cust_TouristTR_Body M_Cust_TouristTR_Face M_Cust_TouristTR_Hair M_Emissive M_Fabric M_FacadeTile M_Food M_FoodWet M_Gold M_Grass M_Gravel M_Hedge M_Kilim M_LeavesGreen M_LeavesSakura M_LemonSkin M_Lettuce M_MetalBrushed M_MetalCorrugated M_MetalPainted M_Paper M_PaperGlow M_Parsley M_Pickle M_Plaster M_Plastic M_Player_Body M_Player_Face M_Player_Hair M_Player_Outfit M_RoadPaint M_RoofTile M_Sidewalk M_Siding M_SignsProps M_SignsPropsGlow M_SignsShop M_SignsShopCloth M_SignsShopGlow M_SignsStreet M_SignsStreetGlow M_Soil M_StonePaving M_Tea M_TileFloor M_TileIznik M_TileWhite M_Trim M_Water M_WindowGlow M_WoodCounter M_WoodDark M_WoodWarm MPC_Kofte SM_Ambulans SM_BackCounter SM_BackdropA SM_BackdropAda SM_BackdropB SM_BackdropC SM_BackdropDalgakiran SM_BarfiksUclu SM_BenchOutdoor SM_BenzinKanopi SM_BenzinMarket SM_BenzinPano SM_BenzinPompa SM_BikeCity SM_BikeRack SM_BikeSport SM_BldApartment SM_BldBakery SM_BldClinic SM_BldElectronics SM_BldFlower SM_BldHouseA1 SM_BldHouseA2 SM_BldHouseB1 SM_BldHouseB2 SM_BldHouseC SM_BldIzakaya SM_BldLaundry SM_BldMachiya1 SM_BldMachiya2 SM_BldMaison SM_BldMarket SM_BldRamen SM_BldStation SM_BldStationSahil SM_BlockWall SM_Bollard SM_Broom SM_BusStop SM_CamiAna SM_CamiAvlu SM_CankurtaranKulesi SM_CarsiBakkal SM_CarsiBerber SM_CarsiEczane SM_CarsiKafe SM_CarsiMuzik SM_CarsiRestoran SM_CashTray SM_CatenaryPole SM_ChiliString SM_Counter SM_CuttingBoard SM_DenizKabuklari SM_DishRack SM_DurumOpen SM_EdgeBarrier SM_FoxStatue SM_GarbageNet SM_GizliKapi SM_GloveBox SM_Guardrail SM_Hastane SM_HastaneTabela SM_Havlu SM_Iskele SM_IskeleFeneri SM_KafeMasa SM_Kameriye SM_KayikA SM_KayikB SM_KeiCar SM_KeiVan SM_KneadingTray SM_KnifeChef SM_KofteSpread SM_KumKalesi SM_LaundryPole SM_LavashFlat SM_Mailbox SM_ManholeCover SM_MeydanCesme SM_Minare SM_NazarBead SM_NoticeBoard SM_Okul SM_OkulBayrak SM_OkulKapi SM_Palmiye SM_ParkBay SM_ParkingMeter SM_ParkingSign SM_PetalsGround SM_PlanterBoxA SM_PlanterBoxB SM_RoadSign30 SM_RoadSignCrosswalk SM_SaatKulesi SM_SahilTak SM_Sandbox SM_SandwichBoardA SM_SandwichBoardB SM_Scooter SM_SemsiyeA SM_SemsiyeB SM_SemsiyeC SM_Shelf SM_ShopBuilding SM_ShopGlassLeft SM_ShopGlassRight SM_ShopSignMain SM_ShrineSmall SM_Spatula SM_SpiceJars SM_SpringRider SM_StationGate SM_StoneLantern SM_StopSign SM_TeaPotDouble SM_TirmanmaCubugu SM_Tongs SM_ToriiSmall SM_TrafficCone SM_TrafficMirror SM_TrashBins SM_VendingMachineB SM_VendingMachineC SM_Vitrine SM_WheelStop T_Asphalt_BC T_Asphalt_N T_Asphalt_ORM T_Bark_BC T_Bark_N T_Bark_ORM T_CigKofte_BC T_CigKofte_N T_CigKofte_ORM T_CloudPanorama T_Concrete_BC T_Concrete_N T_Concrete_ORM T_Cust_Athlete_Body_BC T_Cust_Athlete_Body_N T_Cust_Athlete_Body_ORM T_Cust_Athlete_Hair_BC T_Cust_Athlete_Iris_BC T_Cust_Grandma_Body_BC T_Cust_Grandma_Body_N T_Cust_Grandma_Body_ORM T_Cust_Grandma_Hair_BC T_Cust_Grandma_Iris_BC T_Cust_Grandpa_Body_BC T_Cust_Grandpa_Body_N T_Cust_Grandpa_Body_ORM T_Cust_Grandpa_Hair_BC T_Cust_Grandpa_Iris_BC T_Cust_Mother_Body_BC T_Cust_Mother_Body_N T_Cust_Mother_Body_ORM T_Cust_Mother_Hair_BC T_Cust_Mother_Iris_BC T_Cust_Musician_Body_BC T_Cust_Musician_Body_N T_Cust_Musician_Body_ORM T_Cust_Musician_Hair_BC T_Cust_Musician_Iris_BC T_Cust_OfficeMan_Body_BC T_Cust_OfficeMan_Body_N T_Cust_OfficeMan_Body_ORM T_Cust_OfficeMan_Hair_BC T_Cust_OfficeMan_Iris_BC T_Cust_OfficeWoman_Body_BC T_Cust_OfficeWoman_Body_N T_Cust_OfficeWoman_Body_ORM T_Cust_OfficeWoman_Hair_BC T_Cust_OfficeWoman_Iris_BC T_Cust_Rider_Body_BC T_Cust_Rider_Body_N T_Cust_Rider_Body_ORM T_Cust_Rider_Hair_BC T_Cust_Rider_Iris_BC T_Cust_StudentBoy_Body_BC T_Cust_StudentBoy_Body_N T_Cust_StudentBoy_Body_ORM T_Cust_StudentBoy_Hair_BC T_Cust_StudentBoy_Iris_BC T_Cust_StudentGirl_Body_BC T_Cust_StudentGirl_Body_N T_Cust_StudentGirl_Body_ORM T_Cust_StudentGirl_Hair_BC T_Cust_StudentGirl_Iris_BC T_Cust_TouristTR_Body_BC T_Cust_TouristTR_Body_N T_Cust_TouristTR_Body_ORM T_Cust_TouristTR_Hair_BC T_Cust_TouristTR_Iris_BC T_CustHair_N T_CustHair_ORM T_Fabric_BC T_Fabric_N T_Fabric_ORM T_FacadeTile_BC T_FacadeTile_N T_FacadeTile_ORM T_Grass_BC T_Grass_N T_Grass_ORM T_Gravel_BC T_Gravel_N T_Gravel_ORM T_Hdri T_Kilim_BC T_Kilim_N T_Kilim_ORM T_Lavash_BC T_Lavash_N T_Lavash_ORM T_LeavesGreen_BC T_LeavesGreen_N T_LeavesGreen_ORM T_LeavesSakura_BC T_LeavesSakura_N T_LeavesSakura_ORM T_LemonSkin_BC T_LemonSkin_N T_LemonSkin_ORM T_Lettuce_BC T_Lettuce_N T_Lettuce_ORM T_MetalBrushed_BC T_MetalBrushed_N T_MetalBrushed_ORM T_MetalCorrugated_BC T_MetalCorrugated_N T_MetalCorrugated_ORM T_MetalPainted_BC T_MetalPainted_N T_MetalPainted_ORM T_Paper_BC T_Paper_N T_Paper_ORM T_Parsley_BC T_Parsley_N T_Parsley_ORM T_Pickle_BC T_Pickle_N T_Pickle_ORM T_Plaster_BC T_Plaster_N T_Plaster_ORM T_Player_Body_BC T_Player_Body_N T_Player_Body_ORM T_Player_Hair_BC T_Player_Hair_N T_Player_Hair_ORM T_Player_Iris_BC T_Player_Outfit_BC T_Player_Outfit_N T_Player_Outfit_ORM T_RoadPaint_BC T_RoadPaint_N T_RoadPaint_ORM T_RoofTile_BC T_RoofTile_N T_RoofTile_ORM T_Sidewalk_BC T_Sidewalk_N T_Sidewalk_ORM T_Siding_BC T_Siding_N T_Siding_ORM T_SignsProps_BC T_SignsProps_N T_SignsProps_ORM T_SignsShop_BC T_SignsShop_ORM T_SignsStreet_BC T_SignsStreet_N T_SignsStr
+LogKofteImport: Display: KOFTE AKTARIM: 1509 varlık kaydedildi, 0 hata, 2062 sn
+--- hatalar ve uyarılar (ilk 60 farklı satır)
+      1 LogModuleManager: InternalLoadLibrary: 'SignalProcessing' ('/ue/Engine/Binaries/Linux/libUnrealEditor-SignalProcessing.so')
+      1 LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_UIError.S_UIError: Duration=0.35 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=28 bytes, Chunk1=2365 bytes, ChunkN=0)
+      1 LogTemp: Warning: KofteImport: M_SignsShopCloth dokusu yok: T_SignsShop_N
+      1 LogTemp: Warning: KofteImport: M_SignsShop dokusu yok: T_SignsShop_N
+      1 LogInit: Display: LogTemp: Warning: KofteImport: M_SignsShopCloth dokusu yok: T_SignsShop_N
+      1 LogInit: Display: LogTemp: Warning: KofteImport: M_SignsShop dokusu yok: T_SignsShop_N
+      1 LogInit: Display: FBXImport: Warning: SM_TrainCar has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+      1 LogInit: Display: FBXImport: Warning: SM_SpringRider has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+      1 LogInit: Display: FBXImport: Warning: SM_SpringRider has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+      1 LogInit: Display: FBXImport: Warning: SM_SandwichBoardB has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+      1 LogInit: Display: FBXImport: Warning: SM_SandwichBoardB has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+      1 LogInit: Display: FBXImport: Warning: SM_RadioOld has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+      1 LogInit: Display: FBXImport: Warning: SM_RadioOld has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+      1 LogInit: Display: FBXImport: Warning: SM_Mailbox has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+      1 LogInit: Display: FBXImport: Warning: SM_Mailbox has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+      1 LogInit: Display: FBXImport: Warning: SM_LaundryPole has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+      1 LogInit: Display: FBXImport: Warning: SM_LaundryPole has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+      1 LogInit: Display: FBXImport: Warning: SM_GizliKapi has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+      1 LogInit: Display: FBXImport: Warning: SM_GizliKapi has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+      1 LogInit: Display: FBXImport: Warning: SM_CarsiRestoran has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+      1 LogInit: Display: FBXImport: Warning: SM_CarsiRestoran has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+      1 LogInit: Display: FBXImport: Warning: SM_CarsiKafe has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+      1 LogInit: Display: FBXImport: Warning: SM_CarsiKafe has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+      1 LogInit: Display: FBXImport: Warning: SM_CarsiBakkal has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+      1 LogInit: Display: FBXImport: Warning: SM_CarsiBakkal has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+      1 LogInit: Display: FBXImport: Warning: SM_BldRamen has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+      1 LogInit: Display: FBXImport: Warning: SM_BldRamen has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+sort: write failed: 'standard output': Broken pipe
+     55 Animations
+     97 Audio
+      7 Blueprints
+     15 Characters
+      1 Kok
+      1 Maps
+    122 Materials
+    820 Meshes
+    391 Textures
+397M	/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte
+809 motor dosyası
+[/Script/LinuxTargetPlatform.LinuxTargetSettings]
+!TargetedRHIs=ClearArray
++TargetedRHIs=SF_VULKAN_ES31
++TargetedRHIs=SF_VULKAN_SM6
+RayTracingMode=Inline
+
+[/Script/Engine.RendererSettings]
+r.RayTracing=True
+[SystemSettings]
+r.setres=1280x720
+framepro.ScopeMinTimeMicroseconds=10
+fx.NiagaraAllowRuntimeScalabilityChanges=1
+; Perplatform to PerQualityLevel conversion mapping for platform groups
+QualityLevelMapping="high"
+; Enable single RHI thread stall for D3D11
+r.Occlusion.SingleRHIThreadStall=1
+r.Nanite.Streaming.ReservedResources=1
+D3D12.Bindless.ResourceDescriptorHeapSize=32768
+D3D12.Bindless.SamplerDescriptorHeapSize=2048
+r.PSOPrecache.GlobalShaders=1
+r.VRS.EnableSoftware=1
+r.VRS.ContrastAdaptiveShading=1
+
+[/Script/Engine.RendererSettings]
+r.Shaders.RemoveUnusedInterpolators=1
+r.Shadow.DetectVertexShaderLayerAtRuntime=1
+; Substrate settings for more advanced shading on PC and editor by default.
+r.Substrate.RoughDiffuse=1
+r.Substrate.ShadingQuality=1
+r.Substrate.TileCoord8bits=0
+r.Substrate.Glints=1
+r.Substrate.ClosuresPerPixel=4
+r.Refraction.Blur=1
+
+[ShaderPlatformConfig VULKAN_SM5]
+BindlessConfiguration=Disabled
+SubstrateMaxClosuresPerPixel=1
+
+[ShaderPlatformConfig VULKAN_SM6]
+; Bindless is necessary for Vulkan ray tracing
+BindlessConfiguration=All
+
+/ue/Engine/Binaries/DotNET/EpicGames.Perforce.Native/win-x64/Release/EpicGames.Perforce.Native.dll -> 1 dosya indirildi (1 paket): Engine/Binaries/DotNET/EpicGames.Perforce.Native/win-x64/Release/EpicGames.Perforce.Native.dll
+/ue/Engine/Source/Programs/AutomationTool/IOS/Resources/GreenCheck.png -> 1 dosya indirildi (1 paket): Engine/Source/Programs/AutomationTool/IOS/Resources/GreenCheck.png
+/ue/Engine/Source/Programs/AutomationTool/IOS/Resources/GreyCheck.png -> 1 dosya indirildi (1 paket): Engine/Source/Programs/AutomationTool/IOS/Resources/GreyCheck.png
+      1 LogCook: Display: Packages Cooked: 1433, Packages Incrementally Skipped: 0, Packages Skipped by Platform: 1, Total Packages: 1434
+      1 BUILD SUCCESSFUL
+/tmp/lin
+/tmp/lin/Linux
+/tmp/lin/Linux/Engine
+/tmp/lin/Linux/Engine/Config
+/tmp/lin/Linux/Engine/Config/StagedBuild_CigKofteciSimulator.ini
+/tmp/lin/Linux/Engine/Content
+/tmp/lin/Linux/Engine/Content/Renderer
+/tmp/lin/Linux/Engine/Content/Renderer/TessellationTable.bin
+/tmp/lin/Linux/Engine/Content/Slate
+/tmp/lin/Linux/Engine/Content/Slate/Cursor
+/tmp/lin/Linux/NOTICES.txt
+/tmp/lin/Linux/Manifest_NonUFSFiles_Linux.txt
+/tmp/lin/Linux/Manifest_UFSFiles_Linux.txt
+/tmp/lin/Linux/CigKofteciSimulator
+/tmp/lin/Linux/CigKofteciSimulator/Binaries
+/tmp/lin/Linux/CigKofteciSimulator/Binaries/Linux
+/tmp/lin/Linux/CigKofteciSimulator/Binaries/Linux/CigKofteciSimulator-Linux-Shipping
+/tmp/lin/Linux/CigKofteciSimulator/Content
+/tmp/lin/Linux/CigKofteciSimulator/Content/Paks
+/tmp/lin/Linux/CigKofteciSimulator/Content/Paks/CigKofteciSimulator-Linux.ucas
+/tmp/lin/Linux/CigKofteciSimulator/Content/Paks/CigKofteciSimulator-Linux.utoc
+/tmp/lin/Linux/CigKofteciSimulator/Content/Paks/global.utoc
+/tmp/lin/Linux/CigKofteciSimulator/Content/Paks/global.ucas
+/tmp/lin/Linux/CigKofteciSimulator/Content/Paks/CigKofteciSimulator-Linux.pak
+/tmp/lin/Linux/CigKofteciSimulator.sh
+lrwxrwxrwx 1 runner runner 82 Jan  1 05:05 /tmp/pk\ana.pak -> /tmp/win/CigKofteci/CigKofteciSimulator/Content/Paks/CigKofteciSimulator-Linux.pak
+
+/tmp/pk:
+total 12
+drwxr-xr-x  2 runner runner 4096 Jan  1 05:05 .
+drwxrwxrwt 39 root   root   4096 Jan  1 05:05 ..
+lrwxrwxrwx  1 runner runner   82 Jan  1 05:05 ana.pak -> /tmp/win/CigKofteci/CigKofteciSimulator/Content/Paks/CigKofteciSimulator-Linux.pak
+1773 /tmp/ic.txt
+-rw-r--r-- 1 runner runner  8768198 Jan  1 05:05 /tmp/win/CigKofteci/CigKofteciSimulator/Content/Paks/CigKofteciSimulator-Linux.pak
+-rw-r--r-- 1 runner runner 23055992 Jan  1 05:05 /tmp/yeni.pak
+511045936 /tmp/win/CigKofteci/CigKofteciSimulator/Content/Paks/CigKofteciSimulator-Linux.ucas
+104097792 /tmp/win/CigKofteci/CigKofteciSimulator/Binaries/Win64/CigKofteciSimulator-Win64-Shipping.exe
+23055992 /tmp/win/CigKofteci/CigKofteciSimulator/Content/Paks/CigKofteciSimulator-Linux.pak
+2221984 /tmp/win/CigKofteci/Engine/Binaries/ThirdParty/DbgHelp/dbghelp.dll
+1626896 /tmp/win/CigKofteci/CigKofteciSimulator/Content/Paks/global.ucas
+582213 /tmp/win/CigKofteci/CigKofteciSimulator/Content/Paks/CigKofteciSimulator-Linux.utoc
+557728 /tmp/win/CigKofteci/CigKofteciSimulator/Binaries/Win64/msvcp140.dll
+352384 /tmp/win/CigKofteci/CigKofteciSimulator/Binaries/Win64/vccorlib140.dll
+331776 /tmp/win/CigKofteci/CigKofteciSimulator/Binaries/Win64/tbb12.dll
+324208 /tmp/win/CigKofteci/CigKofteciSimulator/Binaries/Win64/concrt140.dll
+309760 /tmp/win/CigKofteci/CigKofteci.exe
+280200 /tmp/win/CigKofteci/CigKofteciSimulator/Binaries/Win64/msvcp140_2.dll
+259568 /tmp/win/CigKofteci/Engine/Content/Renderer/TessellationTable.bin
+124544 /tmp/win/CigKofteci/CigKofteciSimulator/Binaries/Win64/vcruntime140.dll
+106496 /tmp/win/CigKofteci/CigKofteciSimulator/Binaries/Win64/tbbmalloc.dll
+50304 /tmp/win/CigKofteci/CigKofteciSimulator/Binaries/Win64/msvcp140_atomic_wait.dll
+49792 /tmp/win/CigKofteci/CigKofteciSimulator/Binaries/Win64/vcruntime140_1.dll
+38528 /tmp/win/CigKofteci/CigKofteciSimulator/Binaries/Win64/vcruntime140_threads.dll
+35952 /tmp/win/CigKofteci/CigKofteciSimulator/Binaries/Win64/msvcp140_1.dll
+31872 /tmp/win/CigKofteci/CigKofteciSimulator/Binaries/Win64/msvcp140_codecvt_ids.dll
+494 /tmp/win/CigKofteci/CigKofteciSimulator/Content/Paks/global.utoc
+485 /tmp/win/CigKofteci/OKU-BENI.txt
+326 /tmp/win/CigKofteci/Engine/Content/Slate/Cursor/invisible.cur
+104 /tmp/win/CigKofteci/Yuksek
+3 /tmp/win/CigKofteci/Engine/Config/StagedBuild_CigKofteciSimulator.ini
+634M	/tmp/win/CigKofteci
+-rw-r--r-- 1 runner runner 527043718 Jan  1 05:05 /tmp/CigKofteci-Windows.zip
+Windows paketi yayında: b0ba0b8
