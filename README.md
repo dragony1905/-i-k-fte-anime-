@@ -43,10 +43,10 @@ tıkla, Mac ve Linux'ta `python3 sunucu.py` çalıştır; oyun Chrome ya da Edge
 |---|---|---|---|
 | [Android APK](https://github.com/dragony1905/-i-k-fte-anime-/releases/download/gelisim/CigKofteci-android-arm64.apk) | **5**, 6-9 eklendi | 335 MB | sanal telefonda 84 geçti, 1 kaldı; gerçek telefonda denenmedi |
 | [Tarayıcı](https://github.com/dragony1905/-i-k-fte-anime-/releases/download/gelisim/CigKofteci-web.zip) | **5**, 6-9 eklendi | 264 MB | Linux ve Windows tarayıcısında 14/14 |
-| [Windows](https://github.com/dragony1905/-i-k-fte-anime-/releases/download/gelisim/CigKofteci-Windows.zip) | **5** | 492 MB | buluttaki gerçek Windows'ta 75 geçti, 3 kaldı; ekran kartlı bilgisayarda denenmedi |
+| [Windows](https://github.com/dragony1905/-i-k-fte-anime-/releases/download/gelisim/CigKofteci-Windows.zip) | **5**, 6-9 eklendi | 527 MB | buluttaki gerçek Windows'ta 84 geçti, 1 kaldı; ekran kartlı bilgisayarda denenmedi |
+| [Unreal projesi](https://github.com/dragony1905/-i-k-fte-anime-/releases/download/gelisim/CigKofteciSimulator-UE5-proje.zip) | **5**, 6-9 eklendi | 547 MB | bulutta Linux editöründe oyun testi 97/97; Windows Unreal Editor'de denenmedi |
 
-Paketlerde kalan denetimler: `park_kurulur`, `basket_atilir`, `carsi_okul_kurulur` (yeni kodda geçiyor, paketi henüz yok) ve
-Android'de `futbol` (düzeltmesi yazıldı, denenmedi).
+Paketlerde kalan denetimler: Android'de `basket_atilir`, Windows'ta `tren`. İkisinde de oyun çalışıyor, test yanlış anda bakıyordu.
 
 Sayılar ve bilinen eksikler [test raporunda](Docs/TEST_RAPORU.md), sıradakiler [yol haritasında](Docs/YOL_HARITASI.md).
 

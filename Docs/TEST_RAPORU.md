@@ -1,16 +1,17 @@
 # Test raporu
 
-Son güncelleme: 31 Aralık 2026. Aşağıdaki her satır gerçekten çalıştırıldı; çalıştırılmayanlar en alttaki listede.
+Son güncelleme: 1 Ocak 2027. Aşağıdaki her satır gerçekten çalıştırıldı; çalıştırılmayanlar en alttaki listede.
 
-## Güncel sonuçlar (31 Aralık 2026, akşam)
+## Güncel sonuçlar (1 Ocak 2027)
 
 | Ne sınandı | Sürüm | Sonuç |
 |---|---|---|
 | Oyun kuralları (çekirdek) | c434b42 | 152 test, 0 hata |
-| Oyunun kendisi, telefon çizicisi (bulut, ekran kartsız) | 4228731 | **96 geçti, 1 kaldı:** `komsular_bankta` (testteki iki komşu banka giderken sohbete daldı; test düzeltildi, yeniden denenecek) |
-| Windows paketi, buluttaki gerçek Windows | 17e994d | **75 geçti, 3 kaldı:** `park_kurulur`, `basket_atilir`, `carsi_okul_kurulur`. Üçü de 8a2acf9'da geçiyor |
-| Android paketi, sanal telefon | 17e994d | **74 geçti, 4 kaldı:** aynı üçü ve `futbol` |
-| Tarayıcı paketi | 17e994d | de16adc ile yeniden derlendi; kısa oyun testi Linux ve Windows tarayıcısında geçti |
+| Oyunun kendisi, telefon çizicisi (bulut, ekran kartsız) | adf956c | **97 geçti, 0 kaldı**, 109 görüntü |
+| Windows paketi, buluttaki gerçek Windows | b0ba0b8 içeriği, 641ea00 programı | **84 geçti, 1 kaldı:** `tren` (yolculuk tamamlandı; test tarife yazısına erken baktı) |
+| Android paketi, sanal telefon | 7103e92 | **84 geçti, 1 kaldı:** `basket_atilir` (yavaş makinede test yeşil anı kaçırıyordu) |
+| Tarayıcı paketi, Linux ve Windows tarayıcısı | 7103e92 | 14 geçti, 0 kaldı |
+| Unreal proje paketi | adf956c | ZIP sağlam, yerleşimlerdeki bütün modeller pakette |
 
 Gerçek telefon, ekran kartlı bilgisayarda bu sürümler, ray tracing ve Windows Unreal Editor'de proje paketi **denenmedi**.
 Yeni ayarlar, çay içme, canlı fiyatlar ve AÇIK/KAPALI levhası Unreal'da geçti. Aşağısı 4. aşamanın raporudur.

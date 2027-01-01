@@ -1555,9 +1555,11 @@ bool AKofteSmoke::RunCity()
 			Hero->SetActorLocationAndRotation(KofteUE::ToUE(Here.Stand, Here.RailZ + TrainPlatformH + 0.9), FRotator(0, -90, 0), false, nullptr, ETeleportType::ResetPhysics);
 			PC->SetControlRotation(FRotator(-8, -90, 0));
 			CityAge = 100;
+			HeldMinute = Now;
 			return true;
 		}
 		if (CityAge < 110) return true;
+		if (CityAge == 110 && Offered(EKofteUse::TrainInfo) < 0 && Now - HeldMinute < 3.0) { CityAge = 109; return true; } // hızlı makinede on kare, öneri listesinin yenilenmesine yetmiyordu
 		if (CityAge == 110) { if (Offered(EKofteUse::TrainInfo) < 0) RideSeen += TEXT("TARIFE GORUNMEDI; "); S.Town.Train.NextMinute = S.Clock.Minute; HeldMinute = Now; return true; }
 		if (HeldMinute > 0.0 && !Rail->IsRiding())
 		{
