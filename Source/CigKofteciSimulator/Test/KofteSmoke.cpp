@@ -1194,16 +1194,17 @@ bool AKofteSmoke::RunCity()
 	}
 	if (City == 8) // basketbol: top tuşla alınır, gösterge yeşildeyken atılır, sayı yazılır
 	{
-		// Yavaş makinede gösterge bir karede yeşili atlıyordu: oyun zamanı kare başına en çok 0,08 sn, yeşile yaklaşınca 0,01 sn ilerler
-		const bool bFine = Yard && Yard->Aiming() && FMath::Abs(Yard->Power() - 0.75f) < 0.13f;
-		UGameplayStatics::SetGlobalTimeDilation(this, FMath::Clamp((bFine ? 0.01f : 0.08f) / FMath::Max(0.001f, static_cast<float>(FApp::GetDeltaTime())), 0.004f, 1.0f));
-		if (CityAge < 12) { Put({182.0f, 15.5f}, 90.0f); RideSeen = TEXT(""); bRideShot = false; return true; }
+		// Kare süresi çok oynak olan makinede gösterge yeşili atlıyordu: bu bölümde her kare sabit 0,05 sn, yeşile yaklaşınca 0,01 sn sayılır
+		const bool bFine = Yard && Yard->Aiming() && FMath::Abs(Yard->Power() - 0.75f) < 0.10f;
+		FApp::SetFixedDeltaTime(bFine ? 0.01 : 0.05);
+		FApp::SetUseFixedTimeStep(true);
+		if (CityAge < 12) { Put({182.0f, 15.5f}, 90.0f); RideSeen = TEXT(""); bRideShot = false; RideOff = HeldMinute = RideTop = 0.0f; return true; }
 		if (CityAge == 12) { if (!TapFor(Offered(EKofteUse::TakeBall))) RideSeen = TEXT("TOP ONERILMEDI; "); return true; }
 		if (CityAge < 18) return true;
 		if (Yard && Yard->Score() == 0 && Age < 45.0)
 		{
 			FVector BallAt;
-			if (Yard->Aiming()) { if (FMath::Abs(Yard->Power() - 0.75f) < 0.012f) { if (TapFor(Offered(EKofteUse::Shoot))) { ++RideOff; RideSeen += FString::Printf(TEXT("guc %.3f; "), Yard->Power()); } } }
+			if (Yard->Aiming()) { HeldMinute += 1.0; RideTop = FMath::Max(RideTop, Yard->Power()); if (FMath::Abs(Yard->Power() - 0.75f) < 0.012f) { if (TapFor(Offered(EKofteUse::Shoot))) { ++RideOff; RideSeen += FString::Printf(TEXT("guc %.3f; "), Yard->Power()); } } }
 			else if (Yard->CanShoot() && CityAge % 6 == 0) { Put({181.0f, 14.6f}, 90.0f); TapFor(Offered(EKofteUse::Aim)); }
 			else if (Yard->HasBall() && !bRideShot && RideOff > 0) { bRideShot = true; const FVector P = Hero->GetActorLocation(); ShootFrom(P + FVector(-260, 190, 60), P + FVector(30, -40, 45), 62.0f, TEXT("basket_sut")); Wait = 2; }
 			else if (Yard->HasBall()) { if (!Yard->Shooting() && !Yard->CanShoot()) { PC->SetViewTarget(Hero); Put({181.0f, 14.6f}, 90.0f); } } // top potanın dibinden alınınca sırtı dönük kalıyordu
@@ -1211,8 +1212,8 @@ bool AKofteSmoke::RunCity()
 			return true;
 		}
 		PC->SetViewTarget(Hero);
-		UGameplayStatics::SetGlobalTimeDilation(this, 1.0f);
-		Check(TEXT("basket_atilir"), Yard && Yard->Score() >= 2, RideSeen + FString::Printf(TEXT("%.0f atista %d sayi, %.0f sn"), RideOff, Yard ? Yard->Score() : 0, Age));
+		FApp::SetUseFixedTimeStep(false);
+		Check(TEXT("basket_atilir"), Yard && Yard->Score() >= 2, RideSeen + FString::Printf(TEXT("%.0f atista %d sayi, %.0f sn; %d kare, %.0f kare nisan, en cok guc %.2f, top %s"), static_cast<double>(RideOff), Yard ? Yard->Score() : 0, Age, CityAge, static_cast<double>(HeldMinute), static_cast<double>(RideTop), Yard && Yard->HasBall() ? TEXT("elde") : TEXT("yerde")));
 		if (Yard && Yard->HasBall()) Yard->DropBall();
 		Go();
 		return true;
