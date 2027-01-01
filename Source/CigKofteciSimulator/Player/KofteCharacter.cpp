@@ -408,7 +408,15 @@ void AKofteCharacter::CalcCamera(float Dt, FMinimalViewInfo& Out)
 	Super::CalcCamera(Dt, Out);
 	// Yakın kesme düzlemi: 1. şahısta kendi gövdesi kesilmesin diye çok yakın. 3. şahısta çevresi boşsa uzaklaşır: derinlik duyarlığı 2,4 kat artar,
 	// telefonda uzaktaki üst üste yüzeyler (çizgi, tabela, pencere) kamera dönerken titreyip bozulmaz
-	if (bFirst) { Out.PerspectiveNearClipPlane = 4.0f; return; }
+	if (bFirst)
+	{
+		Out.PerspectiveNearClipPlane = 4.0f;
+		const FTransform Me = GetActorTransform();
+		const FVector E = Me.InverseTransformPosition(Out.Location);
+		EyeSeen = {E.Z + HalfHeight, E.X - Me.InverseTransformPosition(GetMesh()->GetSocketLocation("Neck")).X, 1.0e9, Me.InverseTransformPosition(GetMesh()->GetSocketLocation("Hips")).Z + HalfHeight};
+		for (const TCHAR* B : {TEXT("Neck"), TEXT("Chest"), TEXT("Spine"), TEXT("LeftShoulder"), TEXT("RightShoulder")}) EyeSeen.Near = FMath::Min(EyeSeen.Near, FVector::Dist(Out.Location, GetMesh()->GetSocketLocation(B)));
+		return;
+	}
 	FCollisionQueryParams Q;
 	Q.AddIgnoredActor(this);
 	const bool bTight = GetWorld()->OverlapAnyTestByObjectType(Out.Location, FQuat::Identity, FCollisionObjectQueryParams(ECC_WorldStatic), FCollisionShape::MakeSphere(34.0f), Q);

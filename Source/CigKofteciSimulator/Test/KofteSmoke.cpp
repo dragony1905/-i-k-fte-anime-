@@ -781,12 +781,8 @@ bool AKofteSmoke::RunMove()
 	// Birinci şahıs: göz gövdenin önünde, yakanın ve gövdenin içi görünmez
 	auto EyeCheck = [&](const TCHAR* Name, double Low, double High)
 	{
-		const FTransform Me = Hero->GetActorTransform();
-		const FVector Eye0 = PC->PlayerCameraManager->GetCameraLocation(), E = Me.InverseTransformPosition(Eye0);
-		double Near = 1.0e9;
-		for (const TCHAR* B : {TEXT("Neck"), TEXT("Chest"), TEXT("Spine"), TEXT("LeftShoulder"), TEXT("RightShoulder")}) Near = FMath::Min(Near, FVector::Dist(Eye0, Hero->GetMesh()->GetSocketLocation(B)));
-		const double Ahead = E.X - Me.InverseTransformPosition(Hero->GetMesh()->GetSocketLocation("Neck")).X, Up = E.Z + 82.0;
-		Check(Name, Ahead > 12.0 && Near > 16.0 && Up > Low && Up < High && !Hero->GetMesh()->bOwnerNoSee, FString::Printf(TEXT("goz yerden %.0f cm, boynun %.0f cm onunde, govdeye en yakin %.0f cm"), Up, Ahead, Near));
+		const auto [Up, Ahead, Near, Hip] = Hero->EyeSeen; // çizilen karenin kendisi: yavaş makinede kamera ile bu karenin gövdesi arasında bir kare fark olur
+		Check(Name, Ahead > 12.0 && Near > 16.0 && Up > Low && Up < High && !Hero->GetMesh()->bOwnerNoSee, FString::Printf(TEXT("goz yerden %.0f cm, boynun %.0f cm onunde, govdeye en yakin %.0f cm, kalca %.0f cm"), Up, Ahead, Near, Hip));
 	};
 	if (Move == 7)
 	{
@@ -821,7 +817,7 @@ bool AKofteSmoke::RunMove()
 		if (Age < 3.4) return true;
 		if (!bSatSeen)
 		{
-			if (Age < 4.2) { PC->SetControlRotation(FRotator(-52, Hero->GetActorRotation().Yaw, 0)); return true; }
+			if (Age < 4.2 || (Hero->EyeSeen.Hip > 70.0 && Age < 10.0)) { PC->SetControlRotation(FRotator(-52, Hero->GetActorRotation().Yaw, 0)); return true; }
 			bSatSeen = true;
 			EyeCheck(TEXT("birinci_sahis_oturma"), 88.0, 122.0);
 			Shoot(TEXT("birinci_oturma"));

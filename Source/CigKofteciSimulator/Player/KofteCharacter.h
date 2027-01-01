@@ -23,6 +23,7 @@ public:
 	AKofteCharacter();
 	virtual void BeginPlay() override;
 	virtual void Tick(float Dt) override;
+	struct FEyeSeen { double Up = 0.0, Ahead = 0.0, Near = 0.0, Hip = 0.0; } EyeSeen; // 1. şahıs, o karenin çizilen kamerası: ayaktan yükseklik, boynun önü, gövdeye uzaklık, kalça (cm); test okur
 	int32 Rescues() const { return Rescued; } // sınırın dışından geri getirilme sayısı
 	virtual void Landed(const FHitResult& Hit) override;
 	virtual void CalcCamera(float Dt, FMinimalViewInfo& Out) override;
