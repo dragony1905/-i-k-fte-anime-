@@ -1194,19 +1194,20 @@ bool AKofteSmoke::RunCity()
 	}
 	if (City == 8) // basketbol: top tuşla alınır, gösterge yeşildeyken atılır, sayı yazılır
 	{
-		// yavaş makinede güç göstergesi bir karede yeşili atlıyordu: bu bölümde oyun zamanı kare başına en çok 0,04 sn ilerler, atış göstergenin tam ortasına denk gelir
-		UGameplayStatics::SetGlobalTimeDilation(this, FMath::Clamp(0.04f / FMath::Max(0.001f, static_cast<float>(FApp::GetDeltaTime())), 0.02f, 1.0f));
+		// Yavaş makinede gösterge bir karede yeşili atlıyordu: oyun zamanı kare başına en çok 0,08 sn, yeşile yaklaşınca 0,01 sn ilerler
+		const bool bFine = Yard && Yard->Aiming() && FMath::Abs(Yard->Power() - 0.75f) < 0.13f;
+		UGameplayStatics::SetGlobalTimeDilation(this, FMath::Clamp((bFine ? 0.01f : 0.08f) / FMath::Max(0.001f, static_cast<float>(FApp::GetDeltaTime())), 0.004f, 1.0f));
 		if (CityAge < 12) { Put({182.0f, 15.5f}, 90.0f); RideSeen = TEXT(""); bRideShot = false; return true; }
 		if (CityAge == 12) { if (!TapFor(Offered(EKofteUse::TakeBall))) RideSeen = TEXT("TOP ONERILMEDI; "); return true; }
 		if (CityAge < 18) return true;
 		if (Yard && Yard->Score() == 0 && Age < 45.0)
 		{
-			const float Next = Yard->Power() + static_cast<float>(GetWorld()->GetDeltaSeconds()) / 0.95f;
 			FVector BallAt;
-			if (Yard->Aiming()) { if (Next > 0.728f && Next < 0.775f) { TapFor(Offered(EKofteUse::Shoot)); ++RideOff; } }
+			if (Yard->Aiming()) { if (FMath::Abs(Yard->Power() - 0.75f) < 0.012f) { if (TapFor(Offered(EKofteUse::Shoot))) { ++RideOff; RideSeen += FString::Printf(TEXT("guc %.3f; "), Yard->Power()); } } }
 			else if (Yard->CanShoot() && CityAge % 6 == 0) { Put({181.0f, 14.6f}, 90.0f); TapFor(Offered(EKofteUse::Aim)); }
 			else if (Yard->HasBall() && !bRideShot && RideOff > 0) { bRideShot = true; const FVector P = Hero->GetActorLocation(); ShootFrom(P + FVector(-260, 190, 60), P + FVector(30, -40, 45), 62.0f, TEXT("basket_sut")); Wait = 2; }
-			else if (!Yard->HasBall()) { PC->SetViewTarget(Hero); if (Yard->BallNear(Hero->GetActorLocation(), BallAt)) { if (CityAge % 5 == 0) TapFor(Offered(EKofteUse::TakeBall)); } else if (CityAge % 25 == 0) { const FVec2 B = Yard->BallAt(); Put(B + FVec2(0.0f, 0.9f), 90.0f); } }
+			else if (Yard->HasBall()) { if (!Yard->Shooting() && !Yard->CanShoot()) { PC->SetViewTarget(Hero); Put({181.0f, 14.6f}, 90.0f); } } // top potanın dibinden alınınca sırtı dönük kalıyordu
+			else { PC->SetViewTarget(Hero); if (Yard->BallNear(Hero->GetActorLocation(), BallAt)) { if (CityAge % 5 == 0) TapFor(Offered(EKofteUse::TakeBall)); } else if (CityAge % 25 == 0) { const FVec2 B = Yard->BallAt(); Put(B + FVec2(0.0f, 0.9f), 90.0f); } }
 			return true;
 		}
 		PC->SetViewTarget(Hero);
@@ -1255,7 +1256,8 @@ bool AKofteSmoke::RunCity()
 	if (City == 12) // sokak müzisyeni: kurulur, duyulur, bahşiş tuşla verilir
 	{
 		AKofteBuskers* Band = AKofteBuskers::Get(this);
-		if (CityAge < 4) { S.Weather.Rain = 0.0f; S.Clock.Minute = 19.0 * 60.0; Put({112.2f, 7.2f}, -45.0f); return true; }
+		if (CityAge < 48) { S.Weather.State = EWeather::Sunny; S.Weather.HoursLeft = 6.0f; S.Weather.Rain = 0.0f; S.Clock.Minute = 19.0 * 60.0; }
+		if (CityAge < 4) { Put({112.2f, 7.2f}, -45.0f); return true; }
 		if ((!Band || Band->Gig() < 0) && Age < 12.0) return true;
 		if (CityAge < 40) { if (Band && Band->Gig() >= 0) { const FVec2 At = KofteUE::FromUE(Band->BoxAt()); Put(At + FVec2(-0.8f, -0.8f), -45.0f); } CashBefore = S.Cash; return true; }
 		if (CityAge == 40) { RideSeen = TapFor(Offered(EKofteUse::Tip)) ? TEXT("bahsis onerildi; ") : TEXT("BAHSIS ONERILMEDI; "); return true; }
@@ -1641,7 +1643,7 @@ bool AKofteSmoke::RunCity()
 	}
 	if (City == 23) // plaj voleybolu: tuşla başlar, topun ineceği yere koşulup vurulur
 	{
-		if (CityAge < 20) { S.Weather.Rain = 0.0f; S.Clock.Minute = 13.0 * 60.0; Put({76.0f, -114.8f}, 0.0f); RideSeen = TEXT(""); bRideShot = false; CashBefore = Coast->Hits(); return true; }
+		if (CityAge < 20) { S.Weather.State = EWeather::Sunny; S.Weather.HoursLeft = 6.0f; S.Weather.Rain = 0.0f; S.Clock.Minute = 13.0 * 60.0; Put({76.0f, -114.8f}, 0.0f); RideSeen = TEXT(""); bRideShot = false; CashBefore = Coast->Hits(); return true; }
 		if (CityAge == 20) { if (!TapFor(Offered(EKofteUse::VolleyPlay))) { if (Age < 20.0) { CityAge = 14; return true; } RideSeen += TEXT("MAC ONERILMEDI; "); } HeldMinute = Now; return true; }
 		if (CityAge < 26) return true;
 		const int32 Hits = Coast->Hits() - static_cast<int32>(CashBefore);

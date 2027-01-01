@@ -46,7 +46,8 @@ echo "motor .so sayısı: $(say)"
 [ "$rc" = 0 ] || { grep -nE "error" /tmp/editor.log | head -60; exit "$rc"; }
 echo "yeni=$YENI" >> "$GITHUB_OUTPUT"; touch /tmp/motor_hazir
 
-if [ "$YENI" = 1 ]; then
+# Canlı makine motoru her açılışta bir kez yeniden paketler: GitHub önbelleği 10 GB sınırında eskiyi silince motor kaybolmuştu (1 Ocak)
+if [ "$YENI" = 1 ] || { [ "${GITHUB_WORKFLOW:-}" = "UE5 canlı" ] && [ ! -f /tmp/birlesik.tar.zst ]; }; then
   baslik "Bağlanmış motor paketleniyor (yalnızca Actions önbelleği için)"
   cd "$UE"
   { find Engine -path '*/Intermediate/Build/*' -type f ! -path '*.Project.*.gch' ! -name '*.uba*'; find Engine -path '*/Binaries/Linux/*' -type f -newermt '2021-01-01'; find Engine -maxdepth 4 -path '*/Binaries/Linux/*' -type l; ls Engine/Intermediate/gch-*.txt; } | sort -u > /tmp/dosya.txt

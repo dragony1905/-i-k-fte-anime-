@@ -26,7 +26,7 @@ serpiyor, limonu sıkıp dürümü sarıyorsun. Ne kadar koyduğun ve nasıl sar
 de, kasan da buna göre değişiyor.
 
 > [!NOTE]
-> **İndirme:** APK otomatik derlenen bir geliştirme sürümü (yaklaşık 303 MB; Android 9 ve üstü, 64 bit, Vulkan
+> **İndirme:** APK otomatik derlenen bir geliştirme sürümü (yaklaşık 335 MB; Android 9 ve üstü, 64 bit, Vulkan
 > destekleyen telefon). Android 14 sanal telefonda açılıp oynandı; gerçek bir telefonda kare hızı ve ısınma bilinmiyor.
 > Ayrıntılar [test raporunda](Docs/TEST_RAPORU.md).
 
@@ -41,9 +41,9 @@ tıkla, Mac ve Linux'ta `python3 sunucu.py` çalıştır; oyun Chrome ya da Edge
 
 | Paket | Aşama | Boyut | Deneme |
 |---|---|---|---|
-| [Android APK](https://github.com/dragony1905/-i-k-fte-anime-/releases/download/gelisim/CigKofteci-android-arm64.apk) | **5** | 303 MB | sanal telefonda 74 geçti, 4 kaldı; gerçek telefonda denenmedi |
-| [Tarayıcı](https://github.com/dragony1905/-i-k-fte-anime-/releases/download/gelisim/CigKofteci-web.zip) | **5, ilk yarı** | 199 MB | Linux ve Windows tarayıcısında 14/14 |
-| [Windows](https://github.com/dragony1905/-i-k-fte-anime-/releases/download/gelisim/CigKofteci-Windows.zip) | **5** | 469 MB | buluttaki gerçek Windows'ta 75 geçti, 3 kaldı; ekran kartlı bilgisayarda denenmedi |
+| [Android APK](https://github.com/dragony1905/-i-k-fte-anime-/releases/download/gelisim/CigKofteci-android-arm64.apk) | **5**, 6-9 eklendi | 335 MB | sanal telefonda 84 geçti, 1 kaldı; gerçek telefonda denenmedi |
+| [Tarayıcı](https://github.com/dragony1905/-i-k-fte-anime-/releases/download/gelisim/CigKofteci-web.zip) | **5**, 6-9 eklendi | 264 MB | Linux ve Windows tarayıcısında 14/14 |
+| [Windows](https://github.com/dragony1905/-i-k-fte-anime-/releases/download/gelisim/CigKofteci-Windows.zip) | **5** | 492 MB | buluttaki gerçek Windows'ta 75 geçti, 3 kaldı; ekran kartlı bilgisayarda denenmedi |
 
 Paketlerde kalan denetimler: `park_kurulur`, `basket_atilir`, `carsi_okul_kurulur` (yeni kodda geçiyor, paketi henüz yok) ve
 Android'de `futbol` (düzeltmesi yazıldı, denenmedi).

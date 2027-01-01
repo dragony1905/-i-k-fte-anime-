@@ -16,3 +16,7 @@ Bulut makinesinde kurulum: depo `/home/claude/-i-k-fte-anime-` altında (ya da o
 - Kullanıcı isteği: Claude limiti azalıyor; inceleme ve taslak işleri tarayıcıdaki GPT ve Gemini'ye verilir, sonuçları doğrulanır.
 - Işık hesabı bitti (kavşak duvarındaki hücreler 1-17'den 130-170'e çıktı); oyun içi görüntüyle henüz doğrulanmadı.
 - `FSwim::Step` uzun kareyi küçük adımlara bölüyor (GPT bulgusu, test eklendi).
+
+## 1 Ocak 03.55 notu
+- GitHub önbelleği 10 GB sınırında `ue59-e1-birlesik-*` (bağlanmış motor) yedeğini sildi; eski `ue59-e1-parca-*` da yok. `oyun_bagla.sh` artık canlı makinede motoru yeniden paketler, yedek canlı iş bitince konur. Ardından: `ue5-exe.yml` (main, `asama=icerik`) ve `ue5-canli.yml` (main) başlatılır. Yedek yoksa önce `ue5-editor.yml`.
+- Unreal proje paketi yalnız `main` üzerinde oyun testi 0 hatayla bitince yayınlanır.
