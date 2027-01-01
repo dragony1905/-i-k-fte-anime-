@@ -55,9 +55,9 @@ for IMAJ in "${IMAJLAR[@]}"; do  # (dışarıdan gelen IMAJ listesi yukarıda ok
   adb shell settings put secure immersive_mode_confirmations confirmed; adb shell pm list features 2>/dev/null | grep -iE "vulkan|opengles" | tr -d '\r' | sed 's/^/  /'
   adb shell cmd gpu vkjson 2>/dev/null | tr -d '\r' | grep -E '"(apiVersion|deviceName|driverVersion)"' | sort -u | head -4
   SINIR=600 adb install -r -g --abi "$IST" "$APK" 2>&1 | tail -2; adb shell pm path $P | grep -q package || { not "kurulamadı"; kapat; continue; }
-  # TEST içinde "gl": Vulkan'ın kapalı olduğu telefon gibi OpenGL ES ile açılır. Shipping'de motor komut dosyasını yalnız iç klasörden okur, oraya
+  # TEST içinde "gl": OpenGL ES ile, "a55": Oppo A55 4G'nin profiliyle (PowerVR GE8xxx: OpenGL ES ve hafif ayar) açılır; ikisi de EK="-feature GuestAngle" ister. Shipping'de motor komut dosyasını yalnız iç klasörden okur, oraya
   # yazmak kök yetkisi ister: "google_apis" görüntüsü gerekir ("playstore" olan kök vermez). "Parsing commandline" satırında -opengl görünmeli
-  case " ${TEST:-} " in *" gl "*) D=/data/data/$P/files; G=$D/UnrealGame/CigKofteciSimulator; echo '-project="../../../CigKofteciSimulator/CigKofteciSimulator.uproject" -opengl' > /tmp/UECommandLine.txt
+  case " ${TEST:-} " in *" gl "*|*" a55 "*) O=-opengl; case " $TEST " in *" a55 "*) O="-DP=Android_PowerVR_GE8xxx";; esac; D=/data/data/$P/files; G=$D/UnrealGame/CigKofteciSimulator; echo '-project="../../../CigKofteciSimulator/CigKofteciSimulator.uproject" '"$O" > /tmp/UECommandLine.txt
     adb push /tmp/UECommandLine.txt /data/local/tmp/UECommandLine.txt 2>&1 | tail -1; K=$(adb shell stat -c %u /data/data/$P | tr -d '\r')
     adb shell "id -u; mkdir -p $G && cp /data/local/tmp/UECommandLine.txt $G/ && chown -R $K:$K $D && restorecon -R $D; cat $G/UECommandLine.txt"; adb shell dumpsys SurfaceFlinger | grep -iE "GLES:|OpenGL ES|ANGLE" | head -4 | cut -c1-200;; esac
   sleep 20; M=""; adb logcat -c; ac > /dev/null; not "açıldı"; ilet "$AD: açıldı"
