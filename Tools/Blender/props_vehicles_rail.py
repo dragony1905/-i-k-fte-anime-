@@ -792,17 +792,12 @@ def train(m):
     shell(m, FG, fw, lambda r, j: col(0, r), ref=(5, 0, 2.0)); window(m, FG, 5, 6, 0, 4, .055, .030, (5, 0, 2.1), GD, "#23282B", PL); window(m, FG, 5, 6, 4, 8, .055, .030, (5, 0, 2.1), GD, "#23282B", PL)
     # kapılar: gömük çift kanat
     yz = lambda z: float(np.interp(z, [q[1] for q in SEC[:9]], [q[0] for q in SEC[:9]]))
-    for a, b in DOOR:
+    for a, b in DOOR:                                    # kanatlar ayrı modeldir (SM_TrainDoor): istasyonda açılır
         for s in (-1, 1):
-            z0, z1, d = 1.120, 2.780, .055; L = [(a, z0), (b, z0), (b, z1), (a, z1)]; out = [Vector((x, s * yz(z), z)) for x, z in L]; inn = [Vector((x + (.03 if x == a else -.03), s * (yz(z) - d), z + (.012 if z == z0 else -.03))) for x, z in L]; c = Vector(((a + b) / 2, 0, 2.0))
-            m.loft([out, inn], PL, "#2E3538", cap=(False, False), ref=(c.x, s * 30, 2.0)); P = lambda x, z, e=0.0: Vector((x, s * (yz(z) - d + e), z)); mid = (a + b) / 2
-            for x0, x1 in ((a + .03, mid - .008), (mid + .008, b - .03)):
-                w0, w1, h0, h1 = x0 + .11, x1 - .11, 1.76, 2.56; zb, zt = z0 + .012, z1 - .03
-                for q in ((x0, zb, x1, h0), (x0, h1, x1, zt), (x0, h0, w0, h1), (w1, h0, x1, h1)):
-                    f = [P(q[0], q[1]), P(q[2], q[1]), P(q[2], q[3]), P(q[0], q[3])]; m.mesh(f, [(0, 1, 2, 3) if s < 0 else (3, 2, 1, 0)], MP, TURQ, smooth=False)
-                f = [P(w0, h0), P(w1, h0), P(w1, h1), P(w0, h1)]; g = [P(w0 + .02, h0 + .02, -.012), P(w1 - .02, h0 + .02, -.012), P(w1 - .02, h1 - .02, -.012), P(w0 + .02, h1 - .02, -.012)]; m.loft([f, g], PL, "#2E3538", cap=(False, False), ref=(c.x, 0, 2.1)); m.mesh(g, [(0, 1, 2, 3) if s < 0 else (3, 2, 1, 0)], "M_Glass", smooth=False)
-            m.mesh([P(mid - .010, z0 + .012, .004), P(mid + .010, z0 + .012, .004), P(mid + .010, z1 - .03, .004), P(mid - .010, z1 - .03, .004)], [(0, 1, 2, 3) if s < 0 else (3, 2, 1, 0)], RB, "#FFFFFF"); m.box((b - a, .060, .022), (mid, s * 1.385, 1.118), MB, STEEL, bevel=.004)
-            m.decal("door_sticker", .085, .1275, tuple(P(mid - .21 * s * -1, 1.60, .003)), yaw=0 if s < 0 else 180); m.sphere(.030, (b + .10, s * 1.372, 2.68), PL, "#F2A23A", 8, 5, (1, .5, 1))
+            z0, z1, d = 1.120, 2.780, .055; L = [(a, z0), (b, z0), (b, z1), (a, z1)]; out = [Vector((x, s * yz(z), z)) for x, z in L]; inn = [Vector((x + (.03 if x == a else -.03), s * (yz(z) - d), z + (.012 if z == z0 else -.03))) for x, z in L]; c = Vector(((a + b) / 2, 0, 2.0)); mid = c.x
+            m.loft([out, inn], PL, "#2E3538", cap=(False, False), ref=(c.x, s * 30, 2.0))
+            for x, w in ((a + .03, -.03), (b - .03, .03)): m.box((.05, .05, z1 - z0 - .05), (x + w / 2, s * 1.33, 1.95), PL, "#EDE7D6", bevel=0)
+            m.box((b - a, .060, .022), (mid, s * 1.385, 1.118), MB, STEEL, bevel=.004); m.sphere(.030, (b + .10, s * 1.372, 2.68), PL, "#F2A23A", 8, 5, (1, .5, 1))
     # yan yazılar
     for s in (-1, 1):
         yw = 0 if s < 0 else 180
@@ -920,6 +915,85 @@ def track(m):
                 m.box((.075, .060, .020), (x, s * .5665 + e * .078, .110), MB, "#6E5C50", bevel=0)
 
 
+TUNNEL = (22.0, 7.5, 8.6)  # tepenin boyu, yarı eni, yüksekliği
+
+
+def tunnel_hill(x, y):
+    """Tepe yüksekliği; x kapıdan içeri (0..22), y eksenden."""
+    L, W, H = TUNNEL; t = min(1, abs(y) / W); f = min(1, max(0, L - x) / 7.5); f = math.sin(f * math.pi / 2)
+    return H * (1 - t * t) ** .8 * f
+
+
+@veh("SM_TrainTunnel")
+def tunnel(m):
+    # Ağaçlı tepe ve taş kapı: hattın görünen ucu. Kapı +X'e bakar, tepe -X yönünde 22 m sürer.
+    rn = m.rng; L, W, H = TUNNEL; ST, GR, DK = "#C9C0AE", "#8E8778", "#3A3833"
+    nx, ny = 22, 20; V, F = [], []
+    for i in range(nx + 1):
+        for j in range(ny + 1):
+            x = L * i / nx; y = W * math.sin((j / ny * 2 - 1) * math.pi / 2); e = j in (0, ny) or i == nx
+            V.append((-x - .25 * (i == 0), y, -.40 if e else max(-.3, tunnel_hill(x, y) + (0 if i == 0 else rn.uniform(-.22, .22)) - .1)))
+    for i in range(nx):
+        for j in range(ny):
+            a = i * (ny + 1) + j; F.append((a, a + 1, a + ny + 2, a + ny + 1))
+    m.mesh(V, F, "M_Grass", "#DCE6BE")
+    R, zs, n = 2.6, 3.55, 24                             # kemer: yarı açıklık, üzengi kotu
+    I = [(-R, -.4), (-R, 1.2), (-R, 2.4)] + [(-R * math.cos(math.pi * k / 16), zs + R * math.sin(math.pi * k / 16)) for k in range(17)] + [(R, 2.4), (R, 1.2), (R, -.4)]
+    O = [(-7.8, -.4), (-7.8, .7), (-7.8, 1.7), (-7.0, 3.3), (-6.2, 4.95), (-5.4, 6.55), (-4.6, 8.2), (-3.5, 8.2), (-2.5, 8.2), (-1.7, 8.2), (-.85, 8.2)]; O = O + [(0, 8.2)] + [(-y, z) for y, z in reversed(O)]
+    assert len(I) == len(O) == 23
+    d = .55; V = [(0, *q) for q in I] + [(0, *q) for q in O] + [(-d, *q) for q in O]; k = len(I)
+    m.mesh(V[:2 * k], [(a + 1, a, a + k, a + k + 1) for a in range(k - 1)], "M_Concrete", ST, smooth=False)
+    m.mesh(V[k:], [(a + 1, a, a + k, a + k + 1) for a in range(k - 1)], "M_Concrete", ST, smooth=False)
+    m.mesh([(-d, *q) for q in O] + [(-d, *q) for q in I], [(a, a + 1, a + k + 1, a + k) for a in range(k - 1)][::-1], "M_Concrete", GR, smooth=False)
+    m.mesh([(0, *q) for q in I] + [(-15.6, *q) for q in I], [(a, a + 1, a + k + 1, a + k) for a in range(k - 1)], "M_Concrete", DK)
+    m.mesh([(-15.5, *q) for q in I], [tuple(range(k))[::-1]], PL, "#0B0C0E", smooth=False)
+    # taş sıraları, kemer taşları, harpuşta
+    def blk(y0, y1, z0, z1, e=.07, tint=ST): m.box((e + .06, y1 - y0 - .03, z1 - z0 - .03), (e / 2 - .03, (y0 + y1) / 2, (z0 + z1) / 2), "M_Concrete", m.vary(tint, .09), bevel=.02)
+    zz = [-.4 + .55 * q for q in range(17)]
+    for q in range(15):
+        z0, z1 = zz[q], zz[q + 1]; lim = 7.75 if z1 <= 1.75 else min(7.75, 4.55 + (8.2 - z1) * 3.2 / 6.5); g = R + .55 if z0 < zs else (math.sqrt(max(0, (R + .55) ** 2 - (z0 - zs) ** 2)))
+        for s in (-1, 1):
+            y = g + (.0 if q % 2 else .45)
+            if q % 2 == 0 and y < lim: blk(*sorted((s * g, s * min(lim, g + .45))), z0, z1, .05)
+            while y < lim - .2:
+                w = min(1.05, lim - y); w = lim - y if lim - y - w < .3 else w; blk(*sorted((s * y, s * (y + w))), z0, z1, .05); y += w
+    for a in range(17):
+        u = math.pi * (a + .5) / 17; r0, r1 = R - .02, R + (.78 if a == 8 else .56); h = math.pi / 34 - .005; e = .20 if a == 8 else .13
+        ring = lambda x: [(x, -r * math.cos(u + s), zs + r * math.sin(u + s)) for r, s in ((r0, -h), (r0, h), (r1, h), (r1, -h))]
+        m.loft([ring(-.05), ring(e)], "M_StonePaving", m.vary("#E4DAC6", .05), ref=(0, -(R + .25) * math.cos(u), zs + (R + .25) * math.sin(u)))
+    for s in (-1, 1):
+        for q in range(7): m.box((.18, .56, .53), (.04, s * (R + .27), -.13 + q * .565), "M_StonePaving", m.vary("#E4DAC6", .05), bevel=.02)
+        m.box((.85, .34, 7.3), (-.27, s * 6.24, 5.05), "M_StonePaving", "#D8CDB8", (s * 26.2, 0, 0), bevel=.03); m.box((.85, .5, .35), (-.27, s * 7.75, 1.72), "M_StonePaving", "#D8CDB8", bevel=.03)
+    m.box((.95, 9.5, .34), (-.27, 0, 8.36), "M_StonePaving", "#D8CDB8", bevel=.03); m.box((.12, 2.5, .62), (.05, 0, 7.45), "M_StonePaving", "#EFE7D6", bevel=.02)
+    m.face([(p.x, p.z) for p in circle(.24, 22, axis="Y")], "train_logo", (.116, 0, 7.45), 90)
+    m.dirt(.30, .80)
+
+
+@veh("SM_TrainDoor")
+def train_door(m):
+    # Vagon kapısının tek kanadı (KofteRail açar). Köken kanadın ortası, ray üstü; dış yüzü -Y, kesiti gövdeyi izler.
+    yz = lambda z: float(np.interp(z, [q[1] for q in SEC[:9]], [q[0] for q in SEC[:9]])); w, z0, z1, h0, h1 = .306, 1.134, 2.748, 1.76, 2.56
+    P = lambda x, z, e: Vector((x, -(yz(z) - .060 - e), z))
+    for e, flip in ((0, False), (.022, True)):
+        q = (3, 2, 1, 0) if flip else (0, 1, 2, 3)
+        for a, b, c, g in ((-w, z0, w, h0), (-w, h1, w, z1), (-w, h0, -w + .11, h1), (w - .11, h0, w, h1)): m.mesh([P(a, b, e), P(c, b, e), P(c, g, e), P(a, g, e)], [q], MP, TURQ if not flip else CREAM, smooth=False)
+    rim = lambda a, b0, b1: [[P(x, z, e) for x, z in ((-a, b0), (a, b0), (a, b1), (-a, b1))] for e in (0, .022)]
+    m.loft(rim(w, z0, z1), PL, "#2E3538", cap=(False, False)); i = rim(w - .11, h0, h1); m.loft(i, PL, "#2E3538", cap=(False, False), ref=(0, 60, 2.1))
+    m.mesh([P(x, z, .011) for x, z in ((-w + .11, h0), (w - .11, h0), (w - .11, h1), (-w + .11, h1))], [(0, 1, 2, 3)], "M_Glass", smooth=False)
+    for s in (-1, 1): m.tube([P(s * (w + .003), z0, .011), P(s * (w + .003), h0, .011), P(s * (w + .003), z1, .011)], .010, RB, "#FFFFFF", 5)
+    m.decal("door_sticker", .085, .1275, tuple(P(0, 1.60, -.003)))
+
+
+@veh("SM_TrainBoard")
+def train_board(m):
+    # Perondaki iki yüzlü sefer göstergesi; yazısı oyunda canlıdır (KofteRail). Köken ekranın ortası; yüzleri ±Y.
+    m.box((2.30, .16, .62), (0, 0, 0), MP, "#2B4A6E", bevel=.02)
+    for s in (-1, 1):
+        m.box((2.18, .012, .50), (0, s * .082, 0), PL, "#0D0F12", bevel=.003)
+        m.tube([(s * .85, 0, .30), (s * .85, 0, .72)], .022, MP, "#5E686E", 8)
+    m.box((2.34, .20, .035), (0, 0, .325), MP, "#5FB8A6", bevel=.006)
+
+
 @veh("SM_CatenaryPole")
 def catenary(m):
     # Yerleşimde yaw 180 ile hattın kuzeyindedir: konsol +Y yönüne, ray eksenine (2.15 m) uzanır.
@@ -991,7 +1065,8 @@ def station_bench(m):
     m.dirt(.15, .84); m.collide((1.80, .46, .43), (0, 0, .215)); m.collide((1.80, .10, .40), (0, .20, .62))
 
 
-NOTES.update(SM_TrainCar="köken ray üstünde; makinist kabini +X, körük -X; gövde ve klima 3.76 m, açık pantograf 4.62 m; özgün hat: Hoshino Dentetsu (星野電鉄)",
+NOTES.update(SM_TrainTunnel="kapı +X'e bakar, tepe -X yönünde 22 m; z 0 = ray yatağı", SM_TrainDoor="tek kanat; kapalıyken kapı ortasından ±0.314 m", SM_TrainBoard="canlı yazı ±Y yüzlerinde, 2.18 x 0.50 m",
+             SM_TrainCar="köken ray üstünde; makinist kabini +X, körük -X; gövde ve klima 3.76 m, açık pantograf 4.62 m; özgün hat: Hoshino Dentetsu (星野電鉄)",
              SM_TrackSeg="en yüksek nokta = ray üstü (z 0.24); 6 m, X boyunca döşenir", SM_KeiVan="burnu -Y", SM_KeiCar="burnu -Y", SM_Scooter="burnu -Y",
              SM_CatenaryPole="konsol +Y yönüne 2.15 m uzanır (yerleşimde yaw 180); temas teli z 4.65; X boyunca ±11.4 m tel parçası modelin içinde")
 

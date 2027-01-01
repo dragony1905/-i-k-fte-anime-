@@ -798,7 +798,8 @@ UMaterial* FKofteMaterials::LiveText()
 float in_ = saturate(-max(max(abs(WP.x) - 440.0, abs(WP.y + 1000.0) - 420.0), WP.z - 330.0) / 22.0) * saturate(Room.a * 4.0 - 3.0);
 float3 light = lerp(Horizon.rgb * 0.62 + Zenith.rgb * 0.38 + SunCol.rgb * 0.35 * (1.0 - SunDr.a), Room.rgb * 1.1, in_);
 Alpha = T.a;
-return T.rgb * light;)"), CMOT_Float3, {{"T", G.Tex(TEXT("SlateUI"), TEXT("T_SignsShop_BC")), 5}, {"WP", G.Node<UMaterialExpressionWorldPosition>()}, {"Room", G.World(TEXT("Room"))}, {"Horizon", G.World(TEXT("Horizon"))}, {"Zenith", G.World(TEXT("Zenith"))}, {"SunCol", G.World(TEXT("SunColor"))}, {"SunDr", G.World(TEXT("SunDir"))}}, {{"Alpha", CMOT_Float1}});
+float led = step(T.b, T.r * 0.05) * step(0.02, T.r); // mavisi olmayan kehribar yazı: istasyonun ışıklı göstergesi, gece de parlar
+return T.rgb * lerp(light, max(light, 1.7), led);)"), CMOT_Float3, {{"T", G.Tex(TEXT("SlateUI"), TEXT("T_SignsShop_BC")), 5}, {"WP", G.Node<UMaterialExpressionWorldPosition>()}, {"Room", G.World(TEXT("Room"))}, {"Horizon", G.World(TEXT("Horizon"))}, {"Zenith", G.World(TEXT("Zenith"))}, {"SunCol", G.World(TEXT("SunColor"))}, {"SunDr", G.World(TEXT("SunDir"))}}, {{"Alpha", CMOT_Float1}});
 	G.To(E, TEXT("return"), MP_EmissiveColor);
 	G.To(E, TEXT("Alpha"), MP_Opacity);
 	Finish(M);

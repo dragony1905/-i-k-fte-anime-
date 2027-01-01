@@ -1,0 +1,24 @@
+{
+ "name": "SM_TrainDoor",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_TrainDoor.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_TrainDoor.glb",
+ "triangles": 88,
+ "dimensions_m": [
+  0.636,
+  0.062,
+  1.614
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Plastic",
+  "M_Glass",
+  "M_Rubber",
+  "M_SignsProps"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "tek kanat; kapalıyken kapı ortasından ±0.314 m"
+}

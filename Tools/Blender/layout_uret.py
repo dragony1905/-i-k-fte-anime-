@@ -131,7 +131,8 @@ for i, (x, k_) in enumerate(((-45.0, "SM_BikeCity"), (-44.3, "SM_BikeSport"), (-
 add("SM_TreeGreenA", -45.0, 13.4, SW, 40, .8); add("SM_HedgeSeg", -45.0, 11.9, SW); add("SM_HedgeSeg", -43.4, 11.9, SW); add("SM_HedgeSeg", -41.8, 11.9, SW)
 # sakuralar: Maison'un iki yanı, demiryolu boyu, park
 add("SM_SakuraTreeA", -6.55, -5.80, SW, 25, .72); add("SM_SakuraTreeB", 9.55, -6.35, SW, 140, .72); add("SM_SakuraTreeB", -17.2, 15.7, SW, 60, .8)
-for i, x in enumerate((-20.6, -4.6, 9.4, 23.0, 36.8)): add("SM_SakuraTree" + "AB"[i % 2], x, 36.6, .05, 70 * i, .95 + .07 * (i % 3))
+for i, x in enumerate((None, -4.6, 9.4, 23.0, 36.8)):
+    if x: add("SM_SakuraTree" + "AB"[i % 2], x, 36.6, .05, 70 * i, .95 + .07 * (i % 3))   # ilkinin yerinde istasyonun bekleme salonu var
 add("SM_SakuraTreeA", -44.4, 35.9, .05, 200, .85)
 for x, y, s_, k_ in ((14.6, 18.2, 1.0, "SM_SakuraTreeA"), (20.4, 18.0, .92, "SM_SakuraTreeB"), (22.8, 25.9, .95, "SM_SakuraTreeA"), (34.2, 25.7, 1.0, "SM_SakuraTreeB"), (42.7, 19.2, .95, "SM_SakuraTreeA"), (42.6, 24.9, .9, "SM_SakuraTreeB"), (15.0, 25.6, .85, "SM_TreeGreenA"), (26.4, 17.7, .9, "SM_TreeGreenB"), (39.6, 17.5, .9, "SM_TreeGreenA")): add(k_, x, y, SW, 37 * x, s_)
 # park
@@ -162,6 +163,10 @@ add("SM_Scooter", -9.0, -5.35, SW, 95)
 trk = man("SM_TrackSeg"); zt = -(trk["dimensions_m"][2] if trk and "dimensions_m" in trk else .24)
 for i in range(25): add("SM_TrackSeg", -72 + 6 * i, PLAN["railway"]["track_y"], round(zt, 3))
 for x in (-66, -44.5, -22.5, .5, 23, 45.5, 67): add("SM_CatenaryPole", x, 43.35, -.05, 180)
+for s_ in (-1, 1):                                       # rayların iki ucu: tren tepenin altındaki tünele girer, tünelden çıkar (Kofte/Neighborhood: RailStop)
+    add("SM_TrainTunnel", s_ * 74.6, PLAN["railway"]["track_y"], -.2, 0 if s_ < 0 else 180)
+    for i, (u, y, z, k_) in enumerate(((4.0, -2.6, 7.4, "SM_TreeGreenA"), (7.5, 2.4, 7.5, "SM_TreeGreenB"), (11.5, -1.2, 8.0, "SM_TreeGreenA"), (15.5, 3.4, 6.3, "SM_TreeGreenA"), (17.0, -3.6, 5.6, "SM_TreeGreenB"))):
+        add(k_, s_ * (74.6 + u), PLAN["railway"]["track_y"] + y * s_, z - .35, 80 * i, .72 + .08 * (i % 3), tag="arka")
 for x in (-27.5, -9.3): add("SM_TrainCar", x, PLAN["railway"]["track_y"], 0, 0, tag="tren")
 for i in range(36): add("SM_FenceWire", -24.9 + i * 2.0, 34.62, .06, 0) if -24.9 + i * 2.0 < 46 else None
 for x in (-45.0, -43.2): add("SM_FenceWire", x, 34.62, .06, 0)
@@ -174,7 +179,7 @@ B = "SM_Backdrop"
 for i, x in enumerate((-65, -39, -13, 13, 39, 65)): add(B + "CABCAB"[i], x, 53.5 + (i % 2) * 2, 0, 0, tag="arka")
 for i, x in enumerate((-52, -26, 0, 26)): add(B + "BCABC"[i], x, -24.4 - (i % 2) * 1.5, 0, 180, tag="arka")
 for s_ in (-1,):                                         # doğu ufku meydan bölgesinde (meydan.py)
-    add(B + ("A" if s_ < 0 else "C"), s_ * 61, 14.6, 0, 0, tag="arka"); add(B + "A", s_ * 60, -14.6, 0, 180, tag="arka"); add(B + "B", s_ * 91, 3.0, 0, 90 if s_ < 0 else 270, tag="arka"); add(B + ("B" if s_ > 0 else "C"), s_ * 88, 31.0, 0, 90 if s_ < 0 else 270, tag="arka"); add(B + "A", s_ * 62, 24.0 - .8, 0, 180, tag="arka")
+    add(B + ("A" if s_ < 0 else "C"), s_ * 61, 14.6, 0, 0, tag="arka"); add(B + "A", s_ * 60, -14.6, 0, 180, tag="arka"); add(B + "B", s_ * 91, 3.0, 0, 90 if s_ < 0 else 270, tag="arka"); add(B + ("B" if s_ > 0 else "C"), s_ * 104, 31.0, 0, 90 if s_ < 0 else 270, tag="arka"); add(B + "A", s_ * 62, 24.0 - .8, 0, 180, tag="arka")
 # batı kapısının yolu (env_ground.WEST): virajın dışı, iç yanı ve ucu kapalı
 add(B + "B", -91, -23.0, 0, 90, tag="arka"); add(B + "C", -79.5, -43.9, 0, 180, tag="arka"); add(B + "A", -68.0, -30.0, 0, 270, tag="arka")
 add("SM_BackdropHills", 72, 8, 0, 0, 1.45, tag="arka")    # halka şehrin bütün bölgelerini çevreler: x -145..289

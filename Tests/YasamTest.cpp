@@ -328,6 +328,27 @@ TEST(yasam, tren_yolculugu)
 	CHECK(S.Town.Beach.bVisible && S.Town.Beach.X == RailStop(1).In);
 	for (int N = 0; N < 400 && !S.Town.Beach.IsBoarding(RailStop(1)); ++N) S.Tick(0.1f);
 	CHECK(S.Town.Beach.IsBoarding(RailStop(1)));
+	// trenin göründüğü ve kaybolduğu yerde iki vagon da tünelin içindedir; durakta ikisi de görünür; kapılar yalnız dururken açıktır
+	for (int32_t I = 0; I < NumRailStops; ++I)
+	{
+		const FRailStop& R = RailStop(I);
+		for (const float Side : {-1.0f, 1.0f})
+		{
+			CHECK(InTunnel(R, R.In + Side * TrainCarHalf, TrainCarHalf) && InTunnel(R, R.Out + Side * TrainCarHalf, TrainCarHalf));
+			CHECK(!InTunnel(R, R.StopX + Side * TrainCarHalf, TrainCarHalf));
+		}
+		FTrain T;
+		T.bVisible = true;
+		T.X = R.In;
+		T.DwellLeft = FTrain::DwellFor;
+		int Open = 0;
+		while (T.bVisible)
+		{
+			T.Step(R, 0.1f, 600.0);
+			if (T.IsOpen(R)) { ++Open; CHECK(std::abs(T.X - R.StopX) < 0.06f); }
+		}
+		CHECK(Open > 70 && Open < 85);
+	}
 	// ertesi gün tarife yeniden başlar
 	S.Clock.Minute = 12.0 * 60.0;
 	S.Tick(0.1f);

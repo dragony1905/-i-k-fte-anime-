@@ -1950,7 +1950,15 @@ bool AKofteSmoke::RunCity()
 			if (Now - HeldMinute > 45.0) { Check(TEXT("tren"), false, RideSeen + TEXT("binilemedi")); Go(); return true; }
 			if (!S.Town.Train.IsBoarding(Here)) { CityAge = 111; return true; }
 			if (CityAge == 116) { ShootFrom(KofteUE::ToUE(FVec2(-41.0f, 38.4f), 3.0), KofteUE::ToUE(FVec2(-27.0f, 40.4f), 2.2), 70.0f, TEXT("tren_peronda")); Wait = 5; return true; }
-			if (CityAge == 118) PC->SetViewTarget(Hero);
+			if (CityAge == 118)
+			{
+				float Worst = 0.0f;
+				const int32 Folk = Rail->NumPassengers(0, Worst);
+				if (Rail->DoorsOpen(0) < 0.9f) RideSeen += FString::Printf(TEXT("KAPILAR ACILMADI (%.2f); "), Rail->DoorsOpen(0));
+				if (Folk < 2 || Worst > 14.0f) RideSeen += FString::Printf(TEXT("YOLCULAR: %d kisi, koltuktan %.0f cm; "), Folk, Worst);
+				if (!Rail->BoardText(0).Contains(TEXT("Sahil"))) RideSeen += FString::Printf(TEXT("GOSTERGE: %s; "), *Rail->BoardText(0));
+				PC->SetViewTarget(Hero);
+			}
 			if (CityAge >= 124 && CityAge % 8 == 0) TapFor(Offered(EKofteUse::Train));
 			return true;
 		}
@@ -1958,6 +1966,7 @@ bool AKofteSmoke::RunCity()
 		if (Rail->IsRiding() && Now + HeldMinute < 90.0)
 		{
 			RideTop = FMath::Max(RideTop, FMath::Abs(S.Town.Train.X - Here.StopX));
+			if (RideTop > 4.0f && RideTop < 30.0f && !PC->Passing() && Rail->DoorsOpen(0) > 0.0f && !RideSeen.Contains(TEXT("KAPI ACIK"))) RideSeen += TEXT("KAPI ACIK GITTI; ");
 			if (!bRideShot && RideTop > 20.0f && !PC->Passing()) { bRideShot = true; Shoot(TEXT("tren_ici")); Wait = 3; }
 			CityAge = 201;
 			return true;
@@ -1965,10 +1974,34 @@ bool AKofteSmoke::RunCity()
 		if (CityAge < 216) return true;
 		const FVector At = Hero->GetActorLocation();
 		if (CityAge == 216) { ShootFrom(KofteUE::ToUE(FVec2(50.0f, -86.2f), 3.2), KofteUE::ToUE(FVec2(35.0f, -84.4f), 2.2), 74.0f, TEXT("sahil_istasyonu")); Wait = 5; return true; }
-		PC->SetViewTarget(Hero);
-		Check(TEXT("tren"), RideSeen.IsEmpty() && bRideShot && Rail->Trips() > 0 && !Rail->IsRiding() && Hero->Stance() == EKofteStance::Free && AKofteRail::PlatformAt(At) == 1 && CashBefore - S.Cash == TrainFare && Town->Districts()[5]->IsReady(),
+		if (CityAge == 217)
+		{
+			PC->SetViewTarget(Hero);
+			Check(TEXT("tren"), RideSeen.IsEmpty() && bRideShot && Rail->Trips() > 0 && !Rail->IsRiding() && Hero->Stance() == EKofteStance::Free && AKofteRail::PlatformAt(At) == 1 && CashBefore - S.Cash == TrainFare && Town->Districts()[5]->IsReady(),
 			RideSeen + FString::Printf(TEXT("%.1f,%.1f; ayak %.0f cm; %.0f m gidince karardi; %d yen; %s"), KofteUE::FromUE(At).X, KofteUE::FromUE(At).Y, At.Z - 82.0, RideTop, static_cast<int32>(CashBefore - S.Cash), KofteUE::Str(There.NameTr).GetCharArray().GetData()));
-		Rail->Abandon();
+			Rail->Abandon();
+			Put({-15.6f, 38.1f}, 180.0f); // perondan bekleme salonuna yürünür
+			Hero->SetActorLocation(KofteUE::ToUE(FVec2(-15.6f, 38.1f), TrainPlatformH + 0.9), false, nullptr, ETeleportType::ResetPhysics);
+			PC->SetControlRotation(FRotator(-8, 90, 0));
+			return true;
+		}
+		if (CityAge < 224) return true;
+		if (CityAge == 224) { Press(EKeys::W, true); HeldMinute = -Now; return true; }
+		if (CityAge < 300)
+		{
+			if (KofteUE::FromUE(At).Y > 36.2f && Now + HeldMinute < 5.0) { CityAge = 225; return true; }
+			Press(EKeys::W, false);
+			Check(TEXT("bekleme_salonu"), KofteUE::FromUE(At).Y < 36.6f && At.Z > TrainPlatformH * 100.0 + 60.0, FString::Printf(TEXT("%.1f,%.1f; ayak %.0f cm"), KofteUE::FromUE(At).X, KofteUE::FromUE(At).Y, At.Z - 82.0));
+			ShootFrom(KofteUE::ToUE(FVec2(-13.9f, 37.0f), 2.75), KofteUE::ToUE(FVec2(-19.5f, 35.4f), 1.9), 84.0f, TEXT("bekleme_salonu"));
+			Wait = 5;
+			CityAge = 300;
+			return true;
+		}
+		if (CityAge < 302) return true;
+		if (CityAge == 302) { S.Town.Train = FTrain(); S.Town.Train.bVisible = true; S.Town.Train.X = -64.0f; return true; } // ilk vagon tünelin ağzında
+		if (CityAge == 304) { ShootFrom(KofteUE::ToUE(FVec2(-52.0f, 36.0f), 3.2), KofteUE::ToUE(FVec2(-74.0f, 41.5f), 3.2), 62.0f, TEXT("tren_tuneli")); Wait = 5; return true; }
+		if (CityAge < 306) return true;
+		PC->SetViewTarget(Hero);
 		Go();
 		return true;
 	}

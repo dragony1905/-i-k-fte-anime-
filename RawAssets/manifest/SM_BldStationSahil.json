@@ -4,7 +4,7 @@
  "type": "static",
  "fbx": "RawAssets/Meshes/Environment/SM_BldStationSahil.fbx",
  "glb": "RawAssets/Meshes/Environment/SM_BldStationSahil.glb",
- "triangles": 6580,
+ "triangles": 7302,
  "dimensions_m": [
   38.0,
   6.602,
@@ -27,9 +27,10 @@
   "M_Trim",
   "M_PaperGlow",
   "M_Sidewalk",
+  "M_Glass",
   "M_MetalCorrugated"
  ],
- "collisions": 12,
+ "collisions": 20,
  "license": "Özgün (bu proje için kodla üretildi)",
  "source": "Tools/Blender/env_buildings.py",
  "note": "mahalle binası",
@@ -87,6 +88,46 @@
   {
    "mesh": "SM_StationBench",
    "at": [
+    14.75,
+    -0.53,
+    1.1
+   ],
+   "yaw": 180,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_StationBench",
+   "at": [
+    16.65,
+    -0.53,
+    1.1
+   ],
+   "yaw": 180,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_VendingMachineC",
+   "at": [
+    19.95,
+    -0.45,
+    1.1
+   ],
+   "yaw": 180,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_PlanterBoxA",
+   "at": [
+    18.55,
+    -0.57,
+    1.1
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "mesh": "SM_StationBench",
+   "at": [
     -6.4,
     2.1,
     1.1
@@ -133,6 +174,16 @@
    ],
    "yaw": 180,
    "scale": 1.0
+  },
+  {
+   "mesh": "SM_TrainBoard",
+   "at": [
+    4.8,
+    2.62,
+    3.45
+   ],
+   "yaw": 0,
+   "scale": 1.0
   }
  ],
  "lamps": [
@@ -146,6 +197,17 @@
    "color": "#FFF6E0",
    "radius_m": 6.0,
    "power": 1.0
+  },
+  {
+   "type": "interior",
+   "at": [
+    17.0,
+    0.4,
+    3.43
+   ],
+   "color": "#FFF1D6",
+   "radius_m": 5.0,
+   "power": 0.9
   },
   {
    "type": "interior",
@@ -193,6 +255,97 @@
   }
  ],
  "collision_boxes": [
+  {
+   "at": [
+    17.0,
+    0.4,
+    0.55
+   ],
+   "size": [
+    7.4,
+    2.7,
+    1.1
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    17.0,
+    -0.89,
+    2.41
+   ],
+   "size": [
+    7.4,
+    0.12,
+    2.62
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    13.36,
+    0.4,
+    2.41
+   ],
+   "size": [
+    0.12,
+    2.7,
+    2.62
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    20.64,
+    0.4,
+    2.41
+   ],
+   "size": [
+    0.12,
+    2.7,
+    2.62
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    15.425,
+    1.69,
+    2.41
+   ],
+   "size": [
+    4.25,
+    0.12,
+    2.62
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    19.975,
+    1.69,
+    2.41
+   ],
+   "size": [
+    1.45,
+    0.12,
+    2.62
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    17.0,
+    0.25,
+    3.78
+   ],
+   "size": [
+    8.0,
+    3.0,
+    0.16
+   ],
+   "yaw": 0.0
+  },
   {
    "at": [
     -5.0,
@@ -338,12 +491,25 @@
   },
   {
    "at": [
-    16.85,
+    10.5,
     1.85,
     1.65
    ],
    "size": [
-    18.3,
+    5.6,
+    0.06,
+    1.1
+   ],
+   "yaw": 0.0
+  },
+  {
+   "at": [
+    23.35,
+    1.85,
+    1.65
+   ],
+   "size": [
+    5.3,
     0.06,
     1.1
    ],

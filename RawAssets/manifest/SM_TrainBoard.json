@@ -1,0 +1,21 @@
+{
+ "name": "SM_TrainBoard",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_TrainBoard.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_TrainBoard.glb",
+ "triangles": 232,
+ "dimensions_m": [
+  2.34,
+  0.2,
+  1.03
+ ],
+ "materials": [
+  "M_MetalPainted",
+  "M_Plastic"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "canlı yazı ±Y yüzlerinde, 2.18 x 0.50 m"
+}

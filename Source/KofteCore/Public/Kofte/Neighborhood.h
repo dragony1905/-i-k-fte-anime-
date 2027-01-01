@@ -126,7 +126,10 @@ struct FRailStop
 };
 constexpr int32_t NumRailStops = 2;
 constexpr float TrainPlatformH = 1.10f;
+constexpr float TrainCarHalf = 9.1f;   // vagon 18 m, aralık 18,2 m; tren iki vagondur
+constexpr float TrainInTunnel = 18.9f; // tren ortası, tünel ağzından bu kadar içerideyken bütünüyle görünmez (Tools/Blender/props_vehicles_rail.py: TUNNEL)
 KOFTECORE_API const FRailStop& RailStop(int32_t I); // 0 Hoshinodai, 1 Sahil
+KOFTECORE_API bool InTunnel(const FRailStop& S, float X, float Half); // ortası X'te, yarı boyu Half olan şey bütünüyle tünelde mi
 
 struct FTrain
 {
@@ -141,6 +144,7 @@ struct FTrain
 	// Tren görünür, yavaşlar, bekler, hızlanıp gider. O karede geliyorsa true döner
 	KOFTECORE_API bool Step(const FRailStop& S, float Dt, double Minute);
 	bool IsBoarding(const FRailStop& S) const { return bVisible && DwellLeft > 0.0f && std::fabs(X - S.StopX) < 0.06f; }
+	bool IsOpen(const FRailStop& S) const { return IsBoarding(S) && DwellLeft > 1.3f; } // kapılar kalkıştan önce kapanır
 	bool IsLeaving() const { return bVisible && DwellLeft <= 0.0f; }
 	template <class Ar> void Serialize(Ar& A) { A & bVisible & X & DwellLeft & NextMinute & bAnnounced; }
 };

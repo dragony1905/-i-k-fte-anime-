@@ -1,0 +1,24 @@
+{
+ "name": "SM_TrainTunnel",
+ "category": "Environment",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Environment/SM_TrainTunnel.fbx",
+ "glb": "RawAssets/Meshes/Environment/SM_TrainTunnel.glb",
+ "triangles": 7901,
+ "dimensions_m": [
+  22.205,
+  16.0,
+  9.119
+ ],
+ "materials": [
+  "M_Grass",
+  "M_Concrete",
+  "M_Plastic",
+  "M_StonePaving",
+  "M_SignsProps"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "kapı +X'e bakar, tepe -X yönünde 22 m; z 0 = ray yatağı"
+}

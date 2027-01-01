@@ -1387,6 +1387,54 @@ def _(): return station("SM_BldStation")
 def _(): return station("SM_BldStationSahil", sahil=True)
 
 
+BX0, BX1, BY0 = 13.3, 20.7, -.95                         # bekleme salonu: peronun arkasında, peron kotunda (istasyon kökenine göre)
+BKAPI = (17.55, 19.25)                                   # kapı açıklığı
+
+
+def bekleme(m, yp, PH, sahil):
+    """Camlı bekleme salonu: kapısı perona açılır, içinde banklar, otomat, tarife ve ışık vardır. İçine girilir."""
+    W, D, H = BX1 - BX0, yp - BY0, 2.62; cx, cy = (BX0 + BX1) / 2, (BY0 + yp) / 2; navy, mint, white, wd, fr = "#2B4A6E", "#5FB8A6", "#F5F1E6", "#D9BFA0", "#5E686E"; t = .12
+    m.bx((BX0 - .05, BY0 - .05, -.2), (BX1 + .05, yp - .01, PH - .02), "M_Concrete", "#BDBAB0", skip="d")
+    m.quads([[V3((BX0, BY0, PH)), V3((BX1, BY0, PH)), V3((BX1, yp, PH)), V3((BX0, yp, PH))]], "M_WoodWarm", "#D9B98C")
+    def panel(f, L, kapi=None):
+        """Alt ahşap, üst cam; kapi: (u0, u1) açık geçit."""
+        spans = [(0, L)] if not kapi else [(0, kapi[0]), (kapi[1], L)]
+        for a, b in spans:
+            f.box(a, PH, b, PH + .82, -t, 0, "M_WoodWarm", wd, skip="", grain=2); f.box(a, PH + .82, b, PH + .90, -t - .02, .03, "M_WoodDark", "#C9AE90", skip=""); n = max(1, round((b - a) / 1.35)); w = (b - a) / n
+            f.box(a, PH + 2.28, b, PH + 2.36, -t, 0, "M_MetalPainted", navy, skip="")
+            for i in range(n + 1): u = min(max(a + i * w, a + .035), b - .035); f.box(u - .035, PH + .90, u + .035, PH + 2.28, -t + .02, -.02, "M_MetalPainted", navy, skip="td")
+            for i in range(n): m.quads([[f.p(a + i * w + .03, PH + .90, -t / 2), f.p(a + (i + 1) * w - .03, PH + .90, -t / 2), f.p(a + (i + 1) * w - .03, PH + 2.28, -t / 2), f.p(a + i * w + .03, PH + 2.28, -t / 2)]], "M_Glass", "#FFFFFF")
+        f.box(0, PH + 2.36, L, PH + H, -t, 0, "M_Siding", white, skip="")
+        if kapi:
+            a, b = kapi
+            for u in (a, b): f.box(u - .05, PH, u + .05, PH + 2.36, -t - .01, .02, "M_MetalPainted", mint, skip="d")
+            f.box(a + .05, PH + .001, b - .05, PH + .012, -t, .02, "M_Chrome", "#C9CED0", skip="bd")
+            for i in range(2):                              # açık duran iki cam kanat, duvarın iç yüzünde
+                u0 = b + .06; u1 = u0 + .80
+                if i: u0, u1 = a - .86, a - .06
+                for x0, x1, y0, y1 in ((u0, u1, .02, .14), (u0, u1, 2.14, 2.26), (u0, u0 + .07, .14, 2.14), (u1 - .07, u1, .14, 2.14)): f.box(x0, PH + y0, x1, PH + y1, -t - .055, -t - .02, "M_MetalPainted", mint, skip="")
+    panel(Face(m, BX1, yp, 180), W, (BX1 - BKAPI[1], BX1 - BKAPI[0])); panel(Face(m, BX0, BY0, 0), W); panel(Face(m, BX1, BY0 + t, 90), D - 2 * t); panel(Face(m, BX0, yp - t, 270), D - 2 * t)
+    # tavan, saçak, çatı
+    m.quads([[V3((BX0, yp, PH + H - .03)), V3((BX1, yp, PH + H - .03)), V3((BX1, BY0, PH + H - .03)), V3((BX0, BY0, PH + H - .03))]], "M_WoodWarm", "#E9D2AC")
+    m.bx((BX0 - .30, BY0 - .35, PH + H), (BX1 + .30, yp - .02, PH + H + .13), "M_MetalPainted", "#52708A", skip=""); m.bx((BX0 - .32, BY0 - .37, PH + H - .03), (BX1 + .32, BY0 - .33, PH + H + .15), "M_MetalPainted", mint, skip="")
+    f = Face(m, BX0, BY0, 0)
+    f.shift(0, 0, -D / 2).striplight(.8, W - .8, PH + H - .04, 0, .16, "#FFF1D6", power=.9, radius=5.0)
+    # içerisi: iki bank, otomat, çöp kutusu, çiçek, tarife ve afişler
+    for x in (14.75, 16.65): m.sock("SM_StationBench", (x, BY0 + .42, PH), 180)
+    m.sock("SM_VendingMachineC", (19.95, BY0 + .50, PH), 180); m.sock("SM_PlanterBoxA", (18.55, BY0 + .38, PH), 0)
+    w = Face(m, BX0 + t, BY0, 90)
+    for u, k in ((.95, "timetable"), (1.75, "poster_sea")): w.box(u - .31, PH + 1.16, u + .31, PH + 2.02, -.03, .004, "M_WoodDark", "#C9AE90", skip=""); w.sign(u, PH + 1.59, .56, .79, .008, k)
+    g = Face(m, BX1, yp, 180)                              # kapının üstündeki levha perona bakar
+    c = BX1 - (BKAPI[0] + BKAPI[1]) / 2; g.box(c - .95, PH + 2.37, c + .95, PH + 2.60, .0, .035, "M_MetalPainted", navy, c=.006, skip="b")
+    from carsi import yazi
+    yazi(g, "待合室", c - .48, PH + 2.485, .15, .038, "#FFFFFF", "ja"); yazi(g, "Bekleme Salonu", c + .32, PH + 2.485, .11, .038, "#FFFFFF", "tr")
+    # çarpışma: taban, duvarlar (kapı açık), çatı
+    m.collide((W, D, PH), (cx, cy, PH / 2)); m.collide((W, t, H), (cx, BY0 + t / 2, PH + H / 2))
+    for x in (BX0 + t / 2, BX1 - t / 2): m.collide((t, D, H), (x, cy, PH + H / 2))
+    for a, b in ((BX0, BKAPI[0]), (BKAPI[1], BX1)): m.collide((b - a, t, H), ((a + b) / 2, yp - t / 2, PH + H / 2))
+    m.collide((W + .6, D + .3, .16), (cx, cy - .15, PH + H + .06))
+
+
 def station(name, sahil=False):
     """Küçük mahalle istasyonu. Köken: istasyon parselinin ortası, asfalt kotu (z=0). Peron üstü 1,10 m. sahil: aynı yapı, sahil hattının adıyla."""
     m = Bld(name, 33)
@@ -1436,7 +1484,9 @@ def station(name, sahil=False):
     B.box(0, PH - .14, PL, PH, .0, .05, "M_Concrete", "#E3E0D6", c=.015, skip="b"); B.wall(0, -.2, PL, PH - .14, (), "M_Concrete", "#A9A69C", d=-.12); m.quads([[V3((px0, py1 - .10, PH + .004)), V3((px1, py1 - .10, PH + .004)), V3((px1, py1 + .02, PH + .004)), V3((px0, py1 + .02, PH + .004))]], "M_RoadPaint", "#F4F4EE")
     for q in range(int(PL / 1.2)):                      # sarı kılavuz karoları
         x = px0 + q * 1.2; m.bx((x + .01, py1 - .84, PH), (x + 1.19, py1 - .55, PH + .012), "M_RoadPaint", "#F2C230", skip="bd")
-    for a, b in ((0, -W / 2 - px0 - .0), (W / 2 - px0, PL)): P.wall(a, 0, b, PH, (), "M_Concrete", "#BDBAB0", ground=True); P.shift(0, 0, -.10).railing(a, b, PH, 1.10, 0, "bars", "#DDE3E4", gap=.18, post=2.0)
+    for a, b in ((0, -W / 2 - px0 - .0), (W / 2 - px0, PL)): P.wall(a, 0, b, PH, (), "M_Concrete", "#BDBAB0", ground=True)
+    for a, b in ((0, -W / 2 - px0 - .0), (W / 2 - px0, BX0 - px0), (BX1 - px0, PL)): P.shift(0, 0, -.10).railing(a, b, PH, 1.10, 0, "bars", "#DDE3E4", gap=.18, post=2.0)
+    bekleme(m, yp, PH, sahil)
     for x, yaw in ((px0, 270), (px1, 90)): f = Face(m, x, py1 if yaw == 270 else yp, yaw); f.wall(0, 0, 2.0, PH, (), "M_Concrete", "#BDBAB0"); f.railing(.1, 1.95, PH, 1.10, -.05, "bars", "#DDE3E4", gap=.16)
     # peron çatısı: kelebek kesit, Y kolonlar
     cx0, cx1, yc, zc = -9.0, 15.0, 2.62, 4.15; cl = cx1 - cx0; f = Face(m, cx0, yc, 0)
@@ -1458,12 +1508,13 @@ def station(name, sahil=False):
         q = Face(m, x - .95, 1.98, 0); q2 = Face(m, x + .95, 2.06, 180)
         for g in (q, q2): g.box(0, PH + 1.45, 1.9, PH + 1.49 + h_, -.04, 0, "M_MetalPainted", "#D3D8DA", c=.006, skip="b"); isim(g, PH + 1.47 + h_ / 2, h_)
     g = Face(m, 1.2, 2.55, 0); g.box(0, 3.62, 1.5, 4.04, -.05, .05, "M_MetalPainted", navy, c=.006, skip=""); g.sign(.75, 3.83, 1.44, .40, .054, "st_track", True); Face(m, 2.7, 2.60, 180).sign(.75, 3.83, 1.44, .40, .008, "st_track", True)
-    m.sock("SM_StationBench", (-6.4, 2.10, PH), 180); m.sock("SM_StationBench", (6.2, 2.10, PH), 180); m.sock("SM_StationBench", (16.4, 2.10, PH), 180); m.sock("SM_VendingMachineC", (9.4, 2.16, PH), 180); m.sock("SM_TrashBins", (10.9, 2.08, PH), 180)
+    m.sock("SM_StationBench", (-6.4, 2.10, PH), 180); m.sock("SM_StationBench", (6.2, 2.10, PH), 180); m.sock("SM_StationBench", (16.4, 2.10, PH), 180); m.sock("SM_VendingMachineC", (9.4, 2.16, PH), 180); m.sock("SM_TrashBins", (10.9, 2.08, PH), 180); m.sock("SM_TrainBoard", (4.8, 2.62, 3.45), 0)   # yazısını KofteRail yazar
     # çarpışma
     for a, b in ((-W / 2, -2.3), (2.3, W / 2)): m.collide((b - a, D, H), ((a + b) / 2, cy, H / 2))
     m.collide((4.6, D, .8), (0, cy, 3.4)); m.collide((PL, 2.0, PH), (px0 + PL / 2, 2.75, PH / 2)); m.collide((4.6, 1.7, zi), (0, y0 + .75, zi / 2))
     for q in range(5): t = zi + (PH - zi) * (q + 1) / n; m.collide((4.6, .30, t), (0, yp - (5 - q) * .30 + .15, t / 2))
-    m.collide((-W / 2 - px0, .06, 1.1), ((px0 - W / 2) / 2, yp + .1, PH + .55)); m.collide((px1 - W / 2, .06, 1.1), ((px1 + W / 2) / 2, yp + .1, PH + .55))
+    m.collide((-W / 2 - px0, .06, 1.1), ((px0 - W / 2) / 2, yp + .1, PH + .55)); 
+    for a, b in ((W / 2, BX0), (BX1, px1)): m.collide((b - a, .06, 1.1), ((a + b) / 2, yp + .1, PH + .55))
     return m
 
 

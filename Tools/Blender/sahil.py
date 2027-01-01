@@ -633,7 +633,7 @@ ZINCIR = [(["crs_gecit_g", "shl_gecit", "shl_r2k", "shl_r2"], False),
           (["shl_s2", "shl_voley", "shl_kiyi_b", "shl_kiyi1", "shl_kiyi2", "shl_kule", "shl_orta", "shl_s3"], False), (["shl_r1", "shl_kale", "shl_kiyi1"], False),
           (["shl_s4", "shl_isk_bas", "shl_isk", "shl_isk_uc"], False)]
 # gezilebilir dikdörtgenler: x0, y0, x1, y1 (su yok)
-WALK = [(IST_X[0] + .4, -95.65, 66.9, -90.3), (-41.8 + IST[0], -90.65, -26.2 + IST[0], -87.35), (-45.7 + IST[0], -87.45, -8.3 + IST[0], -85.5), (119.15, -85.2, 123.45, -84.0), (66.6, -95.65, 149.4, -84.6), (96.2, -97.9, 101.8, -95.4), (119.0, -97.9, 123.6, -95.4), (67.8, -121.6, 148.3, -97.4),
+WALK = [(IST_X[0] + .4, -95.65, 66.9, -90.3), (-41.8 + IST[0], -90.65, -26.2 + IST[0], -87.35), (-45.7 + IST[0], -87.45, -8.3 + IST[0], -85.5), (-20.35 + IST[0], -89.6, -13.65 + IST[0], -87.25), (119.15, -85.2, 123.45, -84.0), (66.6, -95.65, 149.4, -84.6), (96.2, -97.9, 101.8, -95.4), (119.0, -97.9, 123.6, -95.4), (67.8, -121.6, 148.3, -97.4),
         (130.95, -135.0, 133.05, -113.0), (129.65, -138.7, 134.35, -134.7)]
 
 
@@ -693,12 +693,17 @@ def yerlesim():
     def ist(mesh, x, y, z=0.0, yaw=0, scale=1.0): add(mesh, x + IST[0], y + IST[1], z + IST[2], yaw, scale)
     ist("SM_BldStationSahil", -34.0, 35.65); ist("SM_StationGate", -34.0, 35.2, .12)
     for x in (-40.4, -27.8, -17.6): ist("SM_StationBench", x, 37.75, 1.1, 180)
-    ist("SM_VendingMachineC", -24.68, 37.671, 1.1, 180); ist("SM_TrashBins", -23.1, 37.73, 1.1, 180)
-    for i in range(27): add("SM_TrackSeg", 60.0 - i * 6.0, RAY_Y, IST[2] - .24, 0)
-    for i in range(7): add("SM_CatenaryPole", 51.0 - i * 22.5, RAY_Y + 2.15, IST[2] - .05, 180)
+    ist("SM_VendingMachineC", -24.68, 37.671, 1.1, 180); ist("SM_TrashBins", -23.1, 37.73, 1.1, 180); ist("SM_TrainBoard", -29.2, 38.27, 3.45)
+    for x in (-19.25, -17.35): ist("SM_StationBench", x, 35.12, 1.1, 180)      # bekleme salonu (env_buildings.bekleme)
+    ist("SM_VendingMachineC", -14.05, 35.2, 1.1, 180); ist("SM_PlanterBoxA", -15.45, 35.08, 1.1)
+    for i in range(22): add("SM_TrackSeg", 60.0 - i * 6.0, RAY_Y, IST[2] - .24, 0)
+    for i in range(6): add("SM_CatenaryPole", 51.0 - i * 22.5, RAY_Y + 2.15, IST[2] - .05, 180)
+    add("SM_TrainTunnel", -64.1, RAY_Y, IST[2] - .2, 0)                        # hattın görünen ucu (RailStop)
+    for i, (u, y, z, k_) in enumerate(((5.0, -2.8, 7.3, "SM_SahilCami"), (9.5, 2.2, 7.6, "SM_TreeGreenB"), (14.0, -1.6, 7.9, "SM_SahilCami"), (17.0, 3.0, 6.0, "SM_TreeGreenA"))): add(k_, -64.1 - u, RAY_Y + y, IST[2] + z - .35, 80 * i, .7 + .08 * (i % 3), "arka")
     korkuluk(IST_X[0] + .1, 66.4, -95.8)
     for i in range(3): add("SM_FenceWood", IST_X[0] + .2, -91.4 - i * 1.98, .12, 90)
-    for i in range(9): add("SM_HedgeSeg", 45.4 + i * 1.75, -89.6, IST[2], 0)
+    for i in range(9):
+        if not 48.5 < 45.4 + i * 1.75 < 57.8: add("SM_HedgeSeg", 45.4 + i * 1.75, -89.6, IST[2], 0)
     for x in (31.0, 46.0, 59.0): add("SM_StreetLamp", x, -95.3, .12, 180)
     for x in (50.0, 56.5): add("SM_BenchPark", x, -90.95, .12, 0)
     for i, x in enumerate((29.0, 47.5, 53.2, 62.5)): add("SM_Palmiye", x, -94.2, .12, i * 97, (1.0, .92, 1.08)[i % 3])
@@ -706,7 +711,7 @@ def yerlesim():
     for i, x in enumerate((22.0, -8.0, -38.0, -68.0)): add(("SM_BackdropA", "SM_BackdropC", "SM_BackdropB")[i % 3], x, -70.5 - (i % 2), 0, 180, 1.0, "arka")
     for i in range(12):                                  # hattın iki yanında çamlar: denize bakan pencere aralık aralık açılır
         add("SM_SahilCami", 17.0 - i * 9.0 - (i % 3), -99.5 - (i * 5 % 13), -.02, i * 75, 1.0 + .06 * (i % 4))
-        if i % 2: add("SM_ShrubA" if i % 4 == 1 else "SM_ShrubB", 14.0 - i * 9.0, -88.5 - i % 3, -.02, i * 50)
+        if i % 2 and i < 9: add("SM_ShrubA" if i % 4 == 1 else "SM_ShrubB", 14.0 - i * 9.0, -88.5 - i % 3, -.02, i * 50)
     # --- kumsal
     for i, (x, y) in enumerate(SEMSIYE):
         kumda(("SM_SemsiyeA", "SM_SemsiyeB", "SM_SemsiyeC")[i % 3], x, y, i * 23)
@@ -794,7 +799,8 @@ def yerlesim():
     for i, (na, a, ca) in enumerate(BX):
         for nb, b, cb in BX[i + 1:]:
             if na == nb or na >= len(INST) and nb >= len(INST) or a.startswith(SIRA) and b.startswith(SIRA) or math.hypot(ca[0] - cb[0], ca[1] - cb[1]) > 16: continue
-            if "SM_BldStationSahil" in (a, b) and {a, b} & {"SM_StationGate", "SM_VendingMachineC", "SM_TrashBins", "SM_StationBench"}: continue   # istasyonun kendi eşyası
+            if "SM_BldStationSahil" in (a, b) and {a, b} & {"SM_StationGate", "SM_VendingMachineC", "SM_TrashBins", "SM_StationBench", "SM_PlanterBoxA", "SM_TrainBoard"}: continue   # istasyonun kendi eşyası
+            if "SM_TrainTunnel" in (a, b) and {a, b} & {"SM_TrackSeg", "SM_CatenaryPole", "SM_SahilCami", "SM_TreeGreenA", "SM_TreeGreenB"}: continue   # ray içine girer, ağaçlar tepenin üstünde
             if "SM_Iskele" in (a, b) and {a, b} & {"SM_IskeleFeneri", "SM_BenchPark"}: continue
             if min(ca[6], cb[6]) - max(ca[5], cb[5]) <= .05: continue
             if keser(kose(ca), kose(cb)): bad.add(f"çakışma: {a} ({ca[0]:.1f}, {ca[1]:.1f}) / {b} ({cb[0]:.1f}, {cb[1]:.1f})")

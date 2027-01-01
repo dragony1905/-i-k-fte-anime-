@@ -686,10 +686,20 @@ void FNeighborhood::UpdateChats(float Dt, FRng& Rng)
 const FRailStop& RailStop(int32_t I)
 {
 	static const FRailStop Stops[NumRailStops] = {
-		{"Hoshinodai", {-32.8f, 38.3f}, 41.2f, -27.0f, 90.0f, -90.0f, 0.0f, 0.0f},
-		{"Sahil", {37.2f, -86.35f}, -83.45f, 43.0f, -62.0f, -62.0f, 0.15f, 10.0f}, // Tools/Blender/sahil.py: IST
+		{"Hoshinodai", {-32.8f, 38.3f}, 41.2f, -27.0f, 74.6f + TrainInTunnel, -74.6f - TrainInTunnel, 0.0f, 0.0f},
+		{"Sahil", {37.2f, -86.35f}, -83.45f, 43.0f, -64.1f - TrainInTunnel, -64.1f - TrainInTunnel, 0.15f, 10.0f}, // Tools/Blender/sahil.py: IST
 	};
 	return Stops[I == 1 ? 1 : 0];
+}
+
+bool InTunnel(const FRailStop& S, float X, float Half)
+{
+	for (const float End : {S.In, S.Out})
+	{
+		const float Way = End > S.StopX ? 1.0f : -1.0f;
+		if (Way * X - Half > Way * End - TrainInTunnel + 0.3f) return true;
+	}
+	return false;
 }
 
 bool FTrain::Step(const FRailStop& S, float Dt, double Minute)

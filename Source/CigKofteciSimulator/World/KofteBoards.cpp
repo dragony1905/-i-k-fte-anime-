@@ -1,5 +1,6 @@
 // Dükkânın canlı tabelaları: menü panosu ile kaldırımdaki ayaklı panoya ekonomideki gerçek fiyat yazılır, cephedeki levha AÇIK/KAPALI olur.
 // Fiyatın yeri dokuda boştur (Tools/Textures/signs_shop.py): eski fiyat hiçbir yerde kalmaz.
+#include "World/KofteBoards.h"
 #include "World/KofteShop.h"
 #include "Core/KofteAssets.h"
 #include "Core/KofteGameSubsystem.h"
@@ -38,13 +39,14 @@ TSharedRef<SWidget> AKofteShop::Price(Kofte::EProduct P, float Size)
 		});
 }
 
-void AKofteShop::AddBoard(const FTransform& Front, FVector2D Px, double WidthCm, const TSharedRef<SWidget>& What)
+UWidgetComponent* KofteUE::AddBoard(AActor* On, const FTransform& Front, FVector2D Px, double WidthCm, const TSharedRef<SWidget>& What, float FarCm)
 {
-	UKofteAssets* Assets = UKofteAssets::Get(this);
+	UKofteAssets* Assets = UKofteAssets::Get(On);
 	UMaterialInterface* Ink = Assets ? Assets->Material("M_CanliYazi") : nullptr;
-	if (!Ink) return;
-	UWidgetComponent* C = NewObject<UWidgetComponent>(this);
-	C->SetupAttachment(RootComponent);
+	if (!Ink) return nullptr;
+	UWidgetComponent* C = NewObject<UWidgetComponent>(On);
+	C->SetupAttachment(On->GetRootComponent());
+	if (FarCm > 0.0f) C->SetCullDistance(FarCm);
 	C->SetWidgetSpace(EWidgetSpace::World);
 	C->SetBlendMode(EWidgetBlendMode::Transparent);
 	C->SetMaterial(0, Ink);
@@ -57,7 +59,12 @@ void AKofteShop::AddBoard(const FTransform& Front, FVector2D Px, double WidthCm,
 	C->SetWorldTransform(FTransform(Front.GetRotation(), Front.GetLocation(), FVector(WidthCm / Px.X)));
 	C->RegisterComponent();
 	C->SetSlateWidget(What);
-	Boards.Add(C);
+	return C;
+}
+
+void AKofteShop::AddBoard(const FTransform& Front, FVector2D Px, double WidthCm, const TSharedRef<SWidget>& What)
+{
+	if (UWidgetComponent* C = KofteUE::AddBoard(this, Front, Px, WidthCm, What)) Boards.Add(C);
 }
 
 void AKofteShop::BuildBoards()

@@ -47,6 +47,7 @@ public:
 	int32 Key = -1;
 	EKofteAct Current = EKofteAct::Stand;
 	FVector HeadLocation() const;
+	float SizeScale() const;                                  // modelin boy çarpanı (characters.json)
 	const USkeletalMeshComponent* BodyMesh() const { return Body; }
 	float HeightCm = 165.0f;
 	static bool IsSeat(EKofteAct A) { return A == EKofteAct::Sit || A == EKofteAct::Eat || A == EKofteAct::SitPhone; }

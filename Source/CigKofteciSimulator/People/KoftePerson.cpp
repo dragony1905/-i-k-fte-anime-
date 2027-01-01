@@ -244,6 +244,8 @@ void AKoftePerson::Act(const FKofteActing& S, float Dt)
 	}
 }
 
+float AKoftePerson::SizeScale() const { return CharacterScale(Worn); }
+
 FVector AKoftePerson::HeadLocation() const
 {
 	const bool bSeated = IsSeat(Current);
