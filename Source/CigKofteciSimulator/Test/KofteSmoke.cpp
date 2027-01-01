@@ -1445,6 +1445,8 @@ bool AKofteSmoke::RunCity()
 		const FTransform At = Garage->Place(Id);
 		if (CityAge == 40) { ShootFrom(At.TransformPosition(FVector(330, 210, 170)), At.TransformPosition(FVector(0, 0, 70)), 58.0f, bCar ? TEXT("otomobil") : TEXT("bisiklet")); Wait = 5; return true; }
 		if (CityAge < 48) return true;
+		// Yolda durup sohbet eden komşular dümdüz giden testi sonsuza dek kesiyordu (oyuncu çevresinden dolanır): sürüş boyunca yalnız onlara çarpılmaz
+		if (!bCar && CityAge == 48) for (TActorIterator<AKoftePerson> P(GetWorld()); P; ++P) if (P->GetActorEnableCollision()) { P->SetActorEnableCollision(false); Parted.Add(*P); }
 		if (CityAge == 48) { PC->SetViewTarget(Hero); HeldMinute = Now; Press(EKeys::W, true); return true; }
 		RideTop = FMath::Max(RideTop, Garage->Speed());
 		const double Limit = bCar ? 14.0 : 45.0; // bisiklet kaldırımdadır: önünden geçen yaya beklenir
@@ -1463,6 +1465,8 @@ bool AKofteSmoke::RunCity()
 		const double Foot = Hero->GetActorLocation().Z - 82.0;
 		Check(Name, RideSeen.IsEmpty() && Gone >= 9.0 && RideTop > 2.0f && !Garage->IsDriving() && Hero->Stance() == EKofteStance::Free && Foot > -5.0 && Foot < 45.0 && (!bCar || CashBefore - S.Cash >= CarRent), RideSeen + FString::Printf(TEXT("%.1f m, en hizli %.1f m/sn, %d carpma, ayak %.0f cm, %s"), Gone, RideTop, Garage->Bumps(), Foot, Garage->IsDriving() ? TEXT("INEMEDI") : TEXT("indi")));
 		if (Garage->IsDriving()) Garage->GetOff();
+		for (const TWeakObjectPtr<AActor>& P : Parted) if (P.IsValid()) P->SetActorEnableCollision(true);
+		Parted.Reset();
 		Go();
 		return true;
 	}
