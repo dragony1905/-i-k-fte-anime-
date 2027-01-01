@@ -634,7 +634,7 @@ bool AKofteSmoke::RunMove()
 	AKofteDirector* Director = FindOne<AKofteDirector>(GetWorld());
 	UKofteAnimInstance* A = Hero ? Hero->Anim() : nullptr;
 	FGameSim& S = UKofteGameSubsystem::Get(this)->Sim();
-	if (Move > 13 || !A || !Crowd || !Director) return false;
+	if (Move > 14 || !A || !Crowd || !Director) return false;
 	const double Now = GetWorld()->GetTimeSeconds();
 	const double Pace = Hero->GetVelocity().Size2D();
 	auto Go = [&]() { ++Move; MoveAge = 0; };
@@ -1031,6 +1031,42 @@ bool AKofteSmoke::RunMove()
 		Shoot(TEXT("komsu_sohbeti"));
 		Wait = 6;
 		for (const int32 Id : Sitters) { FResident& R = S.Town.Residents[static_cast<size_t>(Id)]; R.Timer = 0.4f; }
+		Go();
+		return true;
+	}
+	if (Move == 14) // servis tepsileri stokla birlikte dolar ve boşalır
+	{
+		const AKofteShop* Shop = FindOne<AKofteShop>(GetWorld());
+		const FKoftePoint* P = Shop ? Shop->GetLayout().Point(TEXT("wrap")) : nullptr;
+		if (!P) { Check(TEXT("tepsi_stok"), false, TEXT("tezgah yok")); Go(); return true; }
+		auto Sum = [Shop]() { int32 N = 0; for (int32 K = 0; K < Shop->NumTrays(); ++K) N += Shop->TrayPieces(K); return N; };
+		auto Look = [&](const TCHAR* Name) { ShootFrom(P->Target + FVector(0, 0, 78) + (P->Stand - P->Target).GetSafeNormal2D() * 70.0, P->Target + (P->Target - P->Stand).GetSafeNormal2D() * 38.0, 62.0f, Name); };
+		if (MoveAge == 1)
+		{
+			TopPace = S.Stock.Amount(EIngredient::CigKofte);
+			TrySeen = FString::Printf(TEXT("%d tepsi, once %.0f g = %d sikim; "), Shop->NumTrays(), TopPace, Sum());
+			S.Stock.Take(EIngredient::CigKofte, static_cast<float>(TopPace) + 1.0f);
+			Put({0.6f, 3.2f}, 90.0f);
+			LegLeast = 0.0;
+			return true;
+		}
+		if (LegLeast == 0.0) { if (MoveAge < 6) return true; LegLeast = 1.0; TrySeen += FString::Printf(TEXT("stoksuz %d; "), Sum()); if (Sum() != 0) TrySeen += TEXT("BOSALMADI; "); Look(TEXT("tepsi_bos")); S.Stock.Add(EIngredient::CigKofte, 1900.0f, 1.0f, 0.8f, 1.0f); MoveBegan = Now; return true; }
+		if (LegLeast == 1.0)
+		{
+			if (Sum() < 76 && Age < 30.0) return true;
+			LegLeast = 2.0;
+			TrySeen += FString::Printf(TEXT("1900 g gelince %d (%d + %d); "), Sum(), Shop->TrayPieces(0), Shop->TrayPieces(1));
+			if (Sum() != 76 || Shop->TrayPieces(0) != 48) TrySeen += TEXT("YANLIS; ");
+			Look(TEXT("tepsi_dolu"));
+			S.Stock.Take(EIngredient::CigKofte, 250.0f);
+			MoveAge = 2;
+			return true;
+		}
+		if (MoveAge < 8) return true;
+		TrySeen += FString::Printf(TEXT("250 g kullanilinca %d"), Sum());
+		Check(TEXT("tepsi_stok"), Shop->NumTrays() >= 3 && Sum() == 66 && !TrySeen.Contains(TEXT("BOSALMADI")) && !TrySeen.Contains(TEXT("YANLIS")), TrySeen);
+		if (TopPace > 1650.0) S.Stock.Add(EIngredient::CigKofte, static_cast<float>(TopPace) - 1650.0f, 1.0f, 0.8f, 1.0f);
+		PC->SetViewTarget(Hero);
 		Go();
 		return true;
 	}

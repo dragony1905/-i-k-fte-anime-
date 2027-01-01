@@ -63,7 +63,7 @@ def fill():
     put("SM_Counter", cx, cy, F)
     put("SM_Vitrine", sum(PLAN["counter"]["vitrine_x"]) / 2, 4.205, CT)
     slots = {1: ("SM_TrayChips", None), 2: ("SM_TrayLemon", None), 3: ("SM_TrayParsley", None), 4: ("SM_TrayKofte", None), 5: ("SM_TrayKofte", None), 6: ("SM_TrayPickle", None),
-             7: ("SM_TrayLettuce", None), 0: ("SM_TrayParsley", "upgrade:counter1"), 8: ("SM_TrayKofte", "upgrade:counter1"), 9: ("SM_TrayPickle", "upgrade:counter2")}
+             7: ("SM_TrayLettuce", None), 0: ("SM_TrayParsley", "upgrade:counter1"), 8: ("SM_TrayKofte", None), 9: ("SM_TrayPickle", "upgrade:counter2")}
     for i, (n, t) in sorted(slots.items()):
         put(n, -2.0 + .20 * i, 4.205, TRAY_Z, 90 if i % 2 else -90, t, slot=i)
     for x in (-3.04, -2.70, -2.36):
@@ -107,6 +107,7 @@ def fill():
     put("SM_HoodVent", -.14, 8.09, CEIL)
     put("SM_TeaPotDouble", -.31, 8.05, BT + .058, 200)
     put("SM_KneadingTray", -.88, 8.03, BT)
+    put("SM_TrayKofte", -1.34, 8.02, BT, 90)       # yoğurma yerinin yanındaki yedek servis tepsisi
     for i, (x, y) in enumerate(((.33, 7.91), (.51, 7.91), (.33, 8.08), (.51, 8.08))):
         put("SM_TeaGlass", x, y, BT, 3 * i)
     put("SM_DishRack", 1.02, 8.04, BT)

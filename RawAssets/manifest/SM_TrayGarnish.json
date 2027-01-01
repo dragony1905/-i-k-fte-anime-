@@ -1,0 +1,20 @@
+{
+ "name": "SM_TrayGarnish",
+ "category": "Kitchen",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Kitchen/SM_TrayGarnish.fbx",
+ "glb": "RawAssets/Meshes/Kitchen/SM_TrayGarnish.glb",
+ "triangles": 240,
+ "dimensions_m": [
+  0.283,
+  0.196,
+  0.026
+ ],
+ "materials": [
+  "M_Lettuce"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "çiğ köfte tepsisinin kenarındaki marul yaprakları (tepside köfte varken)"
+}

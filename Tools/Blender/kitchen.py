@@ -110,19 +110,21 @@ def _(m):
 W, D, H = .30, .17, .10
 
 
-@kitchen("SM_TrayKofte", "GN 1/3 tepsi, sıkılmış çiğ köfte dolu", sharp=60)
+# Çiğ köfte tepsisinin içi sabit değildir: sıkımları stoktaki grama göre oyun dizer (World/KofteTrays.cpp)
+@kitchen("SM_TrayKofte", "GN 1/3 çiğ köfte servis tepsisi, boş; sıkımları oyun stoka göre dizer", sharp=60)
 def _(m):
     pan(m, W, D, H)
-    heap(m, W - .030, D - .030, .012, .066, "M_CigKofte", "#B9ADA8", seed=2, nx=8, ny=5)
+
+
+@kitchen("SM_TrayGarnish", "çiğ köfte tepsisinin kenarındaki marul yaprakları (tepside köfte varken)", sharp=60)
+def _(m):
     for i, (x, y, a, s) in enumerate(((-.112, -.036, 62, .075), (-.108, .040, 128, .072), (.110, .036, -122, .075), (.112, -.034, -42, .072), (.0, .044, 176, .066), (.01, -.044, 4, .066))):
-        lettuce_leaf(m, s, s * .80, (x, y, .078), (-10, 0, a + 180), nu=4, nv=5, seed=i + 11, cup=.010, ruf=.007, curl=.022)
-    k_ = 0
-    for r, y in enumerate((-.036, .036)):
-        for i in range(6):
-            x = -.100 + i * .040
-            kofte_piece(m, .074, .039, .035, (x, y, .080 + .002 * ((i + r) % 2)), (0, 5 * (-1) ** r, 90 + 6 * math.sin(i * 2.1 + r)), rings=10, segs=8, seed=k_ + 1); k_ += 1
-    for i in range(4):
-        kofte_piece(m, .076, .040, .036, (-.066 + i * .044, .004 * math.sin(i * 2), .105), (0, 0, 78 + 9 * math.sin(i * 1.9)), rings=11, segs=9, seed=30 + i)
+        lettuce_leaf(m, s, s * .80, (x, y, .030), (-14, 0, a + 180), nu=4, nv=5, seed=i + 11, cup=.010, ruf=.007, curl=.022)
+
+
+@kitchen("SM_KofteSikim", "tepsiye dizilen tek sıkım, sade örgü; boyu X ekseninde", sharp=70)
+def _(m):
+    kofte_piece(m, .074, .039, .035, (0, 0, .0), (0, 0, 0), rings=8, segs=8, seed=3)
 
 
 @kitchen("SM_TrayLettuce", "GN 1/3 tepsi, doğranmış marul dolu", sharp=80)

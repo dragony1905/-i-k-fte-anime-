@@ -1,0 +1,20 @@
+{
+ "name": "SM_KofteSikim",
+ "category": "Kitchen",
+ "type": "static",
+ "fbx": "RawAssets/Meshes/Kitchen/SM_KofteSikim.fbx",
+ "glb": "RawAssets/Meshes/Kitchen/SM_KofteSikim.glb",
+ "triangles": 112,
+ "dimensions_m": [
+  0.073,
+  0.04,
+  0.032
+ ],
+ "materials": [
+  "M_CigKofte"
+ ],
+ "collisions": 0,
+ "license": "Özgün (bu proje için kodla üretildi)",
+ "source": "",
+ "note": "tepsiye dizilen tek sıkım, sade örgü; boyu X ekseninde"
+}

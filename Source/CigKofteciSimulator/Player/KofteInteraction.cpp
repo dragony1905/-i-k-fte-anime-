@@ -135,7 +135,8 @@ void UKofteInteraction::Scan()
 			if (!KofteTagVisible(P.Tag, S.Shop)) continue;
 			const double Reach = 105.0;
 			const FVector& At = P.Stand;
-			if (P.Kind == TEXT("wrap")) Add(EKofteUse::Wrap, 0, At, Reach, bServing ? 1.6 : 0.7, INVTEXT("Tezgâha geç"), INVTEXT("Dürüm ya da porsiyon hazırla"), "durum");
+			const float Left = S.Stock.Amount(EIngredient::CigKofte);
+			if (P.Kind == TEXT("wrap")) Add(EKofteUse::Wrap, 0, At, Reach, bServing ? 1.6 : 0.7, INVTEXT("Tezgâha geç"), Left < 25.0f ? INVTEXT("Köfte tepsileri boş: önce yoğur") : FText::Format(INVTEXT("Tepsilerde {0} kg çiğ köfte"), KofteUE::Dec(Left / 1000.0f, 1)), "durum");
 			else if (P.Kind == TEXT("knead")) Add(EKofteUse::Knead, 0, At, Reach, 0.95, INVTEXT("Köfte yoğur"), FText::Format(INVTEXT("Harç: {0} g"), KofteUE::Num(FMath::RoundToInt(S.Stock.Amount(EIngredient::KofteMix)))), "yogur");
 			else if (P.Kind == TEXT("tea")) Add(EKofteUse::TeaPot, 0, At, Reach, 0.95, INVTEXT("Çay doldur"), S.Stock.Amount(EIngredient::Tea) >= 1.0f ? FText::Format(INVTEXT("{0} bardaklık çay var"), KofteUE::Num(FMath::FloorToInt(S.Stock.Amount(EIngredient::Tea)))) : INVTEXT("Çay kalmadı, telefondan sipariş ver"), "cay");
 			else if (P.Id == TEXT("fridge_drink")) Add(EKofteUse::Drinks, 0, At, Reach, 0.8, INVTEXT("Dolaptan al"), FText::GetEmpty(), "dolap");

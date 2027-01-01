@@ -4,19 +4,17 @@
  "type": "static",
  "fbx": "RawAssets/Meshes/Kitchen/SM_TrayKofte.fbx",
  "glb": "RawAssets/Meshes/Kitchen/SM_TrayKofte.glb",
- "triangles": 3052,
+ "triangles": 284,
  "dimensions_m": [
   0.3,
-  0.193,
-  0.138
+  0.17,
+  0.1
  ],
  "materials": [
-  "M_MetalBrushed",
-  "M_CigKofte",
-  "M_Lettuce"
+  "M_MetalBrushed"
  ],
  "collisions": 0,
  "license": "Özgün (bu proje için kodla üretildi)",
  "source": "",
- "note": "GN 1/3 tepsi, sıkılmış çiğ köfte dolu"
+ "note": "GN 1/3 çiğ köfte servis tepsisi, boş; sıkımları oyun stoka göre dizer"
 }

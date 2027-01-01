@@ -32,6 +32,7 @@ void AKofteShop::BeginPlay()
 	}
 	Noren = Part("SM_ShopNoren");
 	BuildBoards();
+	BuildTrays();
 	Game = UKofteGameSubsystem::Get(this);
 	if (!Game) return;
 	Game->OnEvent.AddUObject(this, &AKofteShop::OnEvent);
@@ -44,7 +45,7 @@ void AKofteShop::EndPlay(const EEndPlayReason::Type Reason)
 	Super::EndPlay(Reason);
 }
 
-void AKofteShop::Refresh() { RefreshTags(); Upgrades = -1.0f; }
+void AKofteShop::Refresh() { RefreshTags(); Upgrades = TrayGrams = -1.0f; }
 void AKofteShop::OnEvent(const Kofte::FEvent&) {}
 
 bool AKofteShop::IsInside(const FVector& World) const
@@ -131,6 +132,7 @@ void AKofteShop::Tick(float Dt)
 	Super::Tick(Dt);
 	if (!Game || !Game->HasGame()) return;
 	UpdateBoards();
+	UpdateTrays(Dt);
 
 	// yükseltme ya da dekor alındıysa görünürlüğü yenile
 	float Sum = 0.0f;

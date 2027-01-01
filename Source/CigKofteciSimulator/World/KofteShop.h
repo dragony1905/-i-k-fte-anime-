@@ -2,6 +2,7 @@
 #include "World/KofteSet.h"
 #include "KofteShop.generated.h"
 
+class UInstancedStaticMeshComponent;
 class UKofteGameSubsystem;
 class UStaticMeshComponent;
 class UWidgetComponent;
@@ -22,6 +23,9 @@ public:
 	bool LightsOn() const;
 	bool SaysOpen() const { return bSaysOpen; }        // cephedeki levha: AÇIK mı KAPALI mı
 	Kofte::FYen ShownPrice(Kofte::EProduct P) const { return Shown[Kofte::Idx(P)]; } // tabelaya en son yazılan fiyat (0: henüz çizilmedi)
+	int32 TrayPieces(int32 Tray) const;                // servis tepsisindeki sıkım sayısı; 0. tepsi tahtaya en yakın olan
+	int32 NumTrays() const { return TrayAt.Num(); }
+	static constexpr float PieceGrams = 25.0f;         // bir sıkım
 
 protected:
 	virtual float LampLevel(const FKofteLamp& Lamp) const override;
@@ -30,6 +34,12 @@ private:
 	void OnEvent(const Kofte::FEvent& E);
 	void Refresh();
 	void UpdateTables();
+	void BuildTrays();                                   // KofteTrays.cpp
+	void UpdateTrays(float Dt);
+	TArray<FTransform> TrayAt;
+	UPROPERTY(Transient) TObjectPtr<UInstancedStaticMeshComponent> Pieces;
+	UPROPERTY(Transient) TArray<TObjectPtr<UStaticMeshComponent>> Garnish;
+	float TrayGrams = -1.0f;
 	UStaticMeshComponent* Prop(int32 Index);
 	void BuildBoards();                                  // KofteBoards.cpp
 	void UpdateBoards();
