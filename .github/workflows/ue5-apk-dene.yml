@@ -6,15 +6,15 @@ on:
       imaj: { description: "Denenecek Android görüntüleri (ör. 34:google_apis_playstore)", default: "" }
       gpu: { description: "Öykünücü çizicisi (swiftshader_indirect, swangle_indirect)", default: "" }
       ek: { description: "Öykünücüye ek seçenekler (ör. -feature GuestAngle)", default: "" }
-      test: { description: "kisa, gun, tam; yarim: 3B sahne yarı çözünürlükte; havuz: doku belleği büyük; gl: OpenGL ES ile", default: "gun yarim havuz" }
+      test: { description: "kisa, gun, tam; yarim: 3B sahne yarı çözünürlükte; havuz: doku belleği büyük; gl: OpenGL ES ile; a55: Oppo A55 4G profiliyle (ikisi de ek: -feature GuestAngle, imaj: 34:google_apis ister, sonuç kanit-apk-gl)", default: "gun yarim havuz" }
   push: { branches: [main], paths: [".github/workflows/ue5-apk-dene.yml", "Tools/UE/ci/apk_dene.sh"] }
 permissions: { contents: write } # kanit-apk dalı
-concurrency: { group: apk-dene, cancel-in-progress: false } # süren deneme bitsin, yeni APK sırada beklesin
+concurrency: { group: "apk-dene${{ contains(inputs.ek, 'GuestAngle') && '-gl' || '' }}", cancel-in-progress: false } # süren deneme bitsin, yeni APK sırada beklesin
 jobs:
   dene:
     runs-on: ubuntu-latest
     timeout-minutes: 110
-    env: { GH_TOKEN: "${{ github.token }}", IMAJ: "${{ inputs.imaj }}", GPU: "${{ inputs.gpu }}", EK: "${{ inputs.ek }}", TEST: "${{ inputs.test }}" }
+    env: { GH_TOKEN: "${{ github.token }}", IMAJ: "${{ inputs.imaj }}", GPU: "${{ inputs.gpu }}", EK: "${{ inputs.ek }}", TEST: "${{ inputs.test }}", KANIT: "kanit-apk${{ contains(inputs.ek, 'GuestAngle') && '-gl' || '' }}" }
     steps:
       - uses: actions/checkout@v5
       - name: APK var mı
@@ -32,4 +32,4 @@ jobs:
         run: set -o pipefail; Tools/UE/ci/apk_dene.sh "$(find /tmp/apk -name '*.apk' | head -1)" /tmp/apk_kanit 2>&1 | tee /tmp/apk_kanit/cikti.txt
       - name: Sonucu dala koy
         if: always() && steps.apk.outputs.var == '1'
-        run: Tools/UE/ci/kanit_yolla.sh kanit-apk /tmp/apk_kanit "APK denemesi $(date -u +%F_%H%M)"
+        run: Tools/UE/ci/kanit_yolla.sh "$KANIT" /tmp/apk_kanit "APK denemesi $(date -u +%F_%H%M)"

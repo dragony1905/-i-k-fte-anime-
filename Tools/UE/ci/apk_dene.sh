@@ -12,7 +12,7 @@ SDK=${ANDROID_HOME:-/usr/local/lib/android/sdk}; T=$(ls -d "$SDK"/cmdline-tools/
 adb() { timeout "${SINIR:-60}" "$SDK/platform-tools/adb" "$@"; }                # hiçbir adb çağrısı sonsuza kadar beklemesin
 export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"  # avdmanager ile öykünücü aynı yere baksın
 not() { echo "[$(date +%T)] $*"; }
-ilet() { [ -n "${GH_TOKEN:-}" ] && timeout 120 Tools/UE/ci/kanit_yolla.sh kanit-apk "$CIK" "sürüyor: $1" > /dev/null 2>&1; } # ara sonuç dalda görünsün
+ilet() { [ -n "${GH_TOKEN:-}" ] && timeout 120 Tools/UE/ci/kanit_yolla.sh "${KANIT:-kanit-apk}" "$CIK" "sürüyor: $1" > /dev/null 2>&1; } # ara sonuç dalda görünsün
 not "öykünücü kuruluyor"
 # Öykünücünün istediği sistem kitaplıkları her makinede yok (ör. libpulse)
 sudo apt-get update -q > /dev/null 2>&1; for k in libpulse0 libnss3 libxkbfile1 libxcb-cursor0 libxcomposite1 libxdamage1 libxi6 libxtst6 libgl1 libasound2t64 libdbus-1-3; do sudo apt-get install -y -q $k > /dev/null 2>&1 || echo "kurulamadı: $k"; done
@@ -63,6 +63,7 @@ for IMAJ in "${IMAJLAR[@]}"; do  # (dışarıdan gelen IMAJ listesi yukarıda ok
   sleep 20; M=""; adb logcat -c; ac > /dev/null; not "açıldı"; ilet "$AD: açıldı"
   for i in $(seq 1 ${ACILIS:-14}); do sleep 15; bekle_de; cek "${AD}_$(printf %02d $i)"; [ $i = 3 ] && { M=$(metin); echo "$M"; echo "$M" | grep -qE "Unable to run|No Vulkan driver" && { not "bu sanal aygıtın grafik desteği yetmiyor"; break; }; }; calisiyor || { not "süreç kapandı ($((i*15)) sn)"; break; }; [ $((i % 6)) = 0 ] && { adb logcat -d > "$CIK/logcat_$AD.txt"; ilet "$AD: açılış $((i*15)) sn"; }; done
   adb logcat -d > "$CIK/logcat_$AD.txt"; ozet "$CIK/logcat_$AD.txt" 45
+  adb logcat -b crash -d > "$CIK/cokme.txt"; [ -s "$CIK/cokme.txt" ] && { echo "--- çökme günlüğü"; grep -vE "    (r|x|lr|pc|sp)[0-9 ]" "$CIK/cokme.txt" | cut -c1-230 | tail -150; }
   calisiyor && ! echo "${M:-}" | grep -qE "Unable to run|No Vulkan driver" && { UYGUN=1; break; }
   ilet "$AD: oyun kapandı"; kapat
 done
