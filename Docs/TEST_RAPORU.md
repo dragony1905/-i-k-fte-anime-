@@ -9,7 +9,8 @@ Son güncelleme: 1 Ocak 2027. Aşağıdaki her satır gerçekten çalıştırıl
 | Oyun kuralları (çekirdek) | c434b42 | 152 test, 0 hata |
 | Oyunun kendisi, telefon çizicisi (bulut, ekran kartsız) | adf956c | **97 geçti, 0 kaldı**, 109 görüntü |
 | Windows paketi, buluttaki gerçek Windows | b0ba0b8 içeriği, 641ea00 programı | **84 geçti, 1 kaldı:** `tren` (yolculuk tamamlandı; test tarife yazısına erken baktı) |
-| Android paketi, sanal telefon | 7103e92 | **84 geçti, 1 kaldı:** `basket_atilir` (yavaş makinede test yeşil anı kaçırıyordu) |
+| Android paketi 0.1.2, sanal telefon (Vulkan) | d074cc0 | **84 geçti, 1 kaldı:** `futbol` (4 vuruş, 2 kurtarış, 70 saniyede 0 gol; önceki sürümlerde geçiyordu, nedeni araştırılmadı) |
+| Android paketi 0.1.2, Oppo A55 profili (OpenGL ES) | d074cc0 | **doğrulanamadı:** Android 14 sanal telefonunda görüntü sürücüsü (ANGLE) gölgelendirici derlerken çöktü; Android 15 ve 16 görüntüleri yalnız ES 3.1 veriyor, oyun 3.2 ister |
 | Tarayıcı paketi, Linux ve Windows tarayıcısı | 7103e92 | 14 geçti, 0 kaldı |
 | Unreal proje paketi | adf956c | ZIP sağlam, yerleşimlerdeki bütün modeller pakette |
 
@@ -143,7 +144,8 @@ dörtte üçünde 16 ve üstü. İlk müşteri en geç 49 oyun dakikasında, yan
 | Zıplarken karakterin ayak ucu yerde kayıyordu (kare başına 9,9 mm) | animasyon denetimi | klip düzeltildi, kayma 0,7 mm |
 | Gölge haritası için yazılan bir ayar motorun bu sürümünde yoktu, etkisizdi | motor kaynağı | kademe ve çözünürlük kalite düzeylerine taşındı |
 | Komşuyla konuşma testi, seçtiği kişi yürüyüp uzaklaşınca kalıyordu | oyun içi test | test duran bir komşu seçiyor; oyunda hata yoktu |
-| APK, tanımadığı ekran kartlarında açılmadan kapanıyordu | sanal telefon | Vulkan her destekleyen telefonda kullanılıyor, tek ekran kartı doğrudan seçiliyor |
+| APK, tanımadığı ekran kartlarında açılmadan kapanıyordu | sanal telefon | tek ekran kartı doğrudan seçiliyor; Vulkan kararı artık motorun kart listesinde (aşağıdaki satır) |
+| Oppo A55'te siyah ekran | kullanıcı bildirimi, 1 Ocak 2027 | `AndroidDeviceProfileSelector` eklentisi kapalıydı: her telefon aynı genel ayarı ve zorunlu Vulkan'ı alıyordu. Eklenti açıldı, eski kartlar OpenGL ES ve hafif ayar alıyor, MediaTek'te çökme bildirilen `vkTrimCommandPool` her karede çağrılmıyor. **A55'te henüz doğrulanmadı** |
 | Telefonda parmak basılı dururken şişe ekranın köşesine kaçıyor, sos akmayı kesiyordu | sanal telefonun kendi görüntüsü | arayüzün ürettiği sahte imleç olayı artık sayılmıyor |
 | Çentikli ve uzun ekranlarda yanda siyah şerit kalıyordu | sanal telefon | oyun ekranın tamamını kullanıyor, düğmeler güvenli alanda |
 | Dükkânın içindeki metal ve çini mat görünüyordu | oyun içi görüntü | odayı ve lambaları pürüzlülüğe göre yansıtan malzeme (PBR) |

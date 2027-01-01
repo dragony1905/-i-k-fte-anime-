@@ -4,7 +4,7 @@ Güncelleyen: Claude Opus, 1 Ocak 2027, 09.20 (Türkiye). Dal `asama-5`; paketle
 
 | İş | Durum |
 |---|---|
-| Android paketi (7103e92) | derlendi ve yayınlandı (319 MiB); sanal telefonda açıldı ve oynandı: 84 geçti, 1 kaldı (`basket_atilir`). Gerçek telefonda denenmedi |
+| Android paketi 0.1.2 (d074cc0) | yayında (334,5 MB); sanal telefonda Vulkan ile açıldı ve oynandı: 84 geçti, 1 kaldı (`futbol`: 70 saniyede 0 gol). Kullanıcı eski sürümde Oppo A55'te siyah ekran bildirdi; neden olarak ekran kartını tanıyan eklentinin kapalı olması bulundu ve düzeltildi. **Gerçek telefonda ve OpenGL ES yolunda doğrulanmadı** |
 | Tarayıcı paketi (7103e92) | derlendi ve yayınlandı (252 MiB); Linux ve Windows tarayıcısında 14/14 geçti |
 | Windows paketi (b0ba0b8 içeriği, 641ea00 programı) | yayında (527 MB). Bulutta gerçek Windows'ta açılıp oynatıldı: 84 geçti, 1 kaldı (`tren`: yolculuk tamamlandı, tarife yazısına test erken baktı; test düzeltildi, denenmedi). Renk denetiminin `tren_ici` uyarısı turkuaz koltuktandı, görüntü sağlam. RTX kartlı bilgisayarda denenmedi |
 | Unreal proje paketi (adf956c) | yayında (547 MB), çarşı ve sahil içinde. ZIP sağlam; sekiz yerleşimin kullandığı bütün modeller ve Mahalle haritası pakette. Windows Unreal Editor'de doğrulanmadı |
