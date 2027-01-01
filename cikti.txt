@@ -1,0 +1,234 @@
+[10:39:28] öykünücü kuruluyor
+crw-rw-rw- 1 root kvm 10, 232 Jan  1 10:39 /dev/kvm
+Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+01-01 10:39:55.231  2985  2985 D adb     : auth.cpp:62 generate_key(/home/runner/.android/adbkey)...
+[10:39:55] deneniyor: system-images;android-34;google_apis_playstore;x86_64
+[10:41:11] Android açıldı (lavapipe, 44 sn civarı)
+[10:41:11] android-34_google_apis_playstore işlemci türleri: x86_64,arm64-v8a
+  ro.build.version.release = 14
+  ro.hardware.vulkan = ranchu
+  ro.opengles.version = 196609
+  ro.dalvik.vm.native.bridge = libndk_translation.so
+  feature:android.hardware.vulkan.compute
+  feature:android.hardware.vulkan.level=1
+  feature:android.hardware.vulkan.version=4206592
+  feature:android.software.opengles.deqp.level=132580097
+  feature:android.software.vulkan.deqp.level=132580097
+				"apiVersion" : 4206592.0,
+				"deviceName" : "llvmpipe (LLVM 21.1.8, 256 bits)",
+				"driverVersion" : 109056099.0,
+	"apiVersion" : 4206592.0,
+Performing Streamed Install
+Success
+[10:41:53] açıldı
+
+[10:43:16] yanıt vermiyor iletisi: bekle
+01-01 10:41:52.772   523   552 I ActivityManager: Start proc 5304:com.dragony1905.cigkofteci/u0a190 for next-top-activity {com.dragony1905.cigkofteci/com.epicgames.unreal.SplashActivity}
+01-01 10:41:53.963  5304  5330 V UE      : [NetworkChangedManager] Network Capabilities changed, has Internet: true
+01-01 10:41:53.964  5304  5330 V UE      : [NetworkChangedManager] No network state set yet, setting naive network state checking connection fully.
+01-01 10:41:53.965  5304  5330 V UE      : [NetworkChangedManager] Network connectivity changed. New connectivity state: CONNECTION_AVAILABLE
+01-01 10:41:53.965  5304  5330 V UE      : [NetworkChangedManager] Network Blocked Status changed, Blocked: false
+01-01 10:41:53.965  5304  5332 V UE      : [NetworkChangedManager] Verifying internet connection with host: https://example.com/
+01-01 10:41:55.101  5304  5332 V UE      : [NetworkChangedManager] Unable to connect to: https://example.com/
+01-01 10:41:55.101  5304  5332 V UE      : [NetworkChangedManager] Verifying internet connection with host: https://google.com/
+01-01 10:41:55.359  5304  5304 D UE      : [GameActivity] LIFECYCLE: GameActivity.onCreate() called!, this=com.epicgames.unreal.GameActivity@cbc5acf
+01-01 10:41:55.393  5304  5304 D UE      : [GameActivity] Found ProjectName = CigKofteciSimulator
+01-01 10:41:55.393  5304  5304 D UE      : [GameActivity] Found AppType = 
+01-01 10:41:55.394  5304  5304 D UE      : [GameActivity] UI hiding set to true
+01-01 10:41:55.394  5304  5304 D UE      : [GameActivity] BuildConfiguration set to Shipping
+01-01 10:41:55.394  5304  5304 D UE      : [GameActivity] UseExternalFilesDir set to true
+01-01 10:41:55.394  5304  5304 D UE      : [GameActivity] SupportsVulkan set to true
+01-01 10:41:55.524  5304  5366 D UE      : [GameActivity] Using APK commandline
+01-01 10:41:55.524  5304  5366 D UE      : [GameActivity] Parsing commandline: -project="../../../CigKofteciSimulator/CigKofteciSimulator.uproject"
+01-01 10:41:55.534  5304  5366 D UE      : [GameActivity] failed to get bytes from asset java.io.FileNotFoundException: configrules.bin.png
+01-01 10:41:55.536  5304  5366 D UE      : [GameActivity] $$$ configrules: run config rules
+01-01 10:41:55.536  5304  5366 D UE      : [GameActivity] failed to get bytes from asset java.io.FileNotFoundException: configrules.bin.png
+01-01 10:41:55.543  5304  5366 D UE      : [GameActivity] configrulesversion: no data
+01-01 10:41:55.543  5304  5366 D UE      : [GameActivity] configrulesversion: no data
+01-01 10:41:55.543  5304  5366 D UE      : [GameActivity] configrulesversion: no data
+01-01 10:41:55.543  5304  5366 D UE      : [GameActivity] $$$ configrules: start parsing
+01-01 10:41:55.547  5304  5366 D UE      : [GameActivity] $$$ configrules: run completed
+01-01 10:41:56.016  5304  5332 V UE      : [NetworkChangedManager] Connectivity hasn't changed. Current state: CONNECTION_AVAILABLE
+01-01 10:41:56.017  5304  5332 V UE      : [NetworkChangedManager] Full network check complete. State: CONNECTION_AVAILABLE
+01-01 10:41:56.586  5304  5304 D UE      : [GameActivity] LIFECYCLE: GameActivity.onCreateBody(), activityContext = com.epicgames.unreal.GameActivity@cbc5acf
+01-01 10:41:56.613  5304  5304 D UE      : [GameActivity] Target SDK is 35.  This may cause issues if permissions are denied by the user.
+  Native Heap    82372    82340        0        0    85596   120712   107704     9697
+         Native Heap:    82340                          85596
+            Graphics:        0                              0
+           TOTAL PSS:   953936            TOTAL RSS:  1227564      TOTAL SWAP (KB):        0
+/tmp/KofteSmoke.txt: 1 file pushed, 0 skipped. 0.2 MB/s (16 bytes in 0.000s)
+total 48
+drwxrws--- 4 u0_a190 ext_data_rw 4096 2027-01-01 10:49 .
+drwxrws--- 3 u0_a190 ext_data_rw 4096 2027-01-01 10:41 ..
+-rw-rw-rw- 1 shell   ext_data_rw   16 2027-01-01 10:49 KofteSmoke.txt
+drwxr-s--- 3 u0_a190 ext_data_rw 4096 2027-01-01 10:42 RHICache
+drwxrws--- 3 u0_a190 ext_data_rw 4096 2027-01-01 10:41 UnrealGame
+-rw-rw---- 1 u0_a190 ext_data_rw   32 2027-01-01 10:41 vkqcache.bin
+[10:50:45] yanıt vermiyor iletisi: bekle
+[11:15:23] test süreci kapandı
+[11:15:23] test 1542 sn sürdü
+01-01 10:49:41.831   523   552 I ActivityManager: Start proc 9602:com.dragony1905.cigkofteci/u0a190 for next-top-activity {com.dragony1905.cigkofteci/com.epicgames.unreal.SplashActivity}
+01-01 10:49:43.085  9602  9633 V UE      : [NetworkChangedManager] Network Capabilities changed, has Internet: true
+01-01 10:49:43.085  9602  9633 V UE      : [NetworkChangedManager] No network state set yet, setting naive network state checking connection fully.
+01-01 10:49:43.129  9602  9633 V UE      : [NetworkChangedManager] Network connectivity changed. New connectivity state: CONNECTION_AVAILABLE
+01-01 10:49:43.130  9602  9633 V UE      : [NetworkChangedManager] Network Blocked Status changed, Blocked: false
+01-01 10:49:43.160  9602  9638 V UE      : [NetworkChangedManager] Verifying internet connection with host: https://example.com/
+01-01 10:49:43.745  9602  9602 D UE      : [GameActivity] LIFECYCLE: GameActivity.onCreate() called!, this=com.epicgames.unreal.GameActivity@9b5a9ae
+01-01 10:49:43.745  9602  9602 D UE      : [GameActivity] Found ProjectName = CigKofteciSimulator
+01-01 10:49:43.745  9602  9602 D UE      : [GameActivity] Found AppType = 
+01-01 10:49:43.745  9602  9602 D UE      : [GameActivity] UI hiding set to true
+01-01 10:49:43.745  9602  9602 D UE      : [GameActivity] BuildConfiguration set to Shipping
+01-01 10:49:43.745  9602  9602 D UE      : [GameActivity] UseExternalFilesDir set to true
+01-01 10:49:43.745  9602  9602 D UE      : [GameActivity] SupportsVulkan set to true
+01-01 10:49:44.579   523   552 I ActivityManager: Start proc 9706:com.dragony1905.cigkofteci/u0a190 for top-activity {com.dragony1905.cigkofteci/com.epicgames.unreal.GameActivity}
+01-01 10:49:44.951  9706  9765 V UE      : [NetworkChangedManager] Network Capabilities changed, has Internet: true
+01-01 10:49:44.951  9706  9765 V UE      : [NetworkChangedManager] No network state set yet, setting naive network state checking connection fully.
+01-01 10:49:44.954  9706  9765 V UE      : [NetworkChangedManager] Network connectivity changed. New connectivity state: CONNECTION_AVAILABLE
+01-01 10:49:44.955  9706  9765 V UE      : [NetworkChangedManager] Network Blocked Status changed, Blocked: false
+01-01 10:49:44.995  9706  9706 D UE      : [GameActivity] LIFECYCLE: GameActivity.onCreate() called!, this=com.epicgames.unreal.GameActivity@745aa80
+01-01 10:49:44.996  9706  9706 D UE      : [GameActivity] Found ProjectName = CigKofteciSimulator
+01-01 10:49:44.996  9706  9706 D UE      : [GameActivity] Found AppType = 
+01-01 10:49:44.997  9706  9706 D UE      : [GameActivity] UI hiding set to true
+01-01 10:49:44.997  9706  9706 D UE      : [GameActivity] BuildConfiguration set to Shipping
+01-01 10:49:44.997  9706  9706 D UE      : [GameActivity] UseExternalFilesDir set to true
+01-01 10:49:44.997  9706  9706 D UE      : [GameActivity] SupportsVulkan set to true
+01-01 10:49:45.003  9706  9770 V UE      : [NetworkChangedManager] Verifying internet connection with host: https://example.com/
+01-01 10:49:45.067  9706  9775 D UE      : [GameActivity] Using APK commandline
+01-01 10:49:45.067  9706  9775 D UE      : [GameActivity] Parsing commandline: -project="../../../CigKofteciSimulator/CigKofteciSimulator.uproject"
+01-01 10:49:45.081  9706  9775 D UE      : [GameActivity] failed to get bytes from asset java.io.FileNotFoundException: configrules.bin.png
+01-01 10:49:45.094  9706  9775 D UE      : [GameActivity] $$$ configrules: run config rules
+01-01 10:49:45.095  9706  9775 D UE      : [GameActivity] failed to get bytes from asset java.io.FileNotFoundException: configrules.bin.png
+01-01 10:49:45.101  9706  9775 D UE      : [GameActivity] configrulesversion: no data
+01-01 10:49:45.101  9706  9775 D UE      : [GameActivity] configrulesversion: no data
+01-01 10:49:45.101  9706  9775 D UE      : [GameActivity] configrulesversion: no data
+01-01 10:49:45.101  9706  9775 D UE      : [GameActivity] $$$ configrules: start parsing
+01-01 10:49:45.106  9706  9775 D UE      : [GameActivity] $$$ configrules: run completed
+01-01 10:49:45.893  9706  9770 V UE      : [NetworkChangedManager] Unable to connect to: https://example.com/
+01-01 10:49:45.893  9706  9770 V UE      : [NetworkChangedManager] Verifying internet connection with host: https://google.com/
+01-01 10:49:46.020  9706  9706 D UE      : [GameActivity] LIFECYCLE: GameActivity.onCreateBody(), activityContext = com.epicgames.unreal.GameActivity@745aa80
+01-01 10:49:46.032  9706  9706 D UE      : [GameActivity] Target SDK is 35.  This may cause issues if permissions are denied by the user.
+/sdcard/Android/data/com.dragony1905.cigkofteci/files/KofteSmoke.txt
+/sdcard/Android/data/com.dragony1905.cigkofteci/files/KofteSmoke
+/sdcard/Android/data/com.dragony1905.cigkofteci/files/KofteSmoke/: 55 files pulled, 0 skipped. 69.7 MB/s (54737577 bytes in 0.749s)
+{"gecen":84,"kalan":1,"sure_sn":1512,"denetimler":[
+{"ad":"mahalle","gecti":true,"ayrinti":"570 esya"},
+{"ad":"dukkan","gecti":true,"ayrinti":"126 esya"},
+{"ad":"eksik_varlik","gecti":true,"ayrinti":""},
+{"ad":"oyuncu","gecti":true,"ayrinti":""},
+{"ad":"bolge_parcalari","gecti":true,"ayrinti":"96 parca + 74 ayri cizim nesnesi"},
+{"ad":"yeni_urunler","gecti":true,"ayrinti":""},
+{"ad":"harita_siniri","gecti":true,"ayrinti":"4533 noktadan disari cikma denendi, hepsi engellendi"},
+{"ad":"komsu_kapilari","gecti":true,"ayrinti":"85 deneme, hicbir komsu binanin kapisindan gecilemedi"},
+{"ad":"malzemeler","gecti":true,"ayrinti":"133 malzeme derli"},
+{"ad":"yeni_oyun","gecti":true,"ayrinti":""},
+{"ad":"hdri","gecti":true,"ayrinti":"HDRI kapaninca goruntunun isigi yuzde 14.0 degisti"},
+{"ad":"golge_haritasi","gecti":true,"ayrinti":"2 kademe x 1536, 39 m; kapaninca goruntunun isigi yuzde 14.8, kalite geri yukseltilince yuzde 3.1 farkli"},
+{"ad":"dukkan_acildi","gecti":true,"ayrinti":""},
+{"ad":"icecek_tusu","gecti":true,"ayrinti":"1. oneri: Dolaptan al "},
+{"ad":"siparis_tusu","gecti":true,"ayrinti":"1. oneri: Siparişi al Ayaka Komatsu"},
+{"ad":"teslim_tusu","gecti":true,"ayrinti":"1. oneri: Teslim et Ayaka Komatsu"},
+{"ad":"hesap_tusu","gecti":true,"ayrinti":"1. oneri: Hesabı al Ayaka Komatsu · 1.030 ¥"},
+{"ad":"musteri_servisi","gecti":true,"ayrinti":"8 musteri"},
+{"ad":"satis","gecti":true,"ayrinti":"7.340 yen"},
+{"ad":"kaplar_ekranda","gecti":true,"ayrinti":"1280x720 ekran, 11 yer; "},
+{"ad":"lavasa_dokunma","gecti":true,"ayrinti":""},
+{"ad":"az_orta_cok","gecti":true,"ayrinti":"Çiğ köfte (hazır) 2/2 (110 g), Marul 1/1 (12 g), Maydanoz 3/3 (10 g), Limon 1/1 (4 g), Nar ekşisi 2/2 (12 g), Turşu 1/1 (9 g), Acı sos 0/0 (0 g)"},
+{"ad":"stoktan_duser","gecti":true,"ayrinti":"maydanoz 10.2 g"},
+{"ad":"dorduncu_dokunus","gecti":true,"ayrinti":""},
+{"ad":"parmakla_yayma","gecti":true,"ayrinti":"yayilim yuzde 85, once 61"},
+{"ad":"sise_elde","gecti":true,"ayrinti":"avucun ici ile sise arasi 0.0 cm"},
+{"ad":"sos_dokunma","gecti":true,"ayrinti":"tek dokunus 4.0 g"},
+{"ad":"su_dugmesi","gecti":true,"ayrinti":"nem 0.56"},
+{"ad":"telefonda_saat_durur","gecti":true,"ayrinti":""},
+{"ad":"kayit_yukleme","gecti":true,"ayrinti":""},
+{"ad":"gun_ozeti","gecti":true,"ayrinti":""},
+{"ad":"yeni_sabah","gecti":true,"ayrinti":""},
+{"ad":"kalabalik","gecti":true,"ayrinti":"22 aktor, 11 etkin"},
+{"ad":"nesne_havuzu","gecti":true,"ayrinti":"22 kisilik havuz; gun boyunca 137 kez ayni, 55 kez baska modelle yeniden kullanildi, sonradan yaratilan 0"},
+{"ad":"parcaciklar","gecti":true,"ayrinti":"buhar 246, yaprak 120, sicrama 0, kirinti 37"},
+{"ad":"sokak_serpintisi","gecti":true,"ayrinti":"475 parca"},
+{"ad":"temas_golgesi","gecti":true,"ayrinti":"13 leke"},
+{"ad":"kediye_dokunur","gecti":true,"ayrinti":"avuc sirta en yakin 3.2 cm (ileri -1, saga 1, yukari 3; klip PetCat 2.3 sn)"},
+{"ad":"kedi_tusu","gecti":true,"ayrinti":"Kediyi sev (1. oneri)"},
+{"ad":"sohbet_tusu","gecti":true,"ayrinti":"Konuş (1. oneri)"},
+{"ad":"otur_tusu","gecti":true,"ayrinti":"Otur (1. oneri)"},
+{"ad":"temizlik_tusu","gecti":true,"ayrinti":"Temizlik yap (basılı tut) (1. oneri)"},
+{"ad":"depar_hizi","gecti":true,"ayrinti":"680 cm/sn"},
+{"ad":"konusurken_yurur","gecti":true,"ayrinti":"2 karede bacaklarin en az yuzde 100 kadari yuruyuste, hiz 215 cm/sn"},
+{"ad":"banka_oturur","gecti":true,"ayrinti":"Otur (1. oneri); oturagin yerinde, kalca yerden 56 cm"},
+{"ad":"banktan_kalkar","gecti":true,"ayrinti":"oturmadan onceki yere 0 cm, onu bos"},
+{"ad":"komsular_bankta","gecti":true,"ayrinti":"durum 3, yerinden 0 cm, kalca 59 cm; durum 3, yerinden 0 cm, kalca 55 cm; "},
+{"ad":"kamera_duvarda_degil","gecti":true,"ayrinti":"56 bakis denendi"},
+{"ad":"sohbet_dostluk","gecti":true,"ayrinti":"Yamato Asakura: selamdan sonra dostluk 3.2; cevap 'En sevdiğim porsiyon tabak. Acı sos çok olsun! Turşu hiç koy'; hediye oncesi 10.0; sonunda 20.7 (Tanıdık), 1 rica, cantada 1 hediye kaldi"},
+{"ad":"sohbette_saat_durur","gecti":true,"ayrinti":"0.20 dakika"},
+{"ad":"sohbet_biter","gecti":true,"ayrinti":"1.2 sn"},
+{"ad":"kapali_dukkan","gecti":true,"ayrinti":"Kapalı · Komorebi Ramen · 11.00-22.00"},
+{"ad":"satin_alma","gecti":true,"ayrinti":"Maydanoz, 100 g · 320 yen; depoya 100 g girdi, kasadan 320 yen cikti"},
+{"ad":"dukkana_satis","gecti":true,"ayrinti":"Çiğ köfte sat · +562 yen; kasaya 562 yen girdi"},
+{"ad":"dukkanlara_girilir","gecti":true,"ayrinti":"market: 16 esya, 8 urun, calisan komsu, 1 musteri; "},
+{"ad":"bolge_kurulur","gecti":true,"ayrinti":"49 varlik, 52 parca kuruldu; uzaklasinca kalkti, donunce 0.0 sn'de geri geldi"},
+{"ad":"meydan_gezilir","gecti":true,"ayrinti":"41 nokta; "},
+{"ad":"avluya_yurunur","gecti":true,"ayrinti":"81.7,15.5 noktasina kadar, 6.0 sn"},
+{"ad":"meydan_isleri","gecti":true,"ayrinti":"sadirvan onerildi, yikandi; simit icin kasadan 120 yen cikti"},
+{"ad":"park_kurulur","gecti":true,"ayrinti":"62 parca, 8 alet, 4 ordek; 28 nokta; "},
+{"ad":"salincak_sallanir","gecti":true,"ayrinti":"en cok 65 derece; inince ayakta, 134.9,-10.2, ayak 14 cm"},
+{"ad":"kaydiraktan_kayar","gecti":true,"ayrinti":"en yuksek 334 cm; inince ayakta, 152.1,-9.0"},
+{"ad":"basket_atilir","gecti":true,"ayrinti":"guc 0.747; 1 atista 2 sayi, 3 sn; 66 kare, 19 kare nisan, en cok guc 0.75, top yerde"},
+{"ad":"carsi_okul_kurulur","gecti":true,"ayrinti":"90 + 68 + 104 parca; 111 nokta; "},
+{"ad":"carsiya_yurunur","gecti":true,"ayrinti":"106.3,-30.1 noktasina kadar, 6.9 sn"},
+{"ad":"otobus","gecti":true,"ayrinti":"135.0,-48.9; ayak 14 cm; 6.0 sn"},
+{"ad":"muzisyen_bahsis","gecti":true,"ayrinti":"bahsis onerildi; muzisyen 0, dinleyici 5, muzik caliyor, kasadan 100 yen"},
+{"ad":"gizli_bar","gecti":true,"ayrinti":"duvar itildi; 18 esya, carkli masa ve pist kurulu"},
+{"ad":"rulet","gecti":true,"ayrinti":"27 geldi; odenen 1000; bilye 107, goz 107 derece"},
+{"ad":"fare_yarisi","gecti":true,"ayrinti":"fare 200 cm kostu, odenen 0"},
+{"ad":"futbol","gecti":false,"ayrinti":"top 213.8, oyuncu 213.2; 4 vurus, 0 gol, 2 kurtaris, 70 sn"},
+{"ad":"trafik","gecti":true,"ayrinti":"6 arac, 6 gorunen, en hizli 8.3 m/sn, 10 direk, 10 lamba"},
+{"ad":"otomobil","gecti":true,"ayrinti":"14.3 m, en hizli 7.4 m/sn, 0 carpma, ayak 5 cm, indi"},
+{"ad":"bisiklet","gecti":true,"ayrinti":"10.8 m, en hizli 4.7 m/sn, 0 carpma, ayak 14 cm, indi"},
+{"ad":"ev","gecti":true,"ayrinti":"11 esya, konfor 90"},
+{"ad":"tren","gecti":true,"ayrinti":"37.2,-86.3; ayak 127 cm; 63 m gidince karardi; 180 yen; Sahil"},
+{"ad":"sahil_yuzme","gecti":true,"ayrinti":"9.1 m yuzdu; cikista 103.4,-121.0, ayak -17 cm"},
+{"ad":"voleybol","gecti":true,"ayrinti":"4 vurus, sayi 1-0, en uzun ralli 3"},
+{"ad":"tezgahta_saat_durur","gecti":true,"ayrinti":"0.20 dakika"},
+{"ad":"sinematik","gecti":true,"ayrinti":""},
+{"ad":"fotograf_modu","gecti":true,"ayrinti":"1 dosya"},
+{"ad":"susmayan_ses","gecti":true,"ayrinti":"yok (5 ses etkin)"},
+{"ad":"uretilen_ses","gecti":true,"ayrinti":"1503.7 sn ortam sesi calisirken uretildi"},
+{"ad":"gecersiz_piksel","gecti":true,"ayrinti":"0"},
+{"ad":"ekran_goruntuleri","gecti":true,"ayrinti":"54/54"}
+]}
+[11:15:24] galeri:
+total 1080
+-rwxrwx--- 1 u0_a186 media_rw 1100169 2027-01-01 11:15 Hoshinodai_20270101_111505.png
+No process found for: com.dragony1905.cigkofteci
+total 28440
+drwxr-xr-x  3 runner runner    4096 Jan  1 11:15 .
+drwxrwxrwt 16 root   root      4096 Jan  1 11:13 ..
+drwxr-xr-x  2 runner runner    4096 Jan  1 11:15 KofteSmoke
+-rw-r--r--  1 runner runner    5336 Jan  1 10:42 android-34_google_apis_playstore_01.png
+-rw-r--r--  1 runner runner 1007919 Jan  1 10:42 android-34_google_apis_playstore_02.png
+-rw-r--r--  1 runner runner 1058590 Jan  1 10:42 android-34_google_apis_playstore_03.png
+-rw-r--r--  1 runner runner  564630 Jan  1 10:43 android-34_google_apis_playstore_04.png
+-rw-r--r--  1 runner runner 1062263 Jan  1 10:43 android-34_google_apis_playstore_05.png
+-rw-r--r--  1 runner runner 1057918 Jan  1 10:43 android-34_google_apis_playstore_06.png
+-rw-r--r--  1 runner runner 1057918 Jan  1 10:44 android-34_google_apis_playstore_07.png
+-rw-r--r--  1 runner runner 1057801 Jan  1 10:44 android-34_google_apis_playstore_08.png
+-rw-r--r--  1 runner runner 1057801 Jan  1 10:45 android-34_google_apis_playstore_09.png
+-rw-r--r--  1 runner runner 1057801 Jan  1 10:45 android-34_google_apis_playstore_10.png
+-rw-r--r--  1 runner runner 1055377 Jan  1 10:45 android-34_google_apis_playstore_11.png
+-rw-r--r--  1 runner runner 1035408 Jan  1 10:46 android-34_google_apis_playstore_12.png
+-rw-r--r--  1 runner runner 1074067 Jan  1 10:46 android-34_google_apis_playstore_13.png
+-rw-r--r--  1 runner runner 1054181 Jan  1 10:46 android-34_google_apis_playstore_14.png
+-rw-r--r--  1 runner runner   17455 Jan  1 11:15 cikti.txt
+-rw-r--r--  1 runner runner 1021692 Jan  1 10:48 dokunus_1.png
+-rw-r--r--  1 runner runner 1109622 Jan  1 10:49 dokunus_2.png
+-rw-r--r--  1 runner runner 4097494 Jan  1 10:46 logcat_android-34_google_apis_playstore.txt
+-rw-r--r--  1 runner runner 2813239 Jan  1 11:15 logcat_test.txt
+-rw-r--r--  1 runner runner   15368 Jan  1 11:15 oykunucu.log
+-rw-r--r--  1 runner runner  983585 Jan  1 10:52 oyun_009.png
+-rw-r--r--  1 runner runner  894864 Jan  1 10:56 oyun_018.png
+-rw-r--r--  1 runner runner 1144774 Jan  1 10:59 oyun_027.png
+-rw-r--r--  1 runner runner  992299 Jan  1 11:02 oyun_036.png
+-rw-r--r--  1 runner runner  905972 Jan  1 11:06 oyun_045.png
+-rw-r--r--  1 runner runner 1016850 Jan  1 11:09 oyun_054.png
+-rw-r--r--  1 runner runner  826096 Jan  1 11:13 oyun_063.png
