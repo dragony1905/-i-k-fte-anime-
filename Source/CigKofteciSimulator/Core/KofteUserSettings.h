@@ -33,6 +33,7 @@ public:
 	UPROPERTY(config) bool bInvertY = false;
 	UPROPERTY(config) bool bFirstPerson = false;
 	UPROPERTY(config) bool bShowHints = true;
+	UPROPERTY(config) bool bMiniMap = true;       // köşedeki küçük harita
 	UPROPERTY(config) float UiScale = 1.0f;
 	UPROPERTY(config) int32 DayLength = 1; // 0 kısa, 1 normal, 2 uzun gün
 	UPROPERTY(config) int32 Quality = -1; // -1: cihaza göre seçilmedi

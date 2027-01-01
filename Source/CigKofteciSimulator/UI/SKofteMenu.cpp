@@ -306,6 +306,7 @@ TSharedRef<SWidget> SKofteMenu::Settings()
 	Row(INVTEXT("Gün uzunluğu"), Choice(Days, [S](int32 I) { return S()->DayLength == I; }, [S](int32 I) { S()->DayLength = I; S()->Store(); }));
 	Row(INVTEXT("Birinci şahıs kamera"), SNew(SKofteSwitch).bOn_Lambda([S]() { return S()->bFirstPerson; }).OnToggle([this]() { PC->ToggleCamera(); }));
 	Row(INVTEXT("Alt yazı"), Flip(&FSet::bSubtitles));
+	Row(INVTEXT("Küçük harita"), Flip(&FSet::bMiniMap));
 	if (!bTouchDevice) Row(INVTEXT("Tuş ipuçları"), Flip(&FSet::bShowHints));
 	{
 		Ui::FButton B;

@@ -1,4 +1,5 @@
 #include "Kofte/Districts.h"
+#include "Kofte/Places.h"
 #include "Kofte/GameSim.h"
 #include "Test.h"
 #include <cstdio>
@@ -127,4 +128,30 @@ TEST(sehir, meydan_ve_cami_yasar)
 	CHECK(Left >= Prayed - 1);
 	CHECK(OnSquare > 2000);
 	CHECK(Outside == 0);
+}
+
+TEST(sehir, harita_yerleri)
+{
+	FGameSim S(5);
+	// her yer gezilebilen alanın içinde ya da hemen yanındadır; gizli bar bulunmadan görünmez
+	const std::vector<FPlace> Before = MapPlaces(S);
+	for (const FPlace& P : Before)
+	{
+		float Best = 1.0e9f;
+		for (const FDistrict& D : FCityMap::Get().Districts()) for (const FRect& R : D.Walk) Best = std::min(Best, DistanceTo(R, P.At));
+		CHECK(Best < 2.5f);
+		if (Best >= 2.5f) std::printf("    %s %.1f m uzakta\n", P.NameTr, static_cast<double>(Best));
+	}
+	S.Life.bBarFound = true;
+	CHECK(MapPlaces(S).size() == Before.size() + 1);
+	// ilk görev dükkândadır; esnaf turunda en yakın, henüz uğranmamış dükkân gösterilir
+	CHECK(ActiveQuest(S) == 0);
+	CHECK(MapGoals(S, {0, 0}).size() == 1 && MapGoals(S, {0, 0})[0].At.Len() < 6.0f);
+	for (int32_t I = 0; I < NumQuests(); ++I) S.QuestDone[static_cast<size_t>(I)] = I != 20;
+	const FVec2 A = MapGoals(S, {-32.0f, 4.0f})[0].At;
+	CHECK((A - FVec2(-32.0f, 4.0f)).Len() < 4.0f);
+	S.Life.Bought[Idx(EStore::Market)] = 1;
+	CHECK((MapGoals(S, {-32.0f, 4.0f})[0].At - A).Len() > 5.0f);
+	S.QuestDone[20] = true;
+	CHECK(ActiveQuest(S) == -1 && MapGoals(S, {0, 0}).empty());
 }

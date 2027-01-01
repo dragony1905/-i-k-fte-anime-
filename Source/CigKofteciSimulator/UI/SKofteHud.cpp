@@ -1,4 +1,5 @@
 #include "UI/SKofteHud.h"
+#include "UI/SKofteMap.h"
 #include "World/KofteFootball.h"
 #include "World/KofteVehicles.h"
 #include "World/KoftePlayground.h"
@@ -211,7 +212,16 @@ TSharedRef<SWidget> SKofteHud::TopRight()
 			+ SHorizontalBox::Slot().AutoWidth().Padding(12, 0, 0, 0)[Ui::Button(Phone, [this]() { if (PC.IsValid()) PC->OpenPhone(PC->PhoneTab); })]
 			+ SHorizontalBox::Slot().AutoWidth().Padding(8, 0, 0, 0)[Ui::Button(Pause, [this]() { if (PC.IsValid()) PC->Back(); })]
 		]
-		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right).Padding(0, 12, 0, 0)
+		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right).Padding(0, 12, 0, 0) // küçük harita; dokununca büyüğü açılır
+		[
+			SNew(SBox).Visibility_Lambda([]() { return UKofteUserSettings::Get()->bMiniMap ? EVisibility::SelfHitTestInvisible : EVisibility::Collapsed; })
+			[
+				SNew(SVerticalBox)
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[SNew(SKofteMap, PC.Get())]
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 4, 0, 0)[Ui::Panel(Ui::Text(TAttribute<FText>::CreateLambda([this]() { return SKofteMap::Caption(PC.Get()); }), 12, 1), FMargin(12, 5), 13)]
+			]
+		]
+		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right).Padding(0, 10, 0, 0)
 		[
 			SNew(SBox).Visibility_Lambda([this]() { const FGameSim* S = Sim(); return S && S->Visits.empty() && S->Phase() != EDayPhase::Open ? EVisibility::Visible : EVisibility::Collapsed; })
 			[Ui::Button(Fast, [this]() { if (PC.IsValid()) PC->SetFast(!PC->IsFast()); })]

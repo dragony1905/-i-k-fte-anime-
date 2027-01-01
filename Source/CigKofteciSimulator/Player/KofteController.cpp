@@ -61,7 +61,7 @@ void AKofteController::SetupInputComponent()
 
 	UInputAction *Move = Action(TEXT("Move"), 2), *Look = Action(TEXT("Look"), 2), *Stick = Action(TEXT("Stick"), 2), *Zoom = Action(TEXT("Zoom"), 1);
 	auto Button = [this](const TCHAR* Name) { return Action(Name, 0); };
-	UInputAction *Jump = Button(TEXT("Jump")), *Run = Button(TEXT("Run")), *Use = Button(TEXT("Use")), *Other = Button(TEXT("UseOther")), *Phone = Button(TEXT("Phone"));
+	UInputAction *Jump = Button(TEXT("Jump")), *Run = Button(TEXT("Run")), *Use = Button(TEXT("Use")), *Other = Button(TEXT("UseOther")), *Phone = Button(TEXT("Phone")), *Map = Button(TEXT("Map"));
 	UInputAction *View = Button(TEXT("View")), *BackKey = Button(TEXT("Back")), *Walk = Button(TEXT("Walk")), *Fast = Button(TEXT("Fast"));
 	MapKeys();
 
@@ -75,6 +75,7 @@ void AKofteController::SetupInputComponent()
 	In->BindAction(Use, ETriggerEvent::Completed, this, &AKofteController::OnUseEnd);
 	In->BindActionValueLambda(Other, ETriggerEvent::Started, [this](const FInputActionValue&) { if (ModeNow == EKofteMode::Play) Interact->Use(1); }); // fare kamerada olduğu için ikinci öneri tuşla seçilir
 	In->BindAction(Phone, ETriggerEvent::Started, this, &AKofteController::OnPhone);
+	In->BindAction(Map, ETriggerEvent::Started, this, &AKofteController::OpenMap);
 	In->BindAction(View, ETriggerEvent::Started, this, &AKofteController::ToggleCamera);
 	In->BindAction(BackKey, ETriggerEvent::Started, this, &AKofteController::Back);
 	In->BindActionValueLambda(Fast, ETriggerEvent::Started, [this](const FInputActionValue&) { bFast = true; });
@@ -107,13 +108,14 @@ void AKofteController::MapKeys()
 	Keys->MapKey(Actions.FindChecked("Look"), EKeys::Mouse2D);
 	Keys->MapKey(Actions.FindChecked("Stick"), EKeys::Gamepad_Right2D).Modifiers.Add(NewObject<UInputModifierDeadZone>(this));
 	Keys->MapKey(Actions.FindChecked("Zoom"), EKeys::MouseWheelAxis);
-	for (const TCHAR* Id : {TEXT("Jump"), TEXT("Run"), TEXT("Use"), TEXT("UseOther"), TEXT("Phone"), TEXT("View"), TEXT("Walk"), TEXT("Fast")}) Keys->MapKey(Actions.FindChecked(Id), S->KeyOf(Id));
+	for (const TCHAR* Id : {TEXT("Jump"), TEXT("Run"), TEXT("Use"), TEXT("UseOther"), TEXT("Phone"), TEXT("Map"), TEXT("View"), TEXT("Walk"), TEXT("Fast")}) Keys->MapKey(Actions.FindChecked(Id), S->KeyOf(Id));
 	auto Extra = [this, &Taken](const TCHAR* Id, std::initializer_list<FKey> List) { for (const FKey& K : List) if (!Taken.Contains(K)) Keys->MapKey(Actions.FindChecked(Id), K); };
 	Extra(TEXT("Jump"), {EKeys::Gamepad_FaceButton_Bottom});
 	Extra(TEXT("Run"), {EKeys::Gamepad_LeftThumbstick});
 	Extra(TEXT("Use"), {EKeys::Gamepad_FaceButton_Left});
 	Extra(TEXT("UseOther"), {EKeys::Gamepad_FaceButton_Top});
 	Extra(TEXT("Phone"), {EKeys::T, EKeys::Gamepad_Special_Left});
+	Extra(TEXT("Map"), {EKeys::Gamepad_DPad_Up});
 	Extra(TEXT("View"), {EKeys::Gamepad_RightThumbstick});
 	Extra(TEXT("Back"), {EKeys::Escape, EKeys::P, EKeys::Android_Back, EKeys::Gamepad_Special_Right, EKeys::Gamepad_FaceButton_Right});
 	Extra(TEXT("Fast"), {EKeys::Gamepad_RightShoulder});
@@ -330,13 +332,21 @@ void AKofteController::OpenPhone(int32 Tab)
 	if (UKofteAudio* A = UKofteAudio::Get(this)) A->Play("S_UIOpen");
 }
 
+void AKofteController::OpenMap()
+{
+	if (ModeNow == EKofteMode::Map) { Back(); return; }
+	if (ModeNow != EKofteMode::Play || Passing() || !Game() || !Game()->HasGame()) return;
+	SetMode(EKofteMode::Map);
+	if (UKofteAudio* A = UKofteAudio::Get(this)) A->Play("S_UIOpen");
+}
+
 void AKofteController::Back()
 {
 	if (UKofteAudio* A = UKofteAudio::Get(this)) A->Play("S_UIClose", 0.7f);
 	switch (ModeNow)
 	{
 	case EKofteMode::Play: if (bDrinkMenu) SetDrinkMenu(false); else SetMode(EKofteMode::Pause); break;
-	case EKofteMode::Cook: case EKofteMode::Phone: case EKofteMode::Casino: SetMode(EKofteMode::Play); break;
+	case EKofteMode::Cook: case EKofteMode::Phone: case EKofteMode::Casino: case EKofteMode::Map: SetMode(EKofteMode::Play); break;
 	case EKofteMode::Talk: if (ChatNow.bGifts) ListOptions(); else SetMode(EKofteMode::Play); break;
 	case EKofteMode::Pause: SetMode(ModeBefore == EKofteMode::Cook ? EKofteMode::Cook : EKofteMode::Play); break;
 	case EKofteMode::Summary: NextMorning(); break;
@@ -403,6 +413,11 @@ void AKofteController::PlayerTick(float Dt)
 {
 	Super::PlayerTick(Dt);
 	if (ModeNow == EKofteMode::Cine && Director->Finished()) SkipCine();
+	if (ModeNow == EKofteMode::Play && Target.IsSet() && Hero() && (KofteUE::FromUE(Hero()->GetActorLocation()) - Target.GetValue()).Len() < 4.0f)
+	{
+		Target.Reset();
+		Notify(INVTEXT("Hedefe vardın"), "konum", 1);
+	}
 	if (ModeNow == EKofteMode::Photo && !TouchAxis.IsNearlyZero(0.05)) Director->PhotoMove(TouchAxis, Dt);
 	if (HideFrames > 0 && --HideFrames == 3)
 	{

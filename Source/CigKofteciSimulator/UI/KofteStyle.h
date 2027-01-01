@@ -27,6 +27,7 @@ FLinearColor Ink(EKofteInk I);
 FSlateFontInfo Font(float Size, int32 Weight = 0);         // 0 orta, 1 kalın, 2 başlık
 const FSlateBrush* Box(EKofteBox Kind, float Radius);      // temaya göre yenilenen yuvarlak kutu
 const FSlateBrush* Icon(FName Name);                        // Content/UI/Icons/<ad>.png
+const FSlateBrush* Painting(FName Name);                    // Content/UI/<ad>.png, kendi renkleriyle
 
 TSharedRef<STextBlock> Text(TAttribute<FText> T, float Size, int32 Weight = 0, EKofteInk I = EKofteInk::Text, float Wrap = 0.0f);
 TSharedRef<SWidget> Picture(TAttribute<FName> Name, float Size, EKofteInk I = EKofteInk::Text);

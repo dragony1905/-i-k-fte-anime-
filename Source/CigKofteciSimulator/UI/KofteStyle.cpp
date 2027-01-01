@@ -110,18 +110,19 @@ const FSlateBrush* KofteUI::Box(EKofteBox Kind, float Radius)
 }
 
 // Simge dokusu, küçültülmüş katmanlarıyla birlikte: 96 piksellik çizim 10-20 piksele inince ince çizgileri (artı, eksi) kaybolmasın
-static UTexture2D* LoadIcon(const FString& Path)
+static UTexture2D* LoadIcon(const FString& Path, bool bInk = true)
 {
 	FImage Full;
 	if (!FImageUtils::LoadImage(*Path, Full)) return nullptr;
 	Full.ChangeFormat(ERawImageFormat::BGRA8, EGammaSpace::sRGB);
-	for (FColor& C : Full.AsBGRA8()) C.R = C.G = C.B = 255; // simgeler tek renk: saydam yerin siyahı küçültürken çizgiye karışmasın
+	if (bInk) for (FColor& C : Full.AsBGRA8()) C.R = C.G = C.B = 255; // simgeler tek renk: saydam yerin siyahı küçültürken çizgiye karışmasın
 	UTexture2D* T = UTexture2D::CreateTransient(Full.SizeX, Full.SizeY, PF_B8G8R8A8);
 	if (!T) return nullptr;
 	T->AddToRoot(); // oyun boyunca kalır
 	T->Filter = TF_Trilinear;
 	T->LODGroup = TEXTUREGROUP_UI;
 	T->NeverStream = true;
+	T->AddressX = T->AddressY = TA_Clamp;
 	T->SRGB = true;
 	auto Fill = [](FTexture2DMipMap& M, const FImage& I)
 	{
@@ -136,12 +137,25 @@ static UTexture2D* LoadIcon(const FString& Path)
 		FImage Small;
 		Small.Init(Full.SizeX >> K, Full.SizeY >> K, ERawImageFormat::BGRA8, EGammaSpace::sRGB);
 		FImageCore::ResizeImage(Full, Small);
-		for (FColor& C : Small.AsBGRA8()) C = FColor(255, 255, 255, static_cast<uint8>(FMath::Min(255, FMath::RoundToInt(static_cast<float>(C.A) * (1.0f + 0.16f * static_cast<float>(K)))))); // küçülen çizgi solmasın
+		if (bInk) for (FColor& C : Small.AsBGRA8()) C = FColor(255, 255, 255, static_cast<uint8>(FMath::Min(255, FMath::RoundToInt(static_cast<float>(C.A) * (1.0f + 0.16f * static_cast<float>(K)))))); // küçülen çizgi solmasın
 		Mips.Add(new FTexture2DMipMap(static_cast<uint32>(Small.SizeX), static_cast<uint32>(Small.SizeY), 1));
 		Fill(Mips.Last(), Small);
 	}
 	T->UpdateResource();
 	return T;
+}
+
+const FSlateBrush* KofteUI::Painting(FName Name)
+{
+	static TMap<FName, TSharedPtr<FSlateBrush>> Cache;
+	TSharedPtr<FSlateBrush>& B = Cache.FindOrAdd(Name);
+	if (!B.IsValid())
+	{
+		B = MakeShared<FSlateBrush>();
+		if (UTexture2D* T = LoadIcon(FPaths::ProjectContentDir() / TEXT("UI") / Name.ToString() + TEXT(".png"), false)) B->SetResourceObject(T);
+		B->DrawAs = ESlateBrushDrawType::Image;
+	}
+	return B.Get();
 }
 
 const FSlateBrush* KofteUI::Icon(FName Name)

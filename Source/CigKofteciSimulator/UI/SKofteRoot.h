@@ -18,10 +18,13 @@ public:
 
 private:
 	TSharedRef<SWidget> Casino();
+	TSharedRef<SWidget> Map();     // büyük harita
 	TSharedRef<SWidget> Cine();    // sinematikte alt yazı ve geçme ipucu
 	TSharedRef<SWidget> Photo();   // fotoğraf modunun düğmeleri
 	TWeakObjectPtr<AKofteController> PC;
 	TSharedPtr<SVerticalBox> Toasts;
+	TSharedPtr<class SKofteMap> City;
+	bool bMapOpen = false;
 	uint32 ToastHash = 0;
 	float ToastTop = 118.0f;
 	float Scale = 1.0f;

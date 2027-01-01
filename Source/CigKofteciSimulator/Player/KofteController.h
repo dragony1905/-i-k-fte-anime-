@@ -15,7 +15,7 @@ class UKofteGameSubsystem;
 struct FInputActionValue;
 
 UENUM()
-enum class EKofteMode : uint8 { Menu, Play, Cook, Phone, Pause, Summary, Cine, Photo, Talk, Casino };
+enum class EKofteMode : uint8 { Menu, Play, Cook, Phone, Pause, Summary, Cine, Photo, Talk, Casino, Map };
 
 struct FKofteToast { FText Text; FName Icon; int32 Tone = 0; double Until = 0.0; }; // Tone: 0 bilgi, 1 iyi, 2 uyarı, 3 kötü
 
@@ -62,6 +62,8 @@ public:
 	void NextMorning();
 	void OpenKitchen(EKofteBoard Board);
 	void OpenPhone(int32 Tab = 0);
+	void OpenMap();                      // büyük harita; açıksa kapatır
+	TOptional<Kofte::FVec2> Target;      // haritada seçilen hedef; varınca kalkar
 	void ToggleCamera();
 	void OnRun();                        // depar: aç/kapa
 	void Back();                         // Esc / geri tuşu: bir üst ekrana döner

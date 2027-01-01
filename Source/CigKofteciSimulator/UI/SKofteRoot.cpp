@@ -9,6 +9,7 @@
 #include "UI/SKofteCasino.h"
 #include "UI/SKofteCook.h"
 #include "UI/SKofteHud.h"
+#include "UI/SKofteMap.h"
 #include "UI/SKofteMenu.h"
 #include "UI/SKoftePhone.h"
 #include "UI/SKofteTalk.h"
@@ -93,6 +94,7 @@ void SKofteRoot::Construct(const FArguments&, AKofteController* InPC)
 					+ SOverlay::Slot()[SNew(SBox).Visibility(Show({EKofteMode::Cook}))[SNew(SKofteCook, InPC)]]
 					+ SOverlay::Slot()[SNew(SBox).Visibility(Show({EKofteMode::Talk}))[SNew(SKofteTalk, InPC)]]
 					+ SOverlay::Slot()[SNew(SBox).Visibility(Show({EKofteMode::Casino}))[Casino()]]
+					+ SOverlay::Slot()[SNew(SBox).Visibility(Show({EKofteMode::Map}))[Map()]]
 					+ SOverlay::Slot()[SNew(SBox).Visibility(Show({EKofteMode::Phone}))[SNew(SKoftePhone, InPC)]]
 					+ SOverlay::Slot()[SNew(SBox).Visibility(Show({EKofteMode::Menu, EKofteMode::Pause, EKofteMode::Summary}))[SNew(SKofteMenu, InPC)]]
 					+ SOverlay::Slot()[SNew(SBox).Visibility(Show({EKofteMode::Cine}))[Cine()]]
@@ -105,8 +107,8 @@ void SKofteRoot::Construct(const FArguments&, AKofteController* InPC)
 						{
 							const UKofteUserSettings* S = UKofteUserSettings::Get();
 							if (Driving(PC.Get())) return FText::FromString(FString::Printf(TEXT("%s gaz · %s fren ve geri · %s%s direksiyon · %s el freni · %s öteki seçenek · %s kamera"), *S->KeyText("Forward").ToString(), *S->KeyText("Backward").ToString(), *S->KeyText("Left").ToString(), *S->KeyText("Right").ToString(), *S->KeyText("Jump").ToString(), *S->KeyText("UseOther").ToString(), *S->KeyText("View").ToString()));
-							return FText::FromString(FString::Printf(TEXT("%s%s%s%s koş · %s yürü · %s depar · %s zıpla · %s kullan · %s öteki seçenek · %s telefon · %s kamera"), *S->KeyText("Forward").ToString(), *S->KeyText("Left").ToString(), *S->KeyText("Backward").ToString(), *S->KeyText("Right").ToString(),
-								*S->KeyText("Walk").ToString(), *S->KeyText("Run").ToString(), *S->KeyText("Jump").ToString(), *S->KeyText("Use").ToString(), *S->KeyText("UseOther").ToString(), *S->KeyText("Phone").ToString(), *S->KeyText("View").ToString()));
+							return FText::FromString(FString::Printf(TEXT("%s%s%s%s koş · %s yürü · %s depar · %s zıpla · %s kullan · %s öteki seçenek · %s telefon · %s harita · %s kamera"), *S->KeyText("Forward").ToString(), *S->KeyText("Left").ToString(), *S->KeyText("Backward").ToString(), *S->KeyText("Right").ToString(),
+								*S->KeyText("Walk").ToString(), *S->KeyText("Run").ToString(), *S->KeyText("Jump").ToString(), *S->KeyText("Use").ToString(), *S->KeyText("UseOther").ToString(), *S->KeyText("Phone").ToString(), *S->KeyText("Map").ToString(), *S->KeyText("View").ToString()));
 						}), 12.5f, 0, EKofteInk::Dim), FMargin(16, 9), 16)]
 					]
 					+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Top).Padding(TAttribute<FMargin>::CreateLambda([this]() { return FMargin(0, ToastTop, 0, 0); }))[SAssignNew(Toasts, SVerticalBox)]
@@ -140,6 +142,45 @@ TSharedRef<SWidget> SKofteRoot::Casino()
 	Api.Close = [Me]() { if (Me.IsValid()) Me->Back(); };
 	Api.Context = Me.Get();
 	return SNew(SKofteCasino).Api(Api);
+}
+
+TSharedRef<SWidget> SKofteRoot::Map()
+{
+	auto Key = [this](FName Icon, TFunction<void()> Do)
+	{
+		Ui::FButton B;
+		B.IconName = Icon;
+		B.Size = 22;
+		B.Padding = FMargin(14);
+		B.Radius = 24;
+		B.Kind = EKofteBox::Panel;
+		B.Context = PC.Get();
+		return Ui::Button(B, MoveTemp(Do));
+	};
+	SAssignNew(City, SKofteMap, PC.Get()).bFull(true);
+	return SNew(SBox).HAlign(HAlign_Center).VAlign(VAlign_Center)
+	[
+		Ui::Panel(SNew(SVerticalBox)
+			+ SVerticalBox::Slot().AutoHeight().Padding(4, 0, 4, 10)
+			[
+				SNew(SHorizontalBox)
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Ui::Text(INVTEXT("Harita"), 24, 2)]
+				+ SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center).Padding(18, 4, 0, 0)[Ui::Text(TAttribute<FText>::CreateLambda([this]() { return PC.IsValid() && PC->Target.IsSet() ? FText::Format(INVTEXT("{0} · kaldırmak için işarete dokun"), SKofteMap::Caption(PC.Get())) : INVTEXT("Hedef koymak için haritaya dokun"); }), 13, 0, EKofteInk::Dim)]
+				+ SHorizontalBox::Slot().AutoWidth()[Key("kapat", [this]() { PC->Back(); })]
+			]
+			+ SVerticalBox::Slot().AutoHeight()
+			[
+				SNew(SOverlay)
+				+ SOverlay::Slot()[SNew(SBox).WidthOverride(1180).HeightOverride(TAttribute<FOptionalSize>::CreateLambda([this]() { return FOptionalSize(FMath::Clamp(static_cast<float>(GetCachedGeometry().GetLocalSize().Y) / FMath::Max(0.1f, Scale) - 190.0f, 380.0f, 737.0f)); }))[City.ToSharedRef()]]
+				+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom).Padding(14)
+				[
+					SNew(SVerticalBox)
+					+ SVerticalBox::Slot().AutoHeight()[Key("konum", [this]() { City->Center(); })]
+					+ SVerticalBox::Slot().AutoHeight().Padding(0, 8)[Key("arti", [this]() { City->Zoom(1.4f, FVector2f::ZeroVector); })]
+					+ SVerticalBox::Slot().AutoHeight()[Key("eksi", [this]() { City->Zoom(1.0f / 1.4f, FVector2f::ZeroVector); })]
+				]
+			], FMargin(18, 16), 28)
+	];
 }
 
 TSharedRef<SWidget> SKofteRoot::Cine()
@@ -222,6 +263,7 @@ void SKofteRoot::Tick(const FGeometry& G, const double Time, const float Dt)
 {
 	SCompoundWidget::Tick(G, Time, Dt);
 	if (!PC.IsValid()) return;
+	if (const bool bOpen = PC->Mode() == EKofteMode::Map; bOpen != bMapOpen) { bMapOpen = bOpen; if (bOpen) City->Center(); }
 	// Tasarım 1080 satır üzerinden; telefonda parmak için büyütülür
 	const float H = FMath::Max(1.0f, static_cast<float>(G.GetLocalSize().Y));
 	Scale = FMath::Clamp(H / 1080.0f, 0.4f, 3.0f) * (PC->bTouch ? 1.28f : 1.0f) * UKofteUserSettings::Get()->UiScale;

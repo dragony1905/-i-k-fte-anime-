@@ -53,6 +53,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Engine/GameViewportClient.h"
 #include "Framework/Application/SlateApplication.h"
+#include "UI/SKofteMap.h"
 #include "UI/SKofteRoot.h"
 #include "Widgets/SWindow.h"
 #include "Kismet/GameplayStatics.h"
@@ -2001,7 +2002,31 @@ bool AKofteSmoke::RunCity()
 		if (CityAge == 302) { S.Town.Train = FTrain(); S.Town.Train.bVisible = true; S.Town.Train.X = -64.0f; return true; } // ilk vagon tünelin ağzında
 		if (CityAge == 304) { ShootFrom(KofteUE::ToUE(FVec2(-52.0f, 36.0f), 3.2), KofteUE::ToUE(FVec2(-74.0f, 41.5f), 3.2), 62.0f, TEXT("tren_tuneli")); Wait = 5; return true; }
 		if (CityAge < 306) return true;
-		PC->SetViewTarget(Hero);
+		if (CityAge == 306) { PC->SetViewTarget(Hero); Put({-16.0f, 3.0f}, 90.0f); SKofteMap::Drawn = 0; return true; }
+		if (CityAge < 312) return true;
+		if (CityAge == 312)
+		{
+			Check(TEXT("kucuk_harita"), SKofteMap::Drawn >= 3 && SKofteMap::Caption(PC).ToString() == TEXT("Hoshinodai"), FString::Printf(TEXT("%d yer; %s"), SKofteMap::Drawn, *SKofteMap::Caption(PC).ToString()));
+			Shoot(TEXT("kucuk_harita"));
+			Wait = 3;
+			return true;
+		}
+		if (CityAge == 313) { Press(EKeys::M, true); return true; }
+		if (CityAge == 315) { Press(EKeys::M, false); SKofteMap::Drawn = 0; return true; }
+		if (CityAge < 320) return true;
+		if (CityAge == 320)
+		{
+			bRideShot = PC->Mode() == EKofteMode::Map && SKofteMap::Drawn >= 8;
+			RideTop = static_cast<float>(SKofteMap::Drawn);
+			PC->Target = FVec2(-24.0f, 3.0f);
+			return true;
+		}
+		if (CityAge == 322) { Shoot(TEXT("buyuk_harita")); Wait = 3; return true; }
+		if (CityAge == 323) { PC->Back(); return true; }
+		if (CityAge == 326) { bRideShot = bRideShot && PC->Mode() == EKofteMode::Play && PC->Target.IsSet(); Put({-23.0f, 3.0f}, 90.0f); return true; }
+		if (CityAge < 332) return true;
+		Check(TEXT("buyuk_harita"), bRideShot && !PC->Target.IsSet(), FString::Printf(TEXT("%.0f yer; hedefe varinca isaret %s"), RideTop, PC->Target.IsSet() ? TEXT("KALDI") : TEXT("kalkti")));
+		PC->Target.Reset();
 		Go();
 		return true;
 	}

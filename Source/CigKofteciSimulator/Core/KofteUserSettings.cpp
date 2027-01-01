@@ -101,7 +101,7 @@ TConstArrayView<FKofteBind> UKofteUserSettings::AllBinds()
 	static const TArray<FKofteBind> List = {
 		{TEXT("Forward"), TEXT("İleri"), EKeys::W}, {TEXT("Backward"), TEXT("Geri"), EKeys::S}, {TEXT("Left"), TEXT("Sola"), EKeys::A}, {TEXT("Right"), TEXT("Sağa"), EKeys::D},
 		{TEXT("Jump"), TEXT("Zıpla, fren"), EKeys::SpaceBar}, {TEXT("Run"), TEXT("Depar"), EKeys::LeftShift}, {TEXT("Walk"), TEXT("Yavaş yürü"), EKeys::C},
-		{TEXT("Use"), TEXT("Kullan"), EKeys::E}, {TEXT("UseOther"), TEXT("Öteki seçenek"), EKeys::R}, {TEXT("Phone"), TEXT("Telefon"), EKeys::Tab},
+		{TEXT("Use"), TEXT("Kullan"), EKeys::E}, {TEXT("UseOther"), TEXT("Öteki seçenek"), EKeys::R}, {TEXT("Phone"), TEXT("Telefon"), EKeys::Tab}, {TEXT("Map"), TEXT("Harita"), EKeys::M},
 		{TEXT("View"), TEXT("Kamera değiştir"), EKeys::V}, {TEXT("Fast"), TEXT("Zamanı hızlandır"), EKeys::Z}};
 	return List;
 }
@@ -144,7 +144,7 @@ void UKofteUserSettings::ResetAll()
 {
 	Theme = 0; MasterVolume = 0.9f; MusicVolume = 0.6f; SfxVolume = AmbientVolume = 0.9f;
 	LookSpeed = StickSpeed = UiScale = TouchSize = 1.0f; ViewAngle = 68.0f; Brightness = 0.0f;
-	bInvertY = bLeftHanded = bRayTracing = false; bShowHints = bSubtitles = true; DayLength = 1;
+	bInvertY = bLeftHanded = bRayTracing = false; bShowHints = bSubtitles = bMiniMap = true; DayLength = 1;
 	Binds.Reset();
 	SetFrameRateLimit(0.0f);
 	SetVSyncEnabled(false);
