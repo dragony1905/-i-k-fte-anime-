@@ -1,0 +1,186 @@
+[     2] tarayıcı açıldı, WebGPU hazır (1. deneme)
+[     3] konsol log PAGE VISIT gate 163 mode=auto ios=0 open=not-ios visibility=visible focus=1 activation=0 standalone=0 size=960x540 screen=960x540
+[     3] konsol log PREWARM armed {"mode":"replay"}
+[     3] konsol log UE_RUN BOOT page 197
+[     3] konsol log LOADSTEP browser done 272 Chrome 159, WebGPU on
+[     3] konsol log WEB_THREADS {"class":"desktop","threads":"threaded","sound":true,"audioThread":false,"savedOnOpfs":true,"pool":null,"args":[],"refused":null,"why":{"threads":"setting","sound":"setting","pool":"build"}}
+[     3] konsol log PAGE STORAGE_PERSIST 0
+[     3] konsol log LOADSTEP gpu done 288 google swiftshader
+[     3] konsol log LOADSTEP settings done 290 forward renderer, BC textures
+[     3] konsol log PREWARM no_pack {"tier":"forward"}
+[     3] konsol log PREWARM device {"tier":"forward","t":397,"after_pick_ms":107,"features":11}
+[     3] gpu {"vendor":"google","arch":"swiftshader","desc":"","bc":true,"astc":true,"ornek":16,"izole":true,"cpu":4,"bellek":16}
+[     3] konsol log PAGE DISPLAY_HZ 60 (measured 60.0)
+[     3] konsol log WEB_COMPAT warning: WebGPU is running on a software renderer (no GPU), so the game will be very slow.
+[     3] konsol log PAGE COVER engine 793
+[     3] konsol log PAGE THREADS pool 29 for -WebWorkerThreads=2 (the build's desktop rule: 29 at 4 cores)
+[     3] konsol log PREWARM handoff {"t":794,"modules":0,"pipelines":0,"pipelines_ready":0}
+[     4] konsol log LOADSTEP download done 1501 254.6 of 254.6 MB
+[     4] konsol log UE_RUN BOOT wasm_compiled 1939
+[     4] konsol log PAGE WASM_EARLY compiled from the data cache
+[     5] konsol log SW MODULE_RELEASED CigKofteciSimulator-Wasm-Shipping.wasm: reads from its 10 stored pieces' Blobs until the stored copy is checked
+[     5] konsol log PAGE POOL first 16 loaded 2205
+[     5] konsol log Used memory before allocating anything was 0.01MB
+[     5] konsol log UE_RUN BOOT runtime_ready 2389
+[     5] konsol log LOADSTEP engine done 2389 1.6 s
+[     5] konsol log PAGE COVER level 2389
+[     5] konsol log PAGE POOL all released 2393
+[     5] konsol log LogWasm: Display: file systems: /CigKofteciSimulator/Saved on OPFS, 7 fetch-backed files
+[     5] konsol log LogWasm: Display: /CigKofteciSimulator/Saved/Paks is not scanned for paks on the web (browser storage any script of the origin can write)
+[     5] konsol log PAGE POOL all loaded 2484
+[     5] konsol log WEBGPU limits adapter "" (google swiftshader): invocations 256 (256 256 64), workgroup storage 32768, per stage 10 storage buffers 16 sampled 16 samplers 12 uniform 4 storage textures, inter-stage 28, vertex attributes 16, color bytes per sample 128, storage binding 1073741824, buffer 107
+[     5] konsol log WEBGPU limits short of the mobile tier: sampled textures (mobile base pass of materials with many textures) 16 < 20; invocations (ClearCS on large buffers, BitonicSort) 256 < 512;
+[     5] konsol log PREWARM engine_device {"page":true,"why":"","t":2879}
+[     5] konsol log LogWebGPU: Display: WebGPU tier: forward (shader platform SP_WEBGPU_ES3_1; asked forward; -WebGPUNoMobileDeferred; mobile shading path forward)
+[     6] konsol log UE_RUN CONFIG {"web_default_culture":"tr-TR","applied":false}
+[     6] konsol log WebAudio: worklet running at 48000 Hz, context running
+[     6] konsol log UE_RUN BOOT engine_preinit 2474
+[     6] konsol log UE_RUN BOOT engine_init 3877
+[     6] konsol log UE_RUN START_WINDOW_MODE {"stored":"windowed fullscreen","now":"windowed","size":"960x540"}
+[     8] konsol log UE_RUN BOOT map_loaded 5329
+[     8] konsol log UE_RUN BOOT first_frame 5480
+[     8] konsol log LogWebGPU: Display: WebGPU render bundles in passes with read-only depth or stencil: on (an empty bundle read-only for depth and stencil was accepted in a read-only pass; check 331 us on the executor, answered in 162.2 ms)
+[    23] konsol log UE_RUN BOOT ready 20058
+[    23] konsol log UE_RUN HOLD 2500
+[    23] konsol log PAGE COVER ready 20074
+[    23] konsol log LOADSTEP site done 20074 17.7 s
+[    23] konsol log PAGE HOLD download: 254.6 of 254.6 MB in at ready, 254.6 MB from the network at 1910 Mbit/s
+[    23] konsol log PAGE HOLD start: the engine holds up to 2500 ms
+[    23] konsol log UE_RUN READY
+[    23] konsol log SW LATE released: 0 files (), tier forward
+[    26] konsol log PAGE HOLD released page cap 3728 ms after ready
+[    26] konsol log PAGE COVER click 23803
+[    26] konsol log UE_RUN BOOT settled 23815
+[    26] konsol log UE_RUN SETTLED 3757 cap
+[    31] konsol log SW HTTP_COPY CigKofteciSimulator-Wasm-Shipping.wasm: not kept by the HTTP cache (77389940 bytes, over its per-entry limit); not tried again
+[    31] durum 1 Çiğ Köfteci Simulator | Neredeyse hazır, görüntü hazırlanıyor… | Tarayıcı denetleniyor (Chrome 159, WebGPU on) | Ekran kartı aranıyor (google swiftshader) | Ayarlar seç
+[    71] durum 2 Çiğ Köfteci Simulator | Dükkân hazır, başlamak için tıkla | Tarayıcı denetleniyor (Chrome 159, WebGPU on) | Ekran kartı aranıyor (google swiftshader) | Ayarlar seçiliyo
+[    71] konsol log PAGE COVER lifted 67994
+[    71] tıklandı
+[   106] konsol error WEBGPU ERROR 1 type 2: [Invalid Texture] is invalid due to a previous error.  - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)] 
+[   106] konsol warning [Invalid Texture] is invalid due to a previous error.
+ - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)]
+
+[   114] durum 3 
+[   157] durum 4 
+[   157] konsol error WEBGPU ERROR 2 type 2: [Invalid Texture] is invalid due to a previous error.  - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)] 
+[   157] konsol warning [Invalid Texture] is invalid due to a previous error.
+ - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)]
+
+[   157] OPFS 4 dosya; notallowedunattendedbugreports 0, keyvaluestore.ini 72, gameusersettings.ini 1715, crashreportclient.ini 230
+[   185] konsol error WEBGPU ERROR 3 type 2: [Invalid Texture] is invalid due to a previous error.  - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)] 
+[   185] konsol warning [Invalid Texture] is invalid due to a previous error.
+ - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)]
+
+[   185] konsol error WEBGPU ERROR 4 type 2: [Invalid Texture] is invalid due to a previous error.  - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)] 
+[   185] konsol warning [Invalid Texture] is invalid due to a previous error.
+ - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)]
+
+[   185] konsol error WEBGPU ERROR 5 type 2: [Invalid Texture] is invalid due to a previous error.  - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)] 
+[   185] konsol warning [Invalid Texture] is invalid due to a previous error.
+ - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)]
+
+[   189] durum 5 
+[   189] konsol error WEBGPU ERROR 6 type 2: [Invalid Texture] is invalid due to a previous error.  - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)] 
+[   189] konsol warning [Invalid Texture] is invalid due to a previous error.
+ - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)]
+
+[   189] konsol log Wasm application: the browser refused pointer lock (NotAllowedError); the cursor shows until a click takes the lock, a focus loss before that pauses as a lost lock
+[   237] durum 6 
+[   237] konsol error WEBGPU ERROR 7 type 2: [Invalid Texture] is invalid due to a previous error.  - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)] 
+[   237] konsol warning [Invalid Texture] is invalid due to a previous error.
+ - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)]
+
+[   290] durum 7 
+[   344] durum 8 
+[   344] konsol error WEBGPU ERROR 8 type 2: [Invalid Texture] is invalid due to a previous error.  - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)] 
+[   344] konsol warning [Invalid Texture] is invalid due to a previous error.
+ - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)]
+
+[   344] OPFS 6 dosya; notallowedunattendedbugreports 0, keyvaluestore.ini 72, cigkofteci_kayit1.sav 47882, ana_menu.png 828877, gameusersettings.ini 1715, crashreportclient.ini 230
+[   397] durum 9 
+[   397] konsol error WEBGPU ERROR 9 type 2: [Invalid Texture] is invalid due to a previous error.  - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)] 
+[   397] konsol warning [Invalid Texture] is invalid due to a previous error.
+ - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)]
+
+[   450] durum 10 
+[   450] konsol error WEBGPU ERROR 10 type 2: [Invalid Texture] is invalid due to a previous error.  - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)] 
+[   450] konsol warning [Invalid Texture] is invalid due to a previous error.
+ - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)]
+
+[   503] durum 11 
+[   503] konsol error WEBGPU ERROR 11 type 2: [Invalid Texture] is invalid due to a previous error.  - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)] 
+[   503] konsol warning [Invalid Texture] is invalid due to a previous error.
+ - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)]
+
+[   546] durum 12 
+[   546] konsol error WEBGPU ERROR 12 type 2: [Invalid Texture] is invalid due to a previous error.  - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)] 
+[   546] konsol warning [Invalid Texture] is invalid due to a previous error.
+ - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)]
+
+[   546] OPFS 6 dosya; notallowedunattendedbugreports 0, keyvaluestore.ini 72, cigkofteci_kayit1.sav 47882, ana_menu.png 828877, gameusersettings.ini 1715, crashreportclient.ini 230
+[   589] durum 13 
+[   589] konsol error WEBGPU ERROR 13 type 2: [Invalid Texture] is invalid due to a previous error.  - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)] 
+[   589] konsol warning [Invalid Texture] is invalid due to a previous error.
+ - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)]
+
+[   633] durum 14 
+[   633] konsol error WEBGPU ERROR 14 type 2: [Invalid Texture] is invalid due to a previous error.  - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)] 
+[   633] konsol warning [Invalid Texture] is invalid due to a previous error.
+ - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)]
+
+[   676] durum 15 
+[   676] konsol error WEBGPU ERROR 15 type 2: [Invalid Texture] is invalid due to a previous error.  - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)] 
+[   676] konsol warning [Invalid Texture] is invalid due to a previous error.
+ - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)]
+
+[   719] durum 16 
+[   719] konsol error WEBGPU ERROR 16 type 2: [Invalid Texture] is invalid due to a previous error.  - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)] 
+[   719] konsol warning [Invalid Texture] is invalid due to a previous error.
+ - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)]
+
+[   719] OPFS 6 dosya; notallowedunattendedbugreports 0, keyvaluestore.ini 72, cigkofteci_kayit1.sav 47882, ana_menu.png 828877, gameusersettings.ini 1715, crashreportclient.ini 230
+[   762] durum 17 
+[   762] konsol error WEBGPU ERROR 17 type 2: [Invalid Texture] is invalid due to a previous error.  - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)] 
+[   762] konsol warning [Invalid Texture] is invalid due to a previous error.
+ - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)]
+
+[   804] durum 18 
+[   804] konsol error WEBGPU ERROR 18 type 2: [Invalid Texture] is invalid due to a previous error.  - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)] 
+[   804] konsol warning [Invalid Texture] is invalid due to a previous error.
+ - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)]
+
+[   846] durum 19 
+[   846] konsol error WEBGPU ERROR 19 type 2: [Invalid Texture] is invalid due to a previous error.  - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)] 
+[   846] konsol warning [Invalid Texture] is invalid due to a previous error.
+ - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)]
+
+[   890] durum 20 
+[   890] konsol error WEBGPU ERROR 20 type 2: [Invalid Texture] is invalid due to a previous error.  - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)] 
+[   890] konsol warning [Invalid Texture] is invalid due to a previous error.
+ - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)]
+
+[   890] OPFS 7 dosya; notallowedunattendedbugreports 0, keyvaluestore.ini 72, cigkofteci_kayit1.sav 47882, cadde_gunduz.png 909771, ana_menu.png 828877, gameusersettings.ini 1715, crashreportclient.ini 230
+[   933] durum 21 
+[   933] konsol error WEBGPU ERROR 21 type 2: [Invalid Texture] is invalid due to a previous error.  - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)] 
+[   933] konsol warning [Invalid Texture] is invalid due to a previous error.
+ - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)]
+
+[   975] durum 22 
+[   975] konsol error WEBGPU ERROR 22 type 2: [Invalid Texture] is invalid due to a previous error.  - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)] 
+[   975] konsol warning [Invalid Texture] is invalid due to a previous error.
+ - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)]
+
+[  1019] durum 23 
+[  1019] konsol error WEBGPU ERROR 23 type 2: [Invalid Texture] is invalid due to a previous error.  - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)] 
+[  1019] konsol warning [Invalid Texture] is invalid due to a previous error.
+ - While validating CopyTextureForBrowser from [Invalid Texture] to [Texture (unlabeled 960x540 px, TextureFormat::RGBA8Unorm)]
+
+[  1019] konsol log PAGE COVER ended 1016166
+[  1019] konsol log UE_RUN DONE 0
+[  1019] konsol log WebAudio: context closed
+[  1033] konsol log HARNESS EXIT 0
+[  1039] durum 24 Oynadığın için teşekkürler |  | Oyun kapandı. |  | Yeniden oyna
+[  1039] tıklandı
+[  1039] OPFS 9 dosya; notallowedunattendedbugreports 0, keyvaluestore.ini 72, cigkofteci_kayit1.sav 47882, sonuc.json 963, cadde_gunduz.png 909771, cadde_gece.png 871644, ana_menu.png 828877, gameusersettings.ini 1715, crashreportclient.ini 230
+[  1039] bitti 0 sayfa hatası; test sonucu var
