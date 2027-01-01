@@ -42,6 +42,10 @@ son
 # Oyunda kullanılmayan büyük parçalar (yerleşik web tarayıcısı, SpeedTree) derlemeye girmez.
 printf '\n[/Script/BuildSettings.BuildSettings]\nbCompileCEF3=False\nbCompileSpeedTree=False\n' >> Engine/Config/BaseEngine.ini
 
+# Android: motor 5.8'den beri komut havuzunu her karede kırpıyor (vkTrimCommandPool); MediaTek sürücüleri bunda çökebiliyor. Eski, seyrek temizlik kullanılır.
+if [ "${HEDEF:-}" = Android ]; then V=Engine/Source/Runtime/VulkanRHI/Private/VulkanRHI.cpp
+  sed -i 's/bool bTrimMemory = true;/bool bTrimMemory = false;/' "$V"; [ "$(grep -c 'bool bTrimMemory = false;' "$V")" = 1 ] || { echo "Vulkan yaması uygulanamadı"; exit 1; }; fi
+
 # Kaynak dosyaların tarihi sabitlenir: başka makinede derlenmiş .o dosyaları "güncel" sayılabilsin.
 find "$UE/Engine" -path "$UE/Engine/Intermediate" -prune -o -type f -newermt '2021-01-01' -print0 | xargs -0 -P4 -n 2000 touch -h -d '2020-01-01T00:00:00Z'
 find "$GITHUB_WORKSPACE" -path '*/.git' -prune -o -type f -print0 | xargs -0 touch -h -d '2020-01-01T00:00:00Z'

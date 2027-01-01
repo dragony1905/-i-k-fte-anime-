@@ -9,6 +9,8 @@ echo "::group::Parçalar"; date +%T; cd /
 KOK=("${UE#/}/Engine" "${GITHUB_WORKSPACE#/}/Intermediate"); mkdir -p "$GITHUB_WORKSPACE/Intermediate"
 if [ ! -f /tmp/hedef_acildi ]; then   # canlı döngüde ikinci turda her şey yerinde
 for f in /tmp/hedef-*.tar.zst; do zstd -dc "$f" | tar -x; rm -f "$f"; done
+# hazirla.sh Android'de VulkanRHI'yı yamalar; önbellekteki yamasız hâli silinir, aşağıda yeniden derlenir
+[ "$PL" = Android ] && find "${KOK[@]}" -path "*/Intermediate/Build/$PL/*/VulkanRHI/*.o" -print -delete | wc -l
 find "${KOK[@]}" -path "*/Intermediate/Build/$PL/*" -type f ! -name '*.o' -print0 | xargs -0 -P4 -n 3000 touch -d '2020-01-02T00:00:00Z'
 find "${KOK[@]}" -path "*/Intermediate/Build/$PL/*" -type f -name '*.o' -print0 | xargs -0 -P4 -n 3000 touch -d '2020-01-04T00:00:00Z'
 cat /tmp/gch-"$PL"-*.txt | sort -u | { grep -v '\.Project\.' || true; } | while read -r g; do [ -e "$g" ] || { mkdir -p "$(dirname "$g")"; echo bos > "$g"; touch -d '2020-01-03T00:00:00Z' "$g"; }; done
