@@ -1,0 +1,434 @@
+01-14.19.01:281][396]LogKofte: Display: CEKIM trafik_surucu (1306 sn) cizim cagrisi 631, ucgen 446409
+[2027.01.01-14.19.01:673][396]LogKofte: Display: OLCUM trafik_surucu gecersiz 0, asiri 0, ortalama parlaklik 0.399, en yuksek 1.6
+[2027.01.01-14.19.01:972][396]LogCore: Display: Tracing Screenshot "trafik_surucu" taken with size: 1280 x 720
+[2027.01.01-14.19.02:866][401]LogKofte: Display: DENETIM GECTI trafik 7 arac, 7 gorunen, en hizli 8.2 m/sn, 10 direk, 10 lamba
+[2027.01.01-14.19.07:600][416]LogStreaming: Display: FlushAsyncLoading(1775): 1 QueuedPackages, 0 AsyncPackages
+[2027.01.01-14.19.15:856][441]LogKofte: Display: CEKIM otomobil (1320 sn) cizim cagrisi 896, ucgen 1002324
+[2027.01.01-14.19.16:402][441]LogKofte: Display: OLCUM otomobil gecersiz 0, asiri 0, ortalama parlaklik 0.337, en yuksek 220.1
+[2027.01.01-14.19.16:852][441]LogCore: Display: Tracing Screenshot "otomobil" taken with size: 1280 x 720
+[2027.01.01-14.19.27:818][474]LogKofte: Display: CEKIM otomobil_surus (1332 sn) cizim cagrisi 843, ucgen 780839
+[2027.01.01-14.19.28:378][474]LogKofte: Display: OLCUM otomobil_surus gecersiz 0, asiri 0, ortalama parlaklik 0.356, en yuksek 3.3
+[2027.01.01-14.19.28:678][474]LogCore: Display: Tracing Screenshot "otomobil_surus" taken with size: 1280 x 720
+[2027.01.01-14.19.40:036][508]LogKofte: Display: DENETIM KALDI direksiyon sola -147 derece, eller 8.2 cm, vites 1
+[2027.01.01-14.19.40:038][508]LogKofte: Display: CEKIM otomobil_direksiyon (1344 sn) cizim cagrisi 696, ucgen 685213
+[2027.01.01-14.19.40:294][508]LogKofte: Display: OLCUM otomobil_direksiyon gecersiz 0, asiri 0, ortalama parlaklik 0.357, en yuksek 23.2
+[2027.01.01-14.19.40:703][508]LogCore: Display: Tracing Screenshot "otomobil_direksiyon" taken with size: 1280 x 720
+[2027.01.01-14.19.50:690][539]LogStreaming: Display: FlushAsyncLoading(1778): 1 QueuedPackages, 0 AsyncPackages
+[2027.01.01-14.19.51:601][541]LogKofte: Display: CEKIM otomobil_dokunmatik (1356 sn) cizim cagrisi 713, ucgen 691558
+[2027.01.01-14.19.51:893][541]LogKofte: Display: OLCUM otomobil_dokunmatik gecersiz 0, asiri 0, ortalama parlaklik 0.365, en yuksek 3.9
+[2027.01.01-14.19.52:229][541]LogCore: Display: Tracing Screenshot "otomobil_dokunmatik" taken with size: 1280 x 720
+[2027.01.01-14.19.57:272][556]LogKofte: Display: DENETIM KALDI dokunmatik_surus gaz pedaliyla 2.0 m, direksiyon saga 0 derece, frenle durdu: -0.1 m/sn
+[2027.01.01-14.19.59:997][564]LogKofte: Display: DENETIM GECTI otomobil 9.5 m, en hizli 5.7 m/sn, 1 carpma, ayak 5 cm, indi
+[2027.01.01-14.20.04:376][576]LogKofte: Display: CEKIM otomobil_hasarli (1369 sn) cizim cagrisi 715, ucgen 752245
+[2027.01.01-14.20.04:968][576]LogKofte: Display: OLCUM otomobil_hasarli gecersiz 0, asiri 0, ortalama parlaklik 0.444, en yuksek 221.5
+[2027.01.01-14.20.05:396][576]LogCore: Display: Tracing Screenshot "otomobil_hasarli" taken with size: 1280 x 720
+[2027.01.01-14.20.12:976][597]LogKofte: Display: DENETIM GECTI otomobil_onarim hasar 0.00, odenen 1250
+[2027.01.01-14.20.14:008][600]LogKofte: Bölge kaldırıldı: okul_layout
+[2027.01.01-14.20.17:539][612]LogStreaming: Display: FlushAsyncLoading(1779): 1 QueuedPackages, 0 AsyncPackages
+[2027.01.01-14.20.25:554][637]LogKofte: Display: CEKIM bisiklet (1390 sn) cizim cagrisi 958, ucgen 1005757
+[2027.01.01-14.20.26:114][637]LogKofte: Display: OLCUM bisiklet gecersiz 0, asiri 0, ortalama parlaklik 0.269, en yuksek 1.8
+[2027.01.01-14.20.26:500][637]LogCore: Display: Tracing Screenshot "bisiklet" taken with size: 1280 x 720
+[2027.01.01-14.20.39:086][676]LogKofte: Display: CEKIM bisiklet_surus (1403 sn) cizim cagrisi 870, ucgen 931576
+[2027.01.01-14.20.39:662][676]LogKofte: Display: OLCUM bisiklet_surus gecersiz 0, asiri 0, ortalama parlaklik 0.300, en yuksek 5.4
+[2027.01.01-14.20.39:975][676]LogCore: Display: Tracing Screenshot "bisiklet_surus" taken with size: 1280 x 720
+[2027.01.01-14.20.49:379][707]LogKofte: Display: DENETIM GECTI bisiklet 10.6 m, en hizli 4.7 m/sn, 1 carpma, ayak 14 cm, indi
+[2027.01.01-14.20.54:200][722]LogStreaming: Display: FlushAsyncLoading(1780): 1 QueuedPackages, 0 AsyncPackages
+[2027.01.01-14.20.54:208][722]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_RoomHome.SM_RoomHome being ready before playing
+[2027.01.01-14.20.56:964][737]LogStreaming: Display: FlushAsyncLoading(1781): 1 QueuedPackages, 0 AsyncPackages
+[2027.01.01-14.20.56:967][737]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Bed.SM_Bed being ready before playing
+[2027.01.01-14.20.59:562][749]LogKofte: Display: CEKIM ev_yerlestir (1424 sn) cizim cagrisi 184, ucgen 311496
+[2027.01.01-14.20.59:877][749]LogKofte: Display: OLCUM ev_yerlestir gecersiz 0, asiri 0, ortalama parlaklik 0.085, en yuksek 0.8
+[2027.01.01-14.21.00:058][749]LogCore: Display: Tracing Screenshot "ev_yerlestir" taken with size: 1280 x 720
+[2027.01.01-14.21.02:696][765]LogStreaming: Display: FlushAsyncLoading(1782): 1 QueuedPackages, 0 AsyncPackages
+[2027.01.01-14.21.02:708][765]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_FloorLamp.SM_FloorLamp being ready before playing
+[2027.01.01-14.21.02:708][765]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_TvStand.SM_TvStand being ready before playing
+[2027.01.01-14.21.02:708][765]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Sofa.SM_Sofa being ready before playing
+[2027.01.01-14.21.02:708][765]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Rug.SM_Rug being ready before playing
+[2027.01.01-14.21.02:708][765]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_StaffLocker.SM_StaffLocker being ready before playing
+[2027.01.01-14.21.05:052][776]LogKofte: Display: CEKIM ev (1429 sn) cizim cagrisi 199, ucgen 317800
+[2027.01.01-14.21.05:158][776]LogKofte: Display: OLCUM ev gecersiz 0, asiri 0, ortalama parlaklik 0.116, en yuksek 0.3
+[2027.01.01-14.21.05:505][776]LogCore: Display: Tracing Screenshot "ev" taken with size: 1280 x 720
+[2027.01.01-14.21.07:196][784]LogKofte: Display: CEKIM ev_salon (1432 sn) cizim cagrisi 708, ucgen 146128
+[2027.01.01-14.21.07:460][784]LogKofte: Display: OLCUM ev_salon gecersiz 0, asiri 0, ortalama parlaklik 0.115, en yuksek 1.2
+[2027.01.01-14.21.07:626][784]LogCore: Display: Tracing Screenshot "ev_salon" taken with size: 1280 x 720
+[2027.01.01-14.21.09:095][794]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2027.01.01-14.21.09:095][794]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently -> CaptureDuringMouseDown
+[2027.01.01-14.21.13:621][816]LogKofte: Display: CEKIM ev_ekrani (1438 sn) cizim cagrisi 143, ucgen 317768
+[2027.01.01-14.21.13:747][816]LogKofte: Display: OLCUM ev_ekrani gecersiz 0, asiri 0, ortalama parlaklik 0.111, en yuksek 0.3
+[2027.01.01-14.21.13:943][816]LogCore: Display: Tracing Screenshot "ev_ekrani" taken with size: 1280 x 720
+[2027.01.01-14.21.14:669][822]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2027.01.01-14.21.14:669][822]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently
+[2027.01.01-14.21.14:669][822]LogKofte: Display: DENETIM GECTI ev 11 esya, konfor 90
+[2027.01.01-14.21.15:030][823]LogStreaming: Display: FlushAsyncLoading(1787): 1 QueuedPackages, 0 AsyncPackages
+[2027.01.01-14.21.15:471][825]LogKofte: Bölge kaldırıldı: park_layout
+[2027.01.01-14.21.20:380][848]LogStreaming: Display: FlushAsyncLoading(1789): 1 QueuedPackages, 0 AsyncPackages
+[2027.01.01-14.21.32:665][911]LogKofte: Display: CEKIM tren_peronda (1457 sn) cizim cagrisi 268, ucgen 487386
+[2027.01.01-14.21.32:998][911]LogKofte: Display: OLCUM tren_peronda gecersiz 0, asiri 0, ortalama parlaklik 0.273, en yuksek 1.8
+[2027.01.01-14.21.33:378][911]LogCore: Display: Tracing Screenshot "tren_peronda" taken with size: 1280 x 720
+[2027.01.01-14.21.44:330][952]LogKofte: Display: CEKIM tren_ici (1469 sn) cizim cagrisi 801, ucgen 614097
+[2027.01.01-14.21.44:782][952]LogKofte: Display: OLCUM tren_ici gecersiz 0, asiri 0, ortalama parlaklik 0.387, en yuksek 24.7
+[2027.01.01-14.21.44:983][952]LogCore: Display: Tracing Screenshot "tren_ici" taken with size: 1280 x 720
+[2027.01.01-14.21.47:105][962]LogKofte: Bölge kaldırıldı: carsi_layout
+[2027.01.01-14.21.50:392][980]LogKofte: carsi_layout: 336 eşya, 69 ışık, 26 kablo, 0 nokta
+[2027.01.01-14.21.52:564][991]LogKofte: carsi_layout: 336 eşya, 69 ışık, 26 kablo, 0 nokta
+[2027.01.01-14.21.52:565][991]LogStreaming: Display: FlushAsyncLoading(1850): 1 QueuedPackages, 0 AsyncPackages
+[2027.01.01-14.21.52:571][991]LogKofte: Bölge kuruldu: carsi_layout, 65 varlık, 90 parça
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_21_12.SM_Parca_carsi_21_12 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_21_16.SM_Parca_carsi_21_16 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_16_16.SM_Parca_carsi_16_16 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_19_16_ek.SM_Parca_carsi_19_16_ek being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_19_16.SM_Parca_carsi_19_16 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_20_16_ek.SM_Parca_carsi_20_16_ek being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_20_16.SM_Parca_carsi_20_16 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_22_15_ek.SM_Parca_carsi_22_15_ek being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_22_15.SM_Parca_carsi_22_15 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_19_11_ek.SM_Parca_carsi_19_11_ek being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_19_11.SM_Parca_carsi_19_11 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_18_11_ek.SM_Parca_carsi_18_11_ek being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_18_11.SM_Parca_carsi_18_11 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_20_12.SM_Parca_carsi_20_12 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_15_14.SM_Parca_carsi_15_14 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_22_14.SM_Parca_carsi_22_14 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_19_14.SM_Parca_carsi_19_14 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_21_14.SM_Parca_carsi_21_14 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_17_13.SM_Parca_carsi_17_13 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_17_12_ek.SM_Parca_carsi_17_12_ek being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_17_12.SM_Parca_carsi_17_12 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_15_12.SM_Parca_carsi_15_12 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_16_13.SM_Parca_carsi_16_13 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_21_15_ek.SM_Parca_carsi_21_15_ek being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_21_15.SM_Parca_carsi_21_15 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_20_14_ek.SM_Parca_carsi_20_14_ek being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_20_14.SM_Parca_carsi_20_14 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_20_15.SM_Parca_carsi_20_15 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_18_15_ek.SM_Parca_carsi_18_15_ek being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_19_15.SM_Parca_carsi_19_15 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_18_15.SM_Parca_carsi_18_15 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_17_14.SM_Parca_carsi_17_14 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_18_14.SM_Parca_carsi_18_14 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_17_15_ek.SM_Parca_carsi_17_15_ek being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_17_15.SM_Parca_carsi_17_15 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_16_14_ek.SM_Parca_carsi_16_14_ek being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_16_14.SM_Parca_carsi_16_14 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_16_15_ek.SM_Parca_carsi_16_15_ek being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_16_15.SM_Parca_carsi_16_15 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_15_15_ek.SM_Parca_carsi_15_15_ek being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_15_15.SM_Parca_carsi_15_15 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_22_13.SM_Parca_carsi_22_13 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_16_12.SM_Parca_carsi_16_12 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_20_13_ek.SM_Parca_carsi_20_13_ek being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_20_13.SM_Parca_carsi_20_13 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_19_13_ek.SM_Parca_carsi_19_13_ek being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_19_13.SM_Parca_carsi_19_13 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_19_12_ek.SM_Parca_carsi_19_12_ek being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_18_13_ek.SM_Parca_carsi_18_13_ek being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_16_12_ek.SM_Parca_carsi_16_12_ek being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_21_13_ek.SM_Parca_carsi_21_13_ek being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_18_13.SM_Parca_carsi_18_13 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_19_12.SM_Parca_carsi_19_12 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_18_16.SM_Parca_carsi_18_16 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_carsi_21_13.SM_Parca_carsi_21_13 being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_GroundCarsi.SM_GroundCarsi being ready before playing
+[2027.01.01-14.21.52:572][991]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_ShrubB.SM_ShrubB being ready before playing
+[2027.01.01-14.21.55:465][  8]LogStreaming: Display: FlushAsyncLoading(1884): 1 QueuedPackages, 0 AsyncPackages
+[2027.01.01-14.21.56:035][ 11]LogKofte: park_layout: 197 eşya, 14 ışık, 0 kablo, 0 nokta
+[2027.01.01-14.21.56:777][ 15]LogKofte: okul_layout: 238 eşya, 23 ışık, 0 kablo, 0 nokta
+[2027.01.01-14.21.57:914][ 20]LogKofte: park_layout: 197 eşya, 14 ışık, 0 kablo, 0 nokta
+[2027.01.01-14.21.57:915][ 20]LogStreaming: Display: FlushAsyncLoading(1999): 1 QueuedPackages, 61 AsyncPackages
+[2027.01.01-14.21.57:920][ 20]LogKofte: Bölge kuruldu: park_layout, 56 varlık, 62 parça
+[2027.01.01-14.21.57:922][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_GroundBuyukPark.SM_GroundBuyukPark being ready before playing
+[2027.01.01-14.21.57:924][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_26_5.SM_Parca_park_26_5 being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_24_5.SM_Parca_park_24_5 being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_21_5.SM_Parca_park_21_5 being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_24_11_ek.SM_Parca_park_24_11_ek being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_24_11.SM_Parca_park_24_11 being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_25_11_ek.SM_Parca_park_25_11_ek being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_25_11.SM_Parca_park_25_11 being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_25_10_ek.SM_Parca_park_25_10_ek being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_25_10.SM_Parca_park_25_10 being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_23_11_ek.SM_Parca_park_23_11_ek being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_23_11.SM_Parca_park_23_11 being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_23_10_ek.SM_Parca_park_23_10_ek being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_23_10.SM_Parca_park_23_10 being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_20_11_ek.SM_Parca_park_20_11_ek being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_20_11.SM_Parca_park_20_11 being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_20_10_ek.SM_Parca_park_20_10_ek being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_20_10.SM_Parca_park_20_10 being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_24_7_ek.SM_Parca_park_24_7_ek being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_24_7.SM_Parca_park_24_7 being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_22_7_ek.SM_Parca_park_22_7_ek being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_22_7.SM_Parca_park_22_7 being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_20_7_ek.SM_Parca_park_20_7_ek being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_20_7.SM_Parca_park_20_7 being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_21_8_ek.SM_Parca_park_21_8_ek being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_21_8.SM_Parca_park_21_8 being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_21_7_ek.SM_Parca_park_21_7_ek being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_21_7.SM_Parca_park_21_7 being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_20_8_ek.SM_Parca_park_20_8_ek being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_20_8.SM_Parca_park_20_8 being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_20_9_ek.SM_Parca_park_20_9_ek being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_20_9.SM_Parca_park_20_9 being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_23_9.SM_Parca_park_23_9 being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_22_8.SM_Parca_park_22_8 being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_25_7.SM_Parca_park_25_7 being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_25_9.SM_Parca_park_25_9 being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_24_8_ek.SM_Parca_park_24_8_ek being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_24_8.SM_Parca_park_24_8 being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_23_7_ek.SM_Parca_park_23_7_ek being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_23_7.SM_Parca_park_23_7 being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_22_9_ek.SM_Parca_park_22_9_ek being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_22_9.SM_Parca_park_22_9 being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_24_10_ek.SM_Parca_park_24_10_ek being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_24_10.SM_Parca_park_24_10 being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_24_9.SM_Parca_park_24_9 being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_21_9_ek.SM_Parca_park_21_9_ek being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_21_9.SM_Parca_park_21_9 being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_21_10.SM_Parca_park_21_10 being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_22_11_ek.SM_Parca_park_22_11_ek being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_22_11.SM_Parca_park_22_11 being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_22_10_ek.SM_Parca_park_22_10_ek being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_22_10.SM_Parca_park_22_10 being ready before playing
+[2027.01.01-14.21.57:925][ 20]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_park_21_11.SM_Parca_park_21_11 being ready before playing
+[2027.01.01-14.21.57:943][ 20]LogStaticMesh: Display: Waiting for static meshes to be ready 9/53 (/Game/Kofte/Meshes/SM_Parca_park_25_11_ek) ...
+[2027.01.01-14.21.57:959][ 20]LogStaticMesh: Display: Waiting for static meshes to be ready 15/53 (/Game/Kofte/Meshes/SM_Parca_park_23_10_ek) ...
+[2027.01.01-14.21.57:980][ 20]LogStaticMesh: Display: Waiting for static meshes to be ready 18/53 (/Game/Kofte/Meshes/SM_Parca_park_20_11) ...
+[2027.01.01-14.21.57:996][ 20]LogStaticMesh: Display: Waiting for static meshes to be ready 23/53 (/Game/Kofte/Meshes/SM_Parca_park_22_7_ek) ...
+[2027.01.01-14.21.58:017][ 20]LogStaticMesh: Display: Waiting for static meshes to be ready 30/53 (/Game/Kofte/Meshes/SM_Parca_park_21_7) ...
+[2027.01.01-14.21.58:037][ 20]LogStaticMesh: Display: Waiting for static meshes to be ready 38/53 (/Game/Kofte/Meshes/SM_Parca_park_25_9) ...
+[2027.01.01-14.21.58:051][ 20]LogStaticMesh: Display: Waiting for static meshes to be ready 48/53 (/Game/Kofte/Meshes/SM_Parca_park_21_9_ek) ...
+[2027.01.01-14.21.59:504][ 27]LogKofte: okul_layout: 238 eşya, 23 ışık, 0 kablo, 0 nokta
+[2027.01.01-14.21.59:505][ 27]LogStreaming: Display: FlushAsyncLoading(2019): 1 QueuedPackages, 0 AsyncPackages
+[2027.01.01-14.21.59:510][ 27]LogKofte: Bölge kuruldu: okul_layout, 63 varlık, 68 parça
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_24_15_ek.SM_Parca_okul_24_15_ek being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_24_15.SM_Parca_okul_24_15 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_25_16_ek.SM_Parca_okul_25_16_ek being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_25_16.SM_Parca_okul_25_16 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_22_16.SM_Parca_okul_22_16 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_22_16_ek.SM_Parca_okul_22_16_ek being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_22_15_ek.SM_Parca_okul_22_15_ek being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_22_15.SM_Parca_okul_22_15 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_23_15_ek.SM_Parca_okul_23_15_ek being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_23_15.SM_Parca_okul_23_15 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_24_14.SM_Parca_okul_24_14 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_25_15_ek.SM_Parca_okul_25_15_ek being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_25_15.SM_Parca_okul_25_15 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_24_16_ek.SM_Parca_okul_24_16_ek being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_24_16.SM_Parca_okul_24_16 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_27_13.SM_Parca_okul_27_13 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_28_13.SM_Parca_okul_28_13 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_26_13.SM_Parca_okul_26_13 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_22_13_ek.SM_Parca_okul_22_13_ek being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_22_13.SM_Parca_okul_22_13 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_22_12.SM_Parca_okul_22_12 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_25_12.SM_Parca_okul_25_12 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_23_13_ek.SM_Parca_okul_23_13_ek being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_23_13.SM_Parca_okul_23_13 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_23_12_ek.SM_Parca_okul_23_12_ek being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_23_12.SM_Parca_okul_23_12 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_25_13_ek.SM_Parca_okul_25_13_ek being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_25_13.SM_Parca_okul_25_13 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_24_13_ek.SM_Parca_okul_24_13_ek being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_24_13.SM_Parca_okul_24_13 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_24_12_ek.SM_Parca_okul_24_12_ek being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_24_12.SM_Parca_okul_24_12 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_26_15.SM_Parca_okul_26_15 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_27_15.SM_Parca_okul_27_15 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_27_15_ek.SM_Parca_okul_27_15_ek being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_28_15.SM_Parca_okul_28_15 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_27_16.SM_Parca_okul_27_16 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_27_16_ek.SM_Parca_okul_27_16_ek being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_28_16.SM_Parca_okul_28_16 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_28_16_ek.SM_Parca_okul_28_16_ek being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_29_16.SM_Parca_okul_29_16 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_29_16_ek.SM_Parca_okul_29_16_ek being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_26_16.SM_Parca_okul_26_16 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_26_16_ek.SM_Parca_okul_26_16_ek being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_29_14.SM_Parca_okul_29_14 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_25_14.SM_Parca_okul_25_14 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_25_14_ek.SM_Parca_okul_25_14_ek being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_28_14.SM_Parca_okul_28_14 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_23_17.SM_Parca_okul_23_17 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_25_17.SM_Parca_okul_25_17 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_28_17.SM_Parca_okul_28_17 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_30_17.SM_Parca_okul_30_17 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_30_14.SM_Parca_okul_30_14 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_30_12.SM_Parca_okul_30_12 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_27_11.SM_Parca_okul_27_11 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_Parca_okul_29_11.SM_Parca_okul_29_11 being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_GroundOkul.SM_GroundOkul being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_OkulDuvar.SM_OkulDuvar being ready before playing
+[2027.01.01-14.21.59:512][ 27]LogStaticMesh: Display: Waiting on static mesh StaticMesh /Game/Kofte/Meshes/SM_SahaCiti.SM_SahaCiti being ready before playing
+[2027.01.01-14.21.59:533][ 27]LogStaticMesh: Display: Waiting for static meshes to be ready 37/59 (/Game/Kofte/Meshes/SM_Parca_okul_27_16_ek) ...
+[2027.01.01-14.21.59:549][ 27]LogStaticMesh: Display: Waiting for static meshes to be ready 43/59 (/Game/Kofte/Meshes/SM_Parca_okul_26_16_ek) ...
+[2027.01.01-14.21.59:566][ 27]LogStaticMesh: Display: Waiting for static meshes to be ready 52/59 (/Game/Kofte/Meshes/SM_Parca_okul_30_14) ...
+[2027.01.01-14.22.03:995][ 50]LogKofte: Display: CEKIM sahil_istasyonu (1488 sn) cizim cagrisi 222, ucgen 406384
+[2027.01.01-14.22.04:264][ 50]LogKofte: Display: OLCUM sahil_istasyonu gecersiz 0, asiri 0, ortalama parlaklik 0.712, en yuksek 1.7
+[2027.01.01-14.22.04:509][ 50]LogCore: Display: Tracing Screenshot "sahil_istasyonu" taken with size: 1280 x 720
+[2027.01.01-14.22.05:563][ 56]LogKofte: Display: DENETIM GECTI tren 37.2,-86.3; ayak 127 cm; 68 m gidince karardi; 180 yen; Sahil
+[2027.01.01-14.22.06:099][ 57]LogKofte: Bölge kaldırıldı: park_layout
+[2027.01.01-14.22.06:100][ 57]LogKofte: Bölge kaldırıldı: okul_layout
+[2027.01.01-14.22.08:080][ 65]LogKofte: Display: DENETIM GECTI bekleme_salonu -15.6,36.0; ayak 112 cm
+[2027.01.01-14.22.08:080][ 65]LogKofte: Display: CEKIM bekleme_salonu (1492 sn) cizim cagrisi 874, ucgen 618262
+[2027.01.01-14.22.08:592][ 65]LogKofte: Display: OLCUM bekleme_salonu gecersiz 0, asiri 0, ortalama parlaklik 0.241, en yuksek 1.8
+[2027.01.01-14.22.08:908][ 65]LogCore: Display: Tracing Screenshot "bekleme_salonu" taken with size: 1280 x 720
+[2027.01.01-14.22.11:089][ 74]LogKofte: Display: CEKIM tren_tuneli (1495 sn) cizim cagrisi 685, ucgen 516601
+[2027.01.01-14.22.11:534][ 74]LogKofte: Display: OLCUM tren_tuneli gecersiz 0, asiri 0, ortalama parlaklik 0.248, en yuksek 1.8
+[2027.01.01-14.22.11:716][ 74]LogCore: Display: Tracing Screenshot "tren_tuneli" taken with size: 1280 x 720
+[2027.01.01-14.22.14:252][ 87]LogKofte: Display: DENETIM GECTI kucuk_harita 8 yer; Hoshinodai
+[2027.01.01-14.22.14:252][ 87]LogKofte: Display: CEKIM kucuk_harita (1499 sn) cizim cagrisi 469, ucgen 503039
+[2027.01.01-14.22.14:582][ 87]LogKofte: Display: OLCUM kucuk_harita gecersiz 0, asiri 0, ortalama parlaklik 0.229, en yuksek 1.8
+[2027.01.01-14.22.14:807][ 87]LogCore: Display: Tracing Screenshot "kucuk_harita" taken with size: 1280 x 720
+[2027.01.01-14.22.15:481][ 92]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2027.01.01-14.22.15:481][ 92]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently -> CaptureDuringMouseDown
+[2027.01.01-14.22.17:107][100]LogKofte: Display: CEKIM buyuk_harita (1501 sn) cizim cagrisi 422, ucgen 503261
+[2027.01.01-14.22.17:909][100]LogKofte: Display: OLCUM buyuk_harita gecersiz 0, asiri 0, ortalama parlaklik 0.229, en yuksek 1.7
+[2027.01.01-14.22.18:141][100]LogCore: Display: Tracing Screenshot "buyuk_harita" taken with size: 1280 x 720
+[2027.01.01-14.22.18:758][104]LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+[2027.01.01-14.22.18:758][104]LogViewport: Display: Viewport MouseCaptureMode Changed, CaptureDuringMouseDown -> CapturePermanently
+[2027.01.01-14.22.20:805][113]LogKofte: Display: DENETIM GECTI buyuk_harita 22 yer; hedefe varinca isaret kalkti
+[2027.01.01-14.22.21:399][116]LogKofte: park_layout: 197 eşya, 14 ışık, 0 kablo, 0 nokta
+[2027.01.01-14.22.21:400][116]LogKofte: okul_layout: 238 eşya, 23 ışık, 0 kablo, 0 nokta
+[2027.01.01-14.22.21:404][116]LogKofte: park_layout: 197 eşya, 14 ışık, 0 kablo, 0 nokta
+[2027.01.01-14.22.21:405][116]LogStreaming: Display: FlushAsyncLoading(2055): 1 QueuedPackages, 0 AsyncPackages
+[2027.01.01-14.22.21:412][116]LogKofte: Bölge kuruldu: park_layout, 56 varlık, 62 parça
+[2027.01.01-14.22.21:414][116]LogKofte: okul_layout: 238 eşya, 23 ışık, 0 kablo, 0 nokta
+[2027.01.01-14.22.21:425][116]LogKofte: Bölge kuruldu: okul_layout, 63 varlık, 68 parça
+[2027.01.01-14.22.23:981][131]LogStreaming: Display: FlushAsyncLoading(2083): 1 QueuedPackages, 0 AsyncPackages
+[2027.01.01-14.22.32:632][166]LogKofte: Display: CEKIM sezlong (1517 sn) cizim cagrisi 710, ucgen 426766
+[2027.01.01-14.22.33:125][166]LogKofte: Display: OLCUM sezlong gecersiz 0, asiri 0, ortalama parlaklik 0.715, en yuksek 8.5
+[2027.01.01-14.22.33:357][166]LogCore: Display: Tracing Screenshot "sezlong" taken with size: 1280 x 720
+[2027.01.01-14.22.42:990][215]LogStreaming: Display: FlushAsyncLoading(2084): 1 QueuedPackages, 0 AsyncPackages
+[2027.01.01-14.22.49:565][253]LogKofte: Display: CEKIM yuzme (1534 sn) cizim cagrisi 122, ucgen 291354
+[2027.01.01-14.22.49:823][253]LogKofte: Display: OLCUM yuzme gecersiz 0, asiri 0, ortalama parlaklik 0.756, en yuksek 1.2
+[2027.01.01-14.22.49:998][253]LogCore: Display: Tracing Screenshot "yuzme" taken with size: 1280 x 720
+[2027.01.01-14.23.07:901][327]LogKofte: Display: DENETIM GECTI sahil_yuzme 9.0 m yuzdu; cikista 103.4,-121.0, ayak -17 cm
+[2027.01.01-14.23.14:835][356]LogStreaming: Display: FlushAsyncLoading(2085): 1 QueuedPackages, 0 AsyncPackages
+[2027.01.01-14.23.23:725][393]LogKofte: Display: CEKIM voleybol (1568 sn) cizim cagrisi 508, ucgen 484875
+[2027.01.01-14.23.24:094][393]LogKofte: Display: OLCUM voleybol gecersiz 0, asiri 0, ortalama parlaklik 0.771, en yuksek 6.4
+[2027.01.01-14.23.24:432][393]LogCore: Display: Tracing Screenshot "voleybol" taken with size: 1280 x 720
+[2027.01.01-14.23.39:187][453]LogKofte: Display: DENETIM GECTI voleybol 4 vurus, sayi 0-1, en uzun ralli 4
+[2027.01.01-14.23.45:216][479]LogKofte: Display: CEKIM sahil_istasyon (1590 sn) cizim cagrisi 682, ucgen 427525
+[2027.01.01-14.23.45:620][479]LogKofte: Display: OLCUM sahil_istasyon gecersiz 0, asiri 0, ortalama parlaklik 0.389, en yuksek 3.3
+[2027.01.01-14.23.45:839][479]LogCore: Display: Tracing Screenshot "sahil_istasyon" taken with size: 1280 x 720
+[2027.01.01-14.23.54:661][509]LogKofte: Display: CEKIM kavsak (1599 sn) cizim cagrisi 944, ucgen 629820
+[2027.01.01-14.23.55:256][509]LogKofte: Display: OLCUM kavsak gecersiz 0, asiri 0, ortalama parlaklik 0.304, en yuksek 4.0
+[2027.01.01-14.23.55:569][509]LogCore: Display: Tracing Screenshot "kavsak" taken with size: 1280 x 720
+[2027.01.01-14.24.03:617][539]LogKofte: Display: CEKIM baglanti (1608 sn) cizim cagrisi 678, ucgen 504475
+[2027.01.01-14.24.04:279][539]LogKofte: Display: OLCUM baglanti gecersiz 0, asiri 0, ortalama parlaklik 0.346, en yuksek 2.4
+[2027.01.01-14.24.04:582][539]LogCore: Display: Tracing Screenshot "baglanti" taken with size: 1280 x 720
+[2027.01.01-14.24.13:998][569]LogKofte: Display: CEKIM kavsak_gece (1618 sn) cizim cagrisi 953, ucgen 629778
+[2027.01.01-14.24.14:524][569]LogKofte: Display: OLCUM kavsak_gece gecersiz 0, asiri 0, ortalama parlaklik 0.056, en yuksek 1.1
+[2027.01.01-14.24.14:833][569]LogCore: Display: Tracing Screenshot "kavsak_gece" taken with size: 1280 x 720
+[2027.01.01-14.24.23:307][599]LogKofte: Display: CEKIM carsi (1628 sn) cizim cagrisi 802, ucgen 565505
+[2027.01.01-14.24.23:804][599]LogKofte: Display: OLCUM carsi gecersiz 0, asiri 0, ortalama parlaklik 0.329, en yuksek 2.8
+[2027.01.01-14.24.24:074][599]LogCore: Display: Tracing Screenshot "carsi" taken with size: 1280 x 720
+[2027.01.01-14.24.31:993][629]LogKofte: Display: CEKIM carsi_kose (1636 sn) cizim cagrisi 939, ucgen 656711
+[2027.01.01-14.24.32:738][629]LogKofte: Display: OLCUM carsi_kose gecersiz 0, asiri 0, ortalama parlaklik 0.400, en yuksek 2.8
+[2027.01.01-14.24.33:006][629]LogCore: Display: Tracing Screenshot "carsi_kose" taken with size: 1280 x 720
+[2027.01.01-14.24.40:211][659]LogKofte: Display: CEKIM okul (1645 sn) cizim cagrisi 377, ucgen 306753
+[2027.01.01-14.24.40:689][659]LogKofte: Display: OLCUM okul gecersiz 0, asiri 0, ortalama parlaklik 0.422, en yuksek 3.5
+[2027.01.01-14.24.40:929][659]LogCore: Display: Tracing Screenshot "okul" taken with size: 1280 x 720
+[2027.01.01-14.24.48:354][689]LogKofte: Display: CEKIM hastane (1653 sn) cizim cagrisi 482, ucgen 436347
+[2027.01.01-14.24.48:760][689]LogKofte: Display: OLCUM hastane gecersiz 0, asiri 0, ortalama parlaklik 0.311, en yuksek 2.0
+[2027.01.01-14.24.49:020][689]LogCore: Display: Tracing Screenshot "hastane" taken with size: 1280 x 720
+[2027.01.01-14.24.56:261][719]LogKofte: Display: CEKIM benzin (1661 sn) cizim cagrisi 835, ucgen 555349
+[2027.01.01-14.24.56:750][719]LogKofte: Display: OLCUM benzin gecersiz 0, asiri 0, ortalama parlaklik 0.385, en yuksek 2.9
+[2027.01.01-14.24.56:991][719]LogCore: Display: Tracing Screenshot "benzin" taken with size: 1280 x 720
+[2027.01.01-14.25.03:327][749]LogKofte: Display: CEKIM saha (1668 sn) cizim cagrisi 365, ucgen 285149
+[2027.01.01-14.25.03:658][749]LogKofte: Display: OLCUM saha gecersiz 0, asiri 0, ortalama parlaklik 0.271, en yuksek 2.1
+[2027.01.01-14.25.03:873][749]LogCore: Display: Tracing Screenshot "saha" taken with size: 1280 x 720
+[2027.01.01-14.25.09:781][779]LogKofte: Display: CEKIM sahil (1674 sn) cizim cagrisi 466, ucgen 348570
+[2027.01.01-14.25.10:053][779]LogKofte: Display: OLCUM sahil gecersiz 0, asiri 0, ortalama parlaklik 0.556, en yuksek 2.2
+[2027.01.01-14.25.10:249][779]LogCore: Display: Tracing Screenshot "sahil" taken with size: 1280 x 720
+[2027.01.01-14.25.17:486][809]LogKofte: Display: CEKIM iskele (1682 sn) cizim cagrisi 1235, ucgen 744883
+[2027.01.01-14.25.17:980][809]LogKofte: Display: OLCUM iskele gecersiz 0, asiri 0, ortalama parlaklik 0.660, en yuksek 2.3
+[2027.01.01-14.25.18:225][809]LogCore: Display: Tracing Screenshot "iskele" taken with size: 1280 x 720
+[2027.01.01-14.25.23:883][839]LogKofte: Display: CEKIM sahil_aksam (1688 sn) cizim cagrisi 393, ucgen 236311
+[2027.01.01-14.25.24:159][839]LogKofte: Display: OLCUM sahil_aksam gecersiz 0, asiri 0, ortalama parlaklik 0.100, en yuksek 1.8
+[2027.01.01-14.25.24:337][839]LogCore: Display: Tracing Screenshot "sahil_aksam" taken with size: 1280 x 720
+[2027.01.01-14.25.32:000][869]LogKofte: Display: CEKIM carsi_gece (1696 sn) cizim cagrisi 796, ucgen 540269
+[2027.01.01-14.25.32:651][869]LogKofte: Display: OLCUM carsi_gece gecersiz 0, asiri 0, ortalama parlaklik 0.111, en yuksek 1.1
+[2027.01.01-14.25.32:948][869]LogCore: Display: Tracing Screenshot "carsi_gece" taken with size: 1280 x 720
+[2027.01.01-14.25.44:714][899]LogKofte: Display: CEKIM guney_kusbakisi (1709 sn) cizim cagrisi 1591, ucgen 1442264
+[2027.01.01-14.25.45:408][899]LogKofte: Display: OLCUM guney_kusbakisi gecersiz 0, asiri 0, ortalama parlaklik 0.341, en yuksek 2.8
+[2027.01.01-14.25.45:851][899]LogCore: Display: Tracing Screenshot "guney_kusbakisi" taken with size: 1280 x 720
+[2027.01.01-14.25.54:742][929]LogKofte: Display: CEKIM park (1719 sn) cizim cagrisi 583, ucgen 501770
+[2027.01.01-14.25.55:206][929]LogKofte: Display: OLCUM park gecersiz 0, asiri 0, ortalama parlaklik 0.332, en yuksek 2.0
+[2027.01.01-14.25.55:528][929]LogCore: Display: Tracing Screenshot "park" taken with size: 1280 x 720
+[2027.01.01-14.26.04:006][959]LogKofte: Display: CEKIM park_oyun (1728 sn) cizim cagrisi 649, ucgen 479752
+[2027.01.01-14.26.04:454][959]LogKofte: Display: OLCUM park_oyun gecersiz 0, asiri 0, ortalama parlaklik 0.310, en yuksek 1.8
+[2027.01.01-14.26.04:735][959]LogCore: Display: Tracing Screenshot "park_oyun" taken with size: 1280 x 720
+[2027.01.01-14.26.10:839][989]LogKofte: Display: CEKIM park_havuz (1735 sn) cizim cagrisi 225, ucgen 158936
+[2027.01.01-14.26.11:145][989]LogKofte: Display: OLCUM park_havuz gecersiz 0, asiri 0, ortalama parlaklik 0.394, en yuksek 2.0
+[2027.01.01-14.26.11:385][989]LogCore: Display: Tracing Screenshot "park_havuz" taken with size: 1280 x 720
+[2027.01.01-14.26.17:256][ 19]LogKofte: Display: CEKIM basketbol (1742 sn) cizim cagrisi 228, ucgen 185358
+[2027.01.01-14.26.17:578][ 19]LogKofte: Display: OLCUM basketbol gecersiz 0, asiri 0, ortalama parlaklik 0.317, en yuksek 2.0
+[2027.01.01-14.26.17:778][ 19]LogCore: Display: Tracing Screenshot "basketbol" taken with size: 1280 x 720
+[2027.01.01-14.26.26:608][ 49]LogKofte: Display: CEKIM park_kusbakisi (1751 sn) cizim cagrisi 814, ucgen 799298
+[2027.01.01-14.26.27:161][ 49]LogKofte: Display: OLCUM park_kusbakisi gecersiz 0, asiri 0, ortalama parlaklik 0.307, en yuksek 2.1
+[2027.01.01-14.26.27:482][ 49]LogCore: Display: Tracing Screenshot "park_kusbakisi" taken with size: 1280 x 720
+[2027.01.01-14.26.36:342][ 79]LogKofte: Display: CEKIM park_gece (1761 sn) cizim cagrisi 596, ucgen 525713
+[2027.01.01-14.26.36:863][ 79]LogKofte: Display: OLCUM park_gece gecersiz 0, asiri 0, ortalama parlaklik 0.042, en yuksek 1.1
+[2027.01.01-14.26.37:151][ 79]LogCore: Display: Tracing Screenshot "park_gece" taken with size: 1280 x 720
+[2027.01.01-14.26.45:856][109]LogKofte: Display: CEKIM cami_meydandan (1770 sn) cizim cagrisi 685, ucgen 524805
+[2027.01.01-14.26.46:103][109]LogKofte: Display: OLCUM cami_meydandan gecersiz 0, asiri 0, ortalama parlaklik 0.422, en yuksek 2.3
+[2027.01.01-14.26.46:398][109]LogCore: Display: Tracing Screenshot "cami_meydandan" taken with size: 1280 x 720
+[2027.01.01-14.26.55:928][139]LogKofte: Display: CEKIM cami_caddeden (1780 sn) cizim cagrisi 939, ucgen 925360
+[2027.01.01-14.26.56:457][139]LogKofte: Display: OLCUM cami_caddeden gecersiz 0, asiri 0, ortalama parlaklik 0.469, en yuksek 2.9
+[2027.01.01-14.26.56:778][139]LogCore: Display: Tracing Screenshot "cami_caddeden" taken with size: 1280 x 720
+[2027.01.01-14.27.03:995][169]LogKofte: Display: CEKIM cami_avlu (1788 sn) cizim cagrisi 491, ucgen 380429
+[2027.01.01-14.27.04:479][169]LogKofte: Display: OLCUM cami_avlu gecersiz 0, asiri 0, ortalama parlaklik 0.248, en yuksek 7.7
+[2027.01.01-14.27.04:700][169]LogCore: Display: Tracing Screenshot "cami_avlu" taken with size: 1280 x 720
+[2027.01.01-14.27.14:111][199]LogKofte: Display: CEKIM meydan (1798 sn) cizim cagrisi 810, ucgen 843336
+[2027.01.01-14.27.14:550][199]LogKofte: Display: OLCUM meydan gecersiz 0, asiri 0, ortalama parlaklik 0.359, en yuksek 2.3
+[2027.01.01-14.27.14:868][199]LogCore: Display: Tracing Screenshot "meydan" taken with size: 1280 x 720
+[2027.01.01-14.27.23:519][229]LogKofte: Display: CEKIM cami_gece (1808 sn) cizim cagrisi 789, ucgen 625653
+[2027.01.01-14.27.23:754][229]LogKofte: Display: OLCUM cami_gece gecersiz 0, asiri 0, ortalama parlaklik 0.035, en yuksek 1.1
+[2027.01.01-14.27.24:012][229]LogCore: Display: Tracing Screenshot "cami_gece" taken with size: 1280 x 720
+[2027.01.01-14.27.34:719][259]LogKofte: Display: CEKIM meydan_kusbakisi (1819 sn) cizim cagrisi 1545, ucgen 1240101
+[2027.01.01-14.27.35:310][259]LogKofte: Display: OLCUM meydan_kusbakisi gecersiz 0, asiri 0, ortalama parlaklik 0.301, en yuksek 4.4
+[2027.01.01-14.27.35:695][259]LogCore: Display: Tracing Screenshot "meydan_kusbakisi" taken with size: 1280 x 720
+[2027.01.01-14.27.37:755][265]LogKofte: Bölge kaldırıldı: okul_layout
+[2027.01.01-14.27.49:888][306]LogKofte: Display: CEKIM oyuncu_yakin (1834 sn) cizim cagrisi 489, ucgen 938458
+[2027.01.01-14.27.50:902][306]LogKofte: Display: OLCUM oyuncu_yakin gecersiz 0, asiri 0, ortalama parlaklik 0.156, en yuksek 1.8
+[2027.01.01-14.27.51:229][306]LogCore: Display: Tracing Screenshot "oyuncu_yakin" taken with size: 1280 x 720
+[2027.01.01-14.28.00:776][336]LogKofte: Display: CEKIM dokunmatik (1845 sn) cizim cagrisi 662, ucgen 1017150
+[2027.01.01-14.28.01:264][336]LogKofte: Display: OLCUM dokunmatik gecersiz 0, asiri 0, ortalama parlaklik 0.200, en yuksek 11.2
+[2027.01.01-14.28.01:595][336]LogCore: Display: Tracing Screenshot "dokunmatik" taken with size: 1280 x 720
+[2027.01.01-14.28.02:814][341]LogViewport: Display: Viewport MouseLockMode Changed, LockOnCapture -> DoNotLock
+[2027.01.01-14.28.02:814][341]LogViewport: Display: Viewport MouseCaptureMode Changed, CapturePermanently -> CaptureDuringMouseDown
+[2027.01.01-14.28.09:570][366]LogKofte: Display: DENETIM GECTI tezgahta_saat_durur 0.15 dakika
+[2027.01.01-14.28.09:570][366]LogKofte: Display: CEKIM dokunmatik_tezgah (1854 sn) cizim cagrisi 500, ucgen 789598
+[2027.01.01-14.28.09:996][366]LogKofte: Display: OLCUM dokunmatik_tezgah gecersiz 0, asiri 0, ortalama parlaklik 0.423, en yuksek 9.1
+[2027.01.01-14.28.10:260][366]LogCore: Display: Tracing Screenshot "dokunmatik_tezgah" taken with size: 1280 x 720
+[2027.01.01-14.28.12:217][373]LogKofte: Bölge kaldırıldı: park_layout
+[2027.01.01-14.28.32:003][422]LogKofte: Display: CEKIM sinematik (1876 sn) cizim cagrisi 1192, ucgen 1087739
+[2027.01.01-14.28.32:553][422]LogKofte: Display: OLCUM sinematik gecersiz 0, asiri 0, ortalama parlaklik 0.253, en yuksek 1.8
+[2027.01.01-14.28.32:966][422]LogCore: Display: Tracing Screenshot "sinematik" taken with size: 1280 x 720
+[2027.01.01-14.28.34:609][427]LogKofte: Display: DENETIM GECTI sinematik 
+[2027.01.01-14.28.48:598][469]LogKofte: Display: CEKIM fotograf_modu (1893 sn) cizim cagrisi 806, ucgen 974008
+[2027.01.01-14.28.48:907][469]LogKofte: Display: OLCUM fotograf_modu gecersiz 0, asiri 0, ortalama parlaklik 0.172, en yuksek 6.3
+[2027.01.01-14.28.49:212][469]LogCore: Display: Tracing Screenshot "fotograf_modu" taken with size: 1280 x 720
+[2027.01.01-14.28.51:811][477]LogCore: Display: Tracing Screenshot "Hoshinodai_20270101_142851" taken with size: 1280 x 720
+[2027.01.01-14.29.00:142][505]LogKofte: Display: DENETIM GECTI fotograf_modu 2 dosya
+[2027.01.01-14.29.10:411][541]LogKofte: Display: DENETIM GECTI cipsli_tabak 5 parca, marul 2. basamak
+[2027.01.01-14.29.10:411][541]LogKofte: Display: CEKIM cipsli_tabak (1915 sn) cizim cagrisi 527, ucgen 782170
+[2027.01.01-14.29.10:793][541]LogKofte: Display: OLCUM cipsli_tabak gecersiz 0, asiri 0, ortalama parlaklik 0.402, en yuksek 9.1
+[2027.01.01-14.29.11:065][541]LogCore: Display: Tracing Screenshot "cipsli_tabak" taken with size: 1280 x 720
+[2027.01.01-14.29.21:004][578]LogKofte: Display: CEKIM yeni_urunler (1925 sn) cizim cagrisi 453, ucgen 1019137
+[2027.01.01-14.29.21:624][578]LogKofte: Display: OLCUM yeni_urunler gecersiz 0, asiri 0, ortalama parlaklik 0.308, en yuksek 2.8
+[2027.01.01-14.29.21:892][578]LogCore: Display: Tracing Screenshot "yeni_urunler" taken with size: 1280 x 720
+[2027.01.01-14.29.27:228][596]LogKofte: Display: CEKIM ayarlar_buyuk (1932 sn) cizim cagrisi 640, ucgen 890465
+[2027.01.01-14.29.27:759][596]LogKofte: Display: OLCUM ayarlar_buyuk gecersiz 0, asiri 0, ortalama parlaklik 0.247, en yuksek 6.1
+[2027.01.01-14.29.28:090][596]LogCore: Display: Tracing Screenshot "ayarlar_buyuk" taken with size: 1280 x 720
+[2027.01.01-14.29.32:774][612]LogKofte: Display: CEKIM ayarlar (1937 sn) cizim cagrisi 653, ucgen 894535
+[2027.01.01-14.29.33:355][612]LogKofte: Display: OLCUM ayarlar gecersiz 0, asiri 0, ortalama parlaklik 0.247, en yuksek 6.1
+[2027.01.01-14.29.33:677][612]LogCore: Display: Tracing Screenshot "ayarlar" taken with size: 1280 x 720
+[2027.01.01-14.29.37:760][626]LogKofte: Display: CEKIM ayarlar_kumanda (1942 sn) cizim cagrisi 649, ucgen 894499
+[2027.01.01-14.29.38:280][626]LogKofte: Display: OLCUM ayarlar_kumanda gecersiz 0, asiri 0, ortalama parlaklik 0.247, en yuksek 6.1
+[2027.01.01-14.29.38:604][626]LogCore: Display: Tracing Screenshot "ayarlar_kumanda" taken with size: 1280 x 720
+[2027.01.01-14.29.42:055][640]LogKofte: Display: CEKIM ayarlar_oyun (1946 sn) cizim cagrisi 648, ucgen 894175
+[2027.01.01-14.29.43:199][640]LogKofte: Display: OLCUM ayarlar_oyun gecersiz 0, asiri 0, ortalama parlaklik 0.247, en yuksek 6.1
+[2027.01.01-14.29.43:551][640]LogCore: Display: Tracing Screenshot "ayarlar_oyun" taken with size: 1280 x 720
+[2027.01.01-14.29.44:410][645]LogKofte: Display: DENETIM GECTI tus_atama kullan R, öteki E
+[2027.01.01-14.29.44:411][645]LogKofte: Display: DENETIM GECTI fps_siniri istenen 45, motor 45

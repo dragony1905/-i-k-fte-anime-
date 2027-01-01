@@ -1,0 +1,437 @@
+::group::Editör ve oyun modülleri
+13:28:23
+Total time in Unreal Build Accelerator local executor: 35.78 seconds
+Using Unreal Build Accelerator local executor to run 20 action(s)
+derlenen: 15 | bağlanan: 3
+Total time in Unreal Build Accelerator local executor: 35.78 seconds
+Output binary: /ue/Engine/Binaries/Linux/UnrealEditor
+
+Result: Succeeded
+Trace written to file /ue/Engine/Programs/UnrealBuildTool/Trace.uba with size 13.2kb
+::endgroup::
+motor .so sayısı: 662
+-rwxr-xr-x 1 runner runner 948096 Dec 27 07:53 /ue/Engine/Binaries/Linux/UnrealEditor
+-rwxr-xr-x 1 runner runner 948096 Dec 27 07:53 /ue/Engine/Binaries/Linux/UnrealEditor-Cmd
+-rw-r--r-- 1 runner runner     11 Dec 27 07:53 /ue/Engine/Binaries/Linux/UnrealEditor-Cmd.debug
+-rw-r--r-- 1 runner runner 193504 Dec 27 07:53 /ue/Engine/Binaries/Linux/UnrealEditor-Cmd.sym
+-rw-r--r-- 1 runner runner     11 Dec 27 07:53 /ue/Engine/Binaries/Linux/UnrealEditor.debug
+-rw-r--r-- 1 runner runner  27284 Dec 27 07:54 /ue/Engine/Binaries/Linux/UnrealEditor.modules
+-rw-r--r-- 1 runner runner 193504 Dec 27 07:53 /ue/Engine/Binaries/Linux/UnrealEditor.sym
+-rw-r--r-- 1 runner runner 436585 Dec 27 07:54 /ue/Engine/Binaries/Linux/UnrealEditor.uclasses
+-rw-r--r-- 1 runner runner    230 Dec 27 07:54 /ue/Engine/Binaries/Linux/UnrealEditor.version
+/dev/mapper/cow-root  145G   64G   82G  44% /
+yenilenecek: malzeme,hacim,harita,A_Tired,SM_BldStation,SM_BldStationSahil,SM_CarBody,SM_KofteSikim,SM_MinibusBody,SM_SteerWheel,SM_TaxiBody,SM_TrainBoard,SM_TrainCar,SM_TrainDoor,SM_TrainTunnel,SM_TrayGarnish,SM_TrayKofte,SM_VanBody,S_CarCrash,S_CarDoor,S_TyreSkid,audio,karakter,ses
+13:29:19
+13:57:08
+çıkış kodu: 0
+LogKofteImport: Display: Dokular: 388 dosya
+LogKofteImport: Display: Modeller: 428 dosya, 62518 üçgen, malzeme bölümü 104 -> 45
+LogKofteImport: Display: Bölge parçaları: 970 eşya -> 403 model, 1797362 üçgen; sapması görüneceği için 4819 kez daha ayrıntılı sürüm seçildi
+LogKofteImport: Display: Karakterler: 11 kişi + oyuncu + kedi, 57 animasyon
+LogKofteImport: Display: Sesler: 100
+LogKofteImport: Display: Blueprint: 7 sınıf
+LogKofteImport: Display: Harita: /Game/Kofte/Maps/Mahalle
+LogKofteImport: Display: Kökler: 1095 varlık pakete girer; adıyla istenmeyen 421 varlık yalnızca bir başkası kullanıyorsa girer: S_BottleClink S_CrossingBell S_Eat2 S_KnifeChop1 S_KnifeChop2 S_KnifeChop3 S_VendingBuy M_Asphalt M_Bark M_Birlesik M_Birlesik_Iki M_CarPaint M_Cat_Fur M_Ceramic M_Chrome M_Concrete M_Copper M_Cust_Athlete_Body M_Cust_Athlete_Face M_Cust_Athlete_Hair M_Cust_Grandma_Body M_Cust_Grandma_Face M_Cust_Grandma_Hair M_Cust_Grandpa_Body M_Cust_Grandpa_Face M_Cust_Grandpa_Hair M_Cust_Mother_Body M_Cust_Mother_Face M_Cust_Mother_Hair M_Cust_Musician_Body M_Cust_Musician_Face M_Cust_Musician_Hair M_Cust_OfficeMan_Body M_Cust_OfficeMan_Face M_Cust_OfficeMan_Hair M_Cust_OfficeWoman_Body M_Cust_OfficeWoman_Face M_Cust_OfficeWoman_Hair M_Cust_Rider_Body M_Cust_Rider_Face M_Cust_Rider_Hair M_Cust_StudentBoy_Body M_Cust_StudentBoy_Face M_Cust_StudentBoy_Hair M_Cust_StudentGirl_Body M_Cust_StudentGirl_Face M_Cust_StudentGirl_Hair M_Cust_TouristTR_Body M_Cust_TouristTR_Face M_Cust_TouristTR_Hair M_Emissive M_Fabric M_FacadeTile M_Food M_FoodWet M_Gold M_Grass M_Gravel M_Hedge M_Kilim M_LeavesGreen M_LeavesSakura M_LemonSkin M_Lettuce M_MetalBrushed M_MetalCorrugated M_MetalPainted M_Paper M_PaperGlow M_Parsley M_Pickle M_Plaster M_Plastic M_Player_Body M_Player_Face M_Player_Hair M_Player_Outfit M_RoadPaint M_RoofTile M_Sidewalk M_Siding M_SignsProps M_SignsPropsGlow M_SignsShop M_SignsShopCloth M_SignsShopGlow M_SignsStreet M_SignsStreetGlow M_Soil M_StonePaving M_Tea M_TileFloor M_TileIznik M_TileWhite M_Trim M_Water M_WindowGlow M_WoodCounter M_WoodDark M_WoodWarm MPC_Kofte SM_Ambulans SM_BackCounter SM_BackdropA SM_BackdropAda SM_BackdropB SM_BackdropC SM_BackdropDalgakiran SM_BarfiksUclu SM_BenchOutdoor SM_BenzinKanopi SM_BenzinMarket SM_BenzinPano SM_BenzinPompa SM_BikeCity SM_BikeRack SM_BikeSport SM_BldApartment SM_BldBakery SM_BldClinic SM_BldElectronics SM_BldFlower SM_BldHouseA1 SM_BldHouseA2 SM_BldHouseB1 SM_BldHouseB2 SM_BldHouseC SM_BldIzakaya SM_BldLaundry SM_BldMachiya1 SM_BldMachiya2 SM_BldMaison SM_BldMarket SM_BldRamen SM_BldStation SM_BldStationSahil SM_BlockWall SM_Bollard SM_Broom SM_BusStop SM_CamiAna SM_CamiAvlu SM_CankurtaranKulesi SM_CarsiBakkal SM_CarsiBerber SM_CarsiEczane SM_CarsiKafe SM_CarsiMuzik SM_CarsiRestoran SM_CashTray SM_CatenaryPole SM_ChiliString SM_Counter SM_CuttingBoard SM_DenizKabuklari SM_DishRack SM_DurumOpen SM_EdgeBarrier SM_FoxStatue SM_GarbageNet SM_GizliKapi SM_GloveBox SM_Guardrail SM_Hastane SM_HastaneTabela SM_Havlu SM_Iskele SM_IskeleFeneri SM_KafeMasa SM_Kameriye SM_KayikA SM_KayikB SM_KeiCar SM_KeiVan SM_KneadingTray SM_KnifeChef SM_KofteSpread SM_KumKalesi SM_LaundryPole SM_LavashFlat SM_Mailbox SM_ManholeCover SM_MeydanCesme SM_Minare SM_NazarBead SM_NoticeBoard SM_Okul SM_OkulBayrak SM_OkulKapi SM_Palmiye SM_ParkBay SM_ParkingMeter SM_ParkingSign SM_PetalsGround SM_PlanterBoxA SM_PlanterBoxB SM_RoadSign30 SM_RoadSignCrosswalk SM_SaatKulesi SM_SahilTak SM_Sandbox SM_SandwichBoardA SM_SandwichBoardB SM_Scooter SM_SemsiyeA SM_SemsiyeB SM_SemsiyeC SM_Shelf SM_ShopBuilding SM_ShopGlassLeft SM_ShopGlassRight SM_ShopSignMain SM_ShrineSmall SM_Spatula SM_SpiceJars SM_SpringRider SM_StationGate SM_StoneLantern SM_StopSign SM_TeaPotDouble SM_TirmanmaCubugu SM_Tongs SM_ToriiSmall SM_TrafficCone SM_TrafficMirror SM_TrainBoard SM_TrainTunnel SM_TrashBins SM_VendingMachineB SM_VendingMachineC SM_Vitrine SM_WheelStop T_Asphalt_BC T_Asphalt_N T_Asphalt_ORM T_Bark_BC T_Bark_N T_Bark_ORM T_CigKofte_BC T_CigKofte_N T_CigKofte_ORM T_CloudPanorama T_Concrete_BC T_Concrete_N T_Concrete_ORM T_Cust_Athlete_Body_BC T_Cust_Athlete_Body_N T_Cust_Athlete_Body_ORM T_Cust_Athlete_Hair_BC T_Cust_Athlete_Iris_BC T_Cust_Grandma_Body_BC T_Cust_Grandma_Body_N T_Cust_Grandma_Body_ORM T_Cust_Grandma_Hair_BC T_Cust_Grandma_Iris_BC T_Cust_Grandpa_Body_BC T_Cust_Grandpa_Body_N T_Cust_Grandpa_Body_ORM T_Cust_Grandpa_Hair_BC T_Cust_Grandpa_Iris_BC T_Cust_Mother_Body_BC T_Cust_Mother_Body_N T_Cust_Mother_Body_ORM T_Cust_Mother_Hair_BC T_Cust_Mother_Iris_BC T_Cust_Musician_Body_BC T_Cust_Musician_Body_N T_Cust_Musician_Body_ORM T_Cust_Musician_Hair_BC T_Cust_Musician_Iris_BC T_Cust_OfficeMan_Body_BC T_Cust_OfficeMan_Body_N T_Cust_OfficeMan_Body_ORM T_Cust_OfficeMan_Hair_BC T_Cust_OfficeMan_Iris_BC T_Cust_OfficeWoman_Body_BC T_Cust_OfficeWoman_Body_N T_Cust_OfficeWoman_Body_ORM T_Cust_OfficeWoman_Hair_BC T_Cust_OfficeWoman_Iris_BC T_Cust_Rider_Body_BC T_Cust_Rider_Body_N T_Cust_Rider_Body_ORM T_Cust_Rider_Hair_BC T_Cust_Rider_Iris_BC T_Cust_StudentBoy_Body_BC T_Cust_StudentBoy_Body_N T_Cust_StudentBoy_Body_ORM T_Cust_StudentBoy_Hair_BC T_Cust_StudentBoy_Iris_BC T_Cust_StudentGirl_Body_BC T_Cust_StudentGirl_Body_N T_Cust_StudentGirl_Body_ORM T_Cust_StudentGirl_Hair_BC T_Cust_StudentGirl_Iris_BC T_Cust_TouristTR_Body_BC T_Cust_TouristTR_Body_N T_Cust_TouristTR_Body_ORM T_Cust_TouristTR_Hair_BC T_Cust_TouristTR_Iris_BC T_CustHair_N T_CustHair_ORM T_Fabric_BC T_Fabric_N T_Fabric_ORM T_FacadeTile_BC T_FacadeTile_N T_FacadeTile_ORM T_Grass_BC T_Grass_N T_Grass_ORM T_Gravel_BC T_Gravel_N T_Gravel_ORM T_Hdri T_Kilim_BC T_Kilim_N T_Kilim_ORM T_Lavash_BC T_Lavash_N T_Lavash_ORM T_LeavesGreen_BC T_LeavesGreen_N T_LeavesGreen_ORM T_LeavesSakura_BC T_LeavesSakura_N T_LeavesSakura_ORM T_LemonSkin_BC T_LemonSkin_N T_LemonSkin_ORM T_Lettuce_BC T_Lettuce_N T_Lettuce_ORM T_MetalBrushed_BC T_MetalBrushed_N T_MetalBrushed_ORM T_MetalCorrugated_BC T_MetalCorrugated_N T_MetalCorrugated_ORM T_MetalPainted_BC T_MetalPainted_N T_MetalPainted_ORM T_Paper_BC T_Paper_N T_Paper_ORM T_Parsley_BC T_Parsley_N T_Parsley_ORM T_Pickle_BC T_Pickle_N T_Pickle_ORM T_Plaster_BC T_Plaster_N T_Plaster_ORM T_Player_Body_BC T_Player_Body_N T_Player_Body_ORM T_Player_Hair_BC T_Player_Hair_N T_Player_Hair_ORM T_Player_Iris_BC T_Player_Outfit_BC T_Player_Outfit_N T_Player_Outfit_ORM T_RoadPaint_BC T_RoadPaint_N T_RoadPaint_ORM T_RoofTile_BC T_RoofTile_N T_RoofTile_ORM T_Sidewalk_BC T_Sidewalk_N T_Sidewalk_ORM T_Siding_BC T_Siding_N T_Siding_ORM T_SignsProps_BC T_SignsProps_N T_SignsProps_ORM T_SignsShop_BC T_SignsShop_ORM T_SignsStreet_
+LogKofteImport: Display: KOFTE AKTARIM: 723 varlık kaydedildi, 0 hata, 1665 sn
+--- hatalar ve uyarılar (ilk 60 farklı satır)
+      1 LogModuleManager: InternalLoadLibrary: 'SignalProcessing' ('/ue/Engine/Binaries/Linux/libUnrealEditor-SignalProcessing.so')
+      1 LogAudio: Display: Chunk stats for (SoundWave /Game/Kofte/Audio/S_UIError.S_UIError: Duration=0.35 secs, Channels=1), Settings(FirstChunkSize=4294967295 frames, InlineFirst=false, MaxChunkSize=262144), Chunks=2, Chunk0=28 bytes, Chunk1=2365 bytes, ChunkN=0)
+      1 LogTemp: Warning: KofteImport: M_SignsShopCloth dokusu yok: T_SignsShop_N
+      1 LogTemp: Warning: KofteImport: M_SignsShop dokusu yok: T_SignsShop_N
+      1 LogInit: Display: LogTemp: Warning: KofteImport: M_SignsShopCloth dokusu yok: T_SignsShop_N
+      1 LogInit: Display: LogTemp: Warning: KofteImport: M_SignsShop dokusu yok: T_SignsShop_N
+      1 LogInit: Display: LogFbx: Warning: Recreating bind pose succeeded.
+      1 LogInit: Display: LogFbx: Warning: Not valid bind pose for Pose (SK_Cat.001) - Node SK_Cat : The relative matrices do not match
+      1 LogInit: Display: LogFbx: Warning: Getting valid bind pose failed. Try to recreate bind pose
+      1 LogInit: Display: FBXImport: Warning: SM_VanBody has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+      1 LogInit: Display: FBXImport: Warning: SM_VanBody has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+      1 LogInit: Display: FBXImport: Warning: SM_TrainCar has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+      1 LogInit: Display: FBXImport: Warning: SM_TrainCar has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+      1 LogFbx: Warning: Recreating bind pose succeeded.
+      1 LogFbx: Warning: Not valid bind pose for Pose (SK_Cat.001) - Node SK_Cat : The relative matrices do not match
+      1 LogFbx: Warning: Getting valid bind pose failed. Try to recreate bind pose
+      1 FBXImport: Warning: SM_VanBody has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+      1 FBXImport: Warning: SM_VanBody has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+      1 FBXImport: Warning: SM_TrainCar has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+      1 FBXImport: Warning: SM_TrainCar has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+     57 Animations
+    100 Audio
+      7 Blueprints
+     15 Characters
+      1 Kok
+      1 Maps
+    122 Materials
+    837 Meshes
+    391 Textures
+407M	/home/runner/work/-i-k-fte-anime-/-i-k-fte-anime-/Content/Kofte
+aktarım rc=0
+13:57:08
+14:30:15
+çıkış kodu: 1
+total 158924
+drwxr-xr-x 2 runner runner    4096 Jan  1 14:30 .
+drwxr-xr-x 3 runner runner    4096 Jan  1 13:57 ..
+-rw-r--r-- 1 runner runner 1276891 Jan  1 14:30 ana_menu.png
+-rw-r--r-- 1 runner runner  887376 Jan  1 14:30 ayarlar.png
+-rw-r--r-- 1 runner runner  717807 Jan  1 14:30 ayarlar_buyuk.png
+-rw-r--r-- 1 runner runner  880780 Jan  1 14:30 ayarlar_kumanda.png
+-rw-r--r-- 1 runner runner  949607 Jan  1 14:30 ayarlar_oyun.png
+-rw-r--r-- 1 runner runner 1274437 Jan  1 14:30 baglanti.png
+-rw-r--r-- 1 runner runner 1694787 Jan  1 14:30 bankta_komsular.png
+-rw-r--r-- 1 runner runner 1776097 Jan  1 14:30 bankta_oyuncu.png
+-rw-r--r-- 1 runner runner 1251354 Jan  1 14:30 basket_sut.png
+-rw-r--r-- 1 runner runner 1516495 Jan  1 14:30 basketbol.png
+-rw-r--r-- 1 runner runner 1453331 Jan  1 14:30 bekleme_salonu.png
+-rw-r--r-- 1 runner runner 1205555 Jan  1 14:30 benzin.png
+-rw-r--r-- 1 runner runner 1559532 Jan  1 14:30 birinci_asagi.png
+-rw-r--r-- 1 runner runner 1597139 Jan  1 14:30 birinci_orta.png
+-rw-r--r-- 1 runner runner 1944959 Jan  1 14:30 birinci_oturma.png
+-rw-r--r-- 1 runner runner 1511607 Jan  1 14:30 birinci_yuruyus.png
+-rw-r--r-- 1 runner runner 1565961 Jan  1 14:30 bisiklet.png
+-rw-r--r-- 1 runner runner 1486178 Jan  1 14:30 bisiklet_surus.png
+-rw-r--r-- 1 runner runner 1017829 Jan  1 14:30 buyuk_harita.png
+-rw-r--r-- 1 runner runner 1393697 Jan  1 14:30 cadde_aksam.png
+-rw-r--r-- 1 runner runner 1334069 Jan  1 14:30 cadde_gece.png
+-rw-r--r-- 1 runner runner 1407365 Jan  1 14:30 cadde_gunduz.png
+-rw-r--r-- 1 runner runner 1240605 Jan  1 14:30 cami_avlu.png
+-rw-r--r-- 1 runner runner 1191171 Jan  1 14:30 cami_caddeden.png
+-rw-r--r-- 1 runner runner 1034285 Jan  1 14:30 cami_gece.png
+-rw-r--r-- 1 runner runner 1125667 Jan  1 14:30 cami_meydandan.png
+-rw-r--r-- 1 runner runner 1298402 Jan  1 14:30 canli_menu.png
+-rw-r--r-- 1 runner runner 1300141 Jan  1 14:30 canli_tabela.png
+-rw-r--r-- 1 runner runner 1298975 Jan  1 14:30 carsi.png
+-rw-r--r-- 1 runner runner 1300104 Jan  1 14:30 carsi_gece.png
+-rw-r--r-- 1 runner runner 1191731 Jan  1 14:30 carsi_kose.png
+-rw-r--r-- 1 runner runner 1390503 Jan  1 14:30 cay_icme.png
+-rw-r--r-- 1 runner runner 1514130 Jan  1 14:30 cipsli_tabak.png
+-rw-r--r-- 1 runner runner 1245423 Jan  1 14:30 depar.png
+-rw-r--r-- 1 runner runner 1231461 Jan  1 14:30 dokunmatik.png
+-rw-r--r-- 1 runner runner 1509119 Jan  1 14:30 dokunmatik_tezgah.png
+-rw-r--r-- 1 runner runner 1387292 Jan  1 14:30 dukkan_aksam.png
+-rw-r--r-- 1 runner runner 1430290 Jan  1 14:30 dukkan_disari.png
+-rw-r--r-- 1 runner runner 1465083 Jan  1 14:30 dukkan_icerisi.png
+-rw-r--r-- 1 runner runner  972658 Jan  1 14:30 ev.png
+-rw-r--r-- 1 runner runner  794047 Jan  1 14:30 ev_ekrani.png
+-rw-r--r-- 1 runner runner 1125855 Jan  1 14:30 ev_salon.png
+-rw-r--r-- 1 runner runner 1267939 Jan  1 14:30 ev_yerlestir.png
+-rw-r--r-- 1 runner runner  906177 Jan  1 14:30 fare_pisti.png
+-rw-r--r-- 1 runner runner 1306911 Jan  1 14:30 fotograf_modu.png
+-rw-r--r-- 1 runner runner 1745055 Jan  1 14:30 futbol.png
+-rw-r--r-- 1 runner runner 1275453 Jan  1 14:30 gun_ozeti.png
+-rw-r--r-- 1 runner runner 1626889 Jan  1 14:30 guney_kusbakisi.png
+-rw-r--r-- 1 runner runner 1230195 Jan  1 14:30 hastane.png
+-rw-r--r-- 1 runner runner 1239489 Jan  1 14:30 hediye_secimi.png
+-rw-r--r-- 1 runner runner 1187534 Jan  1 14:30 ic_bakkal.png
+-rw-r--r-- 1 runner runner 1083965 Jan  1 14:30 ic_bar.png
+-rw-r--r-- 1 runner runner 1089988 Jan  1 14:30 ic_benzin.png
+-rw-r--r-- 1 runner runner 1031616 Jan  1 14:30 ic_berber.png
+-rw-r--r-- 1 runner runner 1094708 Jan  1 14:30 ic_camasir.png
+-rw-r--r-- 1 runner runner 1151589 Jan  1 14:30 ic_cicek.png
+-rw-r--r-- 1 runner runner  932279 Jan  1 14:30 ic_eczane.png
+-rw-r--r-- 1 runner runner 1074760 Jan  1 14:30 ic_elektrik.png
+-rw-r--r-- 1 runner runner 1154565 Jan  1 14:30 ic_firin.png
+-rw-r--r-- 1 runner runner 1022776 Jan  1 14:30 ic_hastane.png
+-rw-r--r-- 1 runner runner 1057543 Jan  1 14:30 ic_kafe.png
+-rw-r--r-- 1 runner runner 1049232 Jan  1 14:30 ic_market.png
+-rw-r--r-- 1 runner runner 1042184 Jan  1 14:30 ic_muzik.png
+-rw-r--r-- 1 runner runner 1071240 Jan  1 14:30 ic_okul.png
+-rw-r--r-- 1 runner runner 1059748 Jan  1 14:30 ic_ramen.png
+-rw-r--r-- 1 runner runner 1069038 Jan  1 14:30 ic_restoran.png
+-rw-r--r-- 1 runner runner  909137 Jan  1 14:30 iskele.png
+-rw-r--r-- 1 runner runner 1517379 Jan  1 14:30 kavsak.png
+-rw-r--r-- 1 runner runner 1409070 Jan  1 14:30 kavsak_gece.png
+-rw-r--r-- 1 runner runner 1242987 Jan  1 14:30 kaydirak.png
+-rw-r--r-- 1 runner runner 1300186 Jan  1 14:30 kedi_araligi.png
+-rw-r--r-- 1 runner runner 1408735 Jan  1 14:30 kedi_sevme.png
+-rw-r--r-- 1 runner runner 1644839 Jan  1 14:30 komsu_sohbeti.png
+-rw-r--r-- 1 runner runner 1338606 Jan  1 14:30 konusarak_kosma.png
+-rw-r--r-- 1 runner runner 1397947 Jan  1 14:30 kucuk_harita.png
+-rw-r--r-- 1 runner runner 1624133 Jan  1 14:30 kus_bakisi.png
+-rw-r--r-- 1 runner runner  797575 Jan  1 14:30 market_alisveris.png
+-rw-r--r-- 1 runner runner  885309 Jan  1 14:30 market_satis.png
+-rw-r--r-- 1 runner runner 1302378 Jan  1 14:30 meydan.png
+-rw-r--r-- 1 runner runner 1585905 Jan  1 14:30 meydan_kusbakisi.png
+-rw-r--r-- 1 runner runner 1411652 Jan  1 14:30 muzisyen.png
+-rw-r--r-- 1 runner runner 1226740 Jan  1 14:30 okul.png
+-rw-r--r-- 1 runner runner 1435345 Jan  1 14:30 otomobil.png
+-rw-r--r-- 1 runner runner 1330376 Jan  1 14:30 otomobil_direksiyon.png
+-rw-r--r-- 1 runner runner 1354086 Jan  1 14:30 otomobil_dokunmatik.png
+-rw-r--r-- 1 runner runner 1354585 Jan  1 14:30 otomobil_hasarli.png
+-rw-r--r-- 1 runner runner 1320460 Jan  1 14:30 otomobil_surus.png
+-rw-r--r-- 1 runner runner  465989 Jan  1 14:30 oyun.log
+-rw-r--r-- 1 runner runner 1220221 Jan  1 14:30 oyuncu_arkadan.png
+-rw-r--r-- 1 runner runner 1341237 Jan  1 14:30 oyuncu_yakin.png
+-rw-r--r-- 1 runner runner 1429832 Jan  1 14:30 park.png
+-rw-r--r-- 1 runner runner 1299627 Jan  1 14:30 park_gece.png
+-rw-r--r-- 1 runner runner 1130175 Jan  1 14:30 park_havuz.png
+-rw-r--r-- 1 runner runner 1578658 Jan  1 14:30 park_kusbakisi.png
+-rw-r--r-- 1 runner runner 1334674 Jan  1 14:30 park_oyun.png
+-rw-r--r-- 1 runner runner  839874 Jan  1 14:30 rulet_ekrani.png
+-rw-r--r-- 1 runner runner 1100382 Jan  1 14:30 rulet_masasi.png
+-rw-r--r-- 1 runner runner  840771 Jan  1 14:30 rulet_sonuc.png
+-rw-r--r-- 1 runner runner 1527699 Jan  1 14:30 saha.png
+-rw-r--r-- 1 runner runner 1107141 Jan  1 14:30 sahil.png
+-rw-r--r-- 1 runner runner 1064842 Jan  1 14:30 sahil_aksam.png
+-rw-r--r-- 1 runner runner 1371833 Jan  1 14:30 sahil_istasyon.png
+-rw-r--r-- 1 runner runner  948560 Jan  1 14:30 sahil_istasyonu.png
+-rw-r--r-- 1 runner runner 1314486 Jan  1 14:30 salincak.png
+-rw-r--r-- 1 runner runner 1297651 Jan  1 14:30 semsiye.png
+-rw-r--r-- 1 runner runner 1231835 Jan  1 14:30 servis.png
+-rw-r--r-- 1 runner runner 1019736 Jan  1 14:30 sezlong.png
+-rw-r--r-- 1 runner runner 1366452 Jan  1 14:30 sinematik.png
+-rw-r--r-- 1 runner runner 1269284 Jan  1 14:30 sohbet.png
+-rw-r--r-- 1 runner runner 1254359 Jan  1 14:30 sohbet_gecmisi.png
+-rw-r--r-- 1 runner runner   11435 Jan  1 14:30 sonuc.json
+-rw-r--r-- 1 runner runner 1508800 Jan  1 14:30 sos.png
+-rw-r--r-- 1 runner runner  955115 Jan  1 14:30 telefon.png
+-rw-r--r-- 1 runner runner 1661387 Jan  1 14:30 telefon_oturan.png
+-rw-r--r-- 1 runner runner 1774026 Jan  1 14:30 telefon_yuruyen.png
+-rw-r--r-- 1 runner runner 1443663 Jan  1 14:30 tepsi_bos.png
+-rw-r--r-- 1 runner runner 1456030 Jan  1 14:30 tepsi_dolu.png
+-rw-r--r-- 1 runner runner 1524002 Jan  1 14:30 tezgah.png
+-rw-r--r-- 1 runner runner 1511836 Jan  1 14:30 tezgah_el.png
+-rw-r--r-- 1 runner runner 1365382 Jan  1 14:30 trafik.png
+-rw-r--r-- 1 runner runner 1149001 Jan  1 14:30 trafik_surucu.png
+-rw-r--r-- 1 runner runner  898378 Jan  1 14:30 tren_ici.png
+-rw-r--r-- 1 runner runner 1156147 Jan  1 14:30 tren_peronda.png
+-rw-r--r-- 1 runner runner 1061072 Jan  1 14:30 tren_tuneli.png
+-rw-r--r-- 1 runner runner  986842 Jan  1 14:30 voleybol.png
+-rw-r--r-- 1 runner runner 1339137 Jan  1 14:30 yagmur.png
+-rw-r--r-- 1 runner runner  650747 Jan  1 14:30 yaris_ekrani.png
+-rw-r--r-- 1 runner runner 1146308 Jan  1 14:30 yeni_urunler.png
+-rw-r--r-- 1 runner runner 1247331 Jan  1 14:30 yogurma.png
+-rw-r--r-- 1 runner runner 1350933 Jan  1 14:30 yorgun.png
+-rw-r--r-- 1 runner runner  611257 Jan  1 14:30 yuzme.png
+LogInit: Selected Device Profile: [LinuxEditor]
+LogVulkanRHI: Display: Vulkan RHI ShaderPlatform for ES3_1: VULKAN_PCES3_1.
+LogKofte: Display: DENETIM GECTI mahalle 586 esya
+LogKofte: Display: DENETIM GECTI dukkan 127 esya
+LogKofte: Display: DENETIM GECTI eksik_varlik 
+LogKofte: Display: DENETIM GECTI oyuncu 
+LogKofte: Display: DENETIM GECTI bolge_parcalari 104 parca + 73 ayri cizim nesnesi
+LogKofte: Display: DENETIM GECTI yeni_urunler 
+LogKofte: Display: DENETIM GECTI harita_siniri 4563 noktadan disari cikma denendi, hepsi engellendi
+LogKofte: Display: DENETIM GECTI komsu_kapilari 85 deneme, hicbir komsu binanin kapisindan gecilemedi
+LogKofte: Display: DENETIM GECTI malzemeler 157 malzeme derli
+LogKofte: Display: DENETIM GECTI yeni_oyun 
+LogKofte: Display: DENETIM GECTI hdri HDRI kapaninca goruntunun isigi yuzde 15.0 degisti
+LogKofte: Display: DENETIM GECTI golge_haritasi 2 kademe x 2048, 39 m; kapaninca goruntunun isigi yuzde 15.9, kalite geri yukseltilince yuzde 4.5 farkli
+LogKofte: Display: DENETIM GECTI pisirilmis_isik onceden hesaplanmis isik kapaninca goruntunun isigi yuzde 19.5 degisti
+LogKofte: Display: DENETIM GECTI normal_haritasi normal haritalari kapaninca goruntunun isigi yuzde 1.8 degisti
+LogKofte: Display: DENETIM GECTI yansima yansimalar kapaninca goruntunun isigi yuzde 11.6 degisti
+LogKofte: Display: DENETIM GECTI isikli_yuzey kendinden isikli yuzeyler kapaninca goruntunun isigi yuzde 31.5 degisti
+LogKofte: Display: DENETIM GECTI hava_sacilmasi hava sacilmasi kapaninca goruntunun isigi yuzde 9.4 degisti
+LogKofte: Display: DENETIM GECTI cizim_yuku cadde gece: 1229 cizim 1285k ucgen (ortme elemesi kapali: 1512 cizim 1899k); dukkan ici: 726 cizim 583k ucgen (ortme elemesi kapali: 955 cizim 979k); cadde: 1094 cizim 1100k ucgen (ortme elemesi kapali: 1285 cizim 1666k)
+LogKofte: Display: DENETIM GECTI dukkan_acildi 
+LogKofte: Display: DENETIM GECTI icecek_tusu 1. oneri: Dolaptan al 
+LogKofte: Display: DENETIM GECTI siparis_tusu 1. oneri: Siparişi al Satoru Hayase
+LogKofte: Display: DENETIM GECTI teslim_tusu 1. oneri: Teslim et Satoru Hayase
+LogKofte: Display: DENETIM GECTI hesap_tusu 1. oneri: Hesabı al Satoru Hayase · 980 ¥
+LogKofte: Display: DENETIM GECTI musteri_servisi 12 musteri
+LogKofte: Display: DENETIM GECTI satis 12.620 yen
+LogKofte: Display: DENETIM GECTI kaplar_ekranda 1280x720 ekran, 12 yer; 
+LogKofte: Display: DENETIM GECTI lavasa_dokunma 
+LogKofte: Display: DENETIM GECTI az_orta_cok Çiğ köfte (hazır) 2/2 (110 g), Marul 1/1 (12 g), Maydanoz 3/3 (10 g), Limon 1/1 (4 g), Nar ekşisi 2/2 (12 g), Turşu 1/1 (9 g), Acı sos 0/0 (0 g)
+LogKofte: Display: DENETIM GECTI stoktan_duser maydanoz 10.2 g
+LogKofte: Display: DENETIM GECTI dorduncu_dokunus 
+LogKofte: Display: DENETIM GECTI parmakla_yayma yayilim yuzde 84, once 59
+LogKofte: Display: DENETIM GECTI sise_elde avucun ici ile sise arasi 0.0 cm
+LogKofte: Display: DENETIM GECTI sos_dokunma tek dokunus 4.0 g
+LogKofte: Display: DENETIM GECTI su_dugmesi nem 0.86
+LogKofte: Display: DENETIM GECTI telefonda_saat_durur 
+LogKofte: Display: DENETIM GECTI kayit_yukleme 
+LogKofte: Display: DENETIM GECTI gun_ozeti 
+LogKofte: Display: DENETIM GECTI yeni_sabah 
+LogKofte: Display: DENETIM GECTI kalabalik 22 aktor, 11 etkin
+LogKofte: Display: DENETIM GECTI nesne_havuzu 22 kisilik havuz; gun boyunca 81 kez ayni, 106 kez baska modelle yeniden kullanildi, sonradan yaratilan 0
+LogKofte: Display: DENETIM GECTI parcaciklar buhar 279, yaprak 361, sicrama 194, kirinti 61
+LogKofte: Display: DENETIM GECTI sokak_serpintisi 945 parca
+LogKofte: Display: DENETIM GECTI temas_golgesi 21 leke
+LogKofte: Display: DENETIM GECTI kediye_dokunur avuc sirta en yakin 2.6 cm (ileri 0, saga 1, yukari 2; klip PetCat 3.0 sn)
+LogKofte: Display: DENETIM GECTI kedi_tusu Kediyi sev (1. oneri)
+LogKofte: Display: DENETIM GECTI sohbet_tusu Konuş (1. oneri)
+LogKofte: Display: DENETIM GECTI otur_tusu Otur (1. oneri)
+LogKofte: Display: DENETIM GECTI temizlik_tusu Temizlik yap (basılı tut) (1. oneri)
+LogKofte: Display: DENETIM GECTI depar_hizi 680 cm/sn
+LogKofte: Display: DENETIM GECTI depar_ac_kapa tus birakildiktan sonra acik, ikinci basista kapali, enerji yuzde 89
+LogKofte: Display: DENETIM GECTI konusurken_yurur 2 karede bacaklarin en az yuzde 100 kadari yuruyuste, hiz 430 cm/sn
+LogKofte: Display: DENETIM GECTI banka_oturur Otur (1. oneri); oturagin yerinde, kalca yerden 56 cm
+LogKofte: Display: DENETIM GECTI banktan_kalkar kalca 92 cm; oturmadan onceki yere 0 cm, onu bos
+LogKofte: Display: DENETIM GECTI komsular_bankta durum 3, yerinden 0 cm, kalca 59 cm; durum 3, yerinden 0 cm, kalca 55 cm; 
+LogKofte: Display: DENETIM GECTI kamera_duvarda_degil 56 bakis denendi
+LogKofte: Display: DENETIM GECTI birinci_sahis_asagi goz yerden 138 cm, boynun 24 cm onunde, govdeye en yakin 27 cm, kalca 92 cm
+LogKofte: Display: DENETIM GECTI birinci_sahis_kosu goz yerden 138 cm, boynun 13 cm onunde, govdeye en yakin 24 cm, kalca 84 cm
+LogKofte: Display: DENETIM KALDI birinci_sahis_oturma goz yerden 138 cm, boynun 56 cm onunde, govdeye en yakin 74 cm, kalca 56 cm
+--- hatalar
+      3 LogMaterial: Warning: [AssetLog] /ue/Engine/Content/BufferVisualization/WorldNormal.uasset: Failed to compile Material for platform SF_VULKAN_ES31, Default Material will be used in game.
+      3 LogMaterial: Warning: [AssetLog] /ue/Engine/Content/BufferVisualization/SubsurfaceColor.uasset: Failed to compile Material for platform SF_VULKAN_ES31, Default Material will be used in game.
+      3 LogMaterial: Warning: [AssetLog] /ue/Engine/Content/BufferVisualization/Specular.uasset: Failed to compile Material for platform SF_VULKAN_ES31, Default Material will be used in game.
+      3 LogMaterial: Warning: [AssetLog] /ue/Engine/Content/BufferVisualization/Roughness.uasset: Failed to compile Material for platform SF_VULKAN_ES31, Default Material will be used in game.
+      3 LogMaterial: Warning: [AssetLog] /ue/Engine/Content/BufferVisualization/Opacity.uasset: Failed to compile Material for platform SF_VULKAN_ES31, Default Material will be used in game.
+      3 LogMaterial: Warning: [AssetLog] /ue/Engine/Content/BufferVisualization/Metallic.uasset: Failed to compile Material for platform SF_VULKAN_ES31, Default Material will be used in game.
+      3 LogMaterial: Warning: [AssetLog] /ue/Engine/Content/BufferVisualization/MaterialAO.uasset: Failed to compile Material for platform SF_VULKAN_ES31, Default Material will be used in game.
+      3 LogMaterial: Warning: [AssetLog] /ue/Engine/Content/BufferVisualization/BaseColor.uasset: Failed to compile Material for platform SF_VULKAN_ES31, Default Material will be used in game.
+      3 LogMaterial: Warning: [AssetLog] /ue/Engine/Content/BufferVisualization/Anisotropy.uasset: Failed to compile Material for platform SF_VULKAN_ES31, Default Material will be used in game.
+      1 LogModuleManager: InternalLoadLibrary: 'SignalProcessing' ('/ue/Engine/Binaries/Linux/libUnrealEditor-SignalProcessing.so')
+      1 LogAutomationTest: Error: Saving and loading a serialized object containing FText properties failed to maintain FText values.
+--- son satırlar
+[2027.01.01-14.30.13:736][734]LogKofte: Display: DENETIM GECTI cay_icme 2 yudum, bardak dudaga 0.2 cm, cay stogu 10 -> 9
+[2027.01.01-14.30.14:627][737]LogKofte: Display: DENETIM GECTI susmayan_ses yok (7 ses etkin)
+[2027.01.01-14.30.14:627][737]LogKofte: Display: DENETIM GECTI uretilen_ses 1980.0 sn ortam sesi calisirken uretildi
+[2027.01.01-14.30.14:627][737]LogKofte: Display: DENETIM GECTI gecersiz_piksel 0
+[2027.01.01-14.30.14:627][737]LogKofte: Display: DENETIM GECTI ekran_goruntuleri 129/129
+[2027.01.01-14.30.14:628][737]LogKofte: Display: KOFTE DUMAN TESTI: 114 gecti, 3 kaldi
+[2027.01.01-14.30.14:628][737]LogCore: FUnixPlatformMisc::RequestExit(bForce=false, ReturnCode=1, CallSite=<NoCallSiteInfo>)
+[2027.01.01-14.30.14:628][737]LogCore: FUnixPlatformMisc::RequestExit(0, <NoCallSiteInfo>)
+[2027.01.01-14.30.14:628][737]LogGenericPlatformMisc: FPlatformMisc::RequestExit(0, <NoCallSiteInfo>)
+[2027.01.01-14.30.14:628][737]LogCore: Engine exit requested (reason: GenericPlatform RequestExit)
+[2027.01.01-14.30.14:922][738]LogCore: Engine exit requested (reason: EngineExit() was called; note: exit was already requested)
+[2027.01.01-14.30.14:922][738]LogStaticMesh: Abandoning remaining async distance field tasks for shutdown
+[2027.01.01-14.30.14:922][738]LogStaticMesh: Abandoning remaining async card representation tasks for shutdown
+[2027.01.01-14.30.14:924][738]LogInit: Display: PreExit Game.
+[2027.01.01-14.30.14:924][738]LogWorld: BeginTearingDown for /Game/Kofte/Maps/Mahalle
+[2027.01.01-14.30.14:930][738]LogWorld: UWorld::CleanupWorld for Mahalle, bSessionEnded=true, bCleanupResources=true
+[2027.01.01-14.30.14:937][738]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2027.01.01-14.30.15:123][738]LogAudio: Display: Beginning Audio Device Manager Shutdown (Module: AudioMixerSDL)...
+[2027.01.01-14.30.15:123][738]LogAudio: Display: Destroying 1 Remaining Audio Device(s)...
+[2027.01.01-14.30.15:123][738]LogAudio: Display: Audio Device unregistered from world 'Mahalle'.
+[2027.01.01-14.30.15:123][738]LogAudio: Display: Shutting down audio device while 1 references to it are still alive. For more information, compile with INSTRUMENT_AUDIODEVICE_HANDLES.
+[2027.01.01-14.30.15:224][738]LogAudioMixer: Deinitializing Audio Bus Subsystem for audio device with ID -1
+[2027.01.01-14.30.15:224][738]LogAudio: Display: Audio Device Manager Shutdown
+[2027.01.01-14.30.15:224][738]LogGenericApplication: Multi-threaded input pipeline shut down (proxy removed, real handler restored).
+[2027.01.01-14.30.15:225][738]LogSlate: Window 'Çiğ Köfteci Simulator (64-bit Development SF_VULKAN_ES31) ' being destroyed
+[2027.01.01-14.30.15:226][738]LogSlate: Slate User Destroyed.  User Index 0, Is Virtual User: 0
+[2027.01.01-14.30.15:227][738]LogExit: Preparing to exit.
+[2027.01.01-14.30.15:227][738]LogMoviePlayer: Shutting down movie player
+[2027.01.01-14.30.15:227][738]LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 0 .ref files found, 0 referenced binaries
+[2027.01.01-14.30.15:227][738]LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 0 total binaries, 0 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+[2027.01.01-14.30.15:239][738]LogSlate: Updating window title bar state: overlay mode, drag disabled, window buttons hidden, title bar hidden
+[2027.01.01-14.30.15:254][738]LogDemo: Cleaned up 0 splitscreen connections, owner deletion: enabled
+[2027.01.01-14.30.15:265][738]LogExit: Game engine shut down
+[2027.01.01-14.30.15:328][738]LogExit: Object subsystem successfully closed.
+[2027.01.01-14.30.15:437][738]LogShaderCompilers: Display: Exiting ShaderCompilingThread
+[2027.01.01-14.30.15:459][738]LogChaosDD: Chaos Debug Draw Shutdown
+[2027.01.01-14.30.15:461][738]LogPakFile: Destroying PakPlatformFile
+[2027.01.01-14.30.15:524][738]LogExit: Exiting.
+[2027.01.01-14.30.15:524][738]LogInit: Tearing down SDL.
+Exiting abnormally (error code: 1)
+{"gecen":114,"kalan":3,"sure_sn":1979,"denetimler":[
+{"ad":"mahalle","gecti":true,"ayrinti":"586 esya"},
+{"ad":"dukkan","gecti":true,"ayrinti":"127 esya"},
+{"ad":"eksik_varlik","gecti":true,"ayrinti":""},
+{"ad":"oyuncu","gecti":true,"ayrinti":""},
+{"ad":"bolge_parcalari","gecti":true,"ayrinti":"104 parca + 73 ayri cizim nesnesi"},
+{"ad":"yeni_urunler","gecti":true,"ayrinti":""},
+{"ad":"harita_siniri","gecti":true,"ayrinti":"4563 noktadan disari cikma denendi, hepsi engellendi"},
+{"ad":"komsu_kapilari","gecti":true,"ayrinti":"85 deneme, hicbir komsu binanin kapisindan gecilemedi"},
+{"ad":"malzemeler","gecti":true,"ayrinti":"157 malzeme derli"},
+{"ad":"yeni_oyun","gecti":true,"ayrinti":""},
+{"ad":"hdri","gecti":true,"ayrinti":"HDRI kapaninca goruntunun isigi yuzde 15.0 degisti"},
+{"ad":"golge_haritasi","gecti":true,"ayrinti":"2 kademe x 2048, 39 m; kapaninca goruntunun isigi yuzde 15.9, kalite geri yukseltilince yuzde 4.5 farkli"},
+{"ad":"pisirilmis_isik","gecti":true,"ayrinti":"onceden hesaplanmis isik kapaninca goruntunun isigi yuzde 19.5 degisti"},
+{"ad":"normal_haritasi","gecti":true,"ayrinti":"normal haritalari kapaninca goruntunun isigi yuzde 1.8 degisti"},
+{"ad":"yansima","gecti":true,"ayrinti":"yansimalar kapaninca goruntunun isigi yuzde 11.6 degisti"},
+{"ad":"isikli_yuzey","gecti":true,"ayrinti":"kendinden isikli yuzeyler kapaninca goruntunun isigi yuzde 31.5 degisti"},
+{"ad":"hava_sacilmasi","gecti":true,"ayrinti":"hava sacilmasi kapaninca goruntunun isigi yuzde 9.4 degisti"},
+{"ad":"cizim_yuku","gecti":true,"ayrinti":"cadde gece: 1229 cizim 1285k ucgen (ortme elemesi kapali: 1512 cizim 1899k); dukkan ici: 726 cizim 583k ucgen (ortme elemesi kapali: 955 cizim 979k); cadde: 1094 cizim 1100k ucgen (ortme elemesi kapali: 1285 cizim 1666k)"},
+{"ad":"dukkan_acildi","gecti":true,"ayrinti":""},
+{"ad":"icecek_tusu","gecti":true,"ayrinti":"1. oneri: Dolaptan al "},
+{"ad":"siparis_tusu","gecti":true,"ayrinti":"1. oneri: Siparişi al Satoru Hayase"},
+{"ad":"teslim_tusu","gecti":true,"ayrinti":"1. oneri: Teslim et Satoru Hayase"},
+{"ad":"hesap_tusu","gecti":true,"ayrinti":"1. oneri: Hesabı al Satoru Hayase · 980 ¥"},
+{"ad":"musteri_servisi","gecti":true,"ayrinti":"12 musteri"},
+{"ad":"satis","gecti":true,"ayrinti":"12.620 yen"},
+{"ad":"kaplar_ekranda","gecti":true,"ayrinti":"1280x720 ekran, 12 yer; "},
+{"ad":"lavasa_dokunma","gecti":true,"ayrinti":""},
+{"ad":"az_orta_cok","gecti":true,"ayrinti":"Çiğ köfte (hazır) 2/2 (110 g), Marul 1/1 (12 g), Maydanoz 3/3 (10 g), Limon 1/1 (4 g), Nar ekşisi 2/2 (12 g), Turşu 1/1 (9 g), Acı sos 0/0 (0 g)"},
+{"ad":"stoktan_duser","gecti":true,"ayrinti":"maydanoz 10.2 g"},
+{"ad":"dorduncu_dokunus","gecti":true,"ayrinti":""},
+{"ad":"parmakla_yayma","gecti":true,"ayrinti":"yayilim yuzde 84, once 59"},
+{"ad":"sise_elde","gecti":true,"ayrinti":"avucun ici ile sise arasi 0.0 cm"},
+{"ad":"sos_dokunma","gecti":true,"ayrinti":"tek dokunus 4.0 g"},
+{"ad":"su_dugmesi","gecti":true,"ayrinti":"nem 0.86"},
+{"ad":"telefonda_saat_durur","gecti":true,"ayrinti":""},
+{"ad":"kayit_yukleme","gecti":true,"ayrinti":""},
+{"ad":"gun_ozeti","gecti":true,"ayrinti":""},
+{"ad":"yeni_sabah","gecti":true,"ayrinti":""},
+{"ad":"kalabalik","gecti":true,"ayrinti":"22 aktor, 11 etkin"},
+{"ad":"nesne_havuzu","gecti":true,"ayrinti":"22 kisilik havuz; gun boyunca 81 kez ayni, 106 kez baska modelle yeniden kullanildi, sonradan yaratilan 0"},
+{"ad":"parcaciklar","gecti":true,"ayrinti":"buhar 279, yaprak 361, sicrama 194, kirinti 61"},
+{"ad":"sokak_serpintisi","gecti":true,"ayrinti":"945 parca"},
+{"ad":"temas_golgesi","gecti":true,"ayrinti":"21 leke"},
+{"ad":"kediye_dokunur","gecti":true,"ayrinti":"avuc sirta en yakin 2.6 cm (ileri 0, saga 1, yukari 2; klip PetCat 3.0 sn)"},
+{"ad":"kedi_tusu","gecti":true,"ayrinti":"Kediyi sev (1. oneri)"},
+{"ad":"sohbet_tusu","gecti":true,"ayrinti":"Konuş (1. oneri)"},
+{"ad":"otur_tusu","gecti":true,"ayrinti":"Otur (1. oneri)"},
+{"ad":"temizlik_tusu","gecti":true,"ayrinti":"Temizlik yap (basılı tut) (1. oneri)"},
+{"ad":"depar_hizi","gecti":true,"ayrinti":"680 cm/sn"},
+{"ad":"depar_ac_kapa","gecti":true,"ayrinti":"tus birakildiktan sonra acik, ikinci basista kapali, enerji yuzde 89"},
+{"ad":"konusurken_yurur","gecti":true,"ayrinti":"2 karede bacaklarin en az yuzde 100 kadari yuruyuste, hiz 430 cm/sn"},
+{"ad":"banka_oturur","gecti":true,"ayrinti":"Otur (1. oneri); oturagin yerinde, kalca yerden 56 cm"},
+{"ad":"banktan_kalkar","gecti":true,"ayrinti":"kalca 92 cm; oturmadan onceki yere 0 cm, onu bos"},
+{"ad":"komsular_bankta","gecti":true,"ayrinti":"durum 3, yerinden 0 cm, kalca 59 cm; durum 3, yerinden 0 cm, kalca 55 cm; "},
+{"ad":"kamera_duvarda_degil","gecti":true,"ayrinti":"56 bakis denendi"},
+{"ad":"birinci_sahis_asagi","gecti":true,"ayrinti":"goz yerden 138 cm, boynun 24 cm onunde, govdeye en yakin 27 cm, kalca 92 cm"},
+{"ad":"birinci_sahis_kosu","gecti":true,"ayrinti":"goz yerden 138 cm, boynun 13 cm onunde, govdeye en yakin 24 cm, kalca 84 cm"},
+{"ad":"birinci_sahis_oturma","gecti":false,"ayrinti":"goz yerden 138 cm, boynun 56 cm onunde, govdeye en yakin 74 cm, kalca 56 cm"},
+{"ad":"birinci_sahis_kalkma","gecti":true,"ayrinti":"goz yerden 138 cm, boynun 21 cm onunde, govdeye en yakin 24 cm, kalca 92 cm"},
+{"ad":"kalkinca_ayakta","gecti":true,"ayrinti":"kalktiktan sonra kalca 92 cm"},
+{"ad":"semsiye_elde","gecti":true,"ayrinti":"bilekten 8 cm, diklik 0.98, tepe bastan 52 cm yukarida ve 11 cm yanda; bilekten 7 cm, diklik 0.98, tepe bastan 48 cm yukarida ve 11 cm yanda; "},
+{"ad":"telefon_elde","gecti":true,"ayrinti":"oturan: ekran yuze 1.00, dik 0.85, bilekten 9 cm; yuruyen: ekran yuze 0.92, dik 0.82, bilekten 9 cm"},
+{"ad":"yollar_acik","gecti":true,"ayrinti":"1448 nokta; 0 kapali yol: "},
+{"ad":"enerji","gecti":true,"ayrinti":"3.9 sn sonra tukendi, depar kapandi, soluklaniyor; dinlenince yuzde 63"},
+{"ad":"komsu_sohbeti","gecti":true,"ayrinti":"Hafta sonu bir planın var mı? | "},
+{"ad":"tepsi_stok","gecti":true,"ayrinti":"4 tepsi, once 1890 g = 76 sikim; stoksuz 0; 1900 g gelince 76 (48 + 28); 250 g kullanilinca 66"},
+{"ad":"sohbet_dostluk","gecti":true,"ayrinti":"Mio Kirishima: selamdan sonra dostluk 3.0; cevap 'En sevdiğim Çiğ köfte dürüm. Nar ekşisi çok olsun! Marul hiç'; hediye oncesi 9.5; sonunda 17.4 (Tanıdık), 1 rica, cantada 1 hediye kaldi"},
+{"ad":"sohbet_balonlari","gecti":true,"ayrinti":"oyuncunun 6, komsunun 6 balonu"},
+{"ad":"sohbette_saat_durur","gecti":true,"ayrinti":"0.15 dakika"},
+{"ad":"sohbet_biter","gecti":true,"ayrinti":"1.4 sn"},
+{"ad":"kapali_dukkan","gecti":true,"ayrinti":"Kapalı · Komorebi Ramen · 11.00-22.00"},
+{"ad":"satin_alma","gecti":true,"ayrinti":"Maydanoz, 100 g · 320 yen; depoya 100 g girdi, kasadan 320 yen cikti"},
+{"ad":"dukkana_satis","gecti":true,"ayrinti":"Çiğ köfte sat · +562 yen; kasaya 562 yen girdi"},
+{"ad":"dukkanlara_girilir","gecti":true,"ayrinti":"market: 16 esya, 8 urun, calisan komsu, 1 musteri; firin: 15 esya, 3 urun, calisan komsu, 0 musteri; cicek: 24 esya, 3 urun, calisan komsu, 0 musteri; ramen: 17 esya, 2 urun, calisan kendi, 0 musteri; elektrik: 18 esya, 4 urun, calisan kendi, 0 musteri; camasir: 16 esya, 2 urun, calisan komsu, 0 musteri; bakkal: 24 esya, 4 urun, calisan kendi, 0 musteri; eczane: 16 esya, 3 urun, calisan kendi, 0 musteri; kafe: 21 esya, 2 urun, calisan kendi, 0 musteri; restoran: 21 esya, 2 urun, calisan kendi, 0 musteri; berber: 16 esya, 1 urun, calisan kendi, 0 musteri; muzik: 17 esya, 3 urun, calisan kendi, 0 musteri; benzin: 17 esya, 2 urun, calisan kendi, 0 musteri; hastane: 17 esya, 1 urun, calisan kendi, 0 musteri; okul: 16 esya, 2 urun, calisan kendi, 0 musteri; bar: 18 esya, 2 urun, calisan kendi, 0 musteri; "},
+{"ad":"bolge_kurulur","gecti":true,"ayrinti":"49 varlik, 52 parca kuruldu; uzaklasinca kalkti, donunce 0.0 sn'de geri geldi"},
+{"ad":"meydan_gezilir","gecti":true,"ayrinti":"41 nokta; "},
+{"ad":"avluya_yurunur","gecti":true,"ayrinti":"81.7,15.4 noktasina kadar, 3.3 sn"},
+{"ad":"meydan_isleri","gecti":true,"ayrinti":"sadirvan onerildi, yikandi; simit icin kasadan 120 yen cikti"},
+{"ad":"park_kurulur","gecti":true,"ayrinti":"62 parca, 8 alet, 4 ordek; 28 nokta; "},
+{"ad":"salincak_sallanir","gecti":true,"ayrinti":"en cok 62 derece; inince ayakta, 134.9,-11.8, ayak 14 cm"},
+{"ad":"kaydiraktan_kayar","gecti":true,"ayrinti":"en yuksek 334 cm; inince ayakta, 152.1,-9.0"},
+{"ad":"basket_atilir","gecti":true,"ayrinti":"guc 0.747; 1 atista 2 sayi, 3 sn; 66 kare, 19 kare nisan, en cok guc 0.75, top yerde"},
+{"ad":"carsi_okul_kurulur","gecti":true,"ayrinti":"90 + 68 + 103 parca; 111 nokta; "},
+{"ad":"carsiya_yurunur","gecti":true,"ayrinti":"106.3,-31.4 noktasina kadar, 4.8 sn"},
+{"ad":"otobus","gecti":true,"ayrinti":"135.0,-48.9; ayak 14 cm; 5.6 sn"},
+{"ad":"muzisyen_bahsis","gecti":true,"ayrinti":"bahsis onerildi; muzisyen 0, dinleyici 5, muzik caliyor, kasadan 100 yen"},
+{"ad":"gizli_bar","gecti":true,"ayrinti":"duvar itildi; 18 esya, carkli masa ve pist kurulu"},
+{"ad":"rulet","gecti":true,"ayrinti":"29 geldi; odenen 1000; bilye -68, goz -68 derece"},
+{"ad":"fare_yarisi","gecti":true,"ayrinti":"fare 200 cm kostu, odenen 0"},
+{"ad":"futbol","gecti":true,"ayrinti":"top 220.7, oyuncu 218.9; 1 vurus, 1 gol, 1 kurtaris, 22 sn"},
+{"ad":"trafik_surucu","gecti":true,"ayrinti":"5 surucu, 7 arac; ellerin direksiyona en buyuk uzakligi 1.4 cm"},
+{"ad":"trafik","gecti":true,"ayrinti":"7 arac, 7 gorunen, en hizli 8.2 m/sn, 10 direk, 10 lamba"},
+{"ad":"direksiyon","gecti":false,"ayrinti":"sola -147 derece, eller 8.2 cm, vites 1"},
+{"ad":"dokunmatik_surus","gecti":false,"ayrinti":"gaz pedaliyla 2.0 m, direksiyon saga 0 derece, frenle durdu: -0.1 m/sn"},
+{"ad":"otomobil","gecti":true,"ayrinti":"9.5 m, en hizli 5.7 m/sn, 1 carpma, ayak 5 cm, indi"},
+{"ad":"otomobil_onarim","gecti":true,"ayrinti":"hasar 0.00, odenen 1250"},
+{"ad":"bisiklet","gecti":true,"ayrinti":"10.6 m, en hizli 4.7 m/sn, 1 carpma, ayak 14 cm, indi"},
+{"ad":"ev","gecti":true,"ayrinti":"11 esya, konfor 90"},
+{"ad":"tren","gecti":true,"ayrinti":"37.2,-86.3; ayak 127 cm; 68 m gidince karardi; 180 yen; Sahil"},
+{"ad":"bekleme_salonu","gecti":true,"ayrinti":"-15.6,36.0; ayak 112 cm"},
+{"ad":"kucuk_harita","gecti":true,"ayrinti":"8 yer; Hoshinodai"},
+{"ad":"buyuk_harita","gecti":true,"ayrinti":"22 yer; hedefe varinca isaret kalkti"},
+{"ad":"sahil_yuzme","gecti":true,"ayrinti":"9.0 m yuzdu; cikista 103.4,-121.0, ayak -17 cm"},
+{"ad":"voleybol","gecti":true,"ayrinti":"4 vurus, sayi 0-1, en uzun ralli 4"},
+{"ad":"tezgahta_saat_durur","gecti":true,"ayrinti":"0.15 dakika"},
+{"ad":"sinematik","gecti":true,"ayrinti":""},
+{"ad":"fotograf_modu","gecti":true,"ayrinti":"2 dosya"},
+{"ad":"cipsli_tabak","gecti":true,"ayrinti":"5 parca, marul 2. basamak"},
+{"ad":"tus_atama","gecti":true,"ayrinti":"kullan R, öteki E"},
+{"ad":"fps_siniri","gecti":true,"ayrinti":"istenen 45, motor 45"},
+{"ad":"acik_kapali","gecti":true,"ayrinti":"gunduz 147 karede ACIK, 0 karede gec; simdi KAPALI"},
+{"ad":"fiyat_tabelasi","gecti":true,"ayrinti":"ayakli pano 890, menudeki ayran 1265 (890 ve 1265 beklenir)"},
+{"ad":"cay_icme","gecti":true,"ayrinti":"2 yudum, bardak dudaga 0.2 cm, cay stogu 10 -> 9"},
+{"ad":"susmayan_ses","gecti":true,"ayrinti":"yok (7 ses etkin)"},
+{"ad":"uretilen_ses","gecti":true,"ayrinti":"1980.0 sn ortam sesi calisirken uretildi"},
+{"ad":"gecersiz_piksel","gecti":true,"ayrinti":"0"},
+{"ad":"ekran_goruntuleri","gecti":true,"ayrinti":"129/129"}
+]}
+deneme rc=1
