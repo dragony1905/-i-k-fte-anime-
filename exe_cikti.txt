@@ -1,0 +1,207 @@
+Size:       611229999
+Compressed: 66311245
+lavapipe: D:\mesa\x64\lvp_icd.x86_64.json
+
+Name                 Length
+----                 ------
+vulkan-1.dll        1416664
+CigKofteciSimulator        
+Engine                     
+CigKofteci.exe       309760
+OKU-BENI.txt            485
+Yuksek goruntu.bat      104
+
+0.5 dk: bellek 1787 MB, islemci 64 sn, pencere 'Çiğ Köfteci Simulator  '
+2.5 dk: bellek 1387 MB, islemci 340 sn, pencere 'Çiğ Köfteci Simulator  '
+4.5 dk: bellek 1180 MB, islemci 656 sn, pencere 'Çiğ Köfteci Simulator  '
+6.5 dk: bellek 892 MB, islemci 976 sn, pencere 'Çiğ Köfteci Simulator  '
+8.5 dk: bellek 907 MB, islemci 1,273 sn, pencere 'Çiğ Köfteci Simulator  '
+10.5 dk: bellek 881 MB, islemci 1,573 sn, pencere 'Çiğ Köfteci Simulator  '
+bitti: 11.8 dk, kapandi: True, cikis kodu: 0
+
+FullName                                                                                                                                                  Length
+--------                                                                                                                                                  ------
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Config                                                                                       
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Fotograflar                                                                                  
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke                                                                                   
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Logs                                                                                         
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\SaveGames                                                                                    
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke.txt                                                                               11
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Config\CrashReportClient                                                                     
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Config\Windows                                                                               
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Config\CrashReportClient\UECC-Windows-FF065800486CB9E8898940B563A17AC1                       
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Config\CrashReportClient\UECC-Windows-FF065800486CB9E8898940B563A17AC1\CrashReportClient.ini 239
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Config\Windows\GameUserSettings.ini                                                          1790
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\Fotograflar\Hoshinodai_20270101_051803.png                                                   643926
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke\ana_menu.png                                                                      654289
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke\baglanti.png                                                                      629639
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke\bankta_komsular.png                                                               724050
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke\bankta_oyuncu.png                                                                 776237
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke\basket_sut.png                                                                    611625
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke\bisiklet_surus.png                                                                767509
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke\bisiklet.png                                                                      764874
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke\cadde_gece.png                                                                    727650
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke\cadde_gunduz.png                                                                  726604
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke\depar.png                                                                         625894
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke\dokunmatik_tezgah.png                                                             743268
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke\dokunmatik.png                                                                    672898
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke\ev_ekrani.png                                                                     461890
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke\ev_salon.png                                                                      543213
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke\ev_yerlestir.png                                                                  562189
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke\ev.png                                                                            497213
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke\fare_pisti.png                                                                    453524
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke\fotograf_modu.png                                                                 649216
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke\gun_ozeti.png                                                                     709514
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke\hediye_secimi.png                                                                 729310
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke\ic_market.png                                                                     561069
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke\kavsak.png                                                                        736382
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke\kaydirak.png                                                                      657104
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke\kedi_sevme.png                                                                    478241
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke\konusarak_kosma.png                                                               671771
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke\market_alisveris.png                                                              427437
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke\market_satis.png                                                                  480908
+C:\Users\runneradmin\AppData\Local\CigKofteciSimulator\Saved\KofteSmoke\muzisyen.png                                                                      662694
+
+
+{"gecen":84,"kalan":1,"sure_sn":682,"denetimler":[
+{"ad":"mahalle","gecti":true,"ayrinti":"570 esya"},
+{"ad":"dukkan","gecti":true,"ayrinti":"126 esya"},
+{"ad":"eksik_varlik","gecti":true,"ayrinti":""},
+{"ad":"oyuncu","gecti":true,"ayrinti":""},
+{"ad":"bolge_parcalari","gecti":true,"ayrinti":"96 parca + 74 ayri cizim nesnesi"},
+{"ad":"yeni_urunler","gecti":true,"ayrinti":""},
+{"ad":"harita_siniri","gecti":true,"ayrinti":"4536 noktadan disari cikma denendi, hepsi engellendi"},
+{"ad":"komsu_kapilari","gecti":true,"ayrinti":"85 deneme, hicbir komsu binanin kapisindan gecilemedi"},
+{"ad":"malzemeler","gecti":true,"ayrinti":"193 malzeme derli"},
+{"ad":"yeni_oyun","gecti":true,"ayrinti":""},
+{"ad":"hdri","gecti":true,"ayrinti":"HDRI kapaninca goruntunun isigi yuzde 12.8 degisti"},
+{"ad":"golge_haritasi","gecti":true,"ayrinti":"3 kademe x 2048, 55 m; kapaninca goruntunun isigi yuzde 16.5, kalite geri yukseltilince yuzde 5.5 farkli"},
+{"ad":"dukkan_acildi","gecti":true,"ayrinti":""},
+{"ad":"icecek_tusu","gecti":true,"ayrinti":"1. oneri: Dolaptan al "},
+{"ad":"siparis_tusu","gecti":true,"ayrinti":"1. oneri: Siparişi al Ryo Natsume"},
+{"ad":"teslim_tusu","gecti":true,"ayrinti":"1. oneri: Teslim et Ryo Natsume"},
+{"ad":"hesap_tusu","gecti":true,"ayrinti":"1. oneri: Hesabı al Ryo Natsume · 780 ¥"},
+{"ad":"musteri_servisi","gecti":true,"ayrinti":"8 musteri"},
+{"ad":"satis","gecti":true,"ayrinti":"10.610 yen"},
+{"ad":"kaplar_ekranda","gecti":true,"ayrinti":"960x540 ekran, 11 yer; "},
+{"ad":"lavasa_dokunma","gecti":true,"ayrinti":""},
+{"ad":"az_orta_cok","gecti":true,"ayrinti":"Çiğ köfte (hazır) 2/2 (110 g), Marul 1/1 (13 g), Maydanoz 3/3 (10 g), Limon 1/1 (4 g), Nar ekşisi 2/2 (12 g), Turşu 1/1 (9 g), Acı sos 0/0 (0 g)"},
+{"ad":"stoktan_duser","gecti":true,"ayrinti":"maydanoz 10.2 g"},
+{"ad":"dorduncu_dokunus","gecti":true,"ayrinti":""},
+{"ad":"parmakla_yayma","gecti":true,"ayrinti":"yayilim yuzde 85, once 58"},
+{"ad":"sise_elde","gecti":true,"ayrinti":"avucun ici ile sise arasi 0.0 cm"},
+{"ad":"sos_dokunma","gecti":true,"ayrinti":"tek dokunus 4.0 g"},
+{"ad":"su_dugmesi","gecti":true,"ayrinti":"nem 0.35"},
+{"ad":"telefonda_saat_durur","gecti":true,"ayrinti":""},
+{"ad":"kayit_yukleme","gecti":true,"ayrinti":""},
+{"ad":"gun_ozeti","gecti":true,"ayrinti":""},
+{"ad":"yeni_sabah","gecti":true,"ayrinti":""},
+{"ad":"kalabalik","gecti":true,"ayrinti":"44 aktor, 18 etkin"},
+{"ad":"nesne_havuzu","gecti":true,"ayrinti":"44 kisilik havuz; gun boyunca 172 kez ayni, 8 kez baska modelle yeniden kullanildi, sonradan yaratilan 0"},
+{"ad":"parcaciklar","gecti":true,"ayrinti":"buhar 253, yaprak 213, sicrama 0, kirinti 49"},
+{"ad":"sokak_serpintisi","gecti":true,"ayrinti":"2087 parca"},
+{"ad":"temas_golgesi","gecti":true,"ayrinti":"22 leke"},
+{"ad":"kediye_dokunur","gecti":true,"ayrinti":"avuc sirta en yakin 2.6 cm (ileri -1, saga 1, yukari 2; klip PetCat 3.0 sn)"},
+{"ad":"kedi_tusu","gecti":true,"ayrinti":"Kediyi sev (1. oneri)"},
+{"ad":"sohbet_tusu","gecti":true,"ayrinti":"Konuş (1. oneri)"},
+{"ad":"otur_tusu","gecti":true,"ayrinti":"Otur (1. oneri)"},
+{"ad":"temizlik_tusu","gecti":true,"ayrinti":"Temizlik yap (basılı tut) (1. oneri)"},
+{"ad":"depar_hizi","gecti":true,"ayrinti":"680 cm/sn"},
+{"ad":"konusurken_yurur","gecti":true,"ayrinti":"3 karede bacaklarin en az yuzde 100 kadari yuruyuste, hiz 430 cm/sn"},
+{"ad":"banka_oturur","gecti":true,"ayrinti":"Otur (1. oneri); oturagin yerinde, kalca yerden 56 cm"},
+{"ad":"banktan_kalkar","gecti":true,"ayrinti":"oturmadan onceki yere 0 cm, onu bos"},
+{"ad":"komsular_bankta","gecti":true,"ayrinti":"durum 3, yerinden 0 cm, kalca 59 cm; durum 3, yerinden 0 cm, kalca 55 cm; "},
+{"ad":"kamera_duvarda_degil","gecti":true,"ayrinti":"56 bakis denendi"},
+{"ad":"sohbet_dostluk","gecti":true,"ayrinti":"Kiyomi Tsukino: selamdan sonra dostluk 3.7; cevap 'En sevdiğim Çiğ köfte dürüm. Maydanoz hiç koyma.'; hediye oncesi 11.3; sonunda 19.3 (Tanıdık), 1 rica, cantada 1 hediye kaldi"},
+{"ad":"sohbette_saat_durur","gecti":true,"ayrinti":"0.10 dakika"},
+{"ad":"sohbet_biter","gecti":true,"ayrinti":"1.3 sn"},
+{"ad":"kapali_dukkan","gecti":true,"ayrinti":"Kapalı · Komorebi Ramen · 11.00-22.00"},
+{"ad":"satin_alma","gecti":true,"ayrinti":"Maydanoz, 100 g · 320 yen; depoya 100 g girdi, kasadan 320 yen cikti"},
+{"ad":"dukkana_satis","gecti":true,"ayrinti":"Çiğ köfte sat · +562 yen; kasaya 562 yen girdi"},
+{"ad":"dukkanlara_girilir","gecti":true,"ayrinti":"market: 16 esya, 8 urun, calisan komsu, 1 musteri; "},
+{"ad":"bolge_kurulur","gecti":true,"ayrinti":"49 varlik, 52 parca kuruldu; uzaklasinca kalkti, donunce 0.2 sn'de geri geldi"},
+{"ad":"meydan_gezilir","gecti":true,"ayrinti":"41 nokta; "},
+{"ad":"avluya_yurunur","gecti":true,"ayrinti":"81.7,15.1 noktasina kadar, 3.2 sn"},
+{"ad":"meydan_isleri","gecti":true,"ayrinti":"sadirvan onerildi, yikandi; simit icin kasadan 120 yen cikti"},
+{"ad":"park_kurulur","gecti":true,"ayrinti":"62 parca, 8 alet, 4 ordek; 28 nokta; "},
+{"ad":"salincak_sallanir","gecti":true,"ayrinti":"en cok 65 derece; inince ayakta, 134.9,-11.8, ayak 14 cm"},
+{"ad":"kaydiraktan_kayar","gecti":true,"ayrinti":"en yuksek 334 cm; inince ayakta, 152.1,-9.0"},
+{"ad":"basket_atilir","gecti":true,"ayrinti":"8 atista 2 sayi, 35 sn"},
+{"ad":"carsi_okul_kurulur","gecti":true,"ayrinti":"90 + 68 + 103 parca; 111 nokta; "},
+{"ad":"carsiya_yurunur","gecti":true,"ayrinti":"106.3,-30.4 noktasina kadar, 3.7 sn"},
+{"ad":"otobus","gecti":true,"ayrinti":"135.0,-48.9; ayak 14 cm; 3.6 sn"},
+{"ad":"muzisyen_bahsis","gecti":true,"ayrinti":"bahsis onerildi; muzisyen 0, dinleyici 5, muzik SUSUYOR, kasadan 100 yen"},
+{"ad":"gizli_bar","gecti":true,"ayrinti":"duvar itildi; 18 esya, carkli masa ve pist kurulu"},
+{"ad":"rulet","gecti":true,"ayrinti":"4 geldi; odenen 1000; bilye 39, goz 39 derece"},
+{"ad":"fare_yarisi","gecti":true,"ayrinti":"fare 200 cm kostu, odenen 0"},
+{"ad":"futbol","gecti":true,"ayrinti":"top 222.5, oyuncu 221.5; 0 vurus, 1 gol, 0 kurtaris, 5 sn"},
+{"ad":"trafik","gecti":true,"ayrinti":"7 arac, 7 gorunen, en hizli 8.2 m/sn, 10 direk, 10 lamba"},
+{"ad":"otomobil","gecti":true,"ayrinti":"9.8 m, en hizli 4.4 m/sn, 1 carpma, ayak 5 cm, indi"},
+{"ad":"bisiklet","gecti":true,"ayrinti":"10.4 m, en hizli 4.6 m/sn, 1 carpma, ayak 14 cm, indi"},
+{"ad":"ev","gecti":true,"ayrinti":"11 esya, konfor 90"},
+{"ad":"tren","gecti":false,"ayrinti":"TARIFE GORUNMEDI; 37.2,-86.3; ayak 127 cm; 54 m gidince karardi; 180 yen; Sahil"},
+{"ad":"sahil_yuzme","gecti":true,"ayrinti":"9.0 m yuzdu; cikista 104.6,-121.0, ayak -17 cm"},
+{"ad":"voleybol","gecti":true,"ayrinti":"4 vurus, sayi 1-0, en uzun ralli 3"},
+{"ad":"tezgahta_saat_durur","gecti":true,"ayrinti":"0.10 dakika"},
+{"ad":"sinematik","gecti":true,"ayrinti":""},
+{"ad":"fotograf_modu","gecti":true,"ayrinti":"1 dosya"},
+{"ad":"susmayan_ses","gecti":true,"ayrinti":"ses aygiti yok, bakilamadi"},
+{"ad":"uretilen_ses","gecti":true,"ayrinti":"ses aygiti yok, bakilamadi"},
+{"ad":"gecersiz_piksel","gecti":true,"ayrinti":"0"},
+{"ad":"ekran_goruntuleri","gecti":true,"ayrinti":"53/53"}
+]}
+temiz  ana_menu               kırmızı/yeşil/mavi boş: %0 %0 %0
+temiz  baglanti               kırmızı/yeşil/mavi boş: %0 %0 %0
+temiz  bankta_komsular        kırmızı/yeşil/mavi boş: %0 %0 %6
+temiz  bankta_oyuncu          kırmızı/yeşil/mavi boş: %0 %0 %8
+temiz  basket_sut             kırmızı/yeşil/mavi boş: %0 %0 %0
+temiz  bisiklet               kırmızı/yeşil/mavi boş: %1 %0 %1
+temiz  bisiklet_surus         kırmızı/yeşil/mavi boş: %1 %1 %1
+temiz  cadde_gece             kırmızı/yeşil/mavi boş: %0 %0 %1
+temiz  cadde_gunduz           kırmızı/yeşil/mavi boş: %0 %0 %1
+temiz  depar                  kırmızı/yeşil/mavi boş: %0 %1 %3
+temiz  dokunmatik             kırmızı/yeşil/mavi boş: %1 %3 %3
+temiz  dokunmatik_tezgah      kırmızı/yeşil/mavi boş: %0 %2 %1
+temiz  ev                     kırmızı/yeşil/mavi boş: %0 %0 %0
+temiz  ev_ekrani              kırmızı/yeşil/mavi boş: %0 %0 %0
+temiz  ev_salon               kırmızı/yeşil/mavi boş: %0 %1 %0
+temiz  ev_yerlestir           kırmızı/yeşil/mavi boş: %0 %1 %0
+temiz  fare_pisti             kırmızı/yeşil/mavi boş: %0 %28 %36
+temiz  fotograf_modu          kırmızı/yeşil/mavi boş: %0 %0 %0
+temiz  gun_ozeti              kırmızı/yeşil/mavi boş: %1 %2 %8
+temiz  hediye_secimi          kırmızı/yeşil/mavi boş: %2 %4 %2
+temiz  ic_market              kırmızı/yeşil/mavi boş: %14 %0 %0
+temiz  kavsak                 kırmızı/yeşil/mavi boş: %0 %0 %0
+temiz  kaydirak               kırmızı/yeşil/mavi boş: %1 %0 %0
+temiz  kedi_sevme             kırmızı/yeşil/mavi boş: %13 %25 %24
+temiz  konusarak_kosma        kırmızı/yeşil/mavi boş: %0 %0 %0
+temiz  market_alisveris       kırmızı/yeşil/mavi boş: %16 %1 %1
+temiz  market_satis           kırmızı/yeşil/mavi boş: %16 %1 %0
+temiz  muzisyen               kırmızı/yeşil/mavi boş: %0 %6 %0
+temiz  otomobil               kırmızı/yeşil/mavi boş: %0 %0 %0
+temiz  otomobil_surus         kırmızı/yeşil/mavi boş: %0 %0 %1
+temiz  oyuncu_arkadan         kırmızı/yeşil/mavi boş: %2 %3 %3
+temiz  oyuncu_yakin           kırmızı/yeşil/mavi boş: %0 %4 %0
+temiz  rulet_ekrani           kırmızı/yeşil/mavi boş: %0 %18 %26
+temiz  rulet_masasi           kırmızı/yeşil/mavi boş: %10 %23 %42
+temiz  rulet_sonuc            kırmızı/yeşil/mavi boş: %0 %18 %26
+temiz  sahil_istasyon         kırmızı/yeşil/mavi boş: %0 %0 %0
+temiz  sahil_istasyonu        kırmızı/yeşil/mavi boş: %1 %0 %0
+temiz  salincak               kırmızı/yeşil/mavi boş: %0 %0 %0
+temiz  servis                 kırmızı/yeşil/mavi boş: %0 %1 %0
+temiz  sezlong                kırmızı/yeşil/mavi boş: %0 %0 %0
+temiz  sinematik              kırmızı/yeşil/mavi boş: %20 %20 %20
+temiz  sohbet                 kırmızı/yeşil/mavi boş: %1 %4 %2
+temiz  sos                    kırmızı/yeşil/mavi boş: %0 %2 %4
+temiz  telefon                kırmızı/yeşil/mavi boş: %0 %2 %4
+temiz  tezgah                 kırmızı/yeşil/mavi boş: %0 %2 %4
+temiz  tezgah_el              kırmızı/yeşil/mavi boş: %0 %2 %4
+temiz  trafik                 kırmızı/yeşil/mavi boş: %0 %0 %0
+BOZUK  tren_ici               kırmızı/yeşil/mavi boş: %38 %0 %0
+temiz  tren_peronda           kırmızı/yeşil/mavi boş: %4 %0 %1
+temiz  voleybol               kırmızı/yeşil/mavi boş: %0 %0 %0
+temiz  yaris_ekrani           kırmızı/yeşil/mavi boş: %0 %13 %17
+temiz  yogurma                kırmızı/yeşil/mavi boş: %0 %4 %7
+temiz  yuzme                  kırmızı/yeşil/mavi boş: %0 %0 %0
+RENK DENETİMİ: 53 görüntü, 1 bozuk: tren_ici
+oyunun testinde kalan denetim var
