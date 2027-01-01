@@ -102,6 +102,7 @@ TSharedRef<SWidget> SKofteMenu::Title()
 		return SNew(STextBlock).Text(T).Font(Ui::Font(Size, Weight)).ColorAndOpacity(C).ShadowOffset(FVector2D(0, 3)).ShadowColorAndOpacity(FLinearColor(0.05f, 0.01f, 0.01f, 0.55f));
 	};
 	auto HasSave = [this]() { const UKofteGameSubsystem* G = PC.IsValid() ? PC->Game() : nullptr; return G && G->HasSave(); };
+	const TAttribute<bool> Ready = TAttribute<bool>::CreateLambda([this]() { return PC.IsValid() && PC->ShadersLeft() == 0; });
 	return SNew(SVerticalBox)
 		+ SVerticalBox::Slot().AutoHeight()[Shadow(INVTEXT("チーキョフテ屋"), 24, 1, FLinearColor(1.0f, 0.62f, 0.30f))]
 		+ SVerticalBox::Slot().AutoHeight()[Shadow(INVTEXT("ÇİĞ KÖFTECİ"), 84, 2, FLinearColor(1.0f, 0.95f, 0.88f))]
@@ -111,7 +112,7 @@ TSharedRef<SWidget> SKofteMenu::Title()
 			Ui::Panel(SNew(SVerticalBox)
 				+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 10)
 				[
-					SNew(SBox).Visibility_Lambda([HasSave]() { return HasSave() ? EVisibility::Visible : EVisibility::Collapsed; })[Entry("oynat", INVTEXT("Devam et"), [this]() { PC->Continue(); }, true)]
+					SNew(SBox).Visibility_Lambda([HasSave]() { return HasSave() ? EVisibility::Visible : EVisibility::Collapsed; })[Entry("oynat", INVTEXT("Devam et"), [this]() { PC->Continue(); }, true, Ready)]
 				]
 				+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 10)
 				[
@@ -122,8 +123,14 @@ TSharedRef<SWidget> SKofteMenu::Title()
 							if (HasSave() && !bConfirmNew) { bConfirmNew = true; PC->Notify(INVTEXT("Eski kaydın üzerine yazılır. Emin misin? Yeniden bas."), "kaydet", 2); return; }
 							bConfirmNew = false;
 							PC->StartNew();
-						})
+						}, false, Ready)
 					]
+				]
+				+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 10).HAlign(HAlign_Center)
+				[
+					SNew(STextBlock).Visibility_Lambda([this]() { return PC.IsValid() && PC->ShadersLeft() > 0 ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+					.Font(Ui::Font(14, 1)).ColorAndOpacity(FLinearColor(1.0f, 0.95f, 0.88f, 0.85f))
+					.Text_Lambda([this]() { return FText::Format(INVTEXT("Görüntüler hazırlanıyor ({0})"), FText::AsNumber(PC.IsValid() ? PC->ShadersLeft() : 0)); })
 				]
 				+ SVerticalBox::Slot().AutoHeight()[Entry("ayar", INVTEXT("Ayarlar"), [this]() { bSettings = true; })]
 				+ SVerticalBox::Slot().AutoHeight().Padding(0, 10, 0, 0)

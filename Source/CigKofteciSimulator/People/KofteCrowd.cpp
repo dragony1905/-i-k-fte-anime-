@@ -104,10 +104,13 @@ void AKofteCrowd::AfterStep()
 		if (V.State == EVisitState::Done) continue;
 		FVec2 P = V.Body.Pos;
 		const bool bSeated = V.Seat >= 0 && !V.Body.IsMoving() && (V.State == EVisitState::Waiting || V.State == EVisitState::Eating);
-		if (bSeated)
+		// Oturağın önüne iki küçük adımda geçer: bir anda 37 cm kaymaz
+		float& In = Tracks.FindOrAdd(V.Resident).SeatIn;
+		In = FMath::FInterpConstantTo(In, bSeated ? 1.0f : 0.0f, UKofteGameSubsystem::StepSeconds, 2.2f);
+		if (In > 0.0f)
 		{
 			const float R = FMath::DegreesToRadians(V.Body.Yaw);
-			P = P + FVec2(FMath::Sin(R), -FMath::Cos(R)) * SeatForward;
+			P = P + FVec2(FMath::Sin(R), -FMath::Cos(R)) * (SeatForward * In);
 		}
 		Move(V.Resident, KofteUE::ToUE(ShopOrigin + P), KofteUE::ActorYaw(V.Body.Yaw), true);
 		InShop.Add(V.Resident);
@@ -166,6 +169,9 @@ float AKofteCrowd::Ground(FTrack& T, const FVector& Pos, float Dt) const
 	return T.GroundZ;
 }
 
+// Telefona bakma zamanı: herkes kendi düzeninde, yaklaşık yarım dakikada bir eline alır ya da bırakır
+bool AKofteCrowd::OnPhone(int32 Id) const { return FMath::Frac(GetWorld()->GetTimeSeconds() / 46.0 + 0.381966 * Id) < 0.45; }
+
 FKofteActing AKofteCrowd::Describe(const Kofte::FResident& R, const Kofte::FVisit* V, const FTrack& T) const
 {
 	using namespace Kofte;
@@ -181,7 +187,7 @@ FKofteActing AKofteCrowd::Describe(const Kofte::FResident& R, const Kofte::FVisi
 		case EVisitState::Reading: A.Act = EKofteAct::LookMenu; break;
 		case EVisitState::Queuing: A.Act = V->Patience < 0.35f ? EKofteAct::Impatient : (R.Id % 3 == 0 ? EKofteAct::Phone : EKofteAct::Listen); break;
 		case EVisitState::Ordering: A.Act = EKofteAct::Talk; A.bLook = true; if (!V->bAngry) A.Face = EKofteFace::Smile; break;
-		case EVisitState::Waiting: A.Act = bSeat ? EKofteAct::Sit : V->Patience < 0.35f ? EKofteAct::Impatient : (R.Id % 2 ? EKofteAct::Phone : EKofteAct::Listen); break;
+		case EVisitState::Waiting: A.Act = bSeat ? (OnPhone(R.Id) ? EKofteAct::SitPhone : EKofteAct::Sit) : V->Patience < 0.35f ? EKofteAct::Impatient : (R.Id % 2 ? EKofteAct::Phone : EKofteAct::Listen); break;
 		case EVisitState::Eating: A.Act = bSeat ? EKofteAct::Eat : EKofteAct::Stand; A.Face = V->ItemCount && V->ItemSum / V->ItemCount > 0.72f ? EKofteFace::HappyClosed : EKofteFace::Neutral; break;
 		case EVisitState::WantsToPay: A.Act = EKofteAct::Listen; A.bLook = true; A.Face = EKofteFace::Smile; break;
 		case EVisitState::Leaving: A.Face = V->bAngry ? EKofteFace::Angry : V->Satisfaction > 70.0f ? EKofteFace::Smile : EKofteFace::Neutral; break;
@@ -200,17 +206,19 @@ FKofteActing AKofteCrowd::Describe(const Kofte::FResident& R, const Kofte::FVisi
 			else if (const FTrack* P = Tracks.Find(R.Partner)) { A.bLook = true; A.LookAt = P->Cur + FVector(0, 0, 145); }
 			return A;
 		}
-		if (R.State == EAgentState::Sitting) A.Act = EKofteAct::Sit;
-		else if (R.State == EAgentState::Standing) A.Act = R.Doing == EActivity::Vending || R.Id % 3 == 0 ? EKofteAct::Phone : EKofteAct::Listen;
+		// sağ el şemsiyedeyken telefon çıkarılmaz
+		if (R.State == EAgentState::Sitting) A.Act = !bRain && OnPhone(R.Id) ? EKofteAct::SitPhone : EKofteAct::Sit;
+		else if (R.State == EAgentState::Standing) A.Act = !bRain && (R.Doing == EActivity::Vending || R.Id % 3 == 0) ? EKofteAct::Phone : EKofteAct::Listen;
+		else if (R.State == EAgentState::Walking && !bRain && R.Id % 4 == 1 && OnPhone(R.Id) && R.Body.Speed < 1.7f) A.Act = EKofteAct::Phone; // yürürken telefonuna bakan
 	}
 	if (const AKofteController* Me = Cast<AKofteController>(PC); Me && Me->Mode() == EKofteMode::Talk && Me->Chat().Id == R.Id) // konuşulan komşu işini bırakır
 	{
-		if (A.Act != EKofteAct::Sit) A.Act = EKofteAct::Listen;
+		A.Act = AKoftePerson::IsSeat(A.Act) ? EKofteAct::Sit : EKofteAct::Listen;
 		A.bLook = true;
 	}
 	// Yakındaki oyuncuya göz ucuyla bakar; müdavimler gülümser
 	const double Near = FVector::Dist2D(Player, T.Cur);
-	if (A.bLook || (Near < 260.0 && A.Act != EKofteAct::Eat && A.Act != EKofteAct::LookMenu && A.Act != EKofteAct::Phone))
+	if (A.bLook || (Near < 260.0 && A.Act != EKofteAct::Eat && A.Act != EKofteAct::LookMenu && A.Act != EKofteAct::Phone && A.Act != EKofteAct::SitPhone))
 	{
 		A.bLook = true;
 		A.LookAt = Player;

@@ -70,6 +70,10 @@ private:
 	double MoveBegan = 0.0, TopPace = 0.0, LegLeast = 1.0, PetNear = 1.0e9;
 	FVector StoodAt = FVector::ZeroVector;
 	TArray<int32> Sitters;
+	int32 PhoneSeen = 0;
+	double PhoneSince[2] = {0.0, 0.0};
+	TArray<FString> PhoneBad;
+	bool bPetShot2 = false, bSatSeen = false;
 	TArray<FString> CamBad;
 	int32 CamTried = 0;
 	bool bPetted = false, bPetShot = false, bPetJoy = false;

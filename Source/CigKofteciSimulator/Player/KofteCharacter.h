@@ -24,6 +24,7 @@ public:
 	virtual void Tick(float Dt) override;
 	int32 Rescues() const { return Rescued; } // sınırın dışından geri getirilme sayısı
 	virtual void Landed(const FHitResult& Hit) override;
+	virtual void CalcCamera(float Dt, FMinimalViewInfo& Out) override;
 
 	void MoveInput(FVector2D Axis);
 	void LookInput(FVector2D Degrees);
@@ -68,6 +69,7 @@ public:
 	bool bBall = false;                             // elinde basket topu var: tepsi taşır gibi iki elle tutar
 	FVector BallPlace(float Shot01) const;          // topun eldeki yeri; 0..1: şut sırasında ellerin arasında
 	UCameraComponent* GetCamera() const { return Camera; }
+	const UStaticMeshComponent* HandMesh() const { return HandProp; }
 
 	// Blueprint'te (BP_Oyuncu) derlemeden değiştirilebilen ayarlar, cm ve sn
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Kofte") float WalkSpeed = 215.0f;
@@ -84,7 +86,10 @@ private:
 	float SafeIn = 0.0f;
 	void UpdateTray();
 	void TickTea(float Dt);
-	FVector Mouth() const;
+	FVector HeadPoint(const FVector& Rest) const;     // duruş pozundaki nokta (model uzayı) baş kemiğiyle taşınır
+	FVector Mouth() const { return HeadPoint(FVector(0.0, 9.2, 137.9)); } // char_clips.py: önde 9,2 cm, yerden 137,9 cm
+	void TickEye(float Dt);
+	FVector EyeNow = FVector::ZeroVector;             // gözün aktöre göre yeri, yumuşatılmış
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Glass;
 	float TeaLeft = 0.0f;
 	int32 SipCount = 0;

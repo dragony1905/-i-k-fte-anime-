@@ -18,6 +18,8 @@
 #include "Engine/LocalPlayer.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
+#include "HAL/IConsoleManager.h"
+#include "PipelineStateCache.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
@@ -168,6 +170,10 @@ void AKofteController::SetMode(EKofteMode M)
 	if (UKofteAudio* A = UKofteAudio::Get(this)) A->SetMenu(M == EKofteMode::Menu);
 	for (TActorIterator<AKofteSky> It(GetWorld()); It; ++It) M == EKofteMode::Menu ? It->Freeze(17.35f, 0.35f, 0.0f) : M == EKofteMode::Cine ? It->Freeze(6.9f, 0.3f, 0.0f) : M == EKofteMode::Summary && G->HasGame() ? It->Freeze(20.3f, G->Sim().Weather.Cloud, G->Sim().Weather.Rain) : It->Unfreeze();
 
+	// Ekran kartı programı hazır olmayan modeli motor hiç çizmez (r.PSOPrecache.ProxyCreationStrategy 1): zayıf telefonda karakterler dakikalarca görünmeyebilirdi.
+	// Menüde hazırlanmaları beklenir (ShadersLeft); oyun başladıktan sonra geç kalan olursa kısa bir takılmayla hemen çizilir
+	if (M == EKofteMode::Play || M == EKofteMode::Cine) if (IConsoleVariable* Wait = IConsoleManager::Get().FindConsoleVariable(TEXT("r.PSOPrecache.ProxyCreationStrategy")); Wait && Wait->GetInt() != 0) Wait->Set(0, ECVF_SetByCode);
+
 	const bool bDirector = M == EKofteMode::Menu || M == EKofteMode::Cine || M == EKofteMode::Summary || M == EKofteMode::Photo;
 	if (M != EKofteMode::Photo) Director->EndPhoto();
 	if (bDirector)
@@ -231,6 +237,12 @@ void AKofteController::GoHome()
 		H->SetActorTransform(T, false, nullptr, ETeleportType::ResetPhysics);
 	}
 	SetControlRotation(FRotator(3.0, T.Rotator().Yaw, 0));
+}
+
+int32 AKofteController::ShadersLeft() const
+{
+	constexpr double Most = 75.0; // çok yavaş cihazda bile menü bundan uzun bekletmez
+	return ModeNow != EKofteMode::Menu || GetWorld()->GetRealTimeSeconds() > Most ? 0 : static_cast<int32>(PipelineStateCache::NumActivePrecacheRequests());
 }
 
 void AKofteController::StartNew(bool bIntro)

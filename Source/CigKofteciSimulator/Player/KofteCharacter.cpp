@@ -26,8 +26,6 @@ constexpr float HalfHeight = 82.0f, EyeHeight = 143.0f;
 // Çay: her yudum bir tur; bardağın yarı boyu ve ağız yarıçapı SM_TeaGlassHand'den (cm)
 constexpr float SipTime = 4.4f, GlassHalf = 4.3f, GlassRim = 2.4f;
 constexpr int32 SipsPerGlass = 4;
-// animations.json -> sockets.grip_r (Unreal'da Y ters): tutulan eşyanın merkezi, başparmak ve avuç yönü, el kemiği uzayında
-const FVector GripCenter(2.81, -6.21, -2.92), GripThumb(-0.6, 0.0, -0.8), GripPalm(0.8, 0.0, -0.6);
 
 AKofteCharacter::AKofteCharacter()
 {
@@ -73,12 +71,12 @@ AKofteCharacter::AKofteCharacter()
 	Tray->SetVisibility(false);
 	HandProp = CreateDefaultSubobject<UStaticMeshComponent>("HandProp");
 	HandProp->SetupAttachment(GetMesh());
-	HandProp->SetRelativeLocation(FVector(1.49, -7.88, -3.6)); // sockets.phone_r
+	HandProp->SetRelativeTransform(UKofteAnimInstance::PhoneInHand());
 	HandProp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	HandProp->SetVisibility(false);
 	Glass = CreateDefaultSubobject<UStaticMeshComponent>("Glass");
 	Glass->SetupAttachment(GetMesh());
-	Glass->SetRelativeLocationAndRotation(GripCenter - GripThumb * (GlassHalf + 0.5), FRotationMatrix::MakeFromZX(GripThumb, GripPalm).Rotator());
+	Glass->SetRelativeLocationAndRotation(UKofteAnimInstance::GripCenter - UKofteAnimInstance::GripThumb * (GlassHalf + 0.5), FRotationMatrix::MakeFromZX(UKofteAnimInstance::GripThumb, UKofteAnimInstance::GripPalm).Rotator());
 	Glass->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	Glass->SetVisibility(false);
 }
@@ -120,6 +118,7 @@ void AKofteCharacter::LookInput(FVector2D Degrees)
 	FRotator R = Controller->GetControlRotation();
 	R.Yaw += Degrees.X;
 	R.Pitch = FMath::Clamp(FRotator::NormalizeAxis(R.Pitch + Degrees.Y), bFirst ? -78.0 : -62.0, bFirst ? 75.0 : 42.0);
+	if (bFirst && StanceNow == EKofteStance::Seated) R.Yaw = GetActorRotation().Yaw + FMath::Clamp(FMath::FindDeltaAngleDegrees(static_cast<float>(GetActorRotation().Yaw), static_cast<float>(R.Yaw)), -100.0f, 100.0f); // otururken baş bu kadar döner
 	Controller->SetControlRotation(R);
 }
 
@@ -141,7 +140,8 @@ void AKofteCharacter::Landed(const FHitResult& Hit)
 void AKofteCharacter::SetFirstPerson(bool bInFirst)
 {
 	bFirst = bInFirst;
-	Arm->SocketOffset = bFirst ? FVector(8, 0, 0) : FVector(0, 34, 8);
+	Arm->SocketOffset = bFirst ? FVector::ZeroVector : FVector(0, 34, 8);
+	EyeNow = FVector::ZeroVector;
 	Arm->TargetOffset = FVector(0, 0, bFirst ? EyeHeight - HalfHeight : 52.0f);
 	Arm->bDoCollisionTest = !bFirst;
 	Arm->bEnableCameraLag = !bFirst;
@@ -353,15 +353,41 @@ void AKofteCharacter::DrinkTea()
 	IdleFor = 0.0f;
 }
 
-// Dudağın dünyadaki yeri: duruş pozundaki ağız noktası (char_clips.py: önde 9,2 cm, yerden 137,9 cm) baş kemiğiyle taşınır
-FVector AKofteCharacter::Mouth() const
+FVector AKofteCharacter::HeadPoint(const FVector& At) const
 {
 	const USkeletalMesh* M = GetMesh()->GetSkeletalMeshAsset();
 	if (!M) return GetActorLocation();
 	const FReferenceSkeleton& Ref = M->GetRefSkeleton();
 	FTransform Rest = FTransform::Identity;
 	for (int32 B = Ref.FindBoneIndex("Head"); B != INDEX_NONE; B = Ref.GetParentIndex(B)) Rest = Rest * Ref.GetRefBonePose()[B];
-	return GetMesh()->GetSocketTransform("Head").TransformPosition(Rest.InverseTransformPosition(FVector(0.0, 9.2, 137.9)));
+	const FTransform Head = GetMesh()->GetSocketTransform("Head"); // 1. şahısta kemik gizlidir ve ölçeği sıfırdır: yalnız yeri ve yönü kullanılır
+	return Head.GetLocation() + Head.GetRotation().RotateVector(Rest.InverseTransformPosition(At));
+}
+
+// 1. şahıs: göz başın gerçek yerini izler (otururken alçalır, koşarken öne gider). Aşağı bakınca boyun eğilir gibi öne çıkar:
+// yaka ve gövdenin içi kameraya girmez; göğüs, bacaklar ve ayaklar önden görünür
+void AKofteCharacter::TickEye(float Dt)
+{
+	if (!bFirst || StanceNow == EKofteStance::Working) return;
+	const FRotator View = Controller ? Controller->GetControlRotation() : GetActorRotation();
+	const FVector Ahead = FRotator(0, View.Yaw, 0).Vector();
+	if (RideArm > 0.0f) { Arm->TargetOffset = FVector(0, 0, RideEye - HalfHeight) + Ahead * 8.0; EyeNow = FVector::ZeroVector; return; }
+	const FVector Goal = GetActorTransform().InverseTransformPosition(HeadPoint(FVector(0.0, 7.0, EyeHeight)));
+	EyeNow = EyeNow.IsNearlyZero() || FVector::DistSquared(EyeNow, Goal) > FMath::Square(90.0) ? Goal : FMath::VInterpTo(EyeNow, Goal, Dt, 9.0f);
+	const float Down = FMath::SmoothStep(8.0f, 70.0f, static_cast<float>(-FRotator::NormalizeAxis(View.Pitch)));
+	Arm->TargetOffset = GetActorQuat().RotateVector(EyeNow) + Ahead * (3.0 + 14.0 * Down) - FVector(0, 0, 3.0 * Down);
+}
+
+void AKofteCharacter::CalcCamera(float Dt, FMinimalViewInfo& Out)
+{
+	Super::CalcCamera(Dt, Out);
+	// Yakın kesme düzlemi: 1. şahısta kendi gövdesi kesilmesin diye çok yakın. 3. şahısta çevresi boşsa uzaklaşır: derinlik duyarlığı 2,4 kat artar,
+	// telefonda uzaktaki üst üste yüzeyler (çizgi, tabela, pencere) kamera dönerken titreyip bozulmaz
+	if (bFirst) { Out.PerspectiveNearClipPlane = 4.0f; return; }
+	FCollisionQueryParams Q;
+	Q.AddIgnoredActor(this);
+	const bool bTight = GetWorld()->OverlapAnyTestByObjectType(Out.Location, FQuat::Identity, FCollisionObjectQueryParams(ECC_WorldStatic), FCollisionShape::MakeSphere(34.0f), Q);
+	Out.PerspectiveNearClipPlane = bTight || FVector::Dist(Out.Location, GetActorLocation()) < 110.0 ? 10.0f : 24.0f;
 }
 
 float AKofteCharacter::GlassToMouth() const
@@ -508,7 +534,15 @@ void AKofteCharacter::Tick(float Dt)
 		const float Goal = (bInsideShop ? FMath::Min(ArmWanted, IndoorCameraDistance) : ArmWanted) + 25.0f * FMath::Clamp((Speed2D - 2.2f) / 2.0f, 0.0f, 1.0f) + 30.0f * FMath::Clamp((Speed2D - 4.6f) / 2.0f, 0.0f, 1.0f);
 		Arm->TargetArmLength = FMath::FInterpTo(Arm->TargetArmLength, RideArm > 0.0f ? RideArm + (ArmWanted - 270.0f) : Goal, Dt, 4.0f);
 	}
-	else if (RideArm > 0.0f) Arm->TargetOffset = FVector(0, 0, RideEye - HalfHeight);
+	else TickEye(Dt);
+	// Otururken, iş başında ve aletlerde gövde bakışla birlikte dönmez
+	if (StanceNow != EKofteStance::Riding) bUseControllerRotationYaw = bFirst && GlideLeft <= 0.0f && PetLeft <= 0.0f && (StanceNow == EKofteStance::Free || StanceNow == EKofteStance::Phone);
+	if (bFirst && StanceNow == EKofteStance::Seated && StandLock > 0.0f && Controller) // otururken bakış da oturulan yöne döner
+	{
+		FRotator R = Controller->GetControlRotation();
+		R.Yaw += FMath::FindDeltaAngleDegrees(static_cast<float>(R.Yaw), GlideYaw) * (1.0f - FMath::Exp(-4.0f * Dt));
+		Controller->SetControlRotation(R);
+	}
 	// Deparda görüş açısı genişler: hız hissi
 	Camera->SetFieldOfView(FMath::FInterpTo(Camera->FieldOfView, (UKofteUserSettings::Get()->ViewAngle + (bFirst ? 14.0f : 0.0f)) + 9.0f * FMath::Clamp((Speed2D - 4.5f) / 2.1f, 0.0f, 1.0f), Dt, 5.0f));
 	UpdateCloth(Dt);

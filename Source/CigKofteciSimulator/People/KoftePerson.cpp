@@ -52,7 +52,7 @@ AKoftePerson::AKoftePerson()
 	Hand->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	Hand->SetVisibility(false);
 	Umbrella = CreateDefaultSubobject<UStaticMeshComponent>("Umbrella");
-	Umbrella->SetupAttachment(Capsule);
+	Umbrella->SetupAttachment(Body); // model gelince ele bağlanır (Become)
 	Umbrella->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	Umbrella->SetVisibility(false);
 }
@@ -72,6 +72,8 @@ void AKoftePerson::Become(int32 InKey, FName CharacterMesh)
 		Body->EmptyOverrideMaterials(); // önceki kişinin yüzü ve kumaşı kalmasın
 		Body->SetSkeletalMeshAsset(Mesh);
 		Hand->AttachToComponent(Body, FAttachmentTransformRules::KeepRelativeTransform, "RightHand");
+		Umbrella->AttachToComponent(Body, FAttachmentTransformRules::KeepRelativeTransform, "RightHand");
+		Umbrella->SetRelativeLocationAndRotation(UKofteAnimInstance::GripCenter, FRotationMatrix::MakeFromZX(UKofteAnimInstance::GripThumb, UKofteAnimInstance::GripPalm).Rotator()); // sapın ortası avucun içinde, çubuk başparmak yönünde
 		FString Short = CharacterMesh.ToString();
 		Short.RemoveFromStart(TEXT("SK_"));
 		Face_.Init(Body, Mesh && Mesh->GetFName() == "SK_Player" ? TEXT("Player") : Short);
@@ -89,9 +91,12 @@ void AKoftePerson::Become(int32 InKey, FName CharacterMesh)
 	if (Anim)
 	{
 		Anim->StopAction(0.0f);
+		Anim->Reach(0, FVector::ZeroVector, 0.0f);
+		Anim->Hold(0.0f);
 		Anim->SetCrowdPhase(static_cast<float>(InKey % 17) * 0.61f); // herkes aynı anda nefes almasın
 	}
 	if (Assets) Umbrella->SetStaticMesh(Assets->Mesh(FName(*FString::Printf(TEXT("SM_UmbrellaOpen%c"), TCHAR('A' + FMath::Max(InKey, 0) % 3)))));
+	Umbrella->SetVisibility(false);
 	Hold(NAME_None);
 	Face_.Set(EKofteFace::Default);
 	SetActorHiddenInGame(false);
@@ -113,15 +118,14 @@ void AKoftePerson::Hold(FName MeshName)
 	UStaticMesh* Mesh = MeshName.IsNone() || !Assets ? nullptr : Assets->Mesh(MeshName);
 	Hand->SetStaticMesh(Mesh);
 	Hand->SetVisibility(Mesh != nullptr);
-	// animations.json -> sockets.grip_r
-	Hand->SetRelativeLocationAndRotation(FVector(2.81, -6.21, -2.92), FRotationMatrix::MakeFromZ(FVector(-0.6, 0.0, -0.8)).Rotator());
+	if (MeshName == FName("SM_PhoneHand")) Hand->SetRelativeTransform(UKofteAnimInstance::PhoneInHand());
+	else Hand->SetRelativeLocationAndRotation(UKofteAnimInstance::GripCenter, FRotationMatrix::MakeFromZ(UKofteAnimInstance::GripThumb).Rotator());
 }
 
 void AKoftePerson::OneShot(FName Clip, float Blend)
 {
 	if (!Anim) return;
-	const bool bSeated = Current == EKofteAct::Sit || Current == EKofteAct::Eat;
-	if (bSeated) return; // otururken ayakta oynanan klipler kullanılmaz
+	if (IsSeat(Current)) return; // otururken ayakta oynanan klipler kullanılmaz
 	Anim->Play(Clip, false, Blend);
 	OneShotLeft = 1.8f;
 }
@@ -147,8 +151,7 @@ void AKoftePerson::Perform(FName Clip)
 
 void AKoftePerson::Enter(EKofteAct Next)
 {
-	const bool bWasSeated = Current == EKofteAct::Sit || Current == EKofteAct::Eat;
-	const bool bSeat = Next == EKofteAct::Sit || Next == EKofteAct::Eat;
+	const bool bWasSeated = IsSeat(Current), bSeat = IsSeat(Next);
 	Current = Next;
 	if (!Anim) return;
 	if (bWasSeated && !bSeat) { Anim->Play("StandUp", false, 0.15f); return; }
@@ -159,6 +162,7 @@ void AKoftePerson::Enter(EKofteAct Next)
 	case EKofteAct::Listen: Anim->Play("IdleLook", true, 0.4f); break;
 	case EKofteAct::Sit: bWasSeated ? Anim->Play("SitIdle", true, 0.3f) : Anim->Play("SitDown", false, 0.2f, 1.0f, "SitIdle"); break;
 	case EKofteAct::Eat: bWasSeated ? Anim->Play("SitEat", true, 0.3f) : Anim->Play("SitDown", false, 0.2f, 1.0f, "SitEat"); break;
+	case EKofteAct::SitPhone: bWasSeated ? Anim->Play("SitPhone", true, 0.4f) : Anim->Play("SitDown", false, 0.2f, 1.0f, "SitPhone"); break;
 	case EKofteAct::Phone: Anim->Play("PhoneIdle", true, 0.4f); break;
 	case EKofteAct::Impatient: Anim->Play("WaitImpatient", true, 0.3f); break;
 	case EKofteAct::Cook: Anim->Play("WrapSpread", true, 0.3f); break;
@@ -177,7 +181,7 @@ void AKoftePerson::Act(const FKofteActing& S, float Dt)
 
 	OneShotLeft -= Dt;
 	const bool bWalking = S.Speed > 0.12f;
-	const EKofteAct Want = bWalking && S.Act != EKofteAct::Carry ? EKofteAct::Stand : S.Act;
+	const EKofteAct Want = bWalking && S.Act != EKofteAct::Carry && S.Act != EKofteAct::Phone ? EKofteAct::Stand : S.Act;
 	if (Want != Current && (OneShotLeft <= 0.0f || bWalking)) Enter(Want);
 	if (Anim)
 	{
@@ -191,7 +195,7 @@ void AKoftePerson::Act(const FKofteActing& S, float Dt)
 	Face_.Tick(Dt);
 
 	if (S.Act == EKofteAct::Eat) Hold("SM_DurumPaper");
-	else if (S.Act == EKofteAct::Phone && !bWalking) Hold("SM_PhoneHand");
+	else if (Current == EKofteAct::Phone || (Current == EKofteAct::SitPhone && Anim && Anim->Action() == FName("SitPhone"))) Hold("SM_PhoneHand");
 	else Hold(NAME_None);
 	// uzaktaki kişinin gölgesi haritaya girmez; ayağının altındaki temas lekesi kalır. Arada pay var: sınırda yanıp sönmesin
 	if (const APlayerCameraManager* Cam = UGameplayStatics::GetPlayerCameraManager(this, 0))
@@ -200,12 +204,25 @@ void AKoftePerson::Act(const FKofteActing& S, float Dt)
 		const bool bCasts = Body->CastShadow ? Far < 2800.0 : Far < 2400.0;
 		if (bCasts != static_cast<bool>(Body->CastShadow)) for (UPrimitiveComponent* C : {static_cast<UPrimitiveComponent*>(Body), static_cast<UPrimitiveComponent*>(Hand), static_cast<UPrimitiveComponent*>(Umbrella)}) C->SetCastShadow(bCasts);
 	}
-	if (Umbrella->IsVisible() != S.bUmbrella) Umbrella->SetVisibility(S.bUmbrella);
-	if (S.bUmbrella) Umbrella->SetRelativeLocation(FVector(14, 16, HeightCm * 0.62f - 80.0f)); // eli hizasında sap
+	if (Umbrella->IsVisible() != S.bUmbrella)
+	{
+		Umbrella->SetVisibility(S.bUmbrella);
+		if (!S.bUmbrella && Anim) { Anim->Reach(0, GetActorLocation(), 0.0f); Anim->Hold(0.0f); }
+	}
+	if (S.bUmbrella && Anim) // sapı sağ el göğüs hizasında kavrar; çubuk başın üstüne doğru hafif yatar, adımla ve rüzgârla oynar
+	{
+		const float Size = HeightCm / 165.0f, Time = static_cast<float>(GetWorld()->GetTimeSeconds()) + static_cast<float>(Key % 13), Gait = FMath::Clamp(S.Speed, 0.0f, 2.0f);
+		const float Low = IsSeat(Current) ? 38.0f : 0.0f;
+		const FTransform& Me = GetActorTransform();
+		const FVector Grip(21.0, 15.0, 107.0 * Size - 80.0 - Low + 0.6 * Gait * FMath::Sin(Time * 11.0f));
+		const FVector Shaft = FVector(-0.16 + 0.02 * FMath::Sin(Time * 1.3f) + 0.012 * Gait * FMath::Sin(Time * 5.5f), -0.10 + 0.025 * FMath::Sin(Time * 0.9f), 1.0).GetSafeNormal();
+		Anim->Reach(0, Me.TransformPosition(Grip), 1.0f);
+		Anim->Hold(0.9f, Me.TransformVectorNoScale(Shaft), Me.TransformVectorNoScale(FVector(-0.25, -1.0, 0.0).GetSafeNormal())); // avuç içe, bedene bakar
+	}
 }
 
 FVector AKoftePerson::HeadLocation() const
 {
-	const bool bSeated = Current == EKofteAct::Sit || Current == EKofteAct::Eat;
+	const bool bSeated = IsSeat(Current);
 	return GetActorLocation() + FVector(0, 0, HeightCm - 80.0f + 14.0f - (bSeated ? 38.0f : 0.0f));
 }

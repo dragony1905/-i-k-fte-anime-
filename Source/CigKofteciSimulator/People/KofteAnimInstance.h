@@ -63,6 +63,10 @@ public:
 	void Tread(const FVector& Right, const FVector& Left, float Weight) { TreadWorld[0] = Right; TreadWorld[1] = Left; TreadWeight = Weight; } // ayak bilekleri (pedal)
 	// Sağ el eşyayı kavrar. Yön verilirse (dünya) bilek döner ve Reach'in hedefi bilek değil, avucun içi olur
 	void Hold(float Curl, const FVector& Thumb = FVector::ZeroVector, const FVector& Palm = FVector::ZeroVector) { HoldCurl = Curl; HoldThumb = Thumb; HoldPalm = Palm; }
+	// animations.json -> sockets.grip_r (Unreal'da Y ters): tutulan eşyanın merkezi, başparmak ve avuç yönü, el kemiği uzayında
+	static inline const FVector GripCenter = FVector(2.81, -6.21, -2.92), GripThumb = FVector(-0.6, 0.0, -0.8), GripPalm = FVector(0.8, 0.0, -0.6);
+	// sockets.phone_r: telefon modelinin yukarısı +Z, ekranı +Y; ekran avucun baktığı yöne bakar
+	static FTransform PhoneInHand() { return FTransform(FRotationMatrix::MakeFromZY(FVector(-0.3964, -0.7507, -0.5285), GripPalm).ToQuat(), FVector(1.49, -7.88, -3.6)); }
 	void SetCrowdPhase(float Seconds) { IdleTime = Seconds; }
 	float MotionSpeed() const { return SmoothSpeed; }
 	float LegWeight() const { return LegsNow; } // test: jest sırasında bacaklar yürüyüşte mi

@@ -128,7 +128,7 @@ def main():
             rec["events"] = dict(foot_l=[1], foot_r=[14])
         if nm == "Run":
             rec["events"] = dict(foot_l=[1], foot_r=[11])
-        rec["start_pose"] = "Work" if nm in START_WORK else ("Sit" if nm in ("SitIdle", "SitEat", "StandUp") else "Idle")
+        rec["start_pose"] = "Work" if nm in START_WORK else ("Sit" if nm in ("SitIdle", "SitEat", "SitPhone", "StandUp") else "Idle")
         if c.props:
             rec["props"] = [p.split(":")[0] for p in c.props if p != "counter"]
         rec["check"] = {k: rep[k] for k in ("sole_min_mm", "slip_mm_per_frame")}

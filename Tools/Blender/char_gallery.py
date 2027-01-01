@@ -114,7 +114,7 @@ def portrait():
 
 BEST = dict(Idle=(40, -30), IdleLook=(94, -20), Walk=(0, -65), Run=(3, -70), JumpStart=(5, -70), JumpLoop=(6, -40), JumpLand=(6, -70), CarryIdle=(0, -30), CarryWalk=(13, -55), Interact=(16, -60), WrapIdle=(0, -55),
             WrapLay=(35, -45), WrapSpread=(13, -50), WrapSprinkle=(4, -50), WrapPour=(45, -45), WrapRoll=(44, -50), Knead=(17, -50), Serve=(36, -45), CashRegister=(31, -55), SitDown=(18, -75), SitIdle=(40, -40),
-            SitEat=(40, -45), StandUp=(15, -75), PhoneIdle=(24, -35), Talk1=(40, -25), Talk2=(10, -25), Wave=(23, -20), Bow=(30, -65), LookMenu=(40, -40), WaitImpatient=(66, -25), Happy=(14, -30), Angry=(36, -40), Cheer=(21, -25))
+            SitEat=(40, -45), SitPhone=(40, -45), StandUp=(15, -75), PhoneIdle=(24, -35), Talk1=(40, -25), Talk2=(10, -25), Wave=(23, -20), Bow=(30, -65), LookMenu=(40, -40), WaitImpatient=(66, -25), Happy=(14, -30), Angry=(36, -40), Cheer=(21, -25))
 
 
 def sheet():
@@ -129,7 +129,7 @@ def sheet():
         C.assign_action(arm, act)
         bpy.context.scene.frame_set(f)
         pr = RV.props(c, rig, f)
-        sit = nm in ("SitDown", "SitIdle", "SitEat", "StandUp")
+        sit = nm in ("SitDown", "SitIdle", "SitEat", "SitPhone", "StandUp")
         im = R.Shot([ob] + pr).draw(az, 8, (0, .12 if sit else -.05, 1.02 if nm == "Cheer" else .88), 2.06, q)
         cells.append(R.label(im, f"A_{nm}"))
         RV.clear(pr)

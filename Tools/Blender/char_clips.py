@@ -624,6 +624,28 @@ def sit_eat(c, r):
     c.events = dict(bite=[40])
 
 
+@clip("SitPhone", 150, True, "otururken telefonuna bakar; sol el dizde")
+def sit_phone(c, r):
+    S = seat_pose(r)
+    use_pose(c, S)
+    c.props += ["chair", "phone"]
+    R = r.H("Right", (-.062, .030, .860), (0.50, -0.50, 0.70), (0.10, 0.86, 0.50), "palm", (-0.75, 0.35, -0.75), 0, "phone")
+    c.hand("Right", [(0, R), (45, R.but(move=(.002, .004, .005))), (95, R.but(move=(-.002, -.004, -.004))), (130, R)])
+    p = c.phase()
+    s = .5 - .5 * np.cos(p)
+    z = np.zeros_like(p)
+    th = np.zeros(c.n + 1)
+    for f0 in (18, 34, 78, 94, 112):
+        d = np.clip((c.t - f0) / 12.0, 0, 1)
+        th += np.sin(np.pi * d) ** 1.5 * (d < 1)
+    c.ch["hR"][:, 14] += 22 * th
+    c.ch["hR"][:, 15] += 16 * th
+    c.ch["hR"][:, 18] -= 8 * th
+    c.ch["chr"] = np.stack([9 + 1.0 * s, -2 + .5 * np.sin(p), z], 1)
+    c.k("hdr", [(0, (21, -3, -1)), (46, (24, -2, 0)), (60, (18, -2, -1)), (92, (23, -4, -2)), (126, (23, -3, 0))])
+    c.breathe(2)
+
+
 # ------------------------------------------------------------------ oyun alanı
 @clip("SwingSit", 60, True, "salıncakta oturur, elleri zincirlerde; dizler hafifçe açılıp kapanır (sallanma açısını oyun verir)")
 def swing_sit(c, r):

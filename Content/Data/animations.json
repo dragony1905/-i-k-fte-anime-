@@ -1093,6 +1093,26 @@
    }
   },
   {
+   "name": "SitPhone",
+   "file": "RawAssets/Animations/A_SitPhone.fbx",
+   "frames": 150,
+   "fps": 30,
+   "duration_s": 5.0,
+   "loop": true,
+   "root_motion": false,
+   "root_speed_m_s": 0.0,
+   "notes": "otururken telefonuna bakar; sol el dizde",
+   "start_pose": "Sit",
+   "props": [
+    "chair",
+    "phone"
+   ],
+   "check": {
+    "sole_min_mm": -0.0,
+    "slip_mm_per_frame": 0.0
+   }
+  },
+  {
    "name": "Cat_Idle",
    "file": "RawAssets/Animations/A_Cat_Idle.fbx",
    "frames": 120,

@@ -47,6 +47,7 @@ public:
 
 	EKofteMode Mode() const { return ModeNow; }
 	void SetMode(EKofteMode M);
+	int32 ShadersLeft() const; // menüde: hazırlanmayı bekleyen ekran kartı programı sayısı
 	void StartNew(bool bIntro = true);   // bIntro: mahalleyi tanıtan kısa sinematik
 	void SkipCine();
 	void OpenPhoto();

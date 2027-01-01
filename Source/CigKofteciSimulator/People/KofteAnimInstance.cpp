@@ -133,8 +133,7 @@ bool FKofteAnimProxy::Evaluate(FPoseContext& Output)
 		const bool bGrip = H == 0 && GripTurn > 0.01f && !GripThumb.IsNearlyZero();
 		if (bGrip)
 		{
-			// animations.json -> sockets.grip_r (Unreal'da Y ters): tutulan eşyanın merkezi, başparmak ve avuç yönü, el kemiği uzayında
-			const FVector Center(2.81, -6.21, -2.92), Thumb(-0.6, 0.0, -0.8), Palm(0.8, 0.0, -0.6);
+			const FVector Center = UKofteAnimInstance::GripCenter, Thumb = UKofteAnimInstance::GripThumb, Palm = UKofteAnimInstance::GripPalm;
 			const FQuat Want = FRotationMatrix::MakeFromXZ(GripThumb, GripPalm).ToQuat() * FRotationMatrix::MakeFromXZ(Thumb, Palm).ToQuat().Inverse();
 			Wrist = FQuat::Slerp(Chain[2].Transform.GetRotation(), Want, GripTurn).GetNormalized();
 			Target -= Wrist.RotateVector(Center) * GripTurn;
@@ -274,6 +273,13 @@ void UKofteAnimInstance::NativeUpdateAnimation(float Dt)
 	}
 	for (int32 I = Actions.Num() - 1, K = 0; I >= 0 && K < ActionWeight.Num(); --I, ++K) Add(Proxy.Samples, Actions[I].Name, Actions[I].Time, ActionWeight[K], Actions[I].bLoop, true);
 	Actions.RemoveAll([](const FAction& A) { return A.Target <= 0.0f && A.Weight <= 0.0f; });
+	// Dönen klip ya da ayağa kalkış bütün gövdeyi kaplayınca altında kalanlar biter: yoksa kalkma klibi sönerken altındaki oturma yeniden görünür, kişi havada otururdu
+	for (int32 I = Actions.Num() - 1; I > 0; --I)
+	{
+		if (Actions[I].Weight < 1.0f || (!Actions[I].bLoop && Actions[I].Name != FName("StandUp"))) continue;
+		Actions.RemoveAt(0, I);
+		break;
+	}
 
 	// --- bakış: hedef yönü bileşen uzayında (model +Y'ye bakar)
 	FVector2f Want = FVector2f::ZeroVector;

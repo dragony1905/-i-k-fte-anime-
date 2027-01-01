@@ -19,6 +19,7 @@ public:
 	std::vector<int32_t> Path(int32_t From, int32_t To) const; // A*; iki uç dahil
 	float Length(const std::vector<int32_t>& P) const;
 	bool IsCrossing(int32_t A, int32_t B) const;           // yaya geçidi mi
+	std::vector<int32_t> Next(int32_t I) const;            // doğrudan bağlı düğümler
 
 private:
 	FNavGraph();

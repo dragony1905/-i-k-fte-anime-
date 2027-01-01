@@ -35,7 +35,7 @@ public:
 	int32 PoolChanges() const { return Changed; } // başka modele bürünen
 
 private:
-	struct FTrack { FVector Prev = FVector::ZeroVector, Cur = FVector::ZeroVector; float PrevYaw = 0.0f, CurYaw = 0.0f, Speed = 0.0f, GroundZ = 0.0f, GroundIn = 0.0f; bool bSeen = false; FVector2D Push = FVector2D::ZeroVector; };
+	struct FTrack { FVector Prev = FVector::ZeroVector, Cur = FVector::ZeroVector; float PrevYaw = 0.0f, CurYaw = 0.0f, Speed = 0.0f, GroundZ = 0.0f, GroundIn = 0.0f, SeatIn = 0.0f; bool bSeen = false; FVector2D Push = FVector2D::ZeroVector; };
 	void BeforeStep();
 	void AfterStep();
 	void Reset();
@@ -45,6 +45,7 @@ private:
 	AKoftePerson* Acquire(int32 Key, FName Mesh);
 	float Ground(FTrack& T, const FVector& Pos, float Dt) const;
 	void TickCats(float Dt);
+	bool OnPhone(int32 Id) const;
 	FKofteActing Describe(const Kofte::FResident& R, const Kofte::FVisit* V, const FTrack& T) const;
 
 	UPROPERTY(Transient) TArray<TObjectPtr<AKoftePerson>> Pool;

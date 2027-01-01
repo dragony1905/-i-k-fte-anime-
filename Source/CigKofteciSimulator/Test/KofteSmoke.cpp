@@ -634,7 +634,7 @@ bool AKofteSmoke::RunMove()
 	AKofteDirector* Director = FindOne<AKofteDirector>(GetWorld());
 	UKofteAnimInstance* A = Hero ? Hero->Anim() : nullptr;
 	FGameSim& S = UKofteGameSubsystem::Get(this)->Sim();
-	if (Move > 6 || !A || !Crowd || !Director) return false;
+	if (Move > 11 || !A || !Crowd || !Director) return false;
 	const double Now = GetWorld()->GetTimeSeconds();
 	const double Pace = Hero->GetVelocity().Size2D();
 	auto Go = [&]() { ++Move; MoveAge = 0; };
@@ -709,7 +709,8 @@ bool AKofteSmoke::RunMove()
 		Q.AddIgnoredActor(Hero);
 		const FVector At = Hero->GetActorLocation();
 		const bool bStuck = GetWorld()->OverlapBlockingTestByChannel(At + FVector(0, 0, 4), FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(20.0f, 78.0f), Q);
-		Check(TEXT("banktan_kalkar"), Hero->Stance() == EKofteStance::Free && !bStuck && Hero->GetCapsuleComponent()->GetCollisionEnabled() == ECollisionEnabled::QueryAndPhysics, FString::Printf(TEXT("oturmadan onceki yere %.0f cm, %s"), FVector::Dist2D(At, StoodAt), bStuck ? TEXT("bir seyin icinde") : TEXT("onu bos")));
+		const double Hip = Hero->GetMesh()->GetSocketLocation("Hips").Z - Hero->GetMesh()->GetComponentLocation().Z; // ayakta 90 cm dolayında, otururken 50
+		Check(TEXT("banktan_kalkar"), Hero->Stance() == EKofteStance::Free && Hip > 76.0 && !A->IsActing() && !bStuck && Hero->GetCapsuleComponent()->GetCollisionEnabled() == ECollisionEnabled::QueryAndPhysics, FString::Printf(TEXT("kalca %.0f cm; oturmadan onceki yere %.0f cm, %s"), Hip, FVector::Dist2D(At, StoodAt), bStuck ? TEXT("bir seyin icinde") : TEXT("onu bos")));
 		// İki komşu öteki banka yürüsün; yağmurda herkes evine kaçar, deneme kuru havada yapılır
 		S.Weather.Rain = 0.0f;
 		S.Weather.State = EWeather::Sunny;
@@ -765,6 +766,202 @@ bool AKofteSmoke::RunMove()
 			const bool bBehind = GetWorld()->LineTraceSingleByChannel(Between, Head, Eye0, ECC_Camera, Q);
 			if (bIn || bBehind) CamBad.Add(FString::Printf(TEXT("%.1f,%.1f yon %d (%s)"), Spots[Spot].X, Spots[Spot].Y, 45 * Turn, bIn ? TEXT("icinde") : TEXT("arkasinda")));
 		}
+		return true;
+	}
+	// Birinci şahıs: göz gövdenin önünde, yakanın ve gövdenin içi görünmez
+	auto EyeCheck = [&](const TCHAR* Name, double Low, double High)
+	{
+		const FTransform Me = Hero->GetActorTransform();
+		const FVector Eye0 = PC->PlayerCameraManager->GetCameraLocation(), E = Me.InverseTransformPosition(Eye0);
+		double Near = 1.0e9;
+		for (const TCHAR* B : {TEXT("Neck"), TEXT("Chest"), TEXT("Spine"), TEXT("LeftShoulder"), TEXT("RightShoulder")}) Near = FMath::Min(Near, FVector::Dist(Eye0, Hero->GetMesh()->GetSocketLocation(B)));
+		const double Ahead = E.X - Me.InverseTransformPosition(Hero->GetMesh()->GetSocketLocation("Neck")).X, Up = E.Z + 82.0;
+		Check(Name, Ahead > 12.0 && Near > 16.0 && Up > Low && Up < High && !Hero->GetMesh()->bOwnerNoSee, FString::Printf(TEXT("goz yerden %.0f cm, boynun %.0f cm onunde, govdeye en yakin %.0f cm"), Up, Ahead, Near));
+	};
+	if (Move == 7)
+	{
+		if (MoveAge == 1) { PC->SetViewTarget(Hero); Put({-6.0f, 3.9f}, 0.0f); Hero->SetFirstPerson(true); return true; }
+		if (MoveAge < 50) { PC->SetControlRotation(FRotator(-74, 20, 0)); return true; }
+		if (MoveAge == 50) { EyeCheck(TEXT("birinci_sahis_asagi"), 128.0, 150.0); Shoot(TEXT("birinci_asagi")); return true; }
+		if (MoveAge < 56) return true;
+		if (MoveAge < 80) { PC->SetControlRotation(FRotator(-34, 20, 0)); return true; }
+		if (MoveAge == 80) { Shoot(TEXT("birinci_orta")); return true; }
+		if (MoveAge < 86) return true;
+		if (MoveAge == 86) { Press(EKeys::W, true); MoveBegan = Now; return true; }
+		PC->SetControlRotation(FRotator(-60, 0, 0));
+		if (Age < 1.6) return true;
+		if (!bPetShot2) { bPetShot2 = true; EyeCheck(TEXT("birinci_sahis_kosu"), 120.0, 155.0); Shoot(TEXT("birinci_yuruyus")); return true; }
+		if (Age < 2.0) return true;
+		Press(EKeys::W, false);
+		Go();
+		return true;
+	}
+	if (Move == 8) // 1. şahısta banka otur, bak, kalk
+	{
+		if (MoveAge < 14) { Put({18.36f, 25.0f}, -90.0f); return true; }
+		if (MoveAge == 14)
+		{
+			const TArray<FKofteTarget>& L = PC->Interaction()->Targets();
+			const int32 I = L.IndexOfByPredicate([](const FKofteTarget& T) { return T.Use == EKofteUse::Sit; });
+			if (I == 0 || I == 1) Tap(I == 0 ? EKeys::E : EKeys::R);
+			MoveBegan = Now;
+			bSatSeen = false;
+			return true;
+		}
+		if (Age < 3.4) return true;
+		if (!bSatSeen)
+		{
+			if (Age < 4.2) { PC->SetControlRotation(FRotator(-52, Hero->GetActorRotation().Yaw, 0)); return true; }
+			bSatSeen = true;
+			EyeCheck(TEXT("birinci_sahis_oturma"), 88.0, 122.0);
+			Shoot(TEXT("birinci_oturma"));
+			MoveBegan = Now - 5.0;
+			return true;
+		}
+		if (Age < 5.4) return true;
+		if (Hero->Stance() == EKofteStance::Seated) { Tap(EKeys::W); MoveBegan = Now - 6.0; return true; }
+		if (Age < 9.5) return true;
+		const double Hip = Hero->GetMesh()->GetSocketLocation("Hips").Z - Hero->GetMesh()->GetComponentLocation().Z;
+		EyeCheck(TEXT("birinci_sahis_kalkma"), 128.0, 150.0);
+		Check(TEXT("kalkinca_ayakta"), Hip > 76.0 && !A->IsActing(), FString::Printf(TEXT("kalktiktan sonra kalca %.0f cm"), Hip));
+		Hero->SetFirstPerson(false);
+		Go();
+		return true;
+	}
+	if (Move == 9) // yağmurda iki komşu şemsiyeyle yürür: sap avuçta, kumaş başın üstünde
+	{
+		S.Weather.State = EWeather::LightRain;
+		S.Weather.HoursLeft = 6.0f;
+		S.Weather.Rain = 0.6f;
+		if (MoveAge == 1)
+		{
+			Put({-16.0f, 3.9f}, 180.0f);
+			Sitters.Reset();
+			for (FResident& R : S.Town.Residents)
+			{
+				if (Sitters.Num() == 2) break;
+				if (R.State != EAgentState::Hidden || R.bGoingToPlayer) continue;
+				if (Sitters.Num() && S.Town.Residents[static_cast<size_t>(Sitters[0])].Type == R.Type) continue;
+				R.Doing = EActivity::Market;
+				R.State = EAgentState::Walking;
+				R.GoalNode = FNavGraph::Get().Nearest({-4.0f, 4.4f});
+				R.ChatCooldown = 120.0f;
+				R.Body.Pos = {-24.0f - 1.6f * Sitters.Num(), 4.4f};
+				R.Body.Speed = 1.2f;
+				R.Body.Go({FVec2(-4.0f, 4.4f)});
+				Sitters.Add(R.Id);
+			}
+			return true;
+		}
+		if (Age < 3.5) return true;
+		int32 Good = 0;
+		FString Seen;
+		const AKoftePerson* First = nullptr;
+		for (const int32 Id : Sitters)
+		{
+			const AKoftePerson* P = Crowd->Find(Id);
+			if (!P) { Seen += TEXT("gorunmuyor; "); continue; }
+			First = First ? First : P;
+			const FTransform U = P->UmbrellaMesh()->GetComponentTransform();
+			const FVector Head = P->BodyMesh()->GetSocketLocation("Head"), Wrist = P->BodyMesh()->GetSocketLocation("RightHand"), Top = U.TransformPosition(FVector(0, 0, 80));
+			const double Grip = FVector::Dist(Wrist, U.GetLocation()), Up = U.GetUnitAxis(EAxis::Z).Z, Over = FVector::Dist2D(Top, Head), Above = Top.Z - Head.Z;
+			const bool bGood = P->UmbrellaMesh()->IsVisible() && Grip < 9.0 && Up > 0.94 && Over < 34.0 && Above > 22.0;
+			Good += bGood ? 1 : 0;
+			Seen += FString::Printf(TEXT("bilekten %.0f cm, diklik %.2f, tepe bastan %.0f cm yukarida ve %.0f cm yanda; "), Grip, Up, Above, Over);
+		}
+		Check(TEXT("semsiye_elde"), Good == 2, Seen);
+		if (First) { const FVector At = First->GetActorLocation() + FVector(0, 0, 35); ShootFrom(At + First->GetActorForwardVector() * 190.0 + First->GetActorRightVector() * 120.0, At, 62.0f, TEXT("semsiye")); }
+		Go();
+		return true;
+	}
+	if (Move == 10) // kuru havada telefona bakan: biri ayakta, biri oturuyor, biri yürüyor
+	{
+		S.Weather.State = EWeather::Sunny;
+		S.Weather.HoursLeft = 6.0f;
+		S.Weather.Rain = 0.0f;
+		const FNavGraph& G = FNavGraph::Get();
+		const int32 Bench = G.Find("bank_2");
+		if (MoveAge == 1)
+		{
+			PC->SetViewTarget(Hero);
+			Put({24.0f, 23.4f}, -45.0f);
+			PhoneSeen = 0;
+			PhoneBad.Reset();
+			for (const int32 Id : Sitters) { S.Town.Residents[static_cast<size_t>(Id)].State = EAgentState::Hidden; }
+			Sitters.Reset();
+			for (FResident& R : S.Town.Residents)
+			{
+				if (Sitters.Num() == 2) break;
+				if (R.State != EAgentState::Hidden || R.bGoingToPlayer || (Sitters.Num() == 1 && R.Id % 4 != 1)) continue;
+				if (Sitters.Num() && S.Town.Residents[static_cast<size_t>(Sitters[0])].Type == R.Type) continue;
+				const bool bSitter = Sitters.Num() == 0;
+				R.Doing = EActivity::Park;
+				R.GoalNode = Bench;
+				R.State = EAgentState::Walking;
+				R.Timer = 400.0f;
+				R.ChatCooldown = 400.0f;
+				R.Body.Speed = 1.2f;
+				R.Body.Pos = G.Node(Bench).At + FVec2(bSitter ? -2.2f : 2.5f, -1.0f);
+				if (bSitter) R.Body.Go({G.Node(Bench).At}); else R.Body.Go({FVec2(22.0f, 23.0f)});
+				Sitters.Add(R.Id);
+			}
+			return true;
+		}
+		if (Sitters.Num() > 1) // yürüyen iki nokta arasında gidip gelir
+		{
+			FResident& R = S.Town.Residents[static_cast<size_t>(Sitters[1])];
+			if (!R.Body.IsMoving() || R.State != EAgentState::Walking) { R.State = EAgentState::Walking; R.Doing = EActivity::Park; R.GoalNode = Bench; R.Body.Speed = 1.2f; R.Body.Go({R.Body.Pos.X < 24.0f ? FVec2(27.5f, 23.0f) : FVec2(21.5f, 23.0f)}); }
+		}
+		for (int32 K = 0; K < Sitters.Num(); ++K)
+		{
+			const AKoftePerson* P = Crowd->Find(Sitters[K]);
+			const EKofteAct Want = K == 0 ? EKofteAct::SitPhone : EKofteAct::Phone;
+			if (!P || (PhoneSeen & (1 << K)) || P->Current != Want || !P->HandMesh()->IsVisible()) { PhoneSince[K] = Now; continue; }
+			if (Now - PhoneSince[K] < 2.2) continue;
+			PhoneSeen |= 1 << K;
+			const FTransform T = P->HandMesh()->GetComponentTransform();
+			const FVector Head = P->BodyMesh()->GetSocketLocation("Head") + FVector(0, 0, 8);
+			const double Face = T.GetUnitAxis(EAxis::Y) | (Head - T.GetLocation()).GetSafeNormal(), Up = T.GetUnitAxis(EAxis::Z).Z, Grip = FVector::Dist(T.GetLocation(), P->BodyMesh()->GetSocketLocation("RightHand"));
+			TrySeen = FString::Printf(TEXT("%s: ekran yuze %.2f, dik %.2f, bilekten %.0f cm"), K == 0 ? TEXT("oturan") : TEXT("yuruyen"), Face, Up, Grip);
+			PhoneBad.Add((Face > 0.6 && Up > 0.15 && Grip < 11.0 ? TEXT("") : TEXT("KOTU ")) + TrySeen);
+			const FVector At = T.GetLocation();
+			ShootFrom(At + P->GetActorForwardVector() * 60.0 + P->GetActorRightVector() * 105.0 + FVector(0, 0, 25), At + FVector(0, 0, 12), 52.0f, K == 0 ? TEXT("telefon_oturan") : TEXT("telefon_yuruyen"));
+			Wait = 4;
+			return true;
+		}
+		if (PhoneSeen != 3 && Age < 75.0) return true;
+		const FString All = FString::Join(PhoneBad, TEXT("; "));
+		Check(TEXT("telefon_elde"), PhoneSeen == 3 && !All.Contains(TEXT("KOTU")), PhoneSeen == 3 ? All : All + FString::Printf(TEXT("; gorulen %d"), PhoneSeen));
+		PC->SetViewTarget(Hero);
+		Go();
+		return true;
+	}
+	if (Move == 11) // komşuların yürüdüğü yollar katı bir şeyin içinden geçmez
+	{
+		const FNavGraph& G = FNavGraph::Get();
+		TArray<FString> In;
+		int32 Tried = 0;
+		FCollisionQueryParams Q;
+		Q.AddIgnoredActor(Hero);
+		for (int32 I = 0; I < G.Num(); ++I) for (const int32 J : G.Next(I))
+		{
+			const FVec2 From = G.Node(I).At, To = G.Node(J).At;
+			if (J < I || FMath::Max(FMath::Abs(From.X), FMath::Abs(To.X)) > 44.0f || From.Y < -14.0f || To.Y < -14.0f || From.Y > 33.0f || To.Y > 33.0f) continue;
+			const int32 N = FMath::Max(1, FMath::CeilToInt((To - From).Len() / 0.3f));
+			for (int32 K = 0; K <= N; ++K)
+			{
+				const FVec2 P = From + (To - From) * (static_cast<float>(K) / N);
+				if (FNeighborhood::InDoorway(P)) continue;
+				++Tried;
+				TArray<FOverlapResult> Hit;
+				if (!GetWorld()->OverlapMultiByObjectType(Hit, KofteUE::ToUE(P, 1.15), FQuat::Identity, FCollisionObjectQueryParams(ECC_WorldStatic), FCollisionShape::MakeCapsule(12.0f, 45.0f), Q)) continue;
+				const UStaticMeshComponent* C = Cast<UStaticMeshComponent>(Hit[0].GetComponent());
+				In.Add(FString::Printf(TEXT("%s-%s %.1f,%.1f %s"), UTF8_TO_TCHAR(G.Node(I).Id), UTF8_TO_TCHAR(G.Node(J).Id), P.X, P.Y, C && C->GetStaticMesh() ? *C->GetStaticMesh()->GetName() : TEXT("?")));
+				break;
+			}
+		}
+		Check(TEXT("yollar_acik"), Tried > 200 && In.Num() == 0, FString::Printf(TEXT("%d nokta; %d kapali yol: "), Tried, In.Num()) + FString::Join(In, TEXT("; ")).Left(900));
+		Go();
 		return true;
 	}
 	if (Age < 7.0) return true;

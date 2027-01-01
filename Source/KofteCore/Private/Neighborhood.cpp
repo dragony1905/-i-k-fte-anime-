@@ -116,6 +116,13 @@ float FNavGraph::Length(const std::vector<int32_t>& P) const
 	return L;
 }
 
+std::vector<int32_t> FNavGraph::Next(int32_t I) const
+{
+	std::vector<int32_t> Out;
+	for (const FLink& L : Links[static_cast<size_t>(I)]) Out.push_back(L.To);
+	return Out;
+}
+
 bool FNavGraph::IsCrossing(int32_t A, int32_t B) const
 {
 	for (const FLink& L : Links[static_cast<size_t>(A)]) if (L.To == B) return L.bCross;

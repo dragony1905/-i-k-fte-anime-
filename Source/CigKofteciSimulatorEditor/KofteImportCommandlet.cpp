@@ -12,8 +12,10 @@
 #include "World/KofteShop.h"
 #include "World/KofteSky.h"
 #include "World/KofteStreet.h"
+#include "Algo/BinarySearch.h"
 #include "Animation/AnimSequence.h"
 #include "Animation/Skeleton.h"
+#include "Async/ParallelFor.h"
 #include "AssetCompilingManager.h"
 #include "AssetImportTask.h"
 #include "AssetRegistry/AssetRegistryModule.h"
@@ -239,6 +241,61 @@ void ThinLeaves(FMeshDescription& D, float Share)
 	D.Compact(Remap);
 }
 
+// Sade modelin aslından ne kadar saptığı (cm): iki yönde de yüzeyden alınan örneklerin ötekine uzaklığı. Yalnız köşe değil alan örneklenir:
+// kapanan pencere boşluğu, kayan duvar ve yok olan parça da ölçülür
+double Apart(const FMeshDescription& From, const FMeshDescription& To)
+{
+	struct FTri { FVector A, B, C, Mid; double R; };
+	auto Read = [](const FMeshDescription& D)
+	{
+		TArray<FTri> Out;
+		const TVertexAttributesConstRef<FVector3f> P = FStaticMeshConstAttributes(D).GetVertexPositions();
+		for (const FTriangleID T : D.Triangles().GetElementIDs())
+		{
+			const TArrayView<const FVertexID> V = D.GetTriangleVertices(T);
+			FTri X{FVector(P[V[0]]), FVector(P[V[1]]), FVector(P[V[2]]), FVector::ZeroVector, 0.0};
+			X.Mid = (X.A + X.B + X.C) / 3.0;
+			X.R = FMath::Sqrt(FMath::Max3(FVector::DistSquared(X.A, X.Mid), FVector::DistSquared(X.B, X.Mid), FVector::DistSquared(X.C, X.Mid)));
+			Out.Add(X);
+		}
+		return Out;
+	};
+	const TArray<FTri> Mine = Read(From), Other = Read(To);
+	if (!Mine.Num() || !Other.Num()) return 0.0;
+	double Area = 0.0;
+	TArray<double> Sum;
+	for (const FTri& T : Mine) { Area += FVector::CrossProduct(T.B - T.A, T.C - T.A).Size(); Sum.Add(Area); }
+	constexpr int32 Samples = 420;
+	TArray<double> Gap;
+	Gap.SetNum(Samples);
+	ParallelFor(Samples, [&](int32 K)
+	{
+		FRandomStream Dice(K * 7919 + 17);
+		const FTri& T = Mine[FMath::Min(Algo::LowerBound(Sum, Area * (K + 0.5) / Samples), Mine.Num() - 1)];
+		double U = Dice.FRand(), V = Dice.FRand();
+		if (U + V > 1.0) { U = 1.0 - U; V = 1.0 - V; }
+		const FVector P = T.A + (T.B - T.A) * U + (T.C - T.A) * V;
+		double Best = 1.0e9;
+		for (const FTri& O : Other) if (FVector::DistSquared(P, O.Mid) < FMath::Square(Best + O.R)) Best = FMath::Min(Best, FVector::Dist(P, FMath::ClosestPointOnTriangleToPoint(P, O.A, O.B, O.C)));
+		Gap[K] = Best;
+	});
+	Gap.Sort();
+	return Gap[Samples * 97 / 100];
+}
+
+// Sapma ekranda bu kadar noktayı geçecekse sade model kullanılmaz: uzaktaki bina ve eşya eğilip bükülmez (1280 x 720, 62 derece: 1065 nokta = 1 birim açı)
+constexpr double PixelsPerUnit = 1065.0, AllowedPixels = 1.6;
+
+double LodError(UStaticMesh* M, int32 Lod)
+{
+	static TMap<FString, double> Known;
+	const FString Key = FString::Printf(TEXT("%s:%d:%d"), *M->GetName(), Lod, M->GetNumSourceModels());
+	if (const double* D = Known.Find(Key)) return *D;
+	const FMeshDescription* A = M->GetMeshDescription(0);
+	const FMeshDescription* B = Lod > 0 ? M->GetMeshDescription(Lod) : nullptr;
+	return Known.Add(Key, A && B ? FMath::Max(Apart(*A, *B), Apart(*B, *A)) : 0.0);
+}
+
 // Uzaktan görünen sade modeller. Bölümler birleşmeden önce üretilir: sadeleştirici malzeme sınırlarını ancak o zaman korur.
 void AddLods(UStaticMesh* Mesh, int32 Triangles)
 {
@@ -278,9 +335,12 @@ void AddLods(UStaticMesh* Mesh, int32 Triangles)
 		if (Out.Triangles().Num() == 0) break;
 		FStaticMeshSourceModel& Model = Mesh->AddSourceModel();
 		Model.BuildSettings = Mesh->GetSourceModel(0).BuildSettings;
-		Model.ScreenSize.Default = Screen[I];
 		Mesh->CreateMeshDescription(I + 1, MoveTemp(Out));
 		Mesh->CommitMeshDescription(I + 1);
+		// Geçiş uzaklığını modelin kendi sapması belirler; 3,07 için bkz. Chunk
+		const double Far = LodError(Mesh, I + 1) * PixelsPerUnit / AllowedPixels;
+		const float Least = Far > 1.0 ? static_cast<float>(3.07 * Mesh->GetBounds().SphereRadius / Far) : 1.0f;
+		Mesh->GetSourceModel(I + 1).ScreenSize.Default = FMath::Min3(Screen[I], Least, Mesh->GetSourceModel(I).ScreenSize.Default * 0.9f);
 	}
 }
 
@@ -414,6 +474,7 @@ void AddCollision(UBodySetup* To, const UBodySetup* From, const FTransform& T)
 // Bir bölgedeki eşyaları tek modelde toplar. Bölgenin uzaklık basamaklarında her eşya, o uzaklıkta kendi başına kullanacağı sade modelle katılır;
 // o uzaklıkta zaten çizilmeyecek kadar küçük olanlar (kaşık, saksı) katılmaz.
 const TCHAR* const NoShadow = TEXT("_golgesiz");
+int32 Sharper = 0; // sapması görüneceği için sadeleşmeyen eşya sayısı
 
 void Chunk(const KofteBatch::FChunk& C, const FKofteLayout& L, FKofteMaterials& Mats, int64& Triangles, int32& Made)
 {
@@ -458,7 +519,7 @@ void Chunk(const KofteBatch::FChunk& C, const FKofteLayout& L, FKofteMaterials& 
 				Use = FMath::Max(Use, FMath::Min(bLandmark ? Lod / 2 : Lod, M->GetNumSourceModels() - 1));
 				if (bLandmark) Use = FMath::Min(Use, 1);
 				if (bSigned) Use = 0;
-				while (Use > 0 && !M->GetMeshDescription(Use)) --Use;
+				while (Use > 0 && (!M->GetMeshDescription(Use) || LodError(M, Use) * T.GetScale3D().X > Far * AllowedPixels / PixelsPerUnit)) { --Use; ++Sharper; }
 				FMeshDescription D = *M->GetMeshDescription(Use);
 				TArray<FPolygonGroupID> Drop;
 				int32 Kept = 0;
@@ -560,7 +621,7 @@ void Chunks(FKofteMaterials& Mats)
 		if (!L.Load(Name, Name.StartsWith(TEXT("shop")) ? AKofteShop::Origin : Kofte::FVec3(0, 0, 0))) { Fail(TEXT("Yerleşim okunamadı: ") + Name); return; }
 		for (const KofteBatch::FChunk& C : KofteBatch::Plan(L, KofteBatch::Prefix(Name))) { Items += C.Items.Num(); Chunk(C, L, Mats, Triangles, Made); }
 	}
-	UE_LOG(LogKofteImport, Display, TEXT("Bölge parçaları: %d eşya -> %d model, %lld üçgen"), Items, Made, Triangles);
+	UE_LOG(LogKofteImport, Display, TEXT("Bölge parçaları: %d eşya -> %d model, %lld üçgen; sapması görüneceği için %d kez daha ayrıntılı sürüm seçildi"), Items, Made, Triangles, Sharper);
 }
 
 // ------------------------------------------------------------------ pakete girecekler (tree shaking)

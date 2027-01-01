@@ -10,7 +10,7 @@ class USkeletalMeshComponent;
 class UStaticMeshComponent;
 
 UENUM()
-enum class EKofteAct : uint8 { Stand, LookMenu, Talk, Listen, Sit, Eat, Phone, Impatient, Carry, Cook, Register, Sweep };
+enum class EKofteAct : uint8 { Stand, LookMenu, Talk, Listen, Sit, Eat, SitPhone, Phone, Impatient, Carry, Cook, Register, Sweep };
 
 // Kalabalık yöneticisinin her kare kişiye verdiği durum
 struct FKofteActing
@@ -48,6 +48,9 @@ public:
 	FVector HeadLocation() const;
 	const USkeletalMeshComponent* BodyMesh() const { return Body; }
 	float HeightCm = 165.0f;
+	static bool IsSeat(EKofteAct A) { return A == EKofteAct::Sit || A == EKofteAct::Eat || A == EKofteAct::SitPhone; }
+	const UStaticMeshComponent* HandMesh() const { return Hand; }
+	const UStaticMeshComponent* UmbrellaMesh() const { return Umbrella; }
 	uint32 LastUsedFrame = 0;
 
 private:
