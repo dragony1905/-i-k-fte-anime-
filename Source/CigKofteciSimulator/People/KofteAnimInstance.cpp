@@ -322,6 +322,8 @@ void UKofteAnimInstance::NativeUpdateAnimation(float Dt)
 		const float Step = SmoothSpeed > 0.4f && !bAir ? FMath::Min(SmoothSpeed, 6.6f) : 0.0f;
 		FVector2f Pull(FMath::Clamp(-TurnRate * 0.055f + static_cast<float>(Vel.X) * 0.03f + static_cast<float>(Acc.X) * 0.006f + Step * 0.9f * FMath::Sin(UE_TWO_PI * Phase), -30.0f, 30.0f),
 			FMath::Clamp(-static_cast<float>(Vel.Y) * 0.036f - static_cast<float>(Acc.Y) * 0.008f - static_cast<float>(Vel.Z) * 0.05f + Step * 0.8f * FMath::Sin(2.0f * UE_TWO_PI * Phase), -34.0f, 26.0f));
+		// Gövde öne yatınca (yüzme) saç tepede dik durmaz: dünyanın aşağısına doğru sarkar. Ayakta bu pay sıfırdır
+		Pull.Y += 30.0f * static_cast<float>(Frame.InverseTransformVectorNoScale(FVector::DownVector).Y);
 		for (int32 I = 0; I < FKofteAnimProxy::HairBones; ++I)
 		{
 			const float Stiff = 120.0f - 16.0f * I, Drag = 11.0f - 1.3f * I; // uca doğru gevşer: durunca birkaç kez salınıp söner
