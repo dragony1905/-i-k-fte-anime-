@@ -84,6 +84,9 @@ struct FResident
 	float Timer = 0.0f;       // sn (gerçek)
 	float ChatCooldown = 0.0f;
 	int32_t Partner = -1;
+	int32_t Scene = -1;       // komşusuyla konuştuğu konu (Dialogue.cpp) ve ne kadardır konuştuğu; kaydedilmez
+	float SceneAge = 0.0f;
+	bool bSecond = false;
 	FVec2 TalkTo;             // Partner yokken (oyuncuyla sohbet) dönülen yer; kaydedilmez
 	bool bGoingToPlayer = false;
 	bool bWaiting = false;    // kaldırımda yeşil bekliyor (yürüme canlandırması durmalı); kaydedilmez
@@ -182,5 +185,6 @@ private:
 	void UpdateChats(float Dt, FRng& Rng);
 	void UpdateTrain(float Dt, const FGameClock& Clock, bool& bOutArriving);
 	float ChatTick = 0.0f;
+	int32_t Scenes = 0;        // açılan sohbet sayısı; kaydedilmez
 };
 } // namespace Kofte

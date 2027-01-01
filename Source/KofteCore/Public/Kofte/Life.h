@@ -71,6 +71,7 @@ struct FTalkReply
 {
 	bool bOk = false;
 	std::string Line;      // komşunun sözü
+	std::string Said;      // oyuncunun sözü
 	EMood Mood = EMood::Neutral;
 	float Love = 0.0f;     // dostluktaki değişim
 	bool bEnds = false;    // konuşma bitti (gitmesi gerekiyor)
@@ -84,7 +85,17 @@ struct FBondState
 	bool bGreeted = false, bGift = false, bInvited = false;
 	int32_t HelpDay = -10; // en son ne zaman sana yardım etti
 	int32_t Topic = 0;     // sorulan son soru
-	template <class Ar> void Serialize(Ar& A) { A & Love & Day & Chats & bGreeted & bGift & bInvited & HelpDay & Topic; }
+	// Komşunun oyuncudan aklında kalanlar (kayıt sürümü 6)
+	std::vector<int32_t> Heard; // oyuncuya son söyledikleri: yinelemez
+	int32_t Gift = -1, GiftDay = 0;     // son hediye
+	int32_t Favors = 0, FavorDay = 0;   // yerine getirilen ricalar
+	int32_t Met = 0, Before = 0;        // ilk ve bugünden önceki son konuşma günü
+	int32_t Last = 0;                   // en son konuşulan gün
+	template <class Ar> void Serialize(Ar& A)
+	{
+		A & Love & Day & Chats & bGreeted & bGift & bInvited & HelpDay & Topic;
+		if (A.GetVersion() >= 6) A & Heard & Gift & GiftDay & Favors & FavorDay & Met & Before & Last;
+	}
 };
 
 enum class EFavor : uint8_t { BringFood, BringGood, CarryWord, PetCat, Count };
@@ -122,11 +133,14 @@ struct FLife
 	int32_t FlowersUntil = 0;                  // vitrindeki çiçekler bu güne dek taze
 	int32_t GroomedUntil = 0, HealthyUntil = 0, TunesUntil = 0; // tıraş, muayene ve dükkândaki plak bu güne dek geçerli
 	bool bBarFound = false;                    // gizli barın kapısı bulundu
+	std::vector<int32_t> Around;               // mahallede son söylenenler: ayrı kişiler de aynı cümleyi art arda kurmaz. Kaydedilmez
+	uint32_t Said = 0;                         // söylenen söz sayısı (kayıt sürümü 6)
 	template <class Ar> void Serialize(Ar& A) 
 	{
 		A & Bonds & Favors;
 		A.Grown(Bag, 22, 4).Grown(Bought, 6, 4).Grown(SoldToday, 6, 4) & FavorsDone & Met & FedUntil & FlowersUntil;
 		if (A.GetVersion() >= 4) A & GroomedUntil & HealthyUntil & TunesUntil & bBarFound;
+		if (A.GetVersion() >= 6) A & Said;
 	}
 };
 } // namespace Kofte

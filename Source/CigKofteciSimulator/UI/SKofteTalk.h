@@ -4,9 +4,11 @@
 #include "Widgets/SCompoundWidget.h"
 
 class AKofteController;
+struct FKofteSaid;
 class SBox;
+class SScrollBox;
 
-// Komşuyla konuşma: adı, dostluk basamağı, söylediği söz ve o an söylenebilecekler (Kofte::FGameSim::TalkOptions)
+// Komşuyla konuşma: adı, dostluk basamağı, iki tarafın balonları (önceki konuşmalarla birlikte) ve o an söylenebilecekler (Kofte::FGameSim::TalkOptions)
 class SKofteTalk : public SCompoundWidget
 {
 public:
@@ -19,7 +21,10 @@ public:
 
 private:
 	void Rebuild();
+	TSharedRef<SWidget> Bubble(const FKofteSaid& S, bool bOld) const;
 	TWeakObjectPtr<AKofteController> PC;
 	TSharedPtr<SBox> Choices;
+	TSharedPtr<SScrollBox> Lines;
+	float Follow = 0.0f; // yeni balon gelirken sona kayar
 	int32 Seen = -1;
 };

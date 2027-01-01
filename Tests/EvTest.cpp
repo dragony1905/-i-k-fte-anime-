@@ -321,15 +321,21 @@ TEST(ev, kayit_gidis_donus)
 	CHECK(H.Home.bOwned && H.Home.Items.size() == 4 && H.Home.Wardrobe[Idx(EGood::Lokum)] == 1 && H.IsRested() && H.RestBoost() == G.RestBoost());
 }
 
-TEST(ev, surum_4_kaydi_acilir)
+TEST(ev, eski_surum_kayitlari_acilir)
 {
-	// Sürüm 5 yalnızca sona ev bölümünü ekledi: onu atıp 4 diye imzalanan kayıt, sürüm 4 kaydının aynısıdır
-	FGameSim G(17);
-	FAutoPlayer P;
-	P.PlayDays(G, 3);
-	const std::vector<uint8_t> Old = EvDegistir(G.Save(), EvBaytlar(FHome()).size(), {}, 4);
-	FGameSim H = EvliSim();
+	// Tests/Veri/kayit_v5.bin: komşu anılarından önceki oyunla üç gün oynanıp yazılmış gerçek kayıt
+	std::vector<uint8_t> Five;
+	if (FILE* F = std::fopen(KOFTE_VERI "/kayit_v5.bin", "rb")) { int C; while ((C = std::fgetc(F)) != EOF) Five.push_back(static_cast<uint8_t>(C)); std::fclose(F); }
+	CHECK(Five.size() > 1000);
+	FGameSim G(3);
 	std::string Err;
+	CHECK_MSG(FGameSim::Load(Five, G, &Err), "%s", Err.c_str());
+	CHECK(G.Clock.Day == 4 && G.Love(5) > 3.0f && G.Life.Bonds[5].Gift == -1 && G.Life.Bonds[5].Heard.empty());
+	FGameSim Again(8);
+	CHECK(FGameSim::Load(G.Save(), Again) && Again.StateHash() == G.StateHash()); // yeni sürümle yeniden yazılır
+	// Sürüm 5 yalnızca sona ev bölümünü ekledi: onu atıp 4 diye imzalanan kayıt, sürüm 4 kaydının aynısıdır
+	const std::vector<uint8_t> Old = EvDegistir(Five, EvBaytlar(FHome()).size(), {}, 4);
+	FGameSim H = EvliSim();
 	CHECK_MSG(FGameSim::Load(Old, H, &Err), "%s", Err.c_str());
 	CHECK(!H.Home.bOwned && H.Home.Items.empty() && H.Home.WardrobeCount() == 0);
 	CHECK(H.Cash == G.Cash && H.Clock.Day == G.Clock.Day && H.StateHash() == G.StateHash());

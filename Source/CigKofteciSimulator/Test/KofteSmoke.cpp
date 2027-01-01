@@ -634,7 +634,7 @@ bool AKofteSmoke::RunMove()
 	AKofteDirector* Director = FindOne<AKofteDirector>(GetWorld());
 	UKofteAnimInstance* A = Hero ? Hero->Anim() : nullptr;
 	FGameSim& S = UKofteGameSubsystem::Get(this)->Sim();
-	if (Move > 11 || !A || !Crowd || !Director) return false;
+	if (Move > 13 || !A || !Crowd || !Director) return false;
 	const double Now = GetWorld()->GetTimeSeconds();
 	const double Pace = Hero->GetVelocity().Size2D();
 	auto Go = [&]() { ++Move; MoveAge = 0; };
@@ -644,7 +644,8 @@ bool AKofteSmoke::RunMove()
 	if (Move == 0) // yolun ortasında hızlanma
 	{
 		if (MoveAge == 1) { Put({-30.0f, 0.0f}, 0.0f); TopPace = 0.0; return true; }
-		if (MoveAge == 4) { Press(EKeys::LeftShift, true); Press(EKeys::W, true); }
+		if (MoveAge == 4) { Hero->SetEnergy(1.0f); Press(EKeys::LeftShift, true); Press(EKeys::W, true); }
+		if (MoveAge == 6) Press(EKeys::LeftShift, false); // bir kez basılır, basılı tutulmaz: depar sürmeli
 		TopPace = FMath::Max(TopPace, Pace);
 		if (Pace > 660.0 || Age > 6.0)
 		{
@@ -661,6 +662,10 @@ bool AKofteSmoke::RunMove()
 		if (Age < 0.5) return true;
 		Check(TEXT("depar_hizi"), TopPace > 645.0 && TopPace < 755.0, FString::Printf(TEXT("%.0f cm/sn"), TopPace));
 		Press(EKeys::LeftShift, false);
+		LegLeast = Hero->GetEnergy().Now;
+		TrySeen = Hero->WantsSprint() ? TEXT("acik") : TEXT("kapali");
+		Hero->GetController<AKofteController>()->OnRun(); // ikinci basış kapatır
+		Check(TEXT("depar_ac_kapa"), TrySeen == TEXT("acik") && !Hero->WantsSprint() && LegLeast < 0.99, FString::Printf(TEXT("tus birakildiktan sonra %s, ikinci basista %s, enerji yuzde %.0f"), *TrySeen, Hero->WantsSprint() ? TEXT("acik") : TEXT("kapali"), LegLeast * 100.0));
 		Hero->Gesture("Talk1");
 		LegLeast = 1.0;
 		Go();
@@ -961,6 +966,71 @@ bool AKofteSmoke::RunMove()
 			}
 		}
 		Check(TEXT("yollar_acik"), Tried > 200 && In.Num() == 0, FString::Printf(TEXT("%d nokta; %d kapali yol: "), Tried, In.Num()) + FString::Join(In, TEXT("; ")).Left(900));
+		Go();
+		return true;
+	}
+	if (Move == 12) // enerji biter: depar kapanır, karakter durunca soluklanır, dinlenince enerji dolar
+	{
+		if (MoveAge == 1) { for (const int32 Id : Sitters) S.Town.Residents[static_cast<size_t>(Id)].State = EAgentState::Hidden; PC->SetViewTarget(Hero); Put({-30.0f, 0.0f}, 0.0f); Hero->SetEnergy(0.10f); TopPace = -1.0; return true; }
+		if (MoveAge == 4) { Press(EKeys::W, true); Tap(EKeys::LeftShift); }
+		if (TopPace < 0.0)
+		{
+			if (!Hero->GetEnergy().bSpent && Age < 12.0) return true;
+			TrySeen = FString::Printf(TEXT("%.1f sn sonra %s, depar %s"), Age, Hero->GetEnergy().bSpent ? TEXT("tukendi") : TEXT("TUKENMEDI"), Hero->WantsSprint() ? TEXT("ACIK") : TEXT("kapandi"));
+			Press(EKeys::W, false);
+			TopPace = Now;
+			return true;
+		}
+		if (Now - TopPace < 1.5) return true;
+		const bool bPants = A->Action() == FName("Tired") && A->IsActing();
+		if (MoveAge < 100000 && LegLeast >= 0.0)
+		{
+			LegLeast = -1.0;
+			TrySeen += bPants ? TEXT(", soluklaniyor") : TEXT(", SOLUKLANMIYOR (") + A->Action().ToString() + TEXT(")");
+			const FVector At = Hero->GetActorLocation();
+			ShootFrom(At + Hero->GetActorForwardVector() * 210.0 + Hero->GetActorRightVector() * 150.0 + FVector(0, 0, 20), At - FVector(0, 0, 8), 46.0f, TEXT("yorgun"));
+			return true;
+		}
+		if (Now - TopPace < 7.0) return true;
+		Check(TEXT("enerji"), Hero->GetEnergy().CanSprint() && Hero->GetEnergy().Now > 0.3f && !A->IsActing() && !TrySeen.Contains(TEXT("TUKENMEDI")) && !TrySeen.Contains(TEXT("ACIK")) && !TrySeen.Contains(TEXT("SOLUKLANMIYOR")), TrySeen + FString::Printf(TEXT("; dinlenince yuzde %.0f"), Hero->GetEnergy().Now * 100.0f));
+		PC->SetViewTarget(Hero);
+		Go();
+		return true;
+	}
+	if (Move == 13) // iki komşu kaldırımda konuşur, sözleri başlarının üstünde okunur
+	{
+		if (MoveAge == 1)
+		{
+			Put({24.0f, 23.4f}, -18.0f);
+			Sitters.Reset();
+			for (FResident& R : S.Town.Residents)
+			{
+				if (Sitters.Num() == 2) break;
+				if (R.State != EAgentState::Hidden || R.bGoingToPlayer || (Sitters.Num() && S.Town.Residents[static_cast<size_t>(Sitters[0])].Type == R.Type)) continue;
+				R.Body.Stop();
+				R.Body.Pos = FVec2(Sitters.Num() ? 27.2f : 26.2f, Sitters.Num() ? 24.0f : 24.4f);
+				Sitters.Add(R.Id);
+			}
+			if (Sitters.Num() < 2) { Check(TEXT("komsu_sohbeti"), false, TEXT("iki komsu bulunamadi")); Go(); return true; }
+			for (int32 K = 0; K < 2; ++K)
+			{
+				FResident& R = S.Town.Residents[static_cast<size_t>(Sitters[K])];
+				R.State = EAgentState::Chatting;
+				R.Partner = Sitters[1 - K];
+				R.Scene = 3;
+				R.SceneAge = 0.0f;
+				R.bSecond = K == 1;
+				R.Timer = 60.0f;
+			}
+			return true;
+		}
+		const std::string Now0 = S.Overheard(S.Town.Residents[static_cast<size_t>(Sitters[0])]), Now1 = S.Overheard(S.Town.Residents[static_cast<size_t>(Sitters[1])]);
+		if (Age < 1.6 || (Now0.empty() && Now1.empty() && Age < 20.0)) return true;
+		const bool bSeen = Crowd->Find(Sitters[0]) && Crowd->Find(Sitters[1]);
+		Check(TEXT("komsu_sohbeti"), bSeen && (Now0.empty() != Now1.empty()), (bSeen ? TEXT("") : TEXT("GORUNMUYORLAR; ")) + KofteUE::Str(Now0) + TEXT(" | ") + KofteUE::Str(Now1));
+		Shoot(TEXT("komsu_sohbeti"));
+		Wait = 6;
+		for (const int32 Id : Sitters) { FResident& R = S.Town.Residents[static_cast<size_t>(Id)]; R.Timer = 0.4f; }
 		Go();
 		return true;
 	}
@@ -1980,6 +2050,10 @@ bool AKofteSmoke::RunLife()
 		const int32 Left = S.Life.Bag[Idx(EGood::Daisy)] + S.Life.Bag[Idx(EGood::Chocolate)];
 		LifeSeen += FString::Printf(TEXT("sonunda %.1f (%s), %d rica, cantada %d hediye kaldi"), Love, *KofteUE::Str(BondTr(S.Bond(LifeId))), static_cast<int32>(S.Life.Favors.size()), Left);
 		Check(TEXT("sohbet_dostluk"), Love >= 10.0f && Left == 1 && S.Life.Favors.size() == 1, LifeSeen);
+		int32 Mine = 0, Theirs = 0;
+		for (int32 K = PC->Chat().Old; K < PC->ChatLog().Num(); ++K) { const FKofteSaid& W = PC->ChatLog()[K]; if (W.bMine) ++Mine; else if (!W.bNote) ++Theirs; }
+		Check(TEXT("sohbet_balonlari"), Mine >= 5 && Theirs >= 5, FString::Printf(TEXT("oyuncunun %d, komsunun %d balonu"), Mine, Theirs));
+		Shoot(TEXT("sohbet_gecmisi"));
 		Check(TEXT("sohbette_saat_durur"), FMath::Abs(S.Clock.Minute - HeldMinute) < 0.6, FString::Printf(TEXT("%.2f dakika"), S.Clock.Minute - HeldMinute));
 		Pick(ETalk::Bye);
 		Go(2);

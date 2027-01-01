@@ -82,7 +82,7 @@ std::string LowerName(const char* N)
 	if (!T.empty() && T[0] >= 'A' && T[0] <= 'Z') T[0] = static_cast<char>(T[0] - 'A' + 'a');
 	return T;
 }
-template <size_t N> const char* PickLine(FRng& Rng, const char* const (&Lines)[N]) { return Lines[static_cast<size_t>(Rng.Int(0, static_cast<int32_t>(N) - 1))]; }
+
 
 bool IsProduct(const FPreparedItem& Item, EProduct P)
 {
@@ -187,13 +187,30 @@ std::vector<ETalk> FGameSim::TalkOptions(int32_t Id) const
 // ================================================================= sohbet
 FTalkReply FGameSim::Talk(int32_t Id, ETalk What, EGood Gift)
 {
+	if (Id < 0 || Id >= static_cast<int32_t>(Town.Residents.size())) return {};
+	FBondState& B = BondOf(Id);
+	if (B.Last != Clock.Day) { B.Before = B.Last; B.Last = Clock.Day; if (B.Met == 0) B.Met = Clock.Day; }
+	const std::string Said = PlayerLine(What, Bond(Id), Life.Said + static_cast<uint32_t>(Id), What == ETalk::Gift && Gift != EGood::Count ? Info(Gift).NameTr : nullptr);
+	FTalkReply Out = Reply(Id, What, Gift);
+	Out.Said = Said;
+	return Out;
+}
+
+std::string FGameSim::Overheard(const FResident& R) const
+{
+	constexpr float Beat = 3.4f;
+	if (R.State != EAgentState::Chatting || R.Partner < 0 || R.Scene < 0 || R.SceneAge < 0.5f) return {};
+	const int32_t N = static_cast<int32_t>((R.SceneAge - 0.5f) / Beat);
+	const FResident& O = Town.Residents[static_cast<size_t>(R.Partner)];
+	return R.bSecond ? SideTalk(O, R, R.Scene, true, Weather.IsRaining(), N) : SideTalk(R, O, R.Scene, false, Weather.IsRaining(), N);
+}
+
+FTalkReply FGameSim::Reply(int32_t Id, ETalk What, EGood Gift)
+{
 	FTalkReply Out;
-	if (Id < 0 || Id >= static_cast<int32_t>(Town.Residents.size())) return Out;
 	FResident& R = Town.Residents[static_cast<size_t>(Id)];
 	FBondState& B = BondOf(Id);
 	const EBond Level = Bond(Id);
-	const float H = Clock.Hour();
-	const std::string First = R.Name.substr(0, R.Name.find(' '));
 	Out.bOk = true;
 	Out.Mood = EMood::Smile;
 	switch (What)
@@ -202,10 +219,7 @@ FTalkReply FGameSim::Talk(int32_t Id, ETalk What, EGood Gift)
 	{
 		if (B.bGreeted) { Out.Line = "Bir daha merhaba! Bugün iki kez rastlaştık."; break; }
 		B.bGreeted = true;
-		if (Weather.IsRaining()) Out.Line = Level == EBond::Stranger ? "Merhaba. Bu yağmurda dışarıda kalmayın." : "Merhaba! Şemsiyen yok mu, ıslanacaksın.";
-		else if (H < 10.5f) Out.Line = Level == EBond::Stranger ? "Günaydın. Yeni dükkânın sahibi sizsiniz, değil mi?" : "Günaydın! Dükkândan yine güzel kokular geliyor.";
-		else if (H < 17.0f) Out.Line = Level == EBond::Stranger ? "İyi günler. Mahalleye hoş geldiniz." : Level == EBond::Close ? "Ooo, tam da seni düşünüyordum!" : "Merhaba! İşler nasıl gidiyor?";
-		else Out.Line = Level == EBond::Stranger ? "İyi akşamlar." : "İyi akşamlar! Bugün de çok çalıştın.";
+		Out.Line = PickSaying(R, B, ESay::Greet);
 		AddLove(Id, 2.0f + 2.0f * R.P.Chatty, Out);
 		break;
 	}
@@ -226,29 +240,13 @@ FTalkReply FGameSim::Talk(int32_t Id, ETalk What, EGood Gift)
 			Out.bEnds = true;
 			break;
 		}
-		static const char* const Wet[] = {"Yağmurlu günde sıcak çay gibisi yok. Sen de yapıyormuşsun.", "Çamaşırlar yine dışarıda kaldı. Hava durumuna güvenilmiyor."};
-		static const char* const Office[] = {"Bugün üç toplantı vardı, üçü de bir e-postayla biterdi.", "Öğle arası kırk beş dakika. Hızlı servis hayat kurtarıyor.", "Trende ayakta uyumayı öğrendim, gurur mu duysam bilemedim."};
-		static const char* const School[] = {"Matematik sınavı var. Acı yiyince beyin daha hızlı çalışır mı?", "Kulüp sonrası hep acıkıyoruz. Beş kişi gelsek masa olur mu?", "Çiğ köfteyi okulda anlattım, çiğ et sandılar. Bulgurlu olduğunu ben söyledim!"};
-		static const char* const Elder[] = {"Bu sokakta elli yıldır otururum. Senin dükkânın yeri eskiden tofucuydu.", "Tapınağa her sabah uğrarım. Dizler izin verdikçe.", "Parktaki kiraz ağacını eşimle biz dikmiştik."};
-		static const char* const Turk[] = {"Vallahi memleket kokusu aldım, sokağı şaşırdım.", "Burada isot bulunca ağlayacaktım. Eline sağlık.", "Annem telefonda sordu, orada ne yiyorsun diye. Artık içi rahat."};
-		static const char* const Music[] = {"Gece bir ezgi geldi aklıma, içinde darbuka var. Senin dükkân yüzünden.", "Parkta çalınca kediler geliyor. En sadık dinleyicilerim."};
-		static const char* const Mum[] = {"Çocuk sebze yemiyor ama dürümün içinde olunca fark etmiyor.", "Salıncak sırası bitmek bilmiyor. Bir nefes alayım dedim."};
-		static const char* const Sport[] = {"Sabah iki tur koştum. Kedi Aralığı'nda rekor kırdım.", "Protein hesabı yapıyorum. Bulgurda da varmış, öğrendim."};
-		static const char* const Friendly[] = {"Seninle konuşmak iyi geliyor, biliyor musun?", "Mahalle sen geldiğinden beri daha canlı.", "Bir gün tarifini öğretir misin? Söz, kimseye söylemem."};
-		if (Idx(Level) >= Idx(EBond::Friend) && Rng.Chance(0.4f)) Out.Line = PickLine(Rng, Friendly);
-		else if (Weather.IsRaining() && Rng.Chance(0.4f)) Out.Line = PickLine(Rng, Wet);
-		else switch (R.Type)
+		Out.Line = PickSaying(R, B, ESay::Chat);
+		if (R.Visits > 0 && R.Affinity < 38.0f && B.Chats == 0) { Out.Mood = EMood::Neutral; R.Affinity += 3.0f; }
+		else
 		{
-		case EArchetype::OfficeMan: case EArchetype::OfficeWoman: Out.Line = PickLine(Rng, Office); break;
-		case EArchetype::StudentGirl: case EArchetype::StudentBoy: Out.Line = PickLine(Rng, School); break;
-		case EArchetype::Grandma: case EArchetype::Grandpa: Out.Line = PickLine(Rng, Elder); break;
-		case EArchetype::TouristTR: Out.Line = PickLine(Rng, Turk); break;
-		case EArchetype::Musician: Out.Line = PickLine(Rng, Music); break;
-		case EArchetype::Athlete: Out.Line = PickLine(Rng, Sport); break;
-		default: Out.Line = PickLine(Rng, Mum); break;
+			const EDayMood M = MoodOf(R, Clock.Day);
+			Out.Mood = M == EDayMood::Cheerful ? EMood::Happy : M == EDayMood::Grumpy || M == EDayMood::Tired ? EMood::Neutral : R.P.Chatty > 0.6f ? EMood::Happy : EMood::Smile;
 		}
-		if (R.Visits > 0 && R.Affinity < 38.0f && B.Chats == 0) { Out.Line = "Geçen sefer pek memnun kalmamıştım. Ama böyle sorman hoşuma gitti."; Out.Mood = EMood::Neutral; R.Affinity += 3.0f; }
-		else Out.Mood = R.P.Chatty > 0.6f ? EMood::Happy : EMood::Smile;
 		constexpr float Worth[3] = {1.0f, 0.6f, 0.3f}; // aynı gün konuştukça etkisi azalır
 		AddLove(Id, (2.0f + 3.0f * R.P.Chatty) * Worth[Clamp(B.Chats, 0, 2)], Out);
 		++B.Chats;
@@ -257,7 +255,7 @@ FTalkReply FGameSim::Talk(int32_t Id, ETalk What, EGood Gift)
 	case ETalk::Ask:
 	{
 		// Her soru gerçek bir bilgi verir: damak tadı, işi, arkadaşı, dükkân hakkındaki düşüncesi
-		const int32_t Topic = B.Topic++ % 4;
+		const int32_t Topic = B.Topic++ % 5;
 		if (Topic == 0)
 		{
 			int32_t Most = -1, Never = -1;
@@ -286,9 +284,10 @@ FTalkReply FGameSim::Talk(int32_t Id, ETalk What, EGood Gift)
 			Out.Line = O.Name + " iyi arkadaşımdır. " + (O.Awareness > 0.5f ? "Senin dükkânı o da biliyor." : "Senin dükkânı daha duymamış, ona söylerim.");
 			Town.Residents[static_cast<size_t>(O.Id)].Awareness = Clamp01(O.Awareness + 0.10f);
 		}
+		else if (Topic == 3) Out.Line = std::string("Boş vakit buldum mu ") + HobbyTr(HobbyOf(R)) + (R.P.Chatty > 0.55f ? " seviyorum. Başlarsam susmam, baştan söyleyeyim!" : " seviyorum. Kafam dinleniyor.");
 		else if (R.Visits == 0) Out.Line = "Dükkânına daha gelmedim ama merak ediyorum.";
 		else Out.Line = R.Affinity > 72.0f ? "Senin dürümün mahallenin en iyisi, açık söyleyeyim." : R.Affinity > 45.0f ? "Fena değil. Biraz daha özen, tamamdır." : "Dürüst olayım: geçen seferki beni üzdü.";
-		if (B.Topic <= 4) AddLove(Id, 1.5f, Out); // dört konunun her biri bir kez yakınlaştırır
+		if (B.Topic <= 5) AddLove(Id, 1.5f, Out); // beş konunun her biri bir kez yakınlaştırır
 		break;
 	}
 	case ETalk::Invite:
@@ -312,6 +311,8 @@ FTalkReply FGameSim::Talk(int32_t Id, ETalk What, EGood Gift)
 		if (B.bGift || Gift == EGood::Count || Life.Bag[Idx(Gift)] <= 0 || Info(Gift).Kind != EGoodKind::Gift) { Out.bOk = false; break; }
 		--Life.Bag[Idx(Gift)];
 		B.bGift = true;
+		B.Gift = static_cast<int32_t>(Idx(Gift));
+		B.GiftDay = Clock.Day;
 		const float Worth = GiftWorth(R.Type, Gift);
 		Out.Line = Worth > 0.85f ? "Bunu bana mı aldın? Tam istediğim şey, çok teşekkür ederim!" : Worth > 0.5f ? "Ne incesin! Çok teşekkür ederim." : Worth > 0.25f ? "Aa, teşekkürler. Bir işe yarar mutlaka." : "Şey... teşekkür ederim. Sanırım.";
 		Out.Mood = Worth > 0.5f ? EMood::Happy : Worth > 0.25f ? EMood::Smile : EMood::Shy;
@@ -355,6 +356,8 @@ FTalkReply FGameSim::Talk(int32_t Id, ETalk What, EGood Gift)
 			if (F.Kind == EFavor::BringGood) { --Life.Bag[static_cast<size_t>(F.What)]; Pay = static_cast<FYen>(std::llround(1.5 * static_cast<double>(Info(static_cast<EGood>(F.What)).Price))) + 100; }
 			Life.Favors.erase(Life.Favors.begin() + static_cast<std::ptrdiff_t>(N));
 			++Life.FavorsDone;
+			++B.Favors;
+			B.FavorDay = Clock.Day;
 			Book(ELedger::Tips, Pay);
 			AddXp(25);
 			Out.Line = F.Kind == EFavor::PetCat ? "Kedi iyi mi? Oh, içim rahatladı. Sağ ol!" : F.Kind == EFavor::CarryWord ? "İletmişsin, eline ayağına sağlık." : "Tam zamanında! Şunu da al, emeğinin karşılığı.";
@@ -382,7 +385,7 @@ FTalkReply FGameSim::Talk(int32_t Id, ETalk What, EGood Gift)
 		break;
 	}
 	default:
-		Out.Line = Level == EBond::Close ? "Kendine iyi bak, yine konuşalım!" : Level == EBond::Stranger ? "İyi günler." : "Görüşürüz!";
+		Out.Line = PickSaying(R, B, ESay::Bye);
 		Out.bEnds = true;
 		break;
 	}

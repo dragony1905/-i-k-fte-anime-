@@ -70,8 +70,7 @@ void AKofteController::SetupInputComponent()
 	In->BindAction(Stick, ETriggerEvent::Triggered, this, &AKofteController::OnStick);
 	In->BindAction(Zoom, ETriggerEvent::Triggered, this, &AKofteController::OnZoom);
 	In->BindAction(Jump, ETriggerEvent::Started, this, &AKofteController::OnJump);
-	In->BindAction(Run, ETriggerEvent::Triggered, this, &AKofteController::OnRun);
-	In->BindAction(Run, ETriggerEvent::Completed, this, &AKofteController::OnRun);
+	In->BindAction(Run, ETriggerEvent::Started, this, &AKofteController::OnRun);
 	In->BindAction(Use, ETriggerEvent::Started, this, &AKofteController::OnUse);
 	In->BindAction(Use, ETriggerEvent::Completed, this, &AKofteController::OnUseEnd);
 	In->BindActionValueLambda(Other, ETriggerEvent::Started, [this](const FInputActionValue&) { if (ModeNow == EKofteMode::Play) Interact->Use(1); }); // fare kamerada olduğu için ikinci öneri tuşla seçilir
@@ -387,7 +386,14 @@ void AKofteController::TouchLook(FVector2D Pixels)
 	ModeNow == EKofteMode::Photo ? Director->PhotoLook(Turn) : Hero()->LookInput(Turn);
 }
 void AKofteController::OnJump() { if (ModeNow == EKofteMode::Cine) SkipCine(); else if (ModeNow == EKofteMode::Photo) TakePhoto(); else if (ModeNow == EKofteMode::Play && Hero()) Hero()->TryJump(); }
-void AKofteController::OnRun(const FInputActionValue& V) { if (Hero()) Hero()->SetSprint(V.Get<bool>()); }
+void AKofteController::OnRun()
+{
+	AKofteCharacter* H = Hero();
+	if (!H || ModeNow != EKofteMode::Play) return;
+	const bool bWas = H->WantsSprint();
+	H->ToggleSprint();
+	if (!bWas && !H->WantsSprint() && H->GetEnergy().bSpent) Notify(INVTEXT("Soluklan, enerjin dolsun"), "elektrik", 2);
+}
 void AKofteController::OnUse() { Interact->SetHold(true); if (ModeNow == EKofteMode::Play && !Passing()) Interact->Use(0); }
 void AKofteController::OnUseEnd() { Interact->SetHold(false); }
 void AKofteController::OnPhone() { if (Passing()) return; if (ModeNow == EKofteMode::Play) OpenPhone(PhoneTab); else if (ModeNow == EKofteMode::Phone) SetMode(EKofteMode::Play); }
@@ -416,6 +422,7 @@ void AKofteController::PlayerTick(float Dt)
 		PhotoSize = Size;
 	}
 	if (Hero() && !bTouch) Hero()->SetRunning(!bWalkOnly); // klavyede normal gidiş koşu; C yürümeye geçirir
+	if (Hero() && Hero()->TakeExhausted()) Notify(INVTEXT("Nefesin kesildi! Dinlen ya da çay iç"), "elektrik", 2);
 	TickPass(Dt);
 	TickTalk(Dt);
 	if (const AKofteInterior* In = AKofteInterior::Get(this); In && In->Inside() && !In->IsHome() && ModeNow == EKofteMode::Play && !Passing() && !Game()->Sim().IsStoreOpen(In->Store()))
@@ -547,9 +554,19 @@ bool AKofteController::StartTalk(int32 Resident)
 	case EBond::Friend: ChatNow.Line = INVTEXT("(Seni görünce gülümsedi.)"); break;
 	default: ChatNow.Line = INVTEXT("(Seni görünce yüzü aydınlandı.)"); break;
 	}
+	ChatNow.Old = ChatLog().Num();
+	Log(ChatNow.Line, false, !bStaff || S.Bond(Resident) != EBond::Stranger, EMood::Neutral);
 	ListOptions();
 	Hero()->GetCharacterMovement()->StopMovementImmediately();
 	return true;
+}
+
+void AKofteController::Log(const FText& Text, bool bMine, bool bNote, EMood Mood, double Later)
+{
+	if (Text.IsEmpty()) return;
+	TArray<FKofteSaid>& L = Past.FindOrAdd(ChatNow.Id);
+	L.Add({Text, bMine, bNote, Mood, GetWorld()->GetTimeSeconds() + Later});
+	if (L.Num() > 40) { L.RemoveAt(0); ChatNow.Old = FMath::Max(0, ChatNow.Old - 1); }
 }
 
 void AKofteController::ListOptions()
@@ -564,7 +581,8 @@ void AKofteController::ListOptions()
 void AKofteController::Say(const FTalkReply& R, ETalk What)
 {
 	AKoftePerson* P = Person(ChatNow.Id);
-	if (!R.Line.empty()) ChatNow.Line = KofteUE::Txt(R.Line);
+	Log(KofteUE::Txt(R.Said), true, false, EMood::Smile);
+	if (!R.Line.empty()) { ChatNow.Line = KofteUE::Txt(R.Line); Log(ChatNow.Line, false, false, R.Mood, 0.45); } // yanıt bir solukluk sonra gelir
 	ChatNow.Mood = R.Mood;
 	ChatNow.Gain = R.Love;
 	const float Long = FMath::Clamp(0.055f * static_cast<float>(ChatNow.Line.ToString().Len()), 1.2f, 5.0f);

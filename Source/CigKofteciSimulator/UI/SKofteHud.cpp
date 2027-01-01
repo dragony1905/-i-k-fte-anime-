@@ -11,6 +11,8 @@
 #include "Player/KofteInteraction.h"
 #include "Brushes/SlateRoundedBoxBrush.h"
 #include "Engine/World.h"
+#include "Fonts/FontMeasure.h"
+#include "Framework/Application/SlateApplication.h"
 #include "EngineUtils.h"
 #include "Rendering/DrawElements.h"
 #include "Widgets/Images/SImage.h"
@@ -91,6 +93,7 @@ TSharedRef<SWidget> SKofteHud::TopLeft()
 		default: return INVTEXT("Dükkân kapalı · günü bitir");
 		}
 	};
+	auto Hero = [this]() -> const AKofteCharacter* { return PC.IsValid() ? PC->Hero() : nullptr; };
 	// etkin görev: tamamlanmamış ilk görev
 	auto Quest = [this]() -> int32
 	{
@@ -102,7 +105,10 @@ TSharedRef<SWidget> SKofteHud::TopLeft()
 	return SNew(SVerticalBox).Visibility(EVisibility::SelfHitTestInvisible)
 		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Left)
 		[
-			Ui::Panel(SNew(SHorizontalBox)
+			Ui::Panel(SNew(SVerticalBox)
+			+ SVerticalBox::Slot().AutoHeight()
+			[
+				SNew(SHorizontalBox)
 				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Ui::Text(TAttribute<FText>::CreateLambda(Time), 32, 2)]
 				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(16, 0, 0, 0)
 				[
@@ -111,7 +117,19 @@ TSharedRef<SWidget> SKofteHud::TopLeft()
 					+ SVerticalBox::Slot().AutoHeight().Padding(0, 2, 0, 0)[Ui::Text(TAttribute<FText>::CreateLambda(PhaseText), 12, 0, EKofteInk::Dim)]
 				]
 				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(20, 0, 6, 0)[Ui::Picture(TAttribute<FName>::CreateLambda(Weather), 28, EKofteInk::Accent)]
-				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Ui::Text(TAttribute<FText>::CreateLambda(Temp), 16, 1)],
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Ui::Text(TAttribute<FText>::CreateLambda(Temp), 16, 1)]
+			]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 8, 0, 0) // enerji
+			[
+				SNew(SHorizontalBox)
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 8, 0)[Ui::Picture(TAttribute<FName>::CreateLambda([Hero]() { return Hero() && Hero()->GetEnergy().Tea > 0.0f ? FName("cay") : FName("elektrik"); }), 16, EKofteInk::Accent)]
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+				[
+					SNew(SKofteBar).Width(226).Height(9)
+					.Value_Lambda([Hero]() { return Hero() ? Hero()->GetEnergy().Now : 1.0f; })
+					.Color_Lambda([Hero]() { const FKoftePalette& P = Ui::Colors(); const AKofteCharacter* H = Hero(); return !H ? P.Good : H->GetEnergy().bSpent ? P.Bad : H->WantsSprint() ? P.Accent : H->GetEnergy().Now > 0.35f ? P.Good : P.Warn; })
+				]
+			],
 				FMargin(20, 12))
 		]
 		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Left).Padding(0, 12, 0, 0)
@@ -446,5 +464,32 @@ int32 SKofteBubbles::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlate
 		FSlateDrawElement::MakeBox(Out, Layer + 1, G.ToPaintGeometry(FVector2f(Size, Size) * 0.54f, FSlateLayoutTransform(At - FVector2f(Size, Size) * 0.27f)), Ui::Icon(Icon), ESlateDrawEffect::None, Tint == P.Panel || V.State == EVisitState::Waiting ? P.Text : P.OnAccent);
 		if (V.State == EVisitState::Ordering || V.State == EVisitState::Waiting || V.State == EVisitState::Queuing) SKofteRing::Draw(Out, Layer + 2, G, At, Size * 0.5f + 2.0f, V.Patience, 3.4f);
 	}
-	return Layer + 3;
+	// Kendi aralarında konuşan komşular: yakından geçerken ne dedikleri okunur
+	const FSlateFontInfo Font = Ui::Font(15.0f, 0);
+	static const FSlateRoundedBoxBrush Soft(FLinearColor::White, 15.0f);
+	int32 Shown = 0;
+	for (const FResident& R : Game->Sim().Town.Residents)
+	{
+		if (Shown >= 3) break;
+		if (R.State != EAgentState::Chatting || R.Scene < 0) continue;
+		const AKoftePerson* Person = Crowd ? Crowd->Find(R.Id) : nullptr;
+		if (!Person || FVector::Dist(Me, Person->HeadLocation()) > 1100.0) continue;
+		const std::string Line = Game->Sim().Overheard(R);
+		FVector2D Screen;
+		const FVector Head = Person->HeadLocation() + FVector(0, 0, 24);
+		if (Line.empty() || !PC->ProjectWorldLocationToScreen(Head, Screen, true)) continue;
+		FHitResult Hit;
+		if (PC->GetWorld()->LineTraceSingleByObjectType(Hit, Me, Head, FCollisionObjectQueryParams(ECC_WorldStatic))) continue; // duvarın arkasındaki duyulmaz
+		const FString Text = KofteUE::Str(Line);
+		const FVector2f Size = FVector2f(FSlateApplication::Get().GetRenderer()->GetFontMeasureService()->Measure(Text, Font)), Pad(13.0f, 8.0f);
+		const FVector2f Whole = Size + Pad * 2.0f;
+		FVector2f At(static_cast<float>(Screen.X) * Scale.X - Whole.X * 0.5f, static_cast<float>(Screen.Y) * Scale.Y - Whole.Y);
+		At.X = FMath::Clamp(At.X, 12.0f, FMath::Max(12.0f, static_cast<float>(G.GetLocalSize().X) - Whole.X - 12.0f));
+		FLinearColor Back = P.Panel;
+		Back.A = 0.92f;
+		FSlateDrawElement::MakeBox(Out, Layer + 3, G.ToPaintGeometry(Whole, FSlateLayoutTransform(At)), &Soft, ESlateDrawEffect::None, Back);
+		FSlateDrawElement::MakeText(Out, Layer + 4, G.ToPaintGeometry(Size, FSlateLayoutTransform(At + Pad)), Text, Font, ESlateDrawEffect::None, P.Text);
+		++Shown;
+	}
+	return Layer + 5;
 }

@@ -1,5 +1,6 @@
 #pragma once
 #include "Core/KofteTypes.h"
+#include "Kofte/Energy.h"
 #include "GameFramework/Character.h"
 #include "People/KofteFace.h"
 #include "KofteCharacter.generated.h"
@@ -29,7 +30,12 @@ public:
 	void MoveInput(FVector2D Axis);
 	void LookInput(FVector2D Degrees);
 	void SetRunning(bool bInRun) { bRun = bInRun; }     // yürüme ya da koşma
-	void SetSprint(bool bInSprint) { bSprint = bInSprint; } // basılı tutulduğu sürece depar
+	void SetSprint(bool bOn);                           // enerji yoksa açılmaz; bitince kendiliğinden kapanır
+	void ToggleSprint() { SetSprint(!bSprint); }        // tuşa bir kez basınca açılır, bir daha basınca kapanır
+	const Kofte::FEnergy& GetEnergy() const { return Energy; }
+	void SetEnergy(float Level) { Energy.Now = FMath::Clamp(Level, 0.0f, 1.0f); } // test
+	void SwimHard(bool bHard) { bEffort = bHard; }      // suda hızlı yüzüyor: o da yorar
+	bool TakeExhausted() { const bool b = bGaveOut; bGaveOut = false; return b; } // enerji az önce bitti
 	bool IsSprinting() const { return bSprint && StanceNow == EKofteStance::Free; }
 	bool WantsSprint() const { return bSprint; }
 	void TryJump();
@@ -108,6 +114,9 @@ private:
 	FVector ClothNow = FVector::ZeroVector, ClothVel = FVector::ZeroVector, BodyVel = FVector::ZeroVector, BodyAt = FVector::ZeroVector;
 	FVector GlideFrom = FVector::ZeroVector, GlideTo = FVector::ZeroVector, SatFrom = FVector::ZeroVector;
 	float GlideLeft = 0.0f, GlideTime = 0.0f, GlideYawFrom = 0.0f, GlideYaw = 0.0f, PetLeft = 0.0f, Pace = 215.0f;
+	Kofte::FEnergy Energy;
+	bool bEffort = false, bGaveOut = false;
+	void TickEnergy(float Dt, float Speed2D);
 	bool bFirst = false, bRun = false, bSprint = false, bHeadHidden = false;
 	float RideAxis = 0.0f, RideTurn = 0.0f, RideStep = 0.0f, RideArm = 0.0f, RideEye = 0.0f;
 	double LastLook = -100.0;

@@ -1,6 +1,8 @@
 #include "Kofte/Districts.h"
+#include "Kofte/Energy.h"
 #include "Kofte/GameSim.h"
 #include "Test.h"
+#include <set>
 
 using namespace Kofte;
 
@@ -341,4 +343,99 @@ TEST(yasam, tren_yolculugu)
 	int First = 0;
 	for (int N = 0; N < 1500; ++N) { F.Tick(0.1f); First += F.Town.Train.IsBoarding(RailStop(0)) ? 1 : 0; }
 	CHECK(First > 80);
+}
+
+// Aynı komşu son söylediklerini yinelemez; kişiler, günler ve hava sözleri değiştirir
+TEST(yasam, sozler_yinelenmez)
+{
+	FGameSim S(11);
+	int Same = 0, Empty = 0, Broken = 0;
+	std::set<std::string> All;
+	for (int32_t Id = 0; Id < static_cast<int32_t>(S.Town.Residents.size()); ++Id)
+	{
+		std::vector<std::string> Seen;
+		S.Clock.Day = 2;
+		S.Life.Bonds.assign(S.Town.Residents.size(), FBondState());
+		for (int D = 0; D < 5; ++D, ++S.Clock.Day)
+			for (ETalk W : {ETalk::Greet, ETalk::Chat, ETalk::Chat, ETalk::Chat, ETalk::Bye})
+			{
+				const FTalkReply R = S.Talk(Id, W);
+				if (R.Line.empty() || R.Said.empty()) ++Empty;
+				if (R.Line.find('{') != std::string::npos) ++Broken;
+				if (W == ETalk::Chat && R.bEnds) continue; // işi olanın kısa yanıtı
+				if (W == ETalk::Chat) { if (std::find(Seen.begin(), Seen.end(), R.Line) != Seen.end()) ++Same; Seen.push_back(R.Line); }
+				All.insert(R.Line);
+			}
+	}
+	CHECK_MSG(Same == 0 && Empty == 0 && Broken == 0, "yinelenen %d, bos %d, doldurulmamis %d", Same, Empty, Broken);
+	CHECK_MSG(All.size() > 150, "%d ayri soz duyuldu", static_cast<int>(All.size()));
+	CHECK(NumLines(ESay::Chat) > 120 && NumSideTalks() >= 30);
+	int Moods[5] = {};
+	for (const FResident& R : S.Town.Residents) for (int32_t D = 1; D < 30; ++D) ++Moods[Idx(MoodOf(R, D))];
+	for (int M : Moods) CHECK(M > 40);
+}
+
+// Komşu hediyeyi ve uzun aradan sonra gelişi hatırlar; anılar kayıttan sonra da durur
+TEST(yasam, komsu_hatirlar)
+{
+	FGameSim S(4);
+	S.Clock.Day = 3;
+	S.Life.Bag[Idx(EGood::Bouquet)] = 1;
+	S.Talk(7, ETalk::Greet);
+	S.Talk(7, ETalk::Gift, EGood::Bouquet);
+	S.Clock.Day = 5;
+	FGameSim T(1);
+	std::string Why;
+	CHECK(FGameSim::Load(S.Save(), T, &Why));
+	CHECK(T.Life.Bonds[7].Gift == static_cast<int32_t>(Idx(EGood::Bouquet)) && T.Life.Bonds[7].GiftDay == 3 && T.Life.Bonds[7].Met == 3 && !T.Life.Bonds[7].Heard.empty());
+	int Recall = 0;
+	for (int I = 0; I < 30 && Recall == 0; ++I) { T.Life.Bonds[7].Chats = 0; if (T.Talk(7, ETalk::Chat).Line.find("içek buketi") != std::string::npos) ++Recall; }
+	CHECK(Recall > 0);
+	T.Clock.Day = 9;
+	T.Talk(7, ETalk::Greet);
+	CHECK(T.Life.Bonds[7].Before == 5 && T.Life.Bonds[7].Last == 9);
+}
+
+// Sokakta iki komşu sırayla konuşur, art arda sohbetler ayrı konudadır
+TEST(yasam, komsular_aralarinda_konusur)
+{
+	FGameSim S(6);
+	S.Clock.Day = 2;
+	std::set<std::string> Lines;
+	int Both = 0, Chats = 0;
+	for (int I = 0; I < 120000; ++I)
+	{
+		S.Tick(0.1f);
+		for (const FResident& R : S.Town.Residents)
+		{
+			if (R.State != EAgentState::Chatting || R.Partner < R.Id) continue;
+			++Chats;
+			const std::string A = S.Overheard(R), B = S.Overheard(S.Town.Residents[static_cast<size_t>(R.Partner)]);
+			if (!A.empty() && !B.empty()) ++Both;
+			if (!A.empty()) Lines.insert(A);
+			if (!B.empty()) Lines.insert(B);
+		}
+	}
+	CHECK_MSG(Both == 0 && Lines.size() > 24, "%d anda iki kisi birden; %d ayri soz, %d an sohbet", Both, static_cast<int>(Lines.size()), Chats);
+}
+
+// Depar enerjiyi bitirir, dinlenme doldurur, çay yardım eder
+TEST(yasam, enerji)
+{
+	FEnergy E;
+	float T = 0.0f;
+	while (E.CanSprint() && T < 60.0f) { E.Step(0.05f, true, true, false); T += 0.05f; }
+	CHECK_MSG(T > 13.0f && T < 15.0f, "%.1f sn depar", static_cast<double>(T));
+	CHECK(!E.CanSprint() && E.Now == 0.0f);
+	for (float U = 0.0f; U < 2.0f; U += 0.05f) E.Step(0.05f, true, true, false);
+	CHECK(!E.CanSprint() && E.Now > 0.0f); // tükendikten hemen sonra depar yok
+	FEnergy Sit = E, Stand = E, Tea = E;
+	Tea.Sip(); Tea.Sip();
+	CHECK(Tea.CanSprint() && Tea.Now > E.Now + 0.2f);
+	for (float U = 0.0f; U < 3.0f; U += 0.05f) { Sit.Step(0.05f, false, false, true); Stand.Step(0.05f, false, false, false); }
+	CHECK(Sit.Now > Stand.Now && Stand.Now > E.Now && Sit.CanSprint());
+	FEnergy Plain, Boost;
+	Boost.Sip();
+	for (float U = 0.0f; U < 8.0f; U += 0.05f) { Plain.Step(0.05f, true, true, false); Boost.Step(0.05f, true, true, false); }
+	CHECK(Boost.Now > Plain.Now + 0.1f);
 }

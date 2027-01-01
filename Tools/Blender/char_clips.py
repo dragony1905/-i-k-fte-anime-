@@ -715,6 +715,24 @@ def stand_up(c, r):
 
 
 # ------------------------------------------------------------------ gündelik / müşteri klipleri
+@clip("Tired", 90, True, "depardan soluğu kesilmiş: öne eğilmiş, eller dizlerin üstünde, sırt ve omuzlar derin solukla kalkıp iner")
+def tired(c, r):
+    H = r.H
+    p = c.phase()
+    s = .5 - .5 * np.cos(2 * p)                     # döngüde iki derin soluk
+    z = np.zeros_like(p)
+    c.ch["hip"] = np.stack([0.006 * np.sin(p), z + .105, -.088 + .010 * s], 1)
+    c.ch["hipr"] = np.stack([33 - 2.0 * s, .8 * np.sin(p), z], 1)
+    c.ch["chr"] = np.stack([33 - 7.0 * s, 1.0 * np.sin(p), 1.5 * np.sin(p)], 1)
+    c.ch["hdr"] = np.stack([-24 - 5.0 * s, z, 3 * np.sin(p)], 1)
+    kn = H("Right", (-.118, -.118, .505), (0.16, -0.72, -0.68), (0.10, -0.62, -0.78), "palm", (-0.95, 0.25, 0.05), 0, "soft")
+    c.ch["hR"][:] = kn.v
+    c.ch["hL"][:] = r.mirror(kn).v
+    for sd, sg in (("L", 1), ("R", -1)):
+        c.ch["ft" + sd][:] = (.022 * sg, -.015, 0, 0, 0, 10 * sg, 0)
+        c.ch["sh" + sd] = np.stack([2 + 5 * s, z], 1)
+
+
 @clip("PhoneIdle", 150, True, "telefonuna bakar, başparmağıyla kaydırır")
 def phone_idle(c, r):
     H = r.H

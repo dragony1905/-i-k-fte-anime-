@@ -1,4 +1,5 @@
 #pragma once
+#include "Kofte/Dialogue.h"
 #include "Kofte/Economy.h"
 #include "Kofte/Home.h"
 #include "Kofte/Inventory.h"
@@ -10,7 +11,7 @@
 
 namespace Kofte
 {
-constexpr uint32_t SaveVersion = 5; // 2: cipsli tabak, jelibon, suşi; 3: dostluk, ricalar, komşu dükkânlar; 4: çarşı, okul yolu, gizli bar; 5: oyuncunun evi
+constexpr uint32_t SaveVersion = 6; // 2: cipsli tabak, jelibon, suşi; 3: dostluk, ricalar, komşu dükkânlar; 4: çarşı, okul yolu, gizli bar; 5: oyuncunun evi; 6: komşuların anıları
 
 enum class EVisitState : uint8_t { Entering, Reading, Queuing, Ordering, Waiting, Eating, WantsToPay, Leaving, Done };
 
@@ -154,6 +155,7 @@ public:
 	float Love(int32_t Resident) const { return static_cast<size_t>(Resident) < Life.Bonds.size() ? Life.Bonds[static_cast<size_t>(Resident)].Love : 0.0f; }
 	std::vector<ETalk> TalkOptions(int32_t Resident) const;      // şu an anlamlı olan seçenekler
 	FTalkReply Talk(int32_t Resident, ETalk What, EGood Gift = EGood::Count);
+	std::string Overheard(const FResident& R) const;             // komşusuyla sohbet ederken o an söylediği; susuyorsa boş
 	bool CanFinish(const FFavor& F) const;                       // istenen elinde mi
 	std::string FavorText(const FFavor& F) const;
 	void PetCat(int32_t Cat);                                    // sevilen kedi, onu soran komşunun ricasını yerine getirir
@@ -244,7 +246,9 @@ private:
 	void UpdateDeliveries();
 	void UpdateQuests();
 	FBondState& BondOf(int32_t Resident);
+	FTalkReply Reply(int32_t Id, ETalk What, EGood Gift);
 	void AddLove(int32_t Resident, float Amount, FTalkReply& Out);
+	std::string PickSaying(const FResident& R, FBondState& B, ESay Kind); // Dialogue.cpp
 	bool MakeFavor(FResident& R, FTalkReply& Out);
 	void DecideMeal(FResident& R);
 	void InviteNeighbor();

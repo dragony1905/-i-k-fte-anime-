@@ -30,10 +30,12 @@ void SKofteRoot::Construct(const FArguments&, AKofteController* InPC)
 {
 	PC = InPC;
 	auto Show = [this](TArray<EKofteMode> Modes) { return TAttribute<EVisibility>::CreateLambda([this, Modes]() { return PC.IsValid() && Modes.Contains(PC->Mode()) ? EVisibility::SelfHitTestInvisible : EVisibility::Collapsed; }); };
-	auto Pad = [this](FName Icon, TFunction<void()> Do, float Size = 24.0f, TFunction<void(bool)> Hold = nullptr)
+	auto Pad = [this](FName Icon, TFunction<void()> Do, float Size = 24.0f, TFunction<void(bool)> Hold = nullptr, TAttribute<bool> Active = false)
 	{
 		Ui::FButton B;
 		B.OnHold = MoveTemp(Hold);
+		B.bActive = Active;
+		B.bOnPress = true;
 		B.IconName = Icon;
 		B.Size = Size;
 		B.Kind = EKofteBox::Panel;
@@ -50,7 +52,13 @@ void SKofteRoot::Construct(const FArguments&, AKofteController* InPC)
 			[
 				SNew(SHorizontalBox)
 				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Bottom).Padding(0, 0, 14, 0)[Pad("goz", [this]() { PC->ToggleCamera(); }, 28)]
-				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Bottom).Padding(0, 0, 14, 0)[Pad("ayak", []() {}, 34, [this](bool bOn) { if (PC->Hero()) PC->Hero()->SetSprint(bOn); })] // basılı tutunca depar
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Bottom).Padding(0, 0, 14, 0)
+				[
+					// depar: bir dokunuş açar, bir dokunuş kapatır; çevresindeki halka enerjidir
+					SNew(SOverlay)
+					+ SOverlay::Slot()[Pad("ayak", [this]() { PC->OnRun(); }, 34, nullptr, TAttribute<bool>::CreateLambda([this]() { return PC.IsValid() && PC->Hero() && PC->Hero()->WantsSprint(); }))]
+					+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)[SNew(SBox).Visibility(EVisibility::HitTestInvisible)[SNew(SKofteRing).Size(84.0f).Value_Lambda([this]() { return PC.IsValid() && PC->Hero() ? PC->Hero()->GetEnergy().Now : 1.0f; })]]
+				]
 				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Bottom)[Pad("yukari", [this]() { if (PC->Hero()) PC->Hero()->TryJump(); }, 42)]
 			]
 		];

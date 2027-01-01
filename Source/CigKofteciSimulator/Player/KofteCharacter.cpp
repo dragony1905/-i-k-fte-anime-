@@ -160,6 +160,7 @@ void AKofteCharacter::Sit(const FVector& Seat, float SeatPlanYaw)
 	SatFrom = GetActorLocation(); // kalkınca buraya döner: masayla sandalyenin arasında sıkışmaz
 	Glide(Seat + Facing.Vector() * 37.0 + FVector(0, 0, HalfHeight), 0.35f, static_cast<float>(Facing.Yaw));
 	StanceNow = EKofteStance::Seated;
+	bSprint = false;
 	StandLock = 1.6f;
 	if (UKofteAnimInstance* A = Anim()) A->Play("SitDown", false, 0.2f, 1.0f, "SitIdle");
 }
@@ -301,6 +302,7 @@ void AKofteCharacter::BeginRide(FName Pose)
 	GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	bUseControllerRotationYaw = false;
 	StanceNow = EKofteStance::Riding;
+	bSprint = bEffort = false;
 	RideAxis = RideTurn = RideStep = RideArm = 0.0f;
 	RidePose(Pose);
 }
@@ -344,6 +346,29 @@ void AKofteCharacter::Gesture(FName Clip)
 {
 	if (StanceNow != EKofteStance::Free) return;
 	if (UKofteAnimInstance* A = Anim()) A->Play(Clip, false, 0.15f);
+}
+
+void AKofteCharacter::SetSprint(bool bOn)
+{
+	if (bOn && (!Energy.CanSprint() || StanceNow == EKofteStance::Seated || StanceNow == EKofteStance::Working || StanceNow == EKofteStance::Phone)) bOn = false;
+	bSprint = bOn;
+}
+
+// Depar yorar, dinlenmek ve çay toparlar. Soluğu kesilen karakter durunca ellerini dizlerine koyup soluklanır
+void AKofteCharacter::TickEnergy(float Dt, float Speed2D)
+{
+	const bool bHard = bSprint && (StanceNow == EKofteStance::Riding ? bEffort : StanceNow == EKofteStance::Free && Speed2D > 2.25f);
+	if (Energy.Step(Dt, bHard, Speed2D > 0.3f, StanceNow == EKofteStance::Seated))
+	{
+		bSprint = false;
+		bGaveOut = true;
+		FaceRig.Set(EKofteFace::Surprised, 1.2f);
+	}
+	UKofteAnimInstance* A = Anim();
+	if (!A) return;
+	const bool bWant = Energy.bSpent && StanceNow == EKofteStance::Free && Speed2D < 0.15f && !bBall && !bGlassHeld && !Tray->IsVisible() && StandLock <= 0.0f && GlideLeft <= 0.0f && PetLeft <= 0.0f && !GetCharacterMovement()->IsFalling();
+	if (bWant && !A->IsActing()) A->Play("Tired", true, 0.45f);
+	else if (!bWant && A->IsActing() && A->Action() == FName("Tired")) A->StopAction(0.35f);
 }
 
 void AKofteCharacter::DrinkTea()
@@ -420,6 +445,7 @@ void AKofteCharacter::TickTea(float Dt)
 	if (FMath::FloorToInt((Was - 2.2f) / SipTime) != FMath::FloorToInt((Now - 2.2f) / SipTime))
 	{
 		++SipCount;
+		Energy.Sip();
 		if (UKofteAudio* Audio = UKofteAudio::Get(this)) Audio->PlayAt("S_Sip", Mouth());
 	}
 	// Bardak göğüs hizasında bekler, dudağa kalkarken yüze doğru yatar; çay azaldıkça daha çok
@@ -523,6 +549,7 @@ void AKofteCharacter::Tick(float Dt)
 	TickTea(Dt);
 	const bool bCarry = Tray->IsVisible() || bBall;
 	const float Speed2D = StanceNow == EKofteStance::Riding ? RideStep : FMath::Max(GlideSpeed, static_cast<float>(GetVelocity().Size2D()) / 100.0f);
+	TickEnergy(Dt, Speed2D);
 	// Dükkânın içi dar: orada yürünür, depar düğmesi yalnızca koşturur. Hız bir anda değil, ivmeyle değişir
 	const float WantPace = bCarry ? (bSprint || (bRun && !bInsideShop) ? CarryRunSpeed : CarryWalkSpeed) : bInsideShop ? (bSprint ? 340.0f : IndoorSpeed) : bSprint ? SprintSpeed : bRun ? RunSpeed : WalkSpeed;
 	Pace = FMath::FInterpConstantTo(Pace, WantPace, Dt, WantPace > Pace ? 700.0f : 1100.0f);

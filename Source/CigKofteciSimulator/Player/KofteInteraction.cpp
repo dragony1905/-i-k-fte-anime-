@@ -76,7 +76,7 @@ void UKofteInteraction::Scan()
 	}
 	// Elinde yalnız çay varsa oturduğu yerde de içebilir
 	const bool bMyTea = Hero && Game && Game->HasGame() && PC->Mode() == EKofteMode::Play && !Hero->IsDrinkingTea() && Game->Sim().Tray.size() == 1 && Game->Sim().Tray[0].Kind == EItemKind::Drink && Game->Sim().Tray[0].Drink == EProduct::Tea;
-	if (bMyTea && Hero->Stance() == EKofteStance::Seated) { Offer(EKofteUse::DrinkTea, 0, Hero->GetActorLocation(), 100.0, 1.0, INVTEXT("Çayını iç"), INVTEXT("Yarım saat elin çabuk olur"), "cay"); return; }
+	if (bMyTea && Hero->Stance() == EKofteStance::Seated) { Offer(EKofteUse::DrinkTea, 0, Hero->GetActorLocation(), 100.0, 1.0, INVTEXT("Çayını iç"), INVTEXT("Enerjini doldurur, elin çabuklaşır"), "cay"); return; }
 	if (!Hero || !Game || !Game->HasGame() || PC->Mode() != EKofteMode::Play || Hero->Stance() != EKofteStance::Free || Hero->IsPetting()) return;
 	FGameSim& S = Game->Sim();
 	const FVector Me = Hero->GetActorLocation();
@@ -124,7 +124,7 @@ void UKofteInteraction::Scan()
 		}
 	}
 
-	if (bMyTea) Offer(EKofteUse::DrinkTea, 0, Me, 100.0, 2.2, INVTEXT("Çayını iç"), INVTEXT("Yarım saat elin çabuk olur"), "cay"); // teslim ve tezgâh önce gelir
+	if (bMyTea) Offer(EKofteUse::DrinkTea, 0, Me, 100.0, 2.2, INVTEXT("Çayını iç"), INVTEXT("Enerjini doldurur, elin çabuklaşır"), "cay"); // teslim ve tezgâh önce gelir
 
 	// --- dükkândaki noktalar
 	const bool bServing = Found.ContainsByPredicate([](const FKofteTarget& T) { return T.Use == EKofteUse::Deliver; }); // elde sahibi belli ürün varken tezgâh ikinci sıraya iner

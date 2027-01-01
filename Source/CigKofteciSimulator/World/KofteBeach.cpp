@@ -169,6 +169,7 @@ void AKofteBeach::TickSwim(AKofteCharacter* Hero, float Dt)
 	}
 	const float Before = Water.Depth();
 	Water.Step(Dt, Wish, Hero->WantsSprint());
+	Hero->SwimHard(Water.Speed > FSwim::Cruise * 1.05f);
 	const float Depth = Water.Depth();
 	UKofteAudio* Audio = UKofteAudio::Get(this);
 	if (Water.IsAshore() && Wish.Y > 0.05f) { Leave(); return; }

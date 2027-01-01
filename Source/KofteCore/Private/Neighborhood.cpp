@@ -630,7 +630,7 @@ void FNeighborhood::HoldTalk(int32_t Id, FVec2 Player, float Seconds)
 	if (R.State == EAgentState::Chatting) { if (R.Partner < 0) { R.TalkTo = Player; R.Timer = std::max(R.Timer, Seconds); } return; }
 	if (R.State != EAgentState::Walking || R.bGoingToPlayer) return; // duran ve oturan zaten yerinde
 	R.State = EAgentState::Chatting;
-	R.Partner = -1;
+	R.Partner = R.Scene = -1;
 	R.TalkTo = Player;
 	R.Timer = Seconds;
 }
@@ -641,12 +641,13 @@ void FNeighborhood::UpdateChats(float Dt, FRng& Rng)
 	{
 		if (R.State != EAgentState::Chatting) continue;
 		R.Timer -= Dt;
+		R.SceneAge += Dt;
 		R.Body.Face(R.Partner >= 0 ? Residents[static_cast<size_t>(R.Partner)].Body.Pos : R.TalkTo, Dt);
 		if (R.Timer <= 0.0f)
 		{
 			R.State = EAgentState::Walking; // kaldığı yoldan devam
 			R.ChatCooldown = 90.0f;
-			R.Partner = -1;
+			R.Partner = R.Scene = -1;
 		}
 	}
 	ChatTick += Dt;
@@ -665,11 +666,15 @@ void FNeighborhood::UpdateChats(float Dt, FRng& Rng)
 			if ((A.Body.Pos - B.Body.Pos).Len() > 1.7f) continue;
 			const bool bFriends = std::find(A.Friends.begin(), A.Friends.end(), B.Id) != A.Friends.end();
 			if (!Rng.Chance((bFriends ? 0.9f : 0.12f) * (A.P.Chatty + B.P.Chatty) * 0.5f)) { A.ChatCooldown = B.ChatCooldown = 6.0f; break; }
-			const float T = Rng.Range(8.0f, 22.0f);
+			const float T = Rng.Range(15.0f, 24.0f); // dört söz sığar
 			A.State = B.State = EAgentState::Chatting;
 			A.Timer = B.Timer = T;
 			A.Partner = B.Id;
 			B.Partner = A.Id;
+			A.Scene = B.Scene = Scenes++;
+			A.SceneAge = B.SceneAge = 0.0f;
+			A.bSecond = false;
+			B.bSecond = true;
 			// Dükkânı seven, arkadaşına anlatır: ağızdan ağıza tanıtım
 			if (A.Affinity > 65.0f && A.Visits > 0) B.Awareness = Clamp01(B.Awareness + 0.10f * A.P.Chatty);
 			if (B.Affinity > 65.0f && B.Visits > 0) A.Awareness = Clamp01(A.Awareness + 0.10f * B.P.Chatty);

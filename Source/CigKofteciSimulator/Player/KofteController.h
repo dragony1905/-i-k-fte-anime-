@@ -19,6 +19,9 @@ enum class EKofteMode : uint8 { Menu, Play, Cook, Phone, Pause, Summary, Cine, P
 
 struct FKofteToast { FText Text; FName Icon; int32 Tone = 0; double Until = 0.0; }; // Tone: 0 bilgi, 1 iyi, 2 uyarı, 3 kötü
 
+// Sohbet penceresindeki bir balon. Note: söz değil, komşunun hâli
+struct FKofteSaid { FText Text; bool bMine = false, bNote = false; Kofte::EMood Mood = Kofte::EMood::Neutral; double At = 0.0; };
+
 // Süren konuşma. Turn her değişimde artar: ekran yalnızca o zaman yeniden kurulur
 struct FKofteChat
 {
@@ -30,6 +33,7 @@ struct FKofteChat
 	TArray<Kofte::ETalk> Options;
 	TArray<Kofte::EGood> Gifts;
 	double EndsAt = 0.0;                   // sıfır değilse o anda kendiliğinden biter
+	int32 Old = 0;                         // balonların bu kadarı önceki konuşmalardan
 };
 
 // Oyuncunun girdisi, ekran modu ve bildirimleri. Klavye/fare, oyun kolu ve dokunmatik aynı eylemlere bağlanır.
@@ -59,12 +63,14 @@ public:
 	void OpenKitchen(EKofteBoard Board);
 	void OpenPhone(int32 Tab = 0);
 	void ToggleCamera();
+	void OnRun();                        // depar: aç/kapa
 	void Back();                         // Esc / geri tuşu: bir üst ekrana döner
 
 	// Komşuyla konuşma
 	bool StartTalk(int32 Resident);
 	void TalkPick(int32 Choice);
 	const FKofteChat& Chat() const { return ChatNow; }
+	const TArray<FKofteSaid>& ChatLog() const { static const TArray<FKofteSaid> None; const TArray<FKofteSaid>* L = Past.Find(ChatNow.Id); return L ? *L : None; }
 	AKoftePerson* Person(int32 Resident) const; // sokakta ya da girilen dükkânda görünen gövdesi
 
 	// Komşu dükkâna giriş ve çıkış: ekran kararır, oda kurulur, aydınlanır
@@ -114,7 +120,6 @@ private:
 	void OnLook(const FInputActionValue& V);
 	void OnStick(const FInputActionValue& V);
 	void OnJump();
-	void OnRun(const FInputActionValue& V);
 	void OnUse();
 	void OnUseEnd();
 	void OnPhone();
@@ -144,6 +149,8 @@ private:
 	FString PhotoFile;                   // diske yazılması beklenen fotoğraf
 	int64 PhotoSize = -1;
 	FKofteChat ChatNow;
+	TMap<int32, TArray<FKofteSaid>> Past;  // komşu başına son balonlar; oyun açık kaldıkça durur
+	void Log(const FText& Text, bool bMine, bool bNote, Kofte::EMood Mood, double Later = 0.0);
 	TFunction<void()> PassDo;
 	float PassWait = 0.0f;
 	int32 PassStep = 0;                  // 0 yok, 1 kararıyor, 2 karanlık, 3 aydınlanıyor
