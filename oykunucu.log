@@ -1,0 +1,213 @@
+INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+INFO         | Graphics backend: gfxstream
+INFO         | Found systemPath /usr/local/lib/android/sdk/system-images/android-35/google_apis/x86_64/
+INFO         | Saving last run QEMU version for the AVD to 2
+INFO         | Feature 'GLDirectMem' (53) is overridden to 'enabled'
+INFO         | Feature 'GLESDynamicVersion' (54) is overridden to 'enabled'
+INFO         | Feature 'Vulkan' (21) is overridden to 'enabled'
+INFO         | Feature 'GuestAngle' (102) is overridden to 'enabled'
+##############################################################################
+##                        WARNING - ACTION REQUIRED                         ##
+##  Consider using the '-metrics-collection' flag to help improve the       ##
+##  emulator by sending anonymized usage data. Or use the '-no-metrics'     ##
+##  flag to bypass this warning and turn off the metrics collection.        ##
+##  In a future release this warning will turn into a one-time blocking     ##
+##  prompt to ask for explicit user input regarding metrics collection.     ##
+##                                                                          ##
+##  Please see '-help-metrics-collection' for more details. You can use     ##
+##  '-metrics-to-file' or '-metrics-to-console' flags to see what type of   ##
+##  data is being collected by emulator as part of usage statistics.        ##
+##############################################################################
+INFO         | emuglConfig_init: vulkan_mode_selected:lavapipe gles_mode_selected:swangle
+INFO         | Checking system compatibility:
+INFO         |   Checking: hasSufficientDiskSpace
+INFO         |      Ok: Disk space requirements to run avd: `kofte` are met
+INFO         |   Checking: hasSufficientHwGpu
+INFO         |      Ok: Hardware GPU compatibility checks are not required
+INFO         |   Checking: hasSufficientSystem
+INFO         |      Ok: System requirements to run avd: `kofte` are met
+WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
+INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 4173
+INFO         | Initializing gfxstream backend
+INFO         | startOpenglesRendererImpl: gpu info
+INFO         | 
+INFO         | initIcdPaths: ICD set to 'lavapipe', using Lavapipe ICD
+INFO         | Setting ICD filenames for the loader = /usr/local/lib/android/sdk/emulator/lib64/vulkan/lvp_icd.json
+INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so]
+INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so.1]
+INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so]
+INFO         | Added library: /usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so
+INFO         | Selecting Vulkan device: llvmpipe (LLVM 21.1.8, 256 bits), Version: 1.4.363
+INFO         | Using Vulkan externalMemoryMode: OpaqueFd for VkEmulation
+INFO         | SharedLibrary::open for [libX11]
+WARNING      | Could not open libX11.so, try libX11.so.6
+INFO         | SharedLibrary::open for [libX11.so.6]
+INFO         | SharedLibrary::open for [libX11-xcb]
+WARNING      | Could not open libX11-xcb.so, try libX11-xcb.so.1
+INFO         | SharedLibrary::open for [libX11-xcb.so.1]
+INFO         | Initializing VkEmulation features:
+INFO         |     glInteropSupported: false
+INFO         |     useDeferredCommands: true
+INFO         |     createResourceWithRequirements: true
+INFO         |     useVulkanComposition: true
+INFO         |     useVulkanNativeSwapchain: true
+INFO         |     enable guestRenderDoc: false
+INFO         |     enable Ycbcr emulation: false
+INFO         |     guestVulkanOnly: true
+INFO         |     useDedicatedAllocations: false
+INFO         |     guestVulkanMaxApiVersion: 1.3.0
+INFO         |     enableProtectedMemoryEmulation: false
+INFO         |     VulkanDisableShaderFloatControls2: disabled ((vk_util::extensionSupported(mDeviceInfo.extensions, VK_KHR_SHADER_FLOAT_CONTROLS_2_EXTENSION_NAME) || mDeviceInfo.physdevProps.apiVersion >= VK_API_VERSION_1_4) && mDeviceInfo.physdevProps.vendorID == 0x1010)
+INFO         | Created CompositorVk
+INFO         | Graphics Adapter Vendor llvmpipe (Vendor 0x10005)
+INFO         | Graphics Adapter llvmpipe (LLVM 21.1.8, 256 bits)
+INFO         | Graphics API Version Vulkan 1.4.344, Mesa 26.2.0-devel (LLVM 21.1.8), Mesa 26.2.0-devel (LLVM 21.1.8) (VK_DRIVER_ID_MESA_LLVMPIPE Driver Version 0x6801063 Decoded As 26.1.99)
+INFO         | Graphics API Extensions VK_KHR_device_group_creation VK_KHR_external_fence_capabilities VK_KHR_external_memory_capabilities VK_KHR_external_semaphore_capabilities VK_KHR_get_physical_device_properties2 VK_KHR_get_surface_capabilities2 VK_KHR_surface VK_KHR_surface_maintenance1 VK_KHR_surface_protected_capabilities VK_KHR_wayland_surface VK_KHR_xcb_surface VK_KHR_xlib_surface VK_EXT_debug_report VK_EXT_debug_utils VK_EXT_headless_surface VK_EXT_surface_maintenance1 VK_EXT_swapchain_colorspace VK_KHR_portability_enumeration VK_LUNARG_direct_driver_loading
+INFO         | Graphics Device Extensions VK_KHR_8bit_storage VK_KHR_16bit_storage VK_KHR_acceleration_structure VK_KHR_bind_memory2 VK_KHR_buffer_device_address VK_KHR_compute_shader_derivatives VK_KHR_cooperative_matrix VK_KHR_copy_commands2 VK_KHR_copy_memory_indirect VK_KHR_create_renderpass2 VK_KHR_dedicated_allocation VK_KHR_deferred_host_operations VK_KHR_depth_stencil_resolve VK_KHR_descriptor_update_template VK_KHR_device_address_commands VK_KHR_device_group VK_KHR_draw_indirect_count VK_KHR_driver_properties VK_KHR_dynamic_rendering VK_KHR_dynamic_rendering_local_read VK_KHR_external_fence VK_KHR_external_fence_fd VK_KHR_external_memory VK_KHR_external_memory_fd VK_KHR_external_semaphore VK_KHR_external_semaphore_fd VK_KHR_format_feature_flags2 VK_KHR_get_memory_requirements2 VK_KHR_global_priority VK_KHR_image_format_list VK_KHR_imageless_framebuffer VK_KHR_incremental_present VK_KHR_index_type_uint8 VK_KHR_line_rasterization VK_KHR_load_store_op_none VK_KHR_maintenance1 VK_KHR_maintenance2 VK_KHR_maintenance3 VK_KHR_maintenance4 VK_KHR_maintenance5 VK_KHR_maintenance6 VK_KHR_maintenance7 VK_KHR_maintenance8 VK_KHR_maintenance9 VK_KHR_maintenance10 VK_KHR_maintenance11 VK_KHR_map_memory2 VK_KHR_multiview VK_KHR_pipeline_library VK_KHR_push_descriptor VK_KHR_ray_query VK_KHR_ray_tracing_maintenance1 VK_KHR_ray_tracing_pipeline VK_KHR_ray_tracing_position_fetch VK_KHR_relaxed_block_layout VK_KHR_robustness2 VK_KHR_sampler_mirror_clamp_to_edge VK_KHR_sampler_ycbcr_conversion VK_KHR_separate_depth_stencil_layouts VK_KHR_shader_atomic_int64 VK_KHR_shader_clock VK_KHR_shader_draw_parameters VK_KHR_shader_expect_assume VK_KHR_shader_float16_int8 VK_KHR_shader_float_controls VK_KHR_shader_float_controls2 VK_KHR_shader_integer_dot_product VK_KHR_shader_maximal_reconvergence VK_KHR_shader_non_semantic_info VK_KHR_shader_quad_control VK_KHR_shader_relaxed_extended_instruction VK_KHR_shader_subgroup_extended_types VK_KHR_shader_subgroup_rotate VK_KHR_shader_terminate_invocation VK_KHR_shader_untyped_pointers VK_KHR_spirv_1_4 VK_KHR_storage_buffer_storage_class VK_KHR_swapchain VK_KHR_swapchain_maintenance1 VK_KHR_swapchain_mutable_format VK_KHR_synchronization2 VK_KHR_timeline_semaphore VK_KHR_unified_image_layouts VK_KHR_uniform_buffer_standard_layout VK_KHR_variable_pointers VK_KHR_vertex_attribute_divisor VK_KHR_vulkan_memory_model VK_KHR_workgroup_memory_explicit_layout VK_KHR_zero_initialize_workgroup_memory VK_EXT_4444_formats VK_EXT_attachment_feedback_loop_dynamic_state VK_EXT_attachment_feedback_loop_layout VK_EXT_blend_operation_advanced VK_EXT_border_color_swizzle VK_EXT_calibrated_timestamps VK_EXT_color_write_enable VK_EXT_conditional_rendering VK_EXT_cooperative_matrix_maintenance1 VK_EXT_custom_border_color VK_EXT_debug_marker VK_EXT_depth_bias_control VK_EXT_depth_clip_control VK_EXT_depth_clip_enable VK_EXT_depth_range_unrestricted VK_EXT_descriptor_buffer VK_EXT_descriptor_heap VK_EXT_descriptor_indexing VK_EXT_device_generated_commands VK_EXT_dynamic_rendering_unused_attachments VK_EXT_extended_dynamic_state VK_EXT_extended_dynamic_state2 VK_EXT_extended_dynamic_state3 VK_EXT_external_memory_host VK_EXT_fragment_shader_interlock VK_EXT_global_priority VK_EXT_global_priority_query VK_EXT_graphics_pipeline_library VK_EXT_hdr_metadata VK_EXT_host_image_copy VK_EXT_host_query_reset VK_EXT_image_2d_view_of_3d VK_EXT_image_robustness VK_EXT_image_sliced_view_of_3d VK_EXT_image_view_min_lod VK_EXT_index_type_uint8 VK_EXT_inline_uniform_block VK_EXT_legacy_vertex_attributes VK_EXT_line_rasterization VK_EXT_load_store_op_none VK_EXT_memory_budget VK_EXT_memory_priority VK_EXT_mesh_shader VK_EXT_multi_draw VK_EXT_multisampled_render_to_single_sampled VK_EXT_multisampled_render_to_swapchain VK_EXT_mutable_descriptor_type VK_EXT_nested_command_buffer VK_EXT_non_seamless_cube_map VK_EXT_pageable_device_local_memory VK_EXT_pipeline_creation_cache_control VK_EXT_pipeline_creation_feedback VK_EXT_pipeline_library_group_handles VK_EXT_pipeline_protected_access VK_EXT_pipeline_robustness VK_EXT_post_depth_coverage VK_EXT_primitive_restart_index VK_EXT_primitive_topology_list_restart VK_EXT_primitives_generated_query VK_EXT_private_data VK_EXT_provoking_vertex VK_EXT_queue_family_foreign VK_EXT_rasterization_order_attachment_access VK_EXT_robustness2 VK_EXT_sample_locations VK_EXT_sampler_filter_minmax VK_EXT_scalar_block_layout VK_EXT_separate_stencil_usage VK_EXT_shader_atomic_float VK_EXT_shader_atomic_float2 VK_EXT_shader_demote_to_helper_invocation VK_EXT_shader_image_atomic_int64 VK_EXT_shader_object VK_EXT_shader_replicated_composites VK_EXT_shader_stencil_export VK_EXT_shader_subgroup_ballot VK_EXT_shader_subgroup_vote VK_EXT_shader_viewport_index_layer VK_EXT_subgroup_size_control VK_EXT_swapchain_maintenance1 VK_EXT_texel_buffer_alignment VK_EXT_tooling_info VK_EXT_transform_feedback VK_EXT_vertex_attribute_divisor VK_EXT_vertex_input_dynamic_state VK_EXT_ycbcr_2plane_444_formats VK_EXT_ycbcr_image_arrays VK_EXT_zero_initialize_device_memory VK_AMDX_shader_enqueue VK_ARM_rasterization_order_attachment_access VK_GOOGLE_decorate_string VK_GOOGLE_hlsl_functionality1 VK_GOOGLE_user_type VK_NV_cooperative_matrix2
+INFO         | Disabling sparse binding feature support
+ERROR        | Setting read-only feature 'GLAsyncSwap' to '0'
+INFO         | Feature 'GLAsyncSwap' (50) is overridden to 'disabled'
+INFO         | Sending adb public key [QAAAAFlw66UXKEM/7aXF++WwU2oRT/GaX0wEIamyJMXWv1MRdFCIja5Py5xJzgLWgjyw1FhXo4az/2xuAe65y8X/p3JXldSGxIXLA/eACEP330GiDCDJGQdt2kb9Q+c5ClTFBvfyb8uPJIOjGPL5ANDxBtUSf+wiukpUvt5fm343Yfx30j4Mlff124SPlL4CJGbzI6rC4INw3OpW1Wo0UgR47+wP8R1nIC4jCTIYhpdA+ga7pLRUEN5Lfv92Ne1p5V79TCxTVAhpTA3Zisu5eCgi0norllayn3H1Jbpp7oLEjSn4sZfDElc78H4Sh+uR3VJW5SUadqpvXMTDvy99jJxpm6XQ+4GsvULXCF8UKZF+o2sobbVvzmRP4xGKhywetHEQW75fojjAb9pN6w1yQ1LzoEQbNDnVSIaXvjElZ6ZkPp6sAO0/7hjq0ZTji3ZnVvRjEENlhj2on8XazQK6M7rEaB/srkAndk//fwzPw0bljkaG3V5LRQkfWjrBT+1oM5nMn6rE1ESHa17sCHhmCD6tr64ji695lOokH2YrAfe9FTdu3No37pg7mjzlFJs88Qu11k1WwYLtTc146udSAWoijagzQuBIDz1ShQAmgf/5lDSK5bcvldK0gy+3dfYBmUTjoEcJBLNmgDbtxxiDgl3lbbC98uLjDsfQs1ZxHR/zZAM2YiTqeQEAAQA= runner@unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.aemu_feature_overrides_disabled=textureCompressionAstcLdrKHR:sampleShadingOES:sampleVariablesOES:shaderMultisampleInterpolationOES:copyImageEXT:drawBuffersIndexedEXT:geometryShaderEXT:gpuShader5EXT:primitiveBoundingBoxEXT:shaderIoBlocksEXT:textureBorderClampEXT:textureBufferEXT:textureCubeMapArrayEXT:drawElementsBaseVertexOES:colorBufferFloatEXT:robustnessKHR:tessellationShaderEXT:tessellationShaderOES:geometryShaderEXT:geometryShaderOES
+INFO         |   androidboot.hardware.angle_feature_overrides_disabled=exposeN*
+INFO         |   androidboot.hardware.angle_feature_overrides_enabled=
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.hardwareegl=angle
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196609
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAFlw66UXKEM/7aXF++WwU2oRT/GaX0wEIamyJMXWv1MRdFCIja5Py5xJzgLWgjyw1FhXo4az/2xuAe65y8X/p3JXldSGxIXLA/eACEP330GiDCDJGQdt2kb9Q+c5ClTFBvfyb8uPJIOjGPL5ANDxBtUSf+wiukpUvt5fm343Yfx30j4Mlff124SPlL4CJGbzI6rC4INw3OpW1Wo0UgR47+wP8R1nIC4jCTIYhpdA+ga7pLRUEN5Lfv92Ne1p5V79TCxTVAhpTA3Zisu5eCgi0norllayn3H1Jbpp7oLEjSn4sZfDElc78H4Sh+uR3VJW5SUadqpvXMTDvy99jJxpm6XQ+4GsvULXCF8UKZF+o2sobbVvzmRP4xGKhywetHEQW75fojjAb9pN6w1yQ1LzoEQbNDnVSIaXvjElZ6ZkPp6sAO0/7hjq0ZTji3ZnVvRjEENlhj2on8XazQK6M7rEaB/srkAndk//fwzPw0bljkaG3V5LRQkfWjrBT+1oM5nMn6rE1ESHa17sCHhmCD6tr64ji695lOokH2YrAfe9FTdu3No37pg7mjzlFJs88Qu11k1WwYLtTc146udSAWoijagzQuBIDz1ShQAmgf/5lDSK5bcvldK0gy+3dfYBmUTjoEcJBLNmgDbtxxiDgl3lbbC98uLjDsfQs1ZxHR/zZAM2YiTqeQEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=kofte
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=720x1280
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=b3271ba499104f4631ae3723913d5c12574e01715fce5b82d60beed097ead264
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6720
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7f5091a01000 as it is in the protected range from 0x7f4f11a00000 to 0x7f5091c00000
+pc_memory_init: above 4g size: c0000000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/4173/jwks/504b984d-75f9-4bab-884d-69043c76a411/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/4173/jwks/504b984d-75f9-4bab-884d-69043c76a411 for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_4173.ini
+INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Setting display: 0 configuration to: 720x1280, dpi: 280x280 
+INFO         | setDisplayActiveConfig: id:0, 720x1280
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+INFO         | Created VkInstance:0x55ec41ad3000 for application:'surfaceflinger' engine:'ANGLE'.
+INFO         | Created VkDevice:0x55ec42d03000 for application:'surfaceflinger' instance:0x55ec41ad3000. ASTC emulation:on CPU decoding:off. Protected memory:off
+INFO         | External fence pool for 0x55ec42d03000 has increased to size 6
+INFO         | External fence pool for 0x55ec42d03000 has increased to size 7
+INFO         | External fence pool for 0x55ec42d03000 has increased to size 8
+INFO         | External fence pool for 0x55ec42d03000 has increased to size 9
+INFO         | Created VkInstance:0x55ec41a4c000 for application:'com.android.settings' engine:'ANGLE'.
+INFO         | Created VkDevice:0x55ec67b2e000 for application:'com.android.settings' instance:0x55ec41a4c000. ASTC emulation:on CPU decoding:off. Protected memory:off
+INFO         | Created VkInstance:0x55ec6c588000 for application:'com.android.systemui' engine:'ANGLE'.
+INFO         | Created VkDevice:0x55ec6c556000 for application:'com.android.systemui' instance:0x55ec6c588000. ASTC emulation:on CPU decoding:off. Protected memory:off
+INFO         | Boot completed in 28990 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+INFO         | Created VkInstance:0x55ec6ea5a800 for application:'com.google.android.apps.nexuslauncher' engine:'ANGLE'.
+INFO         | Created VkDevice:0x55ec4c691000 for application:'com.google.android.apps.nexuslauncher' instance:0x55ec6ea5a800. ASTC emulation:on CPU decoding:off. Protected memory:off
+INFO         | Created VkInstance:0x55ec723b3800 for application:'system_server' engine:'ANGLE'.
+INFO         | Created VkDevice:0x55ec67b33000 for application:'system_server' instance:0x55ec723b3800. ASTC emulation:on CPU decoding:off. Protected memory:off
+INFO         | Destroyed VkDevice:0x55ec67b33000
+INFO         | Destroyed VkInstance:0x55ec723b3800 for application:'system_server' engine:'ANGLE'.
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user current --category com.android.internal.emulation.pixel_6 ' failed: 'adb: device offline'
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user 0 --category com.android.internal.emulation.pixel_6 ' failed: 'adb: device offline'
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user current --category com.android.internal.emulation.pixel_6 ' failed: 'adb: device 'emulator-5554' not found'
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user 0 --category com.android.internal.emulation.pixel_6 ' failed: 'adb: device 'emulator-5554' not found'
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user 0 --category com.android.internal.emulation.pixel_6 ' failed: 'adb: device 'emulator-5554' not found'
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user current --category com.android.internal.emulation.pixel_6 ' failed: 'adb: device 'emulator-5554' not found'
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user current --category com.android.systemui.emulation.pixel_6 ' failed: 'adb: device 'emulator-5554' not found'
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user 0 --category com.android.systemui.emulation.pixel_6 ' failed: 'adb: device 'emulator-5554' not found'
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user current --category com.android.systemui.emulation.pixel_6 ' failed: 'adb: device 'emulator-5554' not found'
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user 0 --category com.android.systemui.emulation.pixel_6 ' failed: 'adb: device 'emulator-5554' not found'
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user current --category com.android.systemui.emulation.pixel_6 ' failed: 'adb: device 'emulator-5554' not found'
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user 0 --category com.android.systemui.emulation.pixel_6 ' failed: 'adb: device 'emulator-5554' not found'
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell am broadcast -a com.android.emulator.multidisplay.START -n com.android.emulator.multidisplay/.MultiDisplayServiceReceiver --user 0 ' failed: 'adb: device 'emulator-5554' not found'
+INFO         | Created VkInstance:0x55ec702d4000 for application:'com.google.android.gms' engine:'ANGLE'.
+INFO         | Created VkDevice:0x55ec725c7000 for application:'com.google.android.gms' instance:0x55ec702d4000. ASTC emulation:on CPU decoding:off. Protected memory:off
+INFO         | Destroyed VkDevice:0x55ec725c7000
+INFO         | Destroyed VkInstance:0x55ec702d4000 for application:'com.google.android.gms' engine:'ANGLE'.
+INFO         | Created VkInstance:0x55ec792be000 for application:'com.google.android.gms' engine:'ANGLE'.
+INFO         | Created VkDevice:0x55ec42cfe000 for application:'com.google.android.gms' instance:0x55ec792be000. ASTC emulation:on CPU decoding:off. Protected memory:off
+INFO         | Created VkInstance:0x55ec70308000 for application:'vkjson_info' engine:''.
+INFO         | Destroyed VkInstance:0x55ec70308000 for application:'vkjson_info' engine:''.
+INFO         | External fence pool for 0x55ec42d03000 has increased to size 10
+INFO         | Created VkInstance:0x55ec7c82f800 for application:'com.google.android.gms.unstable' engine:'ANGLE'.
+INFO         | Created VkDevice:0x55ec73039000 for application:'com.google.android.gms.unstable' instance:0x55ec7c82f800. ASTC emulation:on CPU decoding:off. Protected memory:off
+INFO         | Destroyed VkDevice:0x55ec73039000
+INFO         | Destroyed VkInstance:0x55ec7c82f800 for application:'com.google.android.gms.unstable' engine:'ANGLE'.
+INFO         | Destroyed VkDevice:0x55ec67b2e000
+INFO         | Destroyed VkInstance:0x55ec41a4c000 for application:'com.android.settings' engine:'ANGLE'.
+INFO         | Created VkInstance:0x55ec4c28f000 for application:'com.google.android.gms.unstable' engine:'ANGLE'.
+INFO         | Created VkDevice:0x55ec6c55b000 for application:'com.google.android.gms.unstable' instance:0x55ec4c28f000. ASTC emulation:on CPU decoding:off. Protected memory:off
+INFO         | Destroyed VkDevice:0x55ec6c55b000
+INFO         | Destroyed VkInstance:0x55ec4c28f000 for application:'com.google.android.gms.unstable' engine:'ANGLE'.
+INFO         | Created VkInstance:0x55ec82c47800 for application:'com.google.android.gms.unstable' engine:'ANGLE'.
+INFO         | Created VkDevice:0x55ec81a32000 for application:'com.google.android.gms.unstable' instance:0x55ec82c47800. ASTC emulation:on CPU decoding:off. Protected memory:off
+INFO         | Destroyed VkDevice:0x55ec81a32000
+INFO         | Destroyed VkInstance:0x55ec82c47800 for application:'com.google.android.gms.unstable' engine:'ANGLE'.
+INFO         | Created VkInstance:0x55ec816cb000 for application:'com.google.android.gms.unstable' engine:'ANGLE'.
+INFO         | Created VkDevice:0x55ec81a37000 for application:'com.google.android.gms.unstable' instance:0x55ec816cb000. ASTC emulation:on CPU decoding:off. Protected memory:off
+INFO         | Destroyed VkDevice:0x55ec81a37000
+INFO         | Destroyed VkInstance:0x55ec816cb000 for application:'com.google.android.gms.unstable' engine:'ANGLE'.
+INFO         | Created VkInstance:0x55ec816c8000 for application:'com.google.android.gms.unstable' engine:'ANGLE'.
+INFO         | Created VkDevice:0x55ec81a32000 for application:'com.google.android.gms.unstable' instance:0x55ec816c8000. ASTC emulation:on CPU decoding:off. Protected memory:off
+INFO         | Destroyed VkDevice:0x55ec81a32000
+INFO         | Destroyed VkInstance:0x55ec816c8000 for application:'com.google.android.gms.unstable' engine:'ANGLE'.
+INFO         | Created VkInstance:0x55ec816c8000 for application:'com.google.android.gms.unstable' engine:'ANGLE'.
+INFO         | Created VkDevice:0x55ec81a32000 for application:'com.google.android.gms.unstable' instance:0x55ec816c8000. ASTC emulation:on CPU decoding:off. Protected memory:off
+INFO         | Destroyed VkDevice:0x55ec81a32000
+INFO         | Destroyed VkInstance:0x55ec816c8000 for application:'com.google.android.gms.unstable' engine:'ANGLE'.
+INFO         | Created VkInstance:0x55ec816c8000 for application:'com.google.android.gms.unstable' engine:'ANGLE'.
+INFO         | Created VkDevice:0x55ec81a32000 for application:'com.google.android.gms.unstable' instance:0x55ec816c8000. ASTC emulation:on CPU decoding:off. Protected memory:off
+INFO         | Destroyed VkDevice:0x55ec81a32000
+INFO         | Destroyed VkInstance:0x55ec816c8000 for application:'com.google.android.gms.unstable' engine:'ANGLE'.
+INFO         | Created VkInstance:0x55ec79d30800 for application:'com.dragony1905.cigkofteci' engine:'ANGLE'.
+INFO         | Created VkDevice:0x55ec73034000 for application:'com.dragony1905.cigkofteci' instance:0x55ec79d30800. ASTC emulation:on CPU decoding:off. Protected memory:off
+INFO         | Destroyed VkDevice:0x55ec73034000
+INFO         | Destroyed VkInstance:0x55ec79d30800 for application:'com.dragony1905.cigkofteci' engine:'ANGLE'.
+INFO         | Created VkInstance:0x55ec82c1d800 for application:'com.dragony1905.cigkofteci' engine:'ANGLE'.
+INFO         | Created VkDevice:0x55ec41aee000 for application:'com.dragony1905.cigkofteci' instance:0x55ec82c1d800. ASTC emulation:on CPU decoding:off. Protected memory:off
+INFO         | Created VkInstance:0x55ec83979800 for application:'CigKofteciSimulator' engine:'UnrealEngine5.9'.
+INFO         | Destroyed VkInstance:0x55ec83979800 for application:'CigKofteciSimulator' engine:'UnrealEngine5.9'.
+INFO         | Wait for emulator (pid 4173) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)
+
+USER_INFO    | Snapshots have been disabled by the user, save request is ignored.
+INFO         | Saving snapshot 'default_boot' took 0 ms
+INFO         | removeAll
+INFO         | Destroyed VkDevice:0x55ec41aee000
+INFO         | Destroyed VkInstance:0x55ec82c1d800 for application:'com.dragony1905.cigkofteci' engine:'ANGLE'.
+INFO         | Destroyed VkDevice:0x55ec42cfe000
+INFO         | Destroyed VkInstance:0x55ec792be000 for application:'com.google.android.gms' engine:'ANGLE'.
+INFO         | Destroyed VkDevice:0x55ec4c691000
+INFO         | Destroyed VkInstance:0x55ec6ea5a800 for application:'com.google.android.apps.nexuslauncher' engine:'ANGLE'.
+INFO         | Destroyed VkDevice:0x55ec6c556000
+INFO         | Destroyed VkInstance:0x55ec6c588000 for application:'com.android.systemui' engine:'ANGLE'.
+INFO         | Destroyed VkDevice:0x55ec42d03000
+INFO         | Destroyed VkInstance:0x55ec41ad3000 for application:'surfaceflinger' engine:'ANGLE'.
+WARNING      | Netsim Wifi dns:///localhost:42255 is gone due to Stream removed (CANCELLED)

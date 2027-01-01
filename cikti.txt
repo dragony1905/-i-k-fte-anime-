@@ -1,0 +1,127 @@
+[11:04:33] öykünücü kuruluyor
+crw-rw-rw- 1 root kvm 10, 232 Jan  1 11:04 /dev/kvm
+Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+01-01 11:05:14.683  2935  2935 D adb     : auth.cpp:62 generate_key(/home/runner/.android/adbkey)...
+[11:05:14] deneniyor: system-images;android-36;google_apis;x86_64
+[11:06:32] Android açıldı (lavapipe, 44 sn civarı)
+[11:06:32] android-36_google_apis işlemci türleri: x86_64,arm64-v8a
+  ro.build.version.release = 16
+  ro.hardware.vulkan = ranchu
+  ro.opengles.version = 196609
+  ro.dalvik.vm.native.bridge = libndk_translation.so
+  feature:android.hardware.vulkan.compute
+  feature:android.hardware.vulkan.level=1
+  feature:android.hardware.vulkan.version=4206592
+  feature:android.software.opengles.deqp.level=132711169
+  feature:android.software.vulkan.deqp.level=132711169
+				"apiVersion" : 4206592.0,
+				"deviceName" : "llvmpipe (LLVM 21.1.8, 256 bits)",
+				"driverVersion" : 109056099.0,
+	"apiVersion" : 4210688.0,
+Performing Streamed Install
+Success
+/tmp/UECommandLine.txt: 1 file pushed, 0 skipped. 1.5 MB/s (96 bytes in 0.000s)
+0
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/product/etc/selinux/product_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+		/odm/etc/selinux/odm_file_contexts
+-project="../../../CigKofteciSimulator/CigKofteciSimulator.uproject" -DP=Android_PowerVR_GE8xxx
+GLES: Google Inc. (Mesa), ANGLE (Mesa, Vulkan 1.3.0 (llvmpipe (LLVM 21.1.8 256 bits) (0x00000000)), Mesa-26.1.99), OpenGL ES 3.1.0 (ANGLE 2.1 git hash: 1166eec4c0b125e9e945196acfc549983ef72b18)
+GL_AMD_performance_monitor GL_ANGLE_base_vertex_base_instance_shader_builtin GL_ANGLE_blob_cache GL_ANGLE_client_arrays GL_ANGLE_clip_cull_distance GL_ANGLE_compressed_texture_etc GL_ANGLE_copy_textur
+[11:07:14] açıldı
+text="OK"
+text="This device only supports OpenGL ES 2/3/3.1 which is not supported, only supports ES 3.2+ "
+text="Unable to run on this device!"
+[11:08:13] bu sanal aygıtın grafik desteği yetmiyor
+01-01 11:07:13.416   675   706 I ActivityManager: Start proc 4453:com.dragony1905.cigkofteci/u0a216 for next-top-activity {com.dragony1905.cigkofteci/com.epicgames.unreal.SplashActivity}
+01-01 11:07:14.397  4453  4490 V UE      : [NetworkChangedManager] Network Capabilities changed, has Internet: true
+01-01 11:07:14.397  4453  4490 V UE      : [NetworkChangedManager] No network state set yet, setting naive network state checking connection fully.
+01-01 11:07:14.398  4453  4490 V UE      : [NetworkChangedManager] Network connectivity changed. New connectivity state: CONNECTION_AVAILABLE
+01-01 11:07:14.398  4453  4490 V UE      : [NetworkChangedManager] Network Blocked Status changed, Blocked: false
+01-01 11:07:14.399  4453  4496 V UE      : [NetworkChangedManager] Verifying internet connection with host: https://example.com/
+01-01 11:07:14.922  4453  4453 D UE      : [GameActivity] LIFECYCLE: GameActivity.onCreate() called!, this=com.epicgames.unreal.GameActivity@e9fc613
+01-01 11:07:14.922  4453  4453 D UE      : [GameActivity] Found ProjectName = CigKofteciSimulator
+01-01 11:07:14.922  4453  4453 D UE      : [GameActivity] Found AppType = 
+01-01 11:07:14.922  4453  4453 D UE      : [GameActivity] UI hiding set to true
+01-01 11:07:14.922  4453  4453 D UE      : [GameActivity] BuildConfiguration set to Shipping
+01-01 11:07:14.922  4453  4453 D UE      : [GameActivity] UseExternalFilesDir set to true
+01-01 11:07:14.922  4453  4453 D UE      : [GameActivity] SupportsVulkan set to true
+01-01 11:07:14.949  4453  4504 D UE      : [GameActivity] Using commandline from: /data/user/0/com.dragony1905.cigkofteci/files/UnrealGame/CigKofteciSimulator/UECommandLine.txt
+01-01 11:07:14.949  4453  4504 D UE      : [GameActivity] Parsing commandline: -project="../../../CigKofteciSimulator/CigKofteciSimulator.uproject" -DP=Android_PowerVR_GE8xxx
+01-01 11:07:14.955  4453  4504 D UE      : [GameActivity] failed to get bytes from asset java.io.FileNotFoundException: configrules.bin.png
+01-01 11:07:14.956  4453  4504 D UE      : [GameActivity] $$$ configrules: run config rules
+01-01 11:07:14.956  4453  4504 D UE      : [GameActivity] failed to get bytes from asset java.io.FileNotFoundException: configrules.bin.png
+01-01 11:07:14.956  4453  4504 D UE      : [GameActivity] configrulesversion: no data
+01-01 11:07:14.956  4453  4504 D UE      : [GameActivity] configrulesversion: no data
+01-01 11:07:14.956  4453  4504 D UE      : [GameActivity] configrulesversion: no data
+01-01 11:07:14.956  4453  4504 D UE      : [GameActivity] $$$ configrules: start parsing
+01-01 11:07:14.960  4453  4504 D UE      : [GameActivity] $$$ configrules: run completed
+01-01 11:07:15.185  4453  4496 V UE      : [NetworkChangedManager] Unable to connect to: https://example.com/
+01-01 11:07:15.185  4453  4496 V UE      : [NetworkChangedManager] Verifying internet connection with host: https://google.com/
+01-01 11:07:16.360  4453  4453 D UE      : [GameActivity] LIFECYCLE: GameActivity.onCreateBody(), activityContext = com.epicgames.unreal.GameActivity@e9fc613
+01-01 11:07:16.377  4453  4496 V UE      : [NetworkChangedManager] Connectivity hasn't changed. Current state: CONNECTION_AVAILABLE
+01-01 11:07:16.377  4453  4496 V UE      : [NetworkChangedManager] Full network check complete. State: CONNECTION_AVAILABLE
+01-01 11:07:16.403  4453  4453 D UE      : [GameActivity] Target SDK is 35.  This may cause issues if permissions are denied by the user.
+[11:08:26] deneniyor: system-images;android-35;google_apis;x86_64
+[11:09:32] Android açıldı (lavapipe, 36 sn civarı)
+[11:09:32] android-35_google_apis işlemci türleri: x86_64,arm64-v8a
+  ro.build.version.release = 15
+  ro.hardware.vulkan = ranchu
+  ro.opengles.version = 196609
+  ro.dalvik.vm.native.bridge = libndk_translation.so
+  feature:android.hardware.vulkan.compute
+  feature:android.hardware.vulkan.level=1
+  feature:android.hardware.vulkan.version=4206592
+  feature:android.software.opengles.deqp.level=132645633
+  feature:android.software.vulkan.deqp.level=132645633
+				"apiVersion" : 4206592.0,
+				"deviceName" : "llvmpipe (LLVM 21.1.8, 256 bits)",
+				"driverVersion" : 109056099.0,
+	"apiVersion" : 4206592.0,
+Performing Streamed Install
+Success
+/tmp/UECommandLine.txt: 1 file pushed, 0 skipped. 1.6 MB/s (96 bytes in 0.000s)
+0
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+-project="../../../CigKofteciSimulator/CigKofteciSimulator.uproject" -DP=Android_PowerVR_GE8xxx
+GLES: Google Inc. (Mesa), ANGLE (Mesa, Vulkan 1.3.0 (llvmpipe (LLVM 21.1.8 256 bits) (0x00000000)), Mesa-26.1.99), OpenGL ES 3.1.0 (ANGLE 2.1.0 git hash: unknown hash)
+GL_AMD_performance_monitor GL_ANGLE_base_vertex_base_instance GL_ANGLE_base_vertex_base_instance_shader_builtin GL_ANGLE_client_arrays GL_ANGLE_clip_cull_distance GL_ANGLE_compressed_texture_etc GL_AN
+[11:10:09] açıldı
+text="OK"
+text="This device only supports OpenGL ES 2/3/3.1 which is not supported, only supports ES 3.2+ "
+text="Unable to run on this device!"
+[11:11:04] bu sanal aygıtın grafik desteği yetmiyor
+01-01 11:10:07.863   593   626 I ActivityManager: Start proc 4144:com.dragony1905.cigkofteci/u0a209 for next-top-activity {com.dragony1905.cigkofteci/com.epicgames.unreal.SplashActivity}
+01-01 11:10:08.398  4144  4160 V UE      : [NetworkChangedManager] Network Capabilities changed, has Internet: true
+01-01 11:10:08.398  4144  4160 V UE      : [NetworkChangedManager] No network state set yet, setting naive network state checking connection fully.
+01-01 11:10:08.399  4144  4160 V UE      : [NetworkChangedManager] Network connectivity changed. New connectivity state: CONNECTION_AVAILABLE
+01-01 11:10:08.400  4144  4160 V UE      : [NetworkChangedManager] Network Blocked Status changed, Blocked: false
+01-01 11:10:08.400  4144  4162 V UE      : [NetworkChangedManager] Verifying internet connection with host: https://example.com/
+01-01 11:10:08.650  4144  4144 D UE      : [GameActivity] LIFECYCLE: GameActivity.onCreate() called!, this=com.epicgames.unreal.GameActivity@a13dd84
+01-01 11:10:08.651  4144  4144 D UE      : [GameActivity] Found ProjectName = CigKofteciSimulator
+01-01 11:10:08.651  4144  4144 D UE      : [GameActivity] Found AppType = 
+01-01 11:10:08.651  4144  4144 D UE      : [GameActivity] UI hiding set to true
+01-01 11:10:08.651  4144  4144 D UE      : [GameActivity] BuildConfiguration set to Shipping
+01-01 11:10:08.651  4144  4144 D UE      : [GameActivity] UseExternalFilesDir set to true
+01-01 11:10:08.651  4144  4144 D UE      : [GameActivity] SupportsVulkan set to true
+01-01 11:10:08.986  4144  4182 D UE      : [GameActivity] Using commandline from: /data/user/0/com.dragony1905.cigkofteci/files/UnrealGame/CigKofteciSimulator/UECommandLine.txt
+01-01 11:10:08.986  4144  4182 D UE      : [GameActivity] Parsing commandline: -project="../../../CigKofteciSimulator/CigKofteciSimulator.uproject" -DP=Android_PowerVR_GE8xxx
+01-01 11:10:09.124  4144  4182 D UE      : [GameActivity] failed to get bytes from asset java.io.FileNotFoundException: configrules.bin.png
+01-01 11:10:09.137  4144  4182 D UE      : [GameActivity] $$$ configrules: run config rules
+01-01 11:10:09.137  4144  4182 D UE      : [GameActivity] failed to get bytes from asset java.io.FileNotFoundException: configrules.bin.png
+01-01 11:10:09.158  4144  4162 V UE      : [NetworkChangedManager] Unable to connect to: https://example.com/
+01-01 11:10:09.158  4144  4162 V UE      : [NetworkChangedManager] Verifying internet connection with host: https://google.com/
+01-01 11:10:09.172  4144  4182 D UE      : [GameActivity] configrulesversion: no data
+01-01 11:10:09.172  4144  4182 D UE      : [GameActivity] configrulesversion: no data
+01-01 11:10:09.172  4144  4182 D UE      : [GameActivity] configrulesversion: no data
+01-01 11:10:09.172  4144  4182 D UE      : [GameActivity] $$$ configrules: start parsing
+01-01 11:10:09.181  4144  4182 D UE      : [GameActivity] $$$ configrules: run completed
+01-01 11:10:10.074  4144  4144 D UE      : [GameActivity] LIFECYCLE: GameActivity.onCreateBody(), activityContext = com.epicgames.unreal.GameActivity@a13dd84
+01-01 11:10:10.100  4144  4144 D UE      : [GameActivity] Target SDK is 35.  This may cause issues if permissions are denied by the user.
+[11:11:16] Oyunu açık tutan Android görüntüsü yok
