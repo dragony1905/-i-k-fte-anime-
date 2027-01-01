@@ -171,6 +171,7 @@ public:
 	bool FeedCat(int32_t Cat);
 	static constexpr FYen SnackPrice = 120;
 	bool IsSnackCartOpen() const { return Clock.Hour() >= 8.0f && Clock.Hour() < 19.0f; }
+	ECommand RepairCar(float Dent);                              // yol yardımı gelir, hasarı onarır (RepairPrice)
 	ECommand RentCar();                                          // paylaşımlı otomobilin günlük kirası (CarRent)
 	ECommand BoardTrain(int32_t Stop);                           // kapıdaki trene bilet; tren kalkar
 	void TrainTrip(int32_t To);                                  // yol: süre işler, tren karşı istasyona girer

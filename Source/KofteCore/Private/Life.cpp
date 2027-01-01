@@ -631,6 +631,14 @@ ECommand FGameSim::RentCar()
 	return ECommand::Ok;
 }
 
+ECommand FGameSim::RepairCar(float Dent)
+{
+	if (Dent <= 0.0f) return ECommand::NotNow;
+	if (Cash < RepairPrice(Dent)) return ECommand::NoMoney;
+	Book(ELedger::Personal, RepairPrice(Dent));
+	return ECommand::Ok;
+}
+
 ECommand FGameSim::BoardTrain(int32_t Stop)
 {
 	FTrain& T = Town.TrainAt(Stop);

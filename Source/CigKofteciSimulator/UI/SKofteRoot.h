@@ -31,11 +31,13 @@ private:
 class SKofteTouch : public SLeafWidget
 {
 public:
+	static inline FVector2f Spots[4] = {FVector2f::ZeroVector, FVector2f::ZeroVector, FVector2f::ZeroVector, FVector2f::ZeroVector}; // test: direksiyon, gaz, fren, el freninin ekrandaki yeri
 	SLATE_BEGIN_ARGS(SKofteTouch) {}
 	SLATE_END_ARGS()
 	void Construct(const FArguments& A, AKofteController* InPC) { PC = InPC; }
 	virtual FVector2D ComputeDesiredSize(float) const override { return FVector2D(1, 1); }
 	virtual int32 OnPaint(const FPaintArgs& Args, const FGeometry& G, const FSlateRect& Clip, FSlateWindowElementList& Out, int32 Layer, const FWidgetStyle& Style, bool bEnabled) const override;
+	virtual void Tick(const FGeometry& G, const double Now, const float Dt) override;
 	virtual FReply OnMouseButtonDown(const FGeometry& G, const FPointerEvent& E) override;
 	virtual FReply OnMouseMove(const FGeometry& G, const FPointerEvent& E) override;
 	virtual FReply OnMouseButtonUp(const FGeometry& G, const FPointerEvent& E) override;
@@ -45,6 +47,15 @@ public:
 
 private:
 	bool Cooking() const;
+	// Sürerken yürüme çubuğunun yerine direksiyon, gaz, fren, el freni ve kamera düğmesi gelir
+	enum { Gas, Brake, Hand, View, NumPedals };
+	bool Steering() const;
+	void Lay(const FGeometry& G, FVector2f& Wheel, FSlateRect (&Out)[NumPedals]) const; // ekrandaki yerleri; solaklar için aynalı
+	void Drive();                 // basılı pedalları oyuna iletir
+	void Loose();                 // bütün parmakları bırakır
+	int32 PedalFinger[NumPedals] = {-1, -1, -1, -1};
+	float Turn = 0.0f;            // direksiyon, sağa +
+	bool bDrove = false;
 	bool bDrag = false;            // fotoğraf modunda fareyle sürükleyip bakma
 	FVector2D Pixels(const FGeometry& G, const FPointerEvent& E) const;
 	TWeakObjectPtr<AKofteController> PC;

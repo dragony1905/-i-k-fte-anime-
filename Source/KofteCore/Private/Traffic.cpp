@@ -251,6 +251,19 @@ bool FRoadMap::OnRoad(FVec2 P, float Slack) const
 		|| Fillet(TrfK1X - H - 2.5f, TrfK1X - H, TrfK1X - H - 2.5f) || Fillet(TrfK1X + H, TrfK1X + H + 2.5f, TrfK1X + H + 2.5f);
 }
 
+const FCabin& Cabin(ECarModel M)
+{
+	// Tools/Blender/props_vehicles_rail.py CABIN ile aynı
+	constexpr float Deg = Pi / 180.0f;
+	static const FCabin T[] = {
+		{{-0.025f, 0.31f, 0.56f}, {0.455f, 0.31f, 0.90f}, 0.165f, 22.0f * Deg},
+		{{0.455f, 0.31f, 0.74f}, {0.935f, 0.31f, 1.08f}, 0.165f, 26.0f * Deg},
+		{{-0.06f, 0.37f, 0.56f}, {0.43f, 0.37f, 0.90f}, 0.170f, 22.0f * Deg},
+		{{2.02f, 0.52f, 1.10f}, {2.50f, 0.52f, 1.43f}, 0.200f, 38.0f * Deg},
+	};
+	return T[Idx(M)];
+}
+
 const FCarModel& Info(ECarModel M)
 {
 	// Content/Data/vehicles.json ölçüleri

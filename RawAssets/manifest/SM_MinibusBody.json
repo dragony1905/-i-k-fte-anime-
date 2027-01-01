@@ -4,7 +4,7 @@
  "type": "static",
  "fbx": "RawAssets/Meshes/Environment/SM_MinibusBody.fbx",
  "glb": "RawAssets/Meshes/Environment/SM_MinibusBody.glb",
- "triangles": 3678,
+ "triangles": 7292,
  "dimensions_m": [
   2.364,
   6.317,
@@ -13,11 +13,14 @@
  "materials": [
   "M_CarPaint",
   "M_Rubber",
-  "M_GlassDark",
+  "M_Glass",
   "M_Plastic",
+  "M_Fabric",
+  "M_MetalBrushed",
   "M_Chrome",
   "M_MetalPainted",
   "M_SignsProps",
+  "M_GlassDark",
   "M_PaperGlow"
  ],
  "collisions": 2,

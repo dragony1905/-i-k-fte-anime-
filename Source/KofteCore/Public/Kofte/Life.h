@@ -118,6 +118,7 @@ constexpr FYen BusFare = 210;
 constexpr FYen TrainFare = 180;
 constexpr double TrainMinutes = 8.0; // iki istasyon arası, görünmeyen bölüm
 constexpr FYen CarRent = 400;  // paylaşımlı otomobil: o gün boyunca
+constexpr FYen RepairPrice(float Dent) { return 200 + static_cast<FYen>(Dent * 36.0f) * 50; } // hasar 0..1
 constexpr float BusMinutes = 5.0f; // bir durak arası
 constexpr bool IsBusRunning(float Hour) { return Hour >= 6.0f && Hour < 23.0f; }
 

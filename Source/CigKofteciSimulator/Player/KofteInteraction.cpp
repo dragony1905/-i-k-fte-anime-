@@ -59,7 +59,7 @@ void UKofteInteraction::Scan()
 	{
 		const FVector At = Hero->GetActorLocation();
 		if (Garage->CanLeave()) Offer(EKofteUse::LeaveRide, 0, At, 100.0, 1.0, INVTEXT("İn"), FText::GetEmpty(), "kapi_acik");
-		Offer(EKofteUse::Horn, 1, At, 100.0, 1.6, Garage->Kind() == ERide::Car ? INVTEXT("Korna") : INVTEXT("Zil"), INVTEXT("Boşluk: fren"), "bilgi");
+		Offer(EKofteUse::Horn, 1, At, 100.0, 1.6, Garage->Kind() == ERide::Car ? INVTEXT("Korna") : INVTEXT("Zil"), INVTEXT("Boşluk: el freni"), "bilgi");
 		Rank();
 		return;
 	}
@@ -255,6 +255,7 @@ void UKofteInteraction::Scan()
 		FVector RideAt;
 		const int32 Id = Garage->Near(Me, RideAt);
 		if (Id >= 0 && Garage->KindOf(Id) == ERide::Car) Add(EKofteUse::Drive, Id, RideAt, 260.0, 0.8, INVTEXT("Otomobili sür"), Garage->IsPaid(S.Clock.Day) ? INVTEXT("Bugünkü kirası ödendi") : FText::Format(INVTEXT("Paylaşımlı araç · günlük {0}"), KofteUE::YenText(CarRent)), "kamyon");
+		if (Id >= 0 && Garage->Dent(Id) > 0.05f) Add(EKofteUse::Mend, Id, RideAt, 260.0, 1.0, INVTEXT("Otomobili onart"), FText::Format(INVTEXT("Hasar %{0} · {1}"), KofteUE::Num(Garage->Dent(Id) * 100.0f), KofteUE::YenText(RepairPrice(Garage->Dent(Id)))), "ayar");
 		else if (Id >= 0) Add(EKofteUse::Drive, Id, RideAt, 170.0, 0.85, INVTEXT("Bisiklete bin"), INVTEXT("Senin bisikletin"), "ruzgar");
 	}
 	// --- otobüs durağı: halka hattın iki komşu durağı
@@ -600,6 +601,16 @@ void UKofteInteraction::Perform(const FKofteTarget& T)
 				if (Audio) Audio->Play("S_Coins", 0.6f);
 			}
 			if (Garage->Ride(T.Id, Hero)) Hero->Emote(EKofteFace::Smile, 4.0f);
+		}
+		break;
+	case EKofteUse::Mend:
+		if (AKofteVehicles* Garage = AKofteVehicles::Get(this))
+		{
+			const FYen Price = RepairPrice(Garage->Dent(T.Id));
+			if (!PC->ReportCommand(S.RepairCar(Garage->Dent(T.Id)))) break;
+			Garage->SetDent(T.Id, 0.0f);
+			PC->Notify(FText::Format(INVTEXT("Otomobil onarıldı · −{0}"), KofteUE::YenText(Price)), "para", 1);
+			if (Audio) Audio->Play("S_Coins", 0.6f);
 		}
 		break;
 	case EKofteUse::LeaveRide: if (AKofteVehicles* Garage = AKofteVehicles::Get(this)) Garage->GetOff(); break;

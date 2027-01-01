@@ -1,4 +1,5 @@
 #pragma once
+#include "Kofte/Drive.h"
 #include "Kofte/Rng.h"
 #include "Kofte/Types.h"
 #include <vector>
@@ -51,6 +52,7 @@ private:
 enum class ECarModel : uint8_t { KeiCar, KeiVan, Taxi, Minibus, Count };
 struct FCarModel { const char* Mesh; const char* Wheel; float Length, Width, WheelBase, Track, WheelR; float Weight; }; // Weight: ne sıklıkta
 KOFTECORE_API const FCarModel& Info(ECarModel M);
+KOFTECORE_API const FCabin& Cabin(ECarModel M);
 
 struct FCar
 {

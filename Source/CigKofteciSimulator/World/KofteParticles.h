@@ -20,7 +20,7 @@ public:
 	virtual void BeginPlay() override;
 	virtual void Tick(float Dt) override;
 	static AKofteParticles* Get(const UObject* Context);
-	void Burst(EKofteMote Kind, const FVector& At, int32 Count, float Spread, float Tone); // tezgâhtan
+	void Burst(EKofteMote Kind, const FVector& At, int32 Count, float Spread, float Tone, float Scale = 1.0f); // tezgâhtan; Scale: çarpma tozu ve motor dumanı için büyütür
 	int32 Alive() const { return AliveNow; }
 	int32 Spawned(EKofteMote Kind) const { return Total[static_cast<int32>(Kind)]; }
 

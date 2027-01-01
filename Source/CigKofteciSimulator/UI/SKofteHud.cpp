@@ -297,8 +297,33 @@ TSharedRef<SWidget> SKofteHud::Bottom()
 						[
 							SNew(SBox).Visibility_Lambda([this]() { const AKofteVehicles* Garage = PC.IsValid() ? AKofteVehicles::Get(PC.Get()) : nullptr; return Garage && Garage->IsDriving() ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
 							[
-								Ui::Panel(SNew(STextBlock).Font(Ui::Font(20, 2)).ColorAndOpacity(Ui::Colors().Accent)
-									.Text_Lambda([this]() { const AKofteVehicles* Garage = PC.IsValid() ? AKofteVehicles::Get(PC.Get()) : nullptr; return FText::Format(INVTEXT("{0} km/sa"), KofteUE::Num(Garage ? FMath::Abs(Garage->Speed()) * 3.6f : 0.0f)); }), FMargin(16, 7), 14)
+								// hız, vites, devir ve hasar
+								Ui::Panel(SNew(SVerticalBox)
+									+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)
+									[
+										SNew(STextBlock).Font(Ui::Font(20, 2)).ColorAndOpacity(Ui::Colors().Accent)
+										.Text_Lambda([this]()
+										{
+											const AKofteVehicles* Garage = PC.IsValid() ? AKofteVehicles::Get(PC.Get()) : nullptr;
+											const FText Pace = FText::Format(INVTEXT("{0} km/sa"), KofteUE::Num(Garage ? FMath::Abs(Garage->Speed()) * 3.6f : 0.0f));
+											if (!Garage || !Garage->IsDriving() || Garage->Kind() != ERide::Car) return Pace;
+											const FDrive& D = Garage->Now();
+											return FText::Format(INVTEXT("{0}  ·  {1}"), Pace, D.Gear < 0 ? INVTEXT("R") : D.IsStill() ? INVTEXT("N") : FText::AsNumber(D.Gear));
+										})
+									]
+									+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 5, 0, 0)
+									[
+										SNew(SKofteBar).Width(150).Height(6)
+										.Visibility_Lambda([this]() { const AKofteVehicles* Garage = PC.IsValid() ? AKofteVehicles::Get(PC.Get()) : nullptr; return Garage && Garage->IsDriving() && Garage->Kind() == ERide::Car ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+										.Color_Lambda([this]() { const AKofteVehicles* Garage = PC.IsValid() ? AKofteVehicles::Get(PC.Get()) : nullptr; return Garage && Garage->IsDriving() && Garage->Now().Rev > 0.86f ? Ui::Colors().Bad : Ui::Colors().Accent; })
+										.Value_Lambda([this]() { const AKofteVehicles* Garage = PC.IsValid() ? AKofteVehicles::Get(PC.Get()) : nullptr; return Garage && Garage->IsDriving() ? 0.08f + 0.92f * Garage->Now().Rev : 0.0f; })
+									]
+									+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 4, 0, 0)
+									[
+										SNew(STextBlock).Font(Ui::Font(12, 1)).ColorAndOpacity(Ui::Colors().Bad)
+										.Visibility_Lambda([this]() { const AKofteVehicles* Garage = PC.IsValid() ? AKofteVehicles::Get(PC.Get()) : nullptr; return Garage && Garage->IsDriving() && Garage->Now().Dent > 0.05f ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+										.Text_Lambda([this]() { const AKofteVehicles* Garage = PC.IsValid() ? AKofteVehicles::Get(PC.Get()) : nullptr; return FText::Format(INVTEXT("Hasar %{0}"), KofteUE::Num(Garage && Garage->IsDriving() ? Garage->Now().Dent * 100.0f : 0.0f)); })
+									], FMargin(16, 7), 14)
 							]
 						]
 						+ SOverlay::Slot()

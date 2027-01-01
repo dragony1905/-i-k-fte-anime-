@@ -39,6 +39,7 @@ public:
 	void OneShot(FName Clip, float Blend = 0.18f);            // Bow, Happy, Angry, Wave...
 	void Emote(EKofteFace Face, float Seconds) { Face_.Set(Face, Seconds); }
 	void Speak(float Seconds) { Face_.Talk(Seconds); }
+	void Sit(const FTransform& Car, const FVector& Hip, const FVector& HandR, const FVector& HandL, float Turn); // sürücü: gövdenin uzayında kalça ve bilekler; Turn: direksiyon, sola +
 	void Hang(class UStaticMeshComponent* C, FName Bone, const FTransform& At, const FVector& Root) const; // çalgı: iskeletin dinlenme uzayındaki yeri kemiğe bağlanır
 	void Perform(FName Clip);                                 // çalgı çalma, alkış: başka duruma geçene dek döner
 	void Hold(FName MeshName);                                // sağ ele eşya; boş ad bırakır

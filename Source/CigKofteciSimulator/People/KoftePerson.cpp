@@ -97,6 +97,9 @@ void AKoftePerson::Become(int32 InKey, FName CharacterMesh)
 	}
 	if (Assets) Umbrella->SetStaticMesh(Assets->Mesh(FName(*FString::Printf(TEXT("SM_UmbrellaOpen%c"), TCHAR('A' + FMath::Max(InKey, 0) % 3)))));
 	Umbrella->SetVisibility(false);
+	Body->SetCastShadow(true);
+	Hand->SetCastShadow(true);
+	Umbrella->SetCastShadow(true);
 	Hold(NAME_None);
 	Face_.Set(EKofteFace::Default);
 	SetActorHiddenInGame(false);
@@ -120,6 +123,26 @@ void AKoftePerson::Hold(FName MeshName)
 	Hand->SetVisibility(Mesh != nullptr);
 	if (MeshName == FName("SM_PhoneHand")) Hand->SetRelativeTransform(UKofteAnimInstance::PhoneInHand());
 	else Hand->SetRelativeLocationAndRotation(UKofteAnimInstance::GripCenter, FRotationMatrix::MakeFromZ(UKofteAnimInstance::GripThumb).Rotator());
+}
+
+// SitIdle klibinde kök, oturağın 37 cm önünde ve 45 cm altında; kalça oturağın 5,5 cm üstünde (KofteVehicles ile aynı)
+void AKoftePerson::Sit(const FTransform& Car, const FVector& Hip, const FVector& HandR, const FVector& HandL, float Turn)
+{
+	const double Scale = CharacterScale(Worn);
+	if (Current != EKofteAct::Sit)
+	{
+		Current = EKofteAct::Sit;
+		if (Anim) Anim->Play("SitIdle", true, 0.0f);
+		SetActorEnableCollision(false);
+		for (UPrimitiveComponent* C : {static_cast<UPrimitiveComponent*>(Body), static_cast<UPrimitiveComponent*>(Hand), static_cast<UPrimitiveComponent*>(Umbrella)}) C->SetCastShadow(false); // gövdenin gölgesi içinde kalır
+	}
+	const FQuat Way = Car.GetRotation() * FQuat(FVector::UpVector, UE_HALF_PI); // aracın önü +Y, aktörün önü +X
+	SetActorLocationAndRotation(Car.TransformPosition(Hip + FVector(0.0, 37.0 * Scale, 80.0 - 50.5 * Scale)), Way);
+	if (!Anim) return;
+	Anim->SetMotion(0.0f, false, false);
+	Anim->Reach(0, Car.TransformPosition(HandR), 1.0f);
+	Anim->Reach(1, Car.TransformPosition(HandL), 1.0f);
+	Anim->LookAt(Car.TransformPosition(Hip + FVector(FMath::Clamp(Turn, -1.2f, 1.2f) * 500.0, 1000.0, 62.0))); // döneceği yere bakar
 }
 
 void AKoftePerson::OneShot(FName Clip, float Blend)

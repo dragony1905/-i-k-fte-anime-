@@ -1,4 +1,5 @@
 #include "Kofte/Drive.h"
+#include "Kofte/Life.h"
 #include "Kofte/Neighborhood.h"
 #include "Kofte/Traffic.h"
 #include "Test.h"
@@ -444,4 +445,78 @@ TEST(trafik, surus_duvar)
 		}
 	FDrive D;
 	CHECK(D.Bump({1.0f, 0.0f}) == 0.0f);
+}
+
+TEST(trafik, surus_vites_ve_devir)
+{
+	FDrive D;
+	int Top = 1, Changes = 0, Was = 1;
+	float High = 0;
+	for (int I = 0; I < 900; ++I)
+	{
+		D.Step(Dt, 1.0f, 0.0f, false);
+		CHECK(D.Gear >= Was || D.Gear >= 1);
+		if (D.Gear != Was) { ++Changes; CHECK(D.Gear == Was + 1); CHECK(D.Shift > 0.0f); Was = D.Gear; }
+		Top = std::max(Top, D.Gear);
+		High = std::max(High, D.Rev);
+		CHECK(D.Rev >= 0.0f && D.Rev <= 1.0f);
+	}
+	CHECK(Top == RideGears && Changes == RideGears - 1); // sabit gazda vitesler birer kez, sırayla büyür
+	CHECK(High > 0.9f);
+	for (int I = 0; I < 900 && D.Speed > 0.0f; ++I) D.Step(Dt, -1.0f, 0.0f, false);
+	CHECK(D.Gear <= 2);
+	for (int I = 0; I < 90; ++I) D.Step(Dt, -1.0f, 0.0f, false);
+	CHECK(D.Gear == -1 && D.Speed < 0.0f);
+	for (int I = 0; I < 240; ++I) D.Step(Dt, 1.0f, 0.0f, false);
+	CHECK(D.Gear >= 1 && D.Speed > 0.0f);
+}
+
+TEST(trafik, surus_hasar)
+{
+	FDrive Soft;
+	Soft.Speed = 2.0f;
+	Soft.Bump({-1.0f, 0.0f});
+	CHECK(Soft.Dent == 0.0f); // sürtünmek hasar yapmaz
+	FDrive D;
+	for (int I = 0; I < 900; ++I) D.Step(Dt, 1.0f, 0.0f, false);
+	D.Bump({-1.0f, 0.0f});
+	CHECK(D.Dent > 0.25f && D.Dent < 0.45f);
+	CHECK(D.Speed < 0.0f && D.Speed > -2.0f); // geri teper
+	for (int I = 0; I < 20; ++I) { D.Speed = 13.0f; D.Bump({-1.0f, 0.0f}); }
+	CHECK_NEAR(D.Dent, 1.0f, 0.001);
+	for (int I = 0; I < 1200; ++I) D.Step(Dt, 1.0f, 0.0f, false);
+	CHECK_NEAR(D.Speed, 13.0f * 0.65f, 0.05); // hurda da yürür, yolda bırakmaz
+	CHECK(RepairPrice(0.1f) >= 200 && RepairPrice(1.0f) == 2000);
+}
+
+TEST(trafik, surus_el_freni_savurur)
+{
+	FDrive D, F;
+	for (int I = 0; I < 900; ++I) { D.Step(Dt, 1.0f, 0.0f, false); F.Step(Dt, 1.0f, 0.0f, false); }
+	const float A = D.Yaw, B = F.Yaw;
+	float Slip = 0;
+	for (int I = 0; I < 25; ++I) { D.Step(Dt, 0.0f, -1.0f, true); F.Step(Dt, 0.0f, -1.0f, false); Slip = std::max(Slip, D.Slip); }
+	CHECK(Slip > 0.12f);              // sola kırınca kuyruk savrulur
+	CHECK(D.Yaw - A > 1.2f * (F.Yaw - B));
+	for (int I = 0; I < 240; ++I) D.Step(Dt, 0.0f, 0.0f, false);
+	CHECK(std::fabs(D.Slip) < 0.01f);
+}
+
+TEST(trafik, surucu_eli_direksiyonda)
+{
+	for (size_t M = 0; M < Idx(ECarModel::Count); ++M)
+	{
+		const FCabin& C = Cabin(static_cast<ECarModel>(M));
+		const FCarModel& B = Info(static_cast<ECarModel>(M));
+		CHECK(C.Seat.Y > 0.2f && C.Seat.Y < 0.5f * B.Width - 0.2f); // solda ve gövdenin içinde
+		CHECK(C.Wheel.X - C.Seat.X > 0.4f && C.Wheel.X < 0.5f * B.Length);
+		for (float A = -4.0f; A <= 4.0f; A += 0.25f)
+		{
+			const FVec3 L = WheelHand(C, true, A), R = WheelHand(C, false, A);
+			for (const FVec3& P : {L, R}) { const FVec3 D = P - C.Wheel; CHECK_NEAR(std::sqrt(D.X * D.X + D.Y * D.Y + D.Z * D.Z), C.Radius, 0.001); }
+			CHECK(L.Y > R.Y + 0.1f); // kollar çaprazlanmaz
+		}
+		CHECK(WheelHand(C, true, 1.0f).Z < WheelHand(C, true, 0.0f).Z); // sola dönerken sol el iner, sağ el çıkar
+		CHECK(WheelHand(C, false, 1.0f).Z > WheelHand(C, false, 0.0f).Z);
+	}
 }

@@ -108,6 +108,9 @@ def main():
         y = q / 32768; g = 10 ** ((TARGET[cat] - (lufs(y, loop) if kind in ("amb", "music", "busk") else momentary(y, loop))) / 20)
         reg[name] = dict(name=name, file=os.path.relpath(f, ROOT), loop=loop, category=cat, gain=LOOP_GAIN.get(name, round(float(np.clip(g, .05, 1)), 2)), duration=round(len(q) / SR, 3), channels=ch, kind=kind)
         print(f"{name:20s} {len(q) / SR:6.2f} sn {os.path.getsize(f) / 1024:7.0f} KB  {os.path.getsize(f) / 1024 / (len(q) / SR):5.0f} KB/sn", flush=True)
+    if want:                                          # seçilenler üretilirken kayıttaki öteki sesler silinmez
+        for i in json.load(open(os.path.join(ROOT, "Content", "Data", "audio.json"), encoding="utf-8"))["sounds"]:
+            reg.setdefault(i["name"], i)
     json.dump(reg, open(reg_path, "w")); items = [reg[k] for k in reg if os.path.exists(os.path.join(ROOT, reg[k]["file"]))]
     os.makedirs(os.path.join(ROOT, "RawAssets", "manifest"), exist_ok=True)
     json.dump({"surum": 1, "aciklama": "gain = oyunda önerilen çalma düzeyi (0-1); duration saniye. Kısa sesler tepe -3 dBFS, ortam -26 LUFS, müzik -18 LUFS dosyalanmıştır.",

@@ -233,6 +233,20 @@ SND(fx_engine) {   /* küçük motorun rölantiden biraz yukarısı; bütün fre
     for (int i = 0; i < n; i++) { double t = (double)i / SR, y = 0, wob = 1 + .10 * sin(TAU * t * 3 / T) + .06 * sin(TAU * t * 7 / T + 1); for (int h = 1; h <= 22; h++) { double a = (h % 3 == 0 ? 1.0 : h % 3 == 1 ? .42 : .30) / pow(h, .75); y += a * sin(TAU * f0 * h * t + h * h * .7); } y = tanh(y * .5) * .5 * wob; bus_add(b, i, y, y); }
     static const Eq E[2] = { { BP, 900, .6, 0 }, { LP, 2600, .7, 0 } }; bed(b, E, 2, .10, .4, 3, 0, g); bus_filter(b, LP, 1900, .7, 0);
 }
+SND(fx_crash) {   /* sac gövde çarpması: tok darbe, ezilen sac, dökülen cam ve plastik */
+    (void)v; static const Mode M[7] = { { 96, .22, 1 }, { 173, .30, .8 }, { 311, .26, .55 }, { 487, .34, .42 }, { 829, .24, .30 }, { 1370, .18, .20 }, { 2230, .12, .12 } };
+    burst(b, .004, .001, .050, LP, 320, .8, 1.0, 0, g); strike(b, .004, M, 7, .8, 1, 1, .9, 0, g); strike(b, .052, M, 7, .35, 1.31, .8, .6, 0, g); burst(b, .01, .002, .11, BP, 1500, .6, .45, 0, g);
+    crackle(b, .02, .30, 520, 900, 4200, 1.3, .40, 0, g, .5); crackle(b, .16, .55, 130, 3200, 8200, 3.0, .22, 0, g, .7); room(b, .9, .5, .14);
+}
+SND(fx_skid) {   /* kayan lastik: dar bantlı cıyaklama ve asfalt hışırtısı, döngülü */
+    (void)v; int n = b->n; double T = (double)n / SR, f0 = floor(712 * T + .5) / T, f1 = floor(934 * T + .5) / T;
+    for (int i = 0; i < n; i++) { double t = (double)i / SR, w = 1.1 * sin(TAU * t * 9 / T) + .7 * sin(TAU * t * 23 / T + 1), y = 0; for (int h = 1; h <= 5; h++) y += (sin(TAU * f0 * h * t + h * w) + .7 * sin(TAU * f1 * h * t + h * w * .8 + 2)) / pow(h, 1.25); y = tanh(y * .6) * .30 * (1 + .22 * sin(TAU * t * 13 / T)); bus_add(b, i, y, y); }
+    static const Eq E[2] = { { BP, 1700, .5, 0 }, { LP, 5200, .7, 0 } }; bed(b, E, 2, .30, .5, 5, 0, g); bus_filter(b, LP, 4800, .7, 0);
+}
+SND(fx_car_door) {   /* kilidin tıkırtısı ve tok kapanış */
+    (void)v; static const Mode M[4] = { { 88, .13, 1 }, { 142, .11, .7 }, { 263, .08, .35 }, { 540, .05, .15 } };
+    burst(b, .004, .0005, .004, BP, 2400, 1, .22, 0, g); strike(b, .022, M, 4, .9, 1, 1, 2.2, 0, g); burst(b, .022, .001, .035, LP, 420, .8, .7, 0, g); burst(b, .060, .0005, .005, BP, 1900, 1, .16, 0, g); room(b, .35, .3, .08);
+}
 SND(fx_crossing_bell) {   /* 4 vuruş, dairesel; iki yandaki çan dönüşümlü çalar */
     (void)v; double P = (double)b->n / SR / 4; for (int k = 0; k < 4; k++) { double f = k & 1 ? 694 : 733, t = k * P + .002; strike(b, t, XING, 6, .5, f, 1, .16, 0, g); burst(b, t, .0004, .003, BP, 2600, 1, .10, 0, g); }
     bus_filter(b, HP, 420, .7, 0); bus_filter(b, LP, 5200, .7, 0); bus_filter(b, PEAK, 1500, .8, 4); Bus o = bus_new_n(b->n, 1); Rev r = { .8, .7, 3800, .012, .8, 300 }; reverb(b, &o, r, .16); bus_mix(b, &o, 1); bus_free(&o);

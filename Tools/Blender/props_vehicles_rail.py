@@ -155,8 +155,17 @@ def kei_van(m, teker=True):
         skip |= {(p, q) for p in range(a, b) for q in range(r0, r1)}
     shell(m, G, skip, lambda p, r: gr if min(r, R - 2 - r) == 0 else "#D9DAD6" if min(r, R - 2 - r) == 1 and False else wht, caps=(wht, wht))
     for b in blocks:
-        window(m, G, *b)
+        window(m, G, *b, glass=GD if teker else "M_Glass")
     m.box((1.02, 3.05, .40), (0, 0, .43), PL, "#141517", bevel=0)
+    if not teker:                                      # trafikteki kamyonet: sürücü kabini, bölme ve yük
+        hip, wc, _, tilt = CABIN["SM_VanBody"]; line(m, G, skip, blocks, .9); column(m, wc, tilt); dash(m, .66, -1.20, 1.03, wc); m.box((1.38, 3.1, .04), (0, 0, .64), PL, "#4A4640", bevel=0)
+        for x in (hip[0], -hip[0]):
+            seat(m, x, hip[1] - .02, hip[2], "#5D6B78", .44)
+        m.box((1.34, .03, .36), (0, .02, .82), PL, "#8B9092", bevel=0)
+        for z in (1.12, 1.26, 1.40):
+            m.tube([(-.62, .02, z), (.62, .02, z)], .010, MB, GALV, 5)
+        for x, y, z, w, h, c in ((-.38, .42, .66, .46, .36, "#C79A63"), (.20, .46, .66, .50, .30, "#B98A54"), (-.30, 1.10, .66, .60, .44, "#C79A63"), (.34, 1.14, .66, .42, .28, "#5E9A74")):
+            m.box((w, .50, h), (x, y, z + h / 2), PL, c, bevel=.012)
     for y in yw if teker else ():
         for s in (-1, 1):
             car_wheel(m, s * .652, y, .27, .145, s)
@@ -331,12 +340,7 @@ def cabin(m, G, skip, blocks):
     for q in (-.08, 0, .08):
         m.lathe([(.022, 0), (.019, .018), (0, .02)], (q, -.632, .775), CH, "#D9DDDF", (-90, 0, 0), 10)
     # direksiyon (sol tarafta: +X)
-    c, tilt = Vector(WHEEL_C), math.radians(WHEEL_TILT); up = Vector((0, -math.sin(tilt), math.cos(tilt))); ax = Vector((0, math.cos(tilt), math.sin(tilt)))
-    P = [c + Vector((1, 0, 0)) * WHEEL_R * math.cos(a) + up * WHEEL_R * math.sin(a) for a in (TAU * i / 24 for i in range(24))]
-    m.tube(P, .017, RB, "#FFFFFF", 7, closed=True)
-    for a in (0.0, math.pi, -math.pi / 2):
-        m.tube([c, c + Vector((1, 0, 0)) * WHEEL_R * math.cos(a) + up * WHEEL_R * math.sin(a)], .011, PL, "#3A3D40", 6, cap=False)
-    m.sphere(.045, tuple(c), PL, TRIM, 10, 7, (1.0, .6, 1.0)); m.tube([c - ax * .01, c - ax * .24], .022, PL, "#17191B", 8)
+    column(m, WHEEL_C, WHEEL_TILT)
     # koltuklar
     for x in (HIP[0], -HIP[0]):
         m.rbox((.46, .48, .14), .07, (x, -.03, .43), FB, SEAT, bevel=.03)
@@ -351,6 +355,37 @@ def cabin(m, G, skip, blocks):
     # vites, el freni, dikiz aynası, güneşlik
     m.tube([(0, -.42, .32), (0, -.45, .66)], .012, CH, "#D5D9DB", 6); m.sphere(.033, (0, -.452, .68), PL, "#17191B", 10, 7); m.tube([(-.07, -.10, .34), (-.07, -.28, .50)], .014, PL, "#17191B", 6)
     m.box((.18, .025, .065), (0, -.43, 1.375), PL, TRIM, bevel=.008); m.box((.165, .004, .05), (0, -.4165, 1.375), CH, "#F4F8FA", bevel=0); m.tube([(0, -.43, 1.40), (0, -.41, 1.44)], .007, PL, TRIM, 5)
+
+
+def column(m, c, tilt):
+    """Direksiyon mili; simit ayrı modeldir (SM_SteerWheel), oyunda döner."""
+    c, t = Vector(c), math.radians(tilt); ax = Vector((0, math.cos(t), math.sin(t))); m.tube([c - ax * .02, c - ax * .24], .022, PL, "#17191B", 8)
+
+
+def seat(m, x, y, z, color, w=.46):
+    m.rbox((w, .46, .13), .06, (x, y, z - .13), FB, color, bevel=.025); m.rbox((w, .12, .56), .07, (x, y + .29, z + .20), FB, color, (-12, 0, 0), axis="Y", bevel=.025); m.rbox((.25, .09, .15), .045, (x, y + .365, z + .58), FB, color, (-8, 0, 0), axis="Y", bevel=.02)
+
+
+def line(m, G, skip, blocks, zc, tone="#CFC6B4"):
+    """Kabin astarı ve pencere pervazları: içerisi camdan görünür."""
+    inn = lambda p: Vector((p.x * .962, p.y * .992, zc + (p.z - zc) * .968)); R = len(G[0])
+    H = [[inn(p) for p in row] for row in G]; f0 = len(m.F); shell(m, H, skip, lambda p, r: LINE if r in (0, 1, R - 2, R - 3) else tone, PL, (LINE, LINE), (0, 0, zc)); flip(m, f0)
+    for i0, i1, r0, r1 in blocks:
+        loop = [(i, r0) for i in range(i0, i1 + 1)] + [(i1, r) for r in range(r0 + 1, r1 + 1)] + [(i, r1) for i in range(i1 - 1, i0 - 1, -1)] + [(i0, r) for r in range(r1 - 1, r0, -1)]
+        c = sum((G[i][r] for i, r in loop), Vector()) / len(loop)
+        m.loft([[G[i][r] for i, r in loop], [H[i][r] for i, r in loop]], PL, tone, cap=(False, False), ref=c * 1.6 - Vector((0, 0, .5)), smooth=False)
+
+
+def dash(m, half, y, z, c):
+    """Ön göğüs, göstergeler, orta ekran; c: direksiyonun ortası."""
+    m.rbox((half * 2, .30, .22), .06, (0, y, z - .11), PL, TRIM, axis="X", bevel=.012); m.rbox((.32, .12, .11), .05, (c[0], y + .10, z + .05), PL, "#17191B", axis="Y", bevel=.012)
+    for q in (-.065, .065):
+        m.disc(.045, (c[0] + q, y + .1615, z + .05), (0, 1, 0), 12, PL, "#F4F1E4")
+    m.box((.24, .02, .14), (0, y + .155, z - .06), PL, "#101214", bevel=.006); m.box((.20, .004, .10), (0, y + .167, z - .06), PL, "#2C6B78", bevel=0)
+
+
+# Sürücü kabini: kalça, direksiyon ortası, yarıçap, eğim. Source/KofteCore/Private/Traffic.cpp Cabin() ile aynı (kutu ortasına kaydırılmadan önceki uzay)
+CABIN = dict(SM_VanBody=((.31, -.47, .74), (.31, -.95, 1.08), .165, 26.0), SM_TaxiBody=((.37, .06, .56), (.37, -.43, .90), .170, 22.0), SM_MinibusBody=((.52, -2.02, 1.10), (.52, -2.50, 1.43), .200, 38.0))
 
 
 HIP = (.31, .02, .56)                        # sürücünün kalçası (model uzayı, sol ön koltuk)
@@ -372,6 +407,15 @@ def wheel(m):
     for s in (-1, 1):
         m.torus(WR * .60, .006, (s * .075, 0, WR), "X", CH, "#E9EDEE", 16, 4)
     shift(m, 0, -WR)
+
+
+@veh("SM_SteerWheel")
+def steer_wheel(m):
+    """Kökü simidin ortası, yüzü +Y'ye (sürücüye) bakar; yarıçapı WHEEL_R, öteki araçlarda ölçeklenir."""
+    r = WHEEL_R; m.tube([(r * math.cos(a), 0, r * math.sin(a)) for a in (TAU * i / 24 for i in range(24))], .017, RB, "#FFFFFF", 7, closed=True)
+    for a in (0.0, math.pi, -math.pi / 2):
+        m.tube([(0, 0, 0), (r * math.cos(a), 0, r * math.sin(a))], .012, PL, "#3A3D40", 6, cap=False)
+    m.sphere(.047, (0, 0, 0), PL, TRIM, 12, 7, (1.0, .6, 1.0)); m.extrude([(a * .017, b * .017) for a, b in STAR], .006, (0, .026, 0), CH, "#FFFFFF")
 
 
 @veh("SM_VanBody")
@@ -420,8 +464,17 @@ def taxi_body(m):
         return bk if q == 0 or (q == 4 and i(-.66) <= p < i(.98)) else ye
     shell(m, G, skip, col, caps=(ye, ye), ref=(0, 0, .7))
     for b in blocks:
-        window(m, G, *b)
-    m.box((1.16, 3.7, .40), (0, 0, .43), PL, "#141517", bevel=0)
+        window(m, G, *b, glass="M_Glass")
+    m.box((1.16, 3.7, .24), (0, 0, .35), PL, "#141517", bevel=0)
+    hip, wc, _, tilt = CABIN["SM_TaxiBody"]; line(m, G, skip, blocks, .75); column(m, wc, tilt); dash(m, .76, -.74, .96, wc)
+    for y in yw:                                       # davlumbaz: kemerden içerisi görünmesin
+        for s in (-1, 1):
+            m.box((.02, .76, .50), (s * .60, y, .47), PL, "#141517", bevel=0)
+    m.box((1.50, .06, .60), (0, -.92, .62), PL, TRIM, bevel=0); m.box((1.50, .06, .60), (0, 1.30, .62), PL, LINE, bevel=0)
+    for x in (hip[0], -hip[0]):
+        seat(m, x, hip[1] - .02, hip[2], "#2C3138", .48)
+    m.rbox((1.30, .46, .16), .06, (0, .86, .44), FB, "#2C3138", bevel=.025); m.rbox((1.32, .12, .54), .06, (0, 1.10, .76), FB, "#2C3138", (-12, 0, 0), axis="Y", bevel=.025)
+    m.box((.20, .05, .12), (.08, -.60, 1.04), PL, "#17191B", bevel=.008); m.box((.15, .004, .05), (.08, -.573, 1.05), "M_PaperGlow", "#FF5A3A", bevel=0)     # taksimetre
     for s in (-1, 1):                                  # damalı kuşak
         for row in range(2):
             y = -1.68 + row * .11
@@ -469,8 +522,16 @@ def minibus_body(m):
         return TRIM if q == 0 else bl if q in (2, 3) else TRIM if q == 4 and i(-2.55) <= p < i(2.90) else wh
     shell(m, G, skip, col, caps=(wh, wh), ref=(0, 0, 1.4))
     for b in blocks:
-        window(m, G, *b, inset=.032, ref=(0, 0, 1.4))
+        window(m, G, *b, inset=.032, ref=(0, 0, 1.4), glass="M_Glass")
     m.box((1.36, 5.7, .60), (0, 0, .64), PL, "#141517", bevel=0)
+    hip, wc, _, tilt = CABIN["SM_MinibusBody"]; line(m, G, skip, blocks, 1.4, "#DAD6CA"); column(m, wc, tilt); dash(m, .94, -2.80, 1.34, wc); m.box((1.96, 5.9, .04), (0, 0, .95), PL, "#5A5F63", bevel=0)
+    seat(m, hip[0], hip[1] - .02, hip[2], "#3A4650", .50); m.tube([(.16, -1.58, .96), (.16, -1.58, 2.45)], .016, MB, "#F0C43A", 7); m.box((.80, .03, .62), (.56, -1.58, 1.28), PL, "#8FA3AD", bevel=0)
+    for y in (-1.05, -.25, .55, 1.35, 2.15):
+        for x in (.68, .24) + (() if y < -.9 or .4 < y < 1.0 else (-.68,)):
+            m.box((.40, .42, .10), (x, y, 1.34), FB, "#2E7FB8", bevel=.015); m.box((.40, .09, .58), (x, y + .24, 1.62), FB, "#2E7FB8", (-8, 0, 0), bevel=.015); m.box((.06, .30, .34), (x, y, 1.13), PL, "#33363A", bevel=0)
+    m.rbox((1.70, .44, .12), .05, (0, 2.72, 1.34), FB, "#2E7FB8", bevel=.02); m.rbox((1.70, .11, .60), .05, (0, 2.94, 1.64), FB, "#2E7FB8", (-6, 0, 0), axis="Y", bevel=.02)
+    for x in (-.30, .30):
+        m.tube([(x, -1.4, 2.36), (x, 2.7, 2.36)], .014, MB, "#F0C43A", 6)
     # ön ve arka
     lamps_front(m, -3.095, .76, .66, .30, .15); lamps_rear(m, 3.10, .90, .84, .34); mirrors(m, 1.02, -2.80, 1.72, TRIM, 1.5)
     m.rbox((.82, .04, .22), .05, (0, -3.095, .76), PL, "#24272A", axis="Y", bevel=.008)
@@ -668,6 +729,8 @@ def write_data():
         "SM_TaxiBody": car("SM_TaxiBody", 4.22, 1.68, 1.73, .30, 2.58, 1.45),
         "SM_MinibusBody": car("SM_MinibusBody", 6.20, 2.10, 2.63, .36, 3.80, 1.82),
     }
+    for n, dy in (("SM_VanBody", .015), ("SM_TaxiBody", 0.0), ("SM_MinibusBody", 0.0)):
+        h, w, r, t_ = CABIN[n]; arac[n].update(kalca=r3((h[0], h[1] + dy, h[2])), kalca_surus=drive((h[0], h[1] + dy, h[2])), direksiyon=dict(merkez=r3((w[0], w[1] + dy, w[2])), yaricap=r, egim_derece=t_))
     bar = (0.0, BAR_O[0] + BDY, BAR_O[1]); ax = Vector((0, STEER_B[0] - STEER_A[0], STEER_B[1] - STEER_A[1])).normalized()
     crank = (0.0, BB[0] + BDY, BB[1]); saddle_hip = (0.0, .30, .95); grips = [r3((s * .281, -.175 + BDY, 1.012)) for s in (1, -1)]
     bike = dict(govde="SM_BikeFrame", teker="SM_BikeWheel", krank="SM_BikeCrank", gidon="SM_BikeBar", teker_yaricapi=BIKE_R, dingil_araligi=BIKE_WB, iz=0.0,

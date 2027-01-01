@@ -968,5 +968,35 @@
   "category": "shop",
   "source": "Tools/Audio/ses_uret.py",
   "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_CarCrash",
+  "file": "RawAssets/Audio/S_CarCrash.wav",
+  "seconds": 0.708,
+  "channels": 1,
+  "loop": false,
+  "category": "street",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_TyreSkid",
+  "file": "RawAssets/Audio/S_TyreSkid.wav",
+  "seconds": 1.0,
+  "channels": 1,
+  "loop": true,
+  "category": "street",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
+ },
+ {
+  "name": "S_CarDoor",
+  "file": "RawAssets/Audio/S_CarDoor.wav",
+  "seconds": 0.216,
+  "channels": 1,
+  "loop": false,
+  "category": "street",
+  "source": "Tools/Audio/ses_uret.py",
+  "license": "Özgün (bu proje için kodla sentezlendi)"
  }
 ]

@@ -4,21 +4,22 @@
  "type": "static",
  "fbx": "RawAssets/Meshes/Environment/SM_TaxiBody.fbx",
  "glb": "RawAssets/Meshes/Environment/SM_TaxiBody.glb",
- "triangles": 3602,
+ "triangles": 5940,
  "dimensions_m": [
   1.882,
   4.275,
-  1.5
+  1.51
  ],
  "materials": [
   "M_CarPaint",
   "M_Rubber",
-  "M_GlassDark",
+  "M_Glass",
   "M_Plastic",
+  "M_Fabric",
+  "M_PaperGlow",
   "M_Chrome",
   "M_MetalPainted",
-  "M_SignsProps",
-  "M_PaperGlow"
+  "M_SignsProps"
  ],
  "collisions": 2,
  "license": "Özgün (bu proje için kodla üretildi)",

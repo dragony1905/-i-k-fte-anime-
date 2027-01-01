@@ -78,7 +78,7 @@ bool AKofteParticles::GroundAt(const FVector& From, FVector& Out) const
 	return Hit.ImpactNormal.Z > 0.8;
 }
 
-void AKofteParticles::Burst(EKofteMote Kind, const FVector& At, int32 Count, float Spread, float Tone)
+void AKofteParticles::Burst(EKofteMote Kind, const FVector& At, int32 Count, float Spread, float Tone, float Scale)
 {
 	for (int32 I = 0; I < Count; ++I)
 	{
@@ -89,6 +89,10 @@ void AKofteParticles::Burst(EKofteMote Kind, const FVector& At, int32 Count, flo
 		M->Tone = Tone;
 		if (Kind == EKofteMote::Puff) { M->Vel = Side * 7.0 + FVector(0, 0, FMath::FRandRange(3.0, 9.0)); M->Life = FMath::FRandRange(0.5f, 0.9f); M->Size = 2.2f; M->Grow = 7.0f; }
 		else { M->Vel = Side * 16.0 + FVector(0, 0, FMath::FRandRange(12.0, 34.0)); M->Life = FMath::FRandRange(0.25f, 0.5f); M->Size = FMath::FRandRange(0.22f, 0.45f); }
+		M->Size *= Scale;
+		M->Grow *= Scale;
+		M->Vel *= 0.5f + 0.5f * Scale;
+		M->Life *= 0.7f + 0.3f * Scale;
 	}
 }
 

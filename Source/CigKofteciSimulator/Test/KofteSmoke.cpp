@@ -51,6 +51,10 @@
 #include "HAL/FileManager.h"
 #include "HAL/PlatformMisc.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "Engine/GameViewportClient.h"
+#include "Framework/Application/SlateApplication.h"
+#include "UI/SKofteRoot.h"
+#include "Widgets/SWindow.h"
 #include "Kismet/GameplayStatics.h"
 #include "Misc/App.h"
 #include "MaterialShared.h"
@@ -1328,6 +1332,17 @@ bool AKofteSmoke::RunSide()
 // Şehir: caddenin doğusundaki meydan
 static constexpr int32 CityDone = 99;
 
+void AKofteSmoke::Finger(int32 Id, int32 Phase, FVector2f At)
+{
+	if (!FSlateApplication::IsInitialized()) return;
+	FSlateApplication& Slate = FSlateApplication::Get();
+	const TSharedPtr<SWindow> Win = GetWorld()->GetGameViewport() ? GetWorld()->GetGameViewport()->GetWindow() : nullptr;
+	const FPointerEvent E(0u, static_cast<uint32>(Id), At, At, Phase == 2 ? 0.0f : 1.0f, true);
+	if (Phase == 0) Slate.ProcessTouchStartedEvent(Win ? Win->GetNativeWindow() : nullptr, E);
+	else if (Phase == 1) Slate.ProcessTouchMovedEvent(E);
+	else Slate.ProcessTouchEndedEvent(E);
+}
+
 bool AKofteSmoke::RunCity()
 {
 	AKofteController* PC = Cast<AKofteController>(GetWorld()->GetFirstPlayerController());
@@ -1724,7 +1739,33 @@ bool AKofteSmoke::RunCity()
 			for (const FCar& O : T.Cars) if (O.Id > C.Id && (O.Pos - C.Pos).Len() < 1.4f && RideSeen.IsEmpty()) RideSeen = FString::Printf(TEXT("IC ICE: %d ve %d; "), C.Id, O.Id);
 		}
 		if (Age < 12.0) return true;
-		if (!bRideShot) { bRideShot = true; ShootFrom(KofteUE::ToUE(FVec2(40.0f, 4.4f), 2.4), KofteUE::ToUE(FVec2(52.0f, -5.0f), 1.2), 74.0f, TEXT("trafik")); Wait = 5; return true; }
+		if (!bRideShot) { bRideShot = true; ShootFrom(KofteUE::ToUE(FVec2(40.0f, 4.4f), 2.4), KofteUE::ToUE(FVec2(52.0f, -5.0f), 1.2), 74.0f, TEXT("trafik")); Wait = 5; SeenCar = -1; SeenFor = 0; return true; }
+		if (SeenFor < 30) // sürücü: duran (yoksa en yakın) aracın camından bakılır, eller direksiyonda mı ölçülür
+		{
+			const FCar* Best = nullptr;
+			const FVec2 Here(44.0f, 4.6f);
+			for (const FCar& C : T.Cars) if (C.Id == SeenCar) Best = &C;
+			if (!Best)
+			{
+				SeenFor = 0;
+				for (const FCar& C : T.Cars) if (Flow->DriverOf(C.Id) && (C.Speed < 0.2f || Age > 32.0) && (!Best || (C.Pos - Here).Len() < (Best->Pos - Here).Len())) Best = &C;
+				SeenCar = Best ? Best->Id : -1;
+			}
+			if (!Best) { if (Age < 45.0) return true; Check(TEXT("trafik_surucu"), false, TEXT("surucusu olan arac gorulmedi")); SeenFor = 99; return true; }
+			const FVec2 F(FMath::Cos(Best->Yaw), FMath::Sin(Best->Yaw)), Left(-F.Y, F.X);
+			const FCabin& K = Cabin(Best->Model);
+			const FVec2 Head = Best->Pos + F * K.Wheel.X + Left * K.Wheel.Y;
+			const FVector From = KofteUE::ToUE(Head + F * 1.9f + Left * 1.5f, K.Wheel.Z + 0.75), To = KofteUE::ToUE(Head - F * 0.3f, K.Wheel.Z + 0.02);
+			if (Director) { Director->Shot(From, To, 52.0f); PC->SetViewTarget(Director); }
+			if (++SeenFor < 29) return true;
+			SeenFor = 99;
+			float Gap = 0.0f;
+			const int32 N = Flow->NumDrivers(Gap);
+			Check(TEXT("trafik_surucu"), N >= 1 && Gap < 9.0f, FString::Printf(TEXT("%d surucu, %d arac; ellerin direksiyona en buyuk uzakligi %.1f cm"), N, Flow->NumShown(), Gap));
+			Shoot(TEXT("trafik_surucu"));
+			Wait = 4;
+			return true;
+		}
 		PC->SetViewTarget(Hero);
 		Check(TEXT("trafik"), RideSeen.IsEmpty() && T.Cars.size() >= 3 && Flow->NumShown() >= 1 && RideTop > 4.0f && Flow->NumPoles() == 10 && Flow->NumLit() == 10 && T.Seconds - RideOff > 5.0, RideSeen + FString::Printf(TEXT("%d arac, %d gorunen, en hizli %.1f m/sn, %d direk, %d lamba"), static_cast<int32>(T.Cars.size()), Flow->NumShown(), RideTop, Flow->NumPoles(), Flow->NumLit()));
 		Go();
@@ -1735,7 +1776,7 @@ bool AKofteSmoke::RunCity()
 		const bool bCar = City == 18;
 		const int32 Id = bCar ? 0 : 3;
 		const TCHAR* Name = bCar ? TEXT("otomobil") : TEXT("bisiklet");
-		if (CityAge < 14) { Put(bCar ? FVec2(49.4f, 7.6f) : FVec2(9.0f, 4.9f), 180.0f); CashBefore = S.Cash; RideSeen = TEXT(""); RideTop = 0.0f; bRideShot = false; return true; }
+		if (CityAge < 14) { Put(bCar ? FVec2(49.4f, 7.6f) : FVec2(9.0f, 4.9f), 180.0f); CashBefore = S.Cash; RideSeen = TEXT(""); RideTop = 0.0f; bRideShot = false; SeenFor = 0; return true; }
 		if (CityAge == 14) { if (!TapFor(Offered(EKofteUse::Drive))) RideSeen = TEXT("ONERILMEDI; "); return true; }
 		if (CityAge < 20) return true;
 		if (CityAge == 20)
@@ -1764,10 +1805,50 @@ bool AKofteSmoke::RunCity()
 		const bool bStop = Garage->IsDriving() && FMath::Abs(Garage->Speed()) > 0.2f && Now - HeldMinute < Limit + 6.0;
 		if (PC->IsInputKeyDown(EKeys::SpaceBar) != bStop) Press(EKeys::SpaceBar, bStop);
 		if (bStop) return true;
+		if (bCar && Garage->IsDriving() && SeenFor < 200) // direksiyon ve eller; sonra telefondaki pedallara gerçek dokunuşla sürülür
+		{
+			++SeenFor;
+			if (SeenFor == 1) { Press(EKeys::A, true); return true; }
+			if (SeenFor == 20)
+			{
+				Check(TEXT("direksiyon"), Garage->WheelTurn() > 120.0f && Garage->HandGap() < 9.0f && Garage->Now().Gear == 1, FString::Printf(TEXT("sola %.0f derece, eller %.1f cm, vites %d"), Garage->WheelTurn(), Garage->HandGap(), Garage->Now().Gear));
+				ShootFrom(At.TransformPosition(FVector(-28, -8, 128)), At.TransformPosition(FVector(33, 48, 84)), 78.0f, TEXT("otomobil_direksiyon"));
+				Wait = 5;
+				return true;
+			}
+			if (SeenFor == 22) { Press(EKeys::A, false); PC->SetViewTarget(Hero); bTryRight = PC->bTouch; PC->bTouch = true; return true; }
+			if (SeenFor == 36) { RideOff = Garage->Drive(Id).Travelled; Finger(1, 0, SKofteTouch::Spots[1]); Finger(2, 0, SKofteTouch::Spots[0]); Finger(2, 1, SKofteTouch::Spots[0] + FVector2f(50.0f, 0.0f)); return true; }
+			if (SeenFor == 48) { LegLeast = Garage->WheelTurn(); Shoot(TEXT("otomobil_dokunmatik")); return true; }
+			if (SeenFor > 48 && SeenFor < 199)
+			{
+				const double Ran = Garage->Drive(Id).Travelled - RideOff;
+				if (SeenFor < 150 && Ran > 2.0) { Finger(1, 2, SKofteTouch::Spots[1]); Finger(2, 2, SKofteTouch::Spots[0]); Finger(1, 0, SKofteTouch::Spots[2]); SeenFor = 150; return true; }
+				if (SeenFor == 149) SeenFor = 198;
+				if (SeenFor > 150 && SeenFor < 198 && Garage->Speed() > 0.3f) return true;
+				if (SeenFor < 150) return true;
+				Finger(1, 2, SKofteTouch::Spots[2]);
+				Check(TEXT("dokunmatik_surus"), Ran > 2.0 && LegLeast < -5.0 && Garage->Speed() < 0.4f, FString::Printf(TEXT("gaz pedaliyla %.1f m, direksiyon saga %.0f derece, frenle durdu: %.1f m/sn"), Ran, -LegLeast, Garage->Speed()));
+				PC->bTouch = bTryRight;
+				SeenFor = 200;
+			}
+			if (SeenFor >= 200) { HeldMinute = Now - Limit; RideOff = Garage->Drive(Id).Travelled - 9.5; }
+			return true;
+		}
 		if (Garage->IsDriving() && Now - HeldMinute < Limit + 10.0) { if (CityAge % 8 == 0) TapFor(Offered(EKofteUse::LeaveRide)); return true; }
+		if (bCar && SeenFor >= 300) // hasarlı otomobil, yanındayken parayla onarılır
+		{
+			++SeenFor;
+			if (SeenFor == 312) { const FTransform Box = Garage->Place(Id); ShootFrom(Box.TransformPosition(FVector(250, 330, 150)), Box.TransformPosition(FVector(0, 40, 70)), 56.0f, TEXT("otomobil_hasarli")); Wait = 5; return true; }
+			if (SeenFor == 318) { PC->SetViewTarget(Hero); if (!TapFor(Offered(EKofteUse::Mend))) TapFor(Offered(EKofteUse::Mend)); return true; }
+			if (SeenFor < 328) return true;
+			Check(TEXT("otomobil_onarim"), Garage->Dent(Id) == 0.0f && CashBefore - S.Cash == RepairPrice(0.6f), FString::Printf(TEXT("hasar %.2f, odenen %lld"), Garage->Dent(Id), static_cast<long long>(CashBefore - S.Cash)));
+			Go();
+			return true;
+		}
 		const double Foot = Hero->GetActorLocation().Z - 82.0;
 		Check(Name, RideSeen.IsEmpty() && Gone >= 9.0 && RideTop > 2.0f && !Garage->IsDriving() && Hero->Stance() == EKofteStance::Free && Foot > -5.0 && Foot < 45.0 && (!bCar || CashBefore - S.Cash >= CarRent), RideSeen + FString::Printf(TEXT("%.1f m, en hizli %.1f m/sn, %d carpma, ayak %.0f cm, %s"), Gone, RideTop, Garage->Bumps(), Foot, Garage->IsDriving() ? TEXT("INEMEDI") : TEXT("indi")));
 		if (Garage->IsDriving()) Garage->GetOff();
+		if (bCar && SeenFor < 300) { Garage->SetDent(Id, 0.6f); CashBefore = S.Cash; SeenFor = 300; return true; }
 		for (const TWeakObjectPtr<AActor>& P : Parted) if (P.IsValid()) P->SetActorEnableCollision(true);
 		Parted.Reset();
 		Go();

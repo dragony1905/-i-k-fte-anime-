@@ -7,19 +7,22 @@
 #include "Player/KofteCharacter.h"
 #include "Player/KofteController.h"
 #include "World/KofteDistrict.h"
+#include "World/KofteParticles.h"
 #include "World/KofteStreet.h"
 #include "Components/AudioComponent.h"
 #include "Components/BoxComponent.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
+#include "Materials/MaterialInstanceDynamic.h"
 
 using namespace Kofte;
 
 // Model uzayı (vehicles.json): m, önü -Y, solu +X. Unreal'da önü +Y
 static FVector RidePoint(double X, double Y, double Z) { return FVector(X * 100.0, -Y * 100.0, Z * 100.0); }
 static const FVector BikeBarAt = RidePoint(0.0, -0.386, 0.719), BikeBarAxis = FVector(0.0, -0.326, 0.945), BikeForkAt = RidePoint(0.0, -0.154, -0.389), BikeCrankAt = RidePoint(0.0, 0.085, 0.285);
-static const FVector RideHands[2][2] = {{RidePoint(0.155, -0.476, 0.952) + FVector(0, -7, 0), RidePoint(0.465, -0.476, 0.952) + FVector(0, -7, 0)}, {RidePoint(-0.281, -0.135, 1.012) + FVector(0, -6, 3), RidePoint(0.281, -0.135, 1.012) + FVector(0, -6, 3)}}; // sağ, sol bilek
+static const FVector BikeHands[2] = {RidePoint(-0.281, -0.135, 1.012) + FVector(0, -6, 3), RidePoint(0.281, -0.135, 1.012) + FVector(0, -6, 3)}; // sağ, sol bilek
 constexpr double RideRootZ = 45.0, RideRootAhead = 37.0, RideHip = 5.5; // SitIdle: kök, oturağın 37 cm önünde ve 45 cm altında; kalça oturağın 5,5 cm üstünde
 constexpr double RideClear = 24.0;                                      // taranan kutunun altı: kaldırım kenarına (12 cm) çıkılır
 
@@ -75,6 +78,8 @@ void AKofteVehicles::Add(ERide Kind, FVec2 At, float Degrees)
 		{
 			R.Wheels[K] = AddPart(RootComponent, I.Wheel);
 		}
+		R.Steer = AddPart(R.Frame, "SM_SteerWheel");
+		R.Steer->SetCastShadow(false);
 	}
 	else
 	{
@@ -105,6 +110,7 @@ void AKofteVehicles::EndPlay(const EEndPlayReason::Type Reason)
 {
 	if (UKofteGameSubsystem* G = UKofteGameSubsystem::Get(this)) G->OnReset.RemoveAll(this);
 	if (Motor) Motor->Stop();
+	if (Skid) Skid->Stop();
 	Super::EndPlay(Reason);
 }
 
@@ -119,6 +125,7 @@ void AKofteVehicles::Reset()
 		R.Body.Kind = Kind;
 		R.Body.Pos = R.Home;
 		R.Body.Yaw = R.HomeYaw;
+		Paint(R);
 		Pose(R);
 	}
 	Timer = 0.0f;
@@ -161,14 +168,16 @@ bool AKofteVehicles::Ride(int32 Id, AKofteCharacter* Hero)
 	Driving = Id;
 	Rider = Hero;
 	Began = 0.0f;
-	BrakeFor = 0.0f;
+	BrakeFor = SmokeIn = Squeal = 0.0f;
+	bTouchBrake = false;
 	Rides[Id].Body.Speed = 0.0f;
 	Hero->BeginRide("SitIdle");
 	Seat(Rides[Id]);
 	if (Hero->Controller) Hero->Controller->SetControlRotation(FRotator(-12, -FMath::RadiansToDegrees(Rides[Id].Body.Yaw), 0));
 	UKofteAudio* Audio = UKofteAudio::Get(this);
-	if (Audio) Audio->Play(Rides[Id].Body.Kind == ERide::Car ? FName("S_FridgeClose") : FName("S_BicycleBell"), 0.6f, 0.8f);
+	if (Audio) Audio->Play(Rides[Id].Body.Kind == ERide::Car ? FName("S_CarDoor") : FName("S_BicycleBell"), 0.6f);
 	if (Audio && Rides[Id].Body.Kind == ERide::Car && !Motor) Motor = Audio->Hang("S_EngineLoop", false);
+	if (Audio && Rides[Id].Body.Kind == ERide::Car && !Skid) Skid = Audio->Hang("S_TyreSkid", false);
 	return true;
 }
 
@@ -185,6 +194,8 @@ void AKofteVehicles::GetOff()
 	const FVector Spots[] = {{Side, 0, 0}, {-Side, 0, 0}, {Side, -90, 0}, {-Side, -90, 0}, {Side, 90, 0}, {-Side, 90, 0}, {0, -Long, 0}, {0, Long, 0}};
 	Driving = -1;
 	if (Motor) Motor->SetVolumeMultiplier(0.001f);
+	if (Skid) Skid->SetVolumeMultiplier(0.001f);
+	R.Body.Slip = 0.0f;
 	Pose(R);
 	if (!Hero) return;
 	if (UKofteAnimInstance* A = Hero->Anim()) { A->Reach(0, FVector::ZeroVector, 0.0f); A->Reach(1, FVector::ZeroVector, 0.0f); A->Tread(FVector::ZeroVector, FVector::ZeroVector, 0.0f); }
@@ -206,7 +217,7 @@ void AKofteVehicles::GetOff()
 	Hero->RideAt(Feet, FRotator(0, -FMath::RadiansToDegrees(R.Body.Yaw), 0).Quaternion());
 	Hero->EndRide(FVector::ZeroVector);
 	Rider.Reset();
-	if (UKofteAudio* Audio = UKofteAudio::Get(this)) if (R.Body.Kind == ERide::Car) Audio->Play("S_FridgeClose", 0.6f, 0.8f);
+	if (UKofteAudio* Audio = UKofteAudio::Get(this)) if (R.Body.Kind == ERide::Car) Audio->Play("S_CarDoor", 0.6f, 0.95f);
 }
 
 void AKofteVehicles::Honk()
@@ -253,10 +264,14 @@ void AKofteVehicles::Move(FRide& R, float Dt)
 	const float Gas = Hero->TakeRideInput(), Turn = Hero->TakeRideTurn();
 	BrakeFor = FMath::Max(0.0f, BrakeFor - Dt);
 	const FVec2 Ahead = R.Body.Pos + R.Body.Heading() * (R.Body.Speed * 1.2f);
-	const bool bHold = BrakeFor > 0.0f || (PC && (PC->IsInputKeyDown(UKofteUserSettings::Get()->KeyOf("Jump")) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Bottom))) || PersonAhead(R) || !AKofteCity::ReadyAt(this, KofteUE::ToUE(Ahead)); // önündeki bölge daha kurulmadıysa bekler
+	const bool bHand = BrakeFor > 0.0f || bTouchBrake || (PC && (PC->IsInputKeyDown(UKofteUserSettings::Get()->KeyOf("Jump")) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Bottom)));
+	const bool bAuto = PersonAhead(R) || !AKofteCity::ReadyAt(this, KofteUE::ToUE(Ahead)); // önündeki bölge daha kurulmadıysa bekler
 	const FVec2 Was = R.Body.Pos;
 	const float WasYaw = R.Body.Yaw;
-	R.Body.Step(Dt, Gas, Turn, bHold, FRoadMap::Get().OnRoad(R.Body.Pos, 0.6f) ? 1.0f : R.Body.Kind == ERide::Car ? 0.6f : 0.8f);
+	// kendi frenleyince tekerler kilitlenmez: ayak freniyle yavaşlar, savrulmaz
+	const bool bFoot = bAuto && FMath::Abs(R.Body.Speed) > 0.4f;
+	R.Body.Step(Dt, bFoot ? (R.Body.Speed > 0.0f ? -1.0f : 1.0f) : Gas, Turn, !bFoot && (bHand || bAuto), FRoadMap::Get().OnRoad(R.Body.Pos, 0.6f) ? 1.0f : R.Body.Kind == ERide::Car ? 0.6f : 0.8f);
+	Squeal = bHand && !bFoot && R.Body.Kind == ERide::Car ? FMath::Clamp((FMath::Abs(R.Body.Speed) - 2.0f) / 5.0f, 0.0f, 1.0f) : 0.0f;
 	FHitResult Hit;
 	if (Blocked(R, Was, R.Body.Pos, R.Body.Yaw, Hit))
 	{
@@ -274,7 +289,9 @@ void AKofteVehicles::Move(FRide& R, float Dt)
 			{
 				HitIn = 0.5f;
 				++Hits;
-				if (UKofteAudio* Audio = UKofteAudio::Get(this)) Audio->Play("S_FridgeClose", FMath::Clamp(Hard * 0.15f, 0.3f, 1.0f), 0.6f);
+				if (UKofteAudio* Audio = UKofteAudio::Get(this)) Audio->Play(R.Body.Kind == ERide::Car ? FName("S_CarCrash") : FName("S_FridgeClose"), FMath::Clamp(Hard * 0.12f, 0.25f, 1.0f), Hard < 3.0f ? 1.15f : 0.95f);
+				if (AKofteParticles* Dust = AKofteParticles::Get(this); Dust && Hard > 2.5f) { const FVector At(Hit.ImpactPoint); Dust->Burst(EKofteMote::Puff, At, 7, 18.0f, 0.55f, 5.0f); Dust->Burst(EKofteMote::Speck, At, 14, 12.0f, 0.2f, 4.0f); }
+				Paint(R);
 			}
 		}
 	}
@@ -305,12 +322,15 @@ void AKofteVehicles::Pose(FRide& R)
 	const FTransform T = Place(static_cast<int32>(&R - Rides.GetData()));
 	// gövdenin yatışı: sola + (modelin solu +X), frende burun aşağı
 	const FQuat Tilt = FQuat(FVector::RightVector, R.Body.Lean) * FQuat(FVector::ForwardVector, -R.Body.Dive);
-	R.Frame->SetWorldLocationAndRotation(T.GetLocation(), T.GetRotation() * Tilt);
+	const FQuat Slide(FVector::UpVector, -R.Body.Slip); // el freninde burun virajın içine döner
+	const FTransform S(T.GetRotation() * Slide, T.GetLocation());
+	R.Frame->SetWorldLocationAndRotation(T.GetLocation(), S.GetRotation() * Tilt);
 	const FQuat Roll(FVector::ForwardVector, -R.Body.Spin);
 	if (R.Body.Kind == ERide::Car)
 		for (int32 K = 0; K < 4; ++K)
-			R.Wheels[K]->SetWorldTransform(FTransform(FQuat(FVector::UpVector, K < 2 ? -R.Body.Steer : 0.0f) * Roll, FVector((K % 2 ? -50.0 : 50.0) * I.Track, (K < 2 ? 50.0 : -50.0) * I.WheelBase, I.WheelR * 100.0)) * T);
-	else
+			R.Wheels[K]->SetWorldTransform(FTransform(FQuat(FVector::UpVector, K < 2 ? -R.Body.Steer : 0.0f) * Roll, FVector((K % 2 ? -50.0 : 50.0) * I.Track, (K < 2 ? 50.0 : -50.0) * I.WheelBase, I.WheelR * 100.0)) * S);
+	if (R.Steer) R.Steer->SetRelativeTransform(SteerPose(Cabin(ECarModel::KeiCar), WheelRatio * R.Body.Steer));
+	if (R.Body.Kind == ERide::Bike)
 	{
 		R.Bar->SetRelativeRotation(FQuat(BikeBarAxis.GetSafeNormal(), -R.Body.Steer));
 		R.Crank->SetRelativeRotation(FQuat(FVector::ForwardVector, -R.Body.Pedal));
@@ -318,6 +338,32 @@ void AKofteVehicles::Pose(FRide& R)
 		R.Wheels[1]->SetRelativeRotation(Roll);
 	}
 	R.Box->SetWorldLocationAndRotation(T.GetLocation() + FVector(0, 0, RideClear + (I.Height * 100.0 - RideClear) * 0.5), FQuat(FVector::UpVector, -R.Body.Yaw - UE_HALF_PI));
+}
+
+float AKofteVehicles::HandGap() const
+{
+	const AKofteCharacter* Hero = Rider.Get();
+	if (!IsDriving() || !Hero || Kind() != ERide::Car) return 1000.0f;
+	float Far = 0.0f;
+	for (int32 H = 0; H < 2; ++H) Far = FMath::Max(Far, static_cast<float>(FVector::Dist(Hero->GetMesh()->GetSocketLocation(H ? "LeftHand" : "RightHand"), Rides[Driving].Frame->GetComponentTransform().TransformPosition(HandPoint(Cabin(ECarModel::KeiCar), H == 1, WheelRatio * Now().Steer)))));
+	return Far;
+}
+
+float AKofteVehicles::WheelTurn() const
+{
+	if (!IsDriving() || !Rides[Driving].Steer) return 0.0f;
+	const FQuat Q = FQuat(FVector::ForwardVector, -Cabin(ECarModel::KeiCar).Tilt).Inverse() * Rides[Driving].Steer->GetRelativeRotation().Quaternion();
+	return static_cast<float>(FMath::RadiansToDegrees(2.0 * FMath::Atan2(Q.Y, Q.W)));
+}
+
+// Hasar boyada görünür: çizilen ve tozlanan gövde koyulaşıp matlaşır
+void AKofteVehicles::Paint(FRide& R)
+{
+	if (R.Body.Kind != ERide::Car || FMath::IsNearlyEqual(R.Shade, R.Body.Dent, 0.02f)) return;
+	R.Shade = R.Body.Dent;
+	const TArray<FName> Slots = R.Frame->GetMaterialSlotNames();
+	for (int32 I = 0; I < Slots.Num(); ++I)
+		if (Slots[I].ToString().Contains(TEXT("CarPaint"))) if (UMaterialInstanceDynamic* D = R.Frame->CreateDynamicMaterialInstance(I)) D->SetVectorParameterValue("Base", FMath::Lerp(FLinearColor::White, FLinearColor(0.42f, 0.37f, 0.33f), R.Shade));
 }
 
 // Sürücü: SitIdle ile oturur; eller direksiyona ya da gidona, ayaklar pedala uzanır
@@ -335,7 +381,7 @@ void AKofteVehicles::Seat(const FRide& R)
 	if (!A) return;
 	for (int32 H = 0; H < 2; ++H)
 	{
-		FVector P = RideHands[bBike ? 1 : 0][H];
+		FVector P = bBike ? BikeHands[H] : HandPoint(Cabin(ECarModel::KeiCar), H == 1, WheelRatio * R.Body.Steer);
 		if (bBike) P = BikeBarAt + FQuat(BikeBarAxis.GetSafeNormal(), -R.Body.Steer).RotateVector(P - BikeBarAt);
 		A->Reach(H, T.TransformPosition(P), 1.0f);
 	}
@@ -370,7 +416,7 @@ void AKofteVehicles::Tick(float Dt)
 	}
 	if (!IsDriving()) return;
 	AKofteCharacter* Hero = Rider.Get();
-	if (!Hero || Hero->Stance() != EKofteStance::Riding) { Driving = -1; if (Motor) Motor->SetVolumeMultiplier(0.001f); return; }
+	if (!Hero || Hero->Stance() != EKofteStance::Riding) { Driving = -1; if (Motor) Motor->SetVolumeMultiplier(0.001f); if (Skid) Skid->SetVolumeMultiplier(0.001f); return; }
 	FRide& R = Rides[Driving];
 	const AKofteController* PC = Cast<AKofteController>(Hero->Controller);
 	const bool bPlay = PC && PC->Mode() == EKofteMode::Play;
@@ -392,13 +438,24 @@ void AKofteVehicles::Tick(float Dt)
 		}
 	}
 	Seat(R);
+	const UKofteAudio* Sounds = UKofteAudio::Get(this);
+	if (Skid)
+	{
+		Skid->SetWorldLocation(R.Frame->GetComponentLocation());
+		Skid->SetVolumeMultiplier(bPlay && Sounds && Squeal > 0.0f ? FMath::Max(0.001f, Sounds->Level("S_TyreSkid") * Squeal) : 0.001f);
+		Skid->SetPitchMultiplier(0.85f + 0.25f * Squeal);
+	}
+	if (bPlay && R.Body.Dent > 0.45f && (SmokeIn -= Dt) <= 0.0f) // ağır hasarda kaputtan duman çıkar
+	{
+		SmokeIn = 0.34f - 0.22f * R.Body.Dent;
+		if (AKofteParticles* Dust = AKofteParticles::Get(this)) Dust->Burst(EKofteMote::Puff, R.Frame->GetComponentTransform().TransformPosition(FVector(0, 135, 92)), 1, 22.0f, 0.75f, 7.0f);
+	}
 	if (Motor)
 	{
 		const bool bOn = bPlay && R.Body.Kind == ERide::Car;
-		const float Pace = FMath::Clamp(FMath::Abs(R.Body.Speed) / Info(ERide::Car).Top, 0.0f, 1.0f);
-		const UKofteAudio* Audio = UKofteAudio::Get(this);
+		const float Rev = R.Body.Rev;
 		Motor->SetWorldLocation(R.Frame->GetComponentLocation());
-		Motor->SetPitchMultiplier(0.8f + 0.9f * Pace);
-		Motor->SetVolumeMultiplier(bOn && Audio ? FMath::Max(0.001f, Audio->Level("S_EngineLoop") * (0.55f + 0.45f * Pace)) : 0.001f);
+		Motor->SetPitchMultiplier((0.72f + 1.05f * Rev) * (1.0f - 0.08f * R.Body.Dent * FMath::Abs(FMath::Sin(GetWorld()->GetTimeSeconds() * 17.0)))); // hasarlı motor tekler
+		Motor->SetVolumeMultiplier(bOn && Sounds ? FMath::Max(0.001f, Sounds->Level("S_EngineLoop") * (0.50f + 0.50f * Rev)) : 0.001f);
 	}
 }

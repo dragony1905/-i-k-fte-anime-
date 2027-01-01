@@ -100,7 +100,26 @@
      1.075,
      0.27
     ]
-   ]
+   ],
+   "kalca": [
+    0.31,
+    -0.455,
+    0.74
+   ],
+   "kalca_surus": [
+    0.455,
+    0.31,
+    0.74
+   ],
+   "direksiyon": {
+    "merkez": [
+     0.31,
+     -0.935,
+     1.08
+    ],
+    "yaricap": 0.165,
+    "egim_derece": 26.0
+   }
   },
   "SM_TaxiBody": {
    "teker": "SM_CarWheel",
@@ -132,7 +151,26 @@
      1.29,
      0.3
     ]
-   ]
+   ],
+   "kalca": [
+    0.37,
+    0.06,
+    0.56
+   ],
+   "kalca_surus": [
+    -0.06,
+    0.37,
+    0.56
+   ],
+   "direksiyon": {
+    "merkez": [
+     0.37,
+     -0.43,
+     0.9
+    ],
+    "yaricap": 0.17,
+    "egim_derece": 22.0
+   }
   },
   "SM_MinibusBody": {
    "teker": "SM_CarWheel",
@@ -164,7 +202,26 @@
      1.9,
      0.36
     ]
-   ]
+   ],
+   "kalca": [
+    0.52,
+    -2.02,
+    1.1
+   ],
+   "kalca_surus": [
+    2.02,
+    0.52,
+    1.1
+   ],
+   "direksiyon": {
+    "merkez": [
+     0.52,
+     -2.5,
+     1.43
+    ],
+    "yaricap": 0.2,
+    "egim_derece": 38.0
+   }
   }
  },
  "bisiklet": {

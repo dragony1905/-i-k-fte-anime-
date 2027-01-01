@@ -18,6 +18,13 @@ struct FRideInfo
 	FVec3 Seat;            // sürücünün kalçası (gövde uzayı; önü +X, solu +Y, m)
 };
 KOFTECORE_API const FRideInfo& Info(ERide R);
+constexpr int32_t RideGears = 5;
+
+// Sürücü yeri: kalça, direksiyonun ortası, yarıçapı ve eğimi (gövde uzayı; önü +X, solu +Y, m). Model ölçüleri: Content/Data/vehicles.json
+struct FCabin { FVec3 Seat, Wheel; float Radius, Tilt; };
+// Direksiyonun dönüşü A (sola +, radyan) iken bileğin yeri. bLeft: sol el. El simidi bir yere kadar izler, sonra kayar
+KOFTECORE_API FVec3 WheelHand(const FCabin& C, bool bLeft, float A);
+constexpr float WheelRatio = 6.0f; // ön teker 1 derece dönerken direksiyon
 
 struct KOFTECORE_API FDrive
 {
@@ -32,6 +39,12 @@ struct KOFTECORE_API FDrive
 	float Dive = 0.0f;          // frende öne eğilme, radyan
 	double Travelled = 0.0;     // m
 	bool bBraking = false, bPedalling = false;
+	int32_t Gear = 1;           // otomobil: -1 geri, 1..RideGears; kendi değişir
+	float Rev = 0.0f;           // motorun devri, 0 rölanti .. 1 kırmızı çizgi
+	float Shift = 0.0f;         // vites değişirken gücün kesildiği süre, sn
+	float Slip = 0.0f;          // el freninde kuyruğun savrulması, radyan; sola +
+	float Dent = 0.0f;          // hasar 0..1: çarpınca artar, en yüksek hızı düşürür
+	float Cap() const { return 1.0f - 0.35f * Dent; }
 
 	// Gas -1..1: ileri basınca hızlanır; geri basınca önce durur, durunca geri gider. Turn -1..1: sağa +
 	void Step(float Dt, float Gas, float Turn, bool bHandbrake, float Surface = 1.0f); // Surface: 1 asfalt, 0,55 çim ve kum

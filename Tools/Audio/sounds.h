@@ -8,7 +8,7 @@ SND(fx_step_concrete); SND(fx_step_wood); SND(fx_step_wet); SND(fx_ball_bounce);
 SND(fx_lavash_place); SND(fx_kofte_squish); SND(fx_kofte_spread); SND(fx_lettuce_drop); SND(fx_parsley_sprinkle); SND(fx_lemon_squeeze);
 SND(fx_sauce_pour); SND(fx_pickle_drop); SND(fx_wrap_roll); SND(fx_paper_wrap); SND(fx_plate_set); SND(fx_knife_chop); SND(fx_fridge_open);
 SND(fx_fridge_close); SND(fx_bottle_clink); SND(fx_pour_drink); SND(fx_tea_stir); SND(fx_sink_water); SND(fx_register_ding); SND(fx_cash_drawer);
-SND(fx_coins); SND(fx_bell); SND(fx_vending_buy); SND(fx_bicycle_bell); SND(fx_thunder); SND(fx_phone_ring); SND(fx_eat); SND(fx_sip); SND(fx_train_pass); SND(fx_crossing_bell); SND(fx_cat_purr); SND(fx_car_horn); SND(fx_engine);
+SND(fx_coins); SND(fx_bell); SND(fx_vending_buy); SND(fx_bicycle_bell); SND(fx_thunder); SND(fx_phone_ring); SND(fx_eat); SND(fx_sip); SND(fx_train_pass); SND(fx_crossing_bell); SND(fx_cat_purr); SND(fx_car_horn); SND(fx_engine); SND(fx_crash); SND(fx_skid); SND(fx_car_door);
 /* syn_ambience.c: dikişsiz ortam döngüleri */
 SND(am_street_day); SND(am_street_night); SND(am_rain_light); SND(am_rain_heavy); SND(am_wind); SND(am_birds); SND(am_cicadas); SND(am_shop_tone); SND(am_murmur); SND(am_kitchen); SND(am_fridge);
 /* syn_voice.c: biçimlendiricili (formant) ses */

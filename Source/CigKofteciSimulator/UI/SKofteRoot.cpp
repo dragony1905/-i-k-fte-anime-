@@ -13,8 +13,11 @@
 #include "UI/SKoftePhone.h"
 #include "UI/SKofteTalk.h"
 #include "World/KofteDirector.h"
+#include "World/KofteVehicles.h"
 #include "Brushes/SlateRoundedBoxBrush.h"
 #include "Engine/World.h"
+#include "Fonts/FontMeasure.h"
+#include "Framework/Application/SlateApplication.h"
 #include "Rendering/DrawElements.h"
 #include "Styling/CoreStyle.h"
 #include "Widgets/Layout/SBox.h"
@@ -25,6 +28,12 @@
 #include "Widgets/Text/STextBlock.h"
 
 namespace Ui = KofteUI;
+
+static const AKofteVehicles* Driving(const AKofteController* PC)
+{
+	const AKofteVehicles* Garage = PC && PC->Mode() == EKofteMode::Play ? AKofteVehicles::Get(PC) : nullptr;
+	return Garage && Garage->IsDriving() ? Garage : nullptr;
+}
 
 void SKofteRoot::Construct(const FArguments&, AKofteController* InPC)
 {
@@ -46,7 +55,7 @@ void SKofteRoot::Construct(const FArguments&, AKofteController* InPC)
 	};
 	auto Buttons = [this, Pad](bool bLeft)
 	{
-		return SNew(SBox).Visibility_Lambda([this, bLeft]() { return PC.IsValid() && PC->bTouch && PC->Mode() == EKofteMode::Play && UKofteUserSettings::Get()->bLeftHanded == bLeft ? EVisibility::SelfHitTestInvisible : EVisibility::Collapsed; })
+		return SNew(SBox).Visibility_Lambda([this, bLeft]() { return PC.IsValid() && PC->bTouch && PC->Mode() == EKofteMode::Play && UKofteUserSettings::Get()->bLeftHanded == bLeft && !Driving(PC.Get()) ? EVisibility::SelfHitTestInvisible : EVisibility::Collapsed; })
 		[
 			SNew(SDPIScaler).DPIScale_Lambda([]() { return FMath::Clamp(UKofteUserSettings::Get()->TouchSize, 0.75f, 1.5f); })
 			[
@@ -92,9 +101,10 @@ void SKofteRoot::Construct(const FArguments&, AKofteController* InPC)
 					+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom).Padding(28, 22)
 					[
 						SNew(SBox).Visibility_Lambda([this]() { return PC.IsValid() && !PC->bTouch && PC->Mode() == EKofteMode::Play && UKofteUserSettings::Get()->bShowHints ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
-						[Ui::Panel(Ui::Text(TAttribute<FText>::CreateLambda([]()
+						[Ui::Panel(Ui::Text(TAttribute<FText>::CreateLambda([this]()
 						{
 							const UKofteUserSettings* S = UKofteUserSettings::Get();
+							if (Driving(PC.Get())) return FText::FromString(FString::Printf(TEXT("%s gaz · %s fren ve geri · %s%s direksiyon · %s el freni · %s öteki seçenek · %s kamera"), *S->KeyText("Forward").ToString(), *S->KeyText("Backward").ToString(), *S->KeyText("Left").ToString(), *S->KeyText("Right").ToString(), *S->KeyText("Jump").ToString(), *S->KeyText("UseOther").ToString(), *S->KeyText("View").ToString()));
 							return FText::FromString(FString::Printf(TEXT("%s%s%s%s koş · %s yürü · %s depar · %s zıpla · %s kullan · %s öteki seçenek · %s telefon · %s kamera"), *S->KeyText("Forward").ToString(), *S->KeyText("Left").ToString(), *S->KeyText("Backward").ToString(), *S->KeyText("Right").ToString(),
 								*S->KeyText("Walk").ToString(), *S->KeyText("Run").ToString(), *S->KeyText("Jump").ToString(), *S->KeyText("Use").ToString(), *S->KeyText("UseOther").ToString(), *S->KeyText("Phone").ToString(), *S->KeyText("View").ToString()));
 						}), 12.5f, 0, EKofteInk::Dim), FMargin(16, 9), 16)]
@@ -241,6 +251,50 @@ void SKofteRoot::Tick(const FGeometry& G, const double Time, const float Dt)
 // ------------------------------------------------------------------ dokunma katmanı
 bool SKofteTouch::Cooking() const { return PC.IsValid() && PC->Mode() == EKofteMode::Cook && PC->Kitchen(); }
 
+bool SKofteTouch::Steering() const { return Driving(PC.Get()) != nullptr; }
+
+void SKofteTouch::Lay(const FGeometry& G, FVector2f& Wheel, FSlateRect (&Out)[NumPedals]) const
+{
+	const FVector2f S = FVector2f(G.GetLocalSize());
+	const bool bLeft = UKofteUserSettings::Get()->bLeftHanded;
+	const float K = FMath::Clamp(UKofteUserSettings::Get()->TouchSize, 0.75f, 1.5f), Edge = 46.0f, Floor = S.Y - 40.0f;
+	auto Put = [&](int32 I, float X, float Bottom, float W, float H) // X: ekranın sağ kenarından
+	{
+		const float L = bLeft ? Edge + X * K : S.X - Edge - (X + W) * K;
+		Out[I] = FSlateRect(L, Floor - (Bottom + H) * K, L + W * K, Floor - Bottom * K);
+	};
+	Put(Gas, 0.0f, 0.0f, 104.0f, 176.0f);
+	Put(Brake, 124.0f, 0.0f, 104.0f, 132.0f);
+	Put(Hand, 128.0f, 152.0f, 96.0f, 78.0f);
+	Put(View, 8.0f, 196.0f, 88.0f, 66.0f);
+	Wheel = FVector2f(bLeft ? S.X - Edge - 128.0f * K : Edge + 128.0f * K, Floor - 126.0f * K);
+}
+
+void SKofteTouch::Drive()
+{
+	if (!PC.IsValid()) return;
+	const float Push = PedalFinger[Brake] >= 0 ? -1.0f : PedalFinger[Gas] >= 0 ? 1.0f : 0.0f;
+	PC->TouchMove(FVector2D(Turn, Push));
+	if (AKofteVehicles* Garage = AKofteVehicles::Get(PC.Get())) Garage->HoldBrake(PedalFinger[Hand] >= 0);
+}
+
+void SKofteTouch::Loose()
+{
+	StickFinger = LookFinger = -1;
+	for (int32& F : PedalFinger) F = -1;
+	Turn = 0.0f;
+	Drive();
+}
+
+// Araca binince ve inince basılı parmaklar bırakılır: pedaldaki parmak yürüyüşe, çubuktaki gaza geçmesin
+void SKofteTouch::Tick(const FGeometry& G, const double Now, const float Dt)
+{
+	SLeafWidget::Tick(G, Now, Dt);
+	const bool bDrives = Steering();
+	if (bDrives != bDrove) { bDrove = bDrives; Loose(); }
+	if (bDrives && StickFinger < 0 && Turn != 0.0f) { Turn = FMath::FInterpTo(Turn, 0.0f, Dt, 9.0f); if (FMath::Abs(Turn) < 0.01f) Turn = 0.0f; Drive(); } // bırakılan direksiyon kendi toplar
+}
+
 FVector2D SKofteTouch::Pixels(const FGeometry& G, const FPointerEvent& E) const
 {
 	int32 X = 1, Y = 1;
@@ -296,6 +350,19 @@ FReply SKofteTouch::OnTouchStarted(const FGeometry& G, const FPointerEvent& E)
 		return FReply::Handled().CaptureMouse(SharedThis(this));
 	}
 	const FVector2f L = FVector2f(G.AbsoluteToLocal(E.GetScreenSpacePosition()));
+	if (Steering())
+	{
+		FVector2f Wheel;
+		FSlateRect Pedal[NumPedals];
+		Lay(G, Wheel, Pedal);
+		for (int32 I = 0; I < NumPedals; ++I)
+			if (Pedal[I].ExtendBy(FMargin(9.0f)).ContainsPoint(L))
+			{
+				if (I == View) PC->ToggleCamera();
+				else { PedalFinger[I] = Finger; Drive(); }
+				return FReply::Handled().CaptureMouse(SharedThis(this));
+			}
+	}
 	const bool bStickSide = UKofteUserSettings::Get()->bLeftHanded ? L.X > G.GetLocalSize().X * 0.58f : L.X < G.GetLocalSize().X * 0.42f;
 	if (bStickSide && StickFinger < 0) { StickFinger = Finger; StickAt = StickNow = L; }
 	else if (LookFinger < 0) { LookFinger = Finger; LookLast = Pixels(G, E); }
@@ -310,7 +377,13 @@ FReply SKofteTouch::OnTouchMoved(const FGeometry& G, const FPointerEvent& E)
 		if (Finger == LookFinger) PC->Kitchen()->PointerMove(Pixels(G, E));
 		return FReply::Handled();
 	}
-	if (Finger == StickFinger)
+	if (Finger == StickFinger && Steering())
+	{
+		const float X = FMath::Clamp((static_cast<float>(G.AbsoluteToLocal(E.GetScreenSpacePosition()).X) - StickAt.X) / 115.0f, -1.0f, 1.0f);
+		Turn = FMath::Sign(X) * FMath::Pow(FMath::Abs(X), 1.35f); // ortada ince ayar
+		Drive();
+	}
+	else if (Finger == StickFinger)
 	{
 		constexpr float Radius = 78.0f;
 		StickNow = FVector2f(G.AbsoluteToLocal(E.GetScreenSpacePosition()));
@@ -330,7 +403,9 @@ FReply SKofteTouch::OnTouchMoved(const FGeometry& G, const FPointerEvent& E)
 FReply SKofteTouch::OnTouchEnded(const FGeometry&, const FPointerEvent& E)
 {
 	const int32 Finger = static_cast<int32>(E.GetPointerIndex());
-	if (Finger == StickFinger) { StickFinger = -1; if (PC.IsValid()) PC->TouchMove(FVector2D::ZeroVector); }
+	for (int32& F : PedalFinger) if (F == Finger) { F = -1; Drive(); }
+	if (Finger == StickFinger && Steering()) StickFinger = -1;
+	else if (Finger == StickFinger) { StickFinger = -1; if (PC.IsValid()) PC->TouchMove(FVector2D::ZeroVector); }
 	if (Finger == LookFinger) { LookFinger = -1; if (Cooking()) PC->Kitchen()->PointerUp(); }
 	return FReply::Handled();
 }
@@ -338,6 +413,56 @@ FReply SKofteTouch::OnTouchEnded(const FGeometry&, const FPointerEvent& E)
 int32 SKofteTouch::OnPaint(const FPaintArgs&, const FGeometry& G, const FSlateRect&, FSlateWindowElementList& Out, int32 Layer, const FWidgetStyle&, bool) const
 {
 	if (!PC.IsValid() || !PC->bTouch || PC->HideUi() || (PC->Mode() != EKofteMode::Play && PC->Mode() != EKofteMode::Photo)) return Layer;
+	if (Steering())
+	{
+		const FKoftePalette& Ink = KofteUI::Colors();
+		FVector2f Wheel;
+		FSlateRect Pedal[NumPedals];
+		Lay(G, Wheel, Pedal);
+		Spots[0] = FVector2f(G.LocalToAbsolute(Wheel));
+		for (int32 I = Gas; I <= Hand; ++I) Spots[I + 1] = FVector2f(G.LocalToAbsolute(FVector2f(Pedal[I].Left + Pedal[I].Right, Pedal[I].Top + Pedal[I].Bottom) * 0.5f));
+		const float K = FMath::Clamp(UKofteUserSettings::Get()->TouchSize, 0.75f, 1.5f), R = 98.0f * K, Angle = Turn * 1.9f;
+		auto Line = [&](const TArray<FVector2f>& P, const FLinearColor& C, float Thick, int32 L) { FSlateDrawElement::MakeLines(Out, L, G.ToPaintGeometry(), P, ESlateDrawEffect::None, C, true, Thick); };
+		auto Spot = [&](float A, float Far) { return Wheel + FVector2f(FMath::Sin(A + Angle), -FMath::Cos(A + Angle)) * Far; }; // 0 tepe, saat yönü +
+		TArray<FVector2f> Ring;
+		for (int32 I = 0; I <= 48; ++I) Ring.Add(Spot(UE_TWO_PI * I / 48.0f, R));
+		const bool bGrip = StickFinger >= 0;
+		FLinearColor Dark = Ink.Panel, Rim = Ink.Text, Lit = Ink.Accent;
+		Dark.A = 0.60f;
+		Rim.A = bGrip ? 0.92f : 0.62f;
+		Lit.A = 0.95f;
+		Line(Ring, Dark, 25.0f * K, Layer);
+		Line(Ring, Rim, 15.0f * K, Layer + 1);
+		for (const float A : {UE_HALF_PI, UE_PI, -UE_HALF_PI}) Line({Wheel, Spot(A, R)}, Rim, 11.0f * K, Layer + 1);
+		Line({Spot(-0.16f, R), Spot(0.0f, R), Spot(0.16f, R)}, Lit, 15.0f * K, Layer + 2); // tepedeki işaret: direksiyonun ne kadar döndüğü
+		const FSlateRoundedBoxBrush Hub(Rim, 27.0f * K, Dark, 2.0f);
+		FSlateDrawElement::MakeBox(Out, Layer + 2, G.ToPaintGeometry(FVector2f(54.0f * K, 54.0f * K), FSlateLayoutTransform(Wheel - FVector2f(27.0f * K, 27.0f * K))), &Hub, ESlateDrawEffect::None, Hub.TintColor.GetSpecifiedColor());
+		static const FText Names[NumPedals] = {INVTEXT("GAZ"), INVTEXT("FREN"), INVTEXT("EL FRENİ"), INVTEXT("KAMERA")};
+		const bool bBack = PC->Hero() && Driving(PC.Get())->Speed() < 0.3f;
+		for (int32 I = 0; I < NumPedals; ++I)
+		{
+			const bool bDown = PedalFinger[I] >= 0;
+			const FVector2f At(Pedal[I].Left, Pedal[I].Top), Size(Pedal[I].Right - Pedal[I].Left, Pedal[I].Bottom - Pedal[I].Top);
+			FLinearColor Fill = bDown ? Ink.Accent : Ink.Panel, Edge = Ink.Text;
+			Fill.A = bDown ? 0.88f : 0.58f;
+			Edge.A = 0.45f;
+			const FSlateRoundedBoxBrush B(Fill, 20.0f * K, Edge, 2.0f);
+			FSlateDrawElement::MakeBox(Out, Layer, G.ToPaintGeometry(Size, FSlateLayoutTransform(At)), &B, ESlateDrawEffect::None, B.TintColor.GetSpecifiedColor());
+			if (I <= Brake) for (int32 N = 0; N < (I == Gas ? 4 : 2); ++N) // pedalın tırtığı
+			{
+				const float Y = At.Y + Size.Y * (I == Gas ? 0.14f : 0.18f) + N * 17.0f * K;
+				FLinearColor Rib = Ink.Text;
+				Rib.A = 0.34f;
+				Line({FVector2f(At.X + Size.X * 0.24f, Y), FVector2f(At.X + Size.X * 0.76f, Y)}, Rib, 5.0f * K, Layer + 1);
+			}
+			const FText Name = I == Brake && bBack ? INVTEXT("GERİ") : Names[I];
+			const FSlateFontInfo Font = KofteUI::Font(I <= Brake ? 21.0f * K : 14.5f * K, 2);
+			const FVector2f T = FVector2f(FSlateApplication::Get().GetRenderer()->GetFontMeasureService()->Measure(Name, Font));
+			const float Y = I <= Brake ? At.Y + Size.Y - T.Y - 16.0f * K : At.Y + (Size.Y - T.Y) * 0.5f;
+			FSlateDrawElement::MakeText(Out, Layer + 2, G.ToPaintGeometry(T, FSlateLayoutTransform(FVector2f(At.X + (Size.X - T.X) * 0.5f, Y))), Name, Font, ESlateDrawEffect::None, Ink.Text);
+		}
+		return Layer + 3;
+	}
 	// Buğulu cam halka ve topuz: basılıyken belirginleşir, koşu sınırında vurgu rengine döner
 	const bool bHeld = StickFinger >= 0;
 	const FVector2f Home = bHeld ? StickAt : FVector2f(UKofteUserSettings::Get()->bLeftHanded ? static_cast<float>(G.GetLocalSize().X) - 180.0f : 180.0f, static_cast<float>(G.GetLocalSize().Y) - 180.0f), At = bHeld ? StickNow : Home;

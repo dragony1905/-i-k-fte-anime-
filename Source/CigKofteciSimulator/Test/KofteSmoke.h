@@ -69,6 +69,8 @@ private:
 	int32 Move = 0, MoveAge = 0, TalkFrames = 0;
 	double MoveBegan = 0.0, TopPace = 0.0, LegLeast = 1.0, PetNear = 1.0e9;
 	FVector StoodAt = FVector::ZeroVector;
+	int32 SeenCar = -1, SeenFor = 0;    // trafikte sürücüsü izlenen araç; otomobilde direksiyon ve dokunma denemesinin karesi
+	void Finger(int32 Id, int32 Phase, FVector2f At); // ekrana gerçek dokunuş: 0 başlar, 1 sürer, 2 biter
 	TArray<int32> Sitters;
 	int32 PhoneSeen = 0;
 	double PhoneSince[2] = {0.0, 0.0};

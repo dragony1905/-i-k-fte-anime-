@@ -874,6 +874,33 @@
    "gain": 0.37,
    "duration": 2.196,
    "channels": 1
+  },
+  {
+   "name": "S_CarCrash",
+   "file": "RawAssets/Audio/S_CarCrash.wav",
+   "loop": false,
+   "category": "street",
+   "gain": 0.68,
+   "duration": 0.708,
+   "channels": 1
+  },
+  {
+   "name": "S_TyreSkid",
+   "file": "RawAssets/Audio/S_TyreSkid.wav",
+   "loop": true,
+   "category": "street",
+   "gain": 0.22,
+   "duration": 1.0,
+   "channels": 1
+  },
+  {
+   "name": "S_CarDoor",
+   "file": "RawAssets/Audio/S_CarDoor.wav",
+   "loop": false,
+   "category": "street",
+   "gain": 1.0,
+   "duration": 0.216,
+   "channels": 1
   }
  ]
 }

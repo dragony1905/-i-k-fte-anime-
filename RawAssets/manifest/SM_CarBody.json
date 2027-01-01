@@ -4,7 +4,7 @@
  "type": "static",
  "fbx": "RawAssets/Meshes/Environment/SM_CarBody.fbx",
  "glb": "RawAssets/Meshes/Environment/SM_CarBody.glb",
- "triangles": 7798,
+ "triangles": 7306,
  "dimensions_m": [
   1.747,
   3.427,
