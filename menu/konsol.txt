@@ -1,0 +1,164 @@
+[     8] tarayıcı açıldı, WebGPU hazır (1. deneme)
+[     9] konsol log PAGE VISIT gate 222 mode=auto ios=0 open=not-ios visibility=visible focus=1 activation=0 standalone=0 size=960x540 screen=960x540
+[     9] konsol log PREWARM armed {"mode":"replay"}
+[     9] konsol log LOADTIME origin 1798760919825
+[     9] konsol log LOADTIME page 238
+[     9] konsol log UE_RUN BOOT page 238
+[     9] konsol log LOADSTEP browser done 241 Chrome 159, WebGPU on
+[     9] konsol warning The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127
+[     9] konsol log WEB_THREADS {"class":"desktop","threads":"threaded","sound":true,"audioThread":false,"savedOnOpfs":true,"pool":null,"args":[],"refused":null,"why":{"threads":"setting","sound":"setting","pool":"build"}}
+[     9] konsol log LOADSTEP settings done 385 forward renderer, BC textures
+[     9] konsol log PREWARM no_pack {"tier":"forward"}
+[     9] konsol warning The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127
+[     9] konsol log PAGE STORAGE_PERSIST 0
+[     9] konsol log LOADSTEP gpu done 393 google swiftshader
+[     9] konsol log LOADTIME manifest 436
+[     9] konsol log LOADTIME sw 468
+[     9] konsol log LOADTIME wasm_early 469 CigKofteciSimulator/Binaries/Wasm/CigKofteciSimulator-Wasm-Shipping.wasm
+[     9] konsol log PREWARM device {"tier":"forward","t":619,"after_pick_ms":234,"features":11}
+[    10] gpu {"vendor":"google","arch":"swiftshader","desc":"","bc":true,"astc":true,"ornek":16,"izole":true,"cpu":4,"bellek":16}
+[    10] konsol log SW STORED http://localhost:8080/CigKofteciSimulator/Binaries/Wasm/CigKofteciSimulator-Wasm-Shipping.js 278050
+[    10] konsol log LOADTIME wasm_compiled 1503
+[    10] konsol log UE_RUN BOOT wasm_compiled 1503
+[    10] konsol log PAGE WASM_EARLY compiled from the data cache
+[    10] konsol log SW MODULE_RELEASED CigKofteciSimulator-Wasm-Shipping.wasm: reads from its 10 stored pieces' Blobs until the stored copy is checked
+[    10] konsol log LOADTIME staged_cmdline 1548 -project="../../../CigKofteciSimulator/CigKofteciSimulator.uproject"
+[    10] konsol log WEB_COMPAT warning: WebGPU is running on a software renderer (no GPU), so the game will be very slow.
+[    10] konsol log PAGE DISPLAY_HZ 60 (measured 55.5)
+[    10] konsol log LOADTIME script 1579
+[    10] konsol log PAGE COVER engine 1581
+[    10] konsol log PAGE THREADS pool 29 for -WebWorkerThreads=2 (the build's desktop rule: 29 at 4 cores)
+[    10] konsol log PREWARM handoff {"t":1582,"modules":0,"pipelines":0,"pipelines_ready":0}
+[    10] konsol log WORKER 1 1593
+[    10] konsol log WORKER 2 1594
+[    10] konsol log WORKER 3 1594
+[    10] konsol log WORKER 4 1594
+[    10] konsol log WORKER 5 1595
+[    10] konsol log WORKER 6 1595
+[    10] konsol log WORKER 7 1595
+[    10] konsol log WORKER 8 1595
+[    10] konsol log WORKER 9 1596
+[    10] konsol log WORKER 10 1596
+[    10] konsol log WORKER 11 1596
+[    10] konsol log WORKER 12 1596
+[    10] konsol log WORKER 13 1597
+[    10] konsol log WORKER 14 1597
+[    10] konsol log WORKER 15 1597
+[    10] konsol log WORKER 16 1597
+[    10] konsol log WORKER 17 1597
+[    10] konsol log WORKER 18 1597
+[    10] konsol log WORKER 19 1598
+[    10] konsol log WORKER 20 1598
+[    10] konsol log WORKER 21 1598
+[    10] konsol log WORKER 22 1598
+[    10] konsol log WORKER 23 1598
+[    10] konsol log WORKER 24 1599
+[    10] konsol log WORKER 25 1599
+[    10] konsol log WORKER 26 1599
+[    10] konsol log WORKER 27 1599
+[    10] konsol log WORKER 28 1599
+[    10] konsol log WORKER 29 1600
+[    11] konsol log PAGE POOL first 16 loaded 2247
+[    11] konsol log LOADTIME first_print 2297
+[    11] konsol log Used memory before allocating anything was 0.01MB
+[    11] konsol log LOADTIME runtime 2409
+[    11] konsol log UE_RUN BOOT runtime_ready 2409
+[    11] konsol log LOADSTEP engine done 2410 0.8 s
+[    11] konsol log PAGE COVER level 2410
+[    11] konsol log PAGE POOL all released 2414
+[    11] konsol log WORKER 30 2471 after-runtime
+[    11] konsol log PAGE POOL all loaded 2486
+[    11] konsol log LogWasm: Display: file systems: /CigKofteciSimulator/Saved on OPFS, 7 fetch-backed files
+[    11] konsol log LogWasm: Display: /CigKofteciSimulator/Saved/Paks is not scanned for paks on the web (browser storage any script of the origin can write)
+[    11] konsol log SW STORED http://localhost:8080/CigKofteciSimulator/Binaries/Wasm/CigKofteciSimulator-Wasm-Shipping.wasm 77389940
+[    11] konsol log SW RANGE_NET CigKofteciSimulator-Wasm.ucas bytes=231735296-232166463
+[    11] konsol log SW STORED http://localhost:8080/CigKofteciSimulator/Content/Paks/global.utoc 206
+[    11] konsol log SW STORED http://localhost:8080/CigKofteciSimulator/Content/Paks/global.ucas 16
+[    11] konsol log SW STORED http://localhost:8080/CigKofteciSimulator/Content/Paks/CigKofteciSimulator-Wasm.utoc 364014
+[    11] konsol log SW STORED http://localhost:8080/CigKofteciSimulator/Content/Paks/CigKofteciSimulator-Wasm.pak 7033175
+[    12] konsol log LOADSTEP download done 3857 254.6 of 254.6 MB
+[    13] konsol warning The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127
+[    13] konsol log WEBGPU limits adapter "" (google swiftshader): invocations 256 (256 256 64), workgroup storage 32768, per stage 10 storage buffers 16 sampled 16 samplers 12 uniform 4 storage textures, inter-stage 28, vertex attributes 16, color bytes per sample 128, storage binding 1073741824, buffer 1073741824, 2D 8192, dynamic uniforms 8 (4 per stage used); has float32-filterable float32-blendable bc astc etc2 rg11b10-renderable bgra8-storage d32s8 depth-clip indirect-first-instance subgroups clip-distances timestamps; lacks tier1 tier2 f16 dual-source-blending
+[    13] konsol log WEBGPU limits short of the mobile tier: sampled textures (mobile base pass of materials with many textures) 16 < 20; invocations (ClearCS on large buffers, BitonicSort) 256 < 512;
+[    13] konsol log PREWARM engine_device {"page":true,"why":"","t":4252}
+[    13] konsol log LogWebGPU: Display: WebGPU tier: forward (shader platform SP_WEBGPU_ES3_1; asked forward; -WebGPUNoMobileDeferred; mobile shading path forward)
+[    14] konsol log UE_RUN CONFIG {"web_default_culture":"tr-TR","applied":false}
+[    14] konsol log WebAudio: worklet running at 48000 Hz, context running
+[    14] konsol log UE_RUN BOOT engine_preinit 2517
+[    14] konsol log UE_RUN BOOT engine_init 5393
+[    14] konsol log UE_RUN START_WINDOW_MODE {"stored":"windowed fullscreen","now":"windowed","size":"960x540"}
+[    15] konsol log SW STORED http://localhost:8080/CigKofteciSimulator/Content/Paks/CigKofteciSimulator-Wasm.ucas 232166464
+[    16] konsol log UE_RUN BOOT map_loaded 7655
+[    16] konsol log UE_RUN BOOT first_frame 7834
+[    17] konsol log LogWebGPU: Display: WebGPU render bundles in passes with read-only depth or stencil: on (an empty bundle read-only for depth and stencil was accepted in a read-only pass; check 410 us on the executor, answered in 53.9 ms)
+[    17] konsol log LOADTIME first_canvas_frame 8019
+[    33] konsol log SW LATE 20 s after the boot containers (the page released nothing)
+[    33] konsol log SW LATE released: 0 files (), tier none
+[    39] konsol log SW HTTP_COPY CigKofteciSimulator-Wasm-Shipping.wasm: not kept by the HTTP cache (77389940 bytes, over its per-entry limit); not tried again
+[    56] konsol log LOADTIME site_ready 34342
+[    56] konsol log LOADTIME late_posted 34342
+[    56] konsol log LOADTIME site_ready 34342
+[    56] konsol log LOADTIME site_ready 34343
+[    56] konsol log UE_RUN BOOT ready 29886
+[    56] konsol log UE_RUN HOLD 2500
+[    56] konsol log LOADTIME ready_line 34343
+[    56] konsol log PAGE COVER ready 34343
+[    56] konsol log LOADSTEP site done 34344 31.9 s
+[    56] konsol log PAGE HOLD download: 254.6 of 254.6 MB in at ready, 254.6 MB from the network at 601 Mbit/s
+[    56] konsol log PAGE HOLD start: the engine holds up to 2500 ms
+[    56] konsol log UE_RUN READY
+[    56] konsol log UE_RUN BOOT settled 34351
+[    56] konsol log PAGE HOLD released cap 12 ms after ready
+[    56] konsol log PAGE COVER click 34356
+[    56] konsol log UE_RUN SETTLED 4465 cap
+[    56] konsol log SW LATE released: 0 files (), tier forward
+[   115] durum 1 Çiğ Köfteci Simulator | Loading the level... 22 s | Tarayıcı denetleniyor (Chrome 159, WebGPU on) | Ekran kartı aranıyor (google swiftshader) | Ayarlar seçiliyor (forwa
+[   195] konsol warning LogIoDispatcher: range read http://localhost:8080/CigKofteciSimulator/Content/Paks/CigKofteciSimulator-Wasm.ucas 167247872+1835008 ended (no bytes in this batch for 20 s); read from the file
+[   195] durum 2 Çiğ Köfteci Simulator | Dükkân hazır, başlamak için tıkla | Tarayıcı denetleniyor (Chrome 159, WebGPU on) | Ekran kartı aranıyor (google swiftshader) | Ayarlar seçiliyo
+[   195] tıklandı
+[   196] konsol log PAGE COVER lifted 186629
+[   224] durum 3 
+[   230] konsol log Wasm application: the browser refused pointer lock (NotAllowedError); the cursor shows until a click takes the lock, a focus loss before that pauses as a lost lock
+[   265] durum 4 
+[   275] OPFS 6 dosya; notallowedunattendedbugreports 0, keyvaluestore.ini 72, cigkofteci_kayit1.sav 47648, ana_menu.png 831062, gameusersettings.ini 1715, crashreportclient.ini 230
+[   318] durum 5 
+[   354] durum 6 
+[   389] durum 7 
+[   425] durum 8 
+[   431] OPFS 6 dosya; notallowedunattendedbugreports 0, keyvaluestore.ini 72, cigkofteci_kayit1.sav 47648, ana_menu.png 831062, gameusersettings.ini 1715, crashreportclient.ini 230
+[   473] durum 9 
+[   514] durum 10 
+[   550] durum 11 
+[   587] durum 12 
+[   602] OPFS 6 dosya; notallowedunattendedbugreports 0, keyvaluestore.ini 72, cigkofteci_kayit1.sav 47648, ana_menu.png 831062, gameusersettings.ini 1715, crashreportclient.ini 230
+[   647] durum 13 
+[   677] durum 14 
+[   712] durum 15 
+[   745] durum 16 
+[   751] OPFS 6 dosya; notallowedunattendedbugreports 0, keyvaluestore.ini 72, cigkofteci_kayit1.sav 47648, ana_menu.png 831062, gameusersettings.ini 1715, crashreportclient.ini 230
+[   781] durum 17 
+[   813] durum 18 
+[   853] durum 19 
+[   889] durum 20 
+[   891] OPFS 6 dosya; notallowedunattendedbugreports 0, keyvaluestore.ini 72, cigkofteci_kayit1.sav 47648, ana_menu.png 831062, gameusersettings.ini 1715, crashreportclient.ini 230
+[   933] durum 21 
+[   964] durum 22 
+[   999] durum 23 
+[  1035] durum 24 
+[  1045] OPFS 7 dosya; notallowedunattendedbugreports 0, keyvaluestore.ini 72, cigkofteci_kayit1.sav 47648, cadde_gunduz.png 909601, ana_menu.png 831062, gameusersettings.ini 1715, crashreportclient.ini 230
+[  1090] durum 25 
+[  1126] durum 26 
+[  1158] durum 27 
+[  1196] durum 28 
+[  1202] OPFS 7 dosya; notallowedunattendedbugreports 0, keyvaluestore.ini 72, cigkofteci_kayit1.sav 47648, cadde_gunduz.png 909601, ana_menu.png 831062, gameusersettings.ini 1715, crashreportclient.ini 230
+[  1228] durum 29 
+[  1265] durum 30 
+[  1265] konsol log PAGE COVER ended 1255852
+[  1265] konsol log UE_RUN DONE 0
+[  1265] konsol log WebAudio: context closed
+[  1277] konsol log HARNESS EXIT 0
+[  1285] durum 31 Oynadığın için teşekkürler |  | Oyun kapandı. |  | Yeniden oyna
+[  1305] durum 32 Oynadığın için teşekkürler |  | Oyun kapandı. |  | Yeniden oyna
+[  1305] tıklandı
+[  1306] OPFS 9 dosya; notallowedunattendedbugreports 0, keyvaluestore.ini 72, cigkofteci_kayit1.sav 47648, sonuc.json 962, cadde_gunduz.png 909601, cadde_gece.png 872396, ana_menu.png 831062, gameusersettings.ini 1715, crashreportclient.ini 230
+[  1306] bitti 0 sayfa hatası; test sonucu var

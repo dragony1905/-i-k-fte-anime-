@@ -1,0 +1,1 @@
+Cig Kofteci Simulator: http://localhost:8080/   (kapatmak icin bu pencereyi kapat)
